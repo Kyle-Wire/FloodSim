@@ -123,16 +123,23 @@ fn primAt(i: i32, j: i32) {
   let NX = i32(P.NX); let NY = i32(P.NY);
   if (i >= NX || j >= NY) { return; }
   var si = i; var sj = j; var fu = 1.0; var fv = 1.0;
-  // walls mirror across the boundary face; open / outflow edges copy the edge cell into every ghost layer
-  if (i < GH) { si = select(GH, 2 * GH - 1 - i, P.bcW == 0u); } else if (i >= NX - GH) { si = select(NX - GH - 1, 2 * (NX - GH) - 1 - i, P.bcE == 0u); }
-  if (j < GH) { sj = select(GH, 2 * GH - 1 - j, P.bcS == 0u); } else if (j >= NY - GH) { sj = select(NY - GH - 1, 2 * (NY - GH) - 1 - j, P.bcN == 0u); }
+  // walls mirror across the boundary face; open / outflow edges copy the edge cell into every ghost layer. An outflow
+  // edge whose edge cell moves inward (away from the edge) mirrors like a wall for that row (as CPUSolver._fillGhost):
+  // a copied depth with no velocity would feed the interior through the face
+  let jc = clamp(j, GH, NY - GH - 1); let ic = clamp(i, GH, NX - GH - 1);
+  let wW = P.bcW == 0u || (P.bcW == 2u && U[jc * NX + GH].y > 0.0);
+  let wE = P.bcE == 0u || (P.bcE == 2u && U[jc * NX + NX - GH - 1].y < 0.0);
+  let wS = P.bcS == 0u || (P.bcS == 2u && U[GH * NX + ic].z > 0.0);
+  let wN = P.bcN == 0u || (P.bcN == 2u && U[(NY - GH - 1) * NX + ic].z < 0.0);
+  if (i < GH) { si = select(GH, 2 * GH - 1 - i, wW); } else if (i >= NX - GH) { si = select(NX - GH - 1, 2 * (NX - GH) - 1 - i, wE); }
+  if (j < GH) { sj = select(GH, 2 * GH - 1 - j, wS); } else if (j >= NY - GH) { sj = select(NY - GH - 1, 2 * (NY - GH) - 1 - j, wN); }
   let c = j * NX + i;
   let q = U[sj * NX + si];
   // bc: 0 wall (reflect), 1 open (transmissive), 2 outflow (free outfall: normal-depth velocity, see outVel)
-  if (i < GH && P.bcW == 0u) { fu = -1.0; }
-  if (i >= NX - GH && P.bcE == 0u) { fu = -1.0; }
-  if (j < GH && P.bcS == 0u) { fv = -1.0; }
-  if (j >= NY - GH && P.bcN == 0u) { fv = -1.0; }
+  if (i < GH && wW) { fu = -1.0; }
+  if (i >= NX - GH && wE) { fu = -1.0; }
+  if (j < GH && wS) { fv = -1.0; }
+  if (j >= NY - GH && wN) { fv = -1.0; }
   var u = 0.0; var v = 0.0;
   if (q.x > P.hdry) { u = q.y / q.x * fu; v = q.z / q.x * fv; }
   let e = sj * NX + si;
@@ -141,10 +148,10 @@ fn primAt(i: i32, j: i32) {
     let a = DT[0] * P.g * S[e].y * S[e].y / pow(q.x, 4.0 / 3.0);
     let kf = 0.5 * (1.0 + sqrt(1.0 + 4.0 * a * sqrt(u * u + v * v))); u = u / kf; v = v / kf;
   }
-  if (i < GH && P.bcW == 2u) { u = -outVel(e, e + 1); }
-  if (i >= NX - GH && P.bcE == 2u) { u = outVel(e, e - 1); }
-  if (j < GH && P.bcS == 2u) { v = -outVel(e, e + NX); }
-  if (j >= NY - GH && P.bcN == 2u) { v = outVel(e, e - NX); }
+  if (i < GH && P.bcW == 2u && !wW) { u = -outVel(e, e + 1); }
+  if (i >= NX - GH && P.bcE == 2u && !wE) { u = outVel(e, e - 1); }
+  if (j < GH && P.bcS == 2u && !wS) { v = -outVel(e, e + NX); }
+  if (j >= NY - GH && P.bcN == 2u && !wN) { v = outVel(e, e - NX); }
   // water-level boundary: ghost surface held at the observed stage (tide / surge), velocity zero-gradient
   if (STG[c] > 0.5 && P.stage - S[c].x > P.hdry) {
     let hs = P.stage - S[c].x;

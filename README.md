@@ -1399,6 +1399,9 @@ against the known answer on a box cut across a floodplain.
 **Boundaries.** Real-terrain runs use `outflow` edges, a free outfall: the edge cell discharges at the Manning velocity
 on the water-surface slope toward the edge (beyond 1 in 10,000, and only with a wet neighbour), capped at critical
 flow. A level or inward-sloping surface gives zero velocity, so ponds touching the edge stay put and nothing flows in.
+Where the edge cell's own flow points into the box (a river entry on a free edge, a wet upslope edge), that row's
+ghosts mirror it like a wall; before this (F29, 28 Nov 2026) the copied depth fed the box, up to 1.2 × the inflow on a
+small fed test.
 Two earlier designs failed on real terrain and are kept as tests: plain zero-gradient edges imported water where lidar
 slopes into the domain (~3,000 m³ and a 6.8 m mound on the first Philadelphia run), and zero-gradient-with-reflection
 edges let still water drain through the boundary from round-off. Open-water edges can instead carry an observed water

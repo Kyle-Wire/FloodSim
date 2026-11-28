@@ -813,3 +813,15 @@ it is low by −0.6·ln(Wm/W) − 0.4·ln(1 + 2h/W); narrow deep channels come o
 **F28. A free downstream edge drains a backed-up river for kilometres.** Held edge: exact (0.2 %). Free edge: 0.26 to
 0.44 of the true depth at the edge, recovering over about one backwater length (h/S). Wherever a real river is backed
 up below the model box, hold the edge (`outStage`); CHI's wall check does this in its plan A11.
+
+### F29. A free outfall edge fed the box where the flow beside it moved away from the edge (28 Nov 2026)
+
+Found while fixing the `closedOut` side swap (PR 28). The ghost cells of an `outflow` edge copy the edge cell's depth
+and take the outfall velocity, which is zero when the surface slopes inward. Where the edge cell's own flow points
+into the box, the face's Riemann flux then draws water out of the ghost: a 24 × 24 box fed along its only outfall
+edge, ground falling to a wall, stored 1.09 to 1.22 × what it was fed (level bed and 1 in 200). This is the case at a
+river entry on a free edge (every run with free sides) and on any upslope edge that is wet. The fix: where the edge
+cell moves inward, that row's ghosts mirror it like a wall (CPU `_fillGhost` and the WGSL ghost pass); the outfall
+rule is unchanged otherwise. The same box then stores exactly what it is fed (`tests/run-outlet-tests.mjs`). Runs
+before this fix with free sides carry the extra water in their books as inflow through the edge. Not yet measured on
+a real run; `test:gpu` must agree before merge.

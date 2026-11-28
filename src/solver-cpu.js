@@ -181,18 +181,27 @@ export class CPUSolver {
       const s = ((h[i] + z[i]) - (he + z[e])) / dx - 1e-4; if (s <= 0) return 0;
       const crit = Math.sqrt(grav * he); return n[e] > 0 ? Math.min(crit, Math.pow(he, 2 / 3) * Math.sqrt(s) / n[e]) : crit;
     };
-    // walls mirror across the boundary face; open / outflow edges copy the edge cell into every ghost layer
-    for (let j = GH; j < NY - GH; j++) for (let g = 0; g < GH; g++) {
-      let c = j * NX + (GH - 1 - g), s = j * NX + (bc.west === 'wall' ? GH + g : GH);
-      put(c, s, bc.west === 'wall' ? -1 : 1, 1); if (bc.west === 'outflow') hu[c] = -h[c] * outVel(s, s + 1);
-      c = j * NX + (NX - GH + g); s = j * NX + (bc.east === 'wall' ? NX - GH - 1 - g : NX - GH - 1);
-      put(c, s, bc.east === 'wall' ? -1 : 1, 1); if (bc.east === 'outflow') hu[c] = h[c] * outVel(s, s - 1);
+    // walls mirror across the boundary face; open / outflow edges copy the edge cell into every ghost layer. An outflow
+    // edge whose edge cell moves inward (away from the edge) mirrors like a wall for that row: a copied depth with no
+    // velocity would feed the interior through the face (a fed box stored 1.09 to 1.22 x its inflow before this)
+    for (let j = GH; j < NY - GH; j++) {
+      const wW = bc.west === 'wall' || (bc.west === 'outflow' && hu[j * NX + GH] > 0), wE = bc.east === 'wall' || (bc.east === 'outflow' && hu[j * NX + NX - GH - 1] < 0);
+      for (let g = 0; g < GH; g++) {
+        let c = j * NX + (GH - 1 - g), s = j * NX + (wW ? GH + g : GH);
+        put(c, s, wW ? -1 : 1, 1); if (!wW && bc.west === 'outflow') hu[c] = -h[c] * outVel(s, s + 1);
+        c = j * NX + (NX - GH + g); s = j * NX + (wE ? NX - GH - 1 - g : NX - GH - 1);
+        put(c, s, wE ? -1 : 1, 1); if (!wE && bc.east === 'outflow') hu[c] = h[c] * outVel(s, s - 1);
+      }
     }
-    for (let i = 0; i < NX; i++) for (let g = 0; g < GH; g++) {
-      let c = (GH - 1 - g) * NX + i, s = (bc.south === 'wall' ? GH + g : GH) * NX + i;
-      put(c, s, 1, bc.south === 'wall' ? -1 : 1); if (bc.south === 'outflow') hv[c] = -h[c] * outVel(s, s + NX);
-      c = (NY - GH + g) * NX + i; s = (bc.north === 'wall' ? NY - GH - 1 - g : NY - GH - 1) * NX + i;
-      put(c, s, 1, bc.north === 'wall' ? -1 : 1); if (bc.north === 'outflow') hv[c] = h[c] * outVel(s, s - NX);
+    for (let i = 0; i < NX; i++) {
+      const ie = Math.min(Math.max(i, GH), NX - GH - 1);
+      const wS = bc.south === 'wall' || (bc.south === 'outflow' && hv[GH * NX + ie] > 0), wN = bc.north === 'wall' || (bc.north === 'outflow' && hv[(NY - GH - 1) * NX + ie] < 0);
+      for (let g = 0; g < GH; g++) {
+        let c = (GH - 1 - g) * NX + i, s = (wS ? GH + g : GH) * NX + i;
+        put(c, s, 1, wS ? -1 : 1); if (!wS && bc.south === 'outflow') hv[c] = -h[c] * outVel(s, s + NX);
+        c = (NY - GH + g) * NX + i; s = (wN ? NY - GH - 1 - g : NY - GH - 1) * NX + i;
+        put(c, s, 1, wN ? -1 : 1); if (!wN && bc.north === 'outflow') hv[c] = h[c] * outVel(s, s - NX);
+      }
     }
     // water-level boundary: ghost surface held at the stage, the edge cell's velocity carried over (zero gradient)
     for (const [c, s] of this.stageGhosts) {

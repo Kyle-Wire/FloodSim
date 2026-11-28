@@ -117,6 +117,19 @@ function channel(nx, edge, T = 4000) {
 }
 
 {
+  // F-edge: a free outfall edge whose flow moves away from it must not feed the box. Fed along its only outfall (west)
+  // edge, with the ground falling east to a wall, the box stores exactly what it is fed (before the fix: 1.09 to 1.22 x).
+  const N = 24, d = 10, q = 20;
+  for (const slope of [0.005, 0]) {
+    const z = new Float64Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) z[j * N + i] = 5 - slope * d * i;
+    const s = new CPUSolver({ nx: N, ny: N, dx: d, z, manning: 0.03, bc: { west: 'outflow', east: 'wall', north: 'wall', south: 'wall' } });
+    let t0 = 0, fed = 0; const feed = (sv) => { const a = q * (sv.t - t0) / (d * d * N); fed += q * (sv.t - t0); t0 = sv.t; for (let j = 0; j < N; j++) sv.h[sv.idx(0, j)] += a; };
+    s.run(4000, feed); let v = 0; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) v += s.h[s.idx(i, j)] * d * d;
+    check(`free outfall edge, flow moving away from it (slope ${slope}): stores what it is fed`, Math.abs(v / fed - 1) < 1e-3, `stored ${(v / fed).toFixed(4)} x fed`);
+  }
+}
+
+{
   // the reach from cross-sections: on a sloping prismatic channel, normal depth stays normal depth up the reach
   const S0 = 0.001, yn = (Q / (W * dx) * n / Math.sqrt(S0)) ** 0.6, wall = (x) => S0 * x + 100;
   const secs = [];
