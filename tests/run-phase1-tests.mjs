@@ -161,6 +161,22 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
     near(rainDepthTo(c, c.durationMin * 60), c.total) && near(rainDepthTo(c, 13 * c.blockMin * 60), c.depth.slice(0, 13).reduce((x, y) => x + y, 0)));
 }
 
+// ---- OSM tags written as an explicit "no" (Little Sioux: the river is way 637565741, tunnel=no)
+{
+  const line = [{ lon: -95.9, lat: 41.6 }, { lon: -95.9, lat: 41.61 }];
+  const els = [
+    { type: 'way', id: 1, tags: { waterway: 'river', tunnel: 'no', name: 'R' }, geometry: line },
+    { type: 'way', id: 2, tags: { waterway: 'stream', tunnel: 'culvert' }, geometry: line },
+    { type: 'way', id: 3, tags: { waterway: 'river' }, geometry: line },
+    { type: 'way', id: 4, tags: { highway: 'residential', bridge: 'no', tunnel: 'no' }, geometry: line },
+    { type: 'way', id: 5, tags: { highway: 'residential', tunnel: 'yes' }, geometry: line },
+  ];
+  const fake = async () => ({ ok: true, json: async () => ({ elements: els }) });
+  const o = await fetchOSM([-96, 41.5, -95.8, 41.7], fake);
+  check('OSM: tunnel=no keeps a river, tunnel=culvert makes a culvert', o.waterways.length === 2 && o.culverts.length === 1 && o.culverts[0].id === 2, `${o.waterways.length} waterways, ${o.culverts.length} culverts`);
+  check('OSM: bridge=no / tunnel=no roads are burned, tunnel=yes is not', o.roads.length === 1 && o.bridges.length === 0, `${o.roads.length} roads, ${o.bridges.length} bridges`);
+}
+
 // ---- historic storms (synthetic inputs; live services are exercised in --live)
 {
   const H = await import('../src/history.js');

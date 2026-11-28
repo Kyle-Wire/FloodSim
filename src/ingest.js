@@ -107,19 +107,20 @@ export async function fetchOSM([w, s, e, n], fetcher) {
   const els = (await r.json()).elements;
   const buildings = [], roads = [], waterways = [], culverts = [], bridges = [];
   const ring = (g) => g.map(p => [p.lon, p.lat]);
+  const on = (v) => v != null && v !== '' && v !== 'no'; // OSM writes tunnel=no / bridge=no explicitly; a present tag is not a yes
   for (const el of els) {
     const t = el.tags || {};
     if (t.building && el.type === 'way' && el.geometry?.length > 3) buildings.push({ rings: [ring(el.geometry)], height: bldHeight(t), id: el.id });
     else if (t.building && el.type === 'relation') {
       const rings = stitch(el.members.filter(m => m.type === 'way' && m.geometry).map(m => ring(m.geometry)));
       if (rings.length) buildings.push({ rings, height: bldHeight(t), id: el.id });
-    } else if (t.highway && el.geometry && ROAD_WIDTH[t.highway] && !t.bridge && !t.tunnel && t.covered !== 'yes') {
+    } else if (t.highway && el.geometry && ROAD_WIDTH[t.highway] && !on(t.bridge) && !on(t.tunnel) && t.covered !== 'yes') {
       roads.push({ line: ring(el.geometry), width: Number.parseFloat(t.width) || ROAD_WIDTH[t.highway], kind: t.highway, ...(t.name ? { name: t.name } : {}) });
     } else if ((t.highway || t.railway) && el.geometry?.length > 1 && t.bridge && !/^(no|low_water_crossing)$/.test(t.bridge)) { // a low-water crossing is a ford with pipes: a real control, not an opening
       // a road or railway on a bridge: the lidar base specification removes the deck, so the ground under it is open.
       // Kept so a fill the terrain still has under a mapped bridge can be cut (src/channels.js breachChannels)
       bridges.push({ line: ring(el.geometry), width: Number.parseFloat(t.width) || ROAD_WIDTH[t.highway] || 8, kind: t.highway ?? t.railway, ...(t.name ? { name: t.name } : {}) });
-    } else if (t.waterway && el.geometry && !t.tunnel) waterways.push({ line: ring(el.geometry), kind: t.waterway, name: t.name });
+    } else if (t.waterway && el.geometry && !on(t.tunnel)) waterways.push({ line: ring(el.geometry), kind: t.waterway, name: t.name });
     else if (t.waterway && el.geometry && /culvert|yes/.test(t.tunnel) && el.geometry.length > 1) culverts.push({ line: ring(el.geometry), kind: t.waterway, id: el.id ?? null, tags: { diameter: t.diameter, width: t.width, height: t.height, material: t.material } });
   }
   return { buildings, roads, waterways, culverts, bridges };

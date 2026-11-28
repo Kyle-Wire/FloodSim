@@ -1082,7 +1082,9 @@ identical water. Verified on EA Test 7 (Severn at Upton, 72 h).
 
 **Culverts and channel conditioning** (`src/channels.js`, `src/links.js`). Bare-earth lidar keeps the road
 embankments that streams pass under. OpenStreetMap waterways tagged `tunnel=culvert` become culvert links between
-their ends (size from `diameter`/`width` tags, else stream 1.2 m, ditch 0.6 m): inlet control part full, barrel
+their ends (size from `diameter`/`width` tags, else stream 1.2 m, ditch 0.6 m). A tag written as an explicit `no`
+(`tunnel=no`, `bridge=no`) counts as absent, so such a river stays open and such a road is burned; before this, the
+Little Sioux River (way 637565741, `tunnel=no`) was dropped and its box got no river entry. Culverts: inlet control part full, barrel
 losses when submerged, reverse flow when the tailwater is higher. A culvert delivers downstream exactly what it took
 upstream, one 2 s interval later. Mapped streams are first moved onto the 1 m thalweg: the least-cost path within 15 m of
 the line, since NHD lines often run along a bank. Along it, two kinds of hump are breached to a straight grade 3 m
