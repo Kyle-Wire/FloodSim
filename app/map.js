@@ -55,7 +55,7 @@ import { gaugeScore, hydrographScore, matchEvent } from '../src/validate.js';
 import { findGauges, gaugeFlows, annualPeaks, lp3, designHydrograph, recordedHydrograph, riverEntries, entryCells, entryEdge, InflowLinks, CFS, basinAreaKm2, areaRatioScale } from '../src/inflow.js';
 import { STANDARDS, HazardTracker, WET, VCUT } from '../src/hazard.js';
 import { findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, levelGauge } from '../src/waterlevels.js';
-import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection } from '../src/outlet.js';
+import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection, edgeBC, MAP_SIDE } from '../src/outlet.js';
 import * as FEMA from '../src/fema.js';
 import * as WIN from '../src/window.js';
 import { CURVES, flatWater, accumulation, carveChannels } from '../src/bathymetry.js';
@@ -1542,13 +1542,9 @@ async function outletReach(site) {
  *  side ("On the edge", outSide), which stays a free outfall (plan A22: no gauge downstream to hold). "closed" without
  *  a held level falls back to "closedOut", since four walls would trap the water. */
 function sideBC(held) {
-  const v = $('sideEdges')?.value ?? 'free';
-  if (v === 'free') return { west: 'outflow', east: 'outflow', south: 'outflow', north: 'outflow' };
-  if (v === 'closed' && held) return { west: 'wall', east: 'wall', south: 'wall', north: 'wall' };
-  if (v === 'closed') log('Other edges: no held downstream level, so the downstream side stays a free outfall and the rest are closed', 'warn');
-  const out = $('outSide')?.value ?? 'west', bc = { west: 'wall', east: 'wall', south: 'wall', north: 'wall' };
-  bc[out] = 'outflow';
-  return bc;
+  const r = edgeBC($('sideEdges')?.value ?? 'free', $('outSide')?.value ?? 'west', held);
+  if (r.fellBack) log('Other edges: no held downstream level, so the downstream side stays a free outfall and the rest are closed', 'warn');
+  return r.bc;
 }
 function stageEdgeCells(c, F, mask, st) {
   if (!st?.wl) return undefined;
@@ -1987,7 +1983,8 @@ function ensureSolver() {
   });
   run.thinFilm = !!$('thinFilm')?.checked; const bcs = Object.values(run.solver.bc); run.sides = bcs.every(v => v === 'wall') ? 'closed' : bcs.every(v => v !== 'wall') ? 'free' : 'closedOut';
   if (run.sides === 'closed') log('Other edges closed: the river leaves only through the held downstream level', 'ok');
-  if (run.sides === 'closedOut') log(`Other edges closed: the river leaves only by the ${Object.keys(run.solver.bc).find(k => run.solver.bc[k] !== 'wall')} edge, a free outfall`, 'ok');
+  run.outfall = undefined;
+  if (run.sides === 'closedOut') { run.outfall = MAP_SIDE[Object.keys(run.solver.bc).find(k => run.solver.bc[k] !== 'wall')]; log(`Other edges closed: the river leaves only by the map's ${run.outfall} edge, a free outfall`, 'ok'); }
   if (run.thinFilm) log(`Thin-film sheet flow fix (F26) is on: implicit friction${run.solver.lts ? '; the step flux is ignored under local time stepping' : ' and the step flux at wet-to-dry steps'}`, 'ok');
   if (run.solver.ltsOff) log(`Local time stepping is off with ${run.solver.ltsOff}; stepping globally`, 'warn');
   // --- /local time stepping ---
@@ -4443,7 +4440,7 @@ async function runFiles() {
     resume: { at: run.resumedAt ?? null },
     // the solver options and the steady-flow fill as run (plan A15 settle history, hour by hour), kept here and not only
     // in the forcing fingerprint, which summary.json stores as hashes
-    solver: { thinFilm: !!run.thinFilm, implicitFriction: !!run.thinFilm, stepFlux: !!run.thinFilm && !run.solver?.lts, lts: !!run.solver?.lts, sides: run.sides ?? 'free' },
+    solver: { thinFilm: !!run.thinFilm, implicitFriction: !!run.thinFilm, stepFlux: !!run.thinFilm && !run.solver?.lts, lts: !!run.solver?.lts, sides: run.sides ?? 'free', ...(run.outfall ? { outfall: run.outfall } : {}) },
     steadyFill: run.warm ? { hours: run.warm.hours, volumeInM3: Math.round(run.warm.volumeIn), ...(run.warm.settle ? { settle: run.warm.settle } : {}) } : null,
     forcing: run.record?.forcing ?? CMP.fingerprint(forcingRecord(run)), utilityData: utilityData(), drainSettings: run.record ? run.record.drainSettings : drainSettings(), commit: run.record?.commit ?? appCommit, ...(run.record ? (run.record.codeChanged ? { codeChanged: run.record.codeChanged } : {}) : appChanged.length ? { codeChanged: appChanged } : {}), grids: run.record ? Object.fromEntries(Object.entries(CMP.GRIDS).map(([k, v]) => [`grids/${k}.f32`, v])) : null,
     books: run.record?.books ?? null, validation: run.record?.validation ?? null, inflow: run.record?.inflow ?? null, ponds: run.record?.ponds ?? null, cso: run.record?.cso ?? null, controlLines: run.record?.lines.map(l => ({ id: l.id, name: l.name, volumeM3: l.volume, plusM3: l.plus, minusM3: l.minus, faces: l.faces, ...(l.endDepth ? { endDepthM: l.endDepth } : {}), ...CMP.lineStats(l) })) ?? null,

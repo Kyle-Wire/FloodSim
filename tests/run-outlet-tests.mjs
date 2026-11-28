@@ -3,7 +3,7 @@
 // downstream, where a free outfall draws it down.
 // Usage: node tests/run-outlet-tests.mjs
 import { CPUSolver } from '../src/solver-cpu.js';
-import { edgeSection, conveyance, backwater, outletSeries, sideToward, onSide, stepUp, cutSections, sectionHydraulics, pathToEdge } from '../src/outlet.js';
+import { edgeSection, conveyance, backwater, outletSeries, sideToward, onSide, stepUp, cutSections, sectionHydraulics, pathToEdge, edgeBC, SOLVER_SIDE, MAP_SIDE } from '../src/outlet.js';
 import { tidalEdgeCells } from '../src/waterlevels.js';
 
 let fails = 0;
@@ -91,6 +91,29 @@ function channel(nx, edge, T = 4000) {
   const shut = box('wall'), open = box('outflow');
   check('A22: sides closed, east free: the floodplain at the side stands higher than with free sides', shut.side > open.side + 0.1, `${shut.side.toFixed(3)} vs ${open.side.toFixed(3)} m`);
   check('A22: sides closed, east free: steady, storage change under 1 % of the inflow, so it all leaves by the east', Math.abs(shut.dStore) < 0.01 * 2 * Q, `${shut.dStore.toFixed(2)} m³/s into storage of ${2 * Q}`);
+}
+
+{
+  // Meramec finding (CHI walls-meramec-diagnosis): the grid's row 0 is the map's north, but the solvers call the ghost rows
+  // before it "south", so "closedOut" with outSide south opened the map's north edge. A plane tilted down toward each map
+  // side in turn, fed along the opposite side: with that side as the outfall the water must run off it (steady storage,
+  // shallow at the outfall); on the swapped mapping it would pond against a wall.
+  const N = 24, d = 10, q = 20, slope = 0.005;
+  const opp = { north: 'south', south: 'north', west: 'east', east: 'west' };
+  const along = (side, i, j) => side === 'north' ? N - 1 - j : side === 'south' ? j : side === 'west' ? N - 1 - i : i; // distance toward that map side
+  for (const side of ['north', 'south', 'west', 'east']) {
+    const z = new Float64Array(N * N);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) z[j * N + i] = 5 - slope * d * along(side, i, j);
+    const { bc, out } = edgeBC('closedOut', side, false);
+    const s = new CPUSolver({ nx: N, ny: N, dx: d, z, manning: 0.03, bc });
+    const src = []; for (let k = 0; k < N; k++) { const [i, j] = opp[side] === 'north' ? [k, 0] : opp[side] === 'south' ? [k, N - 1] : opp[side] === 'west' ? [0, k] : [N - 1, k]; src.push([i, j]); }
+    let t0 = 0; const feed = (sv) => { const a = q * (sv.t - t0) / (d * d * src.length); t0 = sv.t; for (const [i, j] of src) sv.h[sv.idx(i, j)] += a; };
+    const vol = () => { let v = 0; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) v += s.h[s.idx(i, j)] * d * d; return v; };
+    s.run(6000, feed); const v1 = vol(); s.run(8000, feed); const dS = (vol() - v1) / 2000;
+    let hOut = 0; for (let k = 0; k < N; k++) { const [i, j] = side === 'north' ? [k, 0] : side === 'south' ? [k, N - 1] : side === 'west' ? [0, k] : [N - 1, k]; hOut = Math.max(hOut, s.h[s.idx(i, j)]); }
+    check(`closedOut, map ${side} edge open: the water runs off it (steady, shallow there)`, out === side && Math.abs(dS) < 0.02 * q && hOut < 0.5, `storage change ${dS.toFixed(3)} of ${q} m³/s, depth at the edge ${hOut.toFixed(3)} m, solver side ${SOLVER_SIDE[side]}`);
+  }
+  check('map and solver side names are each other\'s inverse', ['north', 'south', 'west', 'east'].every(k => MAP_SIDE[SOLVER_SIDE[k]] === k));
 }
 
 {

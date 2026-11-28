@@ -1388,7 +1388,12 @@ held level, *Closed* falls back to the next option with a warning. *Closed excep
 outfall: for a steady river run with no gauge downstream to hold. 28 Nov 2026: Lumber's tuning run with its sides
 closed moved every mark up 0.4 to 0.9 m and scored a median miss of 0.085 m (bias −0.02 m), against 0.60 m with free
 sides. Not for rain on a hillside box: walls pond the runoff against them. It is in the forcing
-fingerprint (`solver.sides`) and in `summary.json` (`solver.sides`). `node tests/run-outlet-tests.mjs` checks both
+fingerprint (`solver.sides`) and in `summary.json` (`solver.sides`, and `solver.outfall`, the map side left open).
+Until FloodSim PR 28 (28 Nov 2026), *north* and *south* here were swapped: the grid's row 0 is the map's north, but
+the solvers name the ghost rows before it "south", and `closedOut` passed the map side straight through. A run with
+`outSide` north or south opened the opposite edge (the CHI Meramec test run: its river entered and left by the north
+edge, and the box filled to one flat pool). `edgeBC` in `src/outlet.js` now maps map sides to the solvers' names;
+west and east were never affected, nor were *Free* and *Closed*. `node tests/run-outlet-tests.mjs` checks both
 against the known answer on a box cut across a floodplain.
 
 **Boundaries.** Real-terrain runs use `outflow` edges, a free outfall: the edge cell discharges at the Manning velocity

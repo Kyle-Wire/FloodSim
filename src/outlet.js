@@ -218,3 +218,19 @@ export function outletSeriesReach(sections, level, flow) {
 
 /** The model's edge cells as a stepUp section: stations w apart, their bed and n, at distance x from the gauge. */
 export const edgeAsSection = (sec, x) => ({ x, s: sec.z.map((_, i) => i * sec.w), z: [...sec.z], n: [...sec.n] });
+
+/** Map side to the solvers' boundary name. The grid's row j = 0 is the map's NORTH edge (onSide, sideToward), but both
+ *  solvers name the ghost rows before row 0 "south" (CPUSolver.applyBC, the WGSL ghost pass), so north and south swap. */
+export const SOLVER_SIDE = { north: 'south', south: 'north', west: 'west', east: 'east' };
+export const MAP_SIDE = { south: 'north', north: 'south', west: 'west', east: 'east' };
+
+/** The four edges' boundary in the solvers' names. mode "free": free outfalls; "closed" with a held level: walls (the
+ *  held cells drain it, CHI plan A19); "closedOut" (or "closed" with nothing held): walls but the map side `out`, a free
+ *  outfall (plan A22). Returns { bc, out: the map side left open or null, fellBack }. */
+export function edgeBC(mode, out, held) {
+  if (mode === 'free' || !mode) return { bc: { west: 'outflow', east: 'outflow', south: 'outflow', north: 'outflow' }, out: null, fellBack: false };
+  if (mode === 'closed' && held) return { bc: { west: 'wall', east: 'wall', south: 'wall', north: 'wall' }, out: null, fellBack: false };
+  const side = SOLVER_SIDE[out] ? out : 'west', bc = { west: 'wall', east: 'wall', south: 'wall', north: 'wall' };
+  bc[SOLVER_SIDE[side]] = 'outflow';
+  return { bc, out: side, fellBack: mode === 'closed' };
+}
