@@ -74,6 +74,24 @@ function channel(nx, edge, T = 4000) {
   check('A19: sides closed, the floodplain stays at or above the held level', walls.lo >= lvl - 0.01, `lowest ${walls.lo.toFixed(3)} m vs ${lvl} m`);
   check('A19: sides free, the floodplain drains off them below the held level', free.side < lvl - 0.1, `at the side ${free.side.toFixed(3)} m vs ${lvl} m`);
 }
+{
+  // plan A22: the same box with no held level, the east edge a free outfall. Closing only the north and south sides keeps
+  // the river leaving by the east; the floodplain then stands higher at the sides than with every edge free, and the
+  // box reaches a steady state (stored volume flat, so the whole inflow leaves by the east edge).
+  const nx = 60, ny = 21, z = new Float64Array(nx * ny);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) z[j * nx + i] = (j >= 8 && j <= 12 ? 0 : 2) + 0.0005 * (nx - i) * dx;
+  const chan = [8, 9, 10, 11, 12];
+  const box = (side) => {
+    const s = new CPUSolver({ nx, ny, dx, z, manning: n, bc: { west: 'wall', east: 'outflow', north: side, south: side } });
+    let t0 = 0; const vol = () => { let v = 0; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) v += s.h[s.idx(i, j)] * dx * dx; return v; };
+    const feed = (sv) => { const a = 2 * Q * (sv.t - t0) / (dx * dx * chan.length); t0 = sv.t; for (const j of chan) sv.h[sv.idx(0, j)] += a; };
+    s.run(16000, feed); const v1 = vol(); s.run(20000, feed); const v2 = vol();
+    return { side: s.h[s.idx(30, 1)] + s.z[s.idx(30, 1)], dStore: (v2 - v1) / 4000 };
+  };
+  const shut = box('wall'), open = box('outflow');
+  check('A22: sides closed, east free: the floodplain at the side stands higher than with free sides', shut.side > open.side + 0.1, `${shut.side.toFixed(3)} vs ${open.side.toFixed(3)} m`);
+  check('A22: sides closed, east free: steady, storage change under 1 % of the inflow, so it all leaves by the east', Math.abs(shut.dStore) < 0.01 * 2 * Q, `${shut.dStore.toFixed(2)} m³/s into storage of ${2 * Q}`);
+}
 
 {
   // the reach from cross-sections: on a sloping prismatic channel, normal depth stays normal depth up the reach

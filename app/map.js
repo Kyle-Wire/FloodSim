@@ -1537,14 +1537,18 @@ async function outletReach(site) {
  * wetland under the cell, or a mapped stream or river within 30 m) and the ground beside it below the run's highest
  * stage, out to the banks. A pool above a dam, a closed inflow edge and higher ground stay free outfalls.
  */
-/** The four grid edges' boundary: free outfalls (default), or walls when "Other edges" is closed and the run holds a
- *  level at its outlet (held cells drain it; CHI wall-check plan A19). Without a held level, closed edges would trap the
- *  water, so they stay free and the log says so. */
+/** The four grid edges' boundary. "free" (default): free outfalls. "closed": walls whenever the run holds a level at its
+ *  outlet (held cells drain it; CHI wall-check plan A19). "closedOut": walls on every side but the river's downstream
+ *  side ("On the edge", outSide), which stays a free outfall (plan A22: no gauge downstream to hold). "closed" without
+ *  a held level falls back to "closedOut", since four walls would trap the water. */
 function sideBC(held) {
-  const closed = $('sideEdges')?.value === 'closed' && !!held;
-  if ($('sideEdges')?.value === 'closed' && !held) log('Other edges: closed needs a held downstream level (a fixed level, a gauge or a tide); the edges stay free outfalls', 'warn');
-  const k = closed ? 'wall' : 'outflow';
-  return { west: k, east: k, south: k, north: k };
+  const v = $('sideEdges')?.value ?? 'free';
+  if (v === 'free') return { west: 'outflow', east: 'outflow', south: 'outflow', north: 'outflow' };
+  if (v === 'closed' && held) return { west: 'wall', east: 'wall', south: 'wall', north: 'wall' };
+  if (v === 'closed') log('Other edges: no held downstream level, so the downstream side stays a free outfall and the rest are closed', 'warn');
+  const out = $('outSide')?.value ?? 'west', bc = { west: 'wall', east: 'wall', south: 'wall', north: 'wall' };
+  bc[out] = 'outflow';
+  return bc;
 }
 function stageEdgeCells(c, F, mask, st) {
   if (!st?.wl) return undefined;
@@ -1981,8 +1985,9 @@ function ensureSolver() {
     // F26 thin-film fix (opt-in, Terrain and channels checkbox; off by default): implicit friction + step flux
     implicitFriction: $('thinFilm')?.checked || undefined, stepFlux: $('thinFilm')?.checked || undefined,
   });
-  run.thinFilm = !!$('thinFilm')?.checked; run.sides = run.solver.bc.west === 'wall' ? 'closed' : 'free';
+  run.thinFilm = !!$('thinFilm')?.checked; const bcs = Object.values(run.solver.bc); run.sides = bcs.every(v => v === 'wall') ? 'closed' : bcs.every(v => v !== 'wall') ? 'free' : 'closedOut';
   if (run.sides === 'closed') log('Other edges closed: the river leaves only through the held downstream level', 'ok');
+  if (run.sides === 'closedOut') log(`Other edges closed: the river leaves only by the ${Object.keys(run.solver.bc).find(k => run.solver.bc[k] !== 'wall')} edge, a free outfall`, 'ok');
   if (run.thinFilm) log(`Thin-film sheet flow fix (F26) is on: implicit friction${run.solver.lts ? '; the step flux is ignored under local time stepping' : ' and the step flux at wet-to-dry steps'}`, 'ok');
   if (run.solver.ltsOff) log(`Local time stepping is off with ${run.solver.ltsOff}; stepping globally`, 'warn');
   // --- /local time stepping ---
@@ -2393,7 +2398,7 @@ function forcingRecord(r) {
       reach: r.outletReady.reach ? { sections: r.outletReady.reach.sections.length, km: r.outletReady.reach.length / 1000, depth: r.outletReady.reach.depth } : 'prismatic' } : null,
     antecedent: { ...val('infilModel', 'wetness', 'wtDepth'), ...($('wetness').value === 'auto' ? { start: wetnessKey(), rainBefore: stormBase()?.antecedent ? (({ mm, days, source, amc, season }) => ({ mm, days, source, amc, season }))(stormBase().antecedent) : null } : {}), ...(Number($('gwShare').value) > 0 ? { groundwater: val('gwShare', 'gwLag') } : {}), ...(emu?.se != null && Math.abs(emu.se - WETNESS[wetnessKey()]) > 1e-9 ? { se: emu.se } : {}) },
     grid: { solver: $('dxSel').value, F: r.F },
-    solver: { hdry: 1e-5, hfront: 1e-3, dtDry: 2, quantum: STEP_QUANTUM, ...(r.thinFilm ? { thinFilm: true, implicitFriction: true, stepFlux: !r.solver?.lts } : {}), ...(r.sides === 'closed' ? { sides: 'closed' } : {}) },
+    solver: { hdry: 1e-5, hfront: 1e-3, dtDry: 2, quantum: STEP_QUANTUM, ...(r.thinFilm ? { thinFilm: true, implicitFriction: true, stepFlux: !r.solver?.lts } : {}), ...(r.sides && r.sides !== 'free' ? { sides: r.sides } : {}) },
     runLength: { stop: tStop(), ...(r.warm ? { warmUpH: r.warm.hours } : {}), ...(r.warm?.settle ? { settle: r.warm.settle } : {}) },
     options: { sediment: !!r.sed, debris: !!r.debris, ...val('topsoil'), banks: !!r.banks },
     drainage: { src: drainSrc, ...linkedPart(), ...val('designAri', 'spacing', 'downspout', 'roof', 'lumpRate', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates', 'csoIet'), infra: CMP.hashOf(infra.layer), linked: linkedLinks(), cal: cal() },

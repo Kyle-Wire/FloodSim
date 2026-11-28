@@ -1381,7 +1381,11 @@ drains the floodplain off its sides, and the water there falls below the level h
 cannot do (CHI's wall check, 28 Nov 2026: at Lumber SC the east and west sides stood 0.7 to 0.9 m below the held
 16.62 m edge, and the town with them). With *Closed*, all four edges are walls whenever the run holds a level (a fixed
 level, a river outlet or a tide), in the warm-up and the run, so the river leaves only through the held cells; without a
-held level the setting is ignored with a warning (closed edges would trap the water). It is in the forcing
+held level, *Closed* falls back to the next option with a warning. *Closed except the downstream side*
+(`closedOut`, plan A22) makes every edge a wall except the side named in *On the edge* (`outSide`), which stays a free
+outfall: for a steady river run with no gauge downstream to hold. 28 Nov 2026: Lumber's tuning run with its sides
+closed moved every mark up 0.4 to 0.9 m and scored a median miss of 0.085 m (bias −0.02 m), against 0.60 m with free
+sides. Not for rain on a hillside box: walls pond the runoff against them. It is in the forcing
 fingerprint (`solver.sides`) and in `summary.json` (`solver.sides`). `node tests/run-outlet-tests.mjs` checks both
 against the known answer on a box cut across a floodplain.
 
