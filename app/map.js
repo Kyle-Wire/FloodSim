@@ -39,6 +39,7 @@ import * as CMP from '../src/compare.js';
 import { INLET_KINDS, GENERIC_KINDS, INLET_STANDARDS, defaultStandard, inletTypeCounts, typeKinds, applyInletKinds, detectTypeField } from '../src/inlettypes.js';
 import * as REP from '../src/report.js';
 import { initReport } from './report-ui.js';
+import { watchCells, watcher, parseWatchPoints } from '../src/watch.js';
 import { initProjects, readBytes, readBytesOptional, readOptional, readFile as readProjectFile, writeFile as writeProjectFile, stamp } from './projects.js';
 import { buildBarriers, BarrierWatch } from '../src/barriers.js';
 import { buildSubgrid, fineDepth, CT as SG_CT, FT as SG_FT } from '../src/subgrid.js';
@@ -2033,6 +2034,7 @@ async function prepareRun(r) {
   await inflow.ready; // the gauge lists (they load after the build)
   if (run !== r) return false;
   r.gaugeWatch = gaugeWatch(r);
+  r.pointWatch = await pointWatch(r); if (run !== r) return false;
   if (pairPrep) {
     r.levelsReady = pairPrep.levelsReady; r.inflowReady = pairPrep.inflowReady; r.outletReady = pairPrep.outletReady ?? null; scaleRunInflow(r);
     if (r.levelsReady) r.levelSrc = await levelSources(r.levelsReady, r.c, r.F);
@@ -2073,6 +2075,19 @@ function gaugeWatchAt(r, levels, t0, steadyRun) {
     gauges.push({ g, cells: nearestCells(c, waterNear(c, water, k, R), k, 200), series: [], wse: [] });
   }
   return gauges.length ? { t0, gauges, next: 0, steady: steadyRun } : null;
+}
+/** Watch points (src/watch.js): the project's watch_points.json, if it has one, recorded every simulated minute and
+ *  saved with the run as watch_points.json (depth over time at a house's walls, for example). */
+async function pointWatch(r) {
+  const folder = projects.current?.folder; if (!folder) return null;
+  let text = null; try { text = await readOptional(folder, 'watch_points.json'); } catch { return null; }
+  if (!text) return null;
+  try {
+    const { points } = parseWatchPoints(text), cells = watchCells(model.fine, r.c, r.F, points);
+    const empty = points.filter((p, m) => !cells[m].length).map(p => p.name);
+    if (empty.length) log(`Watch points with no model cells (off the grid or masked): ${empty.join(', ')}`, 'warn');
+    return watcher(points, cells, r.c.z, 60);
+  } catch (e) { log(e.message, 'warn'); return null; }
 }
 /** The level at each gauge: the median water surface of the 9 nearest channel cells at least 10 cm deep (a bank cell
  *  wet with rain is not the gauge's water). Each cell's surface is kept too: once the gauge's readings are in, the
@@ -2332,6 +2347,7 @@ async function loop(gen) {
       for (let k = 0; k < N; k++) { const h = out[2 * k], v = out[2 * k + 1]; if (sgMax && h > run.hmax[k]) run.hmax[k] = h; if (h > 0.01 && v > run.smax[k]) run.smax[k] = v; }
       saveFrame(out);
       if (run.gaugeWatch && s.t >= run.gaugeWatch.next) recordGauges(run, out, s.t);
+      run.pointWatch?.at(s.t, out);
       if (run.watch) { run.watch.books(s.t, await s.readBarriers()); if (!run || run.gen !== gen) return; }
       if (!document.hidden) drawDepth(); // keep solving in the background; draw only when someone can see it
       run.outCost = ms + performance.now() - b0;
@@ -2457,6 +2473,7 @@ async function finishRecord() {
   rec.wall = r.wall; rec.simulatedS = s.t; rec.tide = tideRec(r);
   rec.inflow = inflowRecord(r); // river inflow hydrographs for the report (ungauged inflows block)
   if (r.gaugeWatch && r.out && r.gaugeWatch.gauges[0].series.at(-1)?.[0] < r.gaugeWatch.t0 + s.t * 1000 - 1) recordGauges(r, r.out, s.t); // the last moment too
+  if (r.pointWatch && r.out) r.pointWatch.at(s.t, r.out, true); // and the watch points' last moment
   if (r.cso) rec.cso = csoRecord(r, books.hgl, s.t);
   rec.validation = validationOf(r, rec);
   await Promise.race([Promise.all([fillGauges(r, rec.validation), fillRainQA(r, rec.validation)]), new Promise(res => setTimeout(res, 20000))]); // gauge readings and nearby rain gauges, at most 20 s
@@ -4489,6 +4506,7 @@ async function runFiles() {
   if (run.watch) files.push({ path: 'barriers.csv', data: barrierCSV(run.watch.results()) });
   if (calSc) files.push({ path: 'calibration.csv', data: calCSV(calSc) });
   if (run.gaugeWatch?.gauges.some(gw => gw.wse?.length)) files.push({ path: 'gauge_cells.json', data: JSON.stringify(gaugeCellsRecord(run)) });
+  if (run.pointWatch) files.push({ path: 'watch_points.json', data: JSON.stringify(run.pointWatch.record()) });
   if (run.swmmReport) files.push({ path: 'swmm_report.rpt', data: run.swmmReport });
   if (run.record) { // the 1 m comparison grids (.f32 + ESRI header), control-line hydrographs, new buildings
     const rec = run.record, hdr = CMP.gridHeader(rec.geo);

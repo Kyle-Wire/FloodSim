@@ -1028,6 +1028,13 @@ Each project is a folder in `Documents\FloodSim Projects` (override with `FLOODS
   + `.prj`, open in QGIS / ArcGIS), the SWMM `.inp` and report, the hyetograph, and the layer as run. Every run also
   saves its 1 m comparison grids (`grids/*.f32` + `.hdr`), its forcing fingerprint and its control lines. A run of a
   design scenario records the scenario, its grid hash and its features (`design.geojson`).
+- `watch_points.json` (optional, `src/watch.js`) names places to follow through the storm, such as a house's walls:
+  `{ "points": [{ "name": "rear wall", "lon": -75.15, "lat": 39.94, "radiusM": 1.5 }] }`, or `"ring": [[lon, lat], ...]`
+  (a footprint) in place of lon / lat for every cell within `radiusM` outside that outline (default 1 m, at most 50 m;
+  at most 64 points). Every run then saves `watch_points.json` in its folder: per point the cells read, and each
+  simulated minute (plus the run's last moment) the deepest water over those cells (m, dry below 1 mm) and the highest
+  water surface (m, the model's datum; `null` while dry). The grids keep only peaks and times; this is the storm over
+  time at the house. Points off the grid or masked out are named in the log and record no cells.
 
 Opening a project rebuilds the model from the saved settings, and reloads a historic event if one was used.
 
