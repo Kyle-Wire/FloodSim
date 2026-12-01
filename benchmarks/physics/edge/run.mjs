@@ -19,6 +19,7 @@ const CASES = {
   B3: { nFp: 0.06, edge: 'free' },
   B4: { nFp: 0.12, edge: 'held', above: 0 },
   B5: { nFp: 0.06, edge: 'held', above: 0, fill: 2 },
+  B6: { nFp: 0.06, edge: 'held', above: 0, bridge: { x: 1000, open: 60 } },   // a road embankment across the floodplain
 };
 const id = argv[0], C = CASES[id]; if (!C) throw new Error(`case ${id}?`);
 const dx = Number(opt('dx', 10)), hours = Number(opt('hours', 4)), W = V.b + 2 * V.fp;
@@ -29,6 +30,7 @@ const z = new Float64Array(nx * ny), n = new Float64Array(nx * ny);
 for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
   const k = j * nx + i, y = yOf(j);
   z[k] = V.z0 + V.S * xOf(i) + bedAt(y, geo); n[k] = Math.abs(y) <= V.b / 2 ? V.nCh : C.nFp;
+  if (C.bridge && Math.abs(xOf(i) - C.bridge.x) < dx && Math.abs(y) > C.bridge.open) z[k] += 10;   // 20 m embankment, opening |y| <= open
 }
 const yn = normalDepth(section({ nFp: C.nFp, fill: geo.fill }));
 const stageCells = C.edge === 'held' ? Array.from({ length: ny }, (_, j) => j * nx) : [];
@@ -44,7 +46,7 @@ for (let j = 0; j < ny; j++) for (const i of [nx - 2, nx - 1]) s.rainField[s.idx
 s.setDepth((x, y, zz) => V.z0 + V.S * x + yn - zz);
 s.setVelocity((x, y) => { const j = Math.min(ny - 1, Math.floor(y / dx)), h = yn - bedAt(yOf(j), geo); return [h > 0 ? -qy[j] / h : 0, 0]; });
 s.vol.initial = s.volume();
-const xs = [250, 500, 1000, 2000, 3000], chJ = [...Array(ny).keys()].filter(j => Math.abs(yOf(j)) <= V.b / 2);
+const xs = C.bridge ? [500, 1500, 2000, 3000, 4000] : [250, 500, 1000, 2000, 3000], chJ = [...Array(ny).keys()].filter(j => Math.abs(yOf(j)) <= V.b / 2);
 const read = () => xs.map(x => { const i = Math.round(x / dx - 0.5); return chJ.reduce((a, j) => { const c = s.idx(i, j); return a + s.h[c] + s.z[c] - (V.z0 + V.S * xOf(i)); }, 0) / chJ.length; });
 const T = hours * 3600, avgFrom = T - 1800, acc = xs.map(() => 0); let nAcc = 0; const trace = [];
 const t0 = Date.now();

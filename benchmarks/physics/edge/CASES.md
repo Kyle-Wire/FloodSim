@@ -43,3 +43,15 @@ All four are the size of the wall check's misses (0.4 to 1.3 m).
 
 **What a failure would mean.** If B1, B2, B4 or B5 miss by more than 0.05 m, the 2D solver does not carry a held edge
 up a river the way 1D hydraulics says. That would be a solver finding, and it comes before anything else.
+
+## B6, added 1 Dec 2026 before it ran: something downstream holding the river up
+
+B6 is B1 with a road embankment across the floodplain 1 km above the edge. It is 20 m thick and 10 m high, and leaves
+only the channel and 40 m of floodplain each side open (|y| ≤ 60 m, 120 m of the valley's 660). The edge is held at
+normal depth.
+- **Expected (sign only; no closed form is claimed):** the town reach above the embankment (1.5 to 4 km) stands above
+  normal depth, with the rise falling off upstream like B2's backwater. Below the embankment (500 m), the water is at
+  about normal depth.
+- **Why it matters:** round 2's rule E started from normal depth below each box and came out low at every gauge. If
+  B6's rise is tenths of a metre, an unmodelled control below a town is enough to explain that sign.
+- Reported, not pass/fail.
