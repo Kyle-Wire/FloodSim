@@ -26,7 +26,26 @@ Books: inflow, outflow and storage agree to under 0.001 % in every case.
 - So round 4's direction holds: a measured downstream level, NLCD roughness and a bankfull channel (CHI
   `FLOOD-WALLS-4-PLAN.md` A1, A2).
 
+## B6: an embankment 1 km below the town
+
+*Case written in `CASES.md` (6afe950) before it ran. Reported, sign only.* A road embankment across the floodplain
+1 km above the held edge leaves 120 m of the 660 m valley open. The edge is held at normal depth (4.335 m).
+
+| Distance above the edge | 500 m (below it) | 1,500 m | 2,000 m | 3,000 m | 4,000 m |
+|---|---|---|---|---|---|
+| Water above the bed line | 4.327 | 4.653 | 4.555 | 4.429 | 4.372 |
+| Rise over normal depth | −0.01 | **+0.32** | +0.22 | +0.09 | +0.04 |
+
+As expected in sign: the reach above the embankment stands up to 0.32 m above normal depth and the rise fades
+upstream like B2's backwater; below it the river is at normal depth. Books close to under 0.001 %.
+
+**What it says.** One unmodelled structure below a town raises the town's water by about a third of a metre. A
+normal-depth edge cannot see it and comes out low, which is the sign of every round 2 gauge miss. Together with
+bank roughness (+0.43 m) and the hidden channel (+0.34 m) it can account for round 2's −0.49 and −1.30 m misses,
+and it is why round 4 starts from a measured level below the town rather than from normal depth.
+
 **Next sandbox cases (not run):**
-- B6: a bridge or constriction below the box, to check whether a normal-depth edge comes out low, as round 2 did;
-- B7: a reach carried 0.5, 1 and 2 L below the box with a wrong far-end level, to check the outlet test in E4;
-- B8: the bankfull carve of `walls_e4.mjs` on a hidden channel, to check whether it gives back B1's level.
+- B7: a reach carried 0.5, 1 and 2 L below the box with a wrong far-end level, to check the outlet test in E4
+  (1D already answers it: 0.36 m of a 1 m error is left at 2 km, 0.03 m at 5 km);
+- B8 (the bankfull carve on a hidden channel) ran as part of CHI `walls_e4.mjs --selftest` and is recorded in CHI
+  `FLOOD-WALLS-4-PLAN.md` A3.

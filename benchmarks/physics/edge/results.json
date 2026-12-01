@@ -170,6 +170,38 @@
    "pass": true,
    "books_error_frac": 6.575309843928712e-14,
    "wall_min": 13.9
+  },
+  "B6": {
+   "xs": [
+    500,
+    1500,
+    2000,
+    3000,
+    4000
+   ],
+   "model": [
+    4.327,
+    4.653,
+    4.555,
+    4.429,
+    4.372
+   ],
+   "normal_depth": 4.335,
+   "rise_over_normal": [
+    -0.008,
+    0.318,
+    0.22,
+    0.094,
+    0.037
+   ],
+   "embankment": {
+    "x": 1000,
+    "open": 60
+   },
+   "pass": null,
+   "note": "reported, sign only",
+   "books_error_frac": -4.0853154604081633e-14,
+   "wall_min": 18.8
   }
  },
  "hand": {
