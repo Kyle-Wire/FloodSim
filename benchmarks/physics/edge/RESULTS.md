@@ -49,3 +49,31 @@ and it is why round 4 starts from a measured level below the town rather than fr
   (1D already answers it: 0.36 m of a 1 m error is left at 2 km, 0.03 m at 5 km);
 - B8 (the bankfull carve on a hidden channel) ran as part of CHI `walls_e4.mjs --selftest` and is recorded in CHI
   `FLOOD-WALLS-4-PLAN.md` A3.
+
+## B9 and B10: the river's own shape (1 Dec 2026)
+
+*Cases written in `CASES.md` (0302d3b) before they ran. CPU solver, 10 m cells, 4 h.*
+
+![B9 and B10](edge-sandbox-b9-b10.png)
+
+| Case | Result | Pass |
+|---|---|---|
+| B9 second valley beyond a ridge, 2D | 4.333 to 4.338 m against the hand answer of 4.335 m; the second valley stays dry | yes (0.003 m) |
+| B9, 1D as E4 built it (every panel below the water counts) | 4.115 m at 500 m, falling to 3.274 m at 3 km (heading for 3.09 m) | reproduces E4's low misses |
+| B9, 1D with only connected water (`sectionHydraulics(..., { connected: true })`) | 4.349 to 4.395 m | matches 2D within 0.06 m |
+| B10 rapids; edge 1 m high (a) against at normal (b), above the rapids | a − b = 0.000 m at 1.6, 2.1 and 3.1 km | yes |
+| B10 against the critical-control hand answer | +0.015 to +0.027 m | yes (within 0.10 m) |
+
+Books close to under 0.001 % in every run.
+
+**What it says.**
+- **The 2D solver is right in both cases.** It keeps a dry valley dry behind a ridge. It also holds a critical control
+  at rapids: a downstream level does not leak past it.
+- **The 1D reach tool was wrong.** `sectionHydraulics` counted low ground beyond a ridge as flowing water. On B9 that
+  put the river 1.06 m low after 3 km, which is the size and sign of E4's misses (CHI `FLOOD-WALLS-4-RESULTS.md`).
+  Counting only water connected to the channel fixes it. HEC-RAS does the same thing with ineffective flow areas.
+- **Rock River's low marks** (0.3 to 0.9 m low above the town's rapids) are not a solver leak past the rapids, since
+  B10 passes. What remains is the ground model: the rapids' height and the channel as the lidar sees them, and bridges.
+  This is the next lead.
+
+`connected` is off by default, so every existing FloodSim result is unchanged. CHI's reach tools turn it on.

@@ -20,34 +20,42 @@ const CASES = {
   B4: { nFp: 0.12, edge: 'held', above: 0 },
   B5: { nFp: 0.06, edge: 'held', above: 0, fill: 2 },
   B6: { nFp: 0.06, edge: 'held', above: 0, bridge: { x: 1000, open: 60 } },   // a road embankment across the floodplain
+  B9: { nFp: 0.06, edge: 'held', above: 0, ridge: true },                         // a second valley beyond a ridge (dry)
+  B10a: { nFp: 0.06, edge: 'held', above: 1.0, ramp: { x0: 1000, x1: 1100, h: 3 } }, // rapids; edge 1 m high
+  B10b: { nFp: 0.06, edge: 'held', above: 0, ramp: { x0: 1000, x1: 1100, h: 3 } },   // rapids; edge at normal
 };
+// B9's cross-valley ground (above the bed line): the B1 valley to 330 m, a ridge 8 m high to 400 m, a second valley
+// floor 2 m high to 900 m, a 10 m wall to 920 m. Only |y| <= 330 m gets the held edge, the inflow and the start water.
+const bed9 = (y) => { const a = Math.abs(y); return a <= 330 ? bedAt(y) : a <= 400 ? 8 : a <= 900 ? 2 : 10; };
 const id = argv[0], C = CASES[id]; if (!C) throw new Error(`case ${id}?`);
-const dx = Number(opt('dx', 10)), hours = Number(opt('hours', 4)), W = V.b + 2 * V.fp;
+const dx = Number(opt('dx', 10)), hours = Number(opt('hours', 4)), W = C.ridge ? 1840 : V.b + 2 * V.fp, CONN = C.ridge ? 330 : W / 2;
+const rampAt = (x) => (C.ramp ? C.ramp.h * Math.min(1, Math.max(0, (x - C.ramp.x0) / (C.ramp.x1 - C.ramp.x0))) : 0);
+const bedY = (y, g) => (C.ridge ? bed9(y) : bedAt(y, g));
 const nx = Math.round(V.Lx / dx), ny = Math.round(W / dx);
 const yOf = (j) => -W / 2 + (j + 0.5) * dx, xOf = (i) => (i + 0.5) * dx;
 const geo = { fill: C.fill ?? 0 };
 const z = new Float64Array(nx * ny), n = new Float64Array(nx * ny);
 for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
   const k = j * nx + i, y = yOf(j);
-  z[k] = V.z0 + V.S * xOf(i) + bedAt(y, geo); n[k] = Math.abs(y) <= V.b / 2 ? V.nCh : C.nFp;
+  z[k] = V.z0 + V.S * xOf(i) + rampAt(xOf(i)) + bedY(y, geo); n[k] = Math.abs(y) <= V.b / 2 ? V.nCh : C.nFp;
   if (C.bridge && Math.abs(xOf(i) - C.bridge.x) < dx && Math.abs(y) > C.bridge.open) z[k] += 10;   // 20 m embankment, opening |y| <= open
 }
 const yn = normalDepth(section({ nFp: C.nFp, fill: geo.fill }));
-const stageCells = C.edge === 'held' ? Array.from({ length: ny }, (_, j) => j * nx) : [];
+const stageCells = C.edge === 'held' ? Array.from({ length: ny }, (_, j) => j).filter(j => Math.abs(yOf(j)) <= CONN).map(j => j * nx) : [];
 const s = new CPUSolver({ nx, ny, dx, z, manning: n, bc: { west: C.edge === 'free' ? 'outflow' : 'wall', east: 'wall', south: 'wall', north: 'wall' }, stageCells });
 // the edge's level: the bed line at the edge's cell centre plus normal depth plus `above`
 if (C.edge === 'held') s.setStage(V.z0 + V.S * xOf(0) + yn + C.above);
 // inflow: a source on the last two columns, by uniform-flow discharge per metre at normal depth
-const qy = Array.from({ length: ny }, (_, j) => { const h = yn - bedAt(yOf(j), geo); return h > 0 ? h ** (5 / 3) * Math.sqrt(V.S) / n[j * nx] : 0; });
+const qy = Array.from({ length: ny }, (_, j) => { const h = Math.abs(yOf(j)) <= CONN ? yn - bedAt(yOf(j), geo) : 0; return h > 0 ? h ** (5 / 3) * Math.sqrt(V.S) / n[j * nx] : 0; });
 const qsum = qy.reduce((a, b) => a + b, 0) * dx;
 s.rainRate = 1; s.rainField = new Float64Array(s.NX * s.NY);
 for (let j = 0; j < ny; j++) for (const i of [nx - 2, nx - 1]) s.rainField[s.idx(i, j)] = (V.Q * qy[j] / qsum) / (2 * dx);
 // start at normal depth, moving downstream at the uniform-flow speed
-s.setDepth((x, y, zz) => V.z0 + V.S * x + yn - zz);
-s.setVelocity((x, y) => { const j = Math.min(ny - 1, Math.floor(y / dx)), h = yn - bedAt(yOf(j), geo); return [h > 0 ? -qy[j] / h : 0, 0]; });
+s.setDepth((x, y, zz) => (Math.abs(y - W / 2) <= CONN ? V.z0 + V.S * x + rampAt(x) + yn - zz : 0));
+s.setVelocity((x, y) => { const j = Math.min(ny - 1, Math.floor(y / dx)), h = Math.abs(yOf(j)) <= CONN ? yn - bedAt(yOf(j), geo) : 0; return [h > 0 ? -qy[j] / h : 0, 0]; });
 s.vol.initial = s.volume();
-const xs = C.bridge ? [500, 1500, 2000, 3000, 4000] : [250, 500, 1000, 2000, 3000], chJ = [...Array(ny).keys()].filter(j => Math.abs(yOf(j)) <= V.b / 2);
-const read = () => xs.map(x => { const i = Math.round(x / dx - 0.5); return chJ.reduce((a, j) => { const c = s.idx(i, j); return a + s.h[c] + s.z[c] - (V.z0 + V.S * xOf(i)); }, 0) / chJ.length; });
+const xs = C.ramp ? [500, 900, 1600, 2100, 3100, 4000] : C.bridge ? [500, 1500, 2000, 3000, 4000] : [250, 500, 1000, 2000, 3000], chJ = [...Array(ny).keys()].filter(j => Math.abs(yOf(j)) <= V.b / 2);
+const read = () => xs.map(x => { const i = Math.round(x / dx - 0.5); return chJ.reduce((a, j) => { const c = s.idx(i, j); return a + s.h[c] + s.z[c] - (V.z0 + V.S * xOf(i) + rampAt(xOf(i))); }, 0) / chJ.length; });
 const T = hours * 3600, avgFrom = T - 1800, acc = xs.map(() => 0); let nAcc = 0; const trace = [];
 const t0 = Date.now();
 for (let t = 0; t < T;) {

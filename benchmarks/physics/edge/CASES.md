@@ -55,3 +55,44 @@ normal depth.
 - **Why it matters:** round 2's rule E started from normal depth below each box and came out low at every gauge. If
   B6's rise is tenths of a metre, an unmodelled control below a town is enough to explain that sign.
 - Reported, not pass/fail.
+
+## B9 and B10, added 1 Dec 2026 before they ran: the river's own shape
+
+*Why.* CHI's E4 failed (rule M median miss 1.43 m on 39 gauge pairs; `FLOOD-WALLS-4-RESULTS.md`), and Rock River came
+out 0.3 to 0.9 m low through its rapids. Two leads to isolate. First, in 26 of 28 pairs the 1D tool widened its
+sections to 9.6 km. FloodSim's `sectionHydraulics` (`src/outlet.js`) counts every panel below the water surface as
+flowing, including low ground beyond a ridge. HEC-RAS practice marks such water as ineffective: it is stored but not
+conveyed. Second, steep steps (rapids) put a critical control between a gauge and a town.
+
+**B9: a neighbouring valley beyond a ridge.** The B1 valley (edge held at normal depth), widened to 920 m each side:
+- the floodplain to 330 m, as before;
+- a ridge 8 m above the bed line from 330 to 400 m;
+- a second valley floor 2 m above the bed line from 400 to 900 m, which gets no water;
+- a 10 m wall at the sides.
+
+The held edge and the inflow cover only |y| ≤ 330 m.
+
+- **2D (expected):** the ridge stands 3.7 m above the water, so the second valley stays dry and the river sits at B1's
+  normal depth, 4.335 m, within 0.05 m.
+- **1D, as E4 built it** (every panel below the water counted): normal depth over the whole 1,840 m section is
+  **3.092 m**, which is 1.24 m low. That is the size of E4's misses.
+- **1D with only the wet area connected to the channel counted:** 4.335 m.
+- **Pass:** the 2D answer matches the connected 1D answer within 0.05 m. The fix then goes into the 1D tool, never
+  into the 2D solver.
+
+**B10: rapids between the edge and the town.** The B1 valley with a 100 m ramp at x = 1,000 to 1,100 m that raises the
+bed 3 m (1 in 33). Upstream of it the valley is as before, 3 m higher. Two runs:
+- B10a: edge held 1 m above normal;
+- B10b: edge held at normal.
+
+- **Expected:** at the crest the flow passes critical depth (3.40 m above the raised bed). Upstream, the water follows
+  the M2 drawdown from critical depth, which is B3's hand answer measured from the crest: 4.034 m at 500 m, 4.174 m at
+  1 km and 4.279 m at 2 km above the crest (bed line raised 3 m).
+- **Downstream level:** the edge cannot reach past the crest. B10a and B10b should agree upstream of the crest within
+  0.02 m.
+- **Pass:**
+  - B10a matches B10b within 0.05 m at x = 1,600, 2,100 and 3,100 m;
+  - both lie within 0.10 m of the M2 hand answer. FloodSim's free edge sat 0.06 m above a critical control in B3, so
+    a similar small offset is allowed and reported.
+- **If B10a stands above B10b upstream:** the 2D solver lets a downstream level leak past a critical control. That is
+  a solver finding, and it could explain part of Rock River.

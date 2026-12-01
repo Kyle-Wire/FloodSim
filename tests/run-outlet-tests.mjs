@@ -158,6 +158,11 @@ function channel(nx, edge, T = 4000) {
   check('cut sections: one per 250 m, the water 40 m wide, carved 3 m at the centre', cs.length === 5 && Math.abs(mid.width - 40) < 2.1 && Math.abs(centre - 2) < 1e-6, `${cs.length} sections, ${mid.width} m, centre ${centre}`);
   const h = sectionHydraulics(mid, 5);
   check('cut sections: the carved area is the parabola\'s, 2/3 · 40 · 3', Math.abs(h.A - 80) / 80 < 0.03 && Math.abs(h.T - 40) < 2.1, `${h.A.toFixed(1)} m², top ${h.T.toFixed(1)} m`);
+  // a second valley beyond a dry ridge: counted by default, left out when only connected water conveys (edge sandbox B9)
+  const rid = { x: 0, s: [-60, -50, -10, 10, 50, 60, 100, 110], z: [10, 6, 0, 0, 6, 10, 1, 10], n: [0.06, 0.06, 0.035, 0.035, 0.06, 0.06, 0.06, 0.06] };
+  const all = sectionHydraulics(rid, 3), con = sectionHydraulics(rid, 3, { connected: true }), alone = sectionHydraulics({ ...rid, s: rid.s.slice(0, 6), z: rid.z.slice(0, 6), n: rid.n.slice(0, 6) }, 3);
+  check('connected water only: the pond beyond the ridge conveys nothing', con.A > 0 && Math.abs(con.A - alone.A) < 1e-9 && Math.abs(con.K - alone.K) < 1e-9 && all.A > con.A + 5, `all ${all.A.toFixed(1)} m², connected ${con.A.toFixed(1)} m², river alone ${alone.A.toFixed(1)} m²`);
+  check('connected is off unless asked (existing results unchanged)', sectionHydraulics(rid, 3).A === all.A && sectionHydraulics({ ...rid, connected: true }, 3).A === con.A);
   const p = pathToEdge([[0, 0], [100, 0], [300, 0]], (x) => x >= 150);
   check('the path stops where it enters the model', Math.abs(p.length - 150) < 1e-6 && p.line.length === 3);
 }
