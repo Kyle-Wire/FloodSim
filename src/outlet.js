@@ -131,9 +131,15 @@ export function pathToEdge(line, inside) {
 }
 
 /** Conveyance K, flow area A and top width T of a section { s: stations (m), z, n } at water surface ws (trapezoid panels). */
-export function sectionHydraulics(sec, ws) {
-  let K = 0, A = 0, T = 0;
-  for (let i = 1; i < sec.s.length; i++) {
+export function sectionHydraulics(sec, ws, { connected = sec.connected ?? false } = {}) {
+  let K = 0, A = 0, T = 0, lo = 1, hi = sec.s.length - 1;
+  if (connected) { // only water joined to the channel conveys: low ground beyond a dry ridge is ineffective (HEC-RAS practice)
+    const c = channelIndex(sec); let a = c, b = c;
+    while (a > 0 && sec.z[a - 1] < ws) a--;
+    while (b < sec.z.length - 1 && sec.z[b + 1] < ws) b++;
+    lo = Math.max(1, a); hi = Math.min(sec.s.length - 1, b + 1);
+  }
+  for (let i = lo; i <= hi; i++) {
     const b = sec.s[i] - sec.s[i - 1], d0 = ws - sec.z[i - 1], d1 = ws - sec.z[i];
     if (!(b > 0) || (d0 <= 0 && d1 <= 0)) continue;
     // the wet part of the panel and its mean depth
@@ -141,6 +147,15 @@ export function sectionHydraulics(sec, ws) {
     A += wet * dm; T += wet; K += wet * dm ** (5 / 3) / ((sec.n[i - 1] + sec.n[i]) / 2);
   }
   return { K, A, T };
+}
+
+/** The channel's station: the lowest point among the channel-n points (the lidar water band), else nearest the centre. */
+export function channelIndex(sec) {
+  if (Number.isInteger(sec.c)) return sec.c;
+  const nmin = Math.min(...sec.n); let c = -1;
+  for (let j = 0; j < sec.z.length; j++) if (sec.n[j] === nmin && (c < 0 || sec.z[j] < sec.z[c])) c = j;
+  if (c < 0 || sec.n.every(v => v === nmin)) { c = sec.s.reduce((b, v, j) => (Math.abs(v) < Math.abs(sec.s[b]) ? j : b), 0); }
+  return c;
 }
 
 /**

@@ -1424,6 +1424,11 @@ sections every 200 m from the 3 m DEM with a channel carved under the water the 
 contraction / expansion losses. It needs the channel's depth (*Channel depth*, else the bathymetry's): at Manayunk the
 edge level moves 0.4 m per metre of it, so prismatic stays the default where the channel is not surveyed
 (`node tools/outlet-reach.mjs` prints both for a gauge and a box).
+A section counts every panel below the water surface as flowing unless it carries `connected: true`
+(`sectionHydraulics(sec, ws, { connected: true })`). Then only water joined to the channel conveys, and low ground beyond
+a dry ridge is left out, as HEC-RAS does with ineffective flow areas. The edge sandbox's B9 shows why this matters:
+sections widened into a second valley put the 1D river 1.06 m low after 3 km
+(`benchmarks/physics/edge/RESULTS.md`). The default stays off, so existing results do not change.
 Where a river enters across the edge, the edge is closed across it, the channel plus 10 m each side. The channel is
 the run of edge cells within 1.5 m of the lowest lidar water surface near the entry. The flow goes in over that width,
 two rows inside. Before this, the flow went into the 12 lowest cells at the entry point. There it mounded up and poured
