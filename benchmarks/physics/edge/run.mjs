@@ -1,0 +1,64 @@
+// Edge sandbox: the 2D CPU solver (src/solver-cpu.js) on the valley of ref.mjs, one case per process.
+//   node benchmarks/physics/edge/run.mjs <B1|B2|B3|B4|B5> [--hours 4] [--dx 10]   → edge/raw/<case>.json
+// The river comes in at the upstream (east) end as a source over the last two columns, shared across the valley in
+// proportion to the uniform-flow discharge per metre; the downstream (west) edge is held at a level (B1, B2, B4, B5)
+// or left free (B3, FloodSim's outflow edge); the sides are walls. The water starts at normal depth and runs `hours`.
+// Measured: the water surface above the bed line at the channel's centre cells, averaged over the last 30 minutes, at
+// fixed distances from the downstream edge, and the books (inflow, outflow, storage).
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { CPUSolver } from '../../../src/solver-cpu.js';
+import { V, bedAt, section, normalDepth } from './ref.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : d; };
+const CASES = {
+  B1: { nFp: 0.06, edge: 'held', above: 0 },
+  B2: { nFp: 0.06, edge: 'held', above: 1.0 },
+  B3: { nFp: 0.06, edge: 'free' },
+  B4: { nFp: 0.12, edge: 'held', above: 0 },
+  B5: { nFp: 0.06, edge: 'held', above: 0, fill: 2 },
+};
+const id = argv[0], C = CASES[id]; if (!C) throw new Error(`case ${id}?`);
+const dx = Number(opt('dx', 10)), hours = Number(opt('hours', 4)), W = V.b + 2 * V.fp;
+const nx = Math.round(V.Lx / dx), ny = Math.round(W / dx);
+const yOf = (j) => -W / 2 + (j + 0.5) * dx, xOf = (i) => (i + 0.5) * dx;
+const geo = { fill: C.fill ?? 0 };
+const z = new Float64Array(nx * ny), n = new Float64Array(nx * ny);
+for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+  const k = j * nx + i, y = yOf(j);
+  z[k] = V.z0 + V.S * xOf(i) + bedAt(y, geo); n[k] = Math.abs(y) <= V.b / 2 ? V.nCh : C.nFp;
+}
+const yn = normalDepth(section({ nFp: C.nFp, fill: geo.fill }));
+const stageCells = C.edge === 'held' ? Array.from({ length: ny }, (_, j) => j * nx) : [];
+const s = new CPUSolver({ nx, ny, dx, z, manning: n, bc: { west: C.edge === 'free' ? 'outflow' : 'wall', east: 'wall', south: 'wall', north: 'wall' }, stageCells });
+// the edge's level: the bed line at the edge's cell centre plus normal depth plus `above`
+if (C.edge === 'held') s.setStage(V.z0 + V.S * xOf(0) + yn + C.above);
+// inflow: a source on the last two columns, by uniform-flow discharge per metre at normal depth
+const qy = Array.from({ length: ny }, (_, j) => { const h = yn - bedAt(yOf(j), geo); return h > 0 ? h ** (5 / 3) * Math.sqrt(V.S) / n[j * nx] : 0; });
+const qsum = qy.reduce((a, b) => a + b, 0) * dx;
+s.rainRate = 1; s.rainField = new Float64Array(s.NX * s.NY);
+for (let j = 0; j < ny; j++) for (const i of [nx - 2, nx - 1]) s.rainField[s.idx(i, j)] = (V.Q * qy[j] / qsum) / (2 * dx);
+// start at normal depth, moving downstream at the uniform-flow speed
+s.setDepth((x, y, zz) => V.z0 + V.S * x + yn - zz);
+s.setVelocity((x, y) => { const j = Math.min(ny - 1, Math.floor(y / dx)), h = yn - bedAt(yOf(j), geo); return [h > 0 ? -qy[j] / h : 0, 0]; });
+s.vol.initial = s.volume();
+const xs = [250, 500, 1000, 2000, 3000], chJ = [...Array(ny).keys()].filter(j => Math.abs(yOf(j)) <= V.b / 2);
+const read = () => xs.map(x => { const i = Math.round(x / dx - 0.5); return chJ.reduce((a, j) => { const c = s.idx(i, j); return a + s.h[c] + s.z[c] - (V.z0 + V.S * xOf(i)); }, 0) / chJ.length; });
+const T = hours * 3600, avgFrom = T - 1800, acc = xs.map(() => 0); let nAcc = 0; const trace = [];
+const t0 = Date.now();
+for (let t = 0; t < T;) {
+  const next = Math.min(T, t + 300); await Promise.resolve();
+  while (s.t < next - 1e-9) s.step(next - s.t);
+  t = s.t; const r = read(); trace.push([+(t / 3600).toFixed(3), ...r.map(v => +v.toFixed(4))]);
+  if (t > avgFrom) { r.forEach((v, q) => { acc[q] += v; }); nAcc++; }
+  if (Math.round(t) % 1800 === 0) process.stdout.write(`${id} ${(t / 3600).toFixed(2)} h  ${r.map(v => v.toFixed(3)).join(' ')}  (${((Date.now() - t0) / 60e3).toFixed(1)} min)\n`);
+}
+const ws = acc.map(v => +(v / nAcc).toFixed(3)), V2 = s.vol, vol = s.volume();
+const out = { case: id, ...C, dx, hours, nx, ny, normal_depth_1d: +yn.toFixed(3), held_level: C.edge === 'held' ? +(V.z0 + V.S * xOf(0) + yn + C.above).toFixed(3) : null,
+  xs, ws_above_bedline: ws, books: { inflow_m3: V2.rain, outflow_m3: V2.outflow, initial_m3: V2.initial, now_m3: vol, error_frac: (V2.initial + V2.rain - V2.outflow - vol) / Math.max(1, V2.rain) },
+  steps: s.steps, wall_min: +((Date.now() - t0) / 60e3).toFixed(1), trace };
+fs.mkdirSync(path.join(here, 'raw'), { recursive: true });
+fs.writeFileSync(path.join(here, 'raw', `${id}.json`), JSON.stringify(out, null, 1));
+console.log(`${id} done: ws ${ws.join(', ')} (1D normal ${yn.toFixed(3)}), books ${(out.books.error_frac * 100).toFixed(3)} %, ${out.wall_min} min`);
