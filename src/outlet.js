@@ -149,7 +149,8 @@ export function sectionHydraulics(sec, ws, { connected = sec.connected ?? false 
   return { K, A, T };
 }
 
-/** The channel's station: the lowest point among the channel-n points (the lidar water band), else nearest the centre. */
+/** The channel's station: `sec.c` when the section carries it (cutSections sets it from the ground), else the lowest
+ *  point among the channel-n points (the lidar water band), else nearest the centre. */
 export function channelIndex(sec) {
   if (Number.isInteger(sec.c)) return sec.c;
   const nmin = Math.min(...sec.n); let c = -1;
@@ -182,7 +183,9 @@ export function cutSections(line, sample, { spacing = 200, half = 300, step = 4,
     while (b < s.length - 1 && z[b + 1] <= ws + 0.15) b++;
     const nn = z.map(() => n.bank), W = s[b] - s[a];
     for (let j = a; j <= b; j++) { nn[j] = n.chan; if (W > 0) { const e = Math.min(s[j] - s[a], s[b] - s[j]) / (W / 2); z[j] = ws - dc * (1 - (1 - e) ** 2); } }
-    out.push({ x, s, z, n: nn, ws, width: W });
+    // c: the channel's index, found by geometry (the lowest ground near the line). Roughness edits made later (land-cover
+    // banks) must not move it: 2 Dec 2026, CHI E6 took a barren pixel 70 m up a valley side as the channel (sandbox B13)
+    out.push({ x, s, z, n: nn, ws, width: W, c: lo, band: [a, b] });
   }
   return out;
 }

@@ -1431,7 +1431,10 @@ sections widened into a second valley put the 1D river 1.06 m low after 3 km
 (`benchmarks/physics/edge/RESULTS.md`). The default stays off, so existing results do not change. With `connected`
 set, `stepUp` starts each section from the channel's own bed, not its lowest point, and never treats a dry level
 as subcritical. B11 shows why: a pit lower than the river beyond a ridge sent the step to its 1,000 m cap (2 Dec 2026,
-CHI E5).
+CHI E5). `cutSections` records the channel it found from the ground (`c`, the lowest point near
+the line, and `band`, the lidar water run around it), and `channelIndex` uses that, so later roughness edits (land-cover
+banks) cannot move the channel. B13 shows why: a barren pixel (n 0.030) far up a valley side became "the channel" in
+CHI's E6.
 Where a river enters across the edge, the edge is closed across it, the channel plus 10 m each side. The channel is
 the run of edge cells within 1.5 m of the lowest lidar water surface near the entry. The flow goes in over that width,
 two rows inside. Before this, the flow went into the 12 lowest cells at the entry point. There it mounded up and poured
