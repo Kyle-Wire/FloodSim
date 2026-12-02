@@ -98,3 +98,30 @@ The case is in `CASES.md` and was written before the fix. It runs as a check in 
   above.
 - **The cost:** this fault is why CHI's E5 (rule M′ on 40 gauge pairs) came out 35 to 1,940 m high on 29 of 34 pairs.
   B9 missed it because its dry valley stood above the river bed.
+
+## B12 (2 Dec 2026): water spilling over a ridge
+
+Case: `CASES.md`, written before it ran. Script: `node benchmarks/physics/edge/b12-1d.mjs` (FloodSim f7ad6fb).
+
+**Result: FAIL on rule 1, pass on rules 2 and 3.**
+- **No blow-up.** No level runs away; the largest step between flows 5 % apart is 0.15 m.
+- **Rule 1 fails.** Once the river reaches the ridge top (8 m, at about 4,050 m³/s), the edge's normal depth is pinned
+  at the crest for every larger flow up to 6,000 m³/s. Over that range, the level 3 km upstream wobbles between 7.87 and
+  8.07 m instead of rising.
+
+| Q (m³/s) | Edge (normal) | 3 km up |
+|---|---|---|
+| 3,859 | 7.889 | 7.889 |
+| 4,052 | 8.000 | 7.975 |
+| 4,690 | 8.000 | 7.941 |
+| 5,171 | 8.000 | 8.065 |
+| 5,986 | 8.000 | 7.869 |
+
+**Why.** With connected water, the side valley joins all at once at the crest, so conveyance jumps. A wide range of flows
+then has its only steady level at the crest. HEC-RAS's manual names the same kind of break in the energy curve, at
+levees and ineffective areas. Each section's step lands a little either side of the crest, and that is the wobble.
+
+**Size.** At most 0.16 m, and only for levels near a ridge top. It is a known limit of rule M′, not the E5 fault (B11).
+E6 runs as registered. If E6 fails near such levels, the next sandbox step is HEC-RAS's treatment: an
+ineffective area that stays ineffective until the water stands a set height above the ridge, and a search over several
+critical depths.

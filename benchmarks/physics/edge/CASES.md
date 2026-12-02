@@ -120,3 +120,26 @@ every bed).
   last section equals the level with the pit filled to 110 m, within 0.001 m.
 - **Pass:** all three agree with the filled run within 0.001 m. The default mode (every panel counts) is unchanged for
   every existing section.
+
+## B12, added 2 Dec 2026 before it ran: water spilling over a ridge (several critical depths)
+
+*Why (research).* The HEC-RAS Hydraulic Reference Manual (6.6, "Critical Depth Determination") says levees, ineffective
+flow areas and wide flat overbanks put breaks in the specific-energy curve, so a section can have several critical
+depths. A search that finds only one minimum "can lead to incorrect estimates". HEC-RAS therefore searches up to three
+minima and prefers one that does not sit at a levee or ineffective-flow break. FloodSim's `stepUp` finds critical depth
+by bisecting on `A³ ≥ Q²T/g`, which assumes a single crossing. Connected water makes exactly this kind of break: when
+the river overtops the ridge, the side valley joins at once.
+
+*The case.*
+- The B9 section, 1 in 2,000: a 40 m channel, banks to a ridge 8 m up at 330 to 400 m, then a side valley floor 2 m up,
+  out to 900 m.
+- 16 sections, 200 m apart, with connected water.
+- The edge is held at normal depth for each flow.
+- Flows from 100 to 6,000 m³/s, each 5 % above the last, carrying the level through the ridge top.
+
+- **Expected (fixed now):**
+  - the level at the last section rises with every step in flow;
+  - no step between flows 5 % apart moves it more than 0.5 m;
+  - no level is above the ridge plus 5 m before the valley is full.
+- **Pass:** all three hold. A failure means the critical-depth search needs HEC-RAS's several-minima treatment before
+  connected water goes back to real rivers.
