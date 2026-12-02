@@ -1428,7 +1428,10 @@ A section counts every panel below the water surface as flowing unless it carrie
 (`sectionHydraulics(sec, ws, { connected: true })`). Then only water joined to the channel conveys, and low ground beyond
 a dry ridge is left out, as HEC-RAS does with ineffective flow areas. The edge sandbox's B9 shows why this matters:
 sections widened into a second valley put the 1D river 1.06 m low after 3 km
-(`benchmarks/physics/edge/RESULTS.md`). The default stays off, so existing results do not change.
+(`benchmarks/physics/edge/RESULTS.md`). The default stays off, so existing results do not change. With `connected`
+set, `stepUp` starts each section from the channel's own bed, not its lowest point, and never treats a dry level
+as subcritical. B11 shows why: a pit lower than the river beyond a ridge sent the step to its 1,000 m cap (2 Dec 2026,
+CHI E5).
 Where a river enters across the edge, the edge is closed across it, the channel plus 10 m each side. The channel is
 the run of edge cells within 1.5 m of the lowest lidar water surface near the entry. The flow goes in over that width,
 two rows inside. Before this, the flow went into the 12 lowest cells at the entry point. There it mounded up and poured

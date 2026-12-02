@@ -195,10 +195,13 @@ export function cutSections(line, sample, { spacing = 200, half = 300, step = 4,
  */
 export function stepUp(sections, Q, wsDown, { cc = 0.1, ce = 0.3 } = {}) {
   const prof = [];
-  let ws = Math.max(wsDown, Math.min(...sections[0].z) + 0.01), crit = 0;
+  // the bed the water starts from: with connected water only, the channel's own bed, never a lower pit beyond a ridge
+  // (2 Dec 2026, CHI E5: a quarry or second valley below the river bed sent the step search to its 1,000 m cap)
+  const bedOf = (s) => ((s.connected ?? false) ? s.z[channelIndex(s)] : Math.min(...s.z));
+  let ws = Math.max(wsDown, bedOf(sections[0]) + 0.01), crit = 0;
   prof.push(ws);
   for (let i = 1; i < sections.length; i++) {
-    const s2 = sections[i], bed = Math.min(...s2.z);
+    const s2 = sections[i], bed = bedOf(s2);
     if (!(Q > 0)) { ws = Math.max(ws, bed + 0.01); prof.push(ws); continue; }
     const s1 = sections[i - 1], L = Math.max(0, s2.x - s1.x), h1 = sectionHydraulics(s1, ws), v1 = Q / Math.max(h1.A, 1e-6), e1 = ws + v1 * v1 / (2 * G);
     const F = (x) => {
@@ -207,7 +210,7 @@ export function stepUp(sections, Q, wsDown, { cc = 0.1, ce = 0.3 } = {}) {
       return x + v2 * v2 / (2 * G) - (e1 + L * sf + (dv > 0 ? cc : ce) * Math.abs(dv));
     };
     // critical depth (Froude 1: Q²T = gA³)
-    const sub = (x) => { const h = sectionHydraulics(s2, x); return h.A ** 3 >= Q * Q * h.T / G; };
+    const sub = (x) => { const h = sectionHydraulics(s2, x); return h.A > 0 && h.A ** 3 >= Q * Q * h.T / G; };   // dry is never subcritical
     let a = bed + 1e-3, b = bed + 1;
     while (!sub(b) && b - bed < 1e3) b = bed + 2 * (b - bed);
     for (let it = 0; it < 60; it++) { const m = (a + b) / 2; if (sub(m)) b = m; else a = m; }

@@ -77,3 +77,24 @@ Books close to under 0.001 % in every run.
   This is the next lead.
 
 `connected` is off by default, so every existing FloodSim result is unchanged. CHI's reach tools turn it on.
+
+## B11 (2 Dec 2026): a disconnected pit lower than the river bed
+
+The case is in `CASES.md` and was written before the fix. It runs as a check in `tests/run-outlet-tests.mjs`.
+
+| Pit level | Connected profile at the last section | Pit filled to 110 m |
+|---|---|---|
+| 110 m | 101.665 m | 101.665 m |
+| 99 m | 101.665 m | 101.665 m |
+| 90 m (below every bed) | **1,267.473 m before the fix**; 101.665 m after | 101.665 m |
+
+- **Pass**, after the fix.
+- **The fault:** `stepUp` took the section's lowest point as the bed. With connected water only, levels between a lower
+  pit and the river bed have no wet area, and the critical-depth test read that dry band as subcritical.
+- **The fix:**
+  - with `connected` set, the step starts from the channel's own bed (`channelIndex`);
+  - a dry level is never subcritical.
+- **Every-panel mode (the default) is unchanged:** its bed is still the lowest point, where water is always wet just
+  above.
+- **The cost:** this fault is why CHI's E5 (rule M′ on 40 gauge pairs) came out 35 to 1,940 m high on 29 of 34 pairs.
+  B9 missed it because its dry valley stood above the river bed.
