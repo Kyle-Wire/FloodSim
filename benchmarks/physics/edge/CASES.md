@@ -96,3 +96,27 @@ bed 3 m (1 in 33). Upstream of it the valley is as before, 3 m higher. Two runs:
     a similar small offset is allowed and reported.
 - **If B10a stands above B10b upstream:** the 2D solver lets a downstream level leak past a critical control. That is
   a solver finding, and it could explain part of Rock River.
+
+## B11, added 2 Dec 2026 before it ran: a disconnected pit lower than the river bed
+
+*Why.* CHI's E5 tested rule M′ (connected water only) on 40 fresh gauge pairs. 31 of the 34 scored pairs came out
+**995 to 1,937 m too high**. Those figures are not physical. In wide sections, the lowest ground is often not the
+river: it can be another valley, a quarry, a pit or a lidar hole. FloodSim's `stepUp` searched for critical depth
+starting from that lowest point. With connected water only, every level between that point and the river bed has no
+area and no top width. The test `A³ ≥ Q²T/g` then reads as true (0 ≥ 0), so critical depth was found in dry ground.
+The standard step then bisects from there and can settle on a level a hair above the river bed. The next section's
+velocity head becomes astronomically large, and the search runs to its 1,000 m cap. A quick check before any fix
+showed exactly this: a pit at 90 m beside a river bed at 98 m gave 1,267 m.
+
+*The case.* 16 sections 200 m apart, slope 1 in 2,000, Q = 200 m³/s. Each section has:
+- a 40 m channel (n 0.035);
+- banks rising 1 in 50 to a ridge 6 m up at 300 m (n 0.06);
+- beyond the ridge on one side, ground at a fixed level (the pit).
+
+The edge is held at 100.5 m. Three pit levels: 110 m (above everything), 99 m (above the first bed) and 90 m (below
+every bed).
+
+- **Expected (fixed now):** the connected-water profile does not depend on the pit. In all three cases the level at the
+  last section equals the level with the pit filled to 110 m, within 0.001 m.
+- **Pass:** all three agree with the filled run within 0.001 m. The default mode (every panel counts) is unchanged for
+  every existing section.
