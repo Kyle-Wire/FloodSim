@@ -163,6 +163,15 @@ function channel(nx, edge, T = 4000) {
   const all = sectionHydraulics(rid, 3), con = sectionHydraulics(rid, 3, { connected: true }), alone = sectionHydraulics({ ...rid, s: rid.s.slice(0, 6), z: rid.z.slice(0, 6), n: rid.n.slice(0, 6) }, 3);
   check('connected water only: the pond beyond the ridge conveys nothing', con.A > 0 && Math.abs(con.A - alone.A) < 1e-9 && Math.abs(con.K - alone.K) < 1e-9 && all.A > con.A + 5, `all ${all.A.toFixed(1)} m², connected ${con.A.toFixed(1)} m², river alone ${alone.A.toFixed(1)} m²`);
   check('connected is off unless asked (existing results unchanged)', sectionHydraulics(rid, 3).A === all.A && sectionHydraulics({ ...rid, connected: true }, 3).A === con.A);
+  // edge sandbox B13 (2 Dec 2026, CHI E6): a low-roughness patch far from the river must not become the channel
+  {
+    const bedB = (y) => { const a = Math.abs(y); return a <= 20 ? 0 : a <= 330 ? 3 + 0.001 * (a - 20) : a <= 400 ? 8 : a <= 900 ? 2 : 10; };
+    const secs = cutSections([[0, 0], [3000, 0]], (x, y) => 100 + x / 2000 + bedB(y), { spacing: 200, half: 919, step: 4, dc: 0, n: { chan: 0.035, bank: 0.06 } });
+    const patch = secs.map(q => ({ ...q, n: q.n.map((v, j) => (q.s[j] >= 600 && q.s[j] < 640 ? 0.030 : v)) }));
+    const top = (ss) => stepUp(ss.map(q => ({ ...q, connected: true })), 600, 104.335).ws - 101.5;
+    const a = top(secs), b = top(patch);
+    check('B13: a barren patch beyond the ridge does not become the channel', Math.abs(a - b) < 1e-3 && Math.abs(a - 4.356) < 0.01, `no patch ${a.toFixed(3)} m, patch ${b.toFixed(3)} m (B9 connected 4.356 m)`);
+  }
   // edge sandbox B11 (2 Dec 2026, CHI E5): a pit beyond the ridge lower than the river bed must not move the connected profile
   {
     const mk = (x, bed, pit) => { const s = [], z = [], n = []; for (let o = -600; o <= 300; o += 4) { const a = Math.abs(o); s.push(o); z.push(o < -320 ? pit : a <= 20 ? bed : bed + Math.min(6, (a - 20) / 50)); n.push(a <= 20 ? 0.035 : 0.06); } return { x, s, z, n }; };

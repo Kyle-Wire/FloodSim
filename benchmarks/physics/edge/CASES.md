@@ -143,3 +143,24 @@ the river overtops the ridge, the side valley joins at once.
   - no level is above the ridge plus 5 m before the valley is full.
 - **Pass:** all three hold. A failure means the critical-depth search needs HEC-RAS's several-minima treatment before
   connected water goes back to real rivers.
+
+## B13, added 2 Dec 2026 before it ran: a low-roughness patch far from the river
+
+*Why.* CHI's E6 ran rule M′ with the B11 fix on 40 new gauge pairs. With NLCD banks the median miss was 20.6 m, against
+1.04 m with plain 0.06 banks on the same sections.
+- Per-section dumps of 5 pairs (CHI `walls-4/e6-dump/`) show the cause: `channelIndex` took the lowest point among the
+  lowest-n points as the channel.
+- NLCD gives barren land 0.030 (below the channel's 0.035), and open water 0.035 (equal to it).
+- So one such pixel anywhere across a 9.6 km section became "the channel", sometimes 70 m up the valley side. The
+  connected step then put the river there.
+- Research: automated section tools locate the invert geometrically, as the lowest point of the section near the stream
+  line, and search outward from it for the banks (Petikas et al., Water 2020, 12, 3553). They do not locate it by
+  roughness.
+
+*The case.* The B9 valley, cut by `cutSections` (half 919 m, step 4 m). On the far side of the ridge, a 40 m patch of
+the dry valley floor gets n = 0.030 (a barren pixel run), as `nlcdBanks` would give it. This uses connected water at
+the B9 flow and edge.
+
+- **Expected (fixed now):** the level 3 km up is the same with and without the patch, within 0.001 m. Both equal the
+  B9 connected answer (4.356 m above the bed line).
+- **Pass:** both hold. Every-panel mode is unchanged.

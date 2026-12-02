@@ -125,3 +125,20 @@ levees and ineffective areas. Each section's step lands a little either side of 
 E6 runs as registered. If E6 fails near such levels, the next sandbox step is HEC-RAS's treatment: an
 ineffective area that stays ineffective until the water stands a set height above the ridge, and a search over several
 critical depths.
+
+## B13 (2 Dec 2026): a low-roughness patch far from the river
+
+Case: `CASES.md`, written before it ran. It runs as a check in `tests/run-outlet-tests.mjs` and in CHI's
+`walls_e4 --selftest`.
+
+| | Connected level 3 km up |
+|---|---|
+| B9 section, no patch | 4.356 m |
+| Barren patch (n 0.030) beyond the ridge, before the fix | **3.980 m** (the patch was taken as the channel) |
+| Same, after the fix | 4.356 m |
+
+**Pass**, after the fix.
+- **Fix:** `cutSections` stores the channel index it found from the ground (`c`) and the lidar water band (`band`).
+  `channelIndex` prefers `c`.
+- **Real-river size of the fault** (CHI E6, 39 gauge pairs): the median miss was 20.6 m with NLCD banks against 1.04 m
+  with plain banks on the same sections. One pixel 75 m up a valley side lifted a whole 90 km profile.
