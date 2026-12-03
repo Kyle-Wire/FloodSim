@@ -164,3 +164,34 @@ the B9 flow and edge.
 - **Expected (fixed now):** the level 3 km up is the same with and without the patch, within 0.001 m. Both equal the
   B9 connected answer (4.356 m above the bed line).
 - **Pass:** both hold. Every-panel mode is unchanged.
+
+## B14 and B15, added 3 Dec 2026 before they ran: the reach's ends and the carve's width
+
+*Why.* CHI's E7 (40 fresh gauge pairs, no tool faults) failed with a median miss of 0.76 m, scattered both ways.
+Per-section dumps of its 6 worst pairs (CHI `walls-4/e7-dump/`) show two tool effects.
+
+- **The top sections.** The reach line starts at the gauge's own point and joins the flowline at its nearest vertex.
+  Where a gauge sits off the NHDPlus line, that first leg runs across the valley. The last sections are then cut
+  along the river, not across it:
+  - NC 0214645075, last section: channel 304 m off, bed 192.1 m against 182.5 m one section down, miss +7.6 m;
+  - KS 06889000: channel points 0.7 to 1.2 km off over the top 1.6 km, miss +4.3 m.
+
+  CHI's `pathDown` already projects the lower gauge onto the line (`nearestAlong`); the upper gauge is not.
+- **The carve.** `bankfullCarve` digs `dc = 1.5·(A_bf − A_visible) / W` across the lidar water band W. A band only a
+  few points wide gives a slot 5 to 22 m deep (MS 02487500: 5 to 12 m along the whole reach, miss −1.6 m; KS: 22 m).
+  Research: hydraulic geometry gives bankfull depth as about A_bf / W_bf, and hydro-flattened lidar marks the water,
+  not the bank-to-bank channel. So the carved width should be at least the bankfull width.
+
+*B14, the case.* A straight channel, 40 m wide and 3 m deep, on a 1/2000 slope, with 0.06 banks. It is cut by
+`cutSections` (half 300 m, step 4 m) along a line that ends at a gauge point 300 m to one side of the channel. The line
+joins the channel at its nearest vertex, as `pathDown` builds it.
+- **Expected (fixed now):** with the gauge projected onto the channel line first, the last section's channel point is
+  within 8 m of the channel's centre. The level there is within 0.05 m of the same reach with the gauge on the line.
+- **Before the fix,** expected to fail: the last section is cut along the channel.
+
+*B15, the case.* The B8 section (40 m of flat lidar water hiding 2 m of a 3 m channel), but with the water band only
+8 m wide. A_bf = 120 m², W_bf = 40 m.
+- **Expected (fixed now):** with the carve spread over max(W, W_bf), dc ≤ 1.5·A_bf / W_bf = 4.5 m. The B8 check is
+  unchanged (its band is already 40 m).
+- **Before the fix,** dc = 1.5·(120 − A_visible) / 8, expected well over 4.5 m.
+- **Pass (both):** the stated bounds hold, and CHI's selftest checks 1 to 8 still pass.
