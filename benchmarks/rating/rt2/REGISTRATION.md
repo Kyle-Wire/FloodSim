@@ -181,3 +181,27 @@ The committed `sites.json` was therefore wrong by a service fault, not by any ru
    reserve, in draw order, replaces the earliest invalid site still unreplaced.
 
 `SHA256SUMS` is regenerated for this file only.
+
+### Note to Revision 2 (3 Dec 2026, 19:05 UTC, before any build; not a new rule)
+
+*Seen before writing:* the extension's log and `roster.json` (0c99352). No project built, no level read.
+
+The cap was reached short of 40. The pool ran out at 94 candidates: from `--want 100` on, `screen.mjs` returned the same
+94 rows (all 4146 sites after the metadata filters screened; 3622 of them out on two per state), with no service error.
+Every candidate has a rule result. 38 sites have a valid setup; 17 invalid sites were replaced; **07048600** (crosses
+back) and **05433000** (over 20 M cells) stay unreplaced. As registered in Revision 2, the run goes on with 38; the pass
+rule still needs at least 30 scored.
+
+The limit, over the 66 sites planned (the 40 sites and 26 reserves; 01116500, over the limit and crossing back, is
+counted with the cell limit):
+
+| | Sites | Share | Median drainage area | Median slope |
+|---|---|---|---|---|
+| Valid setup | 38 | 58 % | 126 mi² | 0.0022 |
+| Over 20 M cells at 1 m | 24 | 36 % | 182 mi² | 0.00056 |
+| Main stem crosses back | 4 | 6 % | 179 mi² | 0.0011 |
+
+The cell limit takes out the larger, flatter reaches; the verdict covers "reaches FloodSim can build within its 20 M
+cell limit".
+
+`SHA256SUMS` is regenerated for this file only.
