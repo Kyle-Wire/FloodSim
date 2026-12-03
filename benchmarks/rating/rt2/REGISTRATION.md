@@ -1,0 +1,114 @@
+# RT-2: FloodSim 2D at 40 USGS gauges, high flows (registered 3 Dec 2026, nothing drawn or run)
+
+**Question.** Built the way FloodSim builds every site, does the 2D model put the river where USGS measured it at high
+flow, at gauges across the country?
+
+**Why now.** CHI's flood wall check (round 4, `FLOOD-WALLS-4-RESULTS.md`) scored a 1D standard step between gauge
+pairs. Three rounds of fixes to that tool landed at a median miss of 0.76, 0.50 and 0.57 m (E7, E8, E9), flat across
+reach length and drop, which points at its inputs and not at one bug. Reports do not use that tool, though; they use
+FloodSim's 2D solver. On 3 Dec 2026 Kyle chose to test FloodSim 2D at gauges next (CHI thread, decision card "Test
+FloodSim 2D at gauges"). RT-1 (`../README.md`, `../REGISTRATION.md`) already does this at a handful of hand-picked
+reaches. RT-2 is RT-1's configuration A, run at many gauges drawn at random, with round 4's pass rule.
+
+## What is reused unchanged from RT-1
+
+- The reference: direct, paired, not-Poor field measurements (discharge and mean gage height) since 2010, observed
+  water surface = gage height + datum, NAVD88 only (`../README.md`, Reference data).
+- The reach builder's geometry: main stem from NLDI, 3DEP along it, the corridor, the inflow side, the downstream
+  length L_dn ≥ 5 × bankfull depth / slope and ≥ 2 km, the gauge and outlet sections (`../build.mjs` as of Revision 4).
+- Configuration A: hydro-flattened 3DEP, default land-cover roughness, no estimated bathymetry, no rain or infiltration.
+- The steady test mode (`src/steady.js`): fill at the top flow for two holds, then the steps from the top down, each
+  held 3 travel times at 1 m/s (at least 60 min).
+- The scorer (`../score.mjs`, Revision 4): the model level is the median of the wet cells within 50 m of the gauge; a
+  step is steady when every reading in its last 10 min lies within 1 mm (at least 5 readings) and the gauge section
+  passes the inflow within 1 %; a step whose level is above a higher flow's is not steady; setup invalid when the gauge
+  is dry at the top step, or the gauge section passes under half of it.
+- `../run-queue.mjs` runs the projects in a headed browser on the GPU.
+
+RT-1's files are not edited. RT-2's copies (`build.mjs`) say what differs.
+
+## What RT-2 changes
+
+| | RT-1 | RT-2 |
+|---|---|---|
+| Sites | 8 hand-picked in 8 regions | 40 drawn at random over the conterminous US (below) |
+| Steps | 7, over the whole measured range | 3, log-spaced from the lowest to the highest measured flow at or above Q2/2 |
+| Solver grid | 1 m | 2 m (`dxSel` 2; the app's 2 m option, depths downscaled to 1 m). Reason: 40 reaches in about a day on one GPU |
+| Configurations | A and B | A only (B is a later registration if A fails on the bed) |
+| Gate | per-site rows, \|bias\| ≤ 0.15 m | round 4's rule over the sites (Scoring) |
+
+## The draw (`rt2/screen.mjs`), fixed before it runs
+
+Seed **20261207**. Every reply is cached and the output written to `rt2/candidates.json` and committed before any
+reach is built.
+
+1. **Pool.** USGS stream sites (`site_type_code ST`) with a discharge record, from the Water Data API, over the
+   conterminous US in 2° tiles.
+2. **Metadata filters:** drainage area 5–400 mi² (RT-1 rule 2); vertical datum NAVD88; altitude accuracy ≤ 1.0 ft and
+   the altitude method not a map, DEM or reported value (CHI A9: codes M, N, R; a blank accuracy fails); not tidal.
+3. **Not spent:** none of the 475 gauges listed in any CHI round 4 draw or pair file (`rt2/exclude-round4.json`,
+   written from CHI `docs/validation/walls-4/` at 9ba7a6b), and none of RT-1's sites.
+4. **Order:** the pool is shuffled with the seed (mulberry32, Fisher–Yates over the site ids sorted as strings).
+5. **Screened in that order** (`../screen.mjs` `screenSite`, unchanged):
+   - at least 10 direct paired measurements since 2010;
+   - Q2 from at least 10 annual peaks since 1990;
+   - at least 3 direct measurements at or above Q2/2;
+   - **reference scatter ≤ 0.15 m** (`../score.mjs` `referenceScatter` on the direct measurements: each against a
+     line through its six nearest neighbours in Q). This is the screen RT-1 Revision 4 asked for after Plum Creek,
+     whose measured levels moved 0.5 m between years.
+   - at most 2 sites per state.
+   Screening stops at 70 that pass.
+6. **Structures** (`rt2/sites.mjs`, RT-1's `check-sites-r1.mjs` check copied, with fixed rules instead of a judgement):
+   - **excluded** if OSM has a dam, weir, lock gate or waterfall, or a waterway culvert, within 40 m of the main stem
+     from 1 km above the gauge to 5 km below it, or the NID has a dam within 150 m of it (RT-1 rule 5);
+   - a waterway joining within 1 km above the gauge moves the inflow edge to 50 m below the join, never closer than
+     100 m to the gauge (RT-1 rule 6 and its short-upstream decision); closer than 150 m excludes the site;
+   - bridges are kept.
+7. **Sites:** the first 40 in draw order that pass 6. The rest are reserves, in order.
+
+A reserve replaces a site only for **Invalid setup before any of its levels are read**: the build fails, the box
+holds more than 20 M 1 m cells (the app's limit), or the main stem crosses back over the inflow cut. A site that runs
+and scores Insufficient stays Insufficient. No site is added or dropped after a level is seen.
+
+## Scoring (round 4's pass rule, unchanged)
+
+For each site, e_i = model level − observed level for every direct measurement at Q ≥ Q2/2 (the RT-1 high-flow
+band), the model level interpolated on log Q between the steps (`../score.mjs`). **The site's error is the mean of
+its e_i**, raw (RT-1's netting of errors inside U_obs is reported beside it, not used).
+
+A site is **scored** when its setup is ok and all three steps are steady (Revision 4 rules). Otherwise it is
+Insufficient and is not scored.
+
+**Pass** (CHI `FLOOD-WALLS-4-PLAN.md`, the same rule as every round 4 test):
+- the median of |site error| ≤ 0.30 m;
+- the mean of the site errors within ±0.20 m;
+- at most 20 % of sites over 0.60 m;
+- at least 30 sites scored. Fewer than 30 is **no verdict**, not a pass.
+
+**Reported, used by no verdict:** RT-1's per-site rows (with U_obs); the reference scatter; measurements under the
+model's lowest gauge-cell ground (the missing bed); the gauge section and outlet flows; the bridge class; a tool
+fault flag for any site error over 50 m.
+
+## Expectation, written before the draw
+
+From what is known now (RT-1 Cibolo high row −0.05 m; CHI round 3 Rock River median 0.19 m, bias −0.28 m; edge
+sandbox B5: a hidden 2 m channel raises the level 0.34 m): median miss 0.25–0.45 m, mean error between −0.1 and
++0.3 m (hydro-flattened lidar has no bed, which reads high, most at the lower high flows). A pass is possible but not
+expected.
+
+**If it fails:** research, then the sandbox, then a new registration (Kyle's loop). Configuration B (estimated
+bathymetry) on the same 40 sites is the first candidate, because the missing bed is the input the evidence names
+first. Nothing here is re-tuned on these sites.
+
+## Run plan
+
+On THE-COW, after Kyle paused wind on 3 Dec 2026 (flood has the GPU). The draw and the structure check run first
+and are committed. Then `rt2/build.mjs` writes the projects, and `../run-queue.mjs` runs them one at a time, each
+on the SPARC Live page. Each run is scored by `../score.mjs` as it is filed; `rt2/verdict.mjs` pools the sites
+once every site has run.
+
+## Hashes
+
+`rt2/SHA256SUMS` covers this file, `screen.mjs`, `sites.mjs`, `build.mjs`, `verdict.mjs` and `exclude-round4.json` as
+committed with this registration (LF endings). Any change after this is a revision, recorded below with what had been
+seen when it was made.
