@@ -1,3 +1,4 @@
+// SUPERSEDED (3 Dec 2026) by crossings-floodsim.mjs / crossings-floodsim.json: the ±40 m window looks round road fills.
 // RT-2 road-crossing audit (track 4, diagnostic only, CPU): for each roster site, the OSM highway and railway ways that
 // cross the main stem inside the box; at each crossing the lowest 3DEP ground within 15 m along the channel, against the
 // lowest channel ground 50-150 m upstream and 50-150 m downstream. "Closed" if the crossing stands more than 1.0 m above
@@ -31,7 +32,7 @@ async function cachedJSON(key, url, init) {
 }
 
 // the main stem, as build.mjs mainStem (same NLDI calls and cache keys)
-async function mainStem(gauge, zone, upKm, downKm) {
+export async function mainStem(gauge, zone, upKm, downKm) {
   const pos = await cachedJSON(`nldi-pos ${gauge}`, `${NLDI}/comid/position?f=json&coords=POINT(${gauge[0]} ${gauge[1]})`);
   const comid = pos.features[0].properties.comid;
   const um = await cachedJSON(`nldi UM ${comid} ${upKm}`, `${NLDI}/comid/${comid}/navigation/UM/flowlines?distance=${upKm}&f=json`);
@@ -119,4 +120,4 @@ async function main() {
   if (!only) fs.writeFileSync(path.join(here, 'crossings.json'), JSON.stringify(res, null, 1));
   console.log(`${res.audited} of ${ids.length} sites audited; ${rows.length} crossings, ${rows.filter(r => r.closed).length} closed; sites with a closed crossing below the gauge: ${below.length}`);
 }
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

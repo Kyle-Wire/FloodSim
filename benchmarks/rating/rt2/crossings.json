@@ -1,4 +1,5 @@
 {
+ "superseded": "3 Dec 2026, 21:45 UTC: superseded by rt2/crossings-floodsim.json (FloodSim's own check, src/crossings.js closedCrossings on each project's conditioned terrain, the one the model acts on). This audit took the lowest ground within ±40 m of the NHD line and 15 m along it, which looks round road fills to bed ground beside them: it marked 0 of 157 crossings closed, while FloodSim's check on site 1 (10140700) found 2 closed. Kept as a record.",
  "made": "2026-12-03T21:23:14.274Z",
  "rule": "closed if the lowest ground within 15 m along the channel stands more than 1 m above the higher of the lowest channel ground 50-150 m upstream and downstream (lowest across ±40 m of the NHD line, 3DEP 1 m); diagnostic only",
  "sites": 38,

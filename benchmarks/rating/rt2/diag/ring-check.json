@@ -1,0 +1,312 @@
+{
+ "made": "2026-12-03T22:35:42.153Z",
+ "what": "self-crossings of each built project polygon (project.json poly), the corridor half-widths at the 1500 m cap, and the widening passes; setup data only, no run output",
+ "sitesWithSelfCrossing": 37,
+ "sitesWithOver10": 25,
+ "rows": [
+  {
+   "site": "10140700",
+   "ringSelfCrossings": 96,
+   "sectionsAtCap": 77,
+   "sections": 78,
+   "widened": 1031,
+   "maxHalfWidthM": 1534
+  },
+  {
+   "site": "04125460",
+   "ringSelfCrossings": 75,
+   "sectionsAtCap": 30,
+   "sections": 82,
+   "widened": 832,
+   "maxHalfWidthM": 1534
+  },
+  {
+   "site": "06836500",
+   "ringSelfCrossings": 159,
+   "sectionsAtCap": 80,
+   "sections": 112,
+   "widened": 277,
+   "maxHalfWidthM": 1534
+  },
+  {
+   "site": "13047600",
+   "ringSelfCrossings": 1,
+   "sectionsAtCap": 0,
+   "sections": 61,
+   "widened": 0,
+   "maxHalfWidthM": 94
+  },
+  {
+   "site": "0242354750",
+   "ringSelfCrossings": 65,
+   "sectionsAtCap": 10,
+   "sections": 69,
+   "widened": 535,
+   "maxHalfWidthM": 1522
+  },
+  {
+   "site": "06402430",
+   "ringSelfCrossings": 3,
+   "sectionsAtCap": 0,
+   "sections": 44,
+   "widened": 0,
+   "maxHalfWidthM": 88
+  },
+  {
+   "site": "09143000",
+   "ringSelfCrossings": 2,
+   "sectionsAtCap": 0,
+   "sections": 46,
+   "widened": 0,
+   "maxHalfWidthM": 124
+  },
+  {
+   "site": "03307000",
+   "ringSelfCrossings": 63,
+   "sectionsAtCap": 24,
+   "sections": 149,
+   "widened": 1336,
+   "maxHalfWidthM": 1534
+  },
+  {
+   "site": "05454000",
+   "ringSelfCrossings": 238,
+   "sectionsAtCap": 41,
+   "sections": 85,
+   "widened": 1249,
+   "maxHalfWidthM": 1534
+  },
+  {
+   "site": "01581920",
+   "ringSelfCrossings": 16,
+   "sectionsAtCap": 2,
+   "sections": 57,
+   "widened": 599,
+   "maxHalfWidthM": 1522
+  },
+  {
+   "site": "01115276",
+   "ringSelfCrossings": 35,
+   "sectionsAtCap": 7,
+   "sections": 61,
+   "widened": 658,
+   "maxHalfWidthM": 1522
+  },
+  {
+   "site": "01608000",
+   "ringSelfCrossings": 11,
+   "sectionsAtCap": 0,
+   "sections": 74,
+   "widened": 298,
+   "maxHalfWidthM": 1264
+  },
+  {
+   "site": "05063398",
+   "ringSelfCrossings": 99,
+   "sectionsAtCap": 13,
+   "sections": 70,
+   "widened": 897,
+   "maxHalfWidthM": 1522
+  },
+  {
+   "site": "03500000",
+   "ringSelfCrossings": 23,
+   "sectionsAtCap": 4,
+   "sections": 157,
+   "widened": 587,
+   "maxHalfWidthM": 1504
+  },
+  {
+   "site": "03202750",
+   "ringSelfCrossings": 2,
+   "sectionsAtCap": 8,
+   "sections": 61,
+   "widened": 95,
+   "maxHalfWidthM": 1534
+  },
+  {
+   "site": "06342260",
+   "ringSelfCrossings": 43,
+   "sectionsAtCap": 4,
+   "sections": 67,
+   "widened": 481,
+   "maxHalfWidthM": 1522
+  },
+  {
+   "site": "010965852",
+   "ringSelfCrossings": 25,
+   "sectionsAtCap": 1,
+   "sections": 61,
+   "widened": 376,
+   "maxHalfWidthM": 1510
+  },
+  {
+   "site": "01672500",
+   "ringSelfCrossings": 11,
+   "sectionsAtCap": 0,
+   "sections": 152,
+   "widened": 8,
+   "maxHalfWidthM": 328
+  },
+  {
+   "site": "01452000",
+   "ringSelfCrossings": 1,
+   "sectionsAtCap": 0,
+   "sections": 66,
+   "widened": 0,
+   "maxHalfWidthM": 250
+  },
+  {
+   "site": "11372000",
+   "ringSelfCrossings": 1,
+   "sectionsAtCap": 0,
+   "sections": 46,
+   "widened": 0,
+   "maxHalfWidthM": 88
+  },
+  {
+   "site": "04276842",
+   "ringSelfCrossings": 4,
+   "sectionsAtCap": 0,
+   "sections": 61,
+   "widened": 0,
+   "maxHalfWidthM": 208
+  },
+  {
+   "site": "10265150",
+   "ringSelfCrossings": 8,
+   "sectionsAtCap": 0,
+   "sections": 61,
+   "widened": 0,
+   "maxHalfWidthM": 430
+  },
+  {
+   "site": "06923250",
+   "ringSelfCrossings": 35,
+   "sectionsAtCap": 1,
+   "sections": 200,
+   "widened": 175,
+   "maxHalfWidthM": 1504
+  },
+  {
+   "site": "03565500",
+   "ringSelfCrossings": 55,
+   "sectionsAtCap": 6,
+   "sections": 88,
+   "widened": 986,
+   "maxHalfWidthM": 1516
+  },
+  {
+   "site": "03431060",
+   "ringSelfCrossings": 24,
+   "sectionsAtCap": 1,
+   "sections": 99,
+   "widened": 315,
+   "maxHalfWidthM": 1516
+  },
+  {
+   "site": "13147900",
+   "ringSelfCrossings": 8,
+   "sectionsAtCap": 0,
+   "sections": 61,
+   "widened": 6,
+   "maxHalfWidthM": 442
+  },
+  {
+   "site": "05382325",
+   "ringSelfCrossings": 336,
+   "sectionsAtCap": 36,
+   "sections": 131,
+   "widened": 442,
+   "maxHalfWidthM": 1534
+  },
+  {
+   "site": "06622700",
+   "ringSelfCrossings": 1,
+   "sectionsAtCap": 0,
+   "sections": 48,
+   "widened": 0,
+   "maxHalfWidthM": 60
+  },
+  {
+   "site": "07326000",
+   "ringSelfCrossings": 29,
+   "sectionsAtCap": 2,
+   "sections": 133,
+   "widened": 268,
+   "maxHalfWidthM": 1500
+  },
+  {
+   "site": "09258050",
+   "ringSelfCrossings": 106,
+   "sectionsAtCap": 12,
+   "sections": 66,
+   "widened": 862,
+   "maxHalfWidthM": 1516
+  },
+  {
+   "site": "14046890",
+   "ringSelfCrossings": 23,
+   "sectionsAtCap": 27,
+   "sections": 58,
+   "widened": 114,
+   "maxHalfWidthM": 1534
+  },
+  {
+   "site": "08053500",
+   "ringSelfCrossings": 441,
+   "sectionsAtCap": 81,
+   "sections": 124,
+   "widened": 2976,
+   "maxHalfWidthM": 1534
+  },
+  {
+   "site": "01632900",
+   "ringSelfCrossings": 72,
+   "sectionsAtCap": 37,
+   "sections": 114,
+   "widened": 793,
+   "maxHalfWidthM": 1534
+  },
+  {
+   "site": "01445500",
+   "ringSelfCrossings": 1,
+   "sectionsAtCap": 0,
+   "sections": 61,
+   "widened": 7,
+   "maxHalfWidthM": 250
+  },
+  {
+   "site": "08386505",
+   "ringSelfCrossings": 0,
+   "sectionsAtCap": 0,
+   "sections": 61,
+   "widened": 2,
+   "maxHalfWidthM": 94
+  },
+  {
+   "site": "01197500",
+   "ringSelfCrossings": 128,
+   "sectionsAtCap": 9,
+   "sections": 119,
+   "widened": 1093,
+   "maxHalfWidthM": 1534
+  },
+  {
+   "site": "08266820",
+   "ringSelfCrossings": 2,
+   "sectionsAtCap": 0,
+   "sections": 61,
+   "widened": 0,
+   "maxHalfWidthM": 136
+  },
+  {
+   "site": "01123000",
+   "ringSelfCrossings": 19,
+   "sectionsAtCap": 2,
+   "sections": 61,
+   "widened": 130,
+   "maxHalfWidthM": 1510
+  }
+ ]
+}
