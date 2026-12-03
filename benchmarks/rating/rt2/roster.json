@@ -1,0 +1,238 @@
+{
+ "made": "2026-12-03T19:00:51Z",
+ "rule": "REGISTRATION.md Revisions 2 and 3",
+ "want": 200,
+ "ids": [
+  "10140700",
+  "04125460",
+  "06836500",
+  "13047600",
+  "0242354750",
+  "06402430",
+  "09143000",
+  "03307000",
+  "05454000",
+  "01581920",
+  "01115276",
+  "01608000",
+  "05063398",
+  "03500000",
+  "03202750",
+  "06342260",
+  "010965852",
+  "01672500",
+  "01452000",
+  "11372000",
+  "04276842",
+  "10265150",
+  "06923250",
+  "03565500",
+  "03431060",
+  "13147900",
+  "05382325",
+  "06622700",
+  "07326000",
+  "09258050",
+  "14046890",
+  "08053500",
+  "01632900",
+  "01445500",
+  "08386505",
+  "01197500",
+  "08266820",
+  "01123000"
+ ],
+ "replaced": {
+  "02090380": "13047600",
+  "06917000": "0242354750",
+  "02306647": "05454000",
+  "03205470": "01115276",
+  "05590800": "01608000",
+  "01573000": "03202750",
+  "01116500": "010965852",
+  "03145173": "01672500",
+  "06909950": "06923250",
+  "03298200": "03565500",
+  "02198690": "03431060",
+  "02342500": "06622700",
+  "01465850": "07326000",
+  "06917240": "09258050",
+  "08025500": "14046890",
+  "03330500": "08386505",
+  "03378550": "08266820"
+ },
+ "invalid": {
+  "02090380": "build: over 20 M cells",
+  "06917000": "build: over 20 M cells",
+  "02306647": "build: over 20 M cells",
+  "03205470": "build: over 20 M cells",
+  "05590800": "build: over 20 M cells",
+  "01573000": "build: over 20 M cells",
+  "01116500": "build: over 20 M cells",
+  "03145173": "build: over 20 M cells",
+  "06909950": "build: over 20 M cells",
+  "03298200": "build: over 20 M cells",
+  "02198690": "build: crosses back",
+  "02342500": "build: over 20 M cells",
+  "01465850": "build: over 20 M cells",
+  "06917240": "build: over 20 M cells",
+  "08025500": "build: over 20 M cells",
+  "03330500": "build: over 20 M cells",
+  "03378550": "build: over 20 M cells",
+  "07048600": "build: crosses back",
+  "05433000": "build: over 20 M cells"
+ },
+ "unreplaced": [
+  "07048600",
+  "05433000"
+ ],
+ "reserves": [
+  {
+   "id": "13047600",
+   "valid": true,
+   "why": null,
+   "replaces": "02090380"
+  },
+  {
+   "id": "0242354750",
+   "valid": true,
+   "why": null,
+   "replaces": "06917000"
+  },
+  {
+   "id": "05454000",
+   "valid": true,
+   "why": null,
+   "replaces": "02306647"
+  },
+  {
+   "id": "01115276",
+   "valid": true,
+   "why": null,
+   "replaces": "03205470"
+  },
+  {
+   "id": "01608000",
+   "valid": true,
+   "why": null,
+   "replaces": "05590800"
+  },
+  {
+   "id": "03202750",
+   "valid": true,
+   "why": null,
+   "replaces": "01573000"
+  },
+  {
+   "id": "01031500",
+   "valid": false,
+   "why": "build: over 20 M cells"
+  },
+  {
+   "id": "010965852",
+   "valid": true,
+   "why": null,
+   "replaces": "01116500"
+  },
+  {
+   "id": "02215900",
+   "valid": false,
+   "why": "build: over 20 M cells"
+  },
+  {
+   "id": "01672500",
+   "valid": true,
+   "why": null,
+   "replaces": "03145173"
+  },
+  {
+   "id": "01155500",
+   "valid": false,
+   "why": "build: crosses back"
+  },
+  {
+   "id": "06923250",
+   "valid": true,
+   "why": null,
+   "replaces": "06909950"
+  },
+  {
+   "id": "03565500",
+   "valid": true,
+   "why": null,
+   "replaces": "03298200"
+  },
+  {
+   "id": "03431060",
+   "valid": true,
+   "why": null,
+   "replaces": "02198690"
+  },
+  {
+   "id": "06344600",
+   "valid": false,
+   "why": "build: over 20 M cells"
+  },
+  {
+   "id": "06622700",
+   "valid": true,
+   "why": null,
+   "replaces": "02342500"
+  },
+  {
+   "id": "07326000",
+   "valid": true,
+   "why": null,
+   "replaces": "01465850"
+  },
+  {
+   "id": "09258050",
+   "valid": true,
+   "why": null,
+   "replaces": "06917240"
+  },
+  {
+   "id": "02472500",
+   "valid": false,
+   "why": "build: over 20 M cells"
+  },
+  {
+   "id": "02479130",
+   "valid": false,
+   "why": "build: over 20 M cells"
+  },
+  {
+   "id": "07339500",
+   "valid": false,
+   "why": "build: over 20 M cells"
+  },
+  {
+   "id": "14046890",
+   "valid": true,
+   "why": null,
+   "replaces": "08025500"
+  },
+  {
+   "id": "08386505",
+   "valid": true,
+   "why": null,
+   "replaces": "03330500"
+  },
+  {
+   "id": "06800000",
+   "valid": false,
+   "why": "build: crosses back"
+  },
+  {
+   "id": "08266820",
+   "valid": true,
+   "why": null,
+   "replaces": "03378550"
+  },
+  {
+   "id": "07247015",
+   "valid": false,
+   "why": "build: over 20 M cells"
+  }
+ ]
+}

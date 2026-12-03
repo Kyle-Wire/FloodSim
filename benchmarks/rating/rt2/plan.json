@@ -1,0 +1,1256 @@
+[
+ {
+  "site": {
+   "id": "10140700",
+   "region": "Utah",
+   "up": 1000,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "OGDEN RIVER NR GIBSON AVENUE AT OGDEN, UT",
+  "boxCells": 12952125.96277916,
+  "upM": 1000,
+  "downM": 2891.9706162647135,
+  "slope": 0.002188822262978487,
+  "steps": [
+   [
+    45.873,
+    195
+   ],
+   [
+    25.612,
+    195
+   ],
+   [
+    14.3,
+    195
+   ]
+  ],
+  "totalH": 16.25,
+  "measurements": 133,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "04125460",
+   "region": "Michigan",
+   "up": 1000,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "PINE RIVER AT HIGH SCHOOL BRIDGE NR HOXEYVILLE, MI",
+  "boxCells": 8211326.549866198,
+  "upM": 1000,
+  "downM": 3097.010285906572,
+  "slope": 0.0019145798323247202,
+  "steps": [
+   [
+    65.412,
+    205
+   ],
+   [
+    32.521,
+    205
+   ],
+   [
+    16.169,
+    205
+   ]
+  ],
+  "totalH": 17.083333333333332,
+  "measurements": 113,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "06836500",
+   "region": "Nebraska",
+   "up": 1000,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "Driftwood Creek near McCook, Nebr.",
+  "boxCells": 18860613.598568555,
+  "upM": 1000,
+  "downM": 4567.006522199794,
+  "slope": 0.0014100715616531167,
+  "steps": [
+   [
+    73.624,
+    280
+   ],
+   [
+    11.212,
+    280
+   ],
+   [
+    1.708,
+    280
+   ]
+  ],
+  "totalH": 23.333333333333336,
+  "measurements": 121,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "13047600",
+   "region": "Idaho",
+   "up": 1000,
+   "curve": "USA",
+   "role": "reserve"
+  },
+  "name": "FALL RIVER NR ASHTON ID",
+  "boxCells": 3330171.197675773,
+  "upM": 1000,
+  "downM": 2000,
+  "slope": 0.0047536460097673885,
+  "steps": [
+   [
+    176.697,
+    150
+   ],
+   [
+    97.245,
+    150
+   ],
+   [
+    53.519,
+    150
+   ]
+  ],
+  "totalH": 12.5,
+  "measurements": 115,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "0242354750",
+   "region": "Alabama",
+   "up": 1000,
+   "curve": "USA",
+   "role": "reserve"
+  },
+  "name": "CAHABA VALLEY CREEK AT CROSS CR RD AT PELHAM, AL.",
+  "boxCells": 6895106.172703905,
+  "upM": 1000,
+  "downM": 2434.817786322522,
+  "slope": 0.0015052630416746062,
+  "steps": [
+   [
+    42.192,
+    175
+   ],
+   [
+    37.547,
+    175
+   ],
+   [
+    33.414,
+    175
+   ]
+  ],
+  "totalH": 14.583333333333332,
+  "measurements": 108,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "06402430",
+   "region": "South Dakota",
+   "up": 183,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "BEAVER CREEK NEAR PRINGLE, SD",
+  "boxCells": 1036485.7398371785,
+  "upM": 183,
+  "downM": 2000,
+  "slope": 0.01753904372875644,
+  "steps": [
+   [
+    1.396,
+    110
+   ],
+   [
+    0.518,
+    110
+   ],
+   [
+    0.193,
+    110
+   ]
+  ],
+  "totalH": 9.166666666666666,
+  "measurements": 73,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "09143000",
+   "region": "Colorado",
+   "up": 271,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "SURFACE CREEK NEAR CEDAREDGE, CO",
+  "boxCells": 2116813.5169072463,
+  "upM": 271,
+  "downM": 2000,
+  "slope": 0.06581851961732306,
+  "steps": [
+   [
+    8.099,
+    115
+   ],
+   [
+    5.045,
+    115
+   ],
+   [
+    3.143,
+    115
+   ]
+  ],
+  "totalH": 9.583333333333334,
+  "measurements": 83,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "03307000",
+   "region": "Kentucky",
+   "up": 1000,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "RUSSELL CREEK NEAR COLUMBIA, KY",
+  "boxCells": 8539961.009824298,
+  "upM": 1000,
+  "downM": 6424.168258793716,
+  "slope": 0.0008723735033981199,
+  "steps": [
+   [
+    199.067,
+    375
+   ],
+   [
+    166.704,
+    375
+   ],
+   [
+    139.602,
+    375
+   ]
+  ],
+  "totalH": 31.25,
+  "measurements": 82,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "05454000",
+   "region": "Iowa",
+   "up": 1000,
+   "curve": "USA",
+   "role": "reserve"
+  },
+  "name": "Rapid Creek near Iowa City, IA",
+  "boxCells": 8705625.772584647,
+  "upM": 1000,
+  "downM": 3224.5508704459417,
+  "slope": 0.0011337549335372911,
+  "steps": [
+   [
+    70.509,
+    215
+   ],
+   [
+    35.691,
+    215
+   ],
+   [
+    18.066,
+    215
+   ]
+  ],
+  "totalH": 17.916666666666668,
+  "measurements": 83,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "01581920",
+   "region": "Maryland",
+   "up": 142,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "GUNPOWDER FALLS NEAR PARKTON, MD",
+  "boxCells": 3157261.9521274776,
+  "upM": 142,
+  "downM": 2672.0034542078643,
+  "slope": 0.0017553483164483717,
+  "steps": [
+   [
+    128.558,
+    145
+   ],
+   [
+    49.017,
+    145
+   ],
+   [
+    18.689,
+    145
+   ]
+  ],
+  "totalH": 12.083333333333332,
+  "measurements": 99,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "01115276",
+   "region": "Rhode Island",
+   "up": 1000,
+   "curve": "USA",
+   "role": "reserve"
+  },
+  "name": "WESTCONNAUG STREAM AT PLAINFIELD PIKE, RI",
+  "boxCells": 7460158.782637272,
+  "upM": 1000,
+  "downM": 2000,
+  "slope": 0.004023655602817828,
+  "steps": [
+   [
+    1.809,
+    150
+   ],
+   [
+    1.339,
+    150
+   ],
+   [
+    0.991,
+    150
+   ]
+  ],
+  "totalH": 12.5,
+  "measurements": 73,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "01608000",
+   "region": "West Virginia",
+   "up": 1000,
+   "curve": "USA",
+   "role": "reserve"
+  },
+  "name": "S F SOUTH BRANCH POTOMAC RIVER NR MOOREFIELD, WV",
+  "boxCells": 8725467.924385441,
+  "upM": 1000,
+  "downM": 2677.9165459044702,
+  "slope": 0.002271121389497586,
+  "steps": [
+   [
+    135.921,
+    185
+   ],
+   [
+    110.283,
+    185
+   ],
+   [
+    89.481,
+    185
+   ]
+  ],
+  "totalH": 15.416666666666668,
+  "measurements": 109,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "05063398",
+   "region": "Minnesota",
+   "up": 783,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "S. BR. WILD RICE RIVER AT CO. RD. 27 NR FELTON, MN",
+  "boxCells": 7499920.171950892,
+  "upM": 783,
+  "downM": 2708.565174200112,
+  "slope": 0.002073762316911699,
+  "steps": [
+   [
+    41.059,
+    175
+   ],
+   [
+    30.037,
+    175
+   ],
+   [
+    21.974,
+    175
+   ]
+  ],
+  "totalH": 14.583333333333332,
+  "measurements": 76,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "03500000",
+   "region": "North Carolina",
+   "up": 1000,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "LITTLE TENNESSEE RIVER NEAR PRENTISS, NC",
+  "boxCells": 17569209.952199187,
+  "upM": 1000,
+  "downM": 6845.94120279579,
+  "slope": 0.0007688043968248928,
+  "steps": [
+   [
+    114.683,
+    395
+   ],
+   [
+    81.592,
+    395
+   ],
+   [
+    58.05,
+    395
+   ]
+  ],
+  "totalH": 32.916666666666664,
+  "measurements": 116,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "03202750",
+   "region": "West Virginia",
+   "up": 1000,
+   "curve": "USA",
+   "role": "reserve"
+  },
+  "name": "CLEAR FORK AT CLEAR FORK, WV",
+  "boxCells": 4978910.322932669,
+  "upM": 1000,
+  "downM": 2000,
+  "slope": 0.003114356204147801,
+  "steps": [
+   [
+    185.475,
+    150
+   ],
+   [
+    112.506,
+    150
+   ],
+   [
+    68.244,
+    150
+   ]
+  ],
+  "totalH": 12.5,
+  "measurements": 89,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "06342260",
+   "region": "North Dakota",
+   "up": 1000,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "SQUARE BUTTE CREEK BELOW CENTER, ND",
+  "boxCells": 4018567.4484239663,
+  "upM": 1000,
+  "downM": 2312.0349811574665,
+  "slope": 0.002300212415576304,
+  "steps": [
+   [
+    50.687,
+    170
+   ],
+   [
+    13.501,
+    170
+   ],
+   [
+    3.596,
+    170
+   ]
+  ],
+  "totalH": 14.166666666666668,
+  "measurements": 96,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "010965852",
+   "region": "New Hampshire",
+   "up": 1000,
+   "curve": "USA",
+   "role": "reserve"
+  },
+  "name": "BEAVER BROOK AT NORTH PELHAM, NH",
+  "boxCells": 4126988.7484015594,
+  "upM": 1000,
+  "downM": 2000,
+  "slope": 0.002672020730395089,
+  "steps": [
+   [
+    39.077,
+    150
+   ],
+   [
+    23.964,
+    150
+   ],
+   [
+    14.696,
+    150
+   ]
+  ],
+  "totalH": 12.5,
+  "measurements": 111,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "01672500",
+   "region": "Virginia",
+   "up": 1000,
+   "curve": "USA",
+   "role": "reserve"
+  },
+  "name": "SOUTH ANNA RIVER NEAR ASHLAND, VA",
+  "boxCells": 7042631.399591846,
+  "upM": 1000,
+  "downM": 6552.225876820214,
+  "slope": 0.0010018670014034226,
+  "steps": [
+   [
+    192.555,
+    380
+   ],
+   [
+    96.56,
+    380
+   ],
+   [
+    48.422,
+    380
+   ]
+  ],
+  "totalH": 31.666666666666664,
+  "measurements": 100,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "01452000",
+   "region": "Pennsylvania",
+   "up": 366,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "Jordan Creek at Allentown, PA",
+  "boxCells": 3052239.4337004516,
+  "upM": 366,
+  "downM": 2896.9615424915805,
+  "slope": 0.001594228477138228,
+  "steps": [
+   [
+    81.553,
+    165
+   ],
+   [
+    71.923,
+    165
+   ],
+   [
+    63.43,
+    165
+   ]
+  ],
+  "totalH": 13.75,
+  "measurements": 127,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "11372000",
+   "region": "California",
+   "up": 296,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "CLEAR C NR IGO CA",
+  "boxCells": 2023529.3149986137,
+  "upM": 296,
+  "downM": 2000,
+  "slope": 0.00716666683835487,
+  "steps": [
+   [
+    165.937,
+    115
+   ],
+   [
+    105.305,
+    115
+   ],
+   [
+    66.828,
+    115
+   ]
+  ],
+  "totalH": 9.583333333333334,
+  "measurements": 169,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "04276842",
+   "region": "New York",
+   "up": 1000,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "PUTNAM CREEK EAST OF CROWN POINT CENTER NY",
+  "boxCells": 3339642.7527787946,
+  "upM": 1000,
+  "downM": 2000,
+  "slope": 0.013468354670551302,
+  "steps": [
+   [
+    48.988,
+    150
+   ],
+   [
+    30.189,
+    150
+   ],
+   [
+    18.604,
+    150
+   ]
+  ],
+  "totalH": 12.5,
+  "measurements": 33,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "10265150",
+   "region": "California",
+   "up": 1000,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "HOT C A FLUME NR MAMMOTH LAKES CA",
+  "boxCells": 4239602.003768044,
+  "upM": 1000,
+  "downM": 2000,
+  "slope": 0.0062375183932503395,
+  "steps": [
+   [
+    7.985,
+    150
+   ],
+   [
+    3.643,
+    150
+   ],
+   [
+    1.662,
+    150
+   ]
+  ],
+  "totalH": 12.5,
+  "measurements": 71,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "06923250",
+   "region": "Missouri",
+   "up": 1000,
+   "curve": "USA",
+   "role": "reserve"
+  },
+  "name": "Niangua River at Windyville, MO",
+  "boxCells": 15648196.559947692,
+  "upM": 1000,
+  "downM": 8985.44831994274,
+  "slope": 0.0007233437087585394,
+  "steps": [
+   [
+    382.277,
+    500
+   ],
+   [
+    329.012,
+    500
+   ],
+   [
+    283.168,
+    500
+   ]
+  ],
+  "totalH": 41.66666666666667,
+  "measurements": 78,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "03565500",
+   "region": "Tennessee",
+   "up": 350,
+   "curve": "USA",
+   "role": "reserve"
+  },
+  "name": "OOSTANAULA CREEK NEAR SANFORD, TN",
+  "boxCells": 8475788.5772699,
+  "upM": 350,
+  "downM": 4035.5033798119266,
+  "slope": 0.0010770289585626974,
+  "steps": [
+   [
+    34.547,
+    220
+   ],
+   [
+    26.705,
+    220
+   ],
+   [
+    20.643,
+    220
+   ]
+  ],
+  "totalH": 18.333333333333332,
+  "measurements": 94,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "03431060",
+   "region": "Tennessee",
+   "up": 1000,
+   "curve": "USA",
+   "role": "reserve"
+  },
+  "name": "MILL CREEK AT THOMPSON LANE, NEAR WOODBINE, TN",
+  "boxCells": 5766876.079884985,
+  "upM": 1000,
+  "downM": 3924.4118930613513,
+  "slope": 0.0012303624071295237,
+  "steps": [
+   [
+    236.163,
+    250
+   ],
+   [
+    190.734,
+    250
+   ],
+   [
+    154.044,
+    250
+   ]
+  ],
+  "totalH": 20.833333333333336,
+  "measurements": 121,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "13147900",
+   "region": "Idaho",
+   "up": 1000,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "LITTLE WOOD RIVER AB HIGH FIVE CREEK NR CAREY ID",
+  "boxCells": 2030888.8910383321,
+  "upM": 1000,
+  "downM": 2000,
+  "slope": 0.006926894328350835,
+  "steps": [
+   [
+    39.927,
+    150
+   ],
+   [
+    21.739,
+    150
+   ],
+   [
+    11.836,
+    150
+   ]
+  ],
+  "totalH": 12.5,
+  "measurements": 107,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "05382325",
+   "region": "Wisconsin",
+   "up": 479,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "LA CROSSE RIVER AT SPARTA, WI",
+  "boxCells": 15090451.034095354,
+  "upM": 479,
+  "downM": 6021.022722561636,
+  "slope": 0.0009075949982304668,
+  "steps": [
+   [
+    37.095,
+    330
+   ],
+   [
+    22.243,
+    330
+   ],
+   [
+    13.337,
+    330
+   ]
+  ],
+  "totalH": 27.5,
+  "measurements": 138,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "06622700",
+   "region": "Wyoming",
+   "up": 399,
+   "curve": "USA",
+   "role": "reserve"
+  },
+  "name": "NORTH BRUSH CREEK NEAR SARATOGA, WY",
+  "boxCells": 2094483.4788316428,
+  "upM": 399,
+  "downM": 2000,
+  "slope": 0.02224722254270687,
+  "steps": [
+   [
+    13.422,
+    120
+   ],
+   [
+    11.714,
+    120
+   ],
+   [
+    10.222,
+    120
+   ]
+  ],
+  "totalH": 10,
+  "measurements": 97,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "07326000",
+   "region": "Oklahoma",
+   "up": 1000,
+   "curve": "USA",
+   "role": "reserve"
+  },
+  "name": "Cobb Creek near Fort Cobb, OK",
+  "boxCells": 10930489.504020419,
+  "upM": 1000,
+  "downM": 5612.46967690427,
+  "slope": 0.0011115466826868792,
+  "steps": [
+   [
+    15.178,
+    335
+   ],
+   [
+    10.53,
+    335
+   ],
+   [
+    7.306,
+    335
+   ]
+  ],
+  "totalH": 27.916666666666664,
+  "measurements": 83,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "09258050",
+   "region": "Wyoming",
+   "up": 1000,
+   "curve": "USA",
+   "role": "reserve"
+  },
+  "name": "Muddy Creek above Olson Draw, near Dad, WY",
+  "boxCells": 4993628.378893511,
+  "upM": 1000,
+  "downM": 2297.817669182926,
+  "slope": 0.0022396858856283883,
+  "steps": [
+   [
+    14.527,
+    165
+   ],
+   [
+    4.186,
+    165
+   ],
+   [
+    1.206,
+    165
+   ]
+  ],
+  "totalH": 13.75,
+  "measurements": 115,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "14046890",
+   "region": "Oregon",
+   "up": 851,
+   "curve": "USA",
+   "role": "reserve"
+  },
+  "name": "PINE CREEK NEAR CLARNO, OR",
+  "boxCells": 7599903.200708682,
+  "upM": 851,
+  "downM": 2000,
+  "slope": 0.004898229814503487,
+  "steps": [
+   [
+    1.195,
+    145
+   ],
+   [
+    0.371,
+    145
+   ],
+   [
+    0.115,
+    145
+   ]
+  ],
+  "totalH": 12.083333333333332,
+  "measurements": 41,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "08053500",
+   "region": "Texas",
+   "up": 1000,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "Denton Ck nr Justin, TX",
+  "boxCells": 12032508.020612465,
+  "upM": 1000,
+  "downM": 5163.975408832391,
+  "slope": 0.0012746130608177013,
+  "steps": [
+   [
+    265.046,
+    310
+   ],
+   [
+    176.697,
+    310
+   ],
+   [
+    117.798,
+    310
+   ]
+  ],
+  "totalH": 25.833333333333336,
+  "measurements": 62,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "01632900",
+   "region": "Virginia",
+   "up": 1000,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "SMITH CREEK NEAR NEW MARKET, VA",
+  "boxCells": 13475391.192919353,
+  "upM": 1000,
+  "downM": 4653.6106202389865,
+  "slope": 0.0010380432900805243,
+  "steps": [
+   [
+    41.343,
+    285
+   ],
+   [
+    34.113,
+    285
+   ],
+   [
+    28.147,
+    285
+   ]
+  ],
+  "totalH": 23.75,
+  "measurements": 125,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "01445500",
+   "region": "New Jersey",
+   "up": 1000,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "Pequest River at Pequest NJ",
+  "boxCells": 2466630.280866705,
+  "upM": 1000,
+  "downM": 2000,
+  "slope": 0.0028246730125585755,
+  "steps": [
+   [
+    48.422,
+    150
+   ],
+   [
+    31.573,
+    150
+   ],
+   [
+    20.586,
+    150
+   ]
+  ],
+  "totalH": 12.5,
+  "measurements": 119,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "08386505",
+   "region": "New Mexico",
+   "up": 1000,
+   "curve": "USA",
+   "role": "reserve"
+  },
+  "name": "RIO RUIDOSO AT RUIDOSO, NM",
+  "boxCells": 823050.7614957732,
+  "upM": 1000,
+  "downM": 2000,
+  "slope": 0.032561605699878614,
+  "steps": [
+   [
+    3.426,
+    150
+   ],
+   [
+    2.973,
+    150
+   ],
+   [
+    2.58,
+    150
+   ]
+  ],
+  "totalH": 12.5,
+  "measurements": 79,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "01197500",
+   "region": "Massachusetts",
+   "up": 1000,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "HOUSATONIC RIVER NEAR GREAT BARRINGTON, MA",
+  "boxCells": 11694836.153824456,
+  "upM": 1000,
+  "downM": 4920.577848414194,
+  "slope": 0.00124168291238373,
+  "steps": [
+   [
+    162.256,
+    300
+   ],
+   [
+    94.167,
+    300
+   ],
+   [
+    54.652,
+    300
+   ]
+  ],
+  "totalH": 25,
+  "measurements": 84,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "08266820",
+   "region": "New Mexico",
+   "up": 1000,
+   "curve": "USA",
+   "role": "reserve"
+  },
+  "name": "RED RIVER BELOW FISH HATCHERY, NEAR QUESTA, NM",
+  "boxCells": 3790087.648052872,
+  "upM": 1000,
+  "downM": 2000,
+  "slope": 0.021611477211777325,
+  "steps": [
+   [
+    8.863,
+    150
+   ],
+   [
+    5.623,
+    150
+   ],
+   [
+    3.568,
+    150
+   ]
+  ],
+  "totalH": 12.5,
+  "measurements": 127,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ },
+ {
+  "site": {
+   "id": "01123000",
+   "region": "Connecticut",
+   "up": 1000,
+   "curve": "USA",
+   "role": "site"
+  },
+  "name": "LITTLE RIVER NEAR HANOVER, CT",
+  "boxCells": 5653976.800956,
+  "upM": 1000,
+  "downM": 2000,
+  "slope": 0.004320542615495938,
+  "steps": [
+   [
+    64.279,
+    150
+   ],
+   [
+    33.13,
+    150
+   ],
+   [
+    17.075,
+    150
+   ]
+  ],
+  "totalH": 12.5,
+  "measurements": 94,
+  "crossBack": 0,
+  "ringCross": 0,
+  "invalid": null
+ }
+]
