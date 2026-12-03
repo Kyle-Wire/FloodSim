@@ -195,3 +195,51 @@ joins the channel at its nearest vertex, as `pathDown` builds it.
   unchanged (its band is already 40 m).
 - **Before the fix,** dc = 1.5·(120 − A_visible) / 8, expected well over 4.5 m.
 - **Pass (both):** the stated bounds hold, and CHI's selftest checks 1 to 8 still pass.
+
+## B16 and B17, added 3 Dec 2026 before they ran: where the last section sits, and narrow channels in wide sections
+
+*Why.* CHI's E8 (40 fresh pairs on surveyed gauges) failed at a median of 0.50 m. Its tails and E7's are steep western
+reaches running low and wide-section reaches running either way.
+
+- **Where the last section sits.** CHI cuts sections every 200 m from the downstream gauge, and reads the level at
+  the last one. So that level sits up to 200 m below the upper gauge. Slope × that gap:
+  - E7 CO 09073005: 41 m/km × 140 m = 5.8 m. Its miss was −5.3 m.
+  - E8 ID 12413131: 0.6 m of −6.0 m.
+  - E8 CA 10256500: 0.35 m of −3.0 m.
+- **The sampling step.** At the 4.8 km half-width, CHI samples every 32 m (half/150). The channel search looks ±40
+  samples, so ±1.3 km. A 15 m mountain channel can fall between samples, and the search can reach a neighbouring
+  low.
+- **Research:**
+  - HEC-RAS practice calls for closer spacing on steep reaches: "Steeper channels require more cross sections", and
+    fast streams may need one every 30 m or less (CivilGEO, "HEC-RAS Modeling Best Practices"). *Citation corrected
+    before any run: an earlier line cited the HEC-RAS User's Manual for sections at gauges, which was not opened.*
+  - Automated section tools sample the channel finely and the overbank coarsely, with the invert found near the stream
+    line (Petikas et al., Water 2020, 12, 3553).
+
+*B16, the case.* A straight 40 m channel on a 2 % slope, reach length 3,130 m, 0.06 banks. Q = 600 m³/s, starting at
+normal depth.
+- **Expected (fixed now):** the reach's level at its top is within 0.05 m of the normal-depth surface at x = 3,130 m.
+  Sections are spaced evenly at no more than 200 m, so the last one falls on the gauge.
+- **Before:** expected about 0.02 × 130 = 2.6 m low.
+
+*B17, the case.* A 15 m wide, 2 m deep channel in a 9.6 km valley floor rising 1 m per km either side, on a 1/1000
+slope. Q = 60 m³/s.
+- **Expected (fixed now):** the level cut at half 4,800 m equals the level cut at half 300 m (4 m step) within 0.10 m.
+  For that, sections are sampled at 4 m within ±300 m of the line and at the wide step beyond.
+- **Before:** expected off by more than 0.10 m, sign not stated. If it passes before the fix, this lead is closed and
+  reported so.
+- **Pass (both):** the bounds hold, and CHI's selftest checks 1 to 10 still pass.
+
+### B16 addendum, 3 Dec 2026, after B16 ran (seen: B16 fails as written)
+
+B16's reference was wrong. On a 2 % slope the 40 m channel's normal flow is supercritical, and the subcritical step
+takes critical depth where no subcritical surface balances (HEC-RAS does the same). So its level should sit above
+normal depth.
+- **Before the fix:** the top section sat at 3,000 m, 2.00 m low of normal depth at the gauge.
+- **After the fix:** it sits at 3,130 m, +0.60 m above normal depth. That is the critical-depth surface, not a
+  placement fault.
+- B16 is reported as FAIL, as written. Two cases are added now, before they run:
+  - **B16b:** the same reach at 0.2 % (subcritical). The top level is within 0.05 m of normal depth at x = 3,130 m.
+    Before the fix, expected about 0.002 × 130 = 0.26 m low.
+  - **B16c:** the 2 % reach. The top level is within 0.05 m of the critical-depth surface of a section cut at
+    x = 3,130 m.
