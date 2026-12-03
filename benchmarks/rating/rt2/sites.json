@@ -1,5 +1,5 @@
 {
- "made": "2026-12-03T17:25:27.429Z",
+ "made": "2026-12-03T18:23:56.559Z",
  "sites": [
   {
    "id": "10140700",
@@ -2901,14 +2901,50 @@
   {
    "id": "04276842",
    "name": "PUTNAM CREEK EAST OF CROWN POINT CENTER NY",
-   "error": "502 https://overpass-api.de/api/interpreter",
+   "comid": 10312264,
+   "lineKm": [
+    -0.1,
+    6.14
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "Fish Hatchery Road",
+     "what": "residential",
+     "s": 91
+    },
+    {
+     "kind": "bridge",
+     "name": "Creek Road",
+     "what": "tertiary",
+     "s": 1126
+    },
+    {
+     "kind": "bridge",
+     "name": "State Highway 9N",
+     "what": "primary",
+     "s": 3696
+    },
+    {
+     "kind": "joins",
+     "name": "Putnam Creek",
+     "what": "stream",
+     "s": 4796
+    },
+    {
+     "kind": "bridge",
+     "name": "CPKC Canadian Subdivision",
+     "what": "rail",
+     "s": 5811
+    }
+   ],
    "state": "New York",
    "drawRank": 31,
-   "ok": false,
-   "why": "check failed: 502 https://overpass-api.de/api/interpreter",
-   "up": null,
+   "ok": true,
+   "why": null,
+   "up": 1000,
    "joinM": null,
-   "role": "excluded"
+   "role": "site"
   },
   {
    "id": "10265150",
@@ -3009,14 +3045,38 @@
   {
    "id": "06909950",
    "name": "Petite Saline Creek at Hwy U nr Boonville, M0",
-   "error": "502 https://overpass-api.de/api/interpreter",
+   "comid": 5162299,
+   "lineKm": [
+    -0.67,
+    5.55
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "tertiary",
+     "s": -6
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "primary",
+     "s": 1861
+    },
+    {
+     "kind": "joins",
+     "name": "Clark Fork",
+     "what": "stream",
+     "s": 3812
+    }
+   ],
    "state": "Missouri",
    "drawRank": 33,
-   "ok": false,
-   "why": "check failed: 502 https://overpass-api.de/api/interpreter",
-   "up": null,
+   "ok": true,
+   "why": null,
+   "up": 1000,
    "joinM": null,
-   "role": "excluded"
+   "role": "site"
   },
   {
    "id": "03298200",
@@ -3823,11 +3883,155 @@
   {
    "id": "07373000",
    "name": "Big Creek at Pollock, LA",
-   "error": "502 https://overpass-api.de/api/interpreter",
+   "comid": 19376616,
+   "lineKm": [
+    -1.59,
+    4.85
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Big Creek",
+     "what": "stream",
+     "s": -1587
+    },
+    {
+     "kind": "joins",
+     "name": "Dyson Creek",
+     "what": "stream",
+     "s": -1587
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -1366
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -955
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -105
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 160
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 399
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 903
+    },
+    {
+     "kind": "joins",
+     "name": "Sugar Branch",
+     "what": "stream",
+     "s": 931
+    },
+    {
+     "kind": "bridge",
+     "name": "UP Monroe Subdivision",
+     "what": "rail",
+     "s": 1126
+    },
+    {
+     "kind": "dam",
+     "name": "",
+     "what": "",
+     "s": 1472
+    },
+    {
+     "kind": "dam",
+     "name": "",
+     "what": "",
+     "s": 1480
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1663
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2428
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2988
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3378
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3396
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3775
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 4236
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 4322
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 4801
+    },
+    {
+     "kind": "joins",
+     "name": "Big Creek",
+     "what": "stream",
+     "s": 4849
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 4849
+    }
+   ],
    "state": "Louisiana",
    "drawRank": 48,
    "ok": false,
-   "why": "check failed: 502 https://overpass-api.de/api/interpreter",
+   "why": "dam at 1472 m; dam at 1480 m",
    "up": null,
    "joinM": null,
    "role": "excluded"
@@ -4580,7 +4784,7 @@
    "why": null,
    "up": 1000,
    "joinM": null,
-   "role": "site"
+   "role": "reserve"
   },
   {
    "id": "0242354750",
@@ -4664,7 +4868,7 @@
    "why": null,
    "up": 1000,
    "joinM": null,
-   "role": "site"
+   "role": "reserve"
   },
   {
    "id": "06035000",
@@ -5341,14 +5545,716 @@
   {
    "id": "03202750",
    "name": "CLEAR FORK AT CLEAR FORK, WV",
-   "error": "502 https://overpass-api.de/api/interpreter",
+   "comid": 6934710,
+   "lineKm": [
+    -0.24,
+    5.77
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "Charley Hatfield Road",
+     "what": "tertiary",
+     "s": -129
+    },
+    {
+     "kind": "bridge",
+     "name": "Charley Hatfield Road",
+     "what": "unclassified",
+     "s": 2043
+    },
+    {
+     "kind": "bridge",
+     "name": "Charley Hatfield Road",
+     "what": "unclassified",
+     "s": 2887
+    },
+    {
+     "kind": "joins",
+     "name": "Clear Fork",
+     "what": "river",
+     "s": 3698
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "unclassified",
+     "s": 5381
+    }
+   ],
    "state": "West Virginia",
    "drawRank": 70,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "01031500",
+   "name": "Piscataquis River near Dover-Foxcroft, Maine",
+   "comid": 1722317,
+   "lineKm": [
+    -2.64,
+    3.64
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -2641
+    },
+    {
+     "kind": "bridge",
+     "name": "Lowes Bridge Road",
+     "what": "residential",
+     "s": -11
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 21
+    },
+    {
+     "kind": "joins",
+     "name": "Black Stream",
+     "what": "river",
+     "s": 1456
+    },
+    {
+     "kind": "joins",
+     "name": "Merrill Brook",
+     "what": "stream",
+     "s": 3635
+    }
+   ],
+   "state": "Maine",
+   "drawRank": 71,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "010965852",
+   "name": "BEAVER BROOK AT NORTH PELHAM, NH",
+   "comid": 6744642,
+   "lineKm": [
+    -1.64,
+    4.38
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -1404
+    },
+    {
+     "kind": "joins",
+     "name": "Beaver Brook",
+     "what": "river",
+     "s": -1342
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -1108
+    },
+    {
+     "kind": "bridge",
+     "name": "Mammoth Road",
+     "what": "secondary",
+     "s": -101
+    },
+    {
+     "kind": "bridge",
+     "name": "Castle Hill Road",
+     "what": "residential",
+     "s": 1134
+    },
+    {
+     "kind": "joins",
+     "name": "Beaver Brook",
+     "what": "river",
+     "s": 1397
+    },
+    {
+     "kind": "bridge",
+     "name": "Tallant Road",
+     "what": "tertiary",
+     "s": 1614
+    }
+   ],
+   "state": "New Hampshire",
+   "drawRank": 72,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "02215900",
+   "name": "LITTLE OCMULGEE RIVER AT GA 149, AT SCOTLAND, GA",
+   "comid": 6381757,
+   "lineKm": [
+    -2.66,
+    3.75
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Little Ocmulgee River",
+     "what": "river",
+     "s": -2644
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -2644
+    },
+    {
+     "kind": "bridge",
+     "name": "Main Street",
+     "what": "secondary",
+     "s": -51
+    },
+    {
+     "kind": "joins",
+     "name": "Mill Creek",
+     "what": "stream",
+     "s": 43
+    },
+    {
+     "kind": "joins",
+     "name": "Little Creek",
+     "what": "stream",
+     "s": 849
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1128
+    },
+    {
+     "kind": "joins",
+     "name": "Little Ocmulgee River",
+     "what": "river",
+     "s": 2440
+    }
+   ],
+   "state": "Georgia",
+   "drawRank": 73,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "01672500",
+   "name": "SOUTH ANNA RIVER NEAR ASHLAND, VA",
+   "comid": 8507536,
+   "lineKm": [
+    -2.89,
+    8.8
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "South Anna River",
+     "what": "river",
+     "s": -2418
+    },
+    {
+     "kind": "joins",
+     "name": "South Anna River",
+     "what": "river",
+     "s": -2418
+    },
+    {
+     "kind": "bridge",
+     "name": "West Patrick Henry Road",
+     "what": "primary",
+     "s": -53
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": 2129
+    },
+    {
+     "kind": "bridge",
+     "name": "Horseshoe Bridge Road",
+     "what": "tertiary",
+     "s": 3169
+    }
+   ],
+   "state": "Virginia",
+   "drawRank": 74,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "01155500",
+   "name": "WEST RIVER AT JAMAICA, VT",
+   "comid": 10102950,
+   "lineKm": [
+    -3.28,
+    4.99
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Cobb Brook",
+     "what": "river",
+     "s": -3278
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "track",
+     "s": -3268
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -2865
+    },
+    {
+     "kind": "culvert",
+     "name": "",
+     "what": "",
+     "s": -2625
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -1969
+    },
+    {
+     "kind": "bridge",
+     "name": "Depot Street",
+     "what": "residential",
+     "s": 510
+    },
+    {
+     "kind": "joins",
+     "name": "Ball Mountain Brook",
+     "what": "river",
+     "s": 735
+    },
+    {
+     "kind": "joins",
+     "name": "West River",
+     "what": "river",
+     "s": 905
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1587
+    },
+    {
+     "kind": "bridge",
+     "name": "Vermont Route 30",
+     "what": "primary",
+     "s": 3575
+    }
+   ],
+   "state": "Vermont",
+   "drawRank": 75,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "06923250",
+   "name": "Niangua River at Windyville, MO",
+   "comid": 7404139,
+   "lineKm": [
+    -1.91,
+    4.06
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "tertiary",
+     "s": -5
+    }
+   ],
+   "state": "Missouri",
+   "drawRank": 76,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "03565500",
+   "name": "OOSTANAULA CREEK NEAR SANFORD, TN",
+   "comid": 19677799,
+   "lineKm": [
+    -1.77,
+    5.7
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -1761
+    },
+    {
+     "kind": "joins",
+     "name": "Oostanaula Creek",
+     "what": "stream",
+     "s": -1759
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -1168
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -1045
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -400
+    },
+    {
+     "kind": "bridge",
+     "name": "County Road 730",
+     "what": "residential",
+     "s": -45
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 174
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 850
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1226
+    },
+    {
+     "kind": "bridge",
+     "name": "County Road 732",
+     "what": "residential",
+     "s": 1763
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1926
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2156
+    },
+    {
+     "kind": "joins",
+     "name": "Meadow Fork",
+     "what": "stream",
+     "s": 2759
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "service",
+     "s": 3284
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3307
+    },
+    {
+     "kind": "bridge",
+     "name": "Bowater Road",
+     "what": "secondary",
+     "s": 3443
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 4809
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 4944
+    },
+    {
+     "kind": "joins",
+     "name": "Oostanaula Creek",
+     "what": "stream",
+     "s": 5684
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 5685
+    }
+   ],
+   "state": "Tennessee",
+   "drawRank": 77,
+   "ok": true,
+   "why": null,
+   "up": 350,
+   "joinM": 400,
+   "role": "reserve"
+  },
+  {
+   "id": "03431060",
+   "name": "MILL CREEK AT THOMPSON LANE, NEAR WOODBINE, TN",
+   "comid": 18408240,
+   "lineKm": [
+    -1.23,
+    4.14
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "Currey Road",
+     "what": "tertiary",
+     "s": -961
+    },
+    {
+     "kind": "bridge",
+     "name": "Briley Parkway",
+     "what": "trunk",
+     "s": -957
+    },
+    {
+     "kind": "bridge",
+     "name": "Briley Parkway",
+     "what": "trunk",
+     "s": -941
+    },
+    {
+     "kind": "bridge",
+     "name": "East Thompson Lane",
+     "what": "tertiary",
+     "s": 200
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 694
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 2587
+    },
+    {
+     "kind": "bridge",
+     "name": "Murfreesboro Pike",
+     "what": "primary",
+     "s": 2594
+    },
+    {
+     "kind": "bridge",
+     "name": "Murfreesboro Pike",
+     "what": "primary",
+     "s": 2607
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 2615
+    }
+   ],
+   "state": "Tennessee",
+   "drawRank": 78,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "01484000",
+   "name": "MURDERKILL RIVER NEAR FELTON, DE",
+   "comid": 8076762,
+   "lineKm": [
+    -2.61,
+    4.95
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Black Swamp Creek",
+     "what": "stream",
+     "s": -112
+    },
+    {
+     "kind": "bridge",
+     "name": "South Dupont Highway",
+     "what": "trunk",
+     "s": -92
+    },
+    {
+     "kind": "bridge",
+     "name": "South Dupont Highway",
+     "what": "trunk",
+     "s": -70
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1273
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1758
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": 2156
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2759
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": 3641
+    },
+    {
+     "kind": "dam",
+     "name": "Killen Pond Dam",
+     "what": "",
+     "s": 3651
+    },
+    {
+     "kind": "NID dam",
+     "name": "Killen Pond Dam (DE00039, Murderkill River, 16 ft, Recreation, 4 m off)",
+     "what": "",
+     "s": 3664
+    },
+    {
+     "kind": "bridge",
+     "name": "Killens Pond Road",
+     "what": "tertiary",
+     "s": 3665
+    },
+    {
+     "kind": "joins",
+     "name": "Spring Branch",
+     "what": "stream",
+     "s": 4940
+    }
+   ],
+   "state": "Delaware",
+   "drawRank": 79,
    "ok": false,
-   "why": "check failed: 502 https://overpass-api.de/api/interpreter",
+   "why": "dam at 3651 m (Killen Pond Dam); NID dam at 3664 m (Killen Pond Dam (DE00039, Murderkill River, 16 ft, Recreation, 4 m off))",
    "up": null,
    "joinM": null,
    "role": "excluded"
+  },
+  {
+   "id": "06344600",
+   "name": "GREEN RIVER NEAR NEW HRADEC, ND",
+   "comid": 16233369,
+   "lineKm": [
+    -0.84,
+    6.24
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -842
+    },
+    {
+     "kind": "bridge",
+     "name": "121st Avenue",
+     "what": "unclassified",
+     "s": -148
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 893
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 6243
+    },
+    {
+     "kind": "joins",
+     "name": "Green River",
+     "what": "river",
+     "s": 6243
+    }
+   ],
+   "state": "North Dakota",
+   "drawRank": 80,
+   "ok": true,
+   "why": null,
+   "up": 792,
+   "joinM": 842,
+   "role": "reserve"
   }
  ]
 }

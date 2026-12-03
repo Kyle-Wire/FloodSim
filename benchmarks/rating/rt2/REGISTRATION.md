@@ -152,3 +152,32 @@ slope of the valid sites against the excluded ones. The verdict covers **reaches
 cell limit**; it does not cover large, flat, low-slope rivers, which this limit leaves out.
 
 `SHA256SUMS` is regenerated for this file only.
+
+### Revision 3 (3 Dec 2026, about 18:25 UTC, during Revision 2's first step, before any build)
+
+*Seen before writing:* `plan.json` of the 40 sites (df36090); `build.mjs --plan --site` for reserves 1-3 (05454000
+8.7 M, 01115276 7.4 M, 01608000 8.7 M cells, all valid); `screen.mjs --want 80` (rows 1-70 identical). Of the sites
+whose role changes below, only plan cell counts had been seen: 13047600 3.3 M, 0242354750 6.8 M. No project built, no
+level read.
+
+*Found:* the committed `sites.json` (8d930f1) marked four candidates excluded only because Overpass answered 502 while
+`sites.mjs` ran ("check failed: 502"). That is a service fault, not a structure rule, and the rule as registered has
+no outcome for it. The failed replies were not cached; on the next run they were fetched:
+- rank 31, 04276842: no structure found; a site.
+- rank 33, 06909950: no structure found; a site.
+- rank 48, 07373000: excluded on the rule (dams at 1472 m and 1480 m below the gauge).
+- rank 70, 03202750: no structure found; a reserve.
+
+The committed `sites.json` was therefore wrong by a service fault, not by any rule change.
+
+*Changed now:*
+1. A failed service check is **not yet checked**: `sites.mjs` is rerun (backoff 1-16 min, up to 6 passes) until every
+   candidate has a rule result; any left unresolved stops the run. `sites.mjs` itself is not edited.
+2. Roles follow draw order from the corrected results, as registered: 04276842 and 06909950 are sites; 13047600 (rank
+   59) and 0242354750 (rank 60) become the first reserves, ahead of 05454000, 01115276, 01608000, 03202750 and the
+   reserves drawn after them. The corrected `sites.json` (over the 80 candidates of Revision 2's first step) is
+   committed with this revision.
+3. Revision 2 goes on from the corrected file: the new sites 31 and 33 are planned like the other 40; each valid
+   reserve, in draw order, replaces the earliest invalid site still unreplaced.
+
+`SHA256SUMS` is regenerated for this file only.
