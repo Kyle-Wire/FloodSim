@@ -205,3 +205,37 @@ The cell limit takes out the larger, flatter reaches; the verdict covers "reache
 cell limit".
 
 `SHA256SUMS` is regenerated for this file only.
+
+### Revision 4 (3 Dec 2026, about 23:00 UTC, after the queue was stopped; no level read)
+
+*Seen before writing:* the tool check of sites 1 and 2 (setup, steadiness, wet extent and section flows; `rt2/diag/`),
+FloodSim's crossing check on 3 sites, and every built project's domain ring. The levels filed for 10140700 and
+04125460 (run 1) have not been read and will not be.
+
+*What was wrong.* Both sites' setups were invalid: at 10140700 no water reached the gauge, and at 04125460 none
+crossed the gauge section. The inflow entered the main stem at both, the books closed, and the water left within a
+few hundred metres of the inflow. The cause is the domain ring, which RT-2 copied from RT-1's builder. It joined the
+left sides to the right sides reversed. Where the half-widths run out to the 1,500 m cap on a winding river, the
+sides swing past each other and the ring crosses itself: 37 of the 38 built rings do, 25 of them more than 10 times
+(96 at 10140700, 159 at 06836500). The app fills a self-crossing ring with holes, and cells outside the polygon are
+sinks. Some of RT-1's built projects show the same fault (05485605 159, 06730200 42, 06709530 20 crossings). That is
+reported for RT-1 and does not change it here. The road crossings were checked and are not the cause: FloodSim's own
+check found its closed crossings at both sites on canals or side streams, off the main stem.
+
+*Changed now:*
+1. **The ring** is the traced outline of the union of the strips between neighbouring sections
+   (`rt2/corridor.mjs`). Each strip is filled on a 6 m raster, grown one cell, with holes filled, and traced once. It
+   cannot cross itself. The half-widths, the widening rule, the sections, the box and its cut, the steps, the holds
+   and the scorer are unchanged. Sandbox check `rt2/corridor-check.mjs`, with its answers fixed before it ran:
+   - on a straight reach, both rings have 0 crossings and the areas agree within 3 %. Revised after the first run:
+     the one-cell growth adds 2.2 %;
+   - on a winding reach at the 1,500 m cap, the old ring has 48 crossings and the new one 0, with every section point
+     and every channel point inside;
+   - on a narrow winding reach, the new ring has 0 crossings. All pass.
+2. **A ring that crosses itself** is an invalid setup at `--plan` (`build.mjs` prints it, and `plan.json` records it).
+3. **All 38 roster sites are rebuilt and run again, in roster order, from the start.** Run 1's two filed results and
+   the aborted job 3 are void as tool faults. They are kept in git as a record and never scored. This is not a
+   replacement: the roster, the rules and the order are unchanged, and the same fault hit every site.
+4. A site whose rebuilt box goes over 20 M cells is invalid as before. No reserve is left.
+
+`SHA256SUMS` is regenerated for this file and `build.mjs`, and `corridor.mjs` is added.

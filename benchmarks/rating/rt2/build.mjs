@@ -12,6 +12,7 @@ import { homedir } from 'node:os';
 import { fetchDEM } from '../../../src/ingest.js';
 import { toUTM, fromUTM, utmZone, utmEPSG } from '../../../src/geo.js';
 import { bankfull, CURVES } from '../../../src/bathymetry.js';
+import { corridorRing, selfCrossings } from './corridor.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), CACHE = path.join(here, '..', '.cache');
 const projectsDir = process.env.FLOODSIM_PROJECTS || path.join(homedir(), 'Documents', 'FloodSim Projects');
@@ -185,7 +186,11 @@ export async function planSite(site) {
   // set at an angle to the side leaves sinks between them, and the river's entry point then falls more than 8 m inside
   // the box, out of entryEdge's reach (the Cibolo setup check, 14 Nov 2026: all the inflow drained straight out)
   const ux0 = sm[0].c.ux, uy0 = sm[0].c.uy, back = ([x, y]) => [x - ux0 * 150, y - uy0 * 150];
-  const r0 = back(right[0]), ringXY = [back(left[0]), ...left, ...[...right].reverse(), r0];
+  // Revision 4: the ring is the traced outline of the union of the strips between sections (corridor.mjs), not the
+  // left sides joined to the right sides reversed, which crossed itself on winding reaches (37 of 38 projects)
+  const c0b = back([sm[0].c.x, sm[0].c.y]);
+  const ringXY = corridorRing([{ c: { x: c0b[0], y: c0b[1] }, L: back(left[0]), R: back(right[0]) }, ...sm.map((h, i) => ({ c: h.c, L: left[i], R: right[i] }))]);
+  const ringCross = selfCrossings(ringXY);
   // the box: the ring's bounds, cut at the inflow section on the side the river enters from, so the river enters
   // across a box side (src/inflow.js entryEdge) and not beside polygon sinks
   const u = { ...at(line, sUp), x: sm[0].c.x, y: sm[0].c.y }, bx = { x0: Math.min(...ringXY.map(q => q[0])), x1: Math.max(...ringXY.map(q => q[0])), y0: Math.min(...ringXY.map(q => q[1])), y1: Math.max(...ringXY.map(q => q[1])) };
@@ -219,7 +224,7 @@ export async function planSite(site) {
   const section = (s) => { const h = sm.reduce((a, b) => (Math.abs(b.s - s) < Math.abs(a.s - s) ? b : a)); return [ll(clip([h.c.x - h.c.uy * (h.l - 5), h.c.y + h.c.ux * (h.l - 5)])), ll(clip([h.c.x + h.c.uy * (h.r - 5), h.c.y - h.c.ux * (h.r - 5)]))]; };
   return {
     site, name: p.monitoring_location_name, gauge, zone, datum, datumAcyM: (p.altitude_accuracy ?? 0) * FT, areaKm2, bankfull: bf, slope: S, backwaterM: Lbw,
-    upM: site.up + shift, downM: Ldn, entrySide, crossBack, box: [w, s0, e, n], ring, boxCells: cells, corridorM2: ringArea, maxHalfWidthM: Math.max(...sm.map(h => Math.max(h.l, h.r))),
+    upM: site.up + shift, downM: Ldn, entrySide, crossBack, ringCross, ringCorners: ringXY.length, box: [w, s0, e, n], ring, boxCells: cells, corridorM2: ringArea, maxHalfWidthM: Math.max(...sm.map(h => Math.max(h.l, h.r))),
     measurements: ms, q2Cfs: cand.q2, qMean, qMeanDays: days, hTop, lidarAtGauge: zg, gaugeOffLineM: line.gaugeOffM, steps: levels.map(q => [+q.toFixed(3), hold]).reverse(), fill: { q: +qHi.toFixed(3), hours: +(2 * hold / 60).toFixed(2) }, holdMin: hold, totalH: hold * nLv / 60 + 2 * hold / 60,
     sections: { gauge: section(0), outlet: section(Ldn - 200) }, edgeLow, widened, lidarNearGauge: (() => { let lo = Infinity; for (let a = -60; a <= 60; a += 3) for (let b = -60; b <= 60; b += 3) if (a * a + b * b <= 3600) { const v = zAt(gaugeXY[0] + a, gaugeXY[1] + b); if (v < lo) lo = v; } return lo; })(), ghRange: [Math.min(...ms.map(m => m.gh)) + datum, hTop], comid: line.comid, probe: (() => { const c = at(line, 0); return { c, H: hTop + 1.5, vals: [0, 30, 60, 120, 240, 480, 960].map(o => [o, zAt(c.x - c.uy * o, c.y + c.ux * o), zAt(c.x + c.uy * o, c.y - c.ux * o)]) }; })(), grid: { x0: grid.x0, y1: grid.y1, nx: grid.nx, ny: grid.ny }, widths: sm.map(h => [h.s, h.l, h.r]), crossAt: crossPts.map(q => Math.round(q.s)), inflowAt: ll([u.x, u.y]), gaugeXY,
   };
@@ -251,9 +256,10 @@ async function main() {
     let pl; try { pl = await planSite(site); } catch (e) { console.log(`${site.id} INVALID SETUP (build): ${e.message}`); plans.push({ site, invalid: e.message }); continue; } plans.push(pl);
     if (pl.boxCells > 20e6) console.log(`${site.id} INVALID SETUP: ${(pl.boxCells / 1e6).toFixed(1)} M cells at 1 m (limit 20 M)`);
     if (pl.crossBack) console.log(`${site.id} INVALID SETUP: the main stem crosses back over the inflow cut`);
+    if (pl.ringCross) console.log(`${site.id} INVALID SETUP: the domain ring crosses itself ${pl.ringCross} times`);
     const f = (v, d = 0) => v.toFixed(d);
     console.log(`${site.id} ${pl.name}\n  ${pl.measurements.length} measurements, Q ${f(pl.steps.at(-1)[0], 2)}–${f(pl.steps[0][0], 1)} m³/s (filled ${pl.fill.hours} h at the top, then stepped down); slope ${pl.slope.toExponential(2)}; bankfull D ${f(pl.bankfull.D, 2)} m (${site.curve}); 5D/S ${f(pl.backwaterM)} m` +
-      `\n  domain ${pl.upM} m up, ${f(pl.downM)} m down; entry from the ${pl.entrySide}${pl.crossBack ? ` (WARNING: the line crosses back over the cut at ${pl.crossBack} points)` : ''}; box ${f(pl.boxCells / 1e6, 1)} M cells at 1 m, corridor ${f(pl.corridorM2 / 1e6, 2)} km², widest half ${f(pl.maxHalfWidthM)} m` +
+      `\n  domain ${pl.upM} m up, ${f(pl.downM)} m down; entry from the ${pl.entrySide}${pl.crossBack ? ` (WARNING: the line crosses back over the cut at ${pl.crossBack} points)` : ''}; box ${f(pl.boxCells / 1e6, 1)} M cells at 1 m, ring ${pl.ringCorners} corners, ${pl.ringCross} self-crossings, corridor ${f(pl.corridorM2 / 1e6, 2)} km², widest half ${f(pl.maxHalfWidthM)} m` +
       `\n  gauge ${f(pl.gaugeOffLineM)} m off the NHD line; lidar there ${f(pl.lidarAtGauge, 2)} m, measured top ${f(pl.hTop, 2)} m NAVD88; ${pl.steps.length} levels × ${pl.holdMin} min + the fill = ${f(pl.totalH, 1)} h simulated`);
     if (argv.includes('--plan')) continue;
     if (argv.includes('--rt1-only')) { for (const config of configs) { const dir = path.join(projectsDir, projectFor(pl, config).name); fs.writeFileSync(path.join(dir, 'rt1.json'), JSON.stringify({ made: new Date().toISOString(), config, ...pl, ring: undefined }, null, 1)); console.log(`  rt1.json rewritten in "${projectFor(pl, config).name}"`); } continue; }
@@ -266,6 +272,6 @@ async function main() {
       console.log(`  wrote "${name}"`);
     }
   }
-  if (argv.includes('--plan')) fs.writeFileSync(path.join(here, 'plan.json'), JSON.stringify(plans.map(p => (p.invalid ? p : { site: p.site, name: p.name, boxCells: p.boxCells, upM: p.upM, downM: p.downM, slope: p.slope, steps: p.steps, totalH: p.totalH, measurements: p.measurements.length, crossBack: p.crossBack, invalid: p.boxCells > 20e6 ? 'over 20 M cells' : p.crossBack ? 'crosses back' : null })), null, 1));
+  if (argv.includes('--plan')) fs.writeFileSync(path.join(here, 'plan.json'), JSON.stringify(plans.map(p => (p.invalid ? p : { site: p.site, name: p.name, boxCells: p.boxCells, upM: p.upM, downM: p.downM, slope: p.slope, steps: p.steps, totalH: p.totalH, measurements: p.measurements.length, crossBack: p.crossBack, ringCross: p.ringCross, invalid: p.boxCells > 20e6 ? 'over 20 M cells' : p.crossBack ? 'crosses back' : p.ringCross ? 'ring crosses itself' : null })), null, 1));
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
