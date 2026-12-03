@@ -118,3 +118,37 @@ seen when it was made.
 Wording only. Step 1 says "in 2° tiles"; `screen.mjs` as registered and hashed tiles at 4°. The pool is the union of the
 tiles, each followed through every page, so the tile size does not change which sites are in it. The code stands;
 read step 1 as "in 4° tiles". `SHA256SUMS` is regenerated for this file only.
+
+### Revision 2 (3 Dec 2026, about 18:10 UTC, after `build.mjs --plan` over the 40 sites, before any build)
+
+*Seen before writing:* only `rt2/plan.json` (df36090): the plan's box sizes, domains and geometry. No project has been
+built, no run made, no model level read.
+
+- `--plan` marks **18 of the 40 sites Invalid setup**: 16 over the 20 M cell limit at 1 m and 3 whose main stem
+  crosses back over the inflow cut (01116500 is both). Over the limit: 02090380 (29.3 M), 06917000 (26.9 M), 02306647
+  (35.8 M), 03205470 (51.0 M), 05590800 (194.2 M), 01573000 (75.2 M), 01116500 (31.5 M), 03145173 (21.1 M), 03298200
+  (20.6 M), 02342500 (33.7 M), 01465850 (23.3 M), 06917240 (80.3 M), 08025500 (31.3 M), 03330500 (27.9 M), 03378550
+  (58.9 M), 05433000. Crossing back: 01116500, 02198690, 07048600.
+- The 3 reserves in `sites.json` (05454000, 01115276, 01608000) cannot cover 18.
+
+*Changed now:*
+1. **The draw is extended along the same seeded order**, in steps of 10 candidates (`screen.mjs --want 80`, `90`, ...),
+   capped at `--want 200`. Same seed, pool and rules. Before each step's result is used, rows 1-70 of the new
+   `candidates.json` are checked identical to the committed ones (id, order, drawRank); any difference stops the run.
+2. In each step: `screen.mjs`, then `sites.mjs` over the extended list (sites 1-40 and reserves 1-3 keep their roles;
+   further reserves follow in draw order), then `build.mjs --plan --site <id>` on each new reserve in draw order. The
+   per-reserve plans are kept in `rt2/plan-reserves.json`; `plan.json` stays the plan of the 40 sites.
+3. **Replacement rule unchanged**: a reserve replaces a site only for Invalid setup before any of its levels is read.
+   Each valid reserve replaces the earliest invalid site still unreplaced; an invalid reserve is skipped. Steps stop
+   once 40 sites have a valid setup; reserves left over stay unused. The roster, with every replacement and its reason,
+   is written to `rt2/roster.json` and committed before any build.
+4. If the cap is reached with fewer than 40 valid sites, the run stops and is reported; it then goes on with fewer than
+   40 sites, and the pass rule still needs at least 30 scored.
+5. **The 20 M limit stays at 1 m cells**, as registered (RT-2 runs at 2 m, but the limit is the app's and is not
+   re-tuned here).
+
+*Reported as a limit of the result:* the share of planned sites excluded by the cell limit, and the drainage area and
+slope of the valid sites against the excluded ones. The verdict covers **reaches FloodSim can build within its 20 M
+cell limit**; it does not cover large, flat, low-slope rivers, which this limit leaves out.
+
+`SHA256SUMS` is regenerated for this file only.
