@@ -152,3 +152,16 @@ Case: `CASES.md`, written before it ran. It runs as a check in `tests/run-outlet
 
 Both fixes are in CHI, not FloodSim. `joinAtGauge` projects the upper gauge onto the flowline, and the carve spreads
 over at least the bankfull width. CHI checks 1 to 8 still pass; check 1's formula now names the bankfull-width floor.
+
+## B16, B16b, B16c and B17 (3 Dec 2026; CHI `walls_e4.mjs --selftest`)
+
+| Case | Before (CHI E8 tool) | After (CHI A11) | Expected | Result |
+|---|---|---|---|---|
+| B16 as written (2 %, against normal depth) | top section at 3,000 m, −2.00 m | at 3,130 m, +0.60 m | ≤ 0.05 m | FAIL: wrong reference, the reach is supercritical (addendum) |
+| B16b (0.2 %, against normal depth) | −0.26 m | 0.000 m | ≤ 0.05 m | FAIL → PASS |
+| B16c (2 %, against critical depth) | −2.60 m | 0.000 m | ≤ 0.05 m | FAIL → PASS |
+| B17 (15 m channel, 9.6 km valley) | 2.196 m vs 2.337 m (−0.14 m) | 2.337 m vs 2.337 m | ≤ 0.10 m | FAIL → PASS |
+
+The fixes are in CHI's `cutReach`, not FloodSim:
+- sections are spaced evenly at no more than 200 m, so the last one falls on the gauge;
+- the channel is sampled at 4 m within ±300 m of the line, and at the wide step beyond.
