@@ -1,0 +1,2994 @@
+{
+ "made": "2026-12-03T21:23:14.274Z",
+ "rule": "closed if the lowest ground within 15 m along the channel stands more than 1 m above the higher of the lowest channel ground 50-150 m upstream and downstream (lowest across ±40 m of the NHD line, 3DEP 1 m); diagnostic only",
+ "sites": 38,
+ "audited": 38,
+ "failed": {},
+ "sitesWithClosedBelowGauge": 0,
+ "sitesWithClosedBelowGaugeIds": [],
+ "crossings": [
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 1205347537,
+    "kind": "highway=cycleway",
+    "name": "Ogden River Parkway",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": -875,
+   "side": "above",
+   "zCrossing": 1307.48,
+   "zUp": 1307.43,
+   "zDown": 1306.74,
+   "riseM": 0.04,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 1205347536,
+    "kind": "highway=footway",
+    "name": null,
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": -848,
+   "side": "above",
+   "zCrossing": 1307.21,
+   "zUp": 1307.4,
+   "zDown": 1306.73,
+   "riseM": -0.2,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 41874596,
+    "kind": "highway=tertiary",
+    "name": "Lincoln Avenue",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": -838,
+   "side": "above",
+   "zCrossing": 1307.1,
+   "zUp": 1307.41,
+   "zDown": 1306.7,
+   "riseM": -0.31,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 317476999,
+    "kind": "highway=cycleway",
+    "name": "Ogden River Parkway",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": -670,
+   "side": "above",
+   "zCrossing": 1306.7,
+   "zUp": 1306.74,
+   "zDown": 1305.83,
+   "riseM": -0.04,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 711807026,
+    "kind": "highway=footway",
+    "name": null,
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": -599,
+   "side": "above",
+   "zCrossing": 1305.98,
+   "zUp": 1306.69,
+   "zDown": 1305.76,
+   "riseM": -0.7,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 28258696,
+    "kind": "highway=secondary",
+    "name": "Wall Avenue",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": -588,
+   "side": "above",
+   "zCrossing": 1305.81,
+   "zUp": 1306.68,
+   "zDown": 1305.71,
+   "riseM": -0.86,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 711799607,
+    "kind": "highway=footway",
+    "name": null,
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": -578,
+   "side": "above",
+   "zCrossing": 1305.83,
+   "zUp": 1306.69,
+   "zDown": 1305.71,
+   "riseM": -0.86,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 28258697,
+    "kind": "highway=cycleway",
+    "name": "Ogden River Parkway",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": -482,
+   "side": "above",
+   "zCrossing": 1305.8,
+   "zUp": 1305.83,
+   "zDown": 1305.5,
+   "riseM": -0.02,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 1458223988,
+    "kind": "highway=footway",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": -101,
+   "side": "above",
+   "zCrossing": 1304.8,
+   "zUp": 1304.95,
+   "zDown": 1304.41,
+   "riseM": -0.15,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 28258688,
+    "kind": "highway=cycleway",
+    "name": "Ogden River Parkway",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 9,
+   "side": "below",
+   "zCrossing": 1304.4,
+   "zUp": 1304.6,
+   "zDown": 1304.2,
+   "riseM": -0.2,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 221688098,
+    "kind": "highway=cycleway",
+    "name": "Intermodal Hub Trail",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 44,
+   "side": "below",
+   "zCrossing": 1304.4,
+   "zUp": 1304.51,
+   "zDown": 1304.08,
+   "riseM": -0.11,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 221688098,
+    "kind": "highway=cycleway",
+    "name": "Intermodal Hub Trail",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 143,
+   "side": "below",
+   "zCrossing": 1304.2,
+   "zUp": 1304.27,
+   "zDown": 1304.01,
+   "riseM": -0.07,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 260698696,
+    "kind": "highway=path",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 216,
+   "side": "below",
+   "zCrossing": 1304.04,
+   "zUp": 1304.08,
+   "zDown": 1303.7,
+   "riseM": -0.04,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 41087610,
+    "kind": "railway=rail",
+    "name": "FrontRunner North Line",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 232,
+   "side": "below",
+   "zCrossing": 1304.03,
+   "zUp": 1304.08,
+   "zDown": 1303.08,
+   "riseM": -0.05,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 28258687,
+    "kind": "railway=rail",
+    "name": "UP Evanston Subdivision",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 246,
+   "side": "below",
+   "zCrossing": 1304.03,
+   "zUp": 1304.08,
+   "zDown": 1302.37,
+   "riseM": -0.04,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 346124313,
+    "kind": "railway=rail",
+    "name": "UP Evanston Subdivision",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 251,
+   "side": "below",
+   "zCrossing": 1304.01,
+   "zUp": 1304.08,
+   "zDown": 1302.33,
+   "riseM": -0.06,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 41744863,
+    "kind": "highway=service",
+    "name": null,
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 275,
+   "side": "below",
+   "zCrossing": 1304.01,
+   "zUp": 1304.04,
+   "zDown": 1302.24,
+   "riseM": -0.04,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 28258691,
+    "kind": "highway=cycleway",
+    "name": "21st Street Pond Trail",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 425,
+   "side": "below",
+   "zCrossing": 1301.52,
+   "zUp": 1303.71,
+   "zDown": 1301.41,
+   "riseM": -2.19,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 28258691,
+    "kind": "highway=cycleway",
+    "name": "21st Street Pond Trail",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 481,
+   "side": "below",
+   "zCrossing": 1301.41,
+   "zUp": 1302.24,
+   "zDown": 1301.41,
+   "riseM": -0.83,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 337922474,
+    "kind": "highway=cycleway",
+    "name": "Ogden River Parkway",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1754,
+   "side": "below",
+   "zCrossing": 1300.27,
+   "zUp": 1300.42,
+   "zDown": 1299.75,
+   "riseM": -0.16,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 151967022,
+    "kind": "highway=cycleway",
+    "name": null,
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1935,
+   "side": "below",
+   "zCrossing": 1299.78,
+   "zUp": 1299.9,
+   "zDown": 1299.2,
+   "riseM": -0.12,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 337922474,
+    "kind": "highway=cycleway",
+    "name": "Ogden River Parkway",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1977,
+   "side": "below",
+   "zCrossing": 1299.54,
+   "zUp": 1299.74,
+   "zDown": 1299.2,
+   "riseM": -0.2,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 37060536,
+    "kind": "highway=cycleway",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 2004,
+   "side": "below",
+   "zCrossing": 1299.56,
+   "zUp": 1299.74,
+   "zDown": 1299.2,
+   "riseM": -0.18,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 37060538,
+    "kind": "highway=cycleway",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 2014,
+   "side": "below",
+   "zCrossing": 1299.66,
+   "zUp": 1299.68,
+   "zDown": 1299.2,
+   "riseM": -0.02,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 37060537,
+    "kind": "highway=cycleway",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 2044,
+   "side": "below",
+   "zCrossing": 1299.2,
+   "zUp": 1299.55,
+   "zDown": 1299.2,
+   "riseM": -0.35,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 37060536,
+    "kind": "highway=cycleway",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 2044,
+   "side": "below",
+   "zCrossing": 1299.2,
+   "zUp": 1299.55,
+   "zDown": 1299.2,
+   "riseM": -0.35,
+   "closed": false
+  },
+  {
+   "site": "10140700",
+   "crossing": {
+    "osm": 337922474,
+    "kind": "highway=cycleway",
+    "name": "Ogden River Parkway",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 2072,
+   "side": "below",
+   "zCrossing": 1299.2,
+   "zUp": 1299.55,
+   "zDown": 1299.2,
+   "riseM": -0.35,
+   "closed": false
+  },
+  {
+   "site": "04125460",
+   "crossing": {
+    "osm": 229685736,
+    "kind": "highway=tertiary",
+    "name": "South 5 1/2 Road",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 40,
+   "side": "below",
+   "zCrossing": 250.73,
+   "zUp": 250.87,
+   "zDown": 250.56,
+   "riseM": -0.14,
+   "closed": false
+  },
+  {
+   "site": "04125460",
+   "crossing": {
+    "osm": 1192561337,
+    "kind": "railway=abandoned",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 490,
+   "side": "below",
+   "zCrossing": 249.48,
+   "zUp": 249.59,
+   "zDown": 249.2,
+   "riseM": -0.11,
+   "closed": false
+  },
+  {
+   "site": "06836500",
+   "crossing": {
+    "osm": 486385350,
+    "kind": "highway=tertiary",
+    "name": "Road 712",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": -4,
+   "side": "above",
+   "zCrossing": 764.07,
+   "zUp": 764.18,
+   "zDown": 763.97,
+   "riseM": -0.11,
+   "closed": false
+  },
+  {
+   "site": "06836500",
+   "crossing": {
+    "osm": 486385348,
+    "kind": "highway=unclassified",
+    "name": "Road 713",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 4213,
+   "side": "below",
+   "zCrossing": 759.27,
+   "zUp": 759.27,
+   "zDown": 758.63,
+   "riseM": 0,
+   "closed": false
+  },
+  {
+   "site": "13047600",
+   "crossing": {
+    "osm": 732829735,
+    "kind": "highway=tertiary",
+    "name": "East 1200 North",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": -16,
+   "side": "above",
+   "zCrossing": 1627.52,
+   "zUp": 1627.95,
+   "zDown": 1626.59,
+   "riseM": -0.43,
+   "closed": false
+  },
+  {
+   "site": "13047600",
+   "crossing": {
+    "osm": 307287943,
+    "kind": "railway=abandoned",
+    "name": "Ashton-Tetonia Rail Trail",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 1725,
+   "side": "below",
+   "zCrossing": 1619.05,
+   "zUp": 1619.37,
+   "zDown": 1618.53,
+   "riseM": -0.32,
+   "closed": false
+  },
+  {
+   "site": "0242354750",
+   "crossing": {
+    "osm": 822071232,
+    "kind": "highway=residential",
+    "name": "Chandalar Drive",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": -527,
+   "side": "above",
+   "zCrossing": 131.84,
+   "zUp": 131.87,
+   "zDown": 131.39,
+   "riseM": -0.02,
+   "closed": false
+  },
+  {
+   "site": "0242354750",
+   "crossing": {
+    "osm": 39219044,
+    "kind": "highway=tertiary",
+    "name": "Crosscreek Trail",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 44,
+   "side": "below",
+   "zCrossing": 131.24,
+   "zUp": 131.28,
+   "zDown": 130.83,
+   "riseM": -0.04,
+   "closed": false
+  },
+  {
+   "site": "0242354750",
+   "crossing": {
+    "osm": 874055916,
+    "kind": "highway=footway",
+    "name": null,
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 49,
+   "side": "below",
+   "zCrossing": 131.24,
+   "zUp": 131.26,
+   "zDown": 130.84,
+   "riseM": -0.02,
+   "closed": false
+  },
+  {
+   "site": "0242354750",
+   "crossing": {
+    "osm": 1483597076,
+    "kind": "highway=path",
+    "name": "Pelham Greenway Trail",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1891,
+   "side": "below",
+   "zCrossing": 128.25,
+   "zUp": 128.26,
+   "zDown": 128.25,
+   "riseM": -0.01,
+   "closed": false
+  },
+  {
+   "site": "0242354750",
+   "crossing": {
+    "osm": 1483597076,
+    "kind": "highway=path",
+    "name": "Pelham Greenway Trail",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1932,
+   "side": "below",
+   "zCrossing": 128.25,
+   "zUp": 128.18,
+   "zDown": 127.69,
+   "riseM": 0.07,
+   "closed": false
+  },
+  {
+   "site": "0242354750",
+   "crossing": {
+    "osm": 875659022,
+    "kind": "highway=footway",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 2029,
+   "side": "below",
+   "zCrossing": 128.27,
+   "zUp": 128.23,
+   "zDown": 127.62,
+   "riseM": 0.03,
+   "closed": false
+  },
+  {
+   "site": "0242354750",
+   "crossing": {
+    "osm": 8608476,
+    "kind": "highway=tertiary",
+    "name": "Bearden Road",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 2036,
+   "side": "below",
+   "zCrossing": 128.58,
+   "zUp": 128.24,
+   "zDown": 127.61,
+   "riseM": 0.34,
+   "closed": false
+  },
+  {
+   "site": "06402430",
+   "crossing": {
+    "osm": 1371362634,
+    "kind": "highway=path",
+    "name": "Centennial Trail #89",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 156,
+   "side": "below",
+   "zCrossing": 1251.81,
+   "zUp": 1252.53,
+   "zDown": 1249,
+   "riseM": -0.72,
+   "closed": false
+  },
+  {
+   "site": "06402430",
+   "crossing": {
+    "osm": 1371362624,
+    "kind": "highway=path",
+    "name": "Centennial Trail #89",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 308,
+   "side": "below",
+   "zCrossing": 1248.63,
+   "zUp": 1250.82,
+   "zDown": 1246.46,
+   "riseM": -2.19,
+   "closed": false
+  },
+  {
+   "site": "06402430",
+   "crossing": {
+    "osm": 1371362632,
+    "kind": "highway=path",
+    "name": "Centennial Trail #89",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 507,
+   "side": "below",
+   "zCrossing": 1245.05,
+   "zUp": 1246.5,
+   "zDown": 1242.68,
+   "riseM": -1.45,
+   "closed": false
+  },
+  {
+   "site": "06402430",
+   "crossing": {
+    "osm": 1371362627,
+    "kind": "highway=path",
+    "name": "Centennial Trail #89",
+    "bridge": "boardwalk",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 1582,
+   "side": "below",
+   "zCrossing": 1227.01,
+   "zUp": 1228.06,
+   "zDown": 1224.31,
+   "riseM": -1.05,
+   "closed": false
+  },
+  {
+   "site": "09143000",
+   "crossing": {
+    "osm": 1418236644,
+    "kind": "highway=track",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": -42,
+   "side": "above",
+   "zCrossing": 2511.82,
+   "zUp": 2514.55,
+   "zDown": 2506.41,
+   "riseM": -2.73,
+   "closed": false
+  },
+  {
+   "site": "03307000",
+   "crossing": {
+    "osm": 1156211390,
+    "kind": "highway=tertiary",
+    "name": "Milltown Road",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 2,
+   "side": "below",
+   "zCrossing": 185.6,
+   "zUp": 185.62,
+   "zDown": 185.55,
+   "riseM": -0.02,
+   "closed": false
+  },
+  {
+   "site": "05454000",
+   "crossing": {
+    "osm": 225993209,
+    "kind": "highway=primary",
+    "name": "Highway 1 Northeast",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 2,
+   "side": "below",
+   "zCrossing": 205.8,
+   "zUp": 206.41,
+   "zDown": 205.27,
+   "riseM": -0.62,
+   "closed": false
+  },
+  {
+   "site": "05454000",
+   "crossing": {
+    "osm": 775820017,
+    "kind": "highway=service",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 838,
+   "side": "below",
+   "zCrossing": 204.36,
+   "zUp": 204.48,
+   "zDown": 204.16,
+   "riseM": -0.12,
+   "closed": false
+  },
+  {
+   "site": "01581920",
+   "crossing": {
+    "osm": 84617449,
+    "kind": "highway=tertiary",
+    "name": "Falls Road",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 35,
+   "side": "below",
+   "zCrossing": 106.92,
+   "zUp": 106.98,
+   "zDown": 106.33,
+   "riseM": -0.06,
+   "closed": false
+  },
+  {
+   "site": "01581920",
+   "crossing": {
+    "osm": 84617447,
+    "kind": "highway=tertiary",
+    "name": "Masemore Road",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 1183,
+   "side": "below",
+   "zCrossing": 104.87,
+   "zUp": 104.92,
+   "zDown": 104.82,
+   "riseM": -0.05,
+   "closed": false
+  },
+  {
+   "site": "01581920",
+   "crossing": {
+    "osm": 295819887,
+    "kind": "highway=path",
+    "name": "Gunpowder South Trail (white)",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1533,
+   "side": "below",
+   "zCrossing": 104.16,
+   "zUp": 104.21,
+   "zDown": 103.87,
+   "riseM": -0.05,
+   "closed": false
+  },
+  {
+   "site": "01581920",
+   "crossing": {
+    "osm": 295819887,
+    "kind": "highway=path",
+    "name": "Gunpowder South Trail (white)",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1602,
+   "side": "below",
+   "zCrossing": 103.91,
+   "zUp": 104.16,
+   "zDown": 103.82,
+   "riseM": -0.25,
+   "closed": false
+  },
+  {
+   "site": "01581920",
+   "crossing": {
+    "osm": 295819887,
+    "kind": "highway=path",
+    "name": "Gunpowder South Trail (white)",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1669,
+   "side": "below",
+   "zCrossing": 103.87,
+   "zUp": 103.91,
+   "zDown": 103.79,
+   "riseM": -0.04,
+   "closed": false
+  },
+  {
+   "site": "01581920",
+   "crossing": {
+    "osm": 295819887,
+    "kind": "highway=path",
+    "name": "Gunpowder South Trail (white)",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1721,
+   "side": "below",
+   "zCrossing": 103.82,
+   "zUp": 103.87,
+   "zDown": 103.51,
+   "riseM": -0.05,
+   "closed": false
+  },
+  {
+   "site": "01581920",
+   "crossing": {
+    "osm": 295819887,
+    "kind": "highway=path",
+    "name": "Gunpowder South Trail (white)",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1758,
+   "side": "below",
+   "zCrossing": 103.8,
+   "zUp": 103.86,
+   "zDown": 103.33,
+   "riseM": -0.06,
+   "closed": false
+  },
+  {
+   "site": "01581920",
+   "crossing": {
+    "osm": 426503727,
+    "kind": "highway=path",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1967,
+   "side": "below",
+   "zCrossing": 103.09,
+   "zUp": 103.31,
+   "zDown": 102.8,
+   "riseM": -0.22,
+   "closed": false
+  },
+  {
+   "site": "01581920",
+   "crossing": {
+    "osm": 295819888,
+    "kind": "highway=path",
+    "name": "Gunpowder North Trail",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 2407,
+   "side": "below",
+   "zCrossing": 102.57,
+   "zUp": 102.6,
+   "zDown": 102.36,
+   "riseM": -0.03,
+   "closed": false
+  },
+  {
+   "site": "01115276",
+   "crossing": {
+    "osm": 19367103,
+    "kind": "highway=primary",
+    "name": "Plainfield Pike",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": -854,
+   "side": "above",
+   "zCrossing": 115.83,
+   "zUp": 116.66,
+   "zDown": 114.72,
+   "riseM": -0.83,
+   "closed": false
+  },
+  {
+   "site": "01115276",
+   "crossing": {
+    "osm": 19367103,
+    "kind": "highway=primary",
+    "name": "Plainfield Pike",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 45,
+   "side": "below",
+   "zCrossing": 101.56,
+   "zUp": 104.82,
+   "zDown": 96.37,
+   "riseM": -3.26,
+   "closed": false
+  },
+  {
+   "site": "01115276",
+   "crossing": {
+    "osm": 19366116,
+    "kind": "highway=secondary",
+    "name": "Tunk Hill Road",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 232,
+   "side": "below",
+   "zCrossing": 90.58,
+   "zUp": 96.76,
+   "zDown": 87.29,
+   "riseM": -6.18,
+   "closed": false
+  },
+  {
+   "site": "01608000",
+   "crossing": {
+    "osm": 922909733,
+    "kind": "highway=service",
+    "name": null,
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 1620,
+   "side": "below",
+   "zCrossing": 259.19,
+   "zUp": 259.2,
+   "zDown": 259.14,
+   "riseM": -0.01,
+   "closed": false
+  },
+  {
+   "site": "03500000",
+   "crossing": {
+    "osm": 435345803,
+    "kind": "highway=tertiary",
+    "name": null,
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 1481,
+   "side": "below",
+   "zCrossing": 610.87,
+   "zUp": 610.74,
+   "zDown": 610.29,
+   "riseM": 0.13,
+   "closed": false
+  },
+  {
+   "site": "03500000",
+   "crossing": {
+    "osm": 49393876,
+    "kind": "highway=trunk",
+    "name": "Sylva Road",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 1765,
+   "side": "below",
+   "zCrossing": 610.5,
+   "zUp": 610.4,
+   "zDown": 610.24,
+   "riseM": 0.1,
+   "closed": false
+  },
+  {
+   "site": "03500000",
+   "crossing": {
+    "osm": 49393879,
+    "kind": "highway=trunk",
+    "name": "Sylva Road",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 1786,
+   "side": "below",
+   "zCrossing": 610.5,
+   "zUp": 610.48,
+   "zDown": 610.24,
+   "riseM": 0.02,
+   "closed": false
+  },
+  {
+   "site": "03500000",
+   "crossing": {
+    "osm": 544229307,
+    "kind": "highway=cycleway",
+    "name": "Little Tennessee River Greenway",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 1965,
+   "side": "below",
+   "zCrossing": 610.46,
+   "zUp": 610.24,
+   "zDown": 610.39,
+   "riseM": 0.07,
+   "closed": false
+  },
+  {
+   "site": "03500000",
+   "crossing": {
+    "osm": 544229308,
+    "kind": "highway=cycleway",
+    "name": "Little Tennessee River Greenway",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 2147,
+   "side": "below",
+   "zCrossing": 610.5,
+   "zUp": 610.34,
+   "zDown": 610.35,
+   "riseM": 0.15,
+   "closed": false
+  },
+  {
+   "site": "03500000",
+   "crossing": {
+    "osm": 544229302,
+    "kind": "highway=cycleway",
+    "name": "Little Tennessee River Greenway",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 2184,
+   "side": "below",
+   "zCrossing": 610.5,
+   "zUp": 610.39,
+   "zDown": 610.07,
+   "riseM": 0.11,
+   "closed": false
+  },
+  {
+   "site": "03500000",
+   "crossing": {
+    "osm": 132188449,
+    "kind": "highway=tertiary",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 3238,
+   "side": "below",
+   "zCrossing": 609.74,
+   "zUp": 609.79,
+   "zDown": 609.54,
+   "riseM": -0.05,
+   "closed": false
+  },
+  {
+   "site": "03500000",
+   "crossing": {
+    "osm": 418032283,
+    "kind": "highway=cycleway",
+    "name": "Little Tennessee River Greenway",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 3433,
+   "side": "below",
+   "zCrossing": 609.68,
+   "zUp": 609.54,
+   "zDown": 609.67,
+   "riseM": 0.01,
+   "closed": false
+  },
+  {
+   "site": "03500000",
+   "crossing": {
+    "osm": 448277170,
+    "kind": "highway=cycleway",
+    "name": "Little Tennessee River Greenway",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 3604,
+   "side": "below",
+   "zCrossing": 609.67,
+   "zUp": 609.68,
+   "zDown": 609.67,
+   "riseM": 0,
+   "closed": false
+  },
+  {
+   "site": "03500000",
+   "crossing": {
+    "osm": 448277170,
+    "kind": "highway=cycleway",
+    "name": "Little Tennessee River Greenway",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 3668,
+   "side": "below",
+   "zCrossing": 609.67,
+   "zUp": 609.67,
+   "zDown": 609.66,
+   "riseM": 0,
+   "closed": false
+  },
+  {
+   "site": "03500000",
+   "crossing": {
+    "osm": 544229314,
+    "kind": "highway=cycleway",
+    "name": "Little Tennessee River Greenway",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 4400,
+   "side": "below",
+   "zCrossing": 609.64,
+   "zUp": 609.65,
+   "zDown": 609.53,
+   "riseM": 0,
+   "closed": false
+  },
+  {
+   "site": "03500000",
+   "crossing": {
+    "osm": 997611931,
+    "kind": "highway=cycleway",
+    "name": "Little Tennessee River Greenway",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 4697,
+   "side": "below",
+   "zCrossing": 609.63,
+   "zUp": 609.62,
+   "zDown": 609.63,
+   "riseM": 0,
+   "closed": false
+  },
+  {
+   "site": "03500000",
+   "crossing": {
+    "osm": 417687667,
+    "kind": "highway=secondary",
+    "name": "East Main Street",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 4706,
+   "side": "below",
+   "zCrossing": 609.63,
+   "zUp": 609.62,
+   "zDown": 609.63,
+   "riseM": 0,
+   "closed": false
+  },
+  {
+   "site": "03500000",
+   "crossing": {
+    "osm": 417687714,
+    "kind": "highway=secondary",
+    "name": "Northeast Main Street",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 4738,
+   "side": "below",
+   "zCrossing": 609.63,
+   "zUp": 609.63,
+   "zDown": 609.62,
+   "riseM": 0,
+   "closed": false
+  },
+  {
+   "site": "03202750",
+   "crossing": {
+    "osm": 607642425,
+    "kind": "highway=tertiary",
+    "name": "Charley Hatfield Road",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": -129,
+   "side": "above",
+   "zCrossing": 345.9,
+   "zUp": 346.26,
+   "zDown": 345.62,
+   "riseM": -0.36,
+   "closed": false
+  },
+  {
+   "site": "03202750",
+   "crossing": {
+    "osm": 168833944,
+    "kind": "railway=abandoned",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 933,
+   "side": "below",
+   "zCrossing": 343.92,
+   "zUp": 343.97,
+   "zDown": 343.94,
+   "riseM": -0.06,
+   "closed": false
+  },
+  {
+   "site": "03202750",
+   "crossing": {
+    "osm": 168833944,
+    "kind": "railway=abandoned",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1816,
+   "side": "below",
+   "zCrossing": 340.07,
+   "zUp": 340.1,
+   "zDown": 339.74,
+   "riseM": -0.03,
+   "closed": false
+  },
+  {
+   "site": "03202750",
+   "crossing": {
+    "osm": 168833944,
+    "kind": "railway=abandoned",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1998,
+   "side": "below",
+   "zCrossing": 339.7,
+   "zUp": 339.74,
+   "zDown": 339.03,
+   "riseM": -0.04,
+   "closed": false
+  },
+  {
+   "site": "06342260",
+   "crossing": {
+    "osm": 9742866,
+    "kind": "highway=track",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": -721,
+   "side": "above",
+   "zCrossing": 569.62,
+   "zUp": 570.87,
+   "zDown": 569.59,
+   "riseM": -1.25,
+   "closed": false
+  },
+  {
+   "site": "010965852",
+   "crossing": {
+    "osm": 69340879,
+    "kind": "highway=secondary",
+    "name": "Mammoth Road",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": -68,
+   "side": "above",
+   "zCrossing": 47.65,
+   "zUp": 47.61,
+   "zDown": 47.49,
+   "riseM": 0.04,
+   "closed": false
+  },
+  {
+   "site": "010965852",
+   "crossing": {
+    "osm": 69340881,
+    "kind": "highway=residential",
+    "name": "Castle Hill Road",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 1165,
+   "side": "below",
+   "zCrossing": 44.07,
+   "zUp": 44.52,
+   "zDown": 43.9,
+   "riseM": -0.46,
+   "closed": false
+  },
+  {
+   "site": "010965852",
+   "crossing": {
+    "osm": 778513913,
+    "kind": "highway=service",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1192,
+   "side": "below",
+   "zCrossing": 44.12,
+   "zUp": 44.32,
+   "zDown": 43.83,
+   "riseM": -0.2,
+   "closed": false
+  },
+  {
+   "site": "010965852",
+   "crossing": {
+    "osm": 82391569,
+    "kind": "highway=tertiary",
+    "name": "Tallant Road",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1643,
+   "side": "below",
+   "zCrossing": 43.53,
+   "zUp": 43.55,
+   "zDown": 43.24,
+   "riseM": -0.02,
+   "closed": false
+  },
+  {
+   "site": "01672500",
+   "crossing": {
+    "osm": 160416439,
+    "kind": "highway=primary",
+    "name": "West Patrick Henry Road",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": -44,
+   "side": "above",
+   "zCrossing": 27.01,
+   "zUp": 27.03,
+   "zDown": 26.94,
+   "riseM": -0.02,
+   "closed": false
+  },
+  {
+   "site": "01672500",
+   "crossing": {
+    "osm": 160416305,
+    "kind": "highway=tertiary",
+    "name": "Horseshoe Bridge Road",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 3166,
+   "side": "below",
+   "zCrossing": 24.31,
+   "zUp": 24.31,
+   "zDown": 24.31,
+   "riseM": 0,
+   "closed": false
+  },
+  {
+   "site": "01452000",
+   "crossing": {
+    "osm": 593878921,
+    "kind": "highway=cycleway",
+    "name": "Jordan Creek Greenway",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": -98,
+   "side": "above",
+   "zCrossing": 78.71,
+   "zUp": 78.99,
+   "zDown": 78.64,
+   "riseM": -0.28,
+   "closed": false
+  },
+  {
+   "site": "01452000",
+   "crossing": {
+    "osm": 593878921,
+    "kind": "highway=cycleway",
+    "name": "Jordan Creek Greenway",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": -18,
+   "side": "above",
+   "zCrossing": 78.64,
+   "zUp": 78.71,
+   "zDown": 78.52,
+   "riseM": -0.07,
+   "closed": false
+  },
+  {
+   "site": "01452000",
+   "crossing": {
+    "osm": 1483315671,
+    "kind": "highway=footway",
+    "name": null,
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "3"
+   },
+   "fromGaugeM": 107,
+   "side": "below",
+   "zCrossing": 78.58,
+   "zUp": 78.64,
+   "zDown": 77.8,
+   "riseM": -0.06,
+   "closed": false
+  },
+  {
+   "site": "01452000",
+   "crossing": {
+    "osm": 826064449,
+    "kind": "highway=primary",
+    "name": "MacArthur Road",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "3"
+   },
+   "fromGaugeM": 113,
+   "side": "below",
+   "zCrossing": 78.56,
+   "zUp": 78.65,
+   "zDown": 77.78,
+   "riseM": -0.09,
+   "closed": false
+  },
+  {
+   "site": "01452000",
+   "crossing": {
+    "osm": 30996012,
+    "kind": "highway=primary",
+    "name": "MacArthur Road",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "3"
+   },
+   "fromGaugeM": 125,
+   "side": "below",
+   "zCrossing": 78.52,
+   "zUp": 78.64,
+   "zDown": 77.78,
+   "riseM": -0.12,
+   "closed": false
+  },
+  {
+   "site": "01452000",
+   "crossing": {
+    "osm": 907364664,
+    "kind": "highway=footway",
+    "name": null,
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "3"
+   },
+   "fromGaugeM": 131,
+   "side": "below",
+   "zCrossing": 78.43,
+   "zUp": 78.66,
+   "zDown": 77.78,
+   "riseM": -0.23,
+   "closed": false
+  },
+  {
+   "site": "01452000",
+   "crossing": {
+    "osm": 96566496,
+    "kind": "highway=tertiary",
+    "name": null,
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "3"
+   },
+   "fromGaugeM": 1219,
+   "side": "below",
+   "zCrossing": 76.29,
+   "zUp": 76.44,
+   "zDown": 76.06,
+   "riseM": -0.14,
+   "closed": false
+  },
+  {
+   "site": "01452000",
+   "crossing": {
+    "osm": 96565320,
+    "kind": "railway=dismantled",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 2061,
+   "side": "below",
+   "zCrossing": 75.28,
+   "zUp": 75.51,
+   "zDown": 74.7,
+   "riseM": -0.23,
+   "closed": false
+  },
+  {
+   "site": "01452000",
+   "crossing": {
+    "osm": 1539862122,
+    "kind": "highway=footway",
+    "name": null,
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 2125,
+   "side": "below",
+   "zCrossing": 74.77,
+   "zUp": 75.29,
+   "zDown": 74.7,
+   "riseM": -0.51,
+   "closed": false
+  },
+  {
+   "site": "01452000",
+   "crossing": {
+    "osm": 169332631,
+    "kind": "highway=tertiary",
+    "name": "Sumner Avenue",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "3"
+   },
+   "fromGaugeM": 2129,
+   "side": "below",
+   "zCrossing": 74.75,
+   "zUp": 75.26,
+   "zDown": 74.71,
+   "riseM": -0.51,
+   "closed": false
+  },
+  {
+   "site": "01452000",
+   "crossing": {
+    "osm": 1424243044,
+    "kind": "highway=footway",
+    "name": null,
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 2580,
+   "side": "below",
+   "zCrossing": 74.46,
+   "zUp": 74.54,
+   "zDown": 74.32,
+   "riseM": -0.08,
+   "closed": false
+  },
+  {
+   "site": "01452000",
+   "crossing": {
+    "osm": 41738889,
+    "kind": "highway=primary",
+    "name": "Tilghman Street",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "3"
+   },
+   "fromGaugeM": 2587,
+   "side": "below",
+   "zCrossing": 74.43,
+   "zUp": 74.54,
+   "zDown": 74.32,
+   "riseM": -0.11,
+   "closed": false
+  },
+  {
+   "site": "11372000",
+   "crossing": {
+    "osm": 620578186,
+    "kind": "highway=residential",
+    "name": "Placer Road",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": -96,
+   "side": "above",
+   "zCrossing": 206.97,
+   "zUp": 207,
+   "zDown": 205.44,
+   "riseM": -0.03,
+   "closed": false
+  },
+  {
+   "site": "11372000",
+   "crossing": {
+    "osm": 32528033,
+    "kind": "highway=secondary",
+    "name": "Placer Road",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 309,
+   "side": "below",
+   "zCrossing": 203.3,
+   "zUp": 203.47,
+   "zDown": 201.45,
+   "riseM": -0.17,
+   "closed": false
+  },
+  {
+   "site": "04276842",
+   "crossing": {
+    "osm": 1415222435,
+    "kind": "highway=tertiary",
+    "name": "Middle Road",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": -732,
+   "side": "above",
+   "zCrossing": 88.32,
+   "zUp": 90.75,
+   "zDown": 79.39,
+   "riseM": -2.43,
+   "closed": false
+  },
+  {
+   "site": "04276842",
+   "crossing": {
+    "osm": 20086062,
+    "kind": "highway=residential",
+    "name": "Fish Hatchery Road",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 91,
+   "side": "below",
+   "zCrossing": 65.03,
+   "zUp": 65.88,
+   "zDown": 62.79,
+   "riseM": -0.85,
+   "closed": false
+  },
+  {
+   "site": "04276842",
+   "crossing": {
+    "osm": 1415222432,
+    "kind": "highway=tertiary",
+    "name": "Creek Road",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 1121,
+   "side": "below",
+   "zCrossing": 49.3,
+   "zUp": 49.76,
+   "zDown": 47.54,
+   "riseM": -0.46,
+   "closed": false
+  },
+  {
+   "site": "10265150",
+   "crossing": {
+    "osm": 203170864,
+    "kind": "highway=track",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1002,
+   "side": "below",
+   "zCrossing": 2113.2,
+   "zUp": 2113.55,
+   "zDown": 2112.31,
+   "riseM": -0.35,
+   "closed": false
+  },
+  {
+   "site": "10265150",
+   "crossing": {
+    "osm": 1259130738,
+    "kind": "highway=unclassified",
+    "name": "Owens River Road",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1239,
+   "side": "below",
+   "zCrossing": 2111.35,
+   "zUp": 2112.07,
+   "zDown": 2110.74,
+   "riseM": -0.72,
+   "closed": false
+  },
+  {
+   "site": "06923250",
+   "crossing": {
+    "osm": 1381697217,
+    "kind": "highway=tertiary",
+    "name": "MO K",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": -5,
+   "side": "above",
+   "zCrossing": 275.34,
+   "zUp": 275.37,
+   "zDown": 275.15,
+   "riseM": -0.03,
+   "closed": false
+  },
+  {
+   "site": "03565500",
+   "crossing": {
+    "osm": 1153078323,
+    "kind": "highway=residential",
+    "name": "County Road 730",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": -45,
+   "side": "above",
+   "zCrossing": 219.26,
+   "zUp": 219.29,
+   "zDown": 218.45,
+   "riseM": -0.03,
+   "closed": false
+  },
+  {
+   "site": "03565500",
+   "crossing": {
+    "osm": 1153077660,
+    "kind": "highway=residential",
+    "name": "County Road 732",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1765,
+   "side": "below",
+   "zCrossing": 216.35,
+   "zUp": 216.42,
+   "zDown": 216.22,
+   "riseM": -0.07,
+   "closed": false
+  },
+  {
+   "site": "03565500",
+   "crossing": {
+    "osm": 19539155,
+    "kind": "highway=service",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 3278,
+   "side": "below",
+   "zCrossing": 214.29,
+   "zUp": 214.32,
+   "zDown": 213.9,
+   "riseM": -0.03,
+   "closed": false
+  },
+  {
+   "site": "03565500",
+   "crossing": {
+    "osm": 240853873,
+    "kind": "highway=secondary",
+    "name": "Bowater Road",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 3445,
+   "side": "below",
+   "zCrossing": 213.81,
+   "zUp": 213.96,
+   "zDown": 213.74,
+   "riseM": -0.15,
+   "closed": false
+  },
+  {
+   "site": "03431060",
+   "crossing": {
+    "osm": 27696192,
+    "kind": "highway=trunk",
+    "name": "Briley Parkway",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": -941,
+   "side": "above",
+   "zCrossing": 134.4,
+   "zUp": 134.42,
+   "zDown": 134.25,
+   "riseM": -0.02,
+   "closed": false
+  },
+  {
+   "site": "03431060",
+   "crossing": {
+    "osm": 681048855,
+    "kind": "highway=tertiary",
+    "name": "East Thompson Lane",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 201,
+   "side": "below",
+   "zCrossing": 132.7,
+   "zUp": 132.7,
+   "zDown": 132.64,
+   "riseM": 0,
+   "closed": false
+  },
+  {
+   "site": "03431060",
+   "crossing": {
+    "osm": 681048854,
+    "kind": "highway=footway",
+    "name": null,
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 695,
+   "side": "below",
+   "zCrossing": 132.15,
+   "zUp": 132.22,
+   "zDown": 132.06,
+   "riseM": -0.07,
+   "closed": false
+  },
+  {
+   "site": "03431060",
+   "crossing": {
+    "osm": 905637814,
+    "kind": "highway=footway",
+    "name": null,
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 2585,
+   "side": "below",
+   "zCrossing": 128.63,
+   "zUp": 128.73,
+   "zDown": 128,
+   "riseM": -0.09,
+   "closed": false
+  },
+  {
+   "site": "03431060",
+   "crossing": {
+    "osm": 276926364,
+    "kind": "highway=primary",
+    "name": "Murfreesboro Pike",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 2593,
+   "side": "below",
+   "zCrossing": 128.63,
+   "zUp": 128.71,
+   "zDown": 127.99,
+   "riseM": -0.08,
+   "closed": false
+  },
+  {
+   "site": "03431060",
+   "crossing": {
+    "osm": 276926362,
+    "kind": "highway=primary",
+    "name": "Murfreesboro Pike",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 2606,
+   "side": "below",
+   "zCrossing": 128.63,
+   "zUp": 128.64,
+   "zDown": 127.98,
+   "riseM": 0,
+   "closed": false
+  },
+  {
+   "site": "03431060",
+   "crossing": {
+    "osm": 1193887499,
+    "kind": "highway=footway",
+    "name": null,
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 2614,
+   "side": "below",
+   "zCrossing": 128.63,
+   "zUp": 128.63,
+   "zDown": 127.96,
+   "riseM": 0,
+   "closed": false
+  },
+  {
+   "site": "13147900",
+   "crossing": {
+    "osm": 13724682,
+    "kind": "highway=track",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": -481,
+   "side": "above",
+   "zCrossing": 1622.75,
+   "zUp": 1623.39,
+   "zDown": 1621.45,
+   "riseM": -0.63,
+   "closed": false
+  },
+  {
+   "site": "13147900",
+   "crossing": {
+    "osm": 13725379,
+    "kind": "highway=track",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": -34,
+   "side": "above",
+   "zCrossing": 1619.51,
+   "zUp": 1620.01,
+   "zDown": 1618.71,
+   "riseM": -0.5,
+   "closed": false
+  },
+  {
+   "site": "13147900",
+   "crossing": {
+    "osm": 13725379,
+    "kind": "highway=track",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 121,
+   "side": "below",
+   "zCrossing": 1618.52,
+   "zUp": 1619.45,
+   "zDown": 1617.94,
+   "riseM": -0.93,
+   "closed": false
+  },
+  {
+   "site": "05382325",
+   "crossing": {
+    "osm": 327373383,
+    "kind": "highway=service",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": -403,
+   "side": "above",
+   "zCrossing": 232.8,
+   "zUp": 232.92,
+   "zDown": 232.61,
+   "riseM": -0.12,
+   "closed": false
+  },
+  {
+   "site": "05382325",
+   "crossing": {
+    "osm": 375200415,
+    "kind": "highway=path",
+    "name": null,
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": -267,
+   "side": "above",
+   "zCrossing": 232.6,
+   "zUp": 232.68,
+   "zDown": 232.5,
+   "riseM": -0.08,
+   "closed": false
+  },
+  {
+   "site": "05382325",
+   "crossing": {
+    "osm": 822330936,
+    "kind": "highway=tertiary",
+    "name": "South Water Street",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": -244,
+   "side": "above",
+   "zCrossing": 232.59,
+   "zUp": 232.64,
+   "zDown": 232.48,
+   "riseM": -0.06,
+   "closed": false
+  },
+  {
+   "site": "05382325",
+   "crossing": {
+    "osm": 491836448,
+    "kind": "highway=residential",
+    "name": "South Court Street",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": -108,
+   "side": "above",
+   "zCrossing": 232.48,
+   "zUp": 232.53,
+   "zDown": 232.33,
+   "riseM": -0.05,
+   "closed": false
+  },
+  {
+   "site": "05382325",
+   "crossing": {
+    "osm": 491836448,
+    "kind": "highway=residential",
+    "name": "South Court Street",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 56,
+   "side": "below",
+   "zCrossing": 232.32,
+   "zUp": 232.34,
+   "zDown": 232.29,
+   "riseM": -0.02,
+   "closed": false
+  },
+  {
+   "site": "05382325",
+   "crossing": {
+    "osm": 21521252,
+    "kind": "highway=service",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 61,
+   "side": "below",
+   "zCrossing": 232.32,
+   "zUp": 232.34,
+   "zDown": 232.29,
+   "riseM": -0.02,
+   "closed": false
+  },
+  {
+   "site": "05382325",
+   "crossing": {
+    "osm": 21520511,
+    "kind": "highway=service",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 273,
+   "side": "below",
+   "zCrossing": 232.27,
+   "zUp": 232.29,
+   "zDown": 232.1,
+   "riseM": -0.02,
+   "closed": false
+  },
+  {
+   "site": "05382325",
+   "crossing": {
+    "osm": 21521252,
+    "kind": "highway=service",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 403,
+   "side": "below",
+   "zCrossing": 232.11,
+   "zUp": 232.25,
+   "zDown": 231.91,
+   "riseM": -0.13,
+   "closed": false
+  },
+  {
+   "site": "05382325",
+   "crossing": {
+    "osm": 85891503,
+    "kind": "highway=primary",
+    "name": "South Black River Street",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 1394,
+   "side": "below",
+   "zCrossing": 231.12,
+   "zUp": 231.14,
+   "zDown": 230.98,
+   "riseM": -0.02,
+   "closed": false
+  },
+  {
+   "site": "06622700",
+   "crossing": {
+    "osm": 15707627,
+    "kind": "highway=unclassified",
+    "name": "North Brush Creek Road",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 385,
+   "side": "below",
+   "zCrossing": 2444.97,
+   "zUp": 2446.11,
+   "zDown": 2441.29,
+   "riseM": -1.14,
+   "closed": false
+  },
+  {
+   "site": "07326000",
+   "crossing": {
+    "osm": 14701641,
+    "kind": "highway=unclassified",
+    "name": "County Street 2550",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 5,
+   "side": "below",
+   "zCrossing": 383.46,
+   "zUp": 383.37,
+   "zDown": 383.36,
+   "riseM": 0.09,
+   "closed": false
+  },
+  {
+   "site": "07326000",
+   "crossing": {
+    "osm": 14705597,
+    "kind": "highway=secondary",
+    "name": "OK 146",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1778,
+   "side": "below",
+   "zCrossing": 381.7,
+   "zUp": 381.63,
+   "zDown": 381.44,
+   "riseM": 0.08,
+   "closed": false
+  },
+  {
+   "site": "07326000",
+   "crossing": {
+    "osm": 14698999,
+    "kind": "highway=residential",
+    "name": "E1300 Road",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 3048,
+   "side": "below",
+   "zCrossing": 380.4,
+   "zUp": 380.43,
+   "zDown": 380.05,
+   "riseM": -0.03,
+   "closed": false
+  },
+  {
+   "site": "07326000",
+   "crossing": {
+    "osm": 14699707,
+    "kind": "highway=residential",
+    "name": "N2560 Road",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 5005,
+   "side": "below",
+   "zCrossing": 377.74,
+   "zUp": 378.09,
+   "zDown": 377.68,
+   "riseM": -0.35,
+   "closed": false
+  },
+  {
+   "site": "09258050",
+   "crossing": {
+    "osm": 15692471,
+    "kind": "highway=track",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 6,
+   "side": "below",
+   "zCrossing": 2085.35,
+   "zUp": 2085.27,
+   "zDown": 2084.97,
+   "riseM": 0.08,
+   "closed": false
+  },
+  {
+   "site": "09258050",
+   "crossing": {
+    "osm": 15694128,
+    "kind": "highway=track",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1674,
+   "side": "below",
+   "zCrossing": 2081.17,
+   "zUp": 2081.18,
+   "zDown": 2080.43,
+   "riseM": -0.01,
+   "closed": false
+  },
+  {
+   "site": "14046890",
+   "crossing": {
+    "osm": 5399125,
+    "kind": "highway=unclassified",
+    "name": "Clarno Road",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": -16,
+   "side": "above",
+   "zCrossing": 408.55,
+   "zUp": 409.62,
+   "zDown": 405.57,
+   "riseM": -1.07,
+   "closed": false
+  },
+  {
+   "site": "08053500",
+   "crossing": {
+    "osm": 335840832,
+    "kind": "highway=secondary",
+    "name": "FM 156",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": -66,
+   "side": "above",
+   "zCrossing": 185.45,
+   "zUp": 185.54,
+   "zDown": 185.42,
+   "riseM": -0.09,
+   "closed": false
+  },
+  {
+   "site": "08053500",
+   "crossing": {
+    "osm": 335840835,
+    "kind": "railway=rail",
+    "name": "BNSF Fort Worth Subdivision",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": -10,
+   "side": "above",
+   "zCrossing": 185.44,
+   "zUp": 185.46,
+   "zDown": 185.41,
+   "riseM": -0.03,
+   "closed": false
+  },
+  {
+   "site": "01632900",
+   "crossing": {
+    "osm": 992736668,
+    "kind": "highway=unclassified",
+    "name": "Smith Creek Road",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 1,
+   "side": "below",
+   "zCrossing": 268.98,
+   "zUp": 269.08,
+   "zDown": 268.94,
+   "riseM": -0.1,
+   "closed": false
+  },
+  {
+   "site": "01445500",
+   "crossing": {
+    "osm": 11794482,
+    "kind": "highway=tertiary",
+    "name": "Pequest Furnace Road",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": -737,
+   "side": "above",
+   "zCrossing": 123.19,
+   "zUp": 123.57,
+   "zDown": 122.65,
+   "riseM": -0.38,
+   "closed": false
+  },
+  {
+   "site": "01445500",
+   "crossing": {
+    "osm": 224108450,
+    "kind": "highway=path",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 7,
+   "side": "below",
+   "zCrossing": 121.75,
+   "zUp": 122.08,
+   "zDown": 121.59,
+   "riseM": -0.32,
+   "closed": false
+  },
+  {
+   "site": "01445500",
+   "crossing": {
+    "osm": 356872594,
+    "kind": "railway=abandoned",
+    "name": "Pequeset Furnace Railroad",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 74,
+   "side": "below",
+   "zCrossing": 121.72,
+   "zUp": 121.75,
+   "zDown": 121.52,
+   "riseM": -0.02,
+   "closed": false
+  },
+  {
+   "site": "01445500",
+   "crossing": {
+    "osm": 224108442,
+    "kind": "railway=abandoned",
+    "name": "Pequest WMA Trail",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 88,
+   "side": "below",
+   "zCrossing": 121.68,
+   "zUp": 121.76,
+   "zDown": 121.52,
+   "riseM": -0.08,
+   "closed": false
+  },
+  {
+   "site": "08386505",
+   "crossing": {
+    "osm": 14512477,
+    "kind": "highway=residential",
+    "name": "Malone Road",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 512,
+   "side": "below",
+   "zCrossing": 2166.89,
+   "zUp": 2169.08,
+   "zDown": 2162.54,
+   "riseM": -2.19,
+   "closed": false
+  },
+  {
+   "site": "08386505",
+   "crossing": {
+    "osm": 14513482,
+    "kind": "highway=residential",
+    "name": "Martin Road",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 556,
+   "side": "below",
+   "zCrossing": 2165.53,
+   "zUp": 2167.32,
+   "zDown": 2161.56,
+   "riseM": -1.79,
+   "closed": false
+  },
+  {
+   "site": "08386505",
+   "crossing": {
+    "osm": 14516710,
+    "kind": "highway=residential",
+    "name": "Mc Daniel Drive",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 879,
+   "side": "below",
+   "zCrossing": 2155.46,
+   "zUp": 2157.38,
+   "zDown": 2149.82,
+   "riseM": -1.92,
+   "closed": false
+  },
+  {
+   "site": "08386505",
+   "crossing": {
+    "osm": 1419255509,
+    "kind": "highway=residential",
+    "name": "North Loop Road",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1185,
+   "side": "below",
+   "zCrossing": 2143.13,
+   "zUp": 2147.24,
+   "zDown": 2139.01,
+   "riseM": -4.1,
+   "closed": false
+  },
+  {
+   "site": "08386505",
+   "crossing": {
+    "osm": 14512590,
+    "kind": "highway=residential",
+    "name": "North Loop Road",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 1686,
+   "side": "below",
+   "zCrossing": 2130.35,
+   "zUp": 2131.98,
+   "zDown": 2125.77,
+   "riseM": -1.63,
+   "closed": false
+  },
+  {
+   "site": "01197500",
+   "crossing": {
+    "osm": 1225556705,
+    "kind": "highway=path",
+    "name": null,
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 53,
+   "side": "below",
+   "zCrossing": 208.59,
+   "zUp": 208.66,
+   "zDown": 208.24,
+   "riseM": -0.07,
+   "closed": false
+  },
+  {
+   "site": "01197500",
+   "crossing": {
+    "osm": 972886099,
+    "kind": "highway=tertiary",
+    "name": "Division Street",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 64,
+   "side": "below",
+   "zCrossing": 208.58,
+   "zUp": 208.65,
+   "zDown": 208.2,
+   "riseM": -0.07,
+   "closed": false
+  },
+  {
+   "site": "01197500",
+   "crossing": {
+    "osm": 743658791,
+    "kind": "highway=path",
+    "name": "Housatonic Flats Trail",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 3045,
+   "side": "below",
+   "zCrossing": 205.78,
+   "zUp": 205.82,
+   "zDown": 205.7,
+   "riseM": -0.04,
+   "closed": false
+  },
+  {
+   "site": "01197500",
+   "crossing": {
+    "osm": 743658791,
+    "kind": "highway=path",
+    "name": "Housatonic Flats Trail",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 3111,
+   "side": "below",
+   "zCrossing": 205.73,
+   "zUp": 205.78,
+   "zDown": 205.7,
+   "riseM": -0.05,
+   "closed": false
+  },
+  {
+   "site": "08266820",
+   "crossing": {
+    "osm": 1521093879,
+    "kind": "highway=service",
+    "name": null,
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": -172,
+   "side": "above",
+   "zCrossing": 2158.81,
+   "zUp": 2159.8,
+   "zDown": 2157.82,
+   "riseM": -0.99,
+   "closed": false
+  },
+  {
+   "site": "08266820",
+   "crossing": {
+    "osm": 1524538544,
+    "kind": "highway=path",
+    "name": "VC to Hatchery Trail",
+    "bridge": "yes",
+    "culvert": null,
+    "tunnel": null,
+    "layer": "1"
+   },
+   "fromGaugeM": 26,
+   "side": "below",
+   "zCrossing": 2157.28,
+   "zUp": 2157.85,
+   "zDown": 2155.8,
+   "riseM": -0.57,
+   "closed": false
+  },
+  {
+   "site": "08266820",
+   "crossing": {
+    "osm": 1118240751,
+    "kind": "highway=path",
+    "name": "VC to Hatchery Trail",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 41,
+   "side": "below",
+   "zCrossing": 2157.18,
+   "zUp": 2157.79,
+   "zDown": 2155.8,
+   "riseM": -0.61,
+   "closed": false
+  },
+  {
+   "site": "01123000",
+   "crossing": {
+    "osm": 983744535,
+    "kind": "highway=residential",
+    "name": "Woodchuck Hill Road",
+    "bridge": null,
+    "culvert": null,
+    "tunnel": null,
+    "layer": null
+   },
+   "fromGaugeM": 205,
+   "side": "below",
+   "zCrossing": 65.88,
+   "zUp": 66.18,
+   "zDown": 64.37,
+   "riseM": -0.3,
+   "closed": false
+  }
+ ]
+}
