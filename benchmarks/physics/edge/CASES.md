@@ -243,3 +243,41 @@ normal depth.
     Before the fix, expected about 0.002 × 130 = 0.26 m low.
   - **B16c:** the 2 % reach. The top level is within 0.05 m of the critical-depth surface of a section cut at
     x = 3,130 m.
+
+## B18, added 3 Dec 2026 before it ran: FloodSim's riverbed carve, as is and scaled by BED-1
+
+*Why.* RT-2 runs configuration A (hydro-flattened lidar, no bed). If it fails on the bed, configuration B turns on
+FloodSim's own carve (`src/bathymetry.js` `carveChannels`). BED-1 (`benchmarks/rating/bed/`, 91 gauges RT-2 does not
+use) found measured channels near Q2 about 1.9 times wider and 2.0 times deeper than the Bieger nationwide curve the
+carve uses. B5 showed a 2 m hidden channel raises this valley's river 0.345 m. B18 asks how much of that the carve gets
+back, as written and scaled. Nothing here reads RT-2.
+
+*The case.* The B5 valley: the true channel is 40 m wide and 3 m deep, the lidar water is flat 1 m below the banks,
+and 2 m are hidden. The edge is held at normal depth, n_fp 0.06, Q 600 m3/s. The flattened water mask is the 40 m
+channel band. It is given directly, not grown by `flatWater`. The river's drainage area is 344 km2, given at every
+water cell through `areaAt`. That is the area at which BED-1's scaled width equals the valley's 40 m. The carve runs
+on the 2D grid before the solver.
+- **B18a:** the Bieger nationwide curve as the carve uses it: W 21.1 m, D 1.04 m, centre depth dc = 1.5 D − bank.
+- **B18b:** the same curve scaled by BED-1 (W × 1.896, D × 2.033): W 40.0 m, D 2.12 m.
+
+*Hand answers* (`ref-carve.mjs`, 1D normal depth of the carved section, a parabola across the 40 m band, bank 1.0 m):
+
+| | dc (m) | Water surface above bed line (m) | Share of B5's 0.345 m bias closed |
+|---|---|---|---|
+| B1, the true channel | | 4.335 | 1 |
+| B5, no carve | 0 | 4.680 | 0 |
+| B18a, Bieger | 0.56 | 4.625 | 0.16 |
+| B18b, BED-1 scaled | 2.17 | 4.444 | 0.68 |
+
+*Pass (machinery, both):*
+- the carve's dc is within 0.05 m of the hand dc, given the bank height the carve measures;
+- the 2D level at x = 500 to 3,000 m is within 0.05 m of the 1D normal depth of the section as carved on the grid.
+
+*Reported, not pass/fail:* the share of B5's bias each carve closes, and the cell-size effect of the parabola on the
+grid.
+
+*What it would mean:*
+- If B18a closes under a quarter of the bias, the carve as written barely matters, and configuration B needs BED-1's
+  scale.
+- Even scaled, a parabola holds 2/3 of the rectangle's area, so a gap to B1 is expected. That gap is a shape limit,
+  not a scale one.
