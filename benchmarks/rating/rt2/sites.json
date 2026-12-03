@@ -1,0 +1,5354 @@
+{
+ "made": "2026-12-03T17:25:27.429Z",
+ "sites": [
+  {
+   "id": "10140700",
+   "name": "OGDEN RIVER NR GIBSON AVENUE AT OGDEN, UT",
+   "comid": 10274376,
+   "lineKm": [
+    -5.03,
+    0.35
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -5034
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -4461
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -4337
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -4321
+    },
+    {
+     "kind": "bridge",
+     "name": "Harrison Boulevard",
+     "what": "primary",
+     "s": -3544
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -2819
+    },
+    {
+     "kind": "bridge",
+     "name": "Monroe Boulevard",
+     "what": "secondary",
+     "s": -2796
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -2780
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -2541
+    },
+    {
+     "kind": "bridge",
+     "name": "Gramercy Avenue",
+     "what": "residential",
+     "s": -2537
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -2532
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -2317
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -2249
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "footway",
+     "s": -2115
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -1409
+    },
+    {
+     "kind": "bridge",
+     "name": "Washington Boulevard",
+     "what": "primary",
+     "s": -1396
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -1380
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -1250
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -1214
+    },
+    {
+     "kind": "bridge",
+     "name": "Grant Avenue",
+     "what": "tertiary",
+     "s": -1139
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -1127
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -959
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -846
+    },
+    {
+     "kind": "bridge",
+     "name": "Lincoln Avenue",
+     "what": "tertiary",
+     "s": -832
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -591
+    },
+    {
+     "kind": "bridge",
+     "name": "Wall Avenue",
+     "what": "secondary",
+     "s": -583
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -575
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -485
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -276
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -25
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": 10
+    },
+    {
+     "kind": "bridge",
+     "name": "20th Street",
+     "what": "secondary",
+     "s": 180
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "cycleway",
+     "s": 181
+    },
+    {
+     "kind": "bridge",
+     "name": "FrontRunner North Line",
+     "what": "rail",
+     "s": 239
+    },
+    {
+     "kind": "bridge",
+     "name": "UP Evanston Subdivision",
+     "what": "rail",
+     "s": 250
+    },
+    {
+     "kind": "bridge",
+     "name": "UP Evanston Subdivision",
+     "what": "rail",
+     "s": 253
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "service",
+     "s": 271
+    },
+    {
+     "kind": "joins",
+     "name": "Ogden River",
+     "what": "river",
+     "s": 324
+    }
+   ],
+   "state": "Utah",
+   "drawRank": 1,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "04125460",
+   "name": "PINE RIVER AT HIGH SCHOOL BRIDGE NR HOXEYVILLE, MI",
+   "comid": 12120754,
+   "lineKm": [
+    -0.05,
+    17.65
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "South 5 1/2 Road",
+     "what": "tertiary",
+     "s": 44
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 4188
+    },
+    {
+     "kind": "bridge",
+     "name": "South M-37 Highway",
+     "what": "primary",
+     "s": 5024
+    },
+    {
+     "kind": "NID dam",
+     "name": "Stronach Dam (MI00229, Pine River, 20 ft, Recreation, 68 m off)",
+     "what": "",
+     "s": 16322
+    },
+    {
+     "kind": "bridge",
+     "name": "Low Bridge Road",
+     "what": "unclassified",
+     "s": 16498
+    }
+   ],
+   "state": "Michigan",
+   "drawRank": 2,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "06447500",
+   "name": "LITTLE WHITE RIVER NEAR MARTIN, SD",
+   "comid": 20179529,
+   "lineKm": [
+    -1.34,
+    6.53
+   ],
+   "found": [
+    {
+     "kind": "culvert",
+     "name": "Little White River",
+     "what": "",
+     "s": -37
+    },
+    {
+     "kind": "joins",
+     "name": "Little White River",
+     "what": "river",
+     "s": -37
+    },
+    {
+     "kind": "joins",
+     "name": "Little White River",
+     "what": "river",
+     "s": -19
+    }
+   ],
+   "state": "South Dakota",
+   "drawRank": 3,
+   "ok": false,
+   "why": "culvert at -37 m (Little White River)",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "10322000",
+   "name": "MAGGIE CK AT CARLIN, NV",
+   "comid": 10782656,
+   "lineKm": [
+    -3.16,
+    3.56
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "Dwight D. Eisenhower Highway",
+     "what": "motorway",
+     "s": -1102
+    },
+    {
+     "kind": "bridge",
+     "name": "Dwight D. Eisenhower Highway",
+     "what": "motorway",
+     "s": -1064
+    },
+    {
+     "kind": "bridge",
+     "name": "Chestnut Street",
+     "what": "secondary",
+     "s": -492
+    },
+    {
+     "kind": "culvert",
+     "name": "Maggie Creek",
+     "what": "",
+     "s": -359
+    },
+    {
+     "kind": "joins",
+     "name": "Maggie Creek",
+     "what": "stream",
+     "s": -359
+    },
+    {
+     "kind": "bridge",
+     "name": "UP Elko Subdivision",
+     "what": "rail",
+     "s": 5
+    },
+    {
+     "kind": "bridge",
+     "name": "UP Elko Subdivision",
+     "what": "rail",
+     "s": 3448
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "rail",
+     "s": 3559
+    }
+   ],
+   "state": "Nevada",
+   "drawRank": 4,
+   "ok": false,
+   "why": "culvert at -359 m (Maggie Creek)",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "01420500",
+   "name": "BEAVER KILL AT COOKS FALLS NY",
+   "comid": 1750585,
+   "lineKm": [
+    -4.46,
+    4.88
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Beaver Kill",
+     "what": "river",
+     "s": -4352
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "abandoned",
+     "s": -3231
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "motorway",
+     "s": -1055
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "motorway",
+     "s": -1018
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "abandoned",
+     "s": -161
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -132
+    },
+    {
+     "kind": "bridge",
+     "name": "Cooks Brook Road",
+     "what": "residential",
+     "s": -18
+    },
+    {
+     "kind": "joins",
+     "name": "Russell Brook",
+     "what": "stream",
+     "s": 1694
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2206
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "motorway",
+     "s": 4036
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "motorway",
+     "s": 4068
+    },
+    {
+     "kind": "bridge",
+     "name": "Chiloway Road",
+     "what": "residential",
+     "s": 4355
+    },
+    {
+     "kind": "bridge",
+     "name": "Chiloway Road",
+     "what": "",
+     "s": 4372
+    }
+   ],
+   "state": "New York",
+   "drawRank": 5,
+   "ok": false,
+   "why": "a waterway joins 132 m above the gauge",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "10146400",
+   "name": "CURRANT CREEK NEAR MONA, UT",
+   "comid": 10331001,
+   "lineKm": [
+    -0.97,
+    8.56
+   ],
+   "found": [
+    {
+     "kind": "NID dam",
+     "name": "Burraston Pond - #1 (UT53312, Currant Creek, 12 ft, Fish and Wildlife Pond, 87 m off)",
+     "what": "",
+     "s": -583
+    },
+    {
+     "kind": "culvert",
+     "name": "Currant Creek",
+     "what": "",
+     "s": 2393
+    },
+    {
+     "kind": "joins",
+     "name": "Currant Creek",
+     "what": "stream",
+     "s": 2413
+    }
+   ],
+   "state": "Utah",
+   "drawRank": 6,
+   "ok": false,
+   "why": "NID dam at -583 m (Burraston Pond - #1 (UT53312, Currant Creek, 12 ft, Fish and Wildlife Pond, 87 m off)); culvert at 2393 m (Currant Creek)",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "06836500",
+   "name": "Driftwood Creek near McCook, Nebr.",
+   "comid": 19095401,
+   "lineKm": [
+    -5.02,
+    0.93
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Driftwood Creek",
+     "what": "stream",
+     "s": -4430
+    },
+    {
+     "kind": "culvert",
+     "name": "Driftwood Creek",
+     "what": "",
+     "s": -4402
+    },
+    {
+     "kind": "culvert",
+     "name": "Driftwood Creek",
+     "what": "",
+     "s": -2291
+    },
+    {
+     "kind": "joins",
+     "name": "Driftwood Creek",
+     "what": "stream",
+     "s": -2280
+    },
+    {
+     "kind": "bridge",
+     "name": "Road 712",
+     "what": "tertiary",
+     "s": -8
+    }
+   ],
+   "state": "Nebraska",
+   "drawRank": 7,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "02090380",
+   "name": "CONTENTNEA CREEK NEAR LUCAMA, NC",
+   "comid": 11573494,
+   "lineKm": [
+    -1.52,
+    7.85
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -499
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "secondary",
+     "s": 46
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 515
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 717
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1027
+    },
+    {
+     "kind": "joins",
+     "name": "Buckhorn Branch",
+     "what": "stream",
+     "s": 1733
+    },
+    {
+     "kind": "bridge",
+     "name": "Sadie Road",
+     "what": "residential",
+     "s": 1958
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2113
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2213
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2773
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3413
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "ditch",
+     "s": 5001
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 7423
+    },
+    {
+     "kind": "joins",
+     "name": "Contentnea Creek",
+     "what": "river",
+     "s": 7631
+    },
+    {
+     "kind": "dam",
+     "name": "",
+     "what": "",
+     "s": 7654
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "secondary",
+     "s": 7741
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "ditch",
+     "s": 7758
+    },
+    {
+     "kind": "joins",
+     "name": "Marsh Swamp",
+     "what": "stream",
+     "s": 7851
+    }
+   ],
+   "state": "North Carolina",
+   "drawRank": 8,
+   "ok": true,
+   "why": null,
+   "up": 449,
+   "joinM": 499,
+   "role": "site"
+  },
+  {
+   "id": "05551545",
+   "name": "WAUBONSEE CREEK NEAR OSWEGO, IL",
+   "comid": 14762345,
+   "lineKm": [
+    -5.32,
+    1.01
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -5318
+    },
+    {
+     "kind": "bridge",
+     "name": "Hill Avenue",
+     "what": "primary",
+     "s": -5052
+    },
+    {
+     "kind": "bridge",
+     "name": "Virgil Gilman Trail",
+     "what": "cycleway",
+     "s": -4579
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "ditch",
+     "s": -3885
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -3389
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "primary",
+     "s": -3382
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "primary",
+     "s": -3367
+    },
+    {
+     "kind": "culvert",
+     "name": "Waubonsee Creek",
+     "what": "",
+     "s": -2199
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "cycleway",
+     "s": -1274
+    },
+    {
+     "kind": "culvert",
+     "name": "Waubonsee Creek",
+     "what": "",
+     "s": -1274
+    },
+    {
+     "kind": "bridge",
+     "name": "Douglas Road",
+     "what": "tertiary",
+     "s": -1262
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "cycleway",
+     "s": -1246
+    },
+    {
+     "kind": "bridge",
+     "name": "Barnaby Drive",
+     "what": "residential",
+     "s": -1011
+    },
+    {
+     "kind": "joins",
+     "name": "Waubonsee Creek",
+     "what": "stream",
+     "s": -1001
+    },
+    {
+     "kind": "culvert",
+     "name": "Waubonsee Creek",
+     "what": "",
+     "s": -1001
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -507
+    },
+    {
+     "kind": "bridge",
+     "name": "Old Post Road",
+     "what": "residential",
+     "s": -500
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -493
+    },
+    {
+     "kind": "bridge",
+     "name": "Pearce's Ford",
+     "what": "residential",
+     "s": -44
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -39
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -39
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 813
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "primary",
+     "s": 826
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": 989
+    },
+    {
+     "kind": "culvert",
+     "name": "",
+     "what": "",
+     "s": 1003
+    }
+   ],
+   "state": "Illinois",
+   "drawRank": 9,
+   "ok": false,
+   "why": "culvert at 1003 m",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "06917000",
+   "name": "L OSAGE R AT FULTON, KS",
+   "comid": 7359831,
+   "lineKm": [
+    -3.44,
+    6.14
+   ],
+   "found": [
+    {
+     "kind": "NID dam",
+     "name": "null (KS00243, Little Osage River-Tr, 29 ft, Fire Protection, Stock, Or Small Fish Pond, 117 m off)",
+     "what": "",
+     "s": -3100
+    },
+    {
+     "kind": "bridge",
+     "name": "215th Street",
+     "what": "tertiary",
+     "s": -2143
+    },
+    {
+     "kind": "bridge",
+     "name": "Xavier Road",
+     "what": "residential",
+     "s": 992
+    },
+    {
+     "kind": "joins",
+     "name": "Little Osage River",
+     "what": "river",
+     "s": 4013
+    },
+    {
+     "kind": "joins",
+     "name": "Little Osage River",
+     "what": "river",
+     "s": 4013
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "residential",
+     "s": 5606
+    }
+   ],
+   "state": "Kansas",
+   "drawRank": 10,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "06402430",
+   "name": "BEAVER CREEK NEAR PRINGLE, SD",
+   "comid": 14396988,
+   "lineKm": [
+    -7.45,
+    11.34
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "State Highway 87",
+     "what": "secondary",
+     "s": -1586
+    },
+    {
+     "kind": "bridge",
+     "name": "Centennial Trail #89",
+     "what": "path",
+     "s": -750
+    },
+    {
+     "kind": "bridge",
+     "name": "Centennial Trail #89",
+     "what": "path",
+     "s": -268
+    },
+    {
+     "kind": "bridge",
+     "name": "Centennial Trail #89",
+     "what": "path",
+     "s": -235
+    },
+    {
+     "kind": "joins",
+     "name": "Cold Spring Creek",
+     "what": "stream",
+     "s": -233
+    },
+    {
+     "kind": "bridge",
+     "name": "Centennial Trail #89",
+     "what": "path",
+     "s": 222
+    },
+    {
+     "kind": "bridge",
+     "name": "Centennial Trail #89",
+     "what": "path",
+     "s": 437
+    },
+    {
+     "kind": "bridge",
+     "name": "Centennial Trail #89",
+     "what": "path",
+     "s": 981
+    },
+    {
+     "kind": "bridge",
+     "name": "Centennial Trail #89",
+     "what": "path",
+     "s": 1286
+    },
+    {
+     "kind": "bridge",
+     "name": "Centennial Trail #89",
+     "what": "path",
+     "s": 1580
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": 1974
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": 2114
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": 2318
+    },
+    {
+     "kind": "bridge",
+     "name": "Highland Creek Trail",
+     "what": "path",
+     "s": 2735
+    }
+   ],
+   "state": "South Dakota",
+   "drawRank": 11,
+   "ok": true,
+   "why": null,
+   "up": 183,
+   "joinM": 233,
+   "role": "site"
+  },
+  {
+   "id": "09143000",
+   "name": "SURFACE CREEK NEAR CEDAREDGE, CO",
+   "comid": 3233449,
+   "lineKm": [
+    -2.22,
+    6.61
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Caesar Creek",
+     "what": "stream",
+     "s": -2197
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -2046
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -2001
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -710
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -321
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "track",
+     "s": -50
+    },
+    {
+     "kind": "joins",
+     "name": "Sooner Ditch",
+     "what": "ditch",
+     "s": 741
+    },
+    {
+     "kind": "joins",
+     "name": "Cedar Mesa Ditch",
+     "what": "ditch",
+     "s": 1081
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3061
+    },
+    {
+     "kind": "joins",
+     "name": "Surface Creek",
+     "what": "stream",
+     "s": 6608
+    },
+    {
+     "kind": "joins",
+     "name": "Milk Creek",
+     "what": "stream",
+     "s": 6608
+    }
+   ],
+   "state": "Colorado",
+   "drawRank": 12,
+   "ok": true,
+   "why": null,
+   "up": 271,
+   "joinM": 321,
+   "role": "site"
+  },
+  {
+   "id": "03307000",
+   "name": "RUSSELL CREEK NEAR COLUMBIA, KY",
+   "comid": 4002008,
+   "lineKm": [
+    -0.03,
+    5.02
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "Milltown Road",
+     "what": "tertiary",
+     "s": -16
+    },
+    {
+     "kind": "joins",
+     "name": "Big Creek",
+     "what": "stream",
+     "s": 2804
+    }
+   ],
+   "state": "Kentucky",
+   "drawRank": 13,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "02306647",
+   "name": "SWEETWATER CREEK NEAR TAMPA FL",
+   "comid": 16916386,
+   "lineKm": [
+    -0.43,
+    4.99
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "Benjamin Road",
+     "what": "tertiary",
+     "s": -374
+    },
+    {
+     "kind": "bridge",
+     "name": "Veterans Expressway",
+     "what": "motorway",
+     "s": 15
+    },
+    {
+     "kind": "bridge",
+     "name": "FL 589 Toll Express Lane",
+     "what": "motorway",
+     "s": 36
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "canal",
+     "s": 37
+    },
+    {
+     "kind": "bridge",
+     "name": "Veterans Expressway",
+     "what": "motorway",
+     "s": 49
+    },
+    {
+     "kind": "bridge",
+     "name": "Town 'N Country Greenway",
+     "what": "cycleway",
+     "s": 651
+    },
+    {
+     "kind": "bridge",
+     "name": "Hanley Road",
+     "what": "secondary",
+     "s": 1776
+    },
+    {
+     "kind": "bridge",
+     "name": "Hanley Road",
+     "what": "secondary",
+     "s": 1789
+    },
+    {
+     "kind": "bridge",
+     "name": "Webb Road",
+     "what": "tertiary",
+     "s": 3026
+    },
+    {
+     "kind": "joins",
+     "name": "Rocky Creek",
+     "what": "stream",
+     "s": 3581
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "service",
+     "s": 3928
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 4636
+    },
+    {
+     "kind": "bridge",
+     "name": "Sheldon Road",
+     "what": "secondary",
+     "s": 4645
+    },
+    {
+     "kind": "bridge",
+     "name": "Sheldon Road",
+     "what": "secondary",
+     "s": 4652
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 4674
+    },
+    {
+     "kind": "bridge",
+     "name": "Memorial Highway",
+     "what": "residential",
+     "s": 4926
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 4927
+    },
+    {
+     "kind": "joins",
+     "name": "Rocky Creek",
+     "what": "stream",
+     "s": 4956
+    }
+   ],
+   "state": "Florida",
+   "drawRank": 14,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "01581920",
+   "name": "GUNPOWDER FALLS NEAR PARKTON, MD",
+   "comid": 11687160,
+   "lineKm": [
+    -2.19,
+    3.49
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -2165
+    },
+    {
+     "kind": "bridge",
+     "name": "Prettyboy Dam Road",
+     "what": "tertiary",
+     "s": -2162
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -2159
+    },
+    {
+     "kind": "dam",
+     "name": "Prettyboy Dam",
+     "what": "",
+     "s": -2117
+    },
+    {
+     "kind": "culvert",
+     "name": "Gunpowder Falls",
+     "what": "",
+     "s": -2101
+    },
+    {
+     "kind": "joins",
+     "name": "Gunpowder Falls",
+     "what": "river",
+     "s": -2101
+    },
+    {
+     "kind": "NID dam",
+     "name": "Prettyboy Dam (MD00001, Gunpowder Falls, 155 ft, Water Supply, 52 m off)",
+     "what": "",
+     "s": -2099
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -1571
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -1458
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -1188
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -899
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -559
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -192
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 6
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 26
+    },
+    {
+     "kind": "bridge",
+     "name": "Falls Road",
+     "what": "tertiary",
+     "s": 35
+    },
+    {
+     "kind": "bridge",
+     "name": "Gunpowder South Trail (white)",
+     "what": "path",
+     "s": 400
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 414
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 414
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 859
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1018
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1018
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1185
+    },
+    {
+     "kind": "bridge",
+     "name": "Masemore Road",
+     "what": "tertiary",
+     "s": 1188
+    },
+    {
+     "kind": "joins",
+     "name": "Bush Cabin Run",
+     "what": "stream",
+     "s": 1301
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1626
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1841
+    },
+    {
+     "kind": "joins",
+     "name": "Mingo Branch",
+     "what": "stream",
+     "s": 2672
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2965
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3267
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3373
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3491
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3491
+    }
+   ],
+   "state": "Maryland",
+   "drawRank": 15,
+   "ok": true,
+   "why": null,
+   "up": 142,
+   "joinM": 192,
+   "role": "site"
+  },
+  {
+   "id": "03205470",
+   "name": "Symmes Creek at Aid OH",
+   "comid": 3369272,
+   "lineKm": [
+    -2.39,
+    6.93
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "secondary",
+     "s": -140
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "service",
+     "s": 2800
+    }
+   ],
+   "state": "Ohio",
+   "drawRank": 16,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "07103797",
+   "name": "WEST MONUMENT CREEK BELOW RAMPART RESERVOIR, CO",
+   "comid": 1529459,
+   "lineKm": [
+    -2.67,
+    7.18
+   ],
+   "found": [
+    {
+     "kind": "NID dam",
+     "name": "Rampart (CO00434, West Monument Creek           , 250 ft, Hydroelectric, 118 m off)",
+     "what": "",
+     "s": -485
+    },
+    {
+     "kind": "NID dam",
+     "name": "Nichols (CO01313, West Monument Creek, 57 ft, Water Supply, 55 m off)",
+     "what": "",
+     "s": 603
+    },
+    {
+     "kind": "dam",
+     "name": "Nichols Dam",
+     "what": "",
+     "s": 863
+    },
+    {
+     "kind": "NID dam",
+     "name": "Northfield (CO00430, West Monument Creek, 34 ft, Water Supply, 93 m off)",
+     "what": "",
+     "s": 1680
+    },
+    {
+     "kind": "dam",
+     "name": "Northfield Dam",
+     "what": "",
+     "s": 1799
+    },
+    {
+     "kind": "joins",
+     "name": "Stanley Creek",
+     "what": "stream",
+     "s": 7151
+    }
+   ],
+   "state": "Colorado",
+   "drawRank": 17,
+   "ok": false,
+   "why": "NID dam at -485 m (Rampart (CO00434, West Monument Creek           , 250 ft, Hydroelectric, 118 m off)); NID dam at 603 m (Nichols (CO01313, West Monument Creek, 57 ft, Water Supply, 55 m off)); dam at 863 m (Nichols Dam); NID dam at 1680 m (Northfield (CO00430, West Monument Creek, 34 ft, Water Supply, 93 m off)); dam at 1799 m (Northfield Dam)",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "05590800",
+   "name": "LAKE FORK AT ATWOOD, IL",
+   "comid": 13771194,
+   "lineKm": [
+    -3.46,
+    10.08
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "County Highway 16",
+     "what": "residential",
+     "s": -20
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "ditch",
+     "s": 300
+    },
+    {
+     "kind": "bridge",
+     "name": "Decatur Subdivision",
+     "what": "rail",
+     "s": 880
+    },
+    {
+     "kind": "bridge",
+     "name": "United States Route 36",
+     "what": "primary",
+     "s": 2417
+    },
+    {
+     "kind": "bridge",
+     "name": "East County Road 800 North",
+     "what": "tertiary",
+     "s": 6050
+    },
+    {
+     "kind": "bridge",
+     "name": "East County Road 700 North",
+     "what": "tertiary",
+     "s": 8651
+    }
+   ],
+   "state": "Illinois",
+   "drawRank": 18,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "05063398",
+   "name": "S. BR. WILD RICE RIVER AT CO. RD. 27 NR FELTON, MN",
+   "comid": 7027349,
+   "lineKm": [
+    -0.83,
+    4.22
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "South Branch Wild Rice River",
+     "what": "river",
+     "s": -833
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -833
+    },
+    {
+     "kind": "bridge",
+     "name": "200th Street North",
+     "what": "tertiary",
+     "s": 22
+    },
+    {
+     "kind": "bridge",
+     "name": "190th Street North",
+     "what": "tertiary",
+     "s": 3755
+    },
+    {
+     "kind": "joins",
+     "name": "South Branch Wild Rice River",
+     "what": "river",
+     "s": 4215
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 4215
+    }
+   ],
+   "state": "Minnesota",
+   "drawRank": 19,
+   "ok": true,
+   "why": null,
+   "up": 783,
+   "joinM": 833,
+   "role": "site"
+  },
+  {
+   "id": "03500000",
+   "name": "LITTLE TENNESSEE RIVER NEAR PRENTISS, NC",
+   "comid": 19736555,
+   "lineKm": [
+    -2.86,
+    3
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -2851
+    },
+    {
+     "kind": "joins",
+     "name": "Hayes Mill Creek",
+     "what": "stream",
+     "s": -2830
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -2087
+    },
+    {
+     "kind": "joins",
+     "name": "Little Tennessee River",
+     "what": "river",
+     "s": -2084
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -1665
+    },
+    {
+     "kind": "joins",
+     "name": "Cartoogechaye Creek",
+     "what": "stream",
+     "s": 659
+    },
+    {
+     "kind": "bridge",
+     "name": "Sylva Road",
+     "what": "trunk",
+     "s": 1767
+    },
+    {
+     "kind": "bridge",
+     "name": "Sylva Road",
+     "what": "trunk",
+     "s": 1788
+    },
+    {
+     "kind": "bridge",
+     "name": "Little Tennessee River Greenway",
+     "what": "cycleway",
+     "s": 1968
+    },
+    {
+     "kind": "bridge",
+     "name": "Little Tennessee River Greenway",
+     "what": "cycleway",
+     "s": 2202
+    },
+    {
+     "kind": "bridge",
+     "name": "Little Tennessee River Greenway",
+     "what": "cycleway",
+     "s": 2987
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2996
+    }
+   ],
+   "state": "North Carolina",
+   "drawRank": 20,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "01573000",
+   "name": "Swatara Creek at Harper Tavern, PA",
+   "comid": 4708726,
+   "lineKm": [
+    -5.4,
+    6.63
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Union Canal (defunct)",
+     "what": "canal",
+     "s": -4182
+    },
+    {
+     "kind": "bridge",
+     "name": "Yordys Bridge Road",
+     "what": "construction",
+     "s": -3123
+    },
+    {
+     "kind": "joins",
+     "name": "Swatara Creek",
+     "what": "river",
+     "s": -527
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -226
+    },
+    {
+     "kind": "bridge",
+     "name": "Bellegrove Road",
+     "what": "secondary",
+     "s": -90
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 101
+    },
+    {
+     "kind": "joins",
+     "name": "Union Canal (defunct)",
+     "what": "canal",
+     "s": 1415
+    },
+    {
+     "kind": "bridge",
+     "name": "Blacks Bridge Road",
+     "what": "residential",
+     "s": 3567
+    }
+   ],
+   "state": "Pennsylvania",
+   "drawRank": 21,
+   "ok": true,
+   "why": null,
+   "up": 176,
+   "joinM": 226,
+   "role": "site"
+  },
+  {
+   "id": "06342260",
+   "name": "SQUARE BUTTE CREEK BELOW CENTER, ND",
+   "comid": 14519511,
+   "lineKm": [
+    -0.53,
+    5.77
+   ],
+   "found": [],
+   "state": "North Dakota",
+   "drawRank": 22,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "01116500",
+   "name": "PAWTUXET RIVER AT CRANSTON, RI",
+   "comid": 6129655,
+   "lineKm": [
+    -1.27,
+    7.42
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Pawtuxet River",
+     "what": "river",
+     "s": -633
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "motorway",
+     "s": -269
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "motorway",
+     "s": -172
+    },
+    {
+     "kind": "joins",
+     "name": "Pocasset River",
+     "what": "river",
+     "s": 1195
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "motorway",
+     "s": 2398
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "motorway",
+     "s": 2420
+    },
+    {
+     "kind": "bridge",
+     "name": "Northeast Corridor",
+     "what": "rail",
+     "s": 2712
+    },
+    {
+     "kind": "bridge",
+     "name": "Northeast Corridor",
+     "what": "rail",
+     "s": 2713
+    },
+    {
+     "kind": "bridge",
+     "name": "Northeast Corridor",
+     "what": "rail",
+     "s": 2713
+    },
+    {
+     "kind": "bridge",
+     "name": "Northeast Corridor",
+     "what": "rail",
+     "s": 2723
+    },
+    {
+     "kind": "bridge",
+     "name": "Northeast Corridor",
+     "what": "rail",
+     "s": 2727
+    },
+    {
+     "kind": "bridge",
+     "name": "Elmwood Avenue",
+     "what": "primary",
+     "s": 3179
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 4183
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "service",
+     "s": 5165
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "razed",
+     "s": 5168
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "primary",
+     "s": 5662
+    },
+    {
+     "kind": "bridge",
+     "name": "Broad Street",
+     "what": "secondary",
+     "s": 7352
+    },
+    {
+     "kind": "bridge",
+     "name": "Narragansett Parkway",
+     "what": "secondary",
+     "s": 7352
+    },
+    {
+     "kind": "joins",
+     "name": "Pawtuxet River",
+     "what": "river",
+     "s": 7360
+    }
+   ],
+   "state": "Rhode Island",
+   "drawRank": 23,
+   "ok": true,
+   "why": null,
+   "up": 583,
+   "joinM": 633,
+   "role": "site"
+  },
+  {
+   "id": "03145173",
+   "name": "South Fork Licking River at Heath OH",
+   "comid": 15363573,
+   "lineKm": [
+    -3.68,
+    3.01
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "Buckeye Scenic Trail",
+     "what": "cycleway",
+     "s": -3347
+    },
+    {
+     "kind": "bridge",
+     "name": "Hopewell Drive",
+     "what": "secondary",
+     "s": 15
+    },
+    {
+     "kind": "bridge",
+     "name": "Orchard Street",
+     "what": "residential",
+     "s": 683
+    },
+    {
+     "kind": "joins",
+     "name": "Raccoon Creek",
+     "what": "river",
+     "s": 1251
+    },
+    {
+     "kind": "bridge",
+     "name": "Jacksontown Road",
+     "what": "primary",
+     "s": 1806
+    },
+    {
+     "kind": "bridge",
+     "name": "South 2nd Street",
+     "what": "tertiary",
+     "s": 2489
+    },
+    {
+     "kind": "bridge",
+     "name": "Ohio Street",
+     "what": "residential",
+     "s": 3013
+    }
+   ],
+   "state": "Ohio",
+   "drawRank": 24,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "01452000",
+   "name": "Jordan Creek at Allentown, PA",
+   "comid": 4188007,
+   "lineKm": [
+    -3.08,
+    4.23
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "Jordan Creek Greenway",
+     "what": "cycleway",
+     "s": -3084
+    },
+    {
+     "kind": "bridge",
+     "name": "Bridge to Nowhere (BTN)",
+     "what": "path",
+     "s": -2089
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -1277
+    },
+    {
+     "kind": "bridge",
+     "name": "Mickley Road",
+     "what": "tertiary",
+     "s": -1271
+    },
+    {
+     "kind": "bridge",
+     "name": "Jordan Creek Greenway",
+     "what": "cycleway",
+     "s": -1268
+    },
+    {
+     "kind": "bridge",
+     "name": "Jordan Creek Greenway",
+     "what": "cycleway",
+     "s": -968
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -882
+    },
+    {
+     "kind": "bridge",
+     "name": "Lehigh Valley Thruway",
+     "what": "motorway",
+     "s": -470
+    },
+    {
+     "kind": "bridge",
+     "name": "Lehigh Valley Thruway",
+     "what": "motorway",
+     "s": -460
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -416
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 103
+    },
+    {
+     "kind": "bridge",
+     "name": "MacArthur Road",
+     "what": "primary",
+     "s": 108
+    },
+    {
+     "kind": "bridge",
+     "name": "MacArthur Road",
+     "what": "primary",
+     "s": 119
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 124
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 2122
+    },
+    {
+     "kind": "bridge",
+     "name": "Sumner Avenue",
+     "what": "tertiary",
+     "s": 2126
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 3052
+    },
+    {
+     "kind": "bridge",
+     "name": "Gordon Street",
+     "what": "tertiary",
+     "s": 3060
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 3067
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 3597
+    },
+    {
+     "kind": "bridge",
+     "name": "Linden Street",
+     "what": "secondary",
+     "s": 3598
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 3610
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 3762
+    },
+    {
+     "kind": "bridge",
+     "name": "Hamilton Street",
+     "what": "primary",
+     "s": 3772
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 3783
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 4084
+    },
+    {
+     "kind": "bridge",
+     "name": "Union Street",
+     "what": "secondary",
+     "s": 4090
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "abandoned",
+     "s": 4184
+    }
+   ],
+   "state": "Pennsylvania",
+   "drawRank": 25,
+   "ok": true,
+   "why": null,
+   "up": 366,
+   "joinM": 416,
+   "role": "site"
+  },
+  {
+   "id": "04168660",
+   "name": "FRANK AND POET DRAIN AT KING RD AT TRENTON, MI",
+   "comid": 10850046,
+   "lineKm": [
+    -2.18,
+    8.17
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -1585
+    },
+    {
+     "kind": "bridge",
+     "name": "Sibley Road",
+     "what": "secondary",
+     "s": -1564
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "service",
+     "s": -1397
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": -1310
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "service",
+     "s": -1279
+    },
+    {
+     "kind": "bridge",
+     "name": "King Road",
+     "what": "secondary",
+     "s": 56
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "cycleway",
+     "s": 216
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 850
+    },
+    {
+     "kind": "bridge",
+     "name": "Harrison Avenue",
+     "what": "residential",
+     "s": 858
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 864
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "cycleway",
+     "s": 1228
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 1646
+    },
+    {
+     "kind": "bridge",
+     "name": "West Road",
+     "what": "secondary",
+     "s": 1660
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 1669
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "cycleway",
+     "s": 1949
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 2539
+    },
+    {
+     "kind": "bridge",
+     "name": "Marian Drive",
+     "what": "residential",
+     "s": 2548
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 2554
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "cycleway",
+     "s": 2911
+    },
+    {
+     "kind": "bridge",
+     "name": "Flat Rock Subdivision",
+     "what": "rail",
+     "s": 3114
+    },
+    {
+     "kind": "culvert",
+     "name": "Frank and Poet Drain",
+     "what": "",
+     "s": 3189
+    },
+    {
+     "kind": "bridge",
+     "name": "Van Horn Road",
+     "what": "secondary",
+     "s": 3300
+    },
+    {
+     "kind": "culvert",
+     "name": "Frank and Poet Drain",
+     "what": "",
+     "s": 3311
+    },
+    {
+     "kind": "bridge",
+     "name": "Fort Street",
+     "what": "primary",
+     "s": 3510
+    },
+    {
+     "kind": "bridge",
+     "name": "Fort Street",
+     "what": "primary",
+     "s": 3576
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3683
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 4320
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "service",
+     "s": 4498
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 5483
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 5731
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "abandoned",
+     "s": 6368
+    },
+    {
+     "kind": "bridge",
+     "name": "West Jefferson Avenue",
+     "what": "tertiary",
+     "s": 6972
+    },
+    {
+     "kind": "bridge",
+     "name": "Middle Gibraltar Road",
+     "what": "tertiary",
+     "s": 7047
+    },
+    {
+     "kind": "bridge",
+     "name": "Downriver Linked Greenways",
+     "what": "footway",
+     "s": 7058
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 7589
+    },
+    {
+     "kind": "bridge",
+     "name": "Downriver Linked Greenways",
+     "what": "path",
+     "s": 7907
+    },
+    {
+     "kind": "bridge",
+     "name": "South Gibraltar Road",
+     "what": "tertiary",
+     "s": 7912
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "river",
+     "s": 7914
+    }
+   ],
+   "state": "Michigan",
+   "drawRank": 26,
+   "ok": false,
+   "why": "culvert at 3189 m (Frank and Poet Drain); culvert at 3311 m (Frank and Poet Drain)",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "04282795",
+   "name": "LAPLATTE RIVER AT SHELBURNE FALLS, VT",
+   "comid": 4578818,
+   "lineKm": [
+    -4.78,
+    5.1
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "Upper LaPlatte River trail",
+     "what": "path",
+     "s": -2329
+    },
+    {
+     "kind": "bridge",
+     "name": "Irish Hill Road",
+     "what": "secondary",
+     "s": -32
+    },
+    {
+     "kind": "waterfall",
+     "name": "LaPlatte River Falls",
+     "what": "",
+     "s": 91
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 114
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": 1277
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 2497
+    },
+    {
+     "kind": "bridge",
+     "name": "Shelburne Road",
+     "what": "trunk",
+     "s": 2510
+    },
+    {
+     "kind": "bridge",
+     "name": "Northern Subdivision",
+     "what": "rail",
+     "s": 2603
+    },
+    {
+     "kind": "joins",
+     "name": "McCabe's Brook",
+     "what": "stream",
+     "s": 4607
+    },
+    {
+     "kind": "joins",
+     "name": "McCabe's Brook",
+     "what": "stream",
+     "s": 4809
+    },
+    {
+     "kind": "bridge",
+     "name": "Bay Road",
+     "what": "tertiary",
+     "s": 5042
+    }
+   ],
+   "state": "Vermont",
+   "drawRank": 27,
+   "ok": false,
+   "why": "waterfall at 91 m (LaPlatte River Falls)",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "01100561",
+   "name": "SPICKET RIVER NEAR METHUEN, MA",
+   "comid": 6744772,
+   "lineKm": [
+    -3.77,
+    5.08
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Spicket River",
+     "what": "river",
+     "s": -2370
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -2302
+    },
+    {
+     "kind": "bridge",
+     "name": "South Broadway",
+     "what": "primary",
+     "s": -2290
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -2277
+    },
+    {
+     "kind": "bridge",
+     "name": "Salem Bike-Ped Corridor",
+     "what": "path",
+     "s": -2189
+    },
+    {
+     "kind": "joins",
+     "name": "Policy Brook",
+     "what": "stream",
+     "s": -466
+    },
+    {
+     "kind": "bridge",
+     "name": "Hampshire Road",
+     "what": "tertiary",
+     "s": -199
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -2
+    },
+    {
+     "kind": "joins",
+     "name": "Harris Brook",
+     "what": "stream",
+     "s": 55
+    },
+    {
+     "kind": "bridge",
+     "name": "Loop Connector",
+     "what": "motorway",
+     "s": 1061
+    },
+    {
+     "kind": "bridge",
+     "name": "Loop Connector",
+     "what": "motorway",
+     "s": 1312
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1335
+    },
+    {
+     "kind": "bridge",
+     "name": "Methuen Rail Trail",
+     "what": "cycleway",
+     "s": 2156
+    },
+    {
+     "kind": "bridge",
+     "name": "Lowell Street",
+     "what": "secondary",
+     "s": 2595
+    },
+    {
+     "kind": "bridge",
+     "name": "Lowell Street",
+     "what": "secondary",
+     "s": 2596
+    },
+    {
+     "kind": "NID dam",
+     "name": "Methuen Falls (MA00178, Spicket River                 , 23 ft, Hydroelectric, 24 m off)",
+     "what": "",
+     "s": 2635
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 2659
+    },
+    {
+     "kind": "dam",
+     "name": "Spicket River at Lowell Street Dam",
+     "what": "",
+     "s": 2660
+    },
+    {
+     "kind": "culvert",
+     "name": "Spicket River",
+     "what": "",
+     "s": 2785
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 2849
+    },
+    {
+     "kind": "dam",
+     "name": "",
+     "what": "",
+     "s": 3324
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 3394
+    },
+    {
+     "kind": "bridge",
+     "name": "Broadway",
+     "what": "primary",
+     "s": 3402
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 3412
+    },
+    {
+     "kind": "bridge",
+     "name": "Broadway",
+     "what": "primary",
+     "s": 4080
+    },
+    {
+     "kind": "bridge",
+     "name": "Chase Street",
+     "what": "service",
+     "s": 4406
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "abandoned",
+     "s": 4549
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": 4861
+    }
+   ],
+   "state": "New Hampshire",
+   "drawRank": 28,
+   "ok": false,
+   "why": "NID dam at 2635 m (Methuen Falls (MA00178, Spicket River                 , 23 ft, Hydroelectric, 24 m off)); dam at 2660 m (Spicket River at Lowell Street Dam); culvert at 2785 m (Spicket River); dam at 3324 m",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "02303350",
+   "name": "TROUT CREEK NEAR SULPHUR SPRINGS FL",
+   "comid": 166743841,
+   "lineKm": [
+    0,
+    5.32
+   ],
+   "found": [
+    {
+     "kind": "culvert",
+     "name": "Trout Creek",
+     "what": "",
+     "s": 1020
+    },
+    {
+     "kind": "joins",
+     "name": "Trout Creek",
+     "what": "stream",
+     "s": 1020
+    },
+    {
+     "kind": "culvert",
+     "name": "Trout Creek",
+     "what": "",
+     "s": 3508
+    }
+   ],
+   "state": "Florida",
+   "drawRank": 29,
+   "ok": false,
+   "why": "culvert at 1020 m (Trout Creek); culvert at 3508 m (Trout Creek)",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "11372000",
+   "name": "CLEAR C NR IGO CA",
+   "comid": 2495296,
+   "lineKm": [
+    -3.61,
+    5.29
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Kanaka Creek",
+     "what": "stream",
+     "s": -3609
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -3533
+    },
+    {
+     "kind": "joins",
+     "name": "Little Kanaka Creek",
+     "what": "stream",
+     "s": -3205
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -2745
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -2590
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -2483
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -2286
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -834
+    },
+    {
+     "kind": "joins",
+     "name": "South Fork Clear Creek",
+     "what": "stream",
+     "s": -346
+    },
+    {
+     "kind": "bridge",
+     "name": "Placer Road",
+     "what": "residential",
+     "s": -97
+    },
+    {
+     "kind": "bridge",
+     "name": "Placer Road",
+     "what": "secondary",
+     "s": 309
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 573
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1075
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2108
+    },
+    {
+     "kind": "bridge",
+     "name": "Clear Creek Road",
+     "what": "secondary",
+     "s": 3561
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": 3566
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3999
+    }
+   ],
+   "state": "California",
+   "drawRank": 30,
+   "ok": true,
+   "why": null,
+   "up": 296,
+   "joinM": 346,
+   "role": "site"
+  },
+  {
+   "id": "04276842",
+   "name": "PUTNAM CREEK EAST OF CROWN POINT CENTER NY",
+   "error": "502 https://overpass-api.de/api/interpreter",
+   "state": "New York",
+   "drawRank": 31,
+   "ok": false,
+   "why": "check failed: 502 https://overpass-api.de/api/interpreter",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "10265150",
+   "name": "HOT C A FLUME NR MAMMOTH LAKES CA",
+   "comid": 20273931,
+   "lineKm": [
+    -0.93,
+    4.62
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 319
+    },
+    {
+     "kind": "joins",
+     "name": "Hot Creek",
+     "what": "stream",
+     "s": 319
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 423
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 665
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 895
+    },
+    {
+     "kind": "bridge",
+     "name": "Owens River Road",
+     "what": "unclassified",
+     "s": 1238
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1398
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1492
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1648
+    },
+    {
+     "kind": "joins",
+     "name": "Hot Creek",
+     "what": "stream",
+     "s": 2822
+    },
+    {
+     "kind": "joins",
+     "name": "Hot Creek",
+     "what": "stream",
+     "s": 3024
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3293
+    },
+    {
+     "kind": "joins",
+     "name": "Hot Creek",
+     "what": "stream",
+     "s": 4027
+    }
+   ],
+   "state": "California",
+   "drawRank": 32,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "06909950",
+   "name": "Petite Saline Creek at Hwy U nr Boonville, M0",
+   "error": "502 https://overpass-api.de/api/interpreter",
+   "state": "Missouri",
+   "drawRank": 33,
+   "ok": false,
+   "why": "check failed: 502 https://overpass-api.de/api/interpreter",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "03298200",
+   "name": "FLOYDS FORK NEAR MT WASHINGTON, KY",
+   "comid": 10264174,
+   "lineKm": [
+    -3.44,
+    11.12
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1119
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 5169
+    },
+    {
+     "kind": "joins",
+     "name": "Wells Run",
+     "what": "stream",
+     "s": 11115
+    }
+   ],
+   "state": "Kentucky",
+   "drawRank": 34,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "02198690",
+   "name": "EBENEZER CREEK AT SPRINGFIELD, GA",
+   "comid": 20106819,
+   "lineKm": [
+    -3.05,
+    6.01
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "Log Landing Road",
+     "what": "residential",
+     "s": 4602
+    }
+   ],
+   "state": "Georgia",
+   "drawRank": 35,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "13147900",
+   "name": "LITTLE WOOD RIVER AB HIGH FIVE CREEK NR CAREY ID",
+   "comid": 23267066,
+   "lineKm": [
+    -1.17,
+    4.91
+   ],
+   "found": [],
+   "state": "Idaho",
+   "drawRank": 36,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "05382325",
+   "name": "LA CROSSE RIVER AT SPARTA, WI",
+   "comid": 2454098,
+   "lineKm": [
+    -0.53,
+    6.27
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "La Crosse River",
+     "what": "river",
+     "s": -529
+    },
+    {
+     "kind": "joins",
+     "name": "Beaver Creek",
+     "what": "stream",
+     "s": -529
+    },
+    {
+     "kind": "bridge",
+     "name": "East Wisconsin Street",
+     "what": "primary",
+     "s": -455
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": -266
+    },
+    {
+     "kind": "bridge",
+     "name": "South Water Street",
+     "what": "tertiary",
+     "s": -243
+    },
+    {
+     "kind": "bridge",
+     "name": "South Court Street",
+     "what": "residential",
+     "s": 70
+    },
+    {
+     "kind": "bridge",
+     "name": "South Black River Street",
+     "what": "primary",
+     "s": 1383
+    },
+    {
+     "kind": "bridge",
+     "name": "Hammer Road",
+     "what": "residential",
+     "s": 6165
+    },
+    {
+     "kind": "joins",
+     "name": "La Crosse River",
+     "what": "river",
+     "s": 6249
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 6249
+    }
+   ],
+   "state": "Wisconsin",
+   "drawRank": 37,
+   "ok": true,
+   "why": null,
+   "up": 479,
+   "joinM": 529,
+   "role": "site"
+  },
+  {
+   "id": "12157250",
+   "name": "MISSION CREEK NEAR TULALIP, WA",
+   "comid": 23990063,
+   "lineKm": [
+    -4.92,
+    0.53
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Mission Creek",
+     "what": "stream",
+     "s": -4899
+    },
+    {
+     "kind": "joins",
+     "name": "Mission Creek",
+     "what": "stream",
+     "s": -4899
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -4459
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": -2098
+    },
+    {
+     "kind": "culvert",
+     "name": "",
+     "what": "",
+     "s": 84
+    },
+    {
+     "kind": "bridge",
+     "name": "Totem Beach Road",
+     "what": "tertiary",
+     "s": 475
+    }
+   ],
+   "state": "Washington",
+   "drawRank": 38,
+   "ok": false,
+   "why": "culvert at 84 m",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "01208950",
+   "name": "SASCO BROOK NEAR SOUTHPORT, CT",
+   "comid": 7733309,
+   "lineKm": [
+    -0.55,
+    3.94
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -554
+    },
+    {
+     "kind": "joins",
+     "name": "Sasco Brook",
+     "what": "stream",
+     "s": -545
+    },
+    {
+     "kind": "joins",
+     "name": "Great Brook",
+     "what": "stream",
+     "s": -160
+    },
+    {
+     "kind": "bridge",
+     "name": "Hulls Farm Road",
+     "what": "secondary",
+     "s": -7
+    },
+    {
+     "kind": "bridge",
+     "name": "Wakeman Lane",
+     "what": "residential",
+     "s": 1182
+    },
+    {
+     "kind": "dam",
+     "name": "Buckley Pond Dam",
+     "what": "",
+     "s": 2142
+    },
+    {
+     "kind": "bridge",
+     "name": "Post Road",
+     "what": "primary",
+     "s": 2163
+    },
+    {
+     "kind": "bridge",
+     "name": "Post Road",
+     "what": "primary",
+     "s": 2163
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 2174
+    },
+    {
+     "kind": "bridge",
+     "name": "Kings Highway West",
+     "what": "residential",
+     "s": 2311
+    },
+    {
+     "kind": "bridge",
+     "name": "Westway Road",
+     "what": "residential",
+     "s": 2852
+    },
+    {
+     "kind": "culvert",
+     "name": "Sasco Brook",
+     "what": "",
+     "s": 3102
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3116
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3187
+    },
+    {
+     "kind": "bridge",
+     "name": "New Haven Line",
+     "what": "rail",
+     "s": 3211
+    },
+    {
+     "kind": "bridge",
+     "name": "New Haven Line",
+     "what": "rail",
+     "s": 3215
+    },
+    {
+     "kind": "bridge",
+     "name": "New Haven Line",
+     "what": "rail",
+     "s": 3218
+    },
+    {
+     "kind": "bridge",
+     "name": "New Haven Line",
+     "what": "rail",
+     "s": 3221
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3803
+    },
+    {
+     "kind": "bridge",
+     "name": "Pequot Avenue",
+     "what": "residential",
+     "s": 3815
+    },
+    {
+     "kind": "bridge",
+     "name": "Beachside Avenue",
+     "what": "residential",
+     "s": 3817
+    }
+   ],
+   "state": "Connecticut",
+   "drawRank": 39,
+   "ok": false,
+   "why": "dam at 2142 m (Buckley Pond Dam); culvert at 3102 m (Sasco Brook)",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "02342500",
+   "name": "UCHEE CREEK NEAR FORT MITCHELL, AL.",
+   "comid": 3435970,
+   "lineKm": [
+    -2.38,
+    3.57
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Uchee Creek",
+     "what": "river",
+     "s": 49
+    },
+    {
+     "kind": "joins",
+     "name": "Uchee Creek",
+     "what": "river",
+     "s": 1954
+    }
+   ],
+   "state": "Alabama",
+   "drawRank": 40,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "01465850",
+   "name": "South Branch Rancocas Creek at Vincentown NJ",
+   "comid": 4492122,
+   "lineKm": [
+    -1.64,
+    4.44
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -1612
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -1572
+    },
+    {
+     "kind": "joins",
+     "name": "South Branch Rancocas Creek",
+     "what": "stream",
+     "s": -1065
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -627
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -494
+    },
+    {
+     "kind": "bridge",
+     "name": "Landing Street",
+     "what": "secondary",
+     "s": -23
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 144
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 349
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 365
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1534
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2037
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2168
+    },
+    {
+     "kind": "bridge",
+     "name": "Eayrestown Newbolds Road",
+     "what": "tertiary",
+     "s": 3875
+    },
+    {
+     "kind": "joins",
+     "name": "South Branch Rancocas Creek",
+     "what": "stream",
+     "s": 3929
+    },
+    {
+     "kind": "joins",
+     "name": "Southwest Branch South Branch Rancocas Creek",
+     "what": "stream",
+     "s": 4403
+    }
+   ],
+   "state": "New Jersey",
+   "drawRank": 41,
+   "ok": true,
+   "why": null,
+   "up": 444,
+   "joinM": 494,
+   "role": "site"
+  },
+  {
+   "id": "05453000",
+   "name": "Big Bear Creek at Ladora, IA",
+   "comid": 17543645,
+   "lineKm": [
+    -0.52,
+    4.71
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Big Bear Creek",
+     "what": "river",
+     "s": -72
+    },
+    {
+     "kind": "joins",
+     "name": "Big Bear Creek",
+     "what": "river",
+     "s": -72
+    },
+    {
+     "kind": "bridge",
+     "name": "G Avenue",
+     "what": "secondary",
+     "s": 35
+    },
+    {
+     "kind": "bridge",
+     "name": "H Avenue",
+     "what": "unclassified",
+     "s": 1747
+    },
+    {
+     "kind": "bridge",
+     "name": "Hh Avenue",
+     "what": "tertiary",
+     "s": 3099
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 4712
+    }
+   ],
+   "state": "Iowa",
+   "drawRank": 42,
+   "ok": false,
+   "why": "a waterway joins 72 m above the gauge",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "06917240",
+   "name": "MARMATON R NR UNIONTOWN, KS",
+   "comid": 7366813,
+   "lineKm": [
+    -3.22,
+    4.1
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "85th Street",
+     "what": "residential",
+     "s": 3907
+    },
+    {
+     "kind": "joins",
+     "name": "Marmaton River",
+     "what": "river",
+     "s": 4098
+    },
+    {
+     "kind": "joins",
+     "name": "Turkey Creek",
+     "what": "river",
+     "s": 4098
+    }
+   ],
+   "state": "Kansas",
+   "drawRank": 43,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "08045850",
+   "name": "Clear Fk Trinity Rv nr Weatherford, TX",
+   "comid": 1268504,
+   "lineKm": [
+    -0.1,
+    5.9
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Reservoir Creek",
+     "what": "stream",
+     "s": -65
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "motorway",
+     "s": 63
+    },
+    {
+     "kind": "bridge",
+     "name": "East Bankhead Highway",
+     "what": "service",
+     "s": 288
+    },
+    {
+     "kind": "bridge",
+     "name": "Underwood Road",
+     "what": "residential",
+     "s": 5365
+    },
+    {
+     "kind": "bridge",
+     "name": "UP Baird Subdivision",
+     "what": "rail",
+     "s": 5858
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "river",
+     "s": 5898
+    },
+    {
+     "kind": "joins",
+     "name": "Clear Fork Trinity River",
+     "what": "river",
+     "s": 5898
+    }
+   ],
+   "state": "Texas",
+   "drawRank": 44,
+   "ok": false,
+   "why": "a waterway joins 65 m above the gauge",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "08025500",
+   "name": "Bayou Toro near Toro, LA",
+   "comid": 8329634,
+   "lineKm": [
+    -1.88,
+    6.39
+   ],
+   "found": [],
+   "state": "Louisiana",
+   "drawRank": 45,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "08053500",
+   "name": "Denton Ck nr Justin, TX",
+   "comid": 1285627,
+   "lineKm": [
+    -2.54,
+    2.77
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "Tim Donald Road",
+     "what": "residential",
+     "s": -1071
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "secondary",
+     "s": -71
+    },
+    {
+     "kind": "bridge",
+     "name": "BNSF Fort Worth Subdivision",
+     "what": "rail",
+     "s": -8
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2762
+    }
+   ],
+   "state": "Texas",
+   "drawRank": 46,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "01632900",
+   "name": "SMITH CREEK NEAR NEW MARKET, VA",
+   "comid": 8441303,
+   "lineKm": [
+    -23.3,
+    2.44
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "War Branch",
+     "what": "stream",
+     "s": -23302
+    },
+    {
+     "kind": "bridge",
+     "name": "Moores Mill Road",
+     "what": "tertiary",
+     "s": -22716
+    },
+    {
+     "kind": "bridge",
+     "name": "Endless Caverns Road",
+     "what": "residential",
+     "s": -20283
+    },
+    {
+     "kind": "bridge",
+     "name": "Craney Island Road",
+     "what": "unclassified",
+     "s": -18385
+    },
+    {
+     "kind": "bridge",
+     "name": "Clicks Lane",
+     "what": "residential",
+     "s": -15242
+    },
+    {
+     "kind": "bridge",
+     "name": "Smith Creek Road",
+     "what": "unclassified",
+     "s": -12699
+    },
+    {
+     "kind": "bridge",
+     "name": "East Lee Highway",
+     "what": "trunk",
+     "s": -10763
+    },
+    {
+     "kind": "bridge",
+     "name": "East Lee Highway",
+     "what": "trunk",
+     "s": -10726
+    },
+    {
+     "kind": "joins",
+     "name": "Smith Creek",
+     "what": "river",
+     "s": -10701
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "service",
+     "s": -6059
+    },
+    {
+     "kind": "bridge",
+     "name": "Cedar Lane",
+     "what": "residential",
+     "s": -4119
+    },
+    {
+     "kind": "bridge",
+     "name": "Smith Creek Road",
+     "what": "unclassified",
+     "s": -3175
+    },
+    {
+     "kind": "bridge",
+     "name": "Smith Creek Road",
+     "what": "unclassified",
+     "s": -1685
+    },
+    {
+     "kind": "bridge",
+     "name": "Smith Creek Road",
+     "what": "unclassified",
+     "s": 0
+    }
+   ],
+   "state": "Virginia",
+   "drawRank": 47,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "07373000",
+   "name": "Big Creek at Pollock, LA",
+   "error": "502 https://overpass-api.de/api/interpreter",
+   "state": "Louisiana",
+   "drawRank": 48,
+   "ok": false,
+   "why": "check failed: 502 https://overpass-api.de/api/interpreter",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "01445500",
+   "name": "Pequest River at Pequest NJ",
+   "comid": 2586809,
+   "lineKm": [
+    -0.09,
+    7.49
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "Pequeset WMA Trail",
+     "what": "path",
+     "s": 58
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": 2059
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "abandoned",
+     "s": 2079
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "trunk",
+     "s": 2211
+    },
+    {
+     "kind": "bridge",
+     "name": "Buttzville Road",
+     "what": "residential",
+     "s": 2590
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "abandoned",
+     "s": 3744
+    },
+    {
+     "kind": "bridge",
+     "name": "Edison Road",
+     "what": "",
+     "s": 4707
+    },
+    {
+     "kind": "bridge",
+     "name": "South Bridgeville Road",
+     "what": "secondary",
+     "s": 5074
+    },
+    {
+     "kind": "bridge",
+     "name": "Schmidt Lane",
+     "what": "residential",
+     "s": 7307
+    },
+    {
+     "kind": "joins",
+     "name": "Beaver Brook",
+     "what": "stream",
+     "s": 7484
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "trunk",
+     "s": 7488
+    }
+   ],
+   "state": "New Jersey",
+   "drawRank": 49,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "03330500",
+   "name": "TIPPECANOE RIVER AT OSWEGO, IN",
+   "comid": 18486340,
+   "lineKm": [
+    -2.06,
+    14.71
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "East Armstrong Road",
+     "what": "tertiary",
+     "s": 118
+    },
+    {
+     "kind": "bridge",
+     "name": "North 100 East",
+     "what": "tertiary",
+     "s": 6050
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "primary",
+     "s": 10411
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 10664
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 11039
+    },
+    {
+     "kind": "joins",
+     "name": "Tippecanoe River",
+     "what": "river",
+     "s": 11227
+    },
+    {
+     "kind": "bridge",
+     "name": "West 300 North",
+     "what": "tertiary",
+     "s": 12147
+    },
+    {
+     "kind": "bridge",
+     "name": "Lake City Highway",
+     "what": "trunk",
+     "s": 13189
+    },
+    {
+     "kind": "bridge",
+     "name": "Lake City Highway",
+     "what": "trunk",
+     "s": 13210
+    },
+    {
+     "kind": "joins",
+     "name": "Lones Ditch",
+     "what": "ditch",
+     "s": 14640
+    }
+   ],
+   "state": "Indiana",
+   "drawRank": 50,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "01197500",
+   "name": "HOUSATONIC RIVER NEAR GREAT BARRINGTON, MA",
+   "comid": 7710210,
+   "lineKm": [
+    -1.35,
+    4.78
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Housatonic River",
+     "what": "river",
+     "s": -1317
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "canal",
+     "s": -1309
+    },
+    {
+     "kind": "NID dam",
+     "name": "Rising Paper Company Dam (MA00250, Housatonic River, 38 ft, , 18 m off)",
+     "what": "",
+     "s": -1289
+    },
+    {
+     "kind": "dam",
+     "name": "Rising Paper Company Dam",
+     "what": "",
+     "s": -1285
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "canal",
+     "s": -1197
+    },
+    {
+     "kind": "bridge",
+     "name": "Division Street",
+     "what": "tertiary",
+     "s": 64
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 589
+    },
+    {
+     "kind": "joins",
+     "name": "Housatonic River",
+     "what": "river",
+     "s": 864
+    },
+    {
+     "kind": "joins",
+     "name": "Williams River",
+     "what": "river",
+     "s": 864
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3246
+    }
+   ],
+   "state": "Massachusetts",
+   "drawRank": 51,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "03378550",
+   "name": "BIG CREEK NEAR WADESVILLE, IN",
+   "comid": 10382021,
+   "lineKm": [
+    -2.33,
+    8.52
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "State Highway 66",
+     "what": "primary",
+     "s": -3
+    },
+    {
+     "kind": "bridge",
+     "name": "Pfeiffer Road",
+     "what": "tertiary",
+     "s": 6904
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 8519
+    }
+   ],
+   "state": "Indiana",
+   "drawRank": 52,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "01123000",
+   "name": "LITTLE RIVER NEAR HANOVER, CT",
+   "comid": 6162981,
+   "lineKm": [
+    -5.5,
+    2.56
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Downing Brook",
+     "what": "stream",
+     "s": -5503
+    },
+    {
+     "kind": "bridge",
+     "name": "Westminster Road",
+     "what": "primary",
+     "s": -4257
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -3972
+    },
+    {
+     "kind": "bridge",
+     "name": "Miller Goodwin Connector",
+     "what": "residential",
+     "s": -2946
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -2173
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "track",
+     "s": -1674
+    },
+    {
+     "kind": "joins",
+     "name": "Monty Brook",
+     "what": "stream",
+     "s": -1664
+    },
+    {
+     "kind": "bridge",
+     "name": "Woodchuck Hill Road",
+     "what": "residential",
+     "s": 204
+    },
+    {
+     "kind": "joins",
+     "name": "Smith Brook",
+     "what": "stream",
+     "s": 735
+    },
+    {
+     "kind": "joins",
+     "name": "John Brook",
+     "what": "stream",
+     "s": 1948
+    }
+   ],
+   "state": "Connecticut",
+   "drawRank": 53,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "07048600",
+   "name": "White River near Fayetteville, AR",
+   "comid": 8590894,
+   "lineKm": [
+    -1.07,
+    4.77
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "West Fork White River",
+     "what": "river",
+     "s": -1067
+    },
+    {
+     "kind": "bridge",
+     "name": "East Wyman Road",
+     "what": "tertiary",
+     "s": 10
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1915
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3840
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 4758
+    }
+   ],
+   "state": "Arkansas",
+   "drawRank": 54,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "01613095",
+   "name": "TONOLOWAY CREEK NEAR HANCOCK, MD",
+   "comid": 5893280,
+   "lineKm": [
+    -3.38,
+    2.32
+   ],
+   "found": [
+    {
+     "kind": "NID dam",
+     "name": "Hancock Sewage Lagoon (MD00096, Offstream-Tonoloway Creek, 8 ft, Other, 61 m off)",
+     "what": "",
+     "s": 274
+    },
+    {
+     "kind": "bridge",
+     "name": "Tollgate Ridge Road",
+     "what": "tertiary",
+     "s": 1482
+    },
+    {
+     "kind": "bridge",
+     "name": "East Main Street",
+     "what": "secondary",
+     "s": 2040
+    },
+    {
+     "kind": "bridge",
+     "name": "Western Maryland Rail Trail",
+     "what": "cycleway",
+     "s": 2184
+    },
+    {
+     "kind": "bridge",
+     "name": "Chesapeake and Ohio Canal Trail",
+     "what": "path",
+     "s": 2299
+    }
+   ],
+   "state": "Maryland",
+   "drawRank": 55,
+   "ok": false,
+   "why": "NID dam at 274 m (Hancock Sewage Lagoon (MD00096, Offstream-Tonoloway Creek, 8 ft, Other, 61 m off))",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "01483700",
+   "name": "ST JONES RIVER AT DOVER, DE",
+   "comid": 8074660,
+   "lineKm": [
+    -0.55,
+    4.44
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -552
+    },
+    {
+     "kind": "dam",
+     "name": "Silver Lake Dam",
+     "what": "",
+     "s": -552
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "river",
+     "s": -552
+    },
+    {
+     "kind": "NID dam",
+     "name": "Silver Lake Dam - Dover (DE00031, Saint Jones River, 17 ft, Recreation, 29 m off)",
+     "what": "",
+     "s": -552
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -419
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 47
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 57
+    },
+    {
+     "kind": "bridge",
+     "name": "Kings Highway Northeast",
+     "what": "trunk",
+     "s": 64
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 72
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "drain",
+     "s": 432
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "drain",
+     "s": 453
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 520
+    },
+    {
+     "kind": "bridge",
+     "name": "East Loockerman Street",
+     "what": "tertiary",
+     "s": 525
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 531
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 729
+    },
+    {
+     "kind": "bridge",
+     "name": "Martin Luther King Jr Boulevard",
+     "what": "tertiary",
+     "s": 734
+    },
+    {
+     "kind": "bridge",
+     "name": "Martin Luther King Jr Boulevard",
+     "what": "tertiary",
+     "s": 745
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 753
+    },
+    {
+     "kind": "bridge",
+     "name": "South Dupont Highway",
+     "what": "trunk",
+     "s": 1967
+    },
+    {
+     "kind": "bridge",
+     "name": "South Dupont Highway",
+     "what": "trunk",
+     "s": 1977
+    },
+    {
+     "kind": "joins",
+     "name": "Puncheon Run",
+     "what": "stream",
+     "s": 3093
+    }
+   ],
+   "state": "Delaware",
+   "drawRank": 56,
+   "ok": false,
+   "why": "dam at -552 m (Silver Lake Dam); NID dam at -552 m (Silver Lake Dam - Dover (DE00031, Saint Jones River, 17 ft, Recreation, 29 m off))",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "05125550",
+   "name": "STONY RIVER NEAR BABBITT, MN",
+   "comid": 7111281,
+   "lineKm": [
+    -1.69,
+    3.82
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "New Tomahawk Road",
+     "what": "residential",
+     "s": -52
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -38
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "river",
+     "s": 2777
+    },
+    {
+     "kind": "joins",
+     "name": "Stony River",
+     "what": "river",
+     "s": 3771
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "river",
+     "s": 3771
+    }
+   ],
+   "state": "Minnesota",
+   "drawRank": 57,
+   "ok": false,
+   "why": "a waterway joins 38 m above the gauge",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "05433000",
+   "name": "EAST BRANCH PECATONICA RIVER NR BLANCHARDVILLE, WI",
+   "comid": 13410230,
+   "lineKm": [
+    -3.2,
+    4.02
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "East Branch Pecatonica River",
+     "what": "river",
+     "s": -3194
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -3194
+    },
+    {
+     "kind": "joins",
+     "name": "East Branch Pecatonica River",
+     "what": "river",
+     "s": -3194
+    },
+    {
+     "kind": "bridge",
+     "name": "State Highway 78",
+     "what": "primary",
+     "s": -4
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 728
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 877
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1924
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2271
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 4018
+    }
+   ],
+   "state": "Wisconsin",
+   "drawRank": 58,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "13047600",
+   "name": "FALL RIVER NR ASHTON ID",
+   "comid": 23141919,
+   "lineKm": [
+    -1.52,
+    4.16
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "East 1200 North",
+     "what": "tertiary",
+     "s": -33
+    },
+    {
+     "kind": "bridge",
+     "name": "East 1200 North",
+     "what": "tertiary",
+     "s": 22
+    },
+    {
+     "kind": "bridge",
+     "name": "3800 East",
+     "what": "residential",
+     "s": 3817
+    }
+   ],
+   "state": "Idaho",
+   "drawRank": 59,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "0242354750",
+   "name": "CAHABA VALLEY CREEK AT CROSS CR RD AT PELHAM, AL.",
+   "comid": 21655846,
+   "lineKm": [
+    -4.3,
+    4.29
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -3803
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -3449
+    },
+    {
+     "kind": "bridge",
+     "name": "Pelham Parkway",
+     "what": "primary",
+     "s": -2846
+    },
+    {
+     "kind": "bridge",
+     "name": "Pelham Parkway",
+     "what": "primary",
+     "s": -2830
+    },
+    {
+     "kind": "bridge",
+     "name": "Chandalar Drive",
+     "what": "residential",
+     "s": -534
+    },
+    {
+     "kind": "bridge",
+     "name": "Crosscreek Trail",
+     "what": "tertiary",
+     "s": 38
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 43
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 2055
+    },
+    {
+     "kind": "bridge",
+     "name": "Bearden Road",
+     "what": "tertiary",
+     "s": 2061
+    },
+    {
+     "kind": "bridge",
+     "name": "Industrial Park Drive",
+     "what": "residential",
+     "s": 4166
+    },
+    {
+     "kind": "bridge",
+     "name": "CSX Lineville Subdivision",
+     "what": "rail",
+     "s": 4194
+    }
+   ],
+   "state": "Alabama",
+   "drawRank": 60,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "site"
+  },
+  {
+   "id": "06035000",
+   "name": "Willow Creek near Harrison MT",
+   "comid": 4319088,
+   "lineKm": [
+    -1.73,
+    9.09
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "unclassified",
+     "s": -96
+    },
+    {
+     "kind": "NID dam",
+     "name": "Willow Creek Dam (MT00022, Willow Creek, 105 ft, Irrigation, 8 m off)",
+     "what": "",
+     "s": 3682
+    },
+    {
+     "kind": "dam",
+     "name": "Willow Creek Dam",
+     "what": "",
+     "s": 3695
+    }
+   ],
+   "state": "Montana",
+   "drawRank": 61,
+   "ok": false,
+   "why": "NID dam at 3682 m (Willow Creek Dam (MT00022, Willow Creek, 105 ft, Irrigation, 8 m off)); dam at 3695 m (Willow Creek Dam)",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "01069500",
+   "name": "Mousam River near West Kennebunk, Maine",
+   "comid": 5844210,
+   "lineKm": [
+    -2.45,
+    16.17
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Middle Branch Mousam River",
+     "what": "river",
+     "s": -2414
+    },
+    {
+     "kind": "NID dam",
+     "name": "New Dam (ME00183, Mousam, 45 ft, Hydroelectric, 23 m off)",
+     "what": "",
+     "s": -780
+    },
+    {
+     "kind": "dam",
+     "name": "New Dam",
+     "what": "",
+     "s": -770
+    },
+    {
+     "kind": "bridge",
+     "name": "Whichers Mill Road",
+     "what": "tertiary",
+     "s": 66
+    },
+    {
+     "kind": "NID dam",
+     "name": "Old Falls (ME00182, Mousam, 36 ft, Hydroelectric, 20 m off)",
+     "what": "",
+     "s": 2414
+    },
+    {
+     "kind": "dam",
+     "name": "Old Falls Dam",
+     "what": "",
+     "s": 2422
+    },
+    {
+     "kind": "rapids",
+     "name": "",
+     "what": "",
+     "s": 3305
+    },
+    {
+     "kind": "joins",
+     "name": "Cold Water Brook",
+     "what": "stream",
+     "s": 4118
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 5511
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 6400
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 6856
+    },
+    {
+     "kind": "bridge",
+     "name": "Mill Street",
+     "what": "tertiary",
+     "s": 9954
+    },
+    {
+     "kind": "NID dam",
+     "name": "Dane Perkins (ME83019, Mousam River                  , 12 ft, Hydroelectric, 15 m off)",
+     "what": "",
+     "s": 10032
+    },
+    {
+     "kind": "dam",
+     "name": "Dane Perkins Dam",
+     "what": "",
+     "s": 10039
+    },
+    {
+     "kind": "culvert",
+     "name": "Mousam River",
+     "what": "",
+     "s": 10591
+    },
+    {
+     "kind": "NID dam",
+     "name": "Twine Mill (ME83018, Mousam River                  , 18 ft, Hydroelectric, 3 m off)",
+     "what": "",
+     "s": 10881
+    },
+    {
+     "kind": "dam",
+     "name": "Twine Mill Dam",
+     "what": "",
+     "s": 10882
+    },
+    {
+     "kind": "bridge",
+     "name": "Maine Turnpike",
+     "what": "motorway",
+     "s": 12099
+    }
+   ],
+   "state": "Maine",
+   "drawRank": 62,
+   "ok": false,
+   "why": "NID dam at -780 m (New Dam (ME00183, Mousam, 45 ft, Hydroelectric, 23 m off)); dam at -770 m (New Dam); NID dam at 2414 m (Old Falls (ME00182, Mousam, 36 ft, Hydroelectric, 20 m off)); dam at 2422 m (Old Falls Dam)",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "01099500",
+   "name": "CONCORD R BELOW R MEADOW BROOK, AT LOWELL, MA",
+   "comid": 6771379,
+   "lineKm": [
+    -2.35,
+    5.27
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Marginal Brook",
+     "what": "stream",
+     "s": -2334
+    },
+    {
+     "kind": "bridge",
+     "name": "Middlesex Subdivision",
+     "what": "rail",
+     "s": -1691
+    },
+    {
+     "kind": "bridge",
+     "name": "Middlesex Subdivision",
+     "what": "rail",
+     "s": -1680
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "disused",
+     "s": -1592
+    },
+    {
+     "kind": "bridge",
+     "name": "Lawrence Street",
+     "what": "secondary",
+     "s": -1451
+    },
+    {
+     "kind": "waterfall",
+     "name": "Wamesit Falls",
+     "what": "",
+     "s": -1372
+    },
+    {
+     "kind": "dam",
+     "name": "Wamesit Power Company Dam",
+     "what": "",
+     "s": -1355
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": -1351
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "service",
+     "s": -1113
+    },
+    {
+     "kind": "culvert",
+     "name": "River Meadow Brook",
+     "what": "",
+     "s": -634
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -627
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -583
+    },
+    {
+     "kind": "bridge",
+     "name": "Lawrence Street",
+     "what": "secondary",
+     "s": -481
+    },
+    {
+     "kind": "culvert",
+     "name": "River Meadow Brook",
+     "what": "",
+     "s": -432
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "service",
+     "s": -383
+    },
+    {
+     "kind": "joins",
+     "name": "Concord River",
+     "what": "river",
+     "s": -342
+    },
+    {
+     "kind": "bridge",
+     "name": "Rogers Street",
+     "what": "tertiary",
+     "s": -103
+    },
+    {
+     "kind": "bridge",
+     "name": "Church Street",
+     "what": "primary",
+     "s": 602
+    },
+    {
+     "kind": "lock_gate",
+     "name": "",
+     "what": "",
+     "s": 988
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 988
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "",
+     "s": 988
+    },
+    {
+     "kind": "joins",
+     "name": "Lower Locks",
+     "what": "canal",
+     "s": 988
+    },
+    {
+     "kind": "joins",
+     "name": "Pawtucket Canal",
+     "what": "canal",
+     "s": 1003
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 1074
+    },
+    {
+     "kind": "bridge",
+     "name": "East Merrimack Street",
+     "what": "secondary",
+     "s": 1082
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 1089
+    },
+    {
+     "kind": "NID dam",
+     "name": "East Canal Syphon Spillway                                        (MA00837, Eastern Canal                 , 20 ft, Hydroelectric, 5 m off)",
+     "what": "",
+     "s": 1178
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": 1195
+    },
+    {
+     "kind": "NID dam",
+     "name": "Mass. Bayboard - Stanchion                                        (MA00837, Eastern Canal                 , 20 ft, Hydroelectric, 140 m off)",
+     "what": "",
+     "s": 1204
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 1718
+    },
+    {
+     "kind": "bridge",
+     "name": "Nesmith Street",
+     "what": "primary",
+     "s": 1732
+    },
+    {
+     "kind": "bridge",
+     "name": "Nesmith Street",
+     "what": "primary",
+     "s": 1732
+    },
+    {
+     "kind": "joins",
+     "name": "Merrimack River",
+     "what": "river",
+     "s": 4323
+    },
+    {
+     "kind": "joins",
+     "name": "Richardson Brook",
+     "what": "stream",
+     "s": 5227
+    }
+   ],
+   "state": "Massachusetts",
+   "drawRank": 63,
+   "ok": false,
+   "why": "culvert at -634 m (River Meadow Brook); culvert at -432 m (River Meadow Brook); lock_gate at 988 m; NID dam at 1178 m (East Canal Syphon Spillway                                        (MA00837, Eastern Canal                 , 20 ft, Hydroelectric, 5 m off)); NID dam at 1204 m (Mass. Bayboard - Stanchion                                        (MA00837, Eastern Canal                 , 20 ft, Hydroelectric, 140 m off))",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "05454000",
+   "name": "Rapid Creek near Iowa City, IA",
+   "comid": 11915429,
+   "lineKm": [
+    -0.7,
+    4.36
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "Highway 1 Northeast",
+     "what": "primary",
+     "s": 0
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "service",
+     "s": 837
+    },
+    {
+     "kind": "joins",
+     "name": "Rapid Creek",
+     "what": "stream",
+     "s": 1541
+    },
+    {
+     "kind": "joins",
+     "name": "Rapids Creek",
+     "what": "stream",
+     "s": 1541
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 4352
+    }
+   ],
+   "state": "Iowa",
+   "drawRank": 64,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "12445500",
+   "name": "JOHNSON CREEK NEAR RIVERSIDE, WA",
+   "comid": 23065187,
+   "lineKm": [
+    -4.26,
+    1.63
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -4239
+    },
+    {
+     "kind": "culvert",
+     "name": "Johnson Creek",
+     "what": "",
+     "s": -4081
+    },
+    {
+     "kind": "joins",
+     "name": "Johnson Creek",
+     "what": "stream",
+     "s": -4081
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -2993
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -2389
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -2312
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -2212
+    },
+    {
+     "kind": "culvert",
+     "name": "Johnson Creek",
+     "what": "",
+     "s": -1042
+    },
+    {
+     "kind": "culvert",
+     "name": "Johnson Creek",
+     "what": "",
+     "s": -850
+    },
+    {
+     "kind": "culvert",
+     "name": "Johnson Creek",
+     "what": "",
+     "s": -258
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -136
+    },
+    {
+     "kind": "culvert",
+     "name": "",
+     "what": "",
+     "s": -136
+    },
+    {
+     "kind": "culvert",
+     "name": "",
+     "what": "",
+     "s": 167
+    }
+   ],
+   "state": "Washington",
+   "drawRank": 65,
+   "ok": false,
+   "why": "culvert at -850 m (Johnson Creek); culvert at -258 m (Johnson Creek); culvert at -136 m; culvert at 167 m",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "10243260",
+   "name": "LEHMAN CK NR BAKER, NV",
+   "comid": 10407562,
+   "lineKm": [
+    -0.13,
+    6.94
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Lehman Creek",
+     "what": "stream",
+     "s": 482
+    },
+    {
+     "kind": "culvert",
+     "name": "Lehman Creek",
+     "what": "",
+     "s": 491
+    },
+    {
+     "kind": "culvert",
+     "name": "Lehman Creek",
+     "what": "",
+     "s": 708
+    },
+    {
+     "kind": "culvert",
+     "name": "Lehman Creek",
+     "what": "",
+     "s": 1345
+    },
+    {
+     "kind": "culvert",
+     "name": "Lehman Creek",
+     "what": "",
+     "s": 1708
+    },
+    {
+     "kind": "bridge",
+     "name": "Rowland Ranch Road",
+     "what": "track",
+     "s": 2524
+    }
+   ],
+   "state": "Nevada",
+   "drawRank": 66,
+   "ok": false,
+   "why": "culvert at 491 m (Lehman Creek); culvert at 708 m (Lehman Creek); culvert at 1345 m (Lehman Creek); culvert at 1708 m (Lehman Creek)",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "01115276",
+   "name": "WESTCONNAUG STREAM AT PLAINFIELD PIKE, RI",
+   "comid": 6128797,
+   "lineKm": [
+    -1.45,
+    5.4
+   ],
+   "found": [
+    {
+     "kind": "NID dam",
+     "name": "Jordan Pond (RI04298, Westconnaug Brook, 22 ft, Water Supply, 11 m off)",
+     "what": "",
+     "s": -1234
+    },
+    {
+     "kind": "dam",
+     "name": "Jordan Pond Dam",
+     "what": "",
+     "s": -1229
+    }
+   ],
+   "state": "Rhode Island",
+   "drawRank": 67,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "06295113",
+   "name": "Rosebud C at Reservation Bndry nr Kirby MT",
+   "comid": 13238607,
+   "lineKm": [
+    -2.13,
+    6.67
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Rosebud Creek",
+     "what": "river",
+     "s": -20
+    },
+    {
+     "kind": "culvert",
+     "name": "",
+     "what": "",
+     "s": -13
+    },
+    {
+     "kind": "culvert",
+     "name": "",
+     "what": "",
+     "s": 3485
+    }
+   ],
+   "state": "Montana",
+   "drawRank": 68,
+   "ok": false,
+   "why": "culvert at -13 m; culvert at 3485 m",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "01608000",
+   "name": "S F SOUTH BRANCH POTOMAC RIVER NR MOOREFIELD, WV",
+   "comid": 8420098,
+   "lineKm": [
+    -1.05,
+    5.48
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "service",
+     "s": 1619
+    }
+   ],
+   "state": "West Virginia",
+   "drawRank": 69,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "03202750",
+   "name": "CLEAR FORK AT CLEAR FORK, WV",
+   "error": "502 https://overpass-api.de/api/interpreter",
+   "state": "West Virginia",
+   "drawRank": 70,
+   "ok": false,
+   "why": "check failed: 502 https://overpass-api.de/api/interpreter",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  }
+ ]
+}
