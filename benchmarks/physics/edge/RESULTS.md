@@ -142,3 +142,13 @@ Case: `CASES.md`, written before it ran. It runs as a check in `tests/run-outlet
   `channelIndex` prefers `c`.
 - **Real-river size of the fault** (CHI E6, 39 gauge pairs): the median miss was 20.6 m with NLCD banks against 1.04 m
   with plain banks on the same sections. One pixel 75 m up a valley side lifted a whole 90 km profile.
+
+## B14 and B15 (3 Dec 2026; run in CHI `walls_e4.mjs --selftest`, checks 9 and 10)
+
+| Case | Before (CHI E7 tool) | After (CHI A10) | Expected | Result |
+|---|---|---|---|---|
+| B14 gauge 300 m off the line | top channel point 172 m from the channel; depth 4.392 m vs 4.349 m | 0 m; 4.349 m vs 4.349 m | ≤ 8 m, ≤ 0.05 m | FAIL → PASS |
+| B15 8 m water band | carved 16.52 m | 3.30 m | ≤ 4.50 m | FAIL → PASS |
+
+Both fixes are in CHI, not FloodSim. `joinAtGauge` projects the upper gauge onto the flowline, and the carve spreads
+over at least the bankfull width. CHI checks 1 to 8 still pass; check 1's formula now names the bankfull-width floor.
