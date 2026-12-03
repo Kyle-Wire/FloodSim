@@ -210,8 +210,9 @@ reaches running low and wide-section reaches running either way.
   samples, so ±1.3 km. A 15 m mountain channel can fall between samples, and the search can reach a neighbouring
   low.
 - **Research:**
-  - HEC-RAS places a cross-section at each gauge used for calibration (HEC-RAS 6.x User's Manual, "Cross Section
-    Data"). It also calls for closer spacing on steep reaches.
+  - HEC-RAS practice calls for closer spacing on steep reaches: "Steeper channels require more cross sections", and
+    fast streams may need one every 30 m or less (CivilGEO, "HEC-RAS Modeling Best Practices"). *Citation corrected
+    before any run: an earlier line cited the HEC-RAS User's Manual for sections at gauges, which was not opened.*
   - Automated section tools sample the channel finely and the overbank coarsely, with the invert found near the stream
     line (Petikas et al., Water 2020, 12, 3553).
 
