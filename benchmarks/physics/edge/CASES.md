@@ -229,3 +229,17 @@ slope. Q = 60 m³/s.
 - **Before:** expected off by more than 0.10 m, sign not stated. If it passes before the fix, this lead is closed and
   reported so.
 - **Pass (both):** the bounds hold, and CHI's selftest checks 1 to 10 still pass.
+
+### B16 addendum, 3 Dec 2026, after B16 ran (seen: B16 fails as written)
+
+B16's reference was wrong. On a 2 % slope the 40 m channel's normal flow is supercritical, and the subcritical step
+takes critical depth where no subcritical surface balances (HEC-RAS does the same). So its level should sit above
+normal depth.
+- **Before the fix:** the top section sat at 3,000 m, 2.00 m low of normal depth at the gauge.
+- **After the fix:** it sits at 3,130 m, +0.60 m above normal depth. That is the critical-depth surface, not a
+  placement fault.
+- B16 is reported as FAIL, as written. Two cases are added now, before they run:
+  - **B16b:** the same reach at 0.2 % (subcritical). The top level is within 0.05 m of normal depth at x = 3,130 m.
+    Before the fix, expected about 0.002 × 130 = 0.26 m low.
+  - **B16c:** the 2 % reach. The top level is within 0.05 m of the critical-depth surface of a section cut at
+    x = 3,130 m.
