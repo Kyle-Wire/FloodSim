@@ -1,5 +1,5 @@
 {
- "made": "2026-12-03T18:23:56.559Z",
+ "made": "2026-12-03T19:00:51.149Z",
  "sites": [
   {
    "id": "10140700",
@@ -6254,6 +6254,893 @@
    "why": null,
    "up": 792,
    "joinM": 842,
+   "role": "reserve"
+  },
+  {
+   "id": "06622700",
+   "name": "NORTH BRUSH CREEK NEAR SARATOGA, WY",
+   "comid": 15983485,
+   "lineKm": [
+    -3.37,
+    4.84
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "Lincoln Creek Road",
+     "what": "unclassified",
+     "s": -810
+    },
+    {
+     "kind": "joins",
+     "name": "Lincoln Creek",
+     "what": "stream",
+     "s": -580
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -449
+    },
+    {
+     "kind": "bridge",
+     "name": "North Brush Creek Road",
+     "what": "unclassified",
+     "s": 376
+    },
+    {
+     "kind": "joins",
+     "name": "Wiant Ditch",
+     "what": "stream",
+     "s": 1079
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1902
+    },
+    {
+     "kind": "bridge",
+     "name": "Highway 130",
+     "what": "secondary",
+     "s": 2585
+    },
+    {
+     "kind": "joins",
+     "name": "South Brush Creek",
+     "what": "stream",
+     "s": 2657
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "service",
+     "s": 3258
+    }
+   ],
+   "state": "Wyoming",
+   "drawRank": 81,
+   "ok": true,
+   "why": null,
+   "up": 399,
+   "joinM": 449,
+   "role": "reserve"
+  },
+  {
+   "id": "07326000",
+   "name": "Cobb Creek near Fort Cobb, OK",
+   "comid": 682561,
+   "lineKm": [
+    -3.93,
+    9.74
+   ],
+   "found": [],
+   "state": "Oklahoma",
+   "drawRank": 82,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "14169000",
+   "name": "LONG TOM RIVER NEAR ALVADORE, OR",
+   "comid": 23763139,
+   "lineKm": [
+    -1.2,
+    8.1
+   ],
+   "found": [
+    {
+     "kind": "dam",
+     "name": "",
+     "what": "",
+     "s": -373
+    },
+    {
+     "kind": "dam",
+     "name": "Fern Ridge Dam",
+     "what": "",
+     "s": -341
+    },
+    {
+     "kind": "bridge",
+     "name": "Clear Lake Road",
+     "what": "secondary",
+     "s": -279
+    },
+    {
+     "kind": "waterfall",
+     "name": "",
+     "what": "",
+     "s": -85
+    },
+    {
+     "kind": "bridge",
+     "name": "Franklin Road",
+     "what": "tertiary",
+     "s": 3935
+    }
+   ],
+   "state": "Oregon",
+   "drawRank": 83,
+   "ok": false,
+   "why": "dam at -373 m; dam at -341 m (Fern Ridge Dam); waterfall at -85 m",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "02158408",
+   "name": "SOUTH TYGER RIVER BELOW DUNCAN, SC",
+   "comid": 9700085,
+   "lineKm": [
+    -0.22,
+    5.88
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "South Danzler Road",
+     "what": "tertiary",
+     "s": -8
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 955
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 955
+    },
+    {
+     "kind": "culvert",
+     "name": "",
+     "what": "",
+     "s": 955
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "motorway",
+     "s": 2670
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "motorway",
+     "s": 2694
+    },
+    {
+     "kind": "bridge",
+     "name": "Rogers Bridge Road",
+     "what": "tertiary",
+     "s": 3317
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3741
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 4321
+    }
+   ],
+   "state": "South Carolina",
+   "drawRank": 84,
+   "ok": false,
+   "why": "culvert at 955 m",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "09258050",
+   "name": "Muddy Creek above Olson Draw, near Dad, WY",
+   "comid": 18272094,
+   "lineKm": [
+    -10.3,
+    5.55
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Muddy Creek",
+     "what": "stream",
+     "s": -2439
+    },
+    {
+     "kind": "joins",
+     "name": "Muddy Creek",
+     "what": "stream",
+     "s": -2439
+    }
+   ],
+   "state": "Wyoming",
+   "drawRank": 85,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "02472500",
+   "name": "BOUIE CREEK NR HATTIESBURG, MS",
+   "comid": 18157053,
+   "lineKm": [
+    -0.7,
+    4.9
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "trunk",
+     "s": 58
+    },
+    {
+     "kind": "joins",
+     "name": "Bouie River",
+     "what": "river",
+     "s": 1643
+    },
+    {
+     "kind": "joins",
+     "name": "Bouie River",
+     "what": "river",
+     "s": 1643
+    },
+    {
+     "kind": "joins",
+     "name": "Okatoma Creek",
+     "what": "river",
+     "s": 1643
+    }
+   ],
+   "state": "Mississippi",
+   "drawRank": 86,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "02479130",
+   "name": "BLACK CREEK NR BROOKLYN, MS",
+   "comid": 18105054,
+   "lineKm": [
+    -0.47,
+    4.58
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "trunk",
+     "s": -23
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "",
+     "s": 1386
+    },
+    {
+     "kind": "bridge",
+     "name": "CPKC Gulfport Branch",
+     "what": "rail",
+     "s": 1420
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2208
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2728
+    }
+   ],
+   "state": "Mississippi",
+   "drawRank": 87,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "07339500",
+   "name": "Rolling Fork near DeQueen, AR",
+   "comid": 3745908,
+   "lineKm": [
+    -1.66,
+    10.49
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "De Queen and Eastern Railroad",
+     "what": "rail",
+     "s": 10058
+    }
+   ],
+   "state": "Arkansas",
+   "drawRank": 88,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "02156300",
+   "name": "LAWSONS FORK CREEK AT SPARTANBURG, SC",
+   "comid": 12038169,
+   "lineKm": [
+    -6.29,
+    3.69
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Chinquapin Creek",
+     "what": "stream",
+     "s": -6285
+    },
+    {
+     "kind": "bridge",
+     "name": "NS Columbia District W Line",
+     "what": "rail",
+     "s": -6096
+    },
+    {
+     "kind": "bridge",
+     "name": "Heywood Avenue",
+     "what": "tertiary",
+     "s": -6088
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -6088
+    },
+    {
+     "kind": "dam",
+     "name": "",
+     "what": "",
+     "s": -5944
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -5495
+    },
+    {
+     "kind": "bridge",
+     "name": "River Birch Trail",
+     "what": "cycleway",
+     "s": -5345
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -5293
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -5281
+    },
+    {
+     "kind": "bridge",
+     "name": "East Main Street",
+     "what": "primary",
+     "s": -5275
+    },
+    {
+     "kind": "bridge",
+     "name": "East Main Street",
+     "what": "primary",
+     "s": -5275
+    },
+    {
+     "kind": "bridge",
+     "name": "River Birch Trail",
+     "what": "cycleway",
+     "s": -5271
+    },
+    {
+     "kind": "bridge",
+     "name": "East Main Street",
+     "what": "primary",
+     "s": -5268
+    },
+    {
+     "kind": "bridge",
+     "name": "East Main Street",
+     "what": "primary",
+     "s": -5268
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -4906
+    },
+    {
+     "kind": "bridge",
+     "name": "Milliken Bridge",
+     "what": "cycleway",
+     "s": -4819
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -3908
+    },
+    {
+     "kind": "bridge",
+     "name": "Sydnor Road",
+     "what": "residential",
+     "s": -3901
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -3898
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": -3350
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -3349
+    },
+    {
+     "kind": "bridge",
+     "name": "Fernwood Drive",
+     "what": "tertiary",
+     "s": -2961
+    },
+    {
+     "kind": "joins",
+     "name": "Lawsons Fork Creek",
+     "what": "river",
+     "s": -2942
+    },
+    {
+     "kind": "bridge",
+     "name": "Cottonwood Trail",
+     "what": "path",
+     "s": -2849
+    },
+    {
+     "kind": "joins",
+     "name": "Lawsons Fork Creek",
+     "what": "river",
+     "s": -2691
+    },
+    {
+     "kind": "bridge",
+     "name": "Rachel's Bridge",
+     "what": "path",
+     "s": -2412
+    },
+    {
+     "kind": "culvert",
+     "name": "",
+     "what": "",
+     "s": -2411
+    },
+    {
+     "kind": "culvert",
+     "name": "",
+     "what": "",
+     "s": -2409
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -2360
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -1725
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -1484
+    },
+    {
+     "kind": "joins",
+     "name": "Halfway Branch",
+     "what": "stream",
+     "s": -713
+    },
+    {
+     "kind": "bridge",
+     "name": "Lake Forest Drive",
+     "what": "tertiary",
+     "s": -28
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 381
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1392
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2667
+    },
+    {
+     "kind": "joins",
+     "name": "Fourmile Branch",
+     "what": "stream",
+     "s": 3283
+    },
+    {
+     "kind": "bridge",
+     "name": "Clifton Glendale Road",
+     "what": "tertiary",
+     "s": 3557
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": 3630
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3630
+    },
+    {
+     "kind": "bridge",
+     "name": "Glendale Shoals Bridge",
+     "what": "footway",
+     "s": 3645
+    },
+    {
+     "kind": "weir",
+     "name": "",
+     "what": "",
+     "s": 3657
+    }
+   ],
+   "state": "South Carolina",
+   "drawRank": 89,
+   "ok": false,
+   "why": "weir at 3657 m",
+   "up": null,
+   "joinM": null,
+   "role": "excluded"
+  },
+  {
+   "id": "14046890",
+   "name": "PINE CREEK NEAR CLARNO, OR",
+   "comid": 23686446,
+   "lineKm": [
+    -2.13,
+    4.28
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Hancock Canyon",
+     "what": "stream",
+     "s": -901
+    },
+    {
+     "kind": "joins",
+     "name": "Pine Creek",
+     "what": "stream",
+     "s": 681
+    },
+    {
+     "kind": "joins",
+     "name": "Corral Canyon",
+     "what": "stream",
+     "s": 4028
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 4275
+    }
+   ],
+   "state": "Oregon",
+   "drawRank": 90,
+   "ok": true,
+   "why": null,
+   "up": 851,
+   "joinM": 901,
+   "role": "reserve"
+  },
+  {
+   "id": "08386505",
+   "name": "RIO RUIDOSO AT RUIDOSO, NM",
+   "comid": 20772466,
+   "lineKm": [
+    -1.54,
+    3.59
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "North Loop Road",
+     "what": "residential",
+     "s": 1699
+    },
+    {
+     "kind": "bridge",
+     "name": "Main Road",
+     "what": "tertiary",
+     "s": 2646
+    },
+    {
+     "kind": "bridge",
+     "name": "Coyote Lane",
+     "what": "residential",
+     "s": 3212
+    }
+   ],
+   "state": "New Mexico",
+   "drawRank": 91,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "06800000",
+   "name": "Maple Creek near Nickerson, Nebr.",
+   "comid": 17262269,
+   "lineKm": [
+    -25.44,
+    3.93
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Crystal Creek",
+     "what": "river",
+     "s": -25419
+    },
+    {
+     "kind": "bridge",
+     "name": "County Road 8",
+     "what": "unclassified",
+     "s": -22397
+    },
+    {
+     "kind": "bridge",
+     "name": "County Road 9",
+     "what": "residential",
+     "s": -20597
+    },
+    {
+     "kind": "bridge",
+     "name": "Road 10",
+     "what": "tertiary",
+     "s": -18934
+    },
+    {
+     "kind": "bridge",
+     "name": "County Road 11",
+     "what": "residential",
+     "s": -16760
+    },
+    {
+     "kind": "bridge",
+     "name": "County Road 13",
+     "what": "residential",
+     "s": -13275
+    },
+    {
+     "kind": "joins",
+     "name": "Maple Creek",
+     "what": "river",
+     "s": -12334
+    },
+    {
+     "kind": "joins",
+     "name": "Maple Creek",
+     "what": "river",
+     "s": -12334
+    },
+    {
+     "kind": "bridge",
+     "name": "County Road 14",
+     "what": "tertiary",
+     "s": -11152
+    },
+    {
+     "kind": "bridge",
+     "name": "County Road 15",
+     "what": "residential",
+     "s": -9280
+    },
+    {
+     "kind": "bridge",
+     "name": "County Road 16",
+     "what": "residential",
+     "s": -7341
+    },
+    {
+     "kind": "bridge",
+     "name": "Road 17",
+     "what": "tertiary",
+     "s": -5443
+    },
+    {
+     "kind": "bridge",
+     "name": "County Road 18",
+     "what": "residential",
+     "s": -3699
+    },
+    {
+     "kind": "bridge",
+     "name": "County Road 19",
+     "what": "residential",
+     "s": -1705
+    },
+    {
+     "kind": "bridge",
+     "name": "Highway 275",
+     "what": "trunk",
+     "s": 3852
+    },
+    {
+     "kind": "bridge",
+     "name": "Highway 275",
+     "what": "trunk",
+     "s": 3873
+    }
+   ],
+   "state": "Nebraska",
+   "drawRank": 92,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "08266820",
+   "name": "RED RIVER BELOW FISH HATCHERY, NEAR QUESTA, NM",
+   "comid": 17862548,
+   "lineKm": [
+    -2.1,
+    5.67
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Red River",
+     "what": "stream",
+     "s": -1680
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "service",
+     "s": -172
+    },
+    {
+     "kind": "bridge",
+     "name": "VC to Hatchery Trail",
+     "what": "path",
+     "s": 28
+    },
+    {
+     "kind": "bridge",
+     "name": "Wild Onion Trail (102)",
+     "what": "footway",
+     "s": 5589
+    }
+   ],
+   "state": "New Mexico",
+   "drawRank": 93,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve"
+  },
+  {
+   "id": "07247015",
+   "name": "Poteau River at Loving, OK",
+   "comid": 6047872,
+   "lineKm": [
+    -1.25,
+    4.45
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Line Creek",
+     "what": "stream",
+     "s": -797
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "unclassified",
+     "s": -159
+    }
+   ],
+   "state": "Oklahoma",
+   "drawRank": 94,
+   "ok": true,
+   "why": null,
+   "up": 747,
+   "joinM": 797,
    "role": "reserve"
   }
  ]

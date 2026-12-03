@@ -1,5 +1,5 @@
 {
- "made": "2026-12-03T18:11:27.513Z",
+ "made": "2026-12-03T19:00:50.379Z",
  "seed": 20261207,
  "pool": 31922,
  "afterFilters": 4146,
@@ -1855,6 +1855,328 @@
    "aboveHalfQ2": 7,
    "scatterM": 0.127,
    "drawRank": 80
+  },
+  {
+   "id": "USGS-06622700",
+   "name": "NORTH BRUSH CREEK NEAR SARATOGA, WY",
+   "state": "Wyoming",
+   "areaMi2": 38.2,
+   "datum": "NAVD88",
+   "altitudeFt": 8037.24,
+   "acyFt": 0.24,
+   "method": "X",
+   "lon": -106.52063208237072,
+   "lat": 41.37022977901408,
+   "pairs": 130,
+   "direct": 97,
+   "good": 4,
+   "unrated": 0,
+   "qmax": 474,
+   "q2": 686.5,
+   "nPeaks": 36,
+   "reach": 0.6904588492352512,
+   "aboveHalfQ2": 3,
+   "scatterM": 0.05,
+   "drawRank": 81
+  },
+  {
+   "id": "USGS-07326000",
+   "name": "Cobb Creek near Fort Cobb, OK",
+   "state": "Oklahoma",
+   "areaMi2": 311,
+   "datum": "NAVD88",
+   "altitudeFt": 1255.13,
+   "acyFt": 0,
+   "method": "Z",
+   "lon": -98.4428357761178,
+   "lat": 35.1436703566659,
+   "pairs": 105,
+   "direct": 83,
+   "good": 14,
+   "unrated": 1,
+   "qmax": 536,
+   "q2": 479,
+   "nPeaks": 36,
+   "reach": 1.1189979123173277,
+   "aboveHalfQ2": 4,
+   "scatterM": 0.141,
+   "drawRank": 82
+  },
+  {
+   "id": "USGS-14169000",
+   "name": "LONG TOM RIVER NEAR ALVADORE, OR",
+   "state": "Oregon",
+   "areaMi2": 252,
+   "datum": "NAVD88",
+   "altitudeFt": 335.56,
+   "acyFt": 0.09,
+   "method": "X",
+   "lon": -123.30030555555555,
+   "lat": 44.12261111111111,
+   "pairs": 107,
+   "direct": 104,
+   "good": 57,
+   "unrated": 0,
+   "qmax": 2900,
+   "q2": 3215,
+   "nPeaks": 36,
+   "reach": 0.9020217729393468,
+   "aboveHalfQ2": 8,
+   "scatterM": 0.017,
+   "drawRank": 83
+  },
+  {
+   "id": "USGS-02158408",
+   "name": "SOUTH TYGER RIVER BELOW DUNCAN, SC",
+   "state": "South Carolina",
+   "areaMi2": 94.4,
+   "datum": "NAVD88",
+   "altitudeFt": 714.15,
+   "acyFt": 0.02,
+   "method": "X",
+   "lon": -82.1301090026534,
+   "lat": 34.9209523901673,
+   "pairs": 93,
+   "direct": 89,
+   "good": 66,
+   "unrated": 0,
+   "qmax": 2930,
+   "q2": 2040,
+   "nPeaks": 36,
+   "reach": 1.4362745098039216,
+   "aboveHalfQ2": 3,
+   "scatterM": 0.13,
+   "drawRank": 84
+  },
+  {
+   "id": "USGS-09258050",
+   "name": "Muddy Creek above Olson Draw, near Dad, WY",
+   "state": "Wyoming",
+   "areaMi2": 126,
+   "datum": "NAVD88",
+   "altitudeFt": 6840.05,
+   "acyFt": 0.18,
+   "method": "X",
+   "lon": -107.60249999999999,
+   "lat": 41.47833333333333,
+   "pairs": 162,
+   "direct": 115,
+   "good": 52,
+   "unrated": 4,
+   "qmax": 513,
+   "q2": 83.5,
+   "nPeaks": 15,
+   "reach": 6.1437125748503,
+   "aboveHalfQ2": 13,
+   "scatterM": 0.054,
+   "drawRank": 85
+  },
+  {
+   "id": "USGS-02472500",
+   "name": "BOUIE CREEK NR HATTIESBURG, MS",
+   "state": "Mississippi",
+   "areaMi2": 304,
+   "datum": "NAVD88",
+   "altitudeFt": 159.65,
+   "acyFt": 0.1,
+   "method": "W",
+   "lon": -89.4147222222222,
+   "lat": 31.4258333333333,
+   "pairs": 111,
+   "direct": 111,
+   "good": 96,
+   "unrated": 0,
+   "qmax": 18200,
+   "q2": 6705,
+   "nPeaks": 36,
+   "reach": 2.714392244593587,
+   "aboveHalfQ2": 4,
+   "scatterM": 0.103,
+   "drawRank": 86
+  },
+  {
+   "id": "USGS-02479130",
+   "name": "BLACK CREEK NR BROOKLYN, MS",
+   "state": "Mississippi",
+   "areaMi2": 355,
+   "datum": "NAVD88",
+   "altitudeFt": 127.68,
+   "acyFt": 0.1,
+   "method": "W",
+   "lon": -89.2041666666667,
+   "lat": 31.0519444444444,
+   "pairs": 108,
+   "direct": 106,
+   "good": 84,
+   "unrated": 0,
+   "qmax": 24400,
+   "q2": 7350,
+   "nPeaks": 35,
+   "reach": 3.3197278911564627,
+   "aboveHalfQ2": 7,
+   "scatterM": 0.072,
+   "drawRank": 87
+  },
+  {
+   "id": "USGS-07339500",
+   "name": "Rolling Fork near DeQueen, AR",
+   "state": "Arkansas",
+   "areaMi2": 182,
+   "datum": "NAVD88",
+   "altitudeFt": 317.86,
+   "acyFt": 0.18,
+   "method": "X",
+   "lon": -94.4127777777778,
+   "lat": 34.0475,
+   "pairs": 33,
+   "direct": 15,
+   "good": 2,
+   "unrated": 0,
+   "qmax": 2150,
+   "q2": 2120,
+   "nPeaks": 35,
+   "reach": 1.0141509433962264,
+   "aboveHalfQ2": 7,
+   "scatterM": 0.129,
+   "drawRank": 88
+  },
+  {
+   "id": "USGS-02156300",
+   "name": "LAWSONS FORK CREEK AT SPARTANBURG, SC",
+   "state": "South Carolina",
+   "areaMi2": 74.7,
+   "datum": "NAVD88",
+   "altitudeFt": 632.92,
+   "acyFt": 0.05,
+   "method": "X",
+   "lon": -81.867925,
+   "lat": 34.949011,
+   "pairs": 101,
+   "direct": 89,
+   "good": 57,
+   "unrated": 0,
+   "qmax": 3790,
+   "q2": 2550,
+   "nPeaks": 13,
+   "reach": 1.4862745098039216,
+   "aboveHalfQ2": 3,
+   "scatterM": 0.071,
+   "drawRank": 89
+  },
+  {
+   "id": "USGS-14046890",
+   "name": "PINE CREEK NEAR CLARNO, OR",
+   "state": "Oregon",
+   "areaMi2": 64.96,
+   "datum": "NAVD88",
+   "altitudeFt": 1336.47,
+   "acyFt": 0.08,
+   "method": "X",
+   "lon": -120.44102777777778,
+   "lat": 44.91002777777778,
+   "pairs": 79,
+   "direct": 41,
+   "good": 7,
+   "unrated": 0,
+   "qmax": 42.2,
+   "q2": 7.7,
+   "nPeaks": 17,
+   "reach": 5.48051948051948,
+   "aboveHalfQ2": 12,
+   "scatterM": 0.049,
+   "drawRank": 90
+  },
+  {
+   "id": "USGS-08386505",
+   "name": "RIO RUIDOSO AT RUIDOSO, NM",
+   "state": "New Mexico",
+   "areaMi2": 18.3,
+   "datum": "NAVD88",
+   "altitudeFt": 7163.91,
+   "acyFt": 0.16,
+   "method": "X",
+   "lon": -105.726308333333,
+   "lat": 33.3365305555556,
+   "pairs": 122,
+   "direct": 79,
+   "good": 18,
+   "unrated": 0,
+   "qmax": 121,
+   "q2": 130,
+   "nPeaks": 23,
+   "reach": 0.9307692307692308,
+   "aboveHalfQ2": 3,
+   "scatterM": 0.045,
+   "drawRank": 91
+  },
+  {
+   "id": "USGS-06800000",
+   "name": "Maple Creek near Nickerson, Nebr.",
+   "state": "Nebraska",
+   "areaMi2": 368,
+   "datum": "NAVD88",
+   "altitudeFt": 1212.18,
+   "acyFt": 0.15,
+   "method": "X",
+   "lon": -96.541017,
+   "lat": 41.561244,
+   "pairs": 166,
+   "direct": 154,
+   "good": 66,
+   "unrated": 1,
+   "qmax": 10000,
+   "q2": 4450,
+   "nPeaks": 36,
+   "reach": 2.247191011235955,
+   "aboveHalfQ2": 5,
+   "scatterM": 0.103,
+   "drawRank": 92
+  },
+  {
+   "id": "USGS-08266820",
+   "name": "RED RIVER BELOW FISH HATCHERY, NEAR QUESTA, NM",
+   "state": "New Mexico",
+   "areaMi2": 185,
+   "datum": "NAVD88",
+   "altitudeFt": 7073.84,
+   "acyFt": 0.11,
+   "method": "X",
+   "lon": -105.65412222222223,
+   "lat": 36.68283888888889,
+   "pairs": 144,
+   "direct": 127,
+   "good": 33,
+   "unrated": 0,
+   "qmax": 313,
+   "q2": 246.5,
+   "nPeaks": 36,
+   "reach": 1.2697768762677484,
+   "aboveHalfQ2": 10,
+   "scatterM": 0.038,
+   "drawRank": 93
+  },
+  {
+   "id": "USGS-07247015",
+   "name": "Poteau River at Loving, OK",
+   "state": "Oklahoma",
+   "areaMi2": 268,
+   "datum": "NAVD88",
+   "altitudeFt": 507.82,
+   "acyFt": 0.16,
+   "method": "Z",
+   "lon": -94.4841112298161,
+   "lat": 34.8798238848853,
+   "pairs": 101,
+   "direct": 68,
+   "good": 25,
+   "unrated": 1,
+   "qmax": 16100,
+   "q2": 9910,
+   "nPeaks": 32,
+   "reach": 1.6246215943491422,
+   "aboveHalfQ2": 4,
+   "scatterM": 0.095,
+   "drawRank": 94
   }
  ],
  "screened": [
@@ -6241,6 +6563,12206 @@
   {
    "id": "USGS-06344600",
    "out": "passed"
+  },
+  {
+   "id": "USGS-03115294",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06354815",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06430850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03178000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02385800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04037500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10105900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11141050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13138000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03050500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01669000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03049807",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05488200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06410500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12141300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02084557",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02390050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03588500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03238785",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09132095",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07263875",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-06911900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03294570",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09408400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03400800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02300500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03031882",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03251200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04285500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01162500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07025400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01374581",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03431000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06899700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-402913084285400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09291000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11164500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02485700",
+   "out": "reference scatter 0.258 m"
+  },
+  {
+   "id": "USGS-04188100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04240010",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03145483",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03126000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04026160",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04176605",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02318700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07191265",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-07325850",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-06477150",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07375050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02331600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04287000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05535000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01472198",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01399670",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07053250",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-10109000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01581649",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01349950",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11123000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03208500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01519200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01115265",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01388910",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08163500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09486350",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-01651730",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01362487",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07184500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10215900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02209360",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03093000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03173000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06928300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07340300",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-03232091",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09118450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02465493",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01451650",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02423160",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04166100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07346050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06928420",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05554000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01109730",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11278300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05536340",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05506100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13124265",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01494850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-021313485",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-02349740",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06412000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07065200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02070500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01509000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01069700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01208420",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12076800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04138030",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02092554",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02485800",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-01375000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02120780",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-14202650",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-07375000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03076500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05533400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07370600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01547700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03298550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06478052",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02449882",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04236800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03215410",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02131135",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-385446094430700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06918440",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01571184",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02053500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02160326",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-04179520",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02327355",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05422600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01412000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01436655",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03431300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10155500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07179785",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03426800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04101590",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02298760",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05529500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05466000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07179795",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04196800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03431800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08073700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08092000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03337570",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03159540",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01068910",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01339060",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05427910",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03475000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04043150",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10172700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01599000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11465240",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01485000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08011000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02479945",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07191222",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-03216350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08056500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-033356786",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06331680",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01635500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11062000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01037000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01661500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05287890",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07344500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05399500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03305000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01613900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05593900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11120500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11070150",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05536118",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10265100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04199000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08105872",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06920520",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03566420",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01547200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01174500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06466715",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05099400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11073360",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07164600",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-04185926",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04176617",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03364650",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02154790",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-03042280",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07024500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02476600",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-02192500",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-08077600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02344700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07341200",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-06436180",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05453600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10243700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01653600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11478500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02132320",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07103700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07188653",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06855850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04191378",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10308794",
+   "out": "state full"
+  },
+  {
+   "id": "VA087-03169771",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08189700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06411500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08048800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07037300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01117500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08197936",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11070465",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01480617",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05078230",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07189100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02069700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02327335",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03612000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04101800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09115500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06610720",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-03061500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06622700",
+   "out": "passed"
+  },
+  {
+   "id": "USGS-01651003",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04087204",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04024095",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04227000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03049819",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01109000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0208732885",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03230310",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12166300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06884200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11022200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08201500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05487980",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07026500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02375000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03156930",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01407705",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02423380",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03339280",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02018500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02456000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01581700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05401514",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02200400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11022480",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02055100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-362901116184801",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02123629",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01398107",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05541710",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05385500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01662800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02203950",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01115630",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08076180",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01350101",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05534500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05473450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10254050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08052780",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08053090",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03207020",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09074500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09358550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07331205",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-12039500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02380500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05407468",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02133500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05408000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01152500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07326000",
+   "out": "passed"
+  },
+  {
+   "id": "USGS-03571800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01394620",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04109000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02223082",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07247500",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-04159900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07291000",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-14169000",
+   "out": "passed"
+  },
+  {
+   "id": "USGS-02303420",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01100574",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06442670",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03298000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03109010",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09253000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09485000",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-03065400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05435950",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04166300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09090785",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02082770",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04232200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01483500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10258700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10172200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02423800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03276000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02207448",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03211500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0423245850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09507480",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-11456000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05418110",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01409000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04220045",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02041000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03007800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10133600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07052000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02207400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03146405",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06339100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02354410",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02064000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04214500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06423010",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03131982",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02131472",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-01381400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03451000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03302849",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02207200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06891260",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04237962",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02423630",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05056060",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06481480",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01660400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12456500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08070000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08061480",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01423000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11469000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10258500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04100222",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11136045",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01560000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01606000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01645704",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04196500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01542810",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02344143",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04065650",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-373507121472101",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06817300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07165565",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-06935955",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09397500",
+   "out": "reference scatter 0.259 m"
+  },
+  {
+   "id": "USGS-07191165",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-08057300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01196620",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01555500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03357330",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02336340",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01403400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03260050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02177000",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-08177300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02042500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04296280",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12148300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05540290",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02149000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02274505",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02158408",
+   "out": "passed"
+  },
+  {
+   "id": "USGS-04032150",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03418224",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01620500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08082700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02082950",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08075730",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11336580",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03353800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08062095",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06425100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01543693",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11044350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-14205350",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-02130840",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-0357587400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-021556525",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-09337500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07065495",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04203983",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11180500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01091000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07064040",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-09182400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11401920",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03057300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03155525",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11465750",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05549000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03198350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03352162",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03322485",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10166430",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01593500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01389550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03298150",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02353265",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-040734605",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02354475",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08075770",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06821080",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02334578",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08097000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04206416",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06870300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02198100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01410000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12147600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13136000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01470755",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01387905",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08180586",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04201495",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09279000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0148471320",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02233104",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01349150",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05288580",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0208524975",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02056900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01643590",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03284552",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02450000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04215000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06412500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07194880",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-10172952",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06863420",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01576500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11162620",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04186500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-14095500",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-02378500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03491540",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04242500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02165200",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-11137900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12079000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03295400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05502000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02381090",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06891850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05422470",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08068400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03275600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12201500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06467600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04043097",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03158200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12301250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01208171",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04188337",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02354350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06854000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03042500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-094985005",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-07103987",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01550500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05124480",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02039000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01634500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0209782609",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11466320",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07055875",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-09419680",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01469500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13210824",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01196600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04234000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01422747",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01037380",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01116000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08177700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05060500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07375960",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06805850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03274650",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07075250",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-10023000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08033900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01549500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04177000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01523500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03353638",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08178880",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06471770",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03333700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01465798",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04117004",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02087359",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02336968",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05536310",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06632400",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-041015313",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03237280",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08075763",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05496000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02215800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03146402",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07144470",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05401050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11044800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12212050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08069000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08053025",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02191743",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02113000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01398500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02351500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04221000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09258050",
+   "out": "passed"
+  },
+  {
+   "id": "USGS-05495500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08017250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07020550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09507980",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-02196835",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07005000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01089500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09024000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06903990",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02388975",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03117500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02472500",
+   "out": "passed"
+  },
+  {
+   "id": "USGS-02356100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-033356725",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-021630005",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-05059600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06625000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02296389",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02095271",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07076530",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-05406500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04001000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01374531",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10242000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03056250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11151870",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01401595",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04135800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01170100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11181000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01553850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05535400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03469251",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08105095",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05458000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08068720",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08017200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05561500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09503000",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-02061500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05535070",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05412400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01168250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07165750",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01388000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05411900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11481500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09071295",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01046000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08062800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01095375",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02072500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03294000",
+   "out": "state full"
+  },
+  {
+   "id": "VA087-03167217",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01427195",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07301410",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03199300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05106000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02398300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02185200",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-04154612",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01658000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07362100",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-07049000",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-02391840",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13047500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02427250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08066300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11476600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02341600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01613030",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09413900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03212980",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01640500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02217475",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04245200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07035000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03364200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04276500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02485950",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-02071530",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11023340",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08064700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01402500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02476500",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-06893890",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11136500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02300300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02162550",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-01440485",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10321590",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11449235",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05592900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03353890",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01165000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02395120",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12135000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12445900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05459490",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01208873",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12097820",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04087159",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0344894205",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01110000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03366500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04162010",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0208758850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06904650",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-021622845",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-041222095",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10172727",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03202480",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05454090",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01638480",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10260400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0142400103",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04174514",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09404450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06819185",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04235890",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02196820",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06911490",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-14315500",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-03228750",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01616425",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04026157",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02385170",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01359135",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01127500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11468900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01119001",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11463900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07352000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02160325",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-09085500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07196900",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-01437400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01194000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06137574",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01116905",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09498501",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-01379845",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11465350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04087214",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01359528",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02479130",
+   "out": "passed"
+  },
+  {
+   "id": "USGS-07354100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09337000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01482500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-054041665",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02336870",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01510000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01439800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01581960",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01038000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01158110",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11472180",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04063700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03255180",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11042800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03333450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01396000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09359080",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02299710",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08198000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04105700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02418230",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12142000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02185010",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-11200800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03255390",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03336890",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03238745",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03384450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04245840",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02413210",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01376800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01135300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01403600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13342450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04197152",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02346310",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01195100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01455090",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07023000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04060993",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02423425",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11046325",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05364128",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01185500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04252500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07378000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01130000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03349210",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01399830",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06440850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03361617",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03425040",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08074800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01087000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03201000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02155800",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-05387440",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03327528",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02203873",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12413355",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07263580",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-05431016",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11120600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04087240",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0208734210",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04296500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07010350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02312667",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06440200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01400000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02032640",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02336240",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05587900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08329835",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-07331200",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-11065000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04041500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01449800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03342500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01493112",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08102595",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12102078",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01614000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13075000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02214280",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03364500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08088430",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02221525",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03371650",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05420680",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04184500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07189540",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-03302030",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07325860",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-0209303205",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07325840",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-01670300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07263300",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-02025652",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03022540",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11138500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11092450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03201405",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02077200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05540500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-040871488",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04188252",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06821150",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07346045",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13018350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03145000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01186000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08070200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07264000",
+   "out": "reference scatter 0.154 m"
+  },
+  {
+   "id": "USGS-04119160",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02152474",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02155500",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-04288000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01419500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12108800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02073000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09367000",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-07375222",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08049700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03168500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02090504",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01586210",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09310700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11253310",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02430880",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07047932",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-04240105",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01632000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10336645",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02110701",
+   "out": "reference scatter 0.374 m"
+  },
+  {
+   "id": "USGS-04230500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04203900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01421618",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04214060",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02204130",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05061200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03129197",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13338950",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03437500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02085070",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09263500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06893830",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07328180",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-12091100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09404222",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-05595820",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07263605",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-02087324",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03524500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02301300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04268200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04235000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01589330",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08158860",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05551330",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05528100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03274166",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06343000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10155000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-021623950",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-09504500",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-04262000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09058500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01152010",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-14231900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08211800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03575980",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07342470",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02298170",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07189700",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-11224500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01591700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03052450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06339200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01571005",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04119055",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13072400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05527910",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02274490",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03340800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05452000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03302800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06349600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07247000",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-08010000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06063000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03277130",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04188496",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02093000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07010061",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05331833",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03360600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11448800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05451210",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-094196781",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04180000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01429500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01105000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08072800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05402000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05551675",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09510200",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-04232053",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08181435",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01541500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08034500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-033521504",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01544500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08072680",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05243725",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02294650",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0208436195",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04202000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07339500",
+   "out": "passed"
+  },
+  {
+   "id": "USGS-08068325",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01589300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12116500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06630465",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04102500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07376500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06451600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11016200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06911000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07290005",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08329900",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-01054200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02208150",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02356638",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04199155",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06452275",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03146000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01591000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01158000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06037100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05507600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05520980",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03353620",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01557500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11451715",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01184100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01549590",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03606500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02160390",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-03572110",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10140100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06893500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01642600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05532000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02135517",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-02427020",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02450825",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05565700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02337410",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0214253361",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01197000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02388900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02136010",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-06900050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02164000",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-03271000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01521596",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12413875",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03529500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02203960",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11266500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07052152",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02110400",
+   "out": "reference scatter 0.411 m"
+  },
+  {
+   "id": "USGS-09065100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04192695",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08181480",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04057800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01547500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03085250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01429000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04046000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06036905",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06472050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01208013",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11383500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12117500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12143600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04208347",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13200000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10308789",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01365550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07052120",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03463300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07017260",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11465200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05551200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10258000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12212390",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-04208677",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01580520",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03036000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02473500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03199000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11147098",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02423110",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11449820",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04161540",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01115110",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11475800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11097000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01125000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08057200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08049580",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11045700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04099510",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01626000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05438170",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04213152",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11461000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04166000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02333500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08068390",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05357302",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05536162",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01073500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01125100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05460100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04200500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01514000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01192500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01451400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03298250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08178593",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01157000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05595730",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07373250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11467510",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01378500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06795500",
+   "out": "reference scatter 1.443 m"
+  },
+  {
+   "id": "USGS-07031692",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02492343",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01091500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11157500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01350035",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13339500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05056200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06906000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01119500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02471001",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06441100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01201487",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11088500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05570910",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09512450",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-08066200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08075780",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09484000",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-06853800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13306370",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03361650",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03586500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11159200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02423586",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06893150",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08017605",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05506800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03094704",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03177710",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02091000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05579725",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05427905",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02113850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04194002",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03106500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04078500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04080798",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02156300",
+   "out": "passed"
+  },
+  {
+   "id": "USGS-02144000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03575950",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11132500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02088090",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-021652801",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03302000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01030350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04115265",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03084698",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06431500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03067500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08308050",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-07058980",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-040869416",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01209500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06888000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-040970647",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05593575",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05595200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11156500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06006000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03610000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11044250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11060400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01500000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07144050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0208111310",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05588000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04289000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02201000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13112000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01342730",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08072700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04185935",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09067000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01583500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02392920",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01544000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01467000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02301000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09165000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01203805",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05540060",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03544970",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09504420",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-12158010",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03047000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02205596",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10251980",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01582500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03202300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0209734440",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01105606",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01648010",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-02382200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02294491",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01646000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04216418",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03312259",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02162350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11482500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03566700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02051000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08401200",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-01329490",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03261890",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03332349",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02393419",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09081600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01428750",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08212300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07105490",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01387095",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-041035285",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12043300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10128500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03149500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11172175",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12115000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04127917",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09430600",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-04256000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01589000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01374781",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01114000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12118500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01622000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08189200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03165000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12413210",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01644000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06906150",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07375800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09037500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01466900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01670400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01601000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02059485",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04296000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04087119",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01387400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09064600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01414500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02160381",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05538360",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01564512",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03428200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0818999010",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04087234",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02211800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02344724",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13213072",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08142000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03084800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02449838",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12422990",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01117800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12321500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03293530",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08061540",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02480599",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-14236200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04127200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01582000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11162540",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-021720725",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05400625",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08098300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09484550",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-01361500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03348350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11203580",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04177720",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07055680",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02470072",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01171300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09471400",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-02137727",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12086500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12093500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11109550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03102950",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03116000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07169800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05389400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01438300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0351706800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06348500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09359082",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07146800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-14378700",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-11143000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03426470",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02011460",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05550300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03144000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02133624",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06600100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06354480",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08023400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04027500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04096515",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01536000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01153000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04193994",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11418500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03228689",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05523865",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01075000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08174970",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09021000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01648000",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-12052210",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05399580",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04114498",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04087087",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05540095",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03058020",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04060500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02397500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06481485",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03324200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0209205053",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08067920",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07032200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04142000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04233255",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08072760",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07055646",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04015330",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03351310",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01362357",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-041027907",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05067500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02223360",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05592800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03298300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07010180",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02442500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04026740",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11169500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02157475",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01447680",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02310300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02082576",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11025500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08158930",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12137800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01480015",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03576250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07191220",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-08090830",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01105500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04040500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01395000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02197598",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06869950",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04164151",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07353990",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07075000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08073600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01401600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01105607",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01403500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04234398",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03292480",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01117350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08150800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02208493",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04122230",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01154950",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07264200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02327460",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04189174",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07191315",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-03347598",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05451900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03353500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03404820",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01096000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01604500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07197000",
+   "out": "reference scatter 0.201 m"
+  },
+  {
+   "id": "USGS-03262800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03419530",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07176321",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-03455500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01076000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01187800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08202700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03310000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03414170",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04189000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03303300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01349705",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09147000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03321350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03574500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10113500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03334500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0208281175",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11523200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03028000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02350600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06888300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01589352",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02303400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07103990",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06814000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06480650",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04083545",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04208684",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-055451345",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03373686",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09400815",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-12097500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03538830",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01451630",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01673550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04268800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01168151",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03254695",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-14046890",
+   "out": "passed"
+  },
+  {
+   "id": "USGS-06935890",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01125500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02336728",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06354890",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01124151",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07289450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01642199",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06867500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06893390",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01194500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01121000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09419570",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02327415",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03353430",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04280000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01510610",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03471500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13135520",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01475000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01580000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12115500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06926290",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01073319",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03058000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08083480",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04101370",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01663500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-040265981",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11466170",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01401301",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07017115",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07197360",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-02070000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06400875",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-011020635",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07195865",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-01396190",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03460000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04020480",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07053690",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02423555",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-040276505",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02065500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01518420",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-344108083090600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01465880",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07315525",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06901205",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03052500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08386505",
+   "out": "passed"
+  },
+  {
+   "id": "USGS-04094400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02172300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01655794",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06422500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03338780",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01477120",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07194906",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03271300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06800000",
+   "out": "passed"
+  },
+  {
+   "id": "USGS-12446400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07350900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01407500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01399100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07327447",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-04095380",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01374250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11336585",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06078500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01531908",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05423500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03289300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08165500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05406469",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02138520",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05425912",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01610155",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10340500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11274500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02088000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05327000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03310300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07019150",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03118000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01468500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06342450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02187910",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01666500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04101535",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05504800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01595800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07335700",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-06403810",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02207385",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08108780",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02400680",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04199500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03512000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05502300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05593520",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02461192",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02128000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07191288",
+   "out": "reference scatter 0.377 m"
+  },
+  {
+   "id": "USGS-03322011",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05578500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02335870",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02390000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01618100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03351072",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03368000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08069800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13148500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01124000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-034991109",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01399780",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03371600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03504000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01452500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13150430",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09067200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04270200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10129500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05396000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01021470",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01487165",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03382100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06403850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07275900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06936475",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02182000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02336517",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06803000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08152000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08096580",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11162570",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07026795",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02387570",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03198500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04201404",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04240300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06466470",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10322150",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10262700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02438000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12059500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07327442",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-08196000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07185700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04146000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05514860",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04271500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02172035",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01108000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06889160",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05288705",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0215329875",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01057000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06918740",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03613000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04240120",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02461500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02205522",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06412250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02046000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11345500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02389050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03191500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12413125",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05516665",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03131122",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01464500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03151600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02195320",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11460750",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01617000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03170000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04279000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02205865",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11162630",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01111300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06610770",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06727410",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04197170",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05498150",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07369000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03576500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04087050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06473300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06899900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08082450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05463500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02042410",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12092000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04232076",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03015500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02448900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01188090",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04096590",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01109403",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05536368",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08393300",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-05530000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07140890",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09502900",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-05501000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06893350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04073970",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01361000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01387000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12413470",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03350500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11141280",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07299890",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06479215",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08047050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03446000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07341000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12190400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08029500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02197020",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11118500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03074500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11173200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07343000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02454000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01477800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12210900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08063100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07338750",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-01586000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03208950",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05556500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03350700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06601100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01530301",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11085000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13063000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07282000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03353451",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02309740",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03053500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05577500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-14016820",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11124500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06824000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05429369",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01514850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01362100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03575830",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02394820",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01343403",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-021623975",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07351900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08189300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07311230",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-02336840",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01054300",
+   "out": "state full"
+  },
+  {
+   "id": "VA087-03169244",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11468500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08050840",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03141870",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04097349",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04043244",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02131455",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0208521324",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01584050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01487000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01350140",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01532000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03039000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03413200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0166818985",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01203510",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06139800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04192599",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03259813",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01654000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06906200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01077400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03068000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06893400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01392170",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03115644",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0208863200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09010500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02131452",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06478390",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02186702",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04191444",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08075900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-040872342",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06332770",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02044500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02356640",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01019000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03052120",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05439000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03297800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13128900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11055500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02204070",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11051499",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03220000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07299670",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10336700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13348000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12045500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11070270",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01362200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01111200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08074150",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03108000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02385500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02335350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09330500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07074670",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03593800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12209490",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02480254",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02298880",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07010086",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04206212",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10259050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01302020",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03374500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09478500",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-01433500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06463900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02054500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08050400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12144500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02203655",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03216500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05056215",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11467553",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05382284",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07329852",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-02153780",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03288100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01033000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08065200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03400986",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08115000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06451650",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11467200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04218518",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11075800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05590050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03201100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05451700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03207965",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03145534",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03294550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06479640",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02458502",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04243500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02223110",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03219781",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02085500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0810464660",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04201400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06886500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01387420",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11449500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06409000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11453500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06036805",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01141500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03325500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07342480",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11451100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02301743",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01332500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09310500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02146330",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03151400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05531300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05061000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08330775",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-06893820",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01402000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09277500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01089925",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02423400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02088500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03435105",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11149400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02097280",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04166700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07144480",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02072000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04282000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03156400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09352800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02336910",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02118000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02219000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01127749",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09419659",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03293500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07077650",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04128990",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01203600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11278000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11147500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06715000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04161000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01106000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-021677090",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10129300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08052745",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01368050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-14013000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07241506",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-01661050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08109700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02208050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02408540",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03025000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0208925200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01581757",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09446500",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-12145500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11012500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07351000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09447800",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-03217500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02203700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06879810",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02317600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08117855",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03302680",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02334885",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-040263205",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11028500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03404900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03110000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09404900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07185030",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-05495000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02334480",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01433005",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01583100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07256500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10343000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09405500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01100505",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09512280",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-14184300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07105500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07288000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03485500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03430550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09383400",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-09025000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03298135",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07184000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11169800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02204037",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08053009",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07017200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07030392",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07377500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07010055",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03232300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08012470",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06482848",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03240000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03065000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11014000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09371492",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06600000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03155220",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-021671101",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03114431",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04103490",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01173500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01401650",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06610765",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01073785",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04026561",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11181008",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03141500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11042400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09306255",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07332655",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01101500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01374559",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09153220",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12043000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02022500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05549850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01595300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02296260",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01055500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06716500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03450000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08044000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03488000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07185095",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-07263555",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05056239",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03282040",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01122000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08105888",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01010070",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06708690",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07144490",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02294290",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03068800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09022000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12035450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04208502",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07344450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02154500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05536290",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11048600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07055607",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07340500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10255810",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02094659",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04292000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05594450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03568400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11120000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02083640",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03456100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-14211400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01478245",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04279001",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05591400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03572690",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01484525",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07050700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02299450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05576100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01421610",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06932000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01639500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01350480",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01457000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03291780",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12182500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09352900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03229796",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01431500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03289193",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03217424",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13046995",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11180825",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08178565",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07375170",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11152000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04153905",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04032000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04066500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04157550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02301750",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06479515",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02159500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09066510",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04282650",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11027000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02327205",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10129900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04087088",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03357500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09378170",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01412800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03383000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11459500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03201980",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03113990",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03358000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05393500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01596050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05438030",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09513780",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-07189710",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-02413000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06893619",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01480300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02142000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07261090",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06204170",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05540195",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12413130",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01137500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-14219000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09342500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02217500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07126200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12447390",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10259000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02464000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03425637",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01376500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05528000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-330802107104110",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-06803486",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07077652",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05341752",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03539778",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06879815",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09408000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04282780",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-14219800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10133980",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01434498",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13137000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05394500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01413088",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12083000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03237500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03432350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07056515",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07030240",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08024480",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05087500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04292750",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08266820",
+   "out": "passed"
+  },
+  {
+   "id": "USGS-03289000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05551030",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13116500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03382200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06610788",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02387600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03115712",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11224000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06772775",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13074810",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03456500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12035400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03259757",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10164500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0137462010",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07230000",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-01645000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09172500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11058500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03343820",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02298530",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03045000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07195000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04167625",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01408900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01124500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02085000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02458600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09415851",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02207000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04084911",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03209325",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11180960",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02121500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01072870",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01342743",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07362579",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04081000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02300100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05401034",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04166500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01528320",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01377370",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02101726",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01367715",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04073468",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03428043",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08211520",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06896000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06914000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06803520",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01615000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07059450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09419545",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03424900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01446000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06888500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05506350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02160000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12114500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0209741955",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03125338",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13210810",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02336410",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04274000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03292550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01531325",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03076700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07194800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03038000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0209725960",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01021480",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11278400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05414000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03052000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02455980",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03026480",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01360640",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12210000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07028960",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01338000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09111250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02068500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02317797",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12048000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05014500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07061270",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04108862",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12193400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08088470",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03114076",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09035700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09430010",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02423500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03255500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04243783",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07179500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02486100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01656000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07263878",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08178500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09015000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03020500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03575700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02094500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01411000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04273800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02140991",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08186500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03336900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02344500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-021722801",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05464220",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0208734795",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11173800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11481200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13335050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02157000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-14170000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11525530",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01422779",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05540275",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05427930",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03478400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07064533",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02143000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12061250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08063040",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02473460",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01425805",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04244000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08200000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06895000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08477110",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04229500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03322478",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-14226500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06889200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03425290",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07207000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02327300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04106500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11152900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07015720",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03353700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0136230002",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11152050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02301990",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01591400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0422018610",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-021473428",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01397000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06863700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03277075",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11042700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07048550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12113349",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10260950",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11463170",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05531045",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09311500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-021473470",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03034500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03111548",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12172000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11073495",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07332605",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07283000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0311404647",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0216239615",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03466208",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03207800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09050700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11264500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08099300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06442130",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04099750",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01534860",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-14216500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08105883",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09126000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03264000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01109070",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07364133",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02088383",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01589440",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06408700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02217615",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03283500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09171310",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06137572",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08449100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06823500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02392780",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07075300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03353600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12039510",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06610732",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01312000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05414820",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03251980",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04250200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01333500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02365769",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01449360",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11113500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03161000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03353460",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04087257",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05455140",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03144816",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11128250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01052500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04087220",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08066175",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01430000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09135920",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13120000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01093852",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06769000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-401530105475401",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03599450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03443000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01630700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08086050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02300033",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03187000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01524500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08104900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03076100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02389150",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-021623957",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03575100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02214820",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06646000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02156050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01576767",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04213394",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10308792",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01204000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07191322",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-06803300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03353885",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04273700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01117370",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03180670",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01605620",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01017290",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03241500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07263296",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05448000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01133000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01203000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01650800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04213000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09372000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01153550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04182808",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01022500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05544200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02481000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03575890",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01415460",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08329870",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11447360",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01660920",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08406000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01518862",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03339305",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03334000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05457440",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08063800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11046360",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10155200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01534500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03611260",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07325800",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-04102148",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06436190",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01139000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01123600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02051190",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01479000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09051050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03126910",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07176950",
+   "out": "reference scatter 0.596 m"
+  },
+  {
+   "id": "USGS-03146277",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12099600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05452200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08050800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08200720",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03248300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03225500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09041090",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11463200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05564400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01342682",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01017060",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11460605",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01208500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04219768",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01017960",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02392360",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01480629",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-021569983",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01658500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03128500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05498700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03518500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02299472",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04209000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13122000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06893578",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11162500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03115786",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06354980",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08133250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08130500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01409210",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07251500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06917500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-023312495",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11466200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02138500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10234500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04213319",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05289800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01054114",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07052820",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02086500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10032000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08063048",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01401000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07344493",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07249800",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-11465700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06897000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01162000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01460860",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07373700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01625000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05389000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01095220",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02153700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07331300",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-04233286",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01632082",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02169630",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03353637",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-385106106571000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02206500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03605078",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11299600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05407470",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02032250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0423205010",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01505000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05085450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04085200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07382000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08023200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11023100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03363500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03255270",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08405350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08183890",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03373695",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08212820",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01049500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03086500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04072845",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03584045",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01409280",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01627500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01478000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01584500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07191160",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01367800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03044810",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06332523",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06903700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03232000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03459500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09237450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02111180",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08023080",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07010097",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11206820",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08165300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03208000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08174200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03437495",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05480930",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10324700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01432900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01481500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08481500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07103980",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01525500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05579500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01078000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03339273",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02147659",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04043016",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06410000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0167357970",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01125490",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09079450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01436000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01442500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13016450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03432400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01142500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02160200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03112000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01110500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04183979",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03505550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04197277",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01485500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01044550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10133650",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04226000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03075590",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09183600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01576787",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01193500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09112200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05099100",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-05550500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05463000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03106300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06878000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02344424",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05056100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01139800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06480400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03590000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11063510",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02342850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03479000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02457595",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02036500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09124010",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02475500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01475001",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02104220",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09093500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03292470",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07148111",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05084000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02350300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01671100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03124500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09066325",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01651000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03550500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07177800",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-12411000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01613525",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12097850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12113346",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05551700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07363400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11174160",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01398900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05370000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06925250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01403900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01470779",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13137500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11468000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-041210041",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02130910",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08083100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03418000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02307674",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11045300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03267000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01589035",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04201526",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13137300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06599900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02031000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08458995",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08405500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01619000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02087275",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01586610",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03568933",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06337200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01439590",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11274630",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02492360",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01451800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06921590",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03260600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03369500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06804000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01114500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04159046",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11073300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01368500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02093877",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09064000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09261700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08178800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04077630",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03114350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01111212",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08203450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03130647",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09143500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01674000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07343356",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04176356",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12080010",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03425510",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06442150",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01643700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02429000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07263295",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01374930",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02203800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07351500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02173300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02336986",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04181755",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02419000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04198098",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02086849",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05579630",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04025500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07170700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01616400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08185000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09040500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11462080",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01343060",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06893620",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07194933",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04150500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-14142800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01094000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05591700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-021650905",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08176550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01447720",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07257200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09146020",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06478690",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11148900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05435943",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02099000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02335910",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12143400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07332305",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-02218565",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11145500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01100571",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07188838",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02058400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04249050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01616100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07379960",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01478220",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01440300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03209000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02015700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01382500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08068700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05560500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05454220",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01573160",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-040975299",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12147470",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06442900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11102300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11289850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11111500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06772898",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06406000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08067690",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04087120",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02055000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02148300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03098700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08164450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13131000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01543700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10131000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07050152",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01196561",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11172955",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04094000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09371520",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03431530",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05568800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11119500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04265000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04286000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01208925",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04181100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03262000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01447800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11379500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05543830",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09183500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01055000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03075905",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03114283",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01102000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03495005",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09285900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02038850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11465680",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08048970",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01103500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02480260",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06449000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03133992",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07218000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01072800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04233300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11063680",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10263500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11015000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01381800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11047300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08131400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02274010",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08405400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03066000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03295890",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11424000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04215500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09019500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01478950",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09537200",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-03340900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04232482",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04249200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11046300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05292704",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11136040",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02111000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04232034",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01541000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01412080",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01617800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02344620",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03111955",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03415000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02021500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04206220",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06889500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05421890",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0205551460",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06404000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06822210",
+   "out": "state full"
+  },
+  {
+   "id": "VA087-03169378",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01674182",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05392083",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05101000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02167705",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06441110",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01349700",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03539600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02053800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03022554",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08152900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06935850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03281100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04148440",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05438283",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06406740",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08059350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11458000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03152500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04126740",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09419665",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03131965",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04227995",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10154200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13025500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02097314",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01669520",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01410820",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0204382800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11129800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05342000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03021350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05529000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07024000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02186000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01031450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01581590",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01411500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06347000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02374745",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02343225",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01332000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06479490",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11201095",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09151500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10142000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08042600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01401870",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02403310",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03118131",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08183900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03576148",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07010088",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03250190",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04294140",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07061900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01350120",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07030370",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09132050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02482470",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05464475",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02484000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05540250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08120500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02030000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01362497",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08200977",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01362500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07215500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01374941",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02207435",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03151915",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07069295",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13207500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02481660",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01382385",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06404998",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06889630",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03424730",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04219767",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0208731190",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08025240",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09296800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02208130",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0210382325",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04208598",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05416900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07358550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06803530",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07066000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08106050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06061500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03212750",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04097540",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08074810",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12010000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03323580",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02093800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11427000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07195800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07144325",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05578100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07369500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10232000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12131500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02207418",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05548105",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04152238",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01031300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12043163",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03318800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04231000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05413500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03346000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04073466",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03190000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02225330",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01422500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10260500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01534000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06903400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03266560",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04282538",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01109060",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05522500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0214192500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12094000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02336635",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08110325",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03017500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08041300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13075983",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01027240",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11162619",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08044800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06708800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03125900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06803080",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02200930",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01550000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05527950",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07053810",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01018035",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01154000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05592050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02167450",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04235440",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02220788",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05411600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06441390",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05503800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01654670",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12096865",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-021727610",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04213200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03577225",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01115500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02391540",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02059500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07144486",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09166950",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02074500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02214590",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02014000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01363382",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04087030",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03244936",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03453000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03102500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03361440",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03241933",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05578250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02157490",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09505200",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-03106000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03594421",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03159246",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08072600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08073500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05406457",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01636464",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02164110",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03232500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08116400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08110100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02207120",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01594000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01490000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03228300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02298492",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01673800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04250750",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03330241",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09497800",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-01067950",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02207160",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03127500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02162093",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01661977",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08387000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0729054995",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11042900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06402000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09124500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06803170",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01101000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04206043",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02455000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08031000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10329500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11460151",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08076500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09112500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02423130",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07371500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07364130",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01525981",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07250935",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03508050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04262500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11390000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10145400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03285000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0344878100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05533000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04058100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06610750",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01209005",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02423496",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05516500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08086290",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07185090",
+   "out": "reference scatter 0.169 m"
+  },
+  {
+   "id": "USGS-05457000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12414900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07010022",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01111500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04219915",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07192100",
+   "out": "fewer than 10 peaks"
+  },
+  {
+   "id": "USGS-01534300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03116196",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04058200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08405105",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11381500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02336106",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01594526",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01573825",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11170000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01064500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13083000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01047200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02207220",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09026500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08093360",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03260706",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11460000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02097517",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01374901",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01123360",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01209901",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04196000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02173212",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03425622",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05432500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05540130",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01553005",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01637500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12054000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03297900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05357215",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11071900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11101250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02435020",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0423401815",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02162290",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06601000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08162600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01208990",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09404208",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-04294300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11424500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13345000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02335790",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02150495",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07105600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12148000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05481510",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06402500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-13135500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01073587",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02102192",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07140900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01134500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03202928",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05357335",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01350080",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02336120",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04265100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10157500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03293000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08072300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01543000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08210400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01621050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01405400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11176500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01546500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04232100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03569190",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08094800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01546400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07188885",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10343500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01592500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12205000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03410590",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08019500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03223425",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08018000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03154000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04175600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07191179",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01636316",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10174500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01175500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04188324",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07331295",
+   "out": "fewer than 3 at or above Q2/2"
+  },
+  {
+   "id": "USGS-05427880",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07274000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11113000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02338660",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01520000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09108250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01029200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02306774",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12144000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01060000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11098000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02362240",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11376550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04288295",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03436690",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02038000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08053430",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01396660",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08176900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11182500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07026680",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05315000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11284400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07247015",
+   "out": "passed"
+  },
+  {
+   "id": "USGS-09147025",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11461500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05082625",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09185100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02343940",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05335492",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03177120",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04220223",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05261520",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03050000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01572190",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05404116",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02223190",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03602500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07249400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02392950",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05590520",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01089100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10137300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01545000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01513550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04232050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0422026250",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05539900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06479498",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03578500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03259973",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01585219",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03566535",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02354500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01150900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03361850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01073000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01348420",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01362336",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08484550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02167582",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-041482663",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10396000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01518000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08178050",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-12204010",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08028000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06914990",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01601500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01086000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03352988",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10194200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06893300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11069500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10149400",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-11136100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-05514840",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0209399200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01578200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03473000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09480000",
+   "out": "fewer than 10 direct"
+  },
+  {
+   "id": "USGS-03596000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-10133800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01565000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04204066",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03341558",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02224100",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02130900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02195150",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01374890",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-14181350",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03567340",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08317200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07103800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03118500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-402958084363300",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-0237854520",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02056650",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02255600",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02203900",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02312640",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02405500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-04146063",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-412453081395500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03324000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03092090",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-07250965",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03535000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08074020",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01470500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03110830",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01441495",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01396800",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01652500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08265000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02453000",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-03289200",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-08102850",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-02039500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-06822550",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09299500",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-09110990",
+   "out": "state full"
+  },
+  {
+   "id": "USGS-01581500",
+   "out": "state full"
   }
  ]
 }
