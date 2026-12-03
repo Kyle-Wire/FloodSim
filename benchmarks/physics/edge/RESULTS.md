@@ -165,3 +165,32 @@ over at least the bankfull width. CHI checks 1 to 8 still pass; check 1's formul
 The fixes are in CHI's `cutReach`, not FloodSim:
 - sections are spaced evenly at no more than 200 m, so the last one falls on the gauge;
 - the channel is sampled at 4 m within ±300 m of the line, and at the wide step beyond.
+
+## B18 (3 Dec 2026): FloodSim's riverbed carve, as is and scaled by BED-1
+
+Case: `CASES.md`, written before it ran (4fdbd62). 2D CPU solver, 5 m cells, 2 h, the edge held at normal depth.
+Levels are the water surface above the bed line at the channel centre, at x = 250 to 3,000 m.
+
+| Case | Carve dc (hand / carved) | 2D level | 1D, carved grid section | Hand (parabola) | Share of B5's 0.345 m bias closed (2D) |
+|---|---|---|---|---|---|
+| B1, the true channel | | 4.335 | | 4.335 | 1 |
+| B5, no carve (configuration A) | 0 | 4.680 | | 4.680 | 0 |
+| B18a, Bieger nationwide (configuration B as written) | 0.56 / 0.55 m | 4.617–4.619 | 4.617 | 4.625 | **0.18** |
+| B18b, BED-1 scaled | 2.17 / 2.16 m | 4.394–4.396 | 4.395 | 4.444 | **0.83** |
+
+**Pass (machinery), both.**
+- The carve's dc matches the hand value within 0.01 m.
+- The 2D level matches the 1D normal depth of the carved grid section within 0.002 m everywhere.
+- The books close to 0.000 %.
+
+**Reported.**
+- **Configuration B as written barely matters here.** The Bieger nationwide curve gives a 21 m wide, 1.04 m deep
+  channel at 344 km². Less the 1 m bank above the flat water, it carves 0.55 m and closes 18 % of the missing-bed
+  bias.
+- **Scaled by BED-1, it closes 83 %** on the 5 m grid. The hand parabola says 68 %. The grid's stepped parabola holds
+  more area than a true one: on 8 cells across, the mean depth is 0.78 dc, not 0.67 dc. At the 1 to 2 m cells the
+  app uses, the answer moves toward the hand value.
+- The rest of the gap to B1 is the parabola's shape against this valley's rectangular channel, not the scale.
+- This is one valley, built so that BED-1's width is its true width. It shows what the carve can do, not what it does
+  on RT-2's rivers. Nothing here reads RT-2. Configuration B on RT-2's sites is a separate registration, if RT-2 fails
+  on the bed.
