@@ -112,3 +112,9 @@ once every site has run.
 `rt2/SHA256SUMS` covers this file, `screen.mjs`, `sites.mjs`, `build.mjs`, `verdict.mjs` and `exclude-round4.json` as
 committed with this registration (LF endings). Any change after this is a revision, recorded below with what had been
 seen when it was made.
+
+### Revision 1 (3 Dec 2026, about 14:35 UTC, while the screen ran, before any candidate was written)
+
+Wording only. Step 1 says "in 2° tiles"; `screen.mjs` as registered and hashed tiles at 4°. The pool is the union of the
+tiles, each followed through every page, so the tile size does not change which sites are in it. The code stands;
+read step 1 as "in 4° tiles". `SHA256SUMS` is regenerated for this file only.
