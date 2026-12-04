@@ -131,6 +131,10 @@ if (process.argv.includes('--live')) {
   check('steady gauge cells: every model cell within the read radius where it is not', b.length > 0 && b.every(q => !water[q] && Math.hypot(q % nx - 20, ((q / nx) | 0) - 30) <= 4) && b.includes(kFar));
   const inside = new Uint8Array(N).fill(1); for (let i = 0; i < 20; i++) inside[30 * nx + i] = 0;
   check('steady gauge cells: cells outside the domain are left out', !steadyGaugeCells({ ...c, inside }, water, kFar, 6, 4).some(q => !inside[q]));
+  // a gauge on a terrace: ground 5 m within 3 cells of it, a channel at 0 m 6-8 cells east; keeping 10 cells keeps the channel
+  const z = new Float64Array(N).fill(5); for (let j = 0; j < ny; j++) for (const i of [26, 27, 28]) z[j * nx + i] = 0;
+  const t = steadyGaugeCells({ ...c, z }, water, kFar, 6, 8, 10);
+  check('steady gauge cells: the lowest within the read radius, not the dry bank nearest the gauge', t.length === 10 && t.every(q => z[q] === 0));
 }
 
 console.log(fails ? `\n${fails} FAILED` : '\nall water-level tests passed');

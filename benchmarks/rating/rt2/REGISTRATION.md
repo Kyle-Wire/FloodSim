@@ -360,3 +360,15 @@ The recorder, not the river, left the gauge dry.
 
 This was decided from tool fields and the wet extent only. It changes no threshold.
 `SHA256SUMS` is regenerated for this file.
+
+#### Revision 9, erratum (4 Dec 2026, about 15:15 UTC; no level read)
+
+*Seen before writing:* 11372000's tool fields and wet extent (`diag/r9-11372000.png`), none of its levels. The
+gauge sits on a terrace 74 m off the stem. The fallback ran, but the app keeps only the 200 cells nearest the gauge
+(`nearestCells(…, 200)` in `gaugeWatchAt`), and those were all dry bank within 17 m. The river's wet cells lie 45 to
+50 m out (80 within 50 m). So Revision 9 as coded did not do what its text says: read the water within 50 m.
+
+*Changed now:* the fallback keeps the 200 **lowest** cells within 50 m, still read nearest first and still only those
+over 10 cm deep. Nothing else changes, and sites whose mapped river gives gauge cells are unaffected. 11372000's run
+is void and joins the end-of-queue retry list for one rerun. Any later site whose fallback records no level is
+treated the same way.
