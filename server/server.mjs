@@ -95,7 +95,10 @@ async function proxy(req, res) {
   const type = r.headers.get('content-type') || 'application/octet-stream';
   // an Overpass mirror with its database down answers 200 with an XML error page (or JSON with a runtime-error remark):
   // never cache that, or every later open of the area gets the error back (RT-2, 4 Dec 2026)
-  const badOverpass = /overpass/.test(host) && r.ok && (data[0] !== 0x7b || /"remark"\s*:\s*"[^"]*(runtime error|timed out|out of memory)/i.test(data.subarray(0, 4096).toString()));
+  // An answer with no waterway at all is not cached either: it can be a cut-short answer from a loaded server (RT-2,
+  // 07326000: 27 highway ways and no river in a box around a gauged river), and a fresh fetch costs only time.
+  const badOverpass = /overpass/.test(host) && r.ok && (data[0] !== 0x7b || /"remark"\s*:\s*"[^"]*(runtime error|timed out|out of memory)/i.test(data.subarray(0, 4096).toString())
+    || (/waterway/.test(q.body ?? '') && !data.includes('"waterway"')));
   if (r.ok && !badOverpass) {
     await mkdir(cacheDir, { recursive: true });
     await Promise.all([writeFile(file, data), writeFile(file + '.json', JSON.stringify({ url: u.href, type }))]);
