@@ -320,3 +320,20 @@ for a reason unrelated to the model's level.
 
 This was decided from flows only, before any level was compared with a measurement. It changes no threshold.
 `SHA256SUMS` is regenerated for this file and `verdict.mjs`, and `score.mjs` is added.
+
+### Revision 8 (4 Dec 2026, about 09:20 UTC; no level read)
+
+*Seen before writing:* the steadiness fields of the ten sites filed so far, none of their levels. Three steps at
+three sites (03307000 middle step, 01581920 and 05454000 lowest steps) fail the level rule alone, with a range of 1,
+1 and 2 mm over the last 10 min; their flow test passes. Every recorded range is a whole number of millimetres,
+because the app records each wet cell's level rounded to 1 mm (`app/map.js`, `recordGauges`). The rule as written
+above is "every reading in its last 10 min lies **within** 1 mm", but `score.mjs` tests "under 1 mm", which at this
+resolution means "no recorded change at all": one cell's level flipping across a rounding edge fails the step.
+
+*Changed now* (`rt2/score.mjs` only): the level rule is applied as registered, a range of **at most** 1 mm. Nothing
+else changes: 1 mm, the 10 min window, at least 5 readings, the flow rule, the falling-level rule, the setup rule and
+the stop rule. Filed runs are rescored with no run repeated. On the fields above this makes 03307000 and 01581920
+scorable; 05454000 (2 mm) stays not scorable. This is decided on steadiness fields only, after seeing which sites
+they affect, and is disclosed as such; no model level has been compared with a measurement.
+
+`SHA256SUMS` is regenerated for this file and `score.mjs`.

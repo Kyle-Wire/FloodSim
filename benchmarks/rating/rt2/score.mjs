@@ -9,6 +9,9 @@
 //      (the gauge section passing at least half the top inflow) are unchanged.
 //   A measured flow above the top step's gauge flow but not above its inflow is read on the line through the two
 //   highest steps (the top measurement sits at the inflow, which is now just above the top step's flow).
+// Revision 8 (written before any level was read): the level rule is "within 1 mm", as the registration words it,
+// not "under 1 mm". Each wet cell's level is recorded rounded to 1 mm (app/map.js recordGauges), so a window's range
+// is a whole number of millimetres and "under 1 mm" meant "no recorded change at all".
 // Writes rt2-score.json beside the run. Original header:
 // RT-1 scorer (README, Scoring). Reads one filed run of an RT-1 project, and the project's rt1.json (the measurements,
 // the steps, the gauge), and writes the rows: each step's steady level at the gauge, the model level at each measured
@@ -137,7 +140,8 @@ export function score(rt1, run) {
     // hours after each step and holds the outlet off the inflow without moving the gauge level. The outlet is reported.
     // Revision 7 (RT-2): steady on flow = the gauge flow has stopped changing; the step's flow = the gauge flow
     const qG1 = gaugeLine ? lineFlow(gaugeLine, w.t1 - STEADY_MIN * 60, w.t1 - STEADY_MIN * 30) : NaN, qG2 = gaugeLine ? lineFlow(gaugeLine, w.t1 - STEADY_MIN * 30, w.t1) : NaN;
-    const steadyLevel = drift * 1000 < STEADY_MM, steadyFlow = Number.isFinite(qG1) && Number.isFinite(qG2) && qG1 > 0 ? Math.abs(qG2 / qG1 - 1) <= OUTFLOW_TOL : false;
+    const steadyLevel = Math.round(drift * 1e6) / 1e3 <= STEADY_MM, // Revision 8: within 1 mm, as registered (levels are recorded to 1 mm)
+           steadyFlow = Number.isFinite(qG1) && Number.isFinite(qG2) && qG1 > 0 ? Math.abs(qG2 / qG1 - 1) <= OUTFLOW_TOL : false;
     return { q: Number.isFinite(qG) && qG > 0 ? qG : w.q, qIn: w.q, gaugeShare: rd(qG / w.q, 4), z: end?.z ?? NaN, spread: end ? [rd(end.lo), rd(end.hi)] : null, wetCells: end?.n ?? 0, samples: zs.length, driftMm: rd(drift * 1000, 2),
       qGauge: rd(qG), qOutlet: rd(qOut), steady: steadyLevel && steadyFlow, steadyLevel, steadyFlow, rising: true };
   });
@@ -178,7 +182,7 @@ export function score(rt1, run) {
   const usable = levels.filter(l => Number.isFinite(l.z) && l.rising), base = usable.length ? usable.reduce((p, q) => (q.q < p.q ? q : p)) : null;
   const mBase = rt1.measurements.length ? rt1.measurements.reduce((p, q) => (q.q < p.q ? q : p)) : null;
   return {
-    revision: 4, rt2Revision: 7, site: rt1.site.id, config: rt1.config, setup, reference, q2: rd(q2), qMean: rd(qMean), gaugeCellsWithin50m: G.cells,
+    revision: 4, rt2Revision: 8, site: rt1.site.id, config: rt1.config, setup, reference, q2: rd(q2), qMean: rd(qMean), gaugeCellsWithin50m: G.cells,
     rows: { high: row('high'), mid: row('mid'), low: { ...row('low'), scored: false } },
     shape: { model: base ? shape(usable.map(l => [l.q, l.z]), base.z) : null, measured: mBase ? shape(rt1.measurements.map(m => [m.q, m.gh + rt1.datum]), mBase.gh + rt1.datum) : null,
       h0: { model: base ? { q: base.q, z: rd(base.z) } : null, measured: mBase ? { q: rd(mBase.q), z: rd(mBase.gh + rt1.datum) } : null } },
