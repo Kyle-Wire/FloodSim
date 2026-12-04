@@ -272,3 +272,26 @@ Site 1's run 2 levels are not read, and that run is void (below).
    kept as a record.
 
 `SHA256SUMS` is regenerated for this file and `build.mjs`.
+
+### Revision 6 (4 Dec 2026, about 03:00 UTC; no level read)
+
+*Seen before writing:* the Revision 5 tool runs of sites 1 and 2: setup, steadiness, section and outlet flows, the
+settle log and the wet extent (`rt2/diag/r5-*`). No level has been read.
+
+*Found:*
+- **04125460.** The NLDI main stem stops 49 m above the gauge, not the 1,000 m the inflow cut needs. `at()` clamps to
+  the line's end, so the cut landed on the gauge, and only 8 % of the inflow crossed the gauge section.
+- **03202750.** Its stem stops at 760 m. The other 36 stems reach their cut.
+- **10140700.** The site is valid, but its settle did not reach 0.01 m/h within 12 h: the p95 change held at 0.05
+  m/h while the wet area grew from 41 to 53 ha. The top step is unsteady on flow (the gauge passes 43.7 of 45.9
+  m³/s).
+
+*Changed now:*
+1. **Short stems.** Where the stem stops short of the planned cut, the cut moves to 50 m below the stem's upper end.
+   If that leaves less than 150 m above the gauge, the setup is invalid (the same floor as step 6's join rule).
+   04125460 is therefore an invalid setup, with no reserve left, and 03202750 runs with its cut at 710 m.
+2. **The settle and the steady rule are not changed after seeing site 1.** Site 1 is scored or not by the registered
+   rules. Its Revision 5 run counts as job 1.
+3. The queue runs the remaining sites in roster order. The verdict still needs at least 30 scored.
+
+`SHA256SUMS` is regenerated for this file and `build.mjs`.

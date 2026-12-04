@@ -109,7 +109,11 @@ export async function planSite(site) {
   const sMin = line.pts[0].s, sMax = line.pts.at(-1).s;
   // lidar at 3 m over the line's box, padded for the floodplain
   const pad = 1600, xs = line.pts.map(q => q.x), ys = line.pts.map(q => q.y), dx = 3;
-  const sUp = -(site.up + shift), demBox = { x0: Math.min(...xs) - pad, y0: Math.min(...ys) - pad, x1: Math.max(...xs) + pad, y1: Math.max(...ys) + pad };
+  // Revision 6: where the NLDI stem stops short of the planned inflow cut, the cut moves to 50 m below the stem's upper
+  // end (at() clamps to the end, so the cut landed on the gauge at 04125460); under 150 m above the gauge is invalid
+  const avail = -line.pts[0].s, upUsed = Math.min(site.up + shift, avail - 50);
+  if (upUsed < 150) throw new Error(`the main stem reaches only ${Math.round(avail)} m above the gauge (inflow cut needs at least 150 m + 50 m)`);
+  const sUp = -upUsed, demBox = { x0: Math.min(...xs) - pad, y0: Math.min(...ys) - pad, x1: Math.max(...xs) + pad, y1: Math.max(...ys) + pad };
   // only the part of the line that can be in the domain (to 16 km down)
   const keep = line.pts.filter(q => q.s >= sUp - 200 && q.s <= 16000);
   Object.assign(demBox, { x0: Math.min(...keep.map(q => q.x)) - pad, y0: Math.min(...keep.map(q => q.y)) - pad, x1: Math.max(...keep.map(q => q.x)) + pad, y1: Math.max(...keep.map(q => q.y)) + pad });
@@ -243,7 +247,7 @@ export async function planSite(site) {
     return out; };
   return {
     site, name: p.monitoring_location_name, gauge, zone, datum, datumAcyM: (p.altitude_accuracy ?? 0) * FT, areaKm2, bankfull: bf, slope: S, backwaterM: Lbw,
-    upM: site.up + shift, downM: Ldn, entrySide, crossBack, ringCross, ringCorners: ringXY.length, box: [w, s0, e, n], ring, boxCells: cells, corridorM2: ringArea, maxHalfWidthM: Math.max(...sm.map(h => Math.max(h.l, h.r))),
+    upM: upUsed, upPlannedM: site.up + shift, stemAboveGaugeM: Math.round(avail), downM: Ldn, entrySide, crossBack, ringCross, ringCorners: ringXY.length, box: [w, s0, e, n], ring, boxCells: cells, corridorM2: ringArea, maxHalfWidthM: Math.max(...sm.map(h => Math.max(h.l, h.r))),
     measurements: ms, q2Cfs: cand.q2, qMean, qMeanDays: days, hTop, lidarAtGauge: zg, gaugeOffLineM: line.gaugeOffM, steps: levels.map(q => [+q.toFixed(3), hold]).reverse(), fill: { q: +qHi.toFixed(3), hours: +(2 * hold / 60).toFixed(2) }, holdMin: hold, totalH: hold * nLv / 60 + 2 * hold / 60,
     sections: { gauge: section(0), outlet: section(Ldn - 200) }, sectionCheck: { gauge: crossings(section(0), 0), outlet: crossings(section(Ldn - 200), Ldn - 200) }, edgeLow, widened, lidarNearGauge: (() => { let lo = Infinity; for (let a = -60; a <= 60; a += 3) for (let b = -60; b <= 60; b += 3) if (a * a + b * b <= 3600) { const v = zAt(gaugeXY[0] + a, gaugeXY[1] + b); if (v < lo) lo = v; } return lo; })(), ghRange: [Math.min(...ms.map(m => m.gh)) + datum, hTop], comid: line.comid, probe: (() => { const c = at(line, 0); return { c, H: hTop + 1.5, vals: [0, 30, 60, 120, 240, 480, 960].map(o => [o, zAt(c.x - c.uy * o, c.y + c.ux * o), zAt(c.x + c.uy * o, c.y - c.ux * o)]) }; })(), grid: { x0: grid.x0, y1: grid.y1, nx: grid.nx, ny: grid.ny }, widths: sm.map(h => [h.s, h.l, h.r]), crossAt: crossPts.map(q => Math.round(q.s)), inflowAt: ll([u.x, u.y]), gaugeXY,
   };
