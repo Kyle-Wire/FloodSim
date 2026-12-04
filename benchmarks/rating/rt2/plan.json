@@ -48,38 +48,7 @@
    "curve": "USA",
    "role": "site"
   },
-  "name": "PINE RIVER AT HIGH SCHOOL BRIDGE NR HOXEYVILLE, MI",
-  "boxCells": 8211326.549866198,
-  "upM": 1000,
-  "downM": 3097.010285906572,
-  "slope": 0.0019145798323247202,
-  "steps": [
-   [
-    65.412,
-    205
-   ],
-   [
-    32.521,
-    205
-   ],
-   [
-    16.169,
-    205
-   ]
-  ],
-  "totalH": 17.083333333333332,
-  "measurements": 113,
-  "crossBack": 0,
-  "ringCross": 0,
-  "sectionCheck": {
-   "gauge": [
-    5
-   ],
-   "outlet": [
-    -2
-   ]
-  },
-  "invalid": null
+  "invalid": "the main stem reaches only 49 m above the gauge (inflow cut needs at least 150 m + 50 m)"
  },
  {
   "site": {
@@ -582,25 +551,25 @@
    "role": "reserve"
   },
   "name": "CLEAR FORK AT CLEAR FORK, WV",
-  "boxCells": 4978910.322932669,
-  "upM": 1000,
+  "boxCells": 2619770.1732042762,
+  "upM": 709.9335583395178,
   "downM": 2000,
   "slope": 0.003114356204147801,
   "steps": [
    [
     185.475,
-    150
+    140
    ],
    [
     112.506,
-    150
+    140
    ],
    [
     68.244,
-    150
+    140
    ]
   ],
-  "totalH": 12.5,
+  "totalH": 11.666666666666668,
   "measurements": 89,
   "crossBack": 0,
   "ringCross": 0,
@@ -609,7 +578,7 @@
     -5
    ],
    "outlet": [
-    5
+    -5
    ]
   },
   "invalid": null
