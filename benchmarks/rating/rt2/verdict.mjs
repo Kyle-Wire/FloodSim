@@ -1,4 +1,4 @@
-// RT-2 verdict (REGISTRATION.md, Scoring): pools the filed ../score.mjs results of every RT-2 site under round 4's
+// RT-2 verdict (REGISTRATION.md, Scoring): pools the filed rt2/score.mjs results (Revision 7; was ../score.mjs) of every RT-2 site under round 4's
 // rule. A site's error is the mean of its raw e_i over the direct measurements at or above Q2/2; a site is scored when
 // its setup is ok and all three steps are steady. Writes rt2/verdict.json.
 //   node benchmarks/rating/rt2/verdict.mjs [--roster rt2/roster.json]
@@ -38,8 +38,8 @@ export function pool(errors) {
 
 function newestScore(id) {
   const runs = path.join(projectsDir, `RT-2 ${id} A`, 'runs'); if (!fs.existsSync(runs)) return null;
-  const d = fs.readdirSync(runs).filter(x => !x.startsWith('_') && fs.existsSync(path.join(runs, x, 'rt1-score.json'))).sort().at(-1);
-  return d ? JSON.parse(fs.readFileSync(path.join(runs, d, 'rt1-score.json'), 'utf8')) : null;
+  const d = fs.readdirSync(runs).filter(x => !x.startsWith('_') && fs.existsSync(path.join(runs, x, 'rt2-score.json'))).sort().at(-1);
+  return d ? JSON.parse(fs.readFileSync(path.join(runs, d, 'rt2-score.json'), 'utf8')) : null;
 }
 
 function main() {

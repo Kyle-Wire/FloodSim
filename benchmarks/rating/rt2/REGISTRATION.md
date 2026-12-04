@@ -295,3 +295,28 @@ settle log and the wet extent (`rt2/diag/r5-*`). No level has been read.
 3. The queue runs the remaining sites in roster order. The verdict still needs at least 30 scored.
 
 `SHA256SUMS` is regenerated for this file and `build.mjs`.
+
+### Revision 7 (4 Dec 2026, about 04:30 UTC; no level read)
+
+*Seen before writing:* the steadiness and section flows of the two sites that ran under Revision 6, 10140700 and
+06836500, but none of their levels. At both, the lower two steps are steady. The top step's level holds within 1
+mm, but the gauge section passes 2.8 % (06836500) and 4.7 % (10140700) less than the inflow. Some water is still
+going into storage above the gauge: wet area keeps growing in hollows away from the channel, and at 06836500 this
+happened even after the settle reported settled. Under the registered flow rule, which requires the gauge flow to be
+within 1 % of the inflow, every such step is "not steady". If that holds at most sites, the run ends with no verdict
+for a reason unrelated to the model's level.
+
+*Changed now* (`rt2/score.mjs`, a copy of `../score.mjs` with these edits only; `verdict.mjs` reads its output):
+1. **The level is read against the flow its gauge section passes** over the last 10 min of the step, not the inflow.
+   A USGS rating is the same thing: the level against the flow measured at the gauge. Water still filling storage
+   upstream then no longer shifts the flow a level is read at.
+2. **A step is steady on flow** when the gauge section's flow over the last 5 min is within 1 % of the 5 min before,
+   meaning the flow at the gauge has stopped changing. Unchanged: the level rule (1 mm, at least 5 readings), the
+   falling-level rule, and the setup rule (the gauge section passes at least half of the top inflow).
+3. **The top measurement.** Steps start at the highest measured flow, so a measurement between the top step's gauge
+   flow and its inflow is read on the log-Q line through the two highest steps. Nothing above the inflow is read.
+4. **Runs already filed are rescored** with `rt2/score.mjs`, and no run is repeated. The stop rule, no verdict if 9
+   or more sites cannot score, is counted with this scorer.
+
+This was decided from flows only, before any level was compared with a measurement. It changes no threshold.
+`SHA256SUMS` is regenerated for this file and `verdict.mjs`, and `score.mjs` is added.
