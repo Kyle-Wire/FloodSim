@@ -372,3 +372,30 @@ gauge sits on a terrace 74 m off the stem. The fallback ran, but the app keeps o
 over 10 cm deep. Nothing else changes, and sites whose mapped river gives gauge cells are unaffected. 11372000's run
 is void and joins the end-of-queue retry list for one rerun. Any later site whose fallback records no level is
 treated the same way.
+
+#### Revision 9, operations note: stalled jobs (4 Dec 2026, about 20:15 UTC; no level read; not a rule change)
+
+*Seen before writing:* two jobs hung in the step phase, with no level read:
+- 01672500 hung just after a checkpoint, 14.1 h into its steps.
+- 03565500 hung at the hand-over from fill to steps.
+
+Both showed no log line for 20 minutes, the GPU at 1 to 3 %, and the browser still using some CPU. Each was stopped
+by hand and put on the end-of-queue retry list.
+
+*From now on* (`rt2-runner/autostall.sh`, outside the repository), a job counts as stalled only when all of these
+hold:
+- it is past its first "Fill:" line, which leaves out the CPU-only terrain stage;
+- it has written no log line for 20 minutes;
+- the GPU is under 5 % on 3 readings 1 minute apart.
+
+A stalled job is handled in four steps:
+1. Its job log, the console messages Edge still holds, the app's log panel and the GPU state are saved to
+   `results/stalls/<site>-<UTC time>.txt`.
+2. Its runner and browser are stopped.
+3. The site goes on the retry list for one rerun with no other change.
+4. "STALL <site>" is written to the run's card log.
+
+A site that stalls again on its one retry is filed as a tool failure (`results/<site>.stall.json`). It is not
+scorable and counts toward the stop line of 9.
+
+This sets how the queue is operated. It changes no threshold, no setup rule and no scoring rule.
