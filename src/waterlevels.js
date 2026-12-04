@@ -294,6 +294,16 @@ export function gaugeWater(c, cells, level = null) {
 }
 
 /** Water cells within r cells of cell k. */
+/**
+ * The cells a steady-flow test reads its gauge from: the mapped river's water cells within r of the gauge, or, where
+ * that river's mapped line passes farther than r from the gauge (no such cells), every model cell within r50 of it.
+ * The recorder keeps only cells over 10 cm deep, nearest first, so this reads the water at the gauge itself. Added for
+ * RT-2 Revision 9 (01608000: the gauge 75 m off the main stem, the river wet 4 m from it, no mapped cell within 60 m).
+ */
+export function steadyGaugeCells(c, water, k, r, r50) {
+  const near = waterNear(c, water, k, r);
+  return near.length ? near : waterNear(c, c.mask, k, r50).filter(q => !c.inside || c.inside[q]);
+}
 export function waterNear(c, water, k, r = 30) {
   if (k < 0) return [];
   const i0 = k % c.nx, j0 = (k / c.nx) | 0, out = [];

@@ -337,3 +337,26 @@ scorable; 05454000 (2 mm) stays not scorable. This is decided on steadiness fiel
 they affect, and is disclosed as such; no model level has been compared with a measurement.
 
 `SHA256SUMS` is regenerated for this file and `score.mjs`.
+
+### Revision 9 (4 Dec 2026, about 10:40 UTC; no level read)
+
+*Seen before writing:* 01608000's tool fields and its wet-extent picture (`diag/r8-01608000.png`), none of its levels.
+It ran, settled at 6.17 h, and its gauge section passes 93 to 98 % of each step's inflow, but it is filed as "setup
+invalid: no water at the gauge" because the run recorded no gauge cells. The rule above defines the level as the
+median of the wet cells within 50 m of the gauge. The model has 2,121 wet cells within 50 m, the nearest 3.9 m from
+the gauge, all in the main river's wet body. The app (`app/map.js`, `gaugeWatchAt`) only picks cells on the named
+river's mapped OpenStreetMap line within 60 m, and that line is farther away (the gauge is 75 m off the NLDI stem).
+The recorder, not the river, left the gauge dry.
+
+*Changed now:*
+1. In a steady-flow test, where the mapped line gives no cell within 60 m, the gauge reads every model cell within
+   50 m, nearest first, keeping those over 10 cm deep, as the rule above says (`steadyGaugeCells`,
+   `src/waterlevels.js`; FloodSim README, "Steady-test gauge cells"). Where the mapped line does give cells, nothing
+   changes, so every site already filed with gauge cells is unaffected and is not rerun.
+2. 01608000 is rerun once with this, after the queue, with no other change, like the tool-failed sites. Its first run
+   is kept on file as void. Any later site that records no gauge cells under the old app is treated the same way.
+3. The setup rule ("invalid when the gauge is dry at the top step") is unchanged. It now applies to the water at the
+   gauge, which is what it was written for.
+
+This was decided from tool fields and the wet extent only. It changes no threshold.
+`SHA256SUMS` is regenerated for this file.

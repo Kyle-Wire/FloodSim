@@ -830,6 +830,11 @@ Catonsville and Elkridge gauges).
   the 28 Nov Lumber run has no settle record). The solver options as run are under `solver`. A run that hits the cap says
   "not settled" in the log and the summary. Without `settle`, a fill runs its fixed hours as before.
   `npm run test:rating` checks the fill and the stopping rule on cases with known answers.
+- **Steady-test gauge cells** (`steadyGaugeCells`, `src/waterlevels.js`). A steady-flow test reads its gauge from the
+  named river's mapped cells within 60 m. Where that mapped line passes farther than 60 m from the gauge, it reads every
+  model cell within 50 m instead, nearest first, keeping those over 10 cm deep as before. Before 4 Dec 2026 such a
+  gauge recorded no level at all (RT-2, 01608000: the gauge 75 m off the main stem, the river wet 4 m from it).
+  `npm run test:waterlevels` checks it.
 - Check: Ellicott City in the speed mode with the Patapsco's 10-year flow: 1.35 million m³ through the model in 90
   minutes, surface mass error 1.6e-6 of the water that entered. `npm run test:inflow` (`--live` fits Hollofield).
 
