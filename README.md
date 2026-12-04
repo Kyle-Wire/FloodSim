@@ -1482,7 +1482,11 @@ own terrain (.hdf) and mesh from these; no RAS project, plan, geometry or unstea
 - Not exported: the storm sewer (the 3D package has it as SWMM), culverts, ponds and GI, and starting water levels.
 
 **Caching.** `server/server.mjs` proxies an allowlist of open-data hosts and caches responses in `.cache/`, so rebuilding
-an area is instant and works offline. Overpass is the least reliable source (public servers return 429/504 under load).
+an area is instant and works offline. Overpass is the least reliable source (public servers return 429/504 under load). A
+mirror whose database is down can answer 200 with an XML error page, or JSON whose `remark` is a runtime error: since
+4 Dec 2026 `fetchOSM` treats either as a failure and tries the next mirror, failing with every reason when none answers,
+and the server never caches such a page (before, a project could open with no streets, buildings or rivers, and the
+cached error page came back on every reopen). `node tests/run-phase1-tests.mjs` checks the fall-through.
 
 ### Phase 1 known limits
 

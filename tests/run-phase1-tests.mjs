@@ -173,6 +173,16 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
   ];
   const fake = async () => ({ ok: true, json: async () => ({ elements: els }) });
   const o = await fetchOSM([-96, 41.5, -95.8, 41.7], fake);
+  { // a mirror that answers 200 with an XML error page, then one whose JSON remark is a runtime error: both are skipped
+    const calls = [], seq = [
+      { ok: true, status: 200, json: async () => { throw new SyntaxError("Unexpected token '<'"); } },
+      { ok: true, status: 200, json: async () => ({ remark: 'runtime error: open64: No such file or directory', elements: [] }) },
+      { ok: true, status: 200, json: async () => ({ elements: els }) }];
+    const o2 = await fetchOSM([-96, 41.5, -95.8, 41.7], async (u) => { calls.push(u); return seq[calls.length - 1]; });
+    check('Overpass: a 200 error page or runtime-error remark falls through to the next server', calls.length === 3 && o2.waterways.length === o.waterways.length && o2.buildings.length === o.buildings.length);
+    let msg = ''; try { await fetchOSM([-96, 41.5, -95.8, 41.7], async () => seq[0]); } catch (e) { msg = e.message; }
+    check('Overpass: every server answering an error page is an error, not an empty area', /Overpass unavailable/.test(msg), msg);
+  }
   check('OSM: tunnel=no keeps a river, tunnel=culvert makes a culvert', o.waterways.length === 2 && o.culverts.length === 1 && o.culverts[0].id === 2, `${o.waterways.length} waterways, ${o.culverts.length} culverts`);
   check('OSM: bridge=no / tunnel=no roads are burned, tunnel=yes is not', o.roads.length === 1 && o.bridges.length === 0, `${o.roads.length} roads, ${o.bridges.length} bridges`);
 }
