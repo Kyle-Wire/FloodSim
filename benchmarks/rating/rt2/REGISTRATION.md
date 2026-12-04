@@ -239,3 +239,36 @@ check found its closed crossings at both sites on canals or side streams, off th
 4. A site whose rebuilt box goes over 20 M cells is invalid as before. No reserve is left.
 
 `SHA256SUMS` is regenerated for this file and `build.mjs`, and `corridor.mjs` is added.
+
+### Revision 5 (4 Dec 2026, about 01:30 UTC; no level read)
+
+*Seen before writing:* the Revision 4 tool runs of sites 1 and 2: setup, steadiness, section and outlet flows, wet
+extent and books (`rt2/diag/r4-*`), and the section-line check over the 38 rebuilt projects. No level has been read.
+Site 1's run 2 levels are not read, and that run is void (below).
+
+*What was wrong.*
+1. **Section lines.** Each section ran across the full corridor, with its ends clamped to the box one coordinate at
+   a time. That tilts and shifts a line. Since Revision 4 the corridor reaches up to 1.4 km a side, so the shift
+   grew. At 04125460 the gauge section crossed the main stem 689 m below the gauge, and the gauge section passed 8 %
+   of the inflow. Over the 38 sites:
+   - the gauge section is off the gauge at 3 sites (689, 567 and 70 m);
+   - the outlet section crosses the stem more than once at 3 sites;
+   - that makes 5 sites in all.
+2. **The fill.** With the wider domain, the reach stores more. At 10140700 the top step was still filling after two
+   holds of fill and one hold of step: the gauge passed 43.8 of 45.9 m³/s and the outlet 42.0. That would score the
+   site Insufficient for a setup reason, not a model one.
+
+*Changed now:*
+1. **Each section walks out from its own point on the main stem,** along the normal, in 3 m steps. It stops before it
+   leaves the ring or the box, or comes within 25 m of the stem more than 150 m along the river from it (another
+   meander). `--plan` checks each section against the stem, densified to 10 m. The gauge section must cross it exactly
+   once, within 30 m of the gauge, and the outlet section exactly once. Anything else is an invalid setup.
+2. **The fill goes on until the reach settles,** using `src/steady.js`'s existing `settle` mode. After the two-hold
+   fill it continues in 1 h chunks until the 95th percentile of the level change over an hour, over cells wet at both
+   ends, is under 0.01 m/h. It stops at the run's planned length plus 12 h. `startLevel` is off, so the start water is
+   unchanged. This criterion uses the model's own level change only, never a measurement. The steps, the holds, the
+   steady rule and the scorer are unchanged.
+3. **All 38 are rebuilt and run again from site 1.** The Revision 4 runs of sites 1 and 2 are void as tool checks and
+   kept as a record.
+
+`SHA256SUMS` is regenerated for this file and `build.mjs`.
