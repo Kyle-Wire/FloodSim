@@ -2,7 +2,7 @@
  "run": "2026-12-04_041812",
  "project": "RT-2 01581920 A",
  "revision": 4,
- "rt2Revision": 7,
+ "rt2Revision": 8,
  "site": "01581920",
  "config": "A",
  "setup": "ok",
@@ -21,9 +21,11 @@
  "gaugeCellsWithin50m": 58,
  "rows": {
   "high": {
-   "verdict": "Insufficient",
-   "why": "2 scorable measurements (3 needed)",
-   "interpM": 0
+   "verdict": "Failed",
+   "n": 5,
+   "biasM": 0.826,
+   "rmseM": 0.828,
+   "interpM": 0.033
   },
   "mid": {
    "verdict": "Insufficient",
@@ -49,7 +51,7 @@
    }
   }
  },
- "steady": "1 of 3 steps not steady",
+ "steady": "all steps steady",
  "levels": [
   {
    "q": 128.17916234274355,
@@ -103,8 +105,8 @@
    "driftMm": 1,
    "qGauge": 18.695,
    "qOutlet": 20.02,
-   "steady": false,
-   "steadyLevel": false,
+   "steady": true,
+   "steadyLevel": true,
    "steadyFlow": true,
    "rising": true
   }
@@ -1337,39 +1339,36 @@
    "q": 25.089,
    "rated": "Good",
    "obs": 108.033,
-   "model": null,
-   "e": null,
+   "model": 108.873,
+   "e": 0.839,
    "U": 0.047,
-   "eNet": null,
-   "interpM": null,
-   "band": "high",
-   "why": "a bracketing step did not reach steady"
+   "eNet": 0.792,
+   "interpM": 0.032,
+   "band": "high"
   },
   {
    "time": "2012-10-31T14:36:37+00:00",
    "q": 25.542,
    "rated": "Fair",
    "obs": 108.021,
-   "model": null,
-   "e": null,
+   "model": 108.891,
+   "e": 0.87,
    "U": 0.074,
-   "eNet": null,
-   "interpM": null,
-   "band": "high",
-   "why": "a bracketing step did not reach steady"
+   "eNet": 0.796,
+   "interpM": 0.033,
+   "band": "high"
   },
   {
    "time": "2019-11-01T12:02:38+00:00",
    "q": 28.883,
    "rated": "Fair",
    "obs": 108.174,
-   "model": null,
-   "e": null,
+   "model": 109.02,
+   "e": 0.847,
    "U": 0.083,
-   "eNet": null,
-   "interpM": null,
-   "band": "high",
-   "why": "a bracketing step did not reach steady"
+   "eNet": 0.764,
+   "interpM": 0.038,
+   "band": "high"
   },
   {
    "time": "2018-07-25T13:20:41+00:00",
@@ -1380,7 +1379,7 @@
    "e": 0.929,
    "U": 0.089,
    "eNet": 0.84,
-   "interpM": 0,
+   "interpM": 0.028,
    "band": "high"
   },
   {

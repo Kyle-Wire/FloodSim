@@ -2,7 +2,7 @@
  "run": "2026-12-04_031818",
  "project": "RT-2 03307000 A",
  "revision": 4,
- "rt2Revision": 7,
+ "rt2Revision": 8,
  "site": "03307000",
  "config": "A",
  "setup": "ok",
@@ -21,8 +21,11 @@
  "gaugeCellsWithin50m": 55,
  "rows": {
   "high": {
-   "verdict": "Insufficient",
-   "why": "0 scorable measurements (3 needed)"
+   "verdict": "Failed",
+   "n": 4,
+   "biasM": 0.736,
+   "rmseM": 0.747,
+   "interpM": -0.001
   },
   "mid": {
    "verdict": "Insufficient",
@@ -48,7 +51,7 @@
    }
   }
  },
- "steady": "1 of 3 steps not steady",
+ "steady": "all steps steady",
  "levels": [
   {
    "q": 189.28867547568478,
@@ -83,8 +86,8 @@
    "driftMm": 1,
    "qGauge": 159.495,
    "qOutlet": 116.327,
-   "steady": false,
-   "steadyLevel": false,
+   "steady": true,
+   "steadyLevel": true,
    "steadyFlow": true,
    "rising": true
   },
@@ -1128,52 +1131,48 @@
    "q": 139.602,
    "rated": "Fair",
    "obs": 188.15,
-   "model": null,
-   "e": null,
+   "model": 189.237,
+   "e": 1.087,
    "U": 0.156,
-   "eNet": null,
-   "interpM": null,
-   "band": "high",
-   "why": "a bracketing step did not reach steady"
+   "eNet": 0.931,
+   "interpM": -0.001,
+   "band": "high"
   },
   {
    "time": "2021-02-28T20:46:15+00:00",
    "q": 150.079,
    "rated": "Fair",
    "obs": 188.525,
-   "model": null,
-   "e": null,
+   "model": 189.361,
+   "e": 0.836,
    "U": 0.167,
-   "eNet": null,
-   "interpM": null,
-   "band": "high",
-   "why": "a bracketing step did not reach steady"
+   "eNet": 0.669,
+   "interpM": -0.002,
+   "band": "high"
   },
   {
    "time": "2020-03-03T17:11:34+00:00",
    "q": 183.493,
    "rated": "Fair",
    "obs": 188.744,
-   "model": null,
-   "e": null,
+   "model": 189.692,
+   "e": 0.947,
    "U": 0.203,
-   "eNet": null,
-   "interpM": null,
-   "band": "high",
-   "why": "a bracketing step did not reach steady"
+   "eNet": 0.744,
+   "interpM": -0.001,
+   "band": "high"
   },
   {
    "time": "2024-05-09T16:42:59+00:00",
    "q": 199.067,
    "rated": "Good",
    "obs": 189.083,
-   "model": null,
-   "e": null,
+   "model": 189.823,
+   "e": 0.741,
    "U": 0.139,
-   "eNet": null,
+   "eNet": 0.601,
    "interpM": null,
-   "band": "high",
-   "why": "a bracketing step did not reach steady"
+   "band": "high"
   }
  ]
 }
