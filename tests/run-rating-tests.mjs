@@ -4,7 +4,7 @@
 // The cases under "Revision 4" are the departures from the README found on 16 Nov 2026 and fixed in that revision
 // (benchmarks/rating/REGISTRATION.md).
 // Usage: node tests/run-rating-tests.mjs
-import { parseSteady, steadyMinutes, stepWindows, steadyFlow, fillToLevel, settleStat, settleBudgetH, settleNext } from '../src/steady.js';
+import { parseSteady, steadyMinutes, stepWindows, steadyFlow, fillToLevel, settleStat, settleBudgetH, settleNext, steadyEntryAt } from '../src/steady.js';
 import { score, verdict, curve, referenceScatter, THRESHOLDS } from '../benchmarks/rating/score.mjs';
 
 let fails = 0;
@@ -39,6 +39,16 @@ const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol;
   check('flow: one step, no ramp', z(0) === 3 && z(1799) === 3 && z(5000) === 3);
 }
 
+// ---- src/steady.js, the steady test's river entry (RT-3)
+{
+  const map = [{ at: [10, 0], name: 'Mill Creek' }, { at: [400, 0], name: 'Side Branch' }];
+  check('steady entry: the mapped entry near the inflow point', steadyEntryAt(map, [30, 2], 50).name === 'Mill Creek');
+  const far = steadyEntryAt(map, [200, 1], 50);
+  check('steady entry: no mapped entry near it: the inflow point itself, not a far side stream', far.fromStem && far.at[0] === 200 && far.at[1] === 1);
+  const none = steadyEntryAt([], [5, 0], 50);
+  check('steady entry: no mapped river at all: the inflow point', none.fromStem && none.at[0] === 5);
+  check('steady entry: no inflow point given: the first mapped entry, as before', steadyEntryAt(map, null, 50).name === 'Mill Creek' && steadyEntryAt([], null, 50) === null);
+}
 // ---- src/steady.js, plan A15 settle (CHI FLOOD-WALLS-PLAN): known answers
 {
   const s = parseSteady(JSON.stringify({ steps: [[1382, 240]], fill: { q: 1382, hours: 8 }, settle: {} }));

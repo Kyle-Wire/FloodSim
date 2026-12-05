@@ -1,0 +1,61 @@
+# RT-3: FloodSim 2D at random USGS gauges, with the setup checked before any scoring run
+
+Registered 5 Dec 2026, before any RT-3 run and before any RT-2 model level was compared with a measurement.
+Kyle chose this on 5 Dec (project thread: "Yeah get started please and begin RT-3").
+
+## Why
+
+RT-2 (`../rt2/REGISTRATION.md`, Revisions 1 to 10) ended at its stop rule with no verdict. 9 of 25 filed sites could
+not be scored, and none of the 9 failed on the model's level. They failed on setup:
+- 3 had no river to feed: OpenStreetMap maps no stream into the box. The steady test took its river from OSM.
+- 1 gauge was too far from the water at low flow (11372000).
+- 4 were still draining at a lower step, or failed the ordering check, on small streams with short steps.
+- 1 had a stem too short above the gauge.
+Every one of these shows in tool fields alone, before any level is read. RT-3 checks for them first, swaps out the
+sites that fail, and only then runs the scoring runs.
+
+## What stays as RT-2 left it (Revision 10)
+
+- The pass rule, the scorer and the thresholds: `../rt2/score.mjs` (Revision 8) and `../rt2/verdict.mjs`, unchanged.
+  Median |e| ≤ 0.30 m, |mean| ≤ 0.20 m, ≤ 20 % of sites over 0.60 m, at least 30 sites scored.
+- The draw: seed 20261207, the pool, the filters and the order (`../rt2/screen.mjs`, `../rt2/candidates.json`).
+- The reach builder (`../rt2/build.mjs` at Revision 10), except for the hold length (below).
+- Configuration A, the 2 m solver grid (`dxSel` 2), the fill and settle, the steady rules (1 mm within 10 min, flow
+  within 1 % over 5 min), the gauge cells (Revision 9 and its erratum), and the closed entry side (Revision 10).
+
+## What RT-3 changes (all written before any run)
+
+1. **The river comes from USGS, not OSM.** The steady test puts its flow in at its own inflow point, on the NLDI
+   main stem at the domain edge. It uses a mapped OSM entry only when one lies within 100 m of that point
+   (`steadyEntryAt`, `src/steady.js`; tested in `tests/run-rating-tests.mjs`).
+2. **Longer holds.** Each step is held 6 travel times at 1 m/s, at least 120 min. RT-2 held 3 travel times, at least
+   60 min, and small streams were still draining when their windows closed.
+3. **Sites.** RT-2's 38 roster sites, in draw order, minus 11372000: its model levels were printed in RT-2 (disclosed
+   there), so it is not used. Replacements continue RT-2's draw in the same seeded order, with the per-state cap raised
+   from 2 to 3. The pool ran out at 2 per state. Every replacement is screened exactly as RT-2's sites were.
+4. **P1, the paper check** (CPU, minutes; no solver, no level). A site passes if `build.mjs --plan` is valid (box ≤ 20 M
+   cells, ring with no self-crossings, both sections check, stem long enough for the inflow cut) and the NLDI stem
+   crosses the box edge at the inflow point.
+5. **P2, the dry run** (GPU, `dxSel` 4, the same plan and steps; reads no level against a measurement). A site passes
+   if all of these hold:
+   - the inflow entry is placed;
+   - the gauge section passes ≥ 90 % of the top step's inflow;
+   - at least 1 gauge cell is over 10 cm deep at every step;
+   - every step is steady under the RT-2 rules (level, flow, ordering).
+   P2 runs on the 4 m grid, so its levels are coarser than the scoring run's. It judges only whether the reach holds
+   and settles its water. No P2 level is ever compared with a measurement, printed or kept beyond the steady fields.
+6. **Selection disclosed.** P2 keeps the sites where the model holds and settles water. That is selection on model
+   behaviour, though not on any comparison with measurements. The write-up reports every site P1 or P2 dropped, with
+   its reason.
+7. **P3, the scoring run** (2 m, as RT-2). It runs only on sites that passed P2, in draw order, in batches of 8, with a
+   tool-field tally after each batch. It stops when 38 sites have filed, or when the P2 pool runs out.
+8. **Stop rule.** No verdict if 6 or more P3 sites cannot be scored. RT-2's stop was 9 of 38; RT-3's is tighter, since
+   setup faults have already been filtered out. A P3 tool failure (a stall, or a map service down) gets one rerun,
+   as in RT-2.
+9. **App commit.** P2 and P3 run FloodSim at the commit that adds `steadyEntryAt` and the hold change. That commit is
+   recorded in `rt3/RUN.md` before P2 starts.
+
+## Not changed after a result
+
+No threshold, step, scorer rule or stop rule changes after a P3 level is read. Anything learned during P1 or P2 that
+needs a change is a dated revision written here before P3 starts.

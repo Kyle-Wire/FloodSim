@@ -71,7 +71,7 @@ import * as RAS from '../src/hecras.js'; // HEC-RAS handoff: the 2D package expo
 import { MANNING } from '../src/terrain.js';
 import { layerInputs, transformFor } from '../src/infra.js';
 import { toUTM } from '../src/geo.js';
-import { fillToLevel, settleStat, settleNext, parseSteady, steadyMinutes, steadyFlow } from '../src/steady.js';
+import { fillToLevel, settleStat, settleNext, parseSteady, steadyMinutes, steadyFlow, steadyEntryAt } from '../src/steady.js';
 /** The steady-flow test setup (src/steady.js; RT-1), or null: opt-in, from the hidden #steadyTest input. */
 const steady = () => parseSteady($('steadyTest')?.value);
 import * as SSX from '../src/streamstats.js'; // ungauged inflows
@@ -3924,10 +3924,12 @@ async function prepareInflow() {
 /** The steady-flow test's one inflow: the stepped discharge at the river entry nearest its point (else the first). */
 /** The river entry the steady-flow test feeds: the one nearest its inflow point, else the first. */
 function steadyEntry(sd) {
-  if (!inflow.entries.length) return null;
-  if (!Array.isArray(sd.inflow)) return inflow.entries[0];
+  if (!Array.isArray(sd.inflow)) return inflow.entries[0] ?? null;
   const f = model.fine, [x, y] = toUTM(sd.inflow[0], sd.inflow[1], f.zone), fi = (x - f.x0) / f.dx, fj = (f.y1 - y) / f.dx;
-  return inflow.entries.reduce((a, b) => (Math.hypot(b.at[0] - fi, b.at[1] - fj) < Math.hypot(a.at[0] - fi, a.at[1] - fj) ? b : a));
+  // RT-3: a mapped entry within 100 m of the test's own inflow point (on the NLDI main stem), else that point itself
+  const en = steadyEntryAt(inflow.entries, [fi, fj], 100 / f.dx);
+  if (en?.fromStem) log(`Steady-flow test: no mapped river enters within 100 m of the test's inflow point; the flow goes in on the NLDI main stem there`, 'warn');
+  return en;
 }
 function steadyInflow(sd) {
   const en = steadyEntry(sd); if (!en) throw new Error('steady-flow test: no river enters the area');
