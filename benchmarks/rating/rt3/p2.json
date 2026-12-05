@@ -1,5 +1,5 @@
 {
- "made": "2026-12-05T18:13:24.703Z",
+ "made": "2026-12-05T18:40:28.271Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -340,6 +340,53 @@
     }
    ],
    "checked": "2026-12-05T18:13:24.701Z"
+  },
+  {
+   "id": "05454000",
+   "project": "RT-3 05454000 A dry",
+   "run": "2026-12-05_134005",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Rapid Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1,
+     "wetCells": 27,
+     "deepCells": 27,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0006,
+     "wetCells": 27,
+     "deepCells": 27,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0011,
+     "wetCells": 27,
+     "deepCells": 27,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    }
+   ],
+   "checked": "2026-12-05T18:40:28.269Z"
   }
  ]
 }
