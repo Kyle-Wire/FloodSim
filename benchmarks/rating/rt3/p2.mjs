@@ -1,0 +1,40 @@
+// RT-3 P2, the dry-run check (REGISTRATION.md item 5). For one filed dry run ("RT-3 <id> A dry"), score it with
+// rt2/score.mjs with the measurements left out, so no model level is compared with one, and keep only tool fields:
+// setup, and per step gaugeShare, wetCells, steadyLevel, steadyFlow, rising, driftMm, plus deepCells (gauge cells within
+// 50 m over 10 cm deep at the step's last reading). No level is printed or written.
+//   node benchmarks/rating/rt3/p2.mjs <id> [--run <run folder>]   → merges into rt3/p2.json, prints PASS/FAIL and why
+import fs from 'node:fs';
+import path from 'node:path';
+import { homedir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { score } from '../rt2/score.mjs';
+import { stepWindows } from '../../../src/steady.js';
+
+const here = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(here, 'p2.json');
+const projectsDir = process.env.FLOODSIM_PROJECTS || path.join(homedir(), 'Documents', 'FloodSim Projects');
+const argv = process.argv.slice(2), id = argv[0], ri = argv.indexOf('--run');
+const pi = argv.indexOf("--project"), proj = pi > 0 ? argv[pi + 1] : `RT-3 ${id} A dry`, dir = path.join(projectsDir, proj), runs = path.join(dir, 'runs');
+const run = ri > 0 ? argv[ri + 1] : fs.readdirSync(runs).filter(d => /^2/.test(d) && fs.existsSync(path.join(runs, d, 'gauge_cells.json'))).sort().at(-1);
+const rd = (f, d) => (fs.existsSync(path.join(runs, run, f)) ? JSON.parse(fs.readFileSync(path.join(runs, run, f), 'utf8')) : d);
+const rt1 = JSON.parse(fs.readFileSync(path.join(dir, 'rt1.json'), 'utf8'));
+const gc = rd('gauge_cells.json'), lines = rd('lines.json', []), summary = rd('summary.json', {});
+const sc = score({ ...rt1, measurements: [] }, { gaugeCells: gc, lines, summary });
+// deep cells: at each step's last reading, gauge cells within 50 m with water over 10 cm above their bed
+const W = stepWindows({ steps: rt1.steps, ramp: Number.isFinite(Number(rt1.ramp)) ? Number(rt1.ramp) : 10 }), g = gc.gauges[0], t0 = Date.UTC(2000, 0, 1);
+const near = g.cells.map((c, m) => (c.distM <= 50 ? m : -1)).filter(m => m >= 0);
+const deep = W.map(w => { let k = -1; g.t.forEach((t, i) => { if ((t - t0) / 1000 <= w.t1 + 1) k = i; }); if (k < 0) return 0;
+  return near.filter(m => { const z = g.wse[k]?.[m], c = g.cells[m], b = c.bed ?? c.lidar; return z != null && Number.isFinite(b) && z - b > 0.10; }).length; });
+const inflow = (summary.inflow ?? []).filter(f => f.site === 'steady');
+const entryPlaced = inflow.length > 0 && inflow.some(f => (f.series ?? []).some(([, q]) => q > 0));
+const steps = sc.levels.map((l, i) => ({ step: i + 1, gaugeShare: l.gaugeShare, wetCells: l.wetCells, deepCells: deep[i], steadyLevel: l.steadyLevel, steadyFlow: l.steadyFlow, rising: l.rising, driftMm: l.driftMm }));
+const top = sc.levels.reduce((a, b, i) => (b.qIn > sc.levels[a].qIn ? i : a), 0);
+const why = [];
+if (!entryPlaced) why.push('no inflow entry placed');
+if (!(steps[top].gaugeShare >= 0.9)) why.push(`gauge section passes ${Math.round(100 * (steps[top].gaugeShare ?? 0))} % of the top inflow (90 % needed)`);
+const dry = steps.filter(s => !(s.deepCells >= 1)).map(s => s.step); if (dry.length) why.push(`no gauge cell over 10 cm at step ${dry.join(', ')}`);
+const uns = steps.filter(s => !(s.steadyLevel && s.steadyFlow && s.rising)).map(s => `${s.step}${s.steadyLevel ? '' : 'L'}${s.steadyFlow ? '' : 'Q'}${s.rising ? '' : 'R'}`); if (uns.length) why.push(`not steady at step ${uns.join(', ')} (L level, Q flow, R ordering)`);
+const e = { id, project: proj, run, pass: why.length === 0, why: why.join('; ') || null, setup: sc.setup, entry: inflow.map(f => f.name), steps, checked: new Date().toISOString() };
+const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : { sites: [] }, keep = new Map(prev.sites.map(s => [s.id, s]));
+keep.set(id, e);
+fs.writeFileSync(OUT, JSON.stringify({ made: new Date().toISOString(), rule: 'rt3/REGISTRATION.md item 5; tool fields only', sites: [...keep.values()] }, null, 1));
+console.log(`${id} P2 ${e.pass ? 'PASS' : 'FAIL — ' + e.why} (run ${run}; setup ${sc.setup})`);

@@ -1,0 +1,1700 @@
+{
+ "made": "2026-12-05T13:32:23.017Z",
+ "rule": "rt3/REGISTRATION.md item 4",
+ "sites": [
+  {
+   "id": "10140700",
+   "role": "site",
+   "name": "OGDEN RIVER NR GIBSON AVENUE AT OGDEN, UT",
+   "pass": true,
+   "why": null,
+   "boxMCells": 13,
+   "upM": 1000,
+   "downM": 2892,
+   "entrySide": "east",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     3
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -958
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 12,
+    "side": 418344,
+    "plannedCutInM": 4.7,
+    "crossings": [
+     {
+      "s": -958,
+      "into": true
+     }
+    ],
+    "crossAtS": -958,
+    "crossFromCutM": 13.5,
+    "backAfter": 0
+   },
+   "holdMin": 390,
+   "totalH": 32.5,
+   "checked": "2026-12-05T13:32:18.498Z"
+  },
+  {
+   "id": "04125460",
+   "role": "site",
+   "pass": false,
+   "why": "build: the main stem reaches only 49 m above the gauge (inflow cut needs at least 150 m + 50 m)",
+   "checked": "2026-12-05T13:32:18.513Z"
+  },
+  {
+   "id": "06836500",
+   "role": "site",
+   "name": "Driftwood Creek near McCook, Nebr.",
+   "pass": true,
+   "why": null,
+   "boxMCells": 18.9,
+   "upM": 1000,
+   "downM": 4567,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     -2
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -904
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 14,
+    "side": 357152,
+    "plannedCutInM": 4,
+    "crossings": [
+     {
+      "s": -904,
+      "into": true
+     }
+    ],
+    "crossAtS": -904,
+    "crossFromCutM": 82.4,
+    "backAfter": 0
+   },
+   "holdMin": 560,
+   "totalH": 46.7,
+   "checked": "2026-12-05T13:32:18.846Z"
+  },
+  {
+   "id": "13047600",
+   "role": "site",
+   "name": "FALL RIVER NR ASHTON ID",
+   "pass": true,
+   "why": null,
+   "boxMCells": 3.3,
+   "upM": 1000,
+   "downM": 2000,
+   "entrySide": "east",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     -5
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -955
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 12,
+    "side": 472096,
+    "plannedCutInM": 3.8,
+    "crossings": [
+     {
+      "s": -955,
+      "into": true
+     }
+    ],
+    "crossAtS": -955,
+    "crossFromCutM": 5.5,
+    "backAfter": 0
+   },
+   "holdMin": 300,
+   "totalH": 25,
+   "checked": "2026-12-05T13:32:18.924Z"
+  },
+  {
+   "id": "0242354750",
+   "role": "site",
+   "name": "CAHABA VALLEY CREEK AT CROSS CR RD AT PELHAM, AL.",
+   "pass": true,
+   "why": null,
+   "boxMCells": 6.9,
+   "upM": 1000,
+   "downM": 2435,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     0
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 1,
+     "chainageM": -956
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 16,
+    "side": 3686728,
+    "plannedCutInM": 5.3,
+    "crossings": [
+     {
+      "s": -955,
+      "into": true
+     }
+    ],
+    "crossAtS": -955,
+    "crossFromCutM": 5.8,
+    "backAfter": 0
+   },
+   "holdMin": 345,
+   "totalH": 28.8,
+   "checked": "2026-12-05T13:32:19.042Z"
+  },
+  {
+   "id": "06402430",
+   "role": "site",
+   "name": "BEAVER CREEK NEAR PRINGLE, SD",
+   "pass": true,
+   "why": null,
+   "boxMCells": 1,
+   "upM": 183,
+   "downM": 2000,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     2
+    ],
+    "outlet": [
+     2
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -142
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 13,
+    "side": 622976,
+    "plannedCutInM": 0.4,
+    "crossings": [
+     {
+      "s": -142,
+      "into": true
+     }
+    ],
+    "crossAtS": -142,
+    "crossFromCutM": 29.2,
+    "backAfter": 0
+   },
+   "holdMin": 220,
+   "totalH": 18.3,
+   "checked": "2026-12-05T13:32:19.111Z"
+  },
+  {
+   "id": "09143000",
+   "role": "site",
+   "name": "SURFACE CREEK NEAR CEDAREDGE, CO",
+   "pass": true,
+   "why": null,
+   "boxMCells": 2.1,
+   "upM": 271,
+   "downM": 2000,
+   "entrySide": "east",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     4
+    ],
+    "outlet": [
+     4
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -224
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 13,
+    "side": 252824,
+    "plannedCutInM": 5.2,
+    "crossings": [
+     {
+      "s": -224,
+      "into": true
+     }
+    ],
+    "crossAtS": -224,
+    "crossFromCutM": 6.9,
+    "backAfter": 0
+   },
+   "holdMin": 230,
+   "totalH": 19.2,
+   "checked": "2026-12-05T13:32:19.177Z"
+  },
+  {
+   "id": "03307000",
+   "role": "site",
+   "name": "RUSSELL CREEK NEAR COLUMBIA, KY",
+   "pass": true,
+   "why": null,
+   "boxMCells": 8.5,
+   "upM": 1000,
+   "downM": 6424,
+   "entrySide": "south",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     1
+    ]
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -941
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 16,
+    "side": 4109112,
+    "plannedCutInM": 0.5,
+    "crossings": [
+     {
+      "s": -941,
+      "into": true
+     }
+    ],
+    "crossAtS": -941,
+    "crossFromCutM": 15.7,
+    "backAfter": 0
+   },
+   "holdMin": 745,
+   "totalH": 62.1,
+   "checked": "2026-12-05T13:32:19.378Z"
+  },
+  {
+   "id": "05454000",
+   "role": "site",
+   "name": "Rapid Creek near Iowa City, IA",
+   "pass": true,
+   "why": null,
+   "boxMCells": 8.7,
+   "upM": 1000,
+   "downM": 3225,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     0
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -955
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 15,
+    "side": 4618048,
+    "plannedCutInM": 4.4,
+    "crossings": [
+     {
+      "s": -955,
+      "into": true
+     }
+    ],
+    "crossAtS": -955,
+    "crossFromCutM": 8.6,
+    "backAfter": 0
+   },
+   "holdMin": 425,
+   "totalH": 35.4,
+   "checked": "2026-12-05T13:32:19.589Z"
+  },
+  {
+   "id": "01581920",
+   "role": "site",
+   "pass": false,
+   "why": "build: the planned inflow cut is 142 m above the gauge (at least 150 m needed; the stem reaches 5320 m)",
+   "checked": "2026-12-05T13:32:19.604Z"
+  },
+  {
+   "id": "01115276",
+   "role": "site",
+   "name": "WESTCONNAUG STREAM AT PLAINFIELD PIKE, RI",
+   "pass": true,
+   "why": null,
+   "boxMCells": 7.5,
+   "upM": 1000,
+   "downM": 2000,
+   "entrySide": "south",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     -5
+    ]
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -952
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 19,
+    "side": 4628816,
+    "plannedCutInM": 2,
+    "crossings": [
+     {
+      "s": -952,
+      "into": true
+     }
+    ],
+    "crossAtS": -952,
+    "crossFromCutM": 8.8,
+    "backAfter": 0
+   },
+   "holdMin": 300,
+   "totalH": 25,
+   "checked": "2026-12-05T13:32:19.787Z"
+  },
+  {
+   "id": "01608000",
+   "role": "site",
+   "name": "S F SOUTH BRANCH POTOMAC RIVER NR MOOREFIELD, WV",
+   "pass": true,
+   "why": null,
+   "boxMCells": 8.7,
+   "upM": 1000,
+   "downM": 2678,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     -3
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -981
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 17,
+    "side": 676600,
+    "plannedCutInM": 6.2,
+    "crossings": [
+     {
+      "s": -981,
+      "into": true
+     }
+    ],
+    "crossAtS": -981,
+    "crossFromCutM": 51.2,
+    "backAfter": 0
+   },
+   "holdMin": 370,
+   "totalH": 30.8,
+   "checked": "2026-12-05T13:32:19.937Z"
+  },
+  {
+   "id": "05063398",
+   "role": "site",
+   "name": "S. BR. WILD RICE RIVER AT CO. RD. 27 NR FELTON, MN",
+   "pass": true,
+   "why": null,
+   "boxMCells": 7.5,
+   "upM": 783,
+   "downM": 2709,
+   "entrySide": "east",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     2
+    ],
+    "outlet": [
+     3
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -736
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 14,
+    "side": 698872,
+    "plannedCutInM": 4.3,
+    "crossings": [
+     {
+      "s": -736,
+      "into": true
+     }
+    ],
+    "crossAtS": -736,
+    "crossFromCutM": 7.1,
+    "backAfter": 0
+   },
+   "holdMin": 350,
+   "totalH": 29.2,
+   "checked": "2026-12-05T13:32:20.092Z"
+  },
+  {
+   "id": "03500000",
+   "role": "site",
+   "name": "LITTLE TENNESSEE RIVER NEAR PRENTISS, NC",
+   "pass": true,
+   "why": null,
+   "boxMCells": 17.6,
+   "upM": 1000,
+   "downM": 6846,
+   "entrySide": "south",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     -1
+    ]
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -953
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 17,
+    "side": 3891936,
+    "plannedCutInM": 6.6,
+    "crossings": [
+     {
+      "s": -953,
+      "into": true
+     }
+    ],
+    "crossAtS": -953,
+    "crossFromCutM": 16.3,
+    "backAfter": 0
+   },
+   "holdMin": 785,
+   "totalH": 65.4,
+   "checked": "2026-12-05T13:32:20.256Z"
+  },
+  {
+   "id": "03202750",
+   "role": "site",
+   "name": "CLEAR FORK AT CLEAR FORK, WV",
+   "pass": true,
+   "why": null,
+   "boxMCells": 2.6,
+   "upM": 709.9335583395178,
+   "downM": 2000,
+   "entrySide": "east",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     -5
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -656
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 17,
+    "side": 437880,
+    "plannedCutInM": 0.5,
+    "crossings": [
+     {
+      "s": -656,
+      "into": true
+     }
+    ],
+    "crossAtS": -656,
+    "crossFromCutM": 18.9,
+    "backAfter": 0
+   },
+   "holdMin": 275,
+   "totalH": 22.9,
+   "checked": "2026-12-05T13:32:20.336Z"
+  },
+  {
+   "id": "06342260",
+   "role": "site",
+   "name": "SQUARE BUTTE CREEK BELOW CENTER, ND",
+   "pass": true,
+   "why": null,
+   "boxMCells": 4,
+   "upM": 1000,
+   "downM": 2312,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     3
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -959
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 14,
+    "side": 333128,
+    "plannedCutInM": 6.3,
+    "crossings": [
+     {
+      "s": -959,
+      "into": true
+     }
+    ],
+    "crossAtS": -959,
+    "crossFromCutM": 8.5,
+    "backAfter": 0
+   },
+   "holdMin": 335,
+   "totalH": 27.9,
+   "checked": "2026-12-05T13:32:20.444Z"
+  },
+  {
+   "id": "010965852",
+   "role": "site",
+   "name": "BEAVER BROOK AT NORTH PELHAM, NH",
+   "pass": true,
+   "why": null,
+   "boxMCells": 4.1,
+   "upM": 1000,
+   "downM": 2000,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     5
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.4,
+     "chainageM": -1006
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 19,
+    "side": 306760,
+    "plannedCutInM": 7.3,
+    "crossings": [
+     {
+      "s": -1006,
+      "into": true
+     }
+    ],
+    "crossAtS": -1006,
+    "crossFromCutM": 76.1,
+    "backAfter": 0
+   },
+   "holdMin": 300,
+   "totalH": 25,
+   "checked": "2026-12-05T13:32:20.522Z"
+  },
+  {
+   "id": "01672500",
+   "role": "site",
+   "name": "SOUTH ANNA RIVER NEAR ASHLAND, VA",
+   "pass": true,
+   "why": null,
+   "boxMCells": 7,
+   "upM": 1000,
+   "downM": 6552,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     3
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -952
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 18,
+    "side": 274840,
+    "plannedCutInM": 1.8,
+    "crossings": [
+     {
+      "s": -952,
+      "into": true
+     }
+    ],
+    "crossAtS": -952,
+    "crossFromCutM": 1.8,
+    "backAfter": 0
+   },
+   "holdMin": 760,
+   "totalH": 63.3,
+   "checked": "2026-12-05T13:32:20.658Z"
+  },
+  {
+   "id": "01452000",
+   "role": "site",
+   "name": "Jordan Creek at Allentown, PA",
+   "pass": true,
+   "why": null,
+   "boxMCells": 3.1,
+   "upM": 366,
+   "downM": 2897,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -1
+    ],
+    "outlet": [
+     2
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -336
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 18,
+    "side": 458816,
+    "plannedCutInM": 7.8,
+    "crossings": [
+     {
+      "s": -336,
+      "into": true
+     }
+    ],
+    "crossAtS": -336,
+    "crossFromCutM": 34.3,
+    "backAfter": 0
+   },
+   "holdMin": 330,
+   "totalH": 27.5,
+   "checked": "2026-12-05T13:32:20.721Z"
+  },
+  {
+   "id": "04276842",
+   "role": "site",
+   "name": "PUTNAM CREEK EAST OF CROWN POINT CENTER NY",
+   "pass": true,
+   "why": null,
+   "boxMCells": 3.3,
+   "upM": 1000,
+   "downM": 2000,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     5
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -951
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 18,
+    "side": 622512,
+    "plannedCutInM": 0.6,
+    "crossings": [
+     {
+      "s": -951,
+      "into": true
+     }
+    ],
+    "crossAtS": -951,
+    "crossFromCutM": 4.7,
+    "backAfter": 0
+   },
+   "holdMin": 300,
+   "totalH": 25,
+   "checked": "2026-12-05T13:32:20.779Z"
+  },
+  {
+   "id": "10265150",
+   "role": "site",
+   "name": "HOT C A FLUME NR MAMMOTH LAKES CA",
+   "pass": true,
+   "why": null,
+   "boxMCells": 4.2,
+   "upM": 1000,
+   "downM": 2000,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     -5
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -956
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 11,
+    "side": 338928,
+    "plannedCutInM": 4.4,
+    "crossings": [
+     {
+      "s": -956,
+      "into": true
+     }
+    ],
+    "crossAtS": -956,
+    "crossFromCutM": 14.9,
+    "backAfter": 0
+   },
+   "holdMin": 300,
+   "totalH": 25,
+   "checked": "2026-12-05T13:32:20.896Z"
+  },
+  {
+   "id": "06923250",
+   "role": "site",
+   "name": "Niangua River at Windyville, MO",
+   "pass": true,
+   "why": null,
+   "boxMCells": 15.6,
+   "upM": 1000,
+   "downM": 8985,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     0
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -951
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 15,
+    "side": 505800,
+    "plannedCutInM": 0.9,
+    "crossings": [
+     {
+      "s": -951,
+      "into": true
+     }
+    ],
+    "crossAtS": -951,
+    "crossFromCutM": 14.1,
+    "backAfter": 0
+   },
+   "holdMin": 1000,
+   "totalH": 83.3,
+   "checked": "2026-12-05T13:32:21.123Z"
+  },
+  {
+   "id": "03565500",
+   "role": "site",
+   "name": "OOSTANAULA CREEK NEAR SANFORD, TN",
+   "pass": true,
+   "why": null,
+   "boxMCells": 8.5,
+   "upM": 350,
+   "downM": 4036,
+   "entrySide": "east",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     -1
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -300
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 16,
+    "side": 708760,
+    "plannedCutInM": 6.1,
+    "crossings": [
+     {
+      "s": -300,
+      "into": true
+     }
+    ],
+    "crossAtS": -300,
+    "crossFromCutM": 12,
+    "backAfter": 0
+   },
+   "holdMin": 440,
+   "totalH": 36.7,
+   "checked": "2026-12-05T13:32:21.271Z"
+  },
+  {
+   "id": "03431060",
+   "role": "site",
+   "name": "MILL CREEK AT THOMPSON LANE, NEAR WOODBINE, TN",
+   "pass": true,
+   "why": null,
+   "boxMCells": 5.8,
+   "upM": 1000,
+   "downM": 3924,
+   "entrySide": "south",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     1
+    ]
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -953
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 16,
+    "side": 3996392,
+    "plannedCutInM": 2,
+    "crossings": [
+     {
+      "s": -953,
+      "into": true
+     }
+    ],
+    "crossAtS": -953,
+    "crossFromCutM": 3.6,
+    "backAfter": 0
+   },
+   "holdMin": 495,
+   "totalH": 41.3,
+   "checked": "2026-12-05T13:32:21.367Z"
+  },
+  {
+   "id": "13147900",
+   "role": "site",
+   "name": "LITTLE WOOD RIVER AB HIGH FIVE CREEK NR CAREY ID",
+   "pass": true,
+   "why": null,
+   "boxMCells": 2,
+   "upM": 1000,
+   "downM": 2000,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     5
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -942
+    },
+    "inflowInRing": false,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 11,
+    "side": 4820560,
+    "plannedCutInM": 7.9,
+    "crossings": [
+     {
+      "s": -942,
+      "into": true
+     }
+    ],
+    "crossAtS": -942,
+    "crossFromCutM": 96.6,
+    "backAfter": 0
+   },
+   "holdMin": 300,
+   "totalH": 25,
+   "checked": "2026-12-05T13:32:21.458Z"
+  },
+  {
+   "id": "05382325",
+   "role": "site",
+   "name": "LA CROSSE RIVER AT SPARTA, WI",
+   "pass": true,
+   "why": null,
+   "boxMCells": 15.1,
+   "upM": 479,
+   "downM": 6021,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -4
+    ],
+    "outlet": [
+     5
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.5,
+     "chainageM": -428
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 15,
+    "side": 4867456,
+    "plannedCutInM": 4.5,
+    "crossings": [
+     {
+      "s": -428,
+      "into": true
+     }
+    ],
+    "crossAtS": -428,
+    "crossFromCutM": 25.2,
+    "backAfter": 0
+   },
+   "holdMin": 655,
+   "totalH": 54.6,
+   "checked": "2026-12-05T13:32:21.698Z"
+  },
+  {
+   "id": "06622700",
+   "role": "site",
+   "name": "NORTH BRUSH CREEK NEAR SARATOGA, WY",
+   "pass": true,
+   "why": null,
+   "boxMCells": 2.1,
+   "upM": 399,
+   "downM": 2000,
+   "entrySide": "east",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -4
+    ],
+    "outlet": [
+     -4
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.2,
+     "chainageM": -340
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 13,
+    "side": 373168,
+    "plannedCutInM": 1.9,
+    "crossings": [
+     {
+      "s": -341,
+      "into": true
+     }
+    ],
+    "crossAtS": -341,
+    "crossFromCutM": 35.4,
+    "backAfter": 0
+   },
+   "holdMin": 240,
+   "totalH": 20,
+   "checked": "2026-12-05T13:32:21.752Z"
+  },
+  {
+   "id": "07326000",
+   "role": "site",
+   "name": "Cobb Creek near Fort Cobb, OK",
+   "pass": true,
+   "why": null,
+   "boxMCells": 10.9,
+   "upM": 1000,
+   "downM": 5612,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     3
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 2.9,
+     "chainageM": -956
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 14,
+    "side": 3889544,
+    "plannedCutInM": 3.3,
+    "crossings": [
+     {
+      "s": -959,
+      "into": true
+     }
+    ],
+    "crossAtS": -959,
+    "crossFromCutM": 8.5,
+    "backAfter": 0
+   },
+   "holdMin": 665,
+   "totalH": 55.4,
+   "checked": "2026-12-05T13:32:21.840Z"
+  },
+  {
+   "id": "09258050",
+   "role": "site",
+   "name": "Muddy Creek above Olson Draw, near Dad, WY",
+   "pass": true,
+   "why": null,
+   "boxMCells": 5,
+   "upM": 1000,
+   "downM": 2298,
+   "entrySide": "east",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     -3
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -951
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 13,
+    "side": 283120,
+    "plannedCutInM": 0.8,
+    "crossings": [
+     {
+      "s": -951,
+      "into": true
+     }
+    ],
+    "crossAtS": -951,
+    "crossFromCutM": 8.1,
+    "backAfter": 0
+   },
+   "holdMin": 330,
+   "totalH": 27.5,
+   "checked": "2026-12-05T13:32:21.906Z"
+  },
+  {
+   "id": "14046890",
+   "role": "site",
+   "name": "PINE CREEK NEAR CLARNO, OR",
+   "pass": true,
+   "why": null,
+   "boxMCells": 7.6,
+   "upM": 851,
+   "downM": 2000,
+   "entrySide": "east",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     4
+    ],
+    "outlet": [
+     4
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -801
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 10,
+    "side": 702728,
+    "plannedCutInM": 0.7,
+    "crossings": [
+     {
+      "s": -801,
+      "into": true
+     }
+    ],
+    "crossAtS": -801,
+    "crossFromCutM": 16.3,
+    "backAfter": 0
+   },
+   "holdMin": 290,
+   "totalH": 24.2,
+   "checked": "2026-12-05T13:32:22.106Z"
+  },
+  {
+   "id": "08053500",
+   "role": "site",
+   "name": "Denton Ck nr Justin, TX",
+   "pass": true,
+   "why": null,
+   "boxMCells": 12,
+   "upM": 1000,
+   "downM": 5164,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     1
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -959
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 14,
+    "side": 659096,
+    "plannedCutInM": 2.5,
+    "crossings": [
+     {
+      "s": -959,
+      "into": true
+     }
+    ],
+    "crossAtS": -959,
+    "crossFromCutM": 12,
+    "backAfter": 0
+   },
+   "holdMin": 620,
+   "totalH": 51.7,
+   "checked": "2026-12-05T13:32:22.412Z"
+  },
+  {
+   "id": "01632900",
+   "role": "site",
+   "name": "SMITH CREEK NEAR NEW MARKET, VA",
+   "pass": true,
+   "why": null,
+   "boxMCells": 13.5,
+   "upM": 1000,
+   "downM": 4654,
+   "entrySide": "south",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     1
+    ]
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -968
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 17,
+    "side": 4284600,
+    "plannedCutInM": 7.3,
+    "crossings": [
+     {
+      "s": -968,
+      "into": true
+     }
+    ],
+    "crossAtS": -968,
+    "crossFromCutM": 28.4,
+    "backAfter": 0
+   },
+   "holdMin": 570,
+   "totalH": 47.5,
+   "checked": "2026-12-05T13:32:22.626Z"
+  },
+  {
+   "id": "01445500",
+   "role": "site",
+   "name": "Pequest River at Pequest NJ",
+   "pass": true,
+   "why": null,
+   "boxMCells": 2.5,
+   "upM": 1000,
+   "downM": 2000,
+   "entrySide": "east",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     5
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -953
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 18,
+    "side": 502624,
+    "plannedCutInM": 5.2,
+    "crossings": [
+     {
+      "s": -953,
+      "into": true
+     }
+    ],
+    "crossAtS": -953,
+    "crossFromCutM": 12.3,
+    "backAfter": 0
+   },
+   "holdMin": 300,
+   "totalH": 25,
+   "checked": "2026-12-05T13:32:22.706Z"
+  },
+  {
+   "id": "08386505",
+   "role": "site",
+   "name": "RIO RUIDOSO AT RUIDOSO, NM",
+   "pass": true,
+   "why": null,
+   "boxMCells": 0.8,
+   "upM": 1000,
+   "downM": 2000,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     -5
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -951
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 13,
+    "side": 431472,
+    "plannedCutInM": 1,
+    "crossings": [
+     {
+      "s": -951,
+      "into": true
+     }
+    ],
+    "crossAtS": -951,
+    "crossFromCutM": 12,
+    "backAfter": 0
+   },
+   "holdMin": 300,
+   "totalH": 25,
+   "checked": "2026-12-05T13:32:22.757Z"
+  },
+  {
+   "id": "01197500",
+   "role": "site",
+   "name": "HOUSATONIC RIVER NEAR GREAT BARRINGTON, MA",
+   "pass": true,
+   "why": null,
+   "boxMCells": 11.7,
+   "upM": 1000,
+   "downM": 4921,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     4
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -888
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 18,
+    "side": 4677680,
+    "plannedCutInM": 3.2,
+    "crossings": [
+     {
+      "s": -888,
+      "into": true
+     }
+    ],
+    "crossAtS": -888,
+    "crossFromCutM": 78,
+    "backAfter": 0
+   },
+   "holdMin": 595,
+   "totalH": 49.6,
+   "checked": "2026-12-05T13:32:22.859Z"
+  },
+  {
+   "id": "08266820",
+   "role": "site",
+   "name": "RED RIVER BELOW FISH HATCHERY, NEAR QUESTA, NM",
+   "pass": true,
+   "why": null,
+   "boxMCells": 3.8,
+   "upM": 1000,
+   "downM": 2000,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     -5
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -968
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 13,
+    "side": 4060280,
+    "plannedCutInM": 1.2,
+    "crossings": [
+     {
+      "s": -968,
+      "into": true
+     }
+    ],
+    "crossAtS": -968,
+    "crossFromCutM": 34.9,
+    "backAfter": 0
+   },
+   "holdMin": 300,
+   "totalH": 25,
+   "checked": "2026-12-05T13:32:22.919Z"
+  },
+  {
+   "id": "01123000",
+   "role": "site",
+   "name": "LITTLE RIVER NEAR HANOVER, CT",
+   "pass": true,
+   "why": null,
+   "boxMCells": 5.7,
+   "upM": 1000,
+   "downM": 2000,
+   "entrySide": "east",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     -5
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -902
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 18,
+    "side": 745392,
+    "plannedCutInM": 1.6,
+    "crossings": [
+     {
+      "s": -902,
+      "into": true
+     }
+    ],
+    "crossAtS": -902,
+    "crossFromCutM": 67.4,
+    "backAfter": 0
+   },
+   "holdMin": 300,
+   "totalH": 25,
+   "checked": "2026-12-05T13:32:23.017Z"
+  }
+ ]
+}

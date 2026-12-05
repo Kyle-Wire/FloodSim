@@ -15,7 +15,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
 import { fetchDEM } from '../../../src/ingest.js';
-import { toUTM, fromUTM, utmZone, utmEPSG } from '../../../src/geo.js';
+import { toUTM, fromUTM, utmZone, utmEPSG, gridFromLonLatBox } from '../../../src/geo.js';
 import { bankfull, CURVES } from '../../../src/bathymetry.js';
 import { corridorRing, selfCrossings } from '../rt2/corridor.mjs';
 
@@ -107,8 +107,10 @@ export async function planSite(site) {
   const loc = (await usgs(`${API}/monitoring-locations/items/USGS-${site.id}?f=json`));
   const p = loc.properties, gauge = loc.geometry.coordinates, zone = utmZone(gauge[0]), epsg = utmEPSG(zone);
   const ms = await measurements(site.id), datum = p.altitude * FT, { qMean, days } = await meanFlow(site.id);
-  const cand = JSON.parse(fs.readFileSync(path.join(here, '..', 'rt2', 'candidates.json'), 'utf8')).rows.find(r => r.id === 'USGS-' + site.id);
-  if (!cand) throw new Error(`${site.id} is not in rt2/candidates.json`);
+  // RT-3: a reserve from RT-3's own draw has its row (and Q2) in rt3/candidates.json
+  const rows = [path.join(here, '..', 'rt2', 'candidates.json'), path.join(here, 'candidates.json')].filter(f => fs.existsSync(f)).flatMap(f => JSON.parse(fs.readFileSync(f, 'utf8')).rows);
+  const cand = rows.find(r => r.id === 'USGS-' + site.id);
+  if (!cand) throw new Error(`${site.id} is not in rt2/candidates.json or rt3/candidates.json`);
   const areaKm2 = p.drainage_area * 2.58999, bf = bankfull(areaKm2, CURVES[site.curve]);
   const extend = Number(opt('extend', 0)), shift = Number(opt('shift', 0));
   const line = await mainStem(gauge, zone, 4, 30);
@@ -118,7 +120,7 @@ export async function planSite(site) {
   // Revision 6: where the NLDI stem stops short of the planned inflow cut, the cut moves to 50 m below the stem's upper
   // end (at() clamps to the end, so the cut landed on the gauge at 04125460); under 150 m above the gauge is invalid
   const avail = -line.pts[0].s, upUsed = Math.min(site.up + shift, avail - 50);
-  if (upUsed < 150) throw new Error(`the main stem reaches only ${Math.round(avail)} m above the gauge (inflow cut needs at least 150 m + 50 m)`);
+  if (upUsed < 150) throw new Error(upUsed === site.up + shift ? `the planned inflow cut is ${Math.round(upUsed)} m above the gauge (at least 150 m needed; the stem reaches ${Math.round(avail)} m)` : `the main stem reaches only ${Math.round(avail)} m above the gauge (inflow cut needs at least 150 m + 50 m)`);
   const sUp = -upUsed, demBox = { x0: Math.min(...xs) - pad, y0: Math.min(...ys) - pad, x1: Math.max(...xs) + pad, y1: Math.max(...ys) + pad };
   // only the part of the line that can be in the domain (to 16 km down)
   const keep = line.pts.filter(q => q.s >= sUp - 200 && q.s <= 16000);
@@ -201,6 +203,7 @@ export async function planSite(site) {
   const c0b = back([sm[0].c.x, sm[0].c.y]);
   const ringXY = corridorRing([{ c: { x: c0b[0], y: c0b[1] }, L: back(left[0]), R: back(right[0]) }, ...sm.map((h, i) => ({ c: h.c, L: left[i], R: right[i] }))]);
   const ringCross = selfCrossings(ringXY);
+  const stem0 = (a, b) => { const o = []; for (let s1 = a - 200; s1 <= b + 200; s1 += 10) { const [x, y] = pos(line, s1); o.push({ x, y, s: s1 }); } return o; };
   // the box: the ring's bounds, cut at the inflow section on the side the river enters from, so the river enters
   // across a box side (src/inflow.js entryEdge) and not beside polygon sinks
   const u = { ...at(line, sUp), x: sm[0].c.x, y: sm[0].c.y }, bx = { x0: Math.min(...ringXY.map(q => q[0])), x1: Math.max(...ringXY.map(q => q[0])), y0: Math.min(...ringXY.map(q => q[1])), y1: Math.max(...ringXY.map(q => q[1])) };
@@ -217,7 +220,34 @@ export async function planSite(site) {
   const ll = (xy) => fromUTM(xy[0], xy[1], zone).map(v => +v.toFixed(6));
   // the ring is not clipped to the box: the app clips it to its own grid, which sits at a slight angle (grid
   // convergence) to this UTM box, so a ring cut exactly at the side would stop short of the app's edge
-  const ring = ringXY.map(ll), [w, s0] = ll([bx.x0, bx.y0]), [e, n] = ll([bx.x1, bx.y1]);
+  let ring = ringXY.map(ll), [w, s0] = ll([bx.x0, bx.y0]), [e, n] = ll([bx.x1, bx.y1]);
+  // RT-3 Revision 1: cut the box on the app's own grid. The app makes its grid from the lon/lat box (gridFromLonLatBox:
+  // the corners' UTM min/max, snapped out to 8 m), and grid convergence put that side 16 to 138 m past the inflow point.
+  // Move the entry side's lon/lat edge until the app's side is the 8 m line just outside the planned cut, then put the
+  // inflow point where the NLDI stem crosses that side (the crossing nearest the planned cut).
+  const box = [w, s0, e, n], k = { west: 0, south: 1, east: 2, north: 3 }[entrySide], xSide = k === 0 || k === 2, lo = k < 2;
+  const uLL = ll([u.x, u.y]);
+  const appSide = () => { const g = gridFromLonLatBox(...box, 1), uA = toUTM(uLL[0], uLL[1], g.zone), v = xSide ? uA[0] : uA[1];
+    const pts = [[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]].map(([lo_, la]) => toUTM(lo_, la, g.zone)).map(q => q[xSide ? 0 : 1]);
+    const raw = lo ? Math.min(...pts) : Math.max(...pts), target = lo ? Math.floor(v / 8) * 8 : Math.ceil(v / 8) * 8;
+    return { g, raw, target, side: xSide ? (lo ? g.x0 : g.x1) : (lo ? g.y0 : g.y1) }; };
+  for (let it = 0; it < 30; it++) { const a = appSide(), aim = a.target + (lo ? 4 : -4), d = aim - a.raw;
+    if (Math.abs(d) < 0.5 && a.side === a.target) break;
+    box[k] += xSide ? d / (111320 * Math.cos(box[1] * Math.PI / 180)) : d / 110950; box[k] = +box[k].toFixed(7); }
+  const A = appSide(); if (A.side !== A.target) throw new Error(`Revision 1: the app's ${entrySide} side did not settle on the inflow cut (${A.side} vs ${A.target})`);
+  [w, s0, e, n] = box;
+  const aZone = A.g.zone, toA = (x, y) => toUTM(...fromUTM(x, y, zone), aZone), cAx = xSide ? 0 : 1;
+  const stemA = stem0(sUp, Ldn).map(q => ({ ...q, a: toA(q.x, q.y) }));
+  const outside = (q) => (lo ? q.a[cAx] < A.side : q.a[cAx] > A.side);
+  const sideCross = [];
+  for (let i = 1; i < stemA.length; i++) { const p0 = stemA[i - 1], p1 = stemA[i]; if (outside(p0) !== outside(p1)) { const t = (A.side - p0.a[cAx]) / (p1.a[cAx] - p0.a[cAx]);
+    sideCross.push({ s: p0.s + t * (p1.s - p0.s), a: [p0.a[0] + t * (p1.a[0] - p0.a[0]), p0.a[1] + t * (p1.a[1] - p0.a[1])], into: outside(p0) }); } }
+  const entryCross = sideCross.filter(c => c.into).sort((a, b) => Math.abs(a.s - sUp) - Math.abs(b.s - sUp))[0] ?? null;
+  const inflowLL = entryCross ? fromUTM(entryCross.a[0], entryCross.a[1], aZone).map(v => +v.toFixed(6)) : null;
+  const rev1 = { appZone: aZone, side: A.side, plannedCutInM: Math.round(Math.abs((lo ? 1 : -1) * ((xSide ? toA(u.x, u.y)[0] : toA(u.x, u.y)[1]) - A.side)) * 10) / 10,
+    crossings: sideCross.map(c => ({ s: Math.round(c.s), into: c.into })), crossAtS: entryCross ? Math.round(entryCross.s) : null,
+    crossFromCutM: entryCross ? Math.round(Math.hypot(entryCross.a[0] - toA(u.x, u.y)[0], entryCross.a[1] - toA(u.x, u.y)[1]) * 10) / 10 : null,
+    backAfter: entryCross ? stemA.filter(q => q.s > entryCross.s + 100 && q.s < Ldn && outside(q)).length : null };
   const cells = (bx.x1 - bx.x0) * (bx.y1 - bx.y0), ringArea = Math.abs(ringXY.map(clip).reduce((a, p, i, A) => { const q = A[(i + 1) % A.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
   // stepped inflow: 7 levels log-spaced over the measured range; each held for 3 travel times at 1 m/s, at least 60 min
   // (floored at 1/2000 of the top: a reading of 0.00 m³/s cannot be spaced on log Q; the low-flow row is not scored)
@@ -253,9 +283,9 @@ export async function planSite(site) {
     return out; };
   return {
     site, name: p.monitoring_location_name, gauge, zone, datum, datumAcyM: (p.altitude_accuracy ?? 0) * FT, areaKm2, bankfull: bf, slope: S, backwaterM: Lbw,
-    upM: upUsed, upPlannedM: site.up + shift, stemAboveGaugeM: Math.round(avail), downM: Ldn, entrySide, crossBack, ringCross, ringCorners: ringXY.length, box: [w, s0, e, n], ring, boxCells: cells, corridorM2: ringArea, maxHalfWidthM: Math.max(...sm.map(h => Math.max(h.l, h.r))),
+    upM: upUsed, upPlannedM: site.up + shift, stemAboveGaugeM: Math.round(avail), downM: Ldn, entrySide, crossBack: Math.max(crossBack, rev1.backAfter ?? 0), crossBackPlannedCut: crossBack, rev1, noEntry: !entryCross, ringCross, ringCorners: ringXY.length, box: [w, s0, e, n], ring, boxCells: cells, corridorM2: ringArea, maxHalfWidthM: Math.max(...sm.map(h => Math.max(h.l, h.r))),
     measurements: ms, q2Cfs: cand.q2, qMean, qMeanDays: days, hTop, lidarAtGauge: zg, gaugeOffLineM: line.gaugeOffM, steps: levels.map(q => [+q.toFixed(3), hold]).reverse(), fill: { q: +qHi.toFixed(3), hours: +(2 * hold / 60).toFixed(2) }, holdMin: hold, totalH: hold * nLv / 60 + 2 * hold / 60,
-    sections: { gauge: section(0), outlet: section(Ldn - 200) }, sectionCheck: { gauge: crossings(section(0), 0), outlet: crossings(section(Ldn - 200), Ldn - 200) }, edgeLow, widened, lidarNearGauge: (() => { let lo = Infinity; for (let a = -60; a <= 60; a += 3) for (let b = -60; b <= 60; b += 3) if (a * a + b * b <= 3600) { const v = zAt(gaugeXY[0] + a, gaugeXY[1] + b); if (v < lo) lo = v; } return lo; })(), ghRange: [Math.min(...ms.map(m => m.gh)) + datum, hTop], comid: line.comid, probe: (() => { const c = at(line, 0); return { c, H: hTop + 1.5, vals: [0, 30, 60, 120, 240, 480, 960].map(o => [o, zAt(c.x - c.uy * o, c.y + c.ux * o), zAt(c.x + c.uy * o, c.y - c.ux * o)]) }; })(), grid: { x0: grid.x0, y1: grid.y1, nx: grid.nx, ny: grid.ny }, widths: sm.map(h => [h.s, h.l, h.r]), crossAt: crossPts.map(q => Math.round(q.s)), inflowAt: ll([u.x, u.y]), gaugeXY,
+    sections: { gauge: section(0), outlet: section(Ldn - 200) }, sectionCheck: { gauge: crossings(section(0), 0), outlet: crossings(section(Ldn - 200), Ldn - 200) }, edgeLow, widened, lidarNearGauge: (() => { let lo = Infinity; for (let a = -60; a <= 60; a += 3) for (let b = -60; b <= 60; b += 3) if (a * a + b * b <= 3600) { const v = zAt(gaugeXY[0] + a, gaugeXY[1] + b); if (v < lo) lo = v; } return lo; })(), ghRange: [Math.min(...ms.map(m => m.gh)) + datum, hTop], comid: line.comid, probe: (() => { const c = at(line, 0); return { c, H: hTop + 1.5, vals: [0, 30, 60, 120, 240, 480, 960].map(o => [o, zAt(c.x - c.uy * o, c.y + c.ux * o), zAt(c.x + c.uy * o, c.y - c.ux * o)]) }; })(), grid: { x0: grid.x0, y1: grid.y1, nx: grid.nx, ny: grid.ny }, widths: sm.map(h => [h.s, h.l, h.r]), crossAt: crossPts.map(q => Math.round(q.s)), inflowAt: inflowLL ?? ll([u.x, u.y]), plannedCutAt: ll([u.x, u.y]), gaugeXY,
   };
 }
 
@@ -292,6 +322,7 @@ async function main() {
   for (const site of SITES.filter(s => (only ? s.id === only : s.role === 'site'))) {
     let pl; try { pl = await planSite(site); } catch (e) { console.log(`${site.id} INVALID SETUP (build): ${e.message}`); plans.push({ site, invalid: e.message }); continue; } plans.push(pl);
     if (pl.boxCells > 20e6) console.log(`${site.id} INVALID SETUP: ${(pl.boxCells / 1e6).toFixed(1)} M cells at 1 m (limit 20 M)`);
+    if (pl.noEntry) console.log(`${site.id} INVALID SETUP: Revision 1: the main stem does not cross the app grid's ${pl.entrySide} side into the box`);
     if (pl.crossBack) console.log(`${site.id} INVALID SETUP: the main stem crosses back over the inflow cut`);
     if (pl.ringCross) console.log(`${site.id} INVALID SETUP: the domain ring crosses itself ${pl.ringCross} times`);
     const secBad = sectionFault(pl); if (secBad) console.log(`${site.id} INVALID SETUP: ${secBad}`);
@@ -310,6 +341,6 @@ async function main() {
       console.log(`  wrote "${name}"`);
     }
   }
-  if (argv.includes('--plan')) fs.writeFileSync(path.join(here, 'plan.json'), JSON.stringify(plans.map(p => (p.invalid ? p : { site: p.site, name: p.name, boxCells: p.boxCells, upM: p.upM, downM: p.downM, slope: p.slope, steps: p.steps, totalH: p.totalH, measurements: p.measurements.length, crossBack: p.crossBack, ringCross: p.ringCross, sectionCheck: p.sectionCheck, invalid: p.boxCells > 20e6 ? 'over 20 M cells' : p.crossBack ? 'crosses back' : p.ringCross ? 'ring crosses itself' : sectionFault(p) })), null, 1));
+  if (argv.includes('--plan')) fs.writeFileSync(path.join(here, 'plan.json'), JSON.stringify(plans.map(p => (p.invalid ? p : { site: p.site, name: p.name, boxCells: p.boxCells, upM: p.upM, downM: p.downM, slope: p.slope, steps: p.steps, totalH: p.totalH, measurements: p.measurements.length, crossBack: p.crossBack, ringCross: p.ringCross, sectionCheck: p.sectionCheck, rev1: p.rev1, inflowAt: p.inflowAt, invalid: p.noEntry ? 'stem does not cross the app side' : p.boxCells > 20e6 ? 'over 20 M cells' : p.crossBack ? 'crosses back' : p.ringCross ? 'ring crosses itself' : sectionFault(p) })), null, 1));
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
