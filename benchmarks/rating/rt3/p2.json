@@ -1,5 +1,5 @@
 {
- "made": "2026-12-05T14:17:55.124Z",
+ "made": "2026-12-05T16:17:03.246Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -53,6 +53,58 @@
     }
    ],
    "checked": "2026-12-05T14:17:55.123Z"
+  },
+  {
+   "id": "06836500",
+   "project": "RT-3 06836500 A dry",
+   "run": "2026-12-05_111133",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Driftwood Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0002,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0015,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0006,
+     "wetCells": 22,
+     "deepCells": 22,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 6,
+      "driftMm": 0
+     }
+    }
+   ],
+   "checked": "2026-12-05T16:17:03.244Z"
   }
  ]
 }
