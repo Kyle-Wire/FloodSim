@@ -76,3 +76,13 @@ tolerance (inflow point to side, stem crossing to inflow point) is set here, sin
 2. The inflow point is where the NLDI stem crosses that side. Where the stem crosses it more than once, the inflow
    point is the crossing nearest the planned cut, and the plan is invalid if the stem crosses back (as RT-2).
 3. P1 reruns on all 37 sites and every reserve. A plan still failing item 4 with these tolerances is replaced.
+
+## Revision 2 (5 Dec 2026, about 14:25 UTC; P2 only, no level compared)
+
+*Seen before writing:* the P2 tool fields of site 1 (10140700). At 4 m the model clock outruns the app's gauge sampler.
+Readings come 60 to 200 s of model time apart, against about 60 s at 2 m. So a step's last 10 min can hold fewer than
+the 5 readings the RT-2 rule needs: step 2 had 4, all within 1 mm, and steady on flow.
+
+*Changed now, P2 only:* where a step has fewer than 5 readings in its last 10 min, its level steadiness is judged on
+the readings in its last 20 min, needing at least 5, all within 1 mm. P3 keeps the RT-2 rule as registered. P2 runs
+already filed are re-judged from their stored fields, with nothing rerun.
