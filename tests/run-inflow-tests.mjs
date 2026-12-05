@@ -65,6 +65,15 @@ check('normal quantiles', Math.abs(normInv(0.99) - 2.326348) < 1e-5 && Math.abs(
   const before = leak(entryCells(c, at), mask), after = leak(e.cells, m);
   check('a river put in at a free-outfall edge pours back out; closed across it, it stays in', before > 0.05 && after < 1e-3, `${(100 * before).toFixed(1)}% → ${(100 * after).toFixed(2)}% of the inflow left by the edge`);
   check('entry edge: none away from the edge', entryEdge(c, [20 * F, 30 * F]) === null);
+  // a flow that overtops the 3 m banks spreads along the edge past the closed span and pours out there; closing the
+  // whole entry side keeps it in (RT-2 Revision 10)
+  const big = 400, leakQ = (cells, m2) => { const s = new CPUSolver({ nx, ny, dx: F, z, mask: m2, manning: 0.035, bc: { west: 'wall', east: 'wall', south: 'outflow', north: 'wall' } });
+    s.rainRate = 1; s.rainField = new Float64Array(s.NX * s.NY); for (const k of cells) s.rainField[s.idx(k % nx, (k / nx) | 0)] = big / cells.length / (F * F);
+    s.run(T); return s.vol.outflow / (big * T); };
+  const w = entryEdge(c, at, { wholeSide: true }), mw = mask.slice(); for (const k of w.closed) mw[k] = 0;
+  const span = leakQ(e.cells, m), whole = leakQ(w.cells, mw);
+  check('entry edge, whole side: every edge cell on that side closed, the same inflow cells', w.closed.length === nx && w.cells.length === e.cells.length);
+  check('an overbank flow leaks past a closed channel span; a closed entry side holds it', span > 0.01 && whole < 1e-3, `${(100 * span).toFixed(1)}% → ${(100 * whole).toFixed(2)}%`);
 }
 if (process.argv.includes('--live')) {
   const fetcher = (url) => fetch('http://localhost:8770/api/fetch', { method: 'POST', headers: { 'x-floodsim': '1' }, body: JSON.stringify({ url }) });

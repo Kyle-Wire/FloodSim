@@ -399,3 +399,28 @@ A site that stalls again on its one retry is filed as a tool failure (`results/<
 scorable and counts toward the stop line of 9.
 
 This sets how the queue is operated. It changes no threshold, no setup rule and no scoring rule.
+
+### Revision 10 (5 Dec 2026, about 00:55 UTC; no level read)
+
+*Seen before writing:* tool fields, the books and the wet extent of 03500000 and 08053500 (both invalid setups,
+gauge section 42 % and 20 % of the top inflow; `diag/r9-03500000.png`, `diag/r9-08053500.png`), the top-step
+gauge share of every filed site, and the edge split of the two scorable sites with the lowest share (0242354750,
+0.505; 03202750, 0.774). No level has been compared with a measurement. At all four, the water lost before the gauge
+leaves by the grid edge the river enters by, beside the inflow: the app closes that edge only across the channel
+(`entryEdge`, 10 m past the banks), and a river held at a high flow spreads along the edge past that span and pours
+out of the open edge (03500000 52 %, 08053500 79 %, 0242354750 47 %, 03202750 18 % of the inflow). This is the
+domain's boundary, not the river: upstream of the cut is more river, not a sink.
+
+*Changed now:*
+1. In a steady-flow test the whole side the river enters by is closed (`entryEdge(…, { wholeSide: true })`,
+   FloodSim README, "Steady-test entry side"). The inflow cells are unchanged.
+2. **Which filed runs are redone.** Closing an edge cell water never reached changes nothing, so a filed run is
+   redone only if its top-step run has any cell over 5 cm deep on the entry-side grid edge outside the channel span
+   the old app closed. Every other filed run stands. Redone sites rerun once, after the queue and the retries, under
+   the same rules; their first runs are kept as void.
+3. Sites not yet run, and the retries, run with the change.
+4. Nothing else changes: thresholds, steps, the scorer and the stop rule. A site that is invalid after the change
+   stays invalid.
+
+This was decided from tool fields, books and wet extents only, after seeing which sites they affect, and is
+disclosed as such. `SHA256SUMS` is regenerated for this file.

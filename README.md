@@ -830,6 +830,11 @@ Catonsville and Elkridge gauges).
   the 28 Nov Lumber run has no settle record). The solver options as run are under `solver`. A run that hits the cap says
   "not settled" in the log and the summary. Without `settle`, a fill runs its fixed hours as before.
   `npm run test:rating` checks the fill and the stopping rule on cases with known answers.
+- **Steady-test entry side** (`entryEdge(…, { wholeSide })`, `src/inflow.js`). A river entering across the domain edge
+  has the edge closed across its channel (10 m past the banks), the rest of the edge staying a free outfall. In a
+  steady-flow test the whole side it enters by is closed: a river held at a high flow spreads along the edge past the
+  channel span and drained back out there (RT-2, 4 Dec 2026: 52 % and 79 % of the inflow at 03500000 and 08053500).
+  `npm run test:inflow` checks it.
 - **Steady-test gauge cells** (`steadyGaugeCells`, `src/waterlevels.js`). A steady-flow test reads its gauge from the
   named river's mapped cells within 60 m. Where that mapped line passes farther than 60 m from the gauge, it reads the
   200 lowest model cells within 50 m instead, nearest first, keeping those over 10 cm deep as before. Before 4 Dec 2026 such a
