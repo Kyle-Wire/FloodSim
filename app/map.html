@@ -539,6 +539,10 @@ input[type=range]::-moz-range-thumb { width: 11px; height: 11px; border-radius: 
         <!-- thin-film fix (F26, opt-in) -->
         <label class="toggle" title="F26: implicit friction plus the step flux at wet-to-dry steps, so a thin film of rain running down steep or coarse cells keeps its kinematic depth (benchmarks/physics/depth, family R). Off by default until the tuning towns are re-scored with it; ignored with local time stepping"><input type="checkbox" id="thinFilm"> Thin-film sheet flow fix (F26, experimental)</label>
         <!-- /thin-film fix -->
+        <!-- bridge form loss (opt-in) -->
+        <div class="field"><label for="bridgeLoss" title="A head loss K·V²/2g where rivers pass under bridges OpenStreetMap maps (benchmarks/physics/bridge). 0.05 suits piers with the deck clear of the water; a deck the water touches loses about 0.2 to 0.42, which the map cannot tell, so one K applies to every bridge. Off with local time stepping and the subgrid speed mode">Bridge losses (experimental)</label>
+          <select id="bridgeLoss"><option value="0">Off</option><option value="0.05">Piers, deck clear (K 0.05)</option><option value="0.42">Deck in the water (K 0.42)</option></select></div>
+        <!-- /bridge form loss -->
         <div class="field"><label for="bathySel" title="Lidar flattens rivers at the flight-day water surface. Where NOAA BlueTopo has surveyed the bed (harbours, estuaries, tidal rivers) that is used; elsewhere this carves an estimated channel from regional bankfull curves (Bieger et al. 2015)">Channel bathymetry</label>
           <select id="bathySel"><option value="off">Lidar surface (none)</option><option value="USA">Estimate: nationwide curve</option><option value="APL">Estimate: Atlantic Plain</option><option value="AHI">Estimate: Appalachian Highlands</option>
             <option value="IPL">Estimate: Interior Plains</option><option value="IHI">Estimate: Interior Highlands</option><option value="LUP">Estimate: Laurentian Upland</option><option value="RMS">Estimate: Rocky Mountains</option>

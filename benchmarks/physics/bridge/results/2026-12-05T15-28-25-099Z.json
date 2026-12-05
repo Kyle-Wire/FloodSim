@@ -1,0 +1,89 @@
+{
+  "run": "2026-12-05T15:28:25.099Z",
+  "commit": "e0aeaff",
+  "srcDirty": false,
+  "hours": 2,
+  "only": [
+    "BR-2",
+    "BR-5",
+    "BR-6"
+  ],
+  "seconds": 45,
+  "pass": false,
+  "rows": [
+    {
+      "id": "BR-2",
+      "name": "off is bit-identical (none, zeros, dry cells only)",
+      "pass": true,
+      "zeros": true,
+      "dryOnly": true
+    },
+    {
+      "id": "BR-5",
+      "name": "field sums to K/2 across the deck (within 10 %)",
+      "pass": false,
+      "worst": 0.205,
+      "cases": [
+        {
+          "deg": 0,
+          "F": 1,
+          "lo": 1,
+          "hi": 1
+        },
+        {
+          "deg": 0,
+          "F": 2,
+          "lo": 1,
+          "hi": 1
+        },
+        {
+          "deg": 0,
+          "F": 4,
+          "lo": 1,
+          "hi": 1
+        },
+        {
+          "deg": 30,
+          "F": 1,
+          "lo": 0.869,
+          "hi": 1.012
+        },
+        {
+          "deg": 30,
+          "F": 2,
+          "lo": 0.927,
+          "hi": 1.034
+        },
+        {
+          "deg": 30,
+          "F": 4,
+          "lo": 0.921,
+          "hi": 1.063
+        },
+        {
+          "deg": 45,
+          "F": 1,
+          "lo": 0.881,
+          "hi": 1.056
+        },
+        {
+          "deg": 45,
+          "F": 2,
+          "lo": 0.884,
+          "hi": 1.059
+        },
+        {
+          "deg": 45,
+          "F": 4,
+          "lo": 0.795,
+          "hi": 1.145
+        }
+      ]
+    },
+    {
+      "id": "BR-6",
+      "name": "formLoss with lts throws (CPU)",
+      "pass": true
+    }
+  ]
+}

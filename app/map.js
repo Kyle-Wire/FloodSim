@@ -25,7 +25,7 @@ import { fetchUtility, utilityFor } from '../src/utilities.js';
 const UTIL_OPTS = { all: new URLSearchParams(location.search).get('utilities') === 'all' };
 import { describeSource, fetchFeatures, detectPipeFields, pipeRecords, pointRecords } from '../src/linked.js';
 import { realNetwork } from '../src/network-real.js';
-import { breachChannels, culvertLinks, culvertDiameter, bridgeMask } from '../src/channels.js';
+import { breachChannels, culvertLinks, culvertDiameter, bridgeMask, bridgeLossField } from '../src/channels.js';
 import { closedCrossings, crossingNote, joinLines } from '../src/crossings.js';
 import { fromOSM, detectStructureFields, structureRecords, joinStructures } from '../src/assets.js';
 import { CulvertLinks, LinkHub } from '../src/links.js';
@@ -1973,6 +1973,15 @@ function ensureSolver() {
   const cells = [...base, ...(run.inflow?.cells ?? []), ...(run.gw?.cells ?? [])], inletCells = cells.length ? cells : undefined;
   const shared = cells.length - new Set(cells).size; // the exchange kernel runs one thread per point: a shared cell loses water
   if (shared) log(`${shared} exchange point${shared > 1 ? 's share a cell' : ' shares a cell'} with another: the surface books will not close`, 'warn');
+  // --- bridge form loss (opt-in, Terrain and channels; off by default; benchmarks/physics/bridge) ---
+  const bK = Number($('bridgeLoss')?.value) || 0; run.bridgeLoss = null;
+  if (bK > 0) {
+    const why = c.sg ? 'the subgrid speed mode' : $('ltsOn')?.checked ? 'local time stepping' : c.nx * F !== model.f.nx || c.ny * F !== model.f.ny ? 'a grid that is not the whole model' : null;
+    if (why) log(`Bridge losses are off: not available with ${why}`, 'warn');
+    else { const bl = bridgeLossField(model.fine, model.f, F, model.osm.bridges, bK); run.bridgeLoss = { K: bK, bridges: bl.bridges, cells: bl.cells, field: bl.formLoss };
+      log(`Bridge losses on: K ${bK} at ${bl.bridges} mapped bridge${bl.bridges === 1 ? '' : 's'} (${bl.cells} cells)`, 'ok'); }
+  }
+  // --- /bridge form loss ---
   run.solver = new GPUSolver(device, {
     nx: c.nx, ny: c.ny, dx: F, z: c.z, mask, manning: c.manning, infil, inlets: inletCells, stageCells, subgrid: c.sg ?? undefined,
     sink: c.inside?.map(v => 1 - v), lines: run.lines.faces.length ? run.lines.faces : undefined, gi: run.gi ?? undefined, underdrains: coupled && run.sw.under.length ? run.sw.under.flatMap(g => g.cells) : undefined, crest, ga: steady() ? undefined : run.ga ?? undefined, scour: run.scour ?? undefined, sediment: run.sed ?? undefined, debris: run.debris, banks: run.banks ?? undefined, rainField: rainBase0(run, c),
@@ -1981,6 +1990,7 @@ function ensureSolver() {
     lts: $('ltsOn')?.checked || undefined,
     // F26 thin-film fix (opt-in, Terrain and channels checkbox; off by default): implicit friction + step flux
     implicitFriction: $('thinFilm')?.checked || undefined, stepFlux: $('thinFilm')?.checked || undefined,
+    formLoss: run.bridgeLoss?.cells ? run.bridgeLoss.field : undefined,
   });
   run.thinFilm = !!$('thinFilm')?.checked; const bcs = Object.values(run.solver.bc); run.sides = bcs.every(v => v === 'wall') ? 'closed' : bcs.every(v => v !== 'wall') ? 'free' : 'closedOut';
   if (run.sides === 'closed') log('Other edges closed: the river leaves only through the held downstream level', 'ok');
@@ -2411,7 +2421,7 @@ function forcingRecord(r) {
       reach: r.outletReady.reach ? { sections: r.outletReady.reach.sections.length, km: r.outletReady.reach.length / 1000, depth: r.outletReady.reach.depth } : 'prismatic' } : null,
     antecedent: { ...val('infilModel', 'wetness', 'wtDepth'), ...($('wetness').value === 'auto' ? { start: wetnessKey(), rainBefore: stormBase()?.antecedent ? (({ mm, days, source, amc, season }) => ({ mm, days, source, amc, season }))(stormBase().antecedent) : null } : {}), ...(Number($('gwShare').value) > 0 ? { groundwater: val('gwShare', 'gwLag') } : {}), ...(emu?.se != null && Math.abs(emu.se - WETNESS[wetnessKey()]) > 1e-9 ? { se: emu.se } : {}) },
     grid: { solver: $('dxSel').value, F: r.F },
-    solver: { hdry: 1e-5, hfront: 1e-3, dtDry: 2, quantum: STEP_QUANTUM, ...(r.thinFilm ? { thinFilm: true, implicitFriction: true, stepFlux: !r.solver?.lts } : {}), ...(r.sides && r.sides !== 'free' ? { sides: r.sides } : {}) },
+    solver: { hdry: 1e-5, hfront: 1e-3, dtDry: 2, quantum: STEP_QUANTUM, ...(r.thinFilm ? { thinFilm: true, implicitFriction: true, stepFlux: !r.solver?.lts } : {}), ...(r.bridgeLoss ? { bridgeLoss: r.bridgeLoss.K } : {}), ...(r.sides && r.sides !== 'free' ? { sides: r.sides } : {}) },
     runLength: { stop: tStop(), ...(r.warm ? { warmUpH: r.warm.hours } : {}), ...(r.warm?.settle ? { settle: r.warm.settle } : {}) },
     options: { sediment: !!r.sed, debris: !!r.debris, ...val('topsoil'), banks: !!r.banks },
     drainage: { src: drainSrc, ...linkedPart(), ...val('designAri', 'spacing', 'downspout', 'roof', 'lumpRate', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates', 'csoIet'), infra: CMP.hashOf(infra.layer), linked: linkedLinks(), cal: cal() },
@@ -4457,7 +4467,7 @@ async function runFiles() {
     resume: { at: run.resumedAt ?? null },
     // the solver options and the steady-flow fill as run (plan A15 settle history, hour by hour), kept here and not only
     // in the forcing fingerprint, which summary.json stores as hashes
-    solver: { thinFilm: !!run.thinFilm, implicitFriction: !!run.thinFilm, stepFlux: !!run.thinFilm && !run.solver?.lts, lts: !!run.solver?.lts, sides: run.sides ?? 'free', ...(run.outfall ? { outfall: run.outfall } : {}) },
+    solver: { thinFilm: !!run.thinFilm, implicitFriction: !!run.thinFilm, stepFlux: !!run.thinFilm && !run.solver?.lts, lts: !!run.solver?.lts, sides: run.sides ?? 'free', ...(run.outfall ? { outfall: run.outfall } : {}), ...(run.bridgeLoss ? { bridgeLoss: { K: run.bridgeLoss.K, bridges: run.bridgeLoss.bridges, cells: run.bridgeLoss.cells } } : {}) },
     steadyFill: run.warm ? { hours: run.warm.hours, volumeInM3: Math.round(run.warm.volumeIn), ...(run.warm.settle ? { settle: run.warm.settle } : {}) } : null,
     forcing: run.record?.forcing ?? CMP.fingerprint(forcingRecord(run)), utilityData: utilityData(), drainSettings: run.record ? run.record.drainSettings : drainSettings(), commit: run.record?.commit ?? appCommit, ...(run.record ? (run.record.codeChanged ? { codeChanged: run.record.codeChanged } : {}) : appChanged.length ? { codeChanged: appChanged } : {}), grids: run.record ? Object.fromEntries(Object.entries(CMP.GRIDS).map(([k, v]) => [`grids/${k}.f32`, v])) : null,
     books: run.record?.books ?? null, validation: run.record?.validation ?? null, inflow: run.record?.inflow ?? null, ponds: run.record?.ponds ?? null, cso: run.record?.cso ?? null, controlLines: run.record?.lines.map(l => ({ id: l.id, name: l.name, volumeM3: l.volume, plusM3: l.plus, minusM3: l.minus, faces: l.faces, ...(l.endDepth ? { endDepthM: l.endDepth } : {}), ...CMP.lineStats(l) })) ?? null,

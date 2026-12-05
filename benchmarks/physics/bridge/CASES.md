@@ -68,3 +68,19 @@ ready for A+bridge until it runs.
 Passing says the solvers apply a known head loss correctly. It says nothing about which K a real bridge has, or
 whether mapped bridges are where losses matter on real rivers: that is what configuration A+bridge measures, as a
 non-gating result.
+
+## Amendment A1 (5 Dec 2026, about 15:35 UTC; seen before writing: run 1, `results/2026-12-05T15-18-09-304Z.json`)
+
+Run 1 (CPU, 17 min) gave: BR-1 K 0.05 pass (0.89×), **BR-1 K 0.42 fail (0.836×, rule 0.85)**, BR-3 pass, BR-4 pass,
+BR-6 pass, BR-2 fail, BR-5 fail. No pass rule changes. What changed, and why:
+
+- **BR-2's harness was wrong, not the solver.** Its "none" run stepped in 300 s chunks and its "zeros" and "dry only"
+  runs in one 600 s call, so their last time steps differed. All three now step the same way. The rule is unchanged.
+- **BR-5 found a real fault in `bridgeLossField`.** The first version (bridgeMask's discs, band taken as 2r + 1 cells)
+  gave 0.71 to 1.02 of K/2 on bridges at 45°: the disc band is narrower than assumed across a diagonal. The field now
+  takes the deck as the band within half the deck width of the line, each fine cell's share of it from 4 × 4 points in
+  the cell, and divides by the deck width itself. This is a code fix tested against the unchanged rule, the sandbox loop.
+- BR-1 K 0.42 stays a fail on run 1. The term is not tuned to it. The reported-only rows now add the afflux at 10, 50,
+  100 and 300 m upstream, to show how the rise decays from the bridge; they cannot change the verdict.
+
+The run after this amendment repeats every case on the committed code and is the record.

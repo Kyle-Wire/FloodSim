@@ -8,7 +8,7 @@ struct Params {
   secondOrder: u32, limiter: u32, bcW: u32, bcE: u32,
   bcS: u32, bcN: u32, nInlets: u32, stage: f32,
   tilesX: u32, tilesY: u32, tiles: u32, nBar: u32,
-  nLine: u32, lts: u32, flags: u32, pad3: u32, // flags: 1 implicitFriction, 2 stepFlux (F26; stepFlux off under lts)
+  nLine: u32, lts: u32, flags: u32, nLoss: u32, // flags: 1 implicitFriction, 2 stepFlux (F26; stepFlux off under lts); nLoss: form-loss cells
 };
 const GH: i32 = 2;
 override STAGE: u32 = 0u;
@@ -1045,6 +1045,26 @@ fn udGather(@builtin(global_invocation_id) gid: vec3u) {
   let m = gid.x;
   if (m >= arrayLength(&UDC)) { return; }
   UDX[m] = GS[UDC[m]].w;
+}
+
+// ---- form loss (bridges; CPUSolver o.formLoss): sparse, one thread per listed cell, after sources and before hazard,
+// as CPUSolver._sources applies it after the other sources. The speed is divided by 1 + dt·kb·|u| (implicit in the new
+// speed with implicitFriction); depth is untouched. A band of length L with kb = K/(2L) loses K·V²/2g of head.
+@group(0) @binding(44) var<storage, read> LSC: array<u32>;          // padded cell
+@group(0) @binding(45) var<storage, read> LSK: array<f32>;          // kb (1/m)
+@compute @workgroup_size(64)
+fn formLoss(@builtin(global_invocation_id) gid: vec3u) {
+  let m = gid.x;
+  if (m >= P.nLoss) { return; }
+  let dt = DT[0];
+  if (dt <= 0.0) { return; }
+  let c = LSC[m];
+  var q = U[c];
+  if (q.x <= P.hdry) { return; }
+  let a = dt * LSK[m] * sqrt(q.y * q.y + q.z * q.z) / q.x;
+  let k = select(1.0 + a, 0.5 * (1.0 + sqrt(1.0 + 4.0 * a)), (P.flags & 1u) != 0u);
+  q.y = q.y / k; q.z = q.z / k;
+  U[c] = q;
 }
 
 // ---- control lines (src/compare.js lineFaces): the volume across each listed face, booked every stage exactly as
