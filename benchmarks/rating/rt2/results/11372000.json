@@ -1,17 +1,17 @@
 {
- "run": "2026-12-04_101246",
+ "run": "2026-12-05_021035",
  "project": "RT-2 11372000 A",
  "revision": 4,
  "site": "11372000",
  "config": "A",
- "setup": "invalid: no water at the gauge at the top step",
+ "setup": "ok",
  "reference": {
   "scatterM": 0.044,
   "stable": true,
-  "modelBedLowM": 212.777,
+  "modelBedLowM": 207.964,
   "measuredUnderBed": {
-   "all": 169,
-   "high": 3,
+   "all": 166,
+   "high": 0,
    "mid": 55
   }
  },
@@ -21,7 +21,8 @@
  "rows": {
   "high": {
    "verdict": "Insufficient",
-   "why": "0 scorable measurements (3 needed)"
+   "why": "1 scorable measurement (3 needed)",
+   "interpM": 0
   },
   "mid": {
    "verdict": "Insufficient",
@@ -37,46 +38,49 @@
   "model": null,
   "measured": 0.795,
   "h0": {
-   "model": null,
+   "model": {
+    "q": 105.305,
+    "z": 208.179
+   },
    "measured": {
     "q": 2.345,
     "z": 206.801
    }
   }
  },
- "steady": "3 of 3 steps not steady",
+ "steady": "1 of 3 steps not steady",
  "levels": [
   {
    "q": 165.937,
-   "z": null,
+   "z": 208.66,
    "spread": [
-    null,
-    null
+    208.629,
+    208.742
    ],
-   "wetCells": 0,
+   "wetCells": 24,
    "samples": 9,
-   "driftMm": null,
-   "qGauge": 165.204,
-   "qOutlet": 165.204,
-   "steady": false,
-   "steadyLevel": false,
+   "driftMm": 0,
+   "qGauge": 165.931,
+   "qOutlet": 165.931,
+   "steady": true,
+   "steadyLevel": true,
    "steadyFlow": true,
    "rising": true
   },
   {
    "q": 105.305,
-   "z": null,
+   "z": 208.17899999999997,
    "spread": [
-    null,
-    null
+    208.171,
+    208.332
    ],
-   "wetCells": 0,
+   "wetCells": 6,
    "samples": 9,
-   "driftMm": null,
-   "qGauge": 105.285,
-   "qOutlet": 105.285,
-   "steady": false,
-   "steadyLevel": false,
+   "driftMm": 0,
+   "qGauge": 105.318,
+   "qOutlet": 105.318,
+   "steady": true,
+   "steadyLevel": true,
    "steadyFlow": true,
    "rising": true
   },
@@ -88,10 +92,10 @@
     null
    ],
    "wetCells": 0,
-   "samples": 9,
+   "samples": 10,
    "driftMm": null,
-   "qGauge": 66.81,
-   "qOutlet": 66.81,
+   "qGauge": 66.798,
+   "qOutlet": 66.798,
    "steady": false,
    "steadyLevel": false,
    "steadyFlow": true,
@@ -2288,13 +2292,12 @@
    "q": 165.937,
    "rated": "Fair",
    "obs": 208.773,
-   "model": null,
-   "e": null,
+   "model": 208.66,
+   "e": -0.113,
    "U": 0.133,
-   "eNet": null,
-   "interpM": null,
-   "band": "high",
-   "why": "a bracketing step did not reach steady"
+   "eNet": 0,
+   "interpM": 0,
+   "band": "high"
   }
  ]
 }
