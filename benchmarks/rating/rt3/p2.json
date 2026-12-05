@@ -1,0 +1,50 @@
+{
+ "made": "2026-12-05T14:16:27.992Z",
+ "rule": "rt3/REGISTRATION.md item 5; tool fields only",
+ "sites": [
+  {
+   "id": "10140700",
+   "project": "RT-3 10140700 A dry",
+   "run": "2026-12-05_091611",
+   "pass": false,
+   "why": "not steady at step 2L (L level, Q flow, R ordering)",
+   "setup": "ok",
+   "entry": [
+    "Ogden River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9644,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0028,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": false,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0014,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0
+    }
+   ],
+   "checked": "2026-12-05T14:16:27.991Z"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "made": "2026-12-05T13:32:23.017Z",
+ "made": "2026-12-05T14:01:22.518Z",
  "rule": "rt3/REGISTRATION.md item 4",
  "sites": [
   {
@@ -1695,6 +1695,1006 @@
    "holdMin": 300,
    "totalH": 25,
    "checked": "2026-12-05T13:32:23.017Z"
+  },
+  {
+   "id": "09061600",
+   "role": "reserve",
+   "pass": false,
+   "why": "build: the planned inflow cut is 118 m above the gauge (at least 150 m needed; the stem reaches 6892 m)",
+   "checked": "2026-12-05T13:48:52.661Z"
+  },
+  {
+   "id": "06471800",
+   "role": "reserve",
+   "name": "FOOT CREEK NEAR ABERDEEN, SD",
+   "pass": true,
+   "why": null,
+   "boxMCells": 15.7,
+   "upM": 1000,
+   "downM": 7778,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     -3
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -970
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 14,
+    "side": 5041424,
+    "plannedCutInM": 7.9,
+    "crossings": [
+     {
+      "s": -970,
+      "into": true
+     }
+    ],
+    "crossAtS": -970,
+    "crossFromCutM": 11.5,
+    "backAfter": 0
+   },
+   "holdMin": 880,
+   "totalH": 73.3,
+   "checked": "2026-12-05T13:49:18.704Z"
+  },
+  {
+   "id": "05548280",
+   "role": "reserve",
+   "name": "NIPPERSINK CREEK NEAR SPRING GROVE, IL",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 25.1,
+   "upM": 1000,
+   "downM": 6853,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     2
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -957
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 16,
+    "side": 396632,
+    "plannedCutInM": 7.8,
+    "crossings": [
+     {
+      "s": -957,
+      "into": true
+     }
+    ],
+    "crossAtS": -957,
+    "crossFromCutM": 36.9,
+    "backAfter": 0
+   },
+   "holdMin": 790,
+   "totalH": 65.8,
+   "checked": "2026-12-05T13:49:38.913Z"
+  },
+  {
+   "id": "02294655",
+   "role": "reserve",
+   "name": "PEACE RIVER NEAR BARTOW FL",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 128.6,
+   "upM": 1000,
+   "downM": 29704,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     1
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -954
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 17,
+    "side": 3085232,
+    "plannedCutInM": 0.7,
+    "crossings": [
+     {
+      "s": -954,
+      "into": true
+     }
+    ],
+    "crossAtS": -954,
+    "crossFromCutM": 10.9,
+    "backAfter": 0
+   },
+   "holdMin": 3075,
+   "totalH": 256.3,
+   "checked": "2026-12-05T13:50:17.747Z"
+  },
+  {
+   "id": "08078000",
+   "role": "reserve",
+   "name": "Chocolate Bayou nr Alvin, TX",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 39.1,
+   "upM": 1000,
+   "downM": 9777,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     -2
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -1004
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 15,
+    "side": 273912,
+    "plannedCutInM": 3.2,
+    "crossings": [
+     {
+      "s": -1004,
+      "into": true
+     }
+    ],
+    "crossAtS": -1004,
+    "crossFromCutM": 49.6,
+    "backAfter": 0
+   },
+   "holdMin": 1080,
+   "totalH": 90,
+   "checked": "2026-12-05T13:50:44.409Z"
+  },
+  {
+   "id": "042490673",
+   "role": "reserve",
+   "name": "NORTH BRANCH GRINDSTONE CREEK NEAR ALTMAR NY",
+   "pass": true,
+   "why": null,
+   "boxMCells": 10.6,
+   "upM": 1000,
+   "downM": 2000,
+   "entrySide": "east",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     -5
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -946
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 18,
+    "side": 412168,
+    "plannedCutInM": 3.1,
+    "crossings": [
+     {
+      "s": -946,
+      "into": true
+     }
+    ],
+    "crossAtS": -946,
+    "crossFromCutM": 12,
+    "backAfter": 0
+   },
+   "holdMin": 300,
+   "totalH": 25,
+   "checked": "2026-12-05T13:51:07.491Z"
+  },
+  {
+   "id": "03080000",
+   "role": "reserve",
+   "name": "Laurel Hill Creek at Ursina, PA",
+   "pass": true,
+   "why": null,
+   "boxMCells": 5.5,
+   "upM": 1000,
+   "downM": 3014,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     1
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -953
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 17,
+    "side": 4409984,
+    "plannedCutInM": 1.5,
+    "crossings": [
+     {
+      "s": -953,
+      "into": true
+     }
+    ],
+    "crossAtS": -953,
+    "crossFromCutM": 1.6,
+    "backAfter": 0
+   },
+   "holdMin": 405,
+   "totalH": 33.8,
+   "checked": "2026-12-05T13:51:44.163Z"
+  },
+  {
+   "id": "01408000",
+   "role": "reserve",
+   "name": "Manasquan River at Squankum NJ",
+   "pass": true,
+   "why": null,
+   "boxMCells": 13.2,
+   "upM": 1000,
+   "downM": 4503,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     2
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -1008
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 18,
+    "side": 571240,
+    "plannedCutInM": 3.4,
+    "crossings": [
+     {
+      "s": -1008,
+      "into": true
+     }
+    ],
+    "crossAtS": -1008,
+    "crossFromCutM": 110.6,
+    "backAfter": 0
+   },
+   "holdMin": 555,
+   "totalH": 46.3,
+   "checked": "2026-12-05T13:52:18.834Z"
+  },
+  {
+   "id": "13057500",
+   "role": "reserve",
+   "name": "GRAYS LAKE OUTLET NR HERMAN ID",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 21.5,
+   "upM": 1000,
+   "downM": 6858,
+   "entrySide": "south",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     -3
+    ]
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -953
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 12,
+    "side": 4775176,
+    "plannedCutInM": 2.6,
+    "crossings": [
+     {
+      "s": -953,
+      "into": true
+     }
+    ],
+    "crossAtS": -953,
+    "crossFromCutM": 8.4,
+    "backAfter": 0
+   },
+   "holdMin": 790,
+   "totalH": 65.8,
+   "checked": "2026-12-05T13:52:52.242Z"
+  },
+  {
+   "id": "12444550",
+   "role": "reserve",
+   "name": "BONAPARTE CREEK AT TONASKET, WA",
+   "pass": false,
+   "why": "the stem crosses back over the inflow cut",
+   "boxMCells": 6.4,
+   "upM": 1000,
+   "downM": 2000,
+   "entrySide": "south",
+   "crossBack": 19,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": []
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -946
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 11,
+    "side": 5396552,
+    "plannedCutInM": 3.7,
+    "crossings": [
+     {
+      "s": -946,
+      "into": true
+     },
+     {
+      "s": 1805,
+      "into": false
+     }
+    ],
+    "crossAtS": -946,
+    "crossFromCutM": 11.4,
+    "backAfter": 19
+   },
+   "holdMin": 300,
+   "totalH": 25,
+   "checked": "2026-12-05T13:53:37.208Z"
+  },
+  {
+   "id": "04072076",
+   "role": "reserve",
+   "name": "SILVER CREEK AT FLORIST DRIVE AT ONEIDA, WI",
+   "pass": true,
+   "why": null,
+   "boxMCells": 3.8,
+   "upM": 1000,
+   "downM": 2000,
+   "entrySide": "south",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     -5
+    ]
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.9,
+     "chainageM": -954
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 16,
+    "side": 4926136,
+    "plannedCutInM": 2.4,
+    "crossings": [
+     {
+      "s": -953,
+      "into": true
+     }
+    ],
+    "crossAtS": -953,
+    "crossFromCutM": 6.9,
+    "backAfter": 0
+   },
+   "holdMin": 300,
+   "totalH": 25,
+   "checked": "2026-12-05T13:54:32.090Z"
+  },
+  {
+   "id": "03252300",
+   "role": "reserve",
+   "name": "HINKSTON CREEK NEAR CARLISLE, KY",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 45.1,
+   "upM": 1000,
+   "downM": 21027,
+   "entrySide": "south",
+   "crossBack": 31,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     -2
+    ]
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -996
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 16,
+    "side": 4236880,
+    "plannedCutInM": 4.8,
+    "crossings": [
+     {
+      "s": -996,
+      "into": true
+     },
+     {
+      "s": -835,
+      "into": false
+     },
+     {
+      "s": -528,
+      "into": true
+     }
+    ],
+    "crossAtS": -996,
+    "crossFromCutM": 37.1,
+    "backAfter": 31
+   },
+   "holdMin": 2205,
+   "totalH": 183.8,
+   "checked": "2026-12-05T13:55:18.571Z"
+  },
+  {
+   "id": "05483450",
+   "role": "reserve",
+   "name": "Middle Raccoon River near Bayard, IA",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 57.9,
+   "upM": 351,
+   "downM": 11999,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     4
+    ],
+    "outlet": [
+     5
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -292
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 15,
+    "side": 375792,
+    "plannedCutInM": 3,
+    "crossings": [
+     {
+      "s": -292,
+      "into": true
+     }
+    ],
+    "crossAtS": -292,
+    "crossFromCutM": 16.8,
+    "backAfter": 0
+   },
+   "holdMin": 1240,
+   "totalH": 103.3,
+   "checked": "2026-12-05T13:56:18.296Z"
+  },
+  {
+   "id": "07376000",
+   "role": "reserve",
+   "name": "Tickfaw River at Holden, LA",
+   "pass": false,
+   "why": "the stem crosses back over the inflow cut",
+   "boxMCells": 5.9,
+   "upM": 1000,
+   "downM": 15124,
+   "entrySide": "south",
+   "crossBack": 1593,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [],
+    "outlet": []
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -979
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 15,
+    "side": 3377424,
+    "plannedCutInM": 1.3,
+    "crossings": [
+     {
+      "s": -979,
+      "into": true
+     },
+     {
+      "s": -800,
+      "into": false
+     }
+    ],
+    "crossAtS": -979,
+    "crossFromCutM": 93,
+    "backAfter": 1593
+   },
+   "holdMin": 1615,
+   "totalH": 134.6,
+   "checked": "2026-12-05T13:56:51.643Z"
+  },
+  {
+   "id": "01607500",
+   "role": "reserve",
+   "name": "S F SOUTH BRANCH POTOMAC RIVER AT BRANDYWINE, WV",
+   "pass": true,
+   "why": null,
+   "boxMCells": 5.4,
+   "upM": 1000,
+   "downM": 2000,
+   "entrySide": "south",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     -5
+    ]
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -960
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 17,
+    "side": 4276472,
+    "plannedCutInM": 7.7,
+    "crossings": [
+     {
+      "s": -960,
+      "into": true
+     }
+    ],
+    "crossAtS": -960,
+    "crossFromCutM": 12.9,
+    "backAfter": 0
+   },
+   "holdMin": 300,
+   "totalH": 25,
+   "checked": "2026-12-05T13:57:46.509Z"
+  },
+  {
+   "id": "02337040",
+   "role": "reserve",
+   "name": "SWEETWATER CREEK BELOW AUSTELL, GA",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 275.6,
+   "upM": 272,
+   "downM": 28440,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     3
+    ],
+    "outlet": [
+     3
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -192
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 16,
+    "side": 3733992,
+    "plannedCutInM": 5.3,
+    "crossings": [
+     {
+      "s": -192,
+      "into": true
+     }
+    ],
+    "crossAtS": -192,
+    "crossFromCutM": 52.7,
+    "backAfter": 0
+   },
+   "holdMin": 2875,
+   "totalH": 239.6,
+   "checked": "2026-12-05T13:58:16.135Z"
+  },
+  {
+   "id": "06102500",
+   "role": "reserve",
+   "name": "Teton River bl South Fork nr Choteau MT",
+   "pass": true,
+   "why": null,
+   "boxMCells": 7.1,
+   "upM": 1000,
+   "downM": 2000,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     5
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -906
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 12,
+    "side": 378664,
+    "plannedCutInM": 4.6,
+    "crossings": [
+     {
+      "s": -906,
+      "into": true
+     }
+    ],
+    "crossAtS": -906,
+    "crossFromCutM": 92.7,
+    "backAfter": 0
+   },
+   "holdMin": 300,
+   "totalH": 25,
+   "checked": "2026-12-05T13:58:37.111Z"
+  },
+  {
+   "id": "06354815",
+   "role": "reserve",
+   "name": "PORCUPINE CREEK NEAR FORT YATES, ND",
+   "pass": false,
+   "why": "the stem crosses back over the inflow cut",
+   "boxMCells": 8.3,
+   "upM": 1000,
+   "downM": 5188,
+   "entrySide": "south",
+   "crossBack": 380,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [],
+    "outlet": []
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -964
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 14,
+    "side": 5117040,
+    "plannedCutInM": 6.8,
+    "crossings": [
+     {
+      "s": -964,
+      "into": true
+     },
+     {
+      "s": -130,
+      "into": false
+     },
+     {
+      "s": 290,
+      "into": true
+     },
+     {
+      "s": 1758,
+      "into": false
+     },
+     {
+      "s": 1917,
+      "into": true
+     },
+     {
+      "s": 1960,
+      "into": false
+     }
+    ],
+    "crossAtS": -964,
+    "crossFromCutM": 17,
+    "backAfter": 380
+   },
+   "holdMin": 620,
+   "totalH": 51.7,
+   "checked": "2026-12-05T13:59:16.719Z"
+  },
+  {
+   "id": "03588500",
+   "role": "reserve",
+   "pass": false,
+   "why": "build: the main stem reaches only 23 m above the gauge (inflow cut needs at least 150 m + 50 m)",
+   "checked": "2026-12-05T13:59:19.095Z"
+  },
+  {
+   "id": "03173000",
+   "role": "reserve",
+   "name": "WALKER CREEK AT BANE, VA",
+   "pass": true,
+   "why": null,
+   "boxMCells": 4.9,
+   "upM": 1000,
+   "downM": 2912,
+   "entrySide": "south",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     3
+    ]
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -953
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 17,
+    "side": 4123832,
+    "plannedCutInM": 3.9,
+    "crossings": [
+     {
+      "s": -953,
+      "into": true
+     }
+    ],
+    "crossAtS": -953,
+    "crossFromCutM": 5.4,
+    "backAfter": 0
+   },
+   "holdMin": 395,
+   "totalH": 32.9,
+   "checked": "2026-12-05T13:59:46.167Z"
+  },
+  {
+   "id": "06625000",
+   "role": "reserve",
+   "name": "ENCAMPMENT RIVER AT MOUTH, NEAR ENCAMPMENT, WY",
+   "pass": true,
+   "why": null,
+   "boxMCells": 7.5,
+   "upM": 1000,
+   "downM": 2683,
+   "entrySide": "south",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     2
+    ]
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -902
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 13,
+    "side": 4573536,
+    "plannedCutInM": 6.3,
+    "crossings": [
+     {
+      "s": -902,
+      "into": true
+     }
+    ],
+    "crossAtS": -902,
+    "crossFromCutM": 59.9,
+    "backAfter": 0
+   },
+   "holdMin": 370,
+   "totalH": 30.8,
+   "checked": "2026-12-05T14:00:28.442Z"
+  },
+  {
+   "id": "02473500",
+   "role": "reserve",
+   "name": "TALLAHALA CREEK AT LAUREL, MS",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 58.1,
+   "upM": 1000,
+   "downM": 9691,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     4
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0.1,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -951
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 16,
+    "side": 3507552,
+    "plannedCutInM": 1.2,
+    "crossings": [
+     {
+      "s": -951,
+      "into": true
+     }
+    ],
+    "crossAtS": -951,
+    "crossFromCutM": 4.1,
+    "backAfter": 0
+   },
+   "holdMin": 1070,
+   "totalH": 89.2,
+   "checked": "2026-12-05T14:01:22.517Z"
   }
  ]
 }
