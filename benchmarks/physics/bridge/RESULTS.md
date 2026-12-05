@@ -30,4 +30,21 @@ Earlier runs, kept: `2026-12-05T15-18-09-304Z.json` (run 1: BR-2 harness fault, 
 ## BR-7 (GPU)
 
 Run on a software WebGPU adapter (SwiftShader in headless Chromium, `npm run test:gpu -- --only bridge`), in the cloud,
-not on a real GPU. Result: pending at the time of writing; added below when it ends.
+not on a real GPU, 39 min. Log: `results/2026-12-05T16-08-gpu-swiftshader.log`.
+
+| Part | Rule | Result | |
+|---|---|---|---|
+| afflux K 0.42, GPU vs CPU | within 2 % or 2 mm | 0.0774 m vs 0.0774 m | pass |
+| off identical (GPU) | bit-identical | identical | pass |
+| still water (GPU) | under 1e-6 m/s | 6.4e-6 m/s | **fail** |
+| refusals (GPU) | lts and subgrid throw | both throw | pass |
+
+Reported only: the same still-water basin on the GPU with no loss at all drifts to 6.28e-6 m/s (with the loss
+6.37e-6), so the drift is the GPU solver's own fp32 lake-at-rest error on this bumpy bed, and the 1e-6 rule was set
+below it. The rule was fixed before the run and stays a fail.
+
+## Outcome
+
+The flood thread ruled (5 Dec, its commit ccf1cf2) that A+bridge does not run in RT-3, since Revision 3 required a full
+pass. The term stays in the code, off by default. Any later bridge configuration needs the deck case (K 0.42) taken
+back to research and sandbox, and a new registration on fresh sites.
