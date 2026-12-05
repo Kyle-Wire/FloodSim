@@ -1,19 +1,23 @@
 {
- "run": "2026-12-04_053346",
+ "run": "2026-12-05_005704",
  "project": "RT-2 01608000 A",
  "revision": 4,
  "site": "01608000",
  "config": "A",
- "setup": "invalid: no water at the gauge at the top step",
+ "setup": "ok",
  "reference": {
   "scatterM": 0.068,
   "stable": true,
-  "modelBedLowM": null,
-  "measuredUnderBed": null
+  "modelBedLowM": 263.516,
+  "measuredUnderBed": {
+   "all": 78,
+   "high": 0,
+   "mid": 1
+  }
  },
  "q2": 141.867,
  "qMean": 6.594,
- "gaugeCellsWithin50m": 0,
+ "gaugeCellsWithin50m": 197,
  "rows": {
   "high": {
    "verdict": "Insufficient",
@@ -33,7 +37,10 @@
   "model": null,
   "measured": 0.428,
   "h0": {
-   "model": null,
+   "model": {
+    "q": 89.481,
+    "z": 265.198
+   },
    "measured": {
     "q": 0.334,
     "z": 263.039
@@ -44,52 +51,52 @@
  "levels": [
   {
    "q": 135.921,
-   "z": null,
+   "z": 265.413,
    "spread": [
-    null,
-    null
+    265.035,
+    265.434
    ],
-   "wetCells": 0,
-   "samples": 7,
-   "driftMm": null,
-   "qGauge": 126.183,
-   "qOutlet": 126.182,
+   "wetCells": 195,
+   "samples": 6,
+   "driftMm": 0,
+   "qGauge": 127.857,
+   "qOutlet": 127.854,
    "steady": false,
-   "steadyLevel": false,
+   "steadyLevel": true,
    "steadyFlow": false,
    "rising": true
   },
   {
    "q": 110.283,
-   "z": null,
+   "z": 265.284,
    "spread": [
-    null,
-    null
+    264.832,
+    265.289
    ],
-   "wetCells": 0,
+   "wetCells": 180,
    "samples": 8,
-   "driftMm": null,
-   "qGauge": 105.359,
-   "qOutlet": 105.39,
+   "driftMm": 0,
+   "qGauge": 106.07,
+   "qOutlet": 106.104,
    "steady": false,
-   "steadyLevel": false,
+   "steadyLevel": true,
    "steadyFlow": false,
    "rising": true
   },
   {
    "q": 89.481,
-   "z": null,
+   "z": 265.198,
    "spread": [
-    null,
-    null
+    264.618,
+    265.201
    ],
-   "wetCells": 0,
+   "wetCells": 161,
    "samples": 8,
-   "driftMm": null,
-   "qGauge": 87.392,
-   "qOutlet": 87.445,
+   "driftMm": 0,
+   "qGauge": 87.599,
+   "qOutlet": 87.655,
    "steady": false,
-   "steadyLevel": false,
+   "steadyLevel": true,
    "steadyFlow": false,
    "rising": true
   }
