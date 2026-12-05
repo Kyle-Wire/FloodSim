@@ -1,10 +1,10 @@
 {
- "run": "2026-12-03_163553",
+ "run": "2026-12-03_213939",
  "project": "RT-2 10140700 A",
  "revision": 4,
  "site": "10140700",
  "config": "A",
- "setup": "invalid: no water at the gauge at the top step",
+ "setup": "ok",
  "reference": {
   "scatterM": 0.059,
   "stable": true,
@@ -20,8 +20,11 @@
  "gaugeCellsWithin50m": 52,
  "rows": {
   "high": {
-   "verdict": "Insufficient",
-   "why": "0 scorable measurements (3 needed)"
+   "verdict": "Failed",
+   "n": 6,
+   "biasM": 0.567,
+   "rmseM": 0.572,
+   "interpM": 0
   },
   "mid": {
    "verdict": "Insufficient",
@@ -37,64 +40,67 @@
   "model": null,
   "measured": 0.517,
   "h0": {
-   "model": null,
+   "model": {
+    "q": 14.3,
+    "z": 1305.981
+   },
    "measured": {
     "q": 0.317,
     "z": 1304.251
    }
   }
  },
- "steady": "3 of 3 steps not steady",
+ "steady": "1 of 3 steps not steady",
  "levels": [
   {
    "q": 45.873,
-   "z": null,
+   "z": 1306.6905,
    "spread": [
-    null,
-    null
+    1306.587,
+    1306.813
    ],
-   "wetCells": 0,
-   "samples": 7,
-   "driftMm": null,
-   "qGauge": 0,
-   "qOutlet": 0,
+   "wetCells": 52,
+   "samples": 8,
+   "driftMm": 0,
+   "qGauge": 43.736,
+   "qOutlet": 42.118,
    "steady": false,
-   "steadyLevel": false,
+   "steadyLevel": true,
    "steadyFlow": false,
    "rising": true
   },
   {
    "q": 25.612,
-   "z": null,
+   "z": 1306.3049999999998,
    "spread": [
-    null,
-    null
+    1306.233,
+    1306.402
    ],
-   "wetCells": 0,
-   "samples": 9,
-   "driftMm": null,
-   "qGauge": 0,
-   "qOutlet": 0,
-   "steady": false,
-   "steadyLevel": false,
-   "steadyFlow": false,
+   "wetCells": 52,
+   "samples": 7,
+   "driftMm": 0,
+   "qGauge": 25.692,
+   "qOutlet": 25.939,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
    "rising": true
   },
   {
    "q": 14.3,
-   "z": null,
+   "z": 1305.981,
    "spread": [
-    null,
-    null
+    1305.933,
+    1306.053
    ],
-   "wetCells": 0,
-   "samples": 9,
-   "driftMm": null,
-   "qGauge": 0,
-   "qOutlet": 0,
-   "steady": false,
-   "steadyLevel": false,
-   "steadyFlow": false,
+   "wetCells": 52,
+   "samples": 8,
+   "driftMm": 0,
+   "qGauge": 14.316,
+   "qOutlet": 14.417,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
    "rising": true
   }
  ],
@@ -1664,78 +1670,72 @@
    "q": 14.3,
    "rated": "Good",
    "obs": 1305.364,
-   "model": null,
-   "e": null,
+   "model": 1305.981,
+   "e": 0.617,
    "U": 0.045,
-   "eNet": null,
-   "interpM": null,
-   "band": "high",
-   "why": "a bracketing step did not reach steady"
+   "eNet": 0.572,
+   "interpM": 0,
+   "band": "high"
   },
   {
    "time": "2023-05-30T19:41:51+00:00",
    "q": 16.282,
    "rated": "Fair",
    "obs": 1305.333,
-   "model": null,
-   "e": null,
+   "model": 1306.053,
+   "e": 0.72,
    "U": 0.06,
-   "eNet": null,
-   "interpM": null,
-   "band": "high",
-   "why": "a bracketing step did not reach steady"
+   "eNet": 0.66,
+   "interpM": 0,
+   "band": "high"
   },
   {
    "time": "2024-03-27T19:35:00+00:00",
    "q": 17.528,
    "rated": "Fair",
    "obs": 1305.428,
-   "model": null,
-   "e": null,
+   "model": 1306.094,
+   "e": 0.666,
    "U": 0.062,
-   "eNet": null,
-   "interpM": null,
-   "band": "high",
-   "why": "a bracketing step did not reach steady"
+   "eNet": 0.604,
+   "interpM": 0,
+   "band": "high"
   },
   {
    "time": "2019-05-28T18:17:50+00:00",
    "q": 17.556,
    "rated": "Fair",
    "obs": 1305.404,
-   "model": null,
-   "e": null,
+   "model": 1306.095,
+   "e": 0.692,
    "U": 0.062,
-   "eNet": null,
-   "interpM": null,
-   "band": "high",
-   "why": "a bracketing step did not reach steady"
+   "eNet": 0.629,
+   "interpM": 0,
+   "band": "high"
   },
   {
    "time": "2016-04-22T17:12:05+00:00",
    "q": 17.84,
    "rated": "Good",
    "obs": 1305.55,
-   "model": null,
-   "e": null,
+   "model": 1306.104,
+   "e": 0.554,
    "U": 0.049,
-   "eNet": null,
-   "interpM": null,
-   "band": "high",
-   "why": "a bracketing step did not reach steady"
+   "eNet": 0.505,
+   "interpM": 0,
+   "band": "high"
   },
   {
    "time": "2016-04-25T17:23:43+00:00",
    "q": 23.984,
    "rated": "Good",
    "obs": 1305.8,
-   "model": null,
-   "e": null,
+   "model": 1306.268,
+   "e": 0.469,
    "U": 0.038,
-   "eNet": null,
-   "interpM": null,
-   "band": "high",
-   "why": "a bracketing step did not reach steady"
+   "eNet": 0.431,
+   "interpM": 0,
+   "band": "high"
   },
   {
    "time": "2023-03-29T17:29:33+00:00",

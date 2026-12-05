@@ -109,7 +109,11 @@ export async function planSite(site) {
   const sMin = line.pts[0].s, sMax = line.pts.at(-1).s;
   // lidar at 3 m over the line's box, padded for the floodplain
   const pad = 1600, xs = line.pts.map(q => q.x), ys = line.pts.map(q => q.y), dx = 3;
-  const sUp = -(site.up + shift), demBox = { x0: Math.min(...xs) - pad, y0: Math.min(...ys) - pad, x1: Math.max(...xs) + pad, y1: Math.max(...ys) + pad };
+  // Revision 6: where the NLDI stem stops short of the planned inflow cut, the cut moves to 50 m below the stem's upper
+  // end (at() clamps to the end, so the cut landed on the gauge at 04125460); under 150 m above the gauge is invalid
+  const avail = -line.pts[0].s, upUsed = Math.min(site.up + shift, avail - 50);
+  if (upUsed < 150) throw new Error(`the main stem reaches only ${Math.round(avail)} m above the gauge (inflow cut needs at least 150 m + 50 m)`);
+  const sUp = -upUsed, demBox = { x0: Math.min(...xs) - pad, y0: Math.min(...ys) - pad, x1: Math.max(...xs) + pad, y1: Math.max(...ys) + pad };
   // only the part of the line that can be in the domain (to 16 km down)
   const keep = line.pts.filter(q => q.s >= sUp - 200 && q.s <= 16000);
   Object.assign(demBox, { x0: Math.min(...keep.map(q => q.x)) - pad, y0: Math.min(...keep.map(q => q.y)) - pad, x1: Math.max(...keep.map(q => q.x)) + pad, y1: Math.max(...keep.map(q => q.y)) + pad });
@@ -221,20 +225,47 @@ export async function planSite(site) {
   const hold = Math.max(60, Math.ceil((3 * (Ldn - sUp) / 1.0) / 60 / 5) * 5);
   const gaugeXY = toUTM(gauge[0], gauge[1], zone), zg = prof.reduce((a, b) => (Math.abs(b[0]) < Math.abs(a[0]) ? b : a))[1];
   // section lines for the books: at the gauge and 200 m above the downstream edge, across the whole corridor
-  const section = (s) => { const h = sm.reduce((a, b) => (Math.abs(b.s - s) < Math.abs(a.s - s) ? b : a)); return [ll(clip([h.c.x - h.c.uy * (h.l - 5), h.c.y + h.c.ux * (h.l - 5)])), ll(clip([h.c.x + h.c.uy * (h.r - 5), h.c.y - h.c.ux * (h.r - 5)]))]; };
+  // Revision 5: each section walks out from its own channel point along the section's normal, 3 m at a time, and stops
+  // before it leaves the ring or the box, or comes within 25 m of the main stem anywhere more than 150 m along the river
+  // from it (another meander). Before, the ends were clamped to the box one coordinate at a time, which tilted the line
+  // (04125460: the gauge section crossed the stem 689 m below the gauge, and the outlet section crossed it twice).
+  const inRing = (x, y) => { let c = false; for (let i = 0, j = ringXY.length - 1; i < ringXY.length; j = i++) { const [xi, yi] = ringXY[i], [xj, yj] = ringXY[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const inBox = (x, y) => x > bx.x0 + 3 && x < bx.x1 - 3 && y > bx.y0 + 3 && y < bx.y1 - 3;
+  const stem = []; for (let s1 = sUp - 200; s1 <= Ldn + 200; s1 += 10) { const [x, y] = pos(line, s1); stem.push({ x, y, s: s1 }); }   // every 10 m
+  const otherStem = (x, y, s0) => stem.some(q => Math.abs(q.s - s0) > 150 && (q.x - x) ** 2 + (q.y - y) ** 2 < 625);
+  const section = (s) => {
+    const h = sm.reduce((a, b) => (Math.abs(b.s - s) < Math.abs(a.s - s) ? b : a)), c = at(line, s), ends = [];
+    for (const [sign, max] of [[-1, h.l], [1, h.r]]) { let o = 0;
+      for (let d = 3; d <= max - 5; d += 3) { const x = c.x + sign * c.uy * d, y = c.y - sign * c.ux * d; if (!inRing(x, y) || !inBox(x, y) || otherStem(x, y, s)) break; o = d; }
+      ends.push([c.x + sign * c.uy * o, c.y - sign * c.ux * o]); }
+    return ends.map(ll);
+  };
+  // the check (--plan): each section crosses the main stem once, the gauge section within 30 m of the gauge
+  const crossings = (sec, s0) => { const [a, b] = sec.map(q => toUTM(q[0], q[1], zone)), out = [];
+    const o = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+    for (let i = 1; i < stem.length; i++) { const p = [stem[i - 1].x, stem[i - 1].y], q = [stem[i].x, stem[i].y]; if (o(a, b, p) * o(a, b, q) <= 0 && o(p, q, a) * o(p, q, b) < 0) out.push(Math.round((stem[i - 1].s + stem[i].s) / 2 - s0)); }
+    return out; };
   return {
     site, name: p.monitoring_location_name, gauge, zone, datum, datumAcyM: (p.altitude_accuracy ?? 0) * FT, areaKm2, bankfull: bf, slope: S, backwaterM: Lbw,
-    upM: site.up + shift, downM: Ldn, entrySide, crossBack, ringCross, ringCorners: ringXY.length, box: [w, s0, e, n], ring, boxCells: cells, corridorM2: ringArea, maxHalfWidthM: Math.max(...sm.map(h => Math.max(h.l, h.r))),
+    upM: upUsed, upPlannedM: site.up + shift, stemAboveGaugeM: Math.round(avail), downM: Ldn, entrySide, crossBack, ringCross, ringCorners: ringXY.length, box: [w, s0, e, n], ring, boxCells: cells, corridorM2: ringArea, maxHalfWidthM: Math.max(...sm.map(h => Math.max(h.l, h.r))),
     measurements: ms, q2Cfs: cand.q2, qMean, qMeanDays: days, hTop, lidarAtGauge: zg, gaugeOffLineM: line.gaugeOffM, steps: levels.map(q => [+q.toFixed(3), hold]).reverse(), fill: { q: +qHi.toFixed(3), hours: +(2 * hold / 60).toFixed(2) }, holdMin: hold, totalH: hold * nLv / 60 + 2 * hold / 60,
-    sections: { gauge: section(0), outlet: section(Ldn - 200) }, edgeLow, widened, lidarNearGauge: (() => { let lo = Infinity; for (let a = -60; a <= 60; a += 3) for (let b = -60; b <= 60; b += 3) if (a * a + b * b <= 3600) { const v = zAt(gaugeXY[0] + a, gaugeXY[1] + b); if (v < lo) lo = v; } return lo; })(), ghRange: [Math.min(...ms.map(m => m.gh)) + datum, hTop], comid: line.comid, probe: (() => { const c = at(line, 0); return { c, H: hTop + 1.5, vals: [0, 30, 60, 120, 240, 480, 960].map(o => [o, zAt(c.x - c.uy * o, c.y + c.ux * o), zAt(c.x + c.uy * o, c.y - c.ux * o)]) }; })(), grid: { x0: grid.x0, y1: grid.y1, nx: grid.nx, ny: grid.ny }, widths: sm.map(h => [h.s, h.l, h.r]), crossAt: crossPts.map(q => Math.round(q.s)), inflowAt: ll([u.x, u.y]), gaugeXY,
+    sections: { gauge: section(0), outlet: section(Ldn - 200) }, sectionCheck: { gauge: crossings(section(0), 0), outlet: crossings(section(Ldn - 200), Ldn - 200) }, edgeLow, widened, lidarNearGauge: (() => { let lo = Infinity; for (let a = -60; a <= 60; a += 3) for (let b = -60; b <= 60; b += 3) if (a * a + b * b <= 3600) { const v = zAt(gaugeXY[0] + a, gaugeXY[1] + b); if (v < lo) lo = v; } return lo; })(), ghRange: [Math.min(...ms.map(m => m.gh)) + datum, hTop], comid: line.comid, probe: (() => { const c = at(line, 0); return { c, H: hTop + 1.5, vals: [0, 30, 60, 120, 240, 480, 960].map(o => [o, zAt(c.x - c.uy * o, c.y + c.ux * o), zAt(c.x + c.uy * o, c.y - c.ux * o)]) }; })(), grid: { x0: grid.x0, y1: grid.y1, nx: grid.nx, ny: grid.ny }, widths: sm.map(h => [h.s, h.l, h.r]), crossAt: crossPts.map(q => Math.round(q.s)), inflowAt: ll([u.x, u.y]), gaugeXY,
   };
+}
+
+/** Revision 5: a section that does not cross the main stem exactly once (the gauge section within 30 m of the gauge). */
+export function sectionFault(pl) {
+  const g = pl.sectionCheck?.gauge ?? [], o = pl.sectionCheck?.outlet ?? [];
+  if (g.length !== 1 || Math.abs(g[0]) > 30) return `gauge section crosses the main stem at [${g.join(', ')}] m from the gauge (once, within 30 m, needed)`;
+  if (o.length !== 1) return `outlet section crosses the main stem ${o.length} times (once needed)`;
+  return null;
 }
 
 /** The FloodSim project for a site and configuration (A: lidar; B: + estimated bathymetry). */
 export function projectFor(pl, config) {
   const tag = [opt('extend') ? `ext${opt('extend')}` : '', opt('shift') ? `shift${opt('shift')}` : ''].filter(Boolean).join(' ');
   const name = `RT-2 ${pl.site.id} ${config}${tag ? ' ' + tag : ''}`;
-  const steadyTest = { steps: pl.steps, fill: pl.fill, ramp: 10, inflow: pl.inflowAt, gauge: { site: pl.site.id, name: pl.name, lon: pl.gauge[0], lat: pl.gauge[1] } };
+  const steadyTest = { steps: pl.steps, fill: pl.fill, settle: { startLevel: false, change: 0.01, capHours: +(pl.totalH + 12).toFixed(2) }, ramp: 10, inflow: pl.inflowAt, gauge: { site: pl.site.id, name: pl.name, lon: pl.gauge[0], lat: pl.gauge[1] } };
   const inputs = {
     dxSel: '2', bathySel: config === 'B' ? pl.site.curve : 'off', steadyTest: JSON.stringify(steadyTest),
     tail: '0', startWater: 'lidar', infilModel: 'const', roof: '0', bankOn: false, sedOn: false, debrisOn: false, csoOn: false,
@@ -257,6 +288,7 @@ async function main() {
     if (pl.boxCells > 20e6) console.log(`${site.id} INVALID SETUP: ${(pl.boxCells / 1e6).toFixed(1)} M cells at 1 m (limit 20 M)`);
     if (pl.crossBack) console.log(`${site.id} INVALID SETUP: the main stem crosses back over the inflow cut`);
     if (pl.ringCross) console.log(`${site.id} INVALID SETUP: the domain ring crosses itself ${pl.ringCross} times`);
+    const secBad = sectionFault(pl); if (secBad) console.log(`${site.id} INVALID SETUP: ${secBad}`);
     const f = (v, d = 0) => v.toFixed(d);
     console.log(`${site.id} ${pl.name}\n  ${pl.measurements.length} measurements, Q ${f(pl.steps.at(-1)[0], 2)}–${f(pl.steps[0][0], 1)} m³/s (filled ${pl.fill.hours} h at the top, then stepped down); slope ${pl.slope.toExponential(2)}; bankfull D ${f(pl.bankfull.D, 2)} m (${site.curve}); 5D/S ${f(pl.backwaterM)} m` +
       `\n  domain ${pl.upM} m up, ${f(pl.downM)} m down; entry from the ${pl.entrySide}${pl.crossBack ? ` (WARNING: the line crosses back over the cut at ${pl.crossBack} points)` : ''}; box ${f(pl.boxCells / 1e6, 1)} M cells at 1 m, ring ${pl.ringCorners} corners, ${pl.ringCross} self-crossings, corridor ${f(pl.corridorM2 / 1e6, 2)} km², widest half ${f(pl.maxHalfWidthM)} m` +
@@ -272,6 +304,6 @@ async function main() {
       console.log(`  wrote "${name}"`);
     }
   }
-  if (argv.includes('--plan')) fs.writeFileSync(path.join(here, 'plan.json'), JSON.stringify(plans.map(p => (p.invalid ? p : { site: p.site, name: p.name, boxCells: p.boxCells, upM: p.upM, downM: p.downM, slope: p.slope, steps: p.steps, totalH: p.totalH, measurements: p.measurements.length, crossBack: p.crossBack, ringCross: p.ringCross, invalid: p.boxCells > 20e6 ? 'over 20 M cells' : p.crossBack ? 'crosses back' : p.ringCross ? 'ring crosses itself' : null })), null, 1));
+  if (argv.includes('--plan')) fs.writeFileSync(path.join(here, 'plan.json'), JSON.stringify(plans.map(p => (p.invalid ? p : { site: p.site, name: p.name, boxCells: p.boxCells, upM: p.upM, downM: p.downM, slope: p.slope, steps: p.steps, totalH: p.totalH, measurements: p.measurements.length, crossBack: p.crossBack, ringCross: p.ringCross, sectionCheck: p.sectionCheck, invalid: p.boxCells > 20e6 ? 'over 20 M cells' : p.crossBack ? 'crosses back' : p.ringCross ? 'ring crosses itself' : sectionFault(p) })), null, 1));
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

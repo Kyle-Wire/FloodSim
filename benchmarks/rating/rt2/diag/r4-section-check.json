@@ -1,0 +1,652 @@
+[
+ {
+  "site": "10140700",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    -10
+   ],
+   "lengthM": 1930
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    2699
+   ],
+   "lengthM": 2308
+  }
+ },
+ {
+  "site": "04125460",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    689
+   ],
+   "lengthM": 2797
+  },
+  "outlet section": {
+   "crossings": 2,
+   "atS": [
+    2433,
+    2946
+   ],
+   "lengthM": 766
+  }
+ },
+ {
+  "site": "06836500",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    567
+   ],
+   "lengthM": 2143
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    4350
+   ],
+   "lengthM": 1708
+  }
+ },
+ {
+  "site": "13047600",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 136
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    1800
+   ],
+   "lengthM": 160
+  }
+ },
+ {
+  "site": "0242354750",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 454
+  },
+  "outlet section": {
+   "crossings": 3,
+   "atS": [
+    2305,
+    2333,
+    2393
+   ],
+   "lengthM": 2038
+  }
+ },
+ {
+  "site": "06402430",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    17
+   ],
+   "lengthM": 126
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    1820
+   ],
+   "lengthM": 126
+  }
+ },
+ {
+  "site": "09143000",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    -18
+   ],
+   "lengthM": 182
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    1776
+   ],
+   "lengthM": 110
+  }
+ },
+ {
+  "site": "03307000",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    3
+   ],
+   "lengthM": 370
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    6200
+   ],
+   "lengthM": 172
+  }
+ },
+ {
+  "site": "05454000",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 520
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    3000
+   ],
+   "lengthM": 2296
+  }
+ },
+ {
+  "site": "01581920",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    8
+   ],
+   "lengthM": 142
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    2458
+   ],
+   "lengthM": 574
+  }
+ },
+ {
+  "site": "01115276",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 1672
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    1786
+   ],
+   "lengthM": 1720
+  }
+ },
+ {
+  "site": "01608000",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 208
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    2500
+   ],
+   "lengthM": 2002
+  }
+ },
+ {
+  "site": "05063398",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    18
+   ],
+   "lengthM": 148
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    2520
+   ],
+   "lengthM": 1618
+  }
+ },
+ {
+  "site": "03500000",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 190
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    6650
+   ],
+   "lengthM": 238
+  }
+ },
+ {
+  "site": "03202750",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 352
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    1801
+   ],
+   "lengthM": 144
+  }
+ },
+ {
+  "site": "06342260",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    70
+   ],
+   "lengthM": 563
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    2100
+   ],
+   "lengthM": 148
+  }
+ },
+ {
+  "site": "010965852",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 286
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    1800
+   ],
+   "lengthM": 304
+  }
+ },
+ {
+  "site": "01672500",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 292
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    6350
+   ],
+   "lengthM": 130
+  }
+ },
+ {
+  "site": "01452000",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    -17
+   ],
+   "lengthM": 172
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    2684
+   ],
+   "lengthM": 172
+  }
+ },
+ {
+  "site": "11372000",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    4
+   ],
+   "lengthM": 154
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    1804
+   ],
+   "lengthM": 110
+  }
+ },
+ {
+  "site": "04276842",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 126
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    1800
+   ],
+   "lengthM": 268
+  }
+ },
+ {
+  "site": "10265150",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    3
+   ],
+   "lengthM": 190
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    1800
+   ],
+   "lengthM": 664
+  }
+ },
+ {
+  "site": "06923250",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 1000
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    8800
+   ],
+   "lengthM": 502
+  }
+ },
+ {
+  "site": "03565500",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 184
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    3850
+   ],
+   "lengthM": 814
+  }
+ },
+ {
+  "site": "03431060",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 184
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    3700
+   ],
+   "lengthM": 706
+  }
+ },
+ {
+  "site": "13147900",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 352
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    1788
+   ],
+   "lengthM": 346
+  }
+ },
+ {
+  "site": "05382325",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    16
+   ],
+   "lengthM": 568
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    5881
+   ],
+   "lengthM": 808
+  }
+ },
+ {
+  "site": "06622700",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    1
+   ],
+   "lengthM": 110
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    1801
+   ],
+   "lengthM": 110
+  }
+ },
+ {
+  "site": "07326000",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 120
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    5399
+   ],
+   "lengthM": 156
+  }
+ },
+ {
+  "site": "09258050",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    -7
+   ],
+   "lengthM": 388
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    2100
+   ],
+   "lengthM": 244
+  }
+ },
+ {
+  "site": "14046890",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    12
+   ],
+   "lengthM": 310
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    1800
+   ],
+   "lengthM": 2854
+  }
+ },
+ {
+  "site": "08053500",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 1900
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    4950
+   ],
+   "lengthM": 430
+  }
+ },
+ {
+  "site": "01632900",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 286
+  },
+  "outlet section": {
+   "crossings": 2,
+   "atS": [
+    3272,
+    4449
+   ],
+   "lengthM": 2254
+  }
+ },
+ {
+  "site": "01445500",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 340
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    1800
+   ],
+   "lengthM": 400
+  }
+ },
+ {
+  "site": "08386505",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    -2
+   ],
+   "lengthM": 110
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    1785
+   ],
+   "lengthM": 110
+  }
+ },
+ {
+  "site": "01197500",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 484
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    4700
+   ],
+   "lengthM": 208
+  }
+ },
+ {
+  "site": "08266820",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    0
+   ],
+   "lengthM": 184
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    1800
+   ],
+   "lengthM": 110
+  }
+ },
+ {
+  "site": "01123000",
+  "gauge section": {
+   "crossings": 1,
+   "atS": [
+    13
+   ],
+   "lengthM": 137
+  },
+  "outlet section": {
+   "crossings": 1,
+   "atS": [
+    1802
+   ],
+   "lengthM": 208
+  }
+ }
+]

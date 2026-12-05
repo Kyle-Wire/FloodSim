@@ -2,7 +2,7 @@
 // connected low ground only, each water body takes the nearest gauge, gauge datums need to be surveyed, and NGVD29
 // readings shift to NAVD88.
 // Usage: node tests/run-waterlevel-tests.mjs  (--live: reads the Patapsco at Hollofield gauge and the lidar at it through the local server)
-import { startDepths, components, gaugeSurface, waterNear, nearestCells, surfaceAtGauge, gaugeWater, waterBase, tidalEdgeCells } from '../src/waterlevels.js';
+import { startDepths, components, gaugeSurface, waterNear, steadyGaugeCells, nearestCells, surfaceAtGauge, gaugeWater, waterBase, tidalEdgeCells } from '../src/waterlevels.js';
 
 let fails = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  ' + detail : ''}`); if (!ok) fails++; };
@@ -119,6 +119,22 @@ if (process.argv.includes('--live')) {
   const g2 = tidalEdgeCells(c, m2, water, 2.0);
   check('tide edge: a closed (masked) edge cell is left out', g2.length === 7 && !g2.includes((ny - 1) * nx + 10));
   check('tide edge: the pool takes the tide once the tide stands above it', tidalEdgeCells(c, mask, water, 3.5).filter(k => k < nx).length === 4);
+}
+
+{ // steady-test gauge cells: the mapped river's cells near the gauge; where the mapped line is out of reach, every model
+  // cell within the 50 m read radius (RT-2 Revision 9, 01608000)
+  const nx = 40, ny = 40, N = nx * ny, water = new Uint8Array(N), mask = new Uint8Array(N).fill(1);
+  for (let i = 0; i < nx; i++) water[2 * nx + i] = 1; // the mapped line on row 2
+  const c = { nx, ny, mask }, kNear = 5 * nx + 20, kFar = 30 * nx + 20;
+  const a = steadyGaugeCells(c, water, kNear, 6, 4), b = steadyGaugeCells(c, water, kFar, 6, 4);
+  check('steady gauge cells: the mapped river where it is within reach', a.length > 0 && a.every(q => water[q]));
+  check('steady gauge cells: every model cell within the read radius where it is not', b.length > 0 && b.every(q => !water[q] && Math.hypot(q % nx - 20, ((q / nx) | 0) - 30) <= 4) && b.includes(kFar));
+  const inside = new Uint8Array(N).fill(1); for (let i = 0; i < 20; i++) inside[30 * nx + i] = 0;
+  check('steady gauge cells: cells outside the domain are left out', !steadyGaugeCells({ ...c, inside }, water, kFar, 6, 4).some(q => !inside[q]));
+  // a gauge on a terrace: ground 5 m within 3 cells of it, a channel at 0 m 6-8 cells east; keeping 10 cells keeps the channel
+  const z = new Float64Array(N).fill(5); for (let j = 0; j < ny; j++) for (const i of [26, 27, 28]) z[j * nx + i] = 0;
+  const t = steadyGaugeCells({ ...c, z }, water, kFar, 6, 8, 10);
+  check('steady gauge cells: the lowest within the read radius, not the dry bank nearest the gauge', t.length === 10 && t.every(q => z[q] === 0));
 }
 
 console.log(fails ? `\n${fails} FAILED` : '\nall water-level tests passed');

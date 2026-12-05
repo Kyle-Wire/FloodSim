@@ -94,17 +94,21 @@ export async function fetchOSM([w, s, e, n], fetcher) {
   const b = `${s},${w},${n},${e}`;
   const ql = `[out:json][timeout:120];(way["building"](${b});relation["building"]["type"="multipolygon"](${b});` +
     `way["highway"](${b});way["waterway"](${b}););out geom;`;
-  let r, why = [];
+  let els = null, why = [];
   for (const endpoint of OVERPASS) { // public Overpass servers are often busy (429/5xx); fall through the mirrors
+    const host = new URL(endpoint).hostname;
     try {
-      r = await fetcher(endpoint, { method: 'POST', body: 'data=' + encodeURIComponent(ql), contentType: 'application/x-www-form-urlencoded' });
-      if (r.ok) break;
-      why.push(`${new URL(endpoint).hostname} ${r.status}`);
-    } catch (e) { why.push(`${new URL(endpoint).hostname} ${e.message}`); }
-    r = null;
+      const r = await fetcher(endpoint, { method: 'POST', body: 'data=' + encodeURIComponent(ql), contentType: 'application/x-www-form-urlencoded' });
+      if (!r.ok) { why.push(`${host} ${r.status}`); continue; }
+      // a mirror whose database is down answers 200 with an XML error page, or JSON whose remark is a runtime error and
+      // whose elements are missing or cut short (RT-2, 4 Dec 2026: kumi.systems "open64: No such file or directory"):
+      // that is a failure, so try the next server rather than build a project with no streets, buildings or rivers
+      let j; try { j = await r.json(); } catch { why.push(`${host} answered 200 with no JSON`); continue; }
+      if (!Array.isArray(j?.elements) || /runtime error|timed out|out of memory/i.test(j?.remark ?? '')) { why.push(`${host} ${j?.remark ?? 'no elements'}`); continue; }
+      els = j.elements; break;
+    } catch (e) { why.push(`${host} ${e.message}`); }
   }
-  if (!r) throw new Error(`Overpass unavailable (${why.join(', ')})`);
-  const els = (await r.json()).elements;
+  if (!els) throw new Error(`Overpass unavailable (${why.join(', ')})`);
   const buildings = [], roads = [], waterways = [], culverts = [], bridges = [];
   const ring = (g) => g.map(p => [p.lon, p.lat]);
   const on = (v) => v != null && v !== '' && v !== 'no'; // OSM writes tunnel=no / bridge=no explicitly; a present tag is not a yes

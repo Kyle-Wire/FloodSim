@@ -1,0 +1,58 @@
+{
+ "made": "2026-12-05T14:17:55.124Z",
+ "rule": "rt3/REGISTRATION.md item 5; tool fields only",
+ "sites": [
+  {
+   "id": "10140700",
+   "project": "RT-3 10140700 A dry",
+   "run": "2026-12-05_091611",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Ogden River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9644,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0028,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 9,
+      "driftMm": 0
+     }
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0014,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-05T14:17:55.123Z"
+  }
+ ]
+}

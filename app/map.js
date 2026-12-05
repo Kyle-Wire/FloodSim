@@ -55,7 +55,7 @@ import { markBands, mapBands } from '../src/uncertainty.js';
 import { gaugeScore, hydrographScore, matchEvent } from '../src/validate.js';
 import { findGauges, gaugeFlows, annualPeaks, lp3, designHydrograph, recordedHydrograph, riverEntries, entryCells, entryEdge, InflowLinks, CFS, basinAreaKm2, areaRatioScale } from '../src/inflow.js';
 import { STANDARDS, HazardTracker, WET, VCUT } from '../src/hazard.js';
-import { findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, levelGauge } from '../src/waterlevels.js';
+import { findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, steadyGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, levelGauge } from '../src/waterlevels.js';
 import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection, edgeBC, MAP_SIDE } from '../src/outlet.js';
 import * as FEMA from '../src/fema.js';
 import * as WIN from '../src/window.js';
@@ -71,7 +71,7 @@ import * as RAS from '../src/hecras.js'; // HEC-RAS handoff: the 2D package expo
 import { MANNING } from '../src/terrain.js';
 import { layerInputs, transformFor } from '../src/infra.js';
 import { toUTM } from '../src/geo.js';
-import { fillToLevel, settleStat, settleNext, parseSteady, steadyMinutes, steadyFlow } from '../src/steady.js';
+import { fillToLevel, settleStat, settleNext, parseSteady, steadyMinutes, steadyFlow, steadyEntryAt } from '../src/steady.js';
 /** The steady-flow test setup (src/steady.js; RT-1), or null: opt-in, from the hidden #steadyTest input. */
 const steady = () => parseSteady($('steadyTest')?.value);
 import * as SSX from '../src/streamstats.js'; // ungauged inflows
@@ -2072,7 +2072,8 @@ function gaugeWatchAt(r, levels, t0, steadyRun) {
   const water = waterCells(c, F, fine, steadyRun ? null : model.nlcd, lines), gauges = [];
   for (const g of levels) {
     const k = cellAt(fine, c, F, g.lon, g.lat); if (k < 0 || !c.mask[k] || (c.inside && !c.inside[k])) continue;
-    gauges.push({ g, cells: nearestCells(c, waterNear(c, water, k, R), k, 200), series: [], wse: [] });
+    const near = steadyRun ? steadyGaugeCells(c, water, k, R, Math.ceil(50 / (F * fine.dx))) : waterNear(c, water, k, R);
+    gauges.push({ g, cells: nearestCells(c, near, k, 200), series: [], wse: [] });
   }
   return gauges.length ? { t0, gauges, next: 0, steady: steadyRun } : null;
 }
@@ -2200,7 +2201,7 @@ function edgeEntries(c, entries, used) {
   let mask = c.mask;
   const out = entries.map(e => {
     if (e.cells || !e.at) return e;
-    const ed = entryEdge(c, e.at, { used });
+    const ed = entryEdge(c, e.at, { used, wholeSide: !!steady() }); // a steady-flow test closes the whole entry side (RT-2 Revision 10)
     if (!ed?.cells.length) return { ...e, cells: entryCells(c, e.at, { used }) };
     if (mask === c.mask) mask = c.mask.slice();
     for (const k of ed.closed) mask[k] = 0;
@@ -3923,10 +3924,12 @@ async function prepareInflow() {
 /** The steady-flow test's one inflow: the stepped discharge at the river entry nearest its point (else the first). */
 /** The river entry the steady-flow test feeds: the one nearest its inflow point, else the first. */
 function steadyEntry(sd) {
-  if (!inflow.entries.length) return null;
-  if (!Array.isArray(sd.inflow)) return inflow.entries[0];
+  if (!Array.isArray(sd.inflow)) return inflow.entries[0] ?? null;
   const f = model.fine, [x, y] = toUTM(sd.inflow[0], sd.inflow[1], f.zone), fi = (x - f.x0) / f.dx, fj = (f.y1 - y) / f.dx;
-  return inflow.entries.reduce((a, b) => (Math.hypot(b.at[0] - fi, b.at[1] - fj) < Math.hypot(a.at[0] - fi, a.at[1] - fj) ? b : a));
+  // RT-3: a mapped entry within 100 m of the test's own inflow point (on the NLDI main stem), else that point itself
+  const en = steadyEntryAt(inflow.entries, [fi, fj], 100 / f.dx);
+  if (en?.fromStem) log(`Steady-flow test: no mapped river enters within 100 m of the test's inflow point; the flow goes in on the NLDI main stem there`, 'warn');
+  return en;
 }
 function steadyInflow(sd) {
   const en = steadyEntry(sd); if (!en) throw new Error('steady-flow test: no river enters the area');

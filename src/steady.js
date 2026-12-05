@@ -93,3 +93,16 @@ export function settleNext(s, m, extra) {
   if (m.p95 < s.settle.change) return 'settled';
   return extra + 1 > settleBudgetH(s) ? 'cap' : 'more';
 }
+
+/**
+ * The steady-flow test's river entry (RT-3): the mapped river entry nearest the test's own inflow point, if one lies
+ * within maxCells of it; otherwise the inflow point itself. The test's inflow point is on the USGS NLDI main stem at
+ * the domain edge, so a reach OpenStreetMap maps no stream into (RT-2: 13147900, 07326000, 03431060) still gets its
+ * river, and a mapped side stream far from the stem is not taken for it. entries: [{ at: [i, j] (fine cells), name }].
+ */
+export function steadyEntryAt(entries, inflowCell, maxCells) {
+  if (!inflowCell) return entries[0] ?? null;
+  const [fi, fj] = inflowCell, d = (e) => Math.hypot(e.at[0] - fi, e.at[1] - fj);
+  const near = entries.length ? entries.reduce((a, b) => (d(b) < d(a) ? b : a)) : null;
+  return near && d(near) <= maxCells ? near : { at: [fi, fj], name: 'NLDI main stem', fromStem: true };
+}

@@ -1,0 +1,5 @@
+{
+ "site": "03202750",
+ "run": null,
+ "setup": "not run: RT-2 ended at the stop rule (9 sites not scorable) before this site ran"
+}

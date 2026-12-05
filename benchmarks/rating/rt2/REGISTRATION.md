@@ -239,3 +239,194 @@ check found its closed crossings at both sites on canals or side streams, off th
 4. A site whose rebuilt box goes over 20 M cells is invalid as before. No reserve is left.
 
 `SHA256SUMS` is regenerated for this file and `build.mjs`, and `corridor.mjs` is added.
+
+### Revision 5 (4 Dec 2026, about 01:30 UTC; no level read)
+
+*Seen before writing:* the Revision 4 tool runs of sites 1 and 2: setup, steadiness, section and outlet flows, wet
+extent and books (`rt2/diag/r4-*`), and the section-line check over the 38 rebuilt projects. No level has been read.
+Site 1's run 2 levels are not read, and that run is void (below).
+
+*What was wrong.*
+1. **Section lines.** Each section ran across the full corridor, with its ends clamped to the box one coordinate at
+   a time. That tilts and shifts a line. Since Revision 4 the corridor reaches up to 1.4 km a side, so the shift
+   grew. At 04125460 the gauge section crossed the main stem 689 m below the gauge, and the gauge section passed 8 %
+   of the inflow. Over the 38 sites:
+   - the gauge section is off the gauge at 3 sites (689, 567 and 70 m);
+   - the outlet section crosses the stem more than once at 3 sites;
+   - that makes 5 sites in all.
+2. **The fill.** With the wider domain, the reach stores more. At 10140700 the top step was still filling after two
+   holds of fill and one hold of step: the gauge passed 43.8 of 45.9 m³/s and the outlet 42.0. That would score the
+   site Insufficient for a setup reason, not a model one.
+
+*Changed now:*
+1. **Each section walks out from its own point on the main stem,** along the normal, in 3 m steps. It stops before it
+   leaves the ring or the box, or comes within 25 m of the stem more than 150 m along the river from it (another
+   meander). `--plan` checks each section against the stem, densified to 10 m. The gauge section must cross it exactly
+   once, within 30 m of the gauge, and the outlet section exactly once. Anything else is an invalid setup.
+2. **The fill goes on until the reach settles,** using `src/steady.js`'s existing `settle` mode. After the two-hold
+   fill it continues in 1 h chunks until the 95th percentile of the level change over an hour, over cells wet at both
+   ends, is under 0.01 m/h. It stops at the run's planned length plus 12 h. `startLevel` is off, so the start water is
+   unchanged. This criterion uses the model's own level change only, never a measurement. The steps, the holds, the
+   steady rule and the scorer are unchanged.
+3. **All 38 are rebuilt and run again from site 1.** The Revision 4 runs of sites 1 and 2 are void as tool checks and
+   kept as a record.
+
+`SHA256SUMS` is regenerated for this file and `build.mjs`.
+
+### Revision 6 (4 Dec 2026, about 03:00 UTC; no level read)
+
+*Seen before writing:* the Revision 5 tool runs of sites 1 and 2: setup, steadiness, section and outlet flows, the
+settle log and the wet extent (`rt2/diag/r5-*`). No level has been read.
+
+*Found:*
+- **04125460.** The NLDI main stem stops 49 m above the gauge, not the 1,000 m the inflow cut needs. `at()` clamps to
+  the line's end, so the cut landed on the gauge, and only 8 % of the inflow crossed the gauge section.
+- **03202750.** Its stem stops at 760 m. The other 36 stems reach their cut.
+- **10140700.** The site is valid, but its settle did not reach 0.01 m/h within 12 h: the p95 change held at 0.05
+  m/h while the wet area grew from 41 to 53 ha. The top step is unsteady on flow (the gauge passes 43.7 of 45.9
+  m³/s).
+
+*Changed now:*
+1. **Short stems.** Where the stem stops short of the planned cut, the cut moves to 50 m below the stem's upper end.
+   If that leaves less than 150 m above the gauge, the setup is invalid (the same floor as step 6's join rule).
+   04125460 is therefore an invalid setup, with no reserve left, and 03202750 runs with its cut at 710 m.
+2. **The settle and the steady rule are not changed after seeing site 1.** Site 1 is scored or not by the registered
+   rules. Its Revision 5 run counts as job 1.
+3. The queue runs the remaining sites in roster order. The verdict still needs at least 30 scored.
+
+`SHA256SUMS` is regenerated for this file and `build.mjs`.
+
+### Revision 7 (4 Dec 2026, about 04:30 UTC; no level read)
+
+*Seen before writing:* the steadiness and section flows of the two sites that ran under Revision 6, 10140700 and
+06836500, but none of their levels. At both, the lower two steps are steady. The top step's level holds within 1
+mm, but the gauge section passes 2.8 % (06836500) and 4.7 % (10140700) less than the inflow. Some water is still
+going into storage above the gauge: wet area keeps growing in hollows away from the channel, and at 06836500 this
+happened even after the settle reported settled. Under the registered flow rule, which requires the gauge flow to be
+within 1 % of the inflow, every such step is "not steady". If that holds at most sites, the run ends with no verdict
+for a reason unrelated to the model's level.
+
+*Changed now* (`rt2/score.mjs`, a copy of `../score.mjs` with these edits only; `verdict.mjs` reads its output):
+1. **The level is read against the flow its gauge section passes** over the last 10 min of the step, not the inflow.
+   A USGS rating is the same thing: the level against the flow measured at the gauge. Water still filling storage
+   upstream then no longer shifts the flow a level is read at.
+2. **A step is steady on flow** when the gauge section's flow over the last 5 min is within 1 % of the 5 min before,
+   meaning the flow at the gauge has stopped changing. Unchanged: the level rule (1 mm, at least 5 readings), the
+   falling-level rule, and the setup rule (the gauge section passes at least half of the top inflow).
+3. **The top measurement.** Steps start at the highest measured flow, so a measurement between the top step's gauge
+   flow and its inflow is read on the log-Q line through the two highest steps. Nothing above the inflow is read.
+4. **Runs already filed are rescored** with `rt2/score.mjs`, and no run is repeated. The stop rule, no verdict if 9
+   or more sites cannot score, is counted with this scorer.
+
+This was decided from flows only, before any level was compared with a measurement. It changes no threshold.
+`SHA256SUMS` is regenerated for this file and `verdict.mjs`, and `score.mjs` is added.
+
+### Revision 8 (4 Dec 2026, about 09:20 UTC; no level read)
+
+*Seen before writing:* the steadiness fields of the ten sites filed so far, none of their levels. Three steps at
+three sites (03307000 middle step, 01581920 and 05454000 lowest steps) fail the level rule alone, with a range of 1,
+1 and 2 mm over the last 10 min; their flow test passes. Every recorded range is a whole number of millimetres,
+because the app records each wet cell's level rounded to 1 mm (`app/map.js`, `recordGauges`). The rule as written
+above is "every reading in its last 10 min lies **within** 1 mm", but `score.mjs` tests "under 1 mm", which at this
+resolution means "no recorded change at all": one cell's level flipping across a rounding edge fails the step.
+
+*Changed now* (`rt2/score.mjs` only): the level rule is applied as registered, a range of **at most** 1 mm. Nothing
+else changes: 1 mm, the 10 min window, at least 5 readings, the flow rule, the falling-level rule, the setup rule and
+the stop rule. Filed runs are rescored with no run repeated. On the fields above this makes 03307000 and 01581920
+scorable; 05454000 (2 mm) stays not scorable. This is decided on steadiness fields only, after seeing which sites
+they affect, and is disclosed as such; no model level has been compared with a measurement.
+
+`SHA256SUMS` is regenerated for this file and `score.mjs`.
+
+### Revision 9 (4 Dec 2026, about 10:40 UTC; no level read)
+
+*Seen before writing:* 01608000's tool fields and its wet-extent picture (`diag/r8-01608000.png`), none of its levels.
+It ran, settled at 6.17 h, and its gauge section passes 93 to 98 % of each step's inflow, but it is filed as "setup
+invalid: no water at the gauge" because the run recorded no gauge cells. The rule above defines the level as the
+median of the wet cells within 50 m of the gauge. The model has 2,121 wet cells within 50 m, the nearest 3.9 m from
+the gauge, all in the main river's wet body. The app (`app/map.js`, `gaugeWatchAt`) only picks cells on the named
+river's mapped OpenStreetMap line within 60 m, and that line is farther away (the gauge is 75 m off the NLDI stem).
+The recorder, not the river, left the gauge dry.
+
+*Changed now:*
+1. In a steady-flow test, where the mapped line gives no cell within 60 m, the gauge reads every model cell within
+   50 m, nearest first, keeping those over 10 cm deep, as the rule above says (`steadyGaugeCells`,
+   `src/waterlevels.js`; FloodSim README, "Steady-test gauge cells"). Where the mapped line does give cells, nothing
+   changes, so every site already filed with gauge cells is unaffected and is not rerun.
+2. 01608000 is rerun once with this, after the queue, with no other change, like the tool-failed sites. Its first run
+   is kept on file as void. Any later site that records no gauge cells under the old app is treated the same way.
+3. The setup rule ("invalid when the gauge is dry at the top step") is unchanged. It now applies to the water at the
+   gauge, which is what it was written for.
+
+This was decided from tool fields and the wet extent only. It changes no threshold.
+`SHA256SUMS` is regenerated for this file.
+
+#### Revision 9, erratum (4 Dec 2026, about 15:15 UTC; no level read)
+
+*Seen before writing:* 11372000's tool fields and wet extent (`diag/r9-11372000.png`), none of its levels. The
+gauge sits on a terrace 74 m off the stem. The fallback ran, but the app keeps only the 200 cells nearest the gauge
+(`nearestCells(…, 200)` in `gaugeWatchAt`), and those were all dry bank within 17 m. The river's wet cells lie 45 to
+50 m out (80 within 50 m). So Revision 9 as coded did not do what its text says: read the water within 50 m.
+
+*Changed now:* the fallback keeps the 200 **lowest** cells within 50 m, still read nearest first and still only those
+over 10 cm deep. Nothing else changes, and sites whose mapped river gives gauge cells are unaffected. 11372000's run
+is void and joins the end-of-queue retry list for one rerun. Any later site whose fallback records no level is
+treated the same way.
+
+#### Revision 9, operations note: stalled jobs (4 Dec 2026, about 20:15 UTC; no level read; not a rule change)
+
+*Seen before writing:* two jobs hung in the step phase, with no level read:
+- 01672500 hung just after a checkpoint, 14.1 h into its steps.
+- 03565500 hung at the hand-over from fill to steps.
+
+Both showed no log line for 20 minutes, the GPU at 1 to 3 %, and the browser still using some CPU. Each was stopped
+by hand and put on the end-of-queue retry list.
+
+*From now on* (`rt2-runner/autostall.sh`, outside the repository), a job counts as stalled only when all of these
+hold:
+- it is past its first "Fill:" line, which leaves out the CPU-only terrain stage;
+- it has written no log line for 20 minutes;
+- the GPU is under 5 % on 3 readings 1 minute apart.
+
+A stalled job is handled in four steps:
+1. Its job log, the console messages Edge still holds, the app's log panel and the GPU state are saved to
+   `results/stalls/<site>-<UTC time>.txt`.
+2. Its runner and browser are stopped.
+3. The site goes on the retry list for one rerun with no other change.
+4. "STALL <site>" is written to the run's card log.
+
+A site that stalls again on its one retry is filed as a tool failure (`results/<site>.stall.json`). It is not
+scorable and counts toward the stop line of 9.
+
+This sets how the queue is operated. It changes no threshold, no setup rule and no scoring rule.
+
+### Revision 10 (5 Dec 2026, about 00:55 UTC; no level read)
+
+*Seen before writing:* tool fields, the books and the wet extent of 03500000 and 08053500 (both invalid setups,
+gauge section 42 % and 20 % of the top inflow; `diag/r9-03500000.png`, `diag/r9-08053500.png`), the top-step
+gauge share of every filed site, and the edge split of the two scorable sites with the lowest share (0242354750,
+0.505; 03202750, 0.774). No level has been compared with a measurement. At all four, the water lost before the gauge
+leaves by the grid edge the river enters by, beside the inflow: the app closes that edge only across the channel
+(`entryEdge`, 10 m past the banks), and a river held at a high flow spreads along the edge past that span and pours
+out of the open edge (03500000 52 %, 08053500 79 %, 0242354750 47 %, 03202750 18 % of the inflow). This is the
+domain's boundary, not the river: upstream of the cut is more river, not a sink.
+
+*Changed now:*
+1. In a steady-flow test the whole side the river enters by is closed (`entryEdge(…, { wholeSide: true })`,
+   FloodSim README, "Steady-test entry side"). The inflow cells are unchanged.
+2. **Which filed runs are redone.** Closing an edge cell water never reached changes nothing, so a filed run is
+   redone only if its top-step run has any cell over 5 cm deep on the entry-side grid edge outside the channel span
+   the old app closed. Every other filed run stands. Redone sites rerun once, after the queue and the retries, under
+   the same rules; their first runs are kept as void.
+3. Sites not yet run, and the retries, run with the change.
+4. Nothing else changes: thresholds, steps, the scorer and the stop rule. A site that is invalid after the change
+   stays invalid.
+
+This was decided from tool fields, books and wet extents only, after seeing which sites they affect, and is
+disclosed as such. `SHA256SUMS` is regenerated for this file.
+
+*Disclosure (5 Dec 2026, added about 07:15 UTC).* On 5 Dec at about 07:11 UTC, while the tool fields of 11372000's
+retry (run 2026-12-05_021035) were being read, its level fields were printed to a tool console: the step levels `z`
+and `spread`, and the `measurements`, `reference` and `shape` fields. They were not compared with measurements and
+were not reported anywhere. 11372000 is not scorable for another reason: at its lowest step no gauge cell is over
+10 cm deep, so that step has no level. From then on, only named tool fields are printed.

@@ -30,6 +30,14 @@
   "measurements": 133,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    5
+   ],
+   "outlet": [
+    3
+   ]
+  },
   "invalid": null
  },
  {
@@ -40,30 +48,7 @@
    "curve": "USA",
    "role": "site"
   },
-  "name": "PINE RIVER AT HIGH SCHOOL BRIDGE NR HOXEYVILLE, MI",
-  "boxCells": 8211326.549866198,
-  "upM": 1000,
-  "downM": 3097.010285906572,
-  "slope": 0.0019145798323247202,
-  "steps": [
-   [
-    65.412,
-    205
-   ],
-   [
-    32.521,
-    205
-   ],
-   [
-    16.169,
-    205
-   ]
-  ],
-  "totalH": 17.083333333333332,
-  "measurements": 113,
-  "crossBack": 0,
-  "ringCross": 0,
-  "invalid": null
+  "invalid": "the main stem reaches only 49 m above the gauge (inflow cut needs at least 150 m + 50 m)"
  },
  {
   "site": {
@@ -96,6 +81,14 @@
   "measurements": 121,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    -5
+   ],
+   "outlet": [
+    -2
+   ]
+  },
   "invalid": null
  },
  {
@@ -129,6 +122,14 @@
   "measurements": 115,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    5
+   ],
+   "outlet": [
+    -5
+   ]
+  },
   "invalid": null
  },
  {
@@ -162,6 +163,14 @@
   "measurements": 108,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    -5
+   ],
+   "outlet": [
+    0
+   ]
+  },
   "invalid": null
  },
  {
@@ -195,6 +204,14 @@
   "measurements": 73,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    2
+   ],
+   "outlet": [
+    2
+   ]
+  },
   "invalid": null
  },
  {
@@ -228,6 +245,14 @@
   "measurements": 83,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    4
+   ],
+   "outlet": [
+    4
+   ]
+  },
   "invalid": null
  },
  {
@@ -261,6 +286,14 @@
   "measurements": 82,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    -5
+   ],
+   "outlet": [
+    1
+   ]
+  },
   "invalid": null
  },
  {
@@ -294,6 +327,14 @@
   "measurements": 83,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    5
+   ],
+   "outlet": [
+    0
+   ]
+  },
   "invalid": null
  },
  {
@@ -327,6 +368,14 @@
   "measurements": 99,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    3
+   ],
+   "outlet": [
+    1
+   ]
+  },
   "invalid": null
  },
  {
@@ -360,6 +409,14 @@
   "measurements": 73,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    5
+   ],
+   "outlet": [
+    -5
+   ]
+  },
   "invalid": null
  },
  {
@@ -393,6 +450,14 @@
   "measurements": 109,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    5
+   ],
+   "outlet": [
+    -3
+   ]
+  },
   "invalid": null
  },
  {
@@ -426,6 +491,14 @@
   "measurements": 76,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    2
+   ],
+   "outlet": [
+    3
+   ]
+  },
   "invalid": null
  },
  {
@@ -459,6 +532,14 @@
   "measurements": 116,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    5
+   ],
+   "outlet": [
+    -1
+   ]
+  },
   "invalid": null
  },
  {
@@ -470,28 +551,36 @@
    "role": "reserve"
   },
   "name": "CLEAR FORK AT CLEAR FORK, WV",
-  "boxCells": 4978910.322932669,
-  "upM": 1000,
+  "boxCells": 2619770.1732042762,
+  "upM": 709.9335583395178,
   "downM": 2000,
   "slope": 0.003114356204147801,
   "steps": [
    [
     185.475,
-    150
+    140
    ],
    [
     112.506,
-    150
+    140
    ],
    [
     68.244,
-    150
+    140
    ]
   ],
-  "totalH": 12.5,
+  "totalH": 11.666666666666668,
   "measurements": 89,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    -5
+   ],
+   "outlet": [
+    -5
+   ]
+  },
   "invalid": null
  },
  {
@@ -525,6 +614,14 @@
   "measurements": 96,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    5
+   ],
+   "outlet": [
+    3
+   ]
+  },
   "invalid": null
  },
  {
@@ -558,6 +655,14 @@
   "measurements": 111,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    -5
+   ],
+   "outlet": [
+    5
+   ]
+  },
   "invalid": null
  },
  {
@@ -591,6 +696,14 @@
   "measurements": 100,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    -5
+   ],
+   "outlet": [
+    3
+   ]
+  },
   "invalid": null
  },
  {
@@ -624,6 +737,14 @@
   "measurements": 127,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    -1
+   ],
+   "outlet": [
+    2
+   ]
+  },
   "invalid": null
  },
  {
@@ -657,6 +778,14 @@
   "measurements": 169,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    -1
+   ],
+   "outlet": [
+    -1
+   ]
+  },
   "invalid": null
  },
  {
@@ -690,6 +819,14 @@
   "measurements": 33,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    5
+   ],
+   "outlet": [
+    5
+   ]
+  },
   "invalid": null
  },
  {
@@ -723,6 +860,14 @@
   "measurements": 71,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    5
+   ],
+   "outlet": [
+    -5
+   ]
+  },
   "invalid": null
  },
  {
@@ -756,6 +901,14 @@
   "measurements": 78,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    -5
+   ],
+   "outlet": [
+    0
+   ]
+  },
   "invalid": null
  },
  {
@@ -789,6 +942,14 @@
   "measurements": 94,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    5
+   ],
+   "outlet": [
+    -1
+   ]
+  },
   "invalid": null
  },
  {
@@ -822,6 +983,14 @@
   "measurements": 121,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    5
+   ],
+   "outlet": [
+    1
+   ]
+  },
   "invalid": null
  },
  {
@@ -855,6 +1024,14 @@
   "measurements": 107,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    5
+   ],
+   "outlet": [
+    5
+   ]
+  },
   "invalid": null
  },
  {
@@ -888,6 +1065,14 @@
   "measurements": 138,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    -4
+   ],
+   "outlet": [
+    5
+   ]
+  },
   "invalid": null
  },
  {
@@ -921,6 +1106,14 @@
   "measurements": 97,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    -4
+   ],
+   "outlet": [
+    -4
+   ]
+  },
   "invalid": null
  },
  {
@@ -954,6 +1147,14 @@
   "measurements": 83,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    -5
+   ],
+   "outlet": [
+    3
+   ]
+  },
   "invalid": null
  },
  {
@@ -987,6 +1188,14 @@
   "measurements": 115,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    5
+   ],
+   "outlet": [
+    -3
+   ]
+  },
   "invalid": null
  },
  {
@@ -1020,6 +1229,14 @@
   "measurements": 41,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    4
+   ],
+   "outlet": [
+    4
+   ]
+  },
   "invalid": null
  },
  {
@@ -1053,6 +1270,14 @@
   "measurements": 62,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    -5
+   ],
+   "outlet": [
+    1
+   ]
+  },
   "invalid": null
  },
  {
@@ -1086,6 +1311,14 @@
   "measurements": 125,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    5
+   ],
+   "outlet": [
+    1
+   ]
+  },
   "invalid": null
  },
  {
@@ -1119,6 +1352,14 @@
   "measurements": 119,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    -5
+   ],
+   "outlet": [
+    5
+   ]
+  },
   "invalid": null
  },
  {
@@ -1152,6 +1393,14 @@
   "measurements": 79,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    -5
+   ],
+   "outlet": [
+    -5
+   ]
+  },
   "invalid": null
  },
  {
@@ -1185,6 +1434,14 @@
   "measurements": 84,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    5
+   ],
+   "outlet": [
+    4
+   ]
+  },
   "invalid": null
  },
  {
@@ -1218,6 +1475,14 @@
   "measurements": 127,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    -5
+   ],
+   "outlet": [
+    -5
+   ]
+  },
   "invalid": null
  },
  {
@@ -1251,6 +1516,14 @@
   "measurements": 94,
   "crossBack": 0,
   "ringCross": 0,
+  "sectionCheck": {
+   "gauge": [
+    -5
+   ],
+   "outlet": [
+    -5
+   ]
+  },
   "invalid": null
  }
 ]
