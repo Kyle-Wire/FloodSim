@@ -16,7 +16,8 @@
   "06923250",
   "08053500",
   "10140700",
-  "13047600"
+  "13047600",
+  "01632900"
  ],
  "sites": [
   {
@@ -386,6 +387,22 @@
    "wetEdgeCells": 8,
    "wetEdgeCellsOutside": 0,
    "wetEdgeCellsOutsideSpanPlus50m": 0
+  },
+  {
+   "site": "01632900",
+   "run": "2026-12-04_205050",
+   "entrySide": "south",
+   "rt1EntrySide": "south",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    1894,
+    1938
+   ],
+   "channelWidthM": 24,
+   "inflowAlongM": 1915,
+   "wetEdgeCells": 86,
+   "wetEdgeCellsOutside": 42,
+   "wetEdgeCellsOutsideSpanPlus50m": 0
   }
  ],
  "notScanned": {
@@ -400,7 +417,6 @@
    "07326000"
   ],
   "04125460": "invalid setup, not run",
-  "01632900": "job 33, running under the old app when Revision 10 was pushed; scanned when it is filed",
   "jobs 34-38": "run with Revision 10"
  }
 }
