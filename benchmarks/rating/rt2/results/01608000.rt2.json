@@ -1,24 +1,31 @@
 {
- "run": "2026-12-04_053346",
+ "run": "2026-12-05_005704",
  "project": "RT-2 01608000 A",
  "revision": 4,
  "rt2Revision": 8,
  "site": "01608000",
  "config": "A",
- "setup": "invalid: no water at the gauge at the top step",
+ "setup": "ok",
  "reference": {
   "scatterM": 0.068,
   "stable": true,
-  "modelBedLowM": null,
-  "measuredUnderBed": null
+  "modelBedLowM": 263.516,
+  "measuredUnderBed": {
+   "all": 78,
+   "high": 0,
+   "mid": 1
+  }
  },
  "q2": 141.867,
  "qMean": 6.594,
- "gaugeCellsWithin50m": 0,
+ "gaugeCellsWithin50m": 197,
  "rows": {
   "high": {
-   "verdict": "Insufficient",
-   "why": "0 scorable measurements (3 needed)"
+   "verdict": "Failed",
+   "n": 3,
+   "biasM": 0.528,
+   "rmseM": 0.537,
+   "interpM": 0.002
   },
   "mid": {
    "verdict": "Insufficient",
@@ -34,69 +41,72 @@
   "model": null,
   "measured": 0.428,
   "h0": {
-   "model": null,
+   "model": {
+    "q": 87.59934763532365,
+    "z": 265.198
+   },
    "measured": {
     "q": 0.334,
     "z": 263.039
    }
   }
  },
- "steady": "3 of 3 steps not steady",
+ "steady": "all steps steady",
  "levels": [
   {
-   "q": 126.18267478428858,
+   "q": 127.85721178278521,
    "qIn": 135.921,
-   "gaugeShare": 0.9284,
-   "z": null,
+   "gaugeShare": 0.9407,
+   "z": 265.413,
    "spread": [
-    null,
-    null
+    265.035,
+    265.434
    ],
-   "wetCells": 0,
-   "samples": 7,
-   "driftMm": null,
-   "qGauge": 126.183,
-   "qOutlet": 126.182,
-   "steady": false,
-   "steadyLevel": false,
+   "wetCells": 195,
+   "samples": 6,
+   "driftMm": 0,
+   "qGauge": 127.857,
+   "qOutlet": 127.854,
+   "steady": true,
+   "steadyLevel": true,
    "steadyFlow": true,
    "rising": true
   },
   {
-   "q": 105.35862114364437,
+   "q": 106.0697501515636,
    "qIn": 110.283,
-   "gaugeShare": 0.9553,
-   "z": null,
+   "gaugeShare": 0.9618,
+   "z": 265.284,
    "spread": [
-    null,
-    null
+    264.832,
+    265.289
    ],
-   "wetCells": 0,
+   "wetCells": 180,
    "samples": 8,
-   "driftMm": null,
-   "qGauge": 105.359,
-   "qOutlet": 105.39,
-   "steady": false,
-   "steadyLevel": false,
+   "driftMm": 0,
+   "qGauge": 106.07,
+   "qOutlet": 106.104,
+   "steady": true,
+   "steadyLevel": true,
    "steadyFlow": true,
    "rising": true
   },
   {
-   "q": 87.39206918025621,
+   "q": 87.59934763532365,
    "qIn": 89.481,
-   "gaugeShare": 0.9767,
-   "z": null,
+   "gaugeShare": 0.979,
+   "z": 265.198,
    "spread": [
-    null,
-    null
+    264.618,
+    265.201
    ],
-   "wetCells": 0,
+   "wetCells": 161,
    "samples": 8,
-   "driftMm": null,
-   "qGauge": 87.392,
-   "qOutlet": 87.445,
-   "steady": false,
-   "steadyLevel": false,
+   "driftMm": 0,
+   "qGauge": 87.599,
+   "qOutlet": 87.655,
+   "steady": true,
+   "steadyLevel": true,
    "steadyFlow": true,
    "rising": true
   }
@@ -1485,39 +1495,36 @@
    "q": 89.481,
    "rated": "Good",
    "obs": 264.627,
-   "model": null,
-   "e": null,
+   "model": 265.208,
+   "e": 0.58,
    "U": 0.049,
-   "eNet": null,
-   "interpM": null,
-   "band": "high",
-   "why": "a bracketing step did not reach steady"
+   "eNet": 0.531,
+   "interpM": 0.002,
+   "band": "high"
   },
   {
    "time": "2011-03-11T15:25:00+00:00",
    "q": 126.293,
    "rated": "Good",
    "obs": 264.697,
-   "model": null,
-   "e": null,
+   "model": 265.405,
+   "e": 0.707,
    "U": 0.061,
-   "eNet": null,
-   "interpM": null,
-   "band": "high",
-   "why": "a bracketing step did not reach steady"
+   "eNet": 0.646,
+   "interpM": 0.001,
+   "band": "high"
   },
   {
    "time": "2018-09-28T17:59:18+00:00",
    "q": 135.921,
    "rated": "Good",
    "obs": 264.984,
-   "model": null,
-   "e": null,
+   "model": 265.455,
+   "e": 0.471,
    "U": 0.064,
-   "eNet": null,
+   "eNet": 0.407,
    "interpM": null,
-   "band": "high",
-   "why": "a bracketing step did not reach steady"
+   "band": "high"
   }
  ]
 }
