@@ -1,0 +1,13 @@
+browser: /opt/pw-browsers/chromium-1243/chrome-linux64/chrome
+flags:   --enable-unsafe-webgpu --ignore-gpu-blocklist --use-webgpu-adapter=swiftshader --enable-features=Vulkan --use-angle=swiftshader --no-sandbox
+server:  http://localhost:38021 (started here)
+storage buffers per stage: 10
+adapter: swiftshader
+bridge loss K 0.42 (BR-7): afflux GPU 0.0774 m  CPU 0.0774 m  hand 0.0926 m  GPU/hand 0.836  off identical true  still vmax 6.4e-6  refuses lts true subgrid true  mass rel 4.2e-6
+
+FAILED after 2337 s (1 problem):
+  PAGE EXCEPTION: Error: bridge loss: still water moved
+    at bridgeLoss (http://localhost:38021/tests/gpu-suite.js:89:27)
+    at async runGpuSuite (http://localhost:38021/tests/gpu-suite.js:91:28)
+    at async http://localhost:38021/tests/gpu-browser.html?only=bridge:14:10
+/tmp/gpu-bridge.json not written.

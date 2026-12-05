@@ -1,0 +1,150 @@
+{
+  "run": "2026-12-05T15:45:50.608Z",
+  "commit": "611d947",
+  "srcDirty": false,
+  "hours": 2,
+  "only": null,
+  "seconds": 969,
+  "pass": false,
+  "rows": [
+    {
+      "id": "BR-1",
+      "name": "afflux K 0.05",
+      "pass": true,
+      "afflux": 0.0098,
+      "hand": 0.011,
+      "ratio": 0.89,
+      "V": 1.956,
+      "y": 3.372
+    },
+    {
+      "id": "note",
+      "name": "afflux K 0.05 by distance upstream (reported only)",
+      "10 m": 0.0107,
+      "50 m": 0.0103,
+      "100 m": 0.0098,
+      "300 m": 0.008,
+      "hand": 0.011
+    },
+    {
+      "id": "BR-1",
+      "name": "afflux K 0.42",
+      "pass": false,
+      "afflux": 0.0774,
+      "hand": 0.0926,
+      "ratio": 0.836,
+      "V": 1.956,
+      "y": 3.372
+    },
+    {
+      "id": "note",
+      "name": "afflux K 0.42 by distance upstream (reported only)",
+      "10 m": 0.0844,
+      "50 m": 0.0813,
+      "100 m": 0.0774,
+      "300 m": 0.0635,
+      "hand": 0.0926
+    },
+    {
+      "id": "BR-3",
+      "name": "books at K 0.42",
+      "pass": true,
+      "books": -1.8986084683475322e-15
+    },
+    {
+      "id": "BR-2",
+      "name": "off is bit-identical (none, zeros, dry cells only)",
+      "pass": true,
+      "zeros": true,
+      "dryOnly": true
+    },
+    {
+      "id": "BR-4",
+      "name": "still water stays still",
+      "pass": true,
+      "vmax": 1.607957107770036e-14
+    },
+    {
+      "id": "BR-5",
+      "name": "field sums to K/2 across the deck (within 10 %)",
+      "pass": false,
+      "worst": 0.178,
+      "cases": [
+        {
+          "deg": 0,
+          "F": 1,
+          "lo": 1,
+          "hi": 1,
+          "mean": 1
+        },
+        {
+          "deg": 0,
+          "F": 2,
+          "lo": 1,
+          "hi": 1,
+          "mean": 1
+        },
+        {
+          "deg": 0,
+          "F": 4,
+          "lo": 1,
+          "hi": 1,
+          "mean": 1
+        },
+        {
+          "deg": 30,
+          "F": 1,
+          "lo": 0.985,
+          "hi": 1.012,
+          "mean": 1
+        },
+        {
+          "deg": 30,
+          "F": 2,
+          "lo": 0.982,
+          "hi": 1.019,
+          "mean": 1
+        },
+        {
+          "deg": 30,
+          "F": 4,
+          "lo": 0.93,
+          "hi": 1.061,
+          "mean": 1
+        },
+        {
+          "deg": 45,
+          "F": 1,
+          "lo": 0.947,
+          "hi": 1.037,
+          "mean": 0.995
+        },
+        {
+          "deg": 45,
+          "F": 2,
+          "lo": 0.94,
+          "hi": 1.049,
+          "mean": 0.996
+        },
+        {
+          "deg": 45,
+          "F": 4,
+          "lo": 0.822,
+          "hi": 1.161,
+          "mean": 0.996
+        }
+      ]
+    },
+    {
+      "id": "BR-6",
+      "name": "formLoss with lts throws (CPU)",
+      "pass": true
+    },
+    {
+      "id": "note",
+      "name": "K 0.42 with implicitFriction (reported only)",
+      "afflux": 0.0765,
+      "hand": 0.0927
+    }
+  ]
+}

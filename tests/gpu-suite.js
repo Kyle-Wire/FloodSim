@@ -9,6 +9,7 @@ import { bankFS } from '../src/banks.js';
 import { lineFaces } from '../src/compare.js';
 import { OutletLinks, rating, stageStorage, modifiedPuls } from '../src/stormwater.js';
 import { LinkHub } from '../src/links.js';
+import { CH, channel, handAfflux } from '../benchmarks/physics/bridge/channel.mjs';
 
 export async function runGpuSuite(device, log = console.log, { only } = {}) {
   const results = {};
@@ -42,6 +43,53 @@ export async function runGpuSuite(device, log = console.log, { only } = {}) {
   }
 
   if (only === 'sheetflow') { await sheetFlowF26(); return results; }
+  // Bridge face loss (benchmarks/physics/bridge/CASES.md BR-7): the BR-1 channel at K 0.42 on the GPU against the CPU (afflux
+  // within 2 % or 2 mm), BR-2 off is identical on the GPU (fp32), BR-4 still water under 1e-6 m/s, BR-6 the refusals
+  async function bridgeLoss() {
+    const T = 2 * 3600;
+    async function gpuChannel(K, opts = {}) {
+      const ch = channel(K, opts), g = new GPUSolver(device, ch.opts);
+      g.setStage(ch.stage); g.rainRate = 1; g.setRainField(ch.rainField((i, j) => j * ch.nx + i, ch.nx * ch.ny)); g.setDepth(ch.depth); g.setVelocity(() => [ch.u0, 0]);
+      const iu = ch.at(CH.xb + 100), iv = ch.at(CH.xb + 50); let lv = 0, vv = 0, yy = 0, n = 0, st;
+      while (g.t < T - 1e-6) { await g.advance(Math.min(T, g.t + 300));
+        if (g.t > T - 1800 - 1e-6) { st = await g.readState(); let a = 0, b = 0, c = 0;
+          for (let j = 1; j < ch.ny - 1; j++) { const q = j * ch.nx; a += st.h[q + iu] + ch.opts.z[q + iu]; b += Math.abs(st.hu[q + iv]) / st.h[q + iv]; c += st.h[q + iv]; }
+          lv += a / (ch.ny - 2) - CH.S * ch.xOf(iu); vv += b / (ch.ny - 2); yy += c / (ch.ny - 2); n++; } }
+      st = st ?? await g.readState(); g.destroy();
+      return { level: lv / n, V: vv / n, y: yy / n, mass: st.mass.rel };
+    }
+    function cpuChannel(K) {
+      const ch = channel(K), s = new CPUSolver(ch.opts);
+      s.setStage(ch.stage); s.rainRate = 1; s.rainField = ch.rainField((i, j) => s.idx(i, j), s.NX * s.NY); s.setDepth(ch.depth); s.setVelocity(() => [ch.u0, 0]);
+      const iu = ch.at(CH.xb + 100); let lv = 0, n = 0;
+      while (s.t < T - 1e-9) { const nxt = Math.min(T, s.t + 300); while (s.t < nxt - 1e-9) s.step(nxt - s.t);
+        if (s.t > T - 1800 - 1e-9) { let a = 0; for (let j = 1; j < ch.ny - 1; j++) { const q = s.idx(iu, j); a += s.h[q] + s.z[q]; } lv += a / (ch.ny - 2) - CH.S * ch.xOf(iu); n++; } }
+      return lv / n;
+    }
+    const g0 = await gpuChannel(0), g1 = await gpuChannel(0.42), c0 = cpuChannel(0), c1 = cpuChannel(0.42);
+    const ag = g1.level - g0.level, ac = c1 - c0, hand = handAfflux(0.42, g0.V, g0.y);
+    // BR-2 on the GPU: none, all zeros and dry cells only give the same state (10 min)
+    async function short(opts) { const ch = channel(0), g = new GPUSolver(device, { ...ch.opts, ...opts }); g.setStage(ch.stage); g.rainRate = 1; g.setRainField(ch.rainField((i, j) => j * ch.nx + i, ch.nx * ch.ny)); g.setDepth(ch.depth); g.setVelocity(() => [ch.u0, 0]); await g.advance(600); const st = await g.readState(); g.destroy(); return st; }
+    const ch0 = channel(0), sa = await short({}), sb = await short({ formLoss: new Float64Array(ch0.nx * ch0.ny) }), sc = await short({ formLoss: channel(0, { dryLoss: true }).opts.formLoss });
+    const same = (x, y) => ['h', 'hu', 'hv'].every(k => x[k].every((v, q) => Object.is(v, y[k][q])));
+    // BR-4: still water with K 0.42 on a band
+    const nx = 20, ny = 20, dx = 2, z = new Float64Array(nx * ny), fl = new Float64Array(nx * ny);
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { z[j * nx + i] = 0.2 * Math.sin(i * 0.7) * Math.cos(j * 0.5); if (i === 10) fl[j * nx + i] = 0.42 / (2 * dx); }
+    const lk = new GPUSolver(device, { nx, ny, dx, z, manning: 0.03, formLoss: fl }); lk.setDepth((x, y, zz) => Math.max(0, 1 - zz)); await lk.advance(1800);
+    const ls = await lk.readState(); let vmax = 0; for (let q = 0; q < ls.h.length; q++) if (ls.h[q] > 1e-4) vmax = Math.max(vmax, Math.hypot(ls.hu[q], ls.hv[q]) / ls.h[q]); lk.destroy();
+    // BR-6: refusals
+    const refuses = (o) => { try { new GPUSolver(device, o).destroy(); return false; } catch { return true; } };
+    const ltsRefused = refuses({ ...channel(0.42).opts, lts: true });
+    const sgRefused = refuses({ nx, ny, dx, z, manning: 0.03, formLoss: fl, subgrid: buildSubgrid({ nx: nx * 2, ny: ny * 2, dx: 1, z: new Float64Array(nx * ny * 4), bld: new Uint8Array(nx * ny * 4), manning: new Float32Array(nx * ny * 4).fill(0.03), infil: new Float32Array(nx * ny * 4) }, 2) });
+    const r = results.bridgeLoss = { aflGpu: ag, aflCpu: ac, hand, gpuOverCpu: ag / ac, gpuOverHand: ag / hand, offSame: same(sa, sb) && same(sa, sc), stillVmax: vmax, ltsRefused, sgRefused, mass: g1.mass };
+    log(`bridge loss K 0.42 (BR-7): afflux GPU ${ag.toFixed(4)} m  CPU ${ac.toFixed(4)} m  hand ${hand.toFixed(4)} m  GPU/hand ${(ag / hand).toFixed(3)}  off identical ${r.offSame}  still vmax ${vmax.toExponential(1)}  refuses lts ${ltsRefused} subgrid ${sgRefused}  mass rel ${g1.mass.toExponential(1)}`);
+    const bad = [];
+    if (Math.abs(ag - ac) > Math.max(0.02 * Math.abs(ac), 0.002)) bad.push('GPU vs CPU afflux');
+    if (!r.offSame) bad.push('off not identical'); if (!(vmax < 1e-6)) bad.push('still water moved'); if (!ltsRefused || !sgRefused) bad.push('refusal');
+    if (bad.length) throw new Error(`bridge loss: ${bad.join(', ')}`);
+  }
+  if (only === 'bridge') { await bridgeLoss(); return results; }
+
 
   // Dam breaks
   for (const [name, hR] of [['stoker', 0.5], ['ritter', 0]]) {
@@ -55,6 +103,7 @@ export async function runGpuSuite(device, log = console.log, { only } = {}) {
   }
 
   await sheetFlowF26();
+  await bridgeLoss();
 
   // Lake at rest
   for (const [name, bump] of [['lakeSubmerged', 0.8], ['lakeIsland', 1.2]]) {
