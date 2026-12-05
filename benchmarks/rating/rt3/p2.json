@@ -1,5 +1,5 @@
 {
- "made": "2026-12-05T17:01:36.527Z",
+ "made": "2026-12-05T17:12:06.665Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -246,6 +246,53 @@
     }
    ],
    "checked": "2026-12-05T17:01:36.526Z"
+  },
+  {
+   "id": "09143000",
+   "project": "RT-3 09143000 A dry",
+   "run": "2026-12-05_121128",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Surface Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0001,
+     "wetCells": 20,
+     "deepCells": 20,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9998,
+     "wetCells": 19,
+     "deepCells": 19,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0007,
+     "wetCells": 19,
+     "deepCells": 19,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    }
+   ],
+   "checked": "2026-12-05T17:12:06.663Z"
   }
  ]
 }
