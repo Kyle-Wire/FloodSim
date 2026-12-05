@@ -1,5 +1,5 @@
 {
- "made": "2026-12-05T16:51:57.710Z",
+ "made": "2026-12-05T17:01:36.527Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -199,6 +199,53 @@
     }
    ],
    "checked": "2026-12-05T16:51:57.708Z"
+  },
+  {
+   "id": "06402430",
+   "project": "RT-3 06402430 A dry",
+   "run": "2026-12-05_120114",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Beaver Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0001,
+     "wetCells": 23,
+     "deepCells": 23,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0008,
+     "wetCells": 18,
+     "deepCells": 18,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    }
+   ],
+   "checked": "2026-12-05T17:01:36.526Z"
   }
  ]
 }
