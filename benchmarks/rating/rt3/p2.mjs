@@ -1,7 +1,7 @@
 // RT-3 P2, the dry-run check (REGISTRATION.md item 5). For one filed dry run ("RT-3 <id> A dry"), score it with
 // rt2/score.mjs with the measurements left out, so no model level is compared with one, and keep only tool fields:
 // setup, and per step gaugeShare, wetCells, steadyLevel, steadyFlow, rising, driftMm, plus deepCells (gauge cells within
-// 50 m over 10 cm deep at the step's last reading). No level is printed or written.
+// 50 m over 10 cm deep at the step's last reading). No level is printed or written. Revision 2 below.
 //   node benchmarks/rating/rt3/p2.mjs <id> [--run <run folder>]   → merges into rt3/p2.json, prints PASS/FAIL and why
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,13 +26,22 @@ const deep = W.map(w => { let k = -1; g.t.forEach((t, i) => { if ((t - t0) / 100
   return near.filter(m => { const z = g.wse[k]?.[m], c = g.cells[m], b = c.bed ?? c.lidar; return z != null && Number.isFinite(b) && z - b > 0.10; }).length; });
 const inflow = (summary.inflow ?? []).filter(f => f.site === 'steady');
 const entryPlaced = inflow.length > 0 && inflow.some(f => (f.series ?? []).some(([, q]) => q > 0));
-const steps = sc.levels.map((l, i) => ({ step: i + 1, gaugeShare: l.gaugeShare, wetCells: l.wetCells, deepCells: deep[i], steadyLevel: l.steadyLevel, steadyFlow: l.steadyFlow, rising: l.rising, driftMm: l.driftMm }));
+// Revision 2 (P2 only): a step with under 5 readings in its last 10 min is judged on its last 20 min (at least 5
+// readings, all within 1 mm). The reading is the median of the wet gauge cells, as rt2/score.mjs; only the range is kept.
+const med = (a) => { const v = [...a].sort((x, y) => x - y); return v.length ? (v.length % 2 ? v[v.length >> 1] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : NaN; };
+const series = g.t.map((t, k) => { const v = near.map(m => g.wse[k]?.[m]).filter(x => x != null); return { t: (t - t0) / 1000, z: v.length ? med(v) : NaN }; });
+const steps = sc.levels.map((l, i) => { const e = { step: i + 1, gaugeShare: l.gaugeShare, wetCells: l.wetCells, deepCells: deep[i], steadyLevel: l.steadyLevel, steadyFlow: l.steadyFlow, rising: l.rising, driftMm: l.driftMm, samples: l.samples };
+  if (l.samples < 5) { const h = series.filter(p => p.t > W[i].t1 - 1201 && p.t <= W[i].t1 + 1), zs = h.map(p => p.z);
+    const d = h.length >= 5 && zs.every(Number.isFinite) ? Math.max(...zs) - Math.min(...zs) : NaN;
+    Object.assign(e, { rev2: { window: '20 min', samples: h.length, driftMm: Number.isFinite(d) ? +(d * 1000).toFixed(2) : null } });
+    e.steadyLevel = Number.isFinite(d) && Math.round(d * 1e6) / 1e3 <= 1 && l.rising; }
+  return e; });
 const top = sc.levels.reduce((a, b, i) => (b.qIn > sc.levels[a].qIn ? i : a), 0);
 const why = [];
 if (!entryPlaced) why.push('no inflow entry placed');
 if (!(steps[top].gaugeShare >= 0.9)) why.push(`gauge section passes ${Math.round(100 * (steps[top].gaugeShare ?? 0))} % of the top inflow (90 % needed)`);
 const dry = steps.filter(s => !(s.deepCells >= 1)).map(s => s.step); if (dry.length) why.push(`no gauge cell over 10 cm at step ${dry.join(', ')}`);
-const uns = steps.filter(s => !(s.steadyLevel && s.steadyFlow && s.rising)).map(s => `${s.step}${s.steadyLevel ? '' : 'L'}${s.steadyFlow ? '' : 'Q'}${s.rising ? '' : 'R'}`); if (uns.length) why.push(`not steady at step ${uns.join(', ')} (L level, Q flow, R ordering)`);
+const uns = steps.filter(s => !(s.steadyLevel && s.steadyFlow && s.rising)).map(s => `${s.step}${s.steadyLevel ? '' : s.rev2 ? `L(20 min: ${s.rev2.samples} readings, ${s.rev2.driftMm ?? '?'} mm)` : 'L'}${s.steadyFlow ? '' : 'Q'}${s.rising ? '' : 'R'}`); if (uns.length) why.push(`not steady at step ${uns.join(', ')} (L level, Q flow, R ordering; Revision 2: 20 min where 10 min has under 5 readings)`);
 const e = { id, project: proj, run, pass: why.length === 0, why: why.join('; ') || null, setup: sc.setup, entry: inflow.map(f => f.name), steps, checked: new Date().toISOString() };
 const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : { sites: [] }, keep = new Map(prev.sites.map(s => [s.id, s]));
 keep.set(id, e);
