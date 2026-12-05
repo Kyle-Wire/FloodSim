@@ -1,5 +1,5 @@
 {
- "made": "2026-12-05T16:32:23.619Z",
+ "made": "2026-12-05T16:51:57.710Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -152,6 +152,53 @@
     }
    ],
    "checked": "2026-12-05T16:32:23.618Z"
+  },
+  {
+   "id": "0242354750",
+   "project": "RT-3 0242354750 A dry",
+   "run": "2026-12-05_115114",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Cahaba Valley Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1,
+     "wetCells": 28,
+     "deepCells": 28,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9997,
+     "wetCells": 28,
+     "deepCells": 28,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0004,
+     "wetCells": 28,
+     "deepCells": 28,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    }
+   ],
+   "checked": "2026-12-05T16:51:57.708Z"
   }
  ]
 }
