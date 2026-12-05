@@ -86,3 +86,16 @@ the 5 readings the RT-2 rule needs: step 2 had 4, all within 1 mm, and steady on
 *Changed now, P2 only:* where a step has fewer than 5 readings in its last 10 min, its level steadiness is judged on
 the readings in its last 20 min, needing at least 5, all within 1 mm. P3 keeps the RT-2 rule as registered. P2 runs
 already filed are re-judged from their stored fields, with nothing rerun.
+
+## Revision 3 (5 Dec 2026, about 15:00 UTC; no level compared)
+
+*Seen before writing:* the independent model audit (CHI PR 188, gridzip-lab PR 39, Protocol 25). FloodSim has no
+bridge losses. A face loss hu ← hu / (1 + dt·K·|u| / (2·dx)) at mapped bridge piers and decks passed the audit's
+afflux sandbox (0.94× and 0.88× of the reference). An equivalent Manning's n fails the deck case.
+
+*Decided now:* RT-3's gating run stays as registered, on the app as it stands, so P2 and P3 already under way are not
+restarted. The bridge face loss is registered now, before any RT-3 level is read, as **configuration A+bridge**. It is
+non-gating. If it is built and passes its own sandbox in FloodSim (both solvers, `npm test`, `test:gpu`), it runs on
+the same scored sites after P3, with the same steps and scorer. It is reported beside configuration A: per-site change
+in e_i and the change in the round 4 statistics. It cannot change RT-3's verdict. If it does better, gating on it
+needs a new registration on fresh sites.
