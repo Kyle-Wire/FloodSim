@@ -2201,7 +2201,7 @@ function edgeEntries(c, entries, used) {
   let mask = c.mask;
   const out = entries.map(e => {
     if (e.cells || !e.at) return e;
-    const ed = entryEdge(c, e.at, { used });
+    const ed = entryEdge(c, e.at, { used, wholeSide: !!steady() }); // a steady-flow test closes the whole entry side (RT-2 Revision 10)
     if (!ed?.cells.length) return { ...e, cells: entryCells(c, e.at, { used }) };
     if (mask === c.mask) mask = c.mask.slice();
     for (const k of ed.closed) mask[k] = 0;

@@ -123,7 +123,7 @@ export function entryCells(c, at, { r = 8, max = 12, used = new Set() } = {}) {
  * lowest one within `reach` m of the entry; the closure runs `margin` m past it each side. Null when the entry is not
  * within `reach` of the edge. → { closed: [k], cells: [k], width (m) } | null
  */
-export function entryEdge(c, at, { reach = 8, rise = 1.5, band = 2, margin = 10, maxWidth = 1000, used = new Set() } = {}) {
+export function entryEdge(c, at, { reach = 8, rise = 1.5, band = 2, margin = 10, maxWidth = 1000, used = new Set(), wholeSide = false } = {}) {
   const F = c.F, nx = c.nx, ny = c.ny, I = at[0] / F, J = at[1] / F, zs = c.zSurf ?? c.z, R = reach / F;
   // the nearest side: a cell along it at position p, d cells in
   const sides = [
@@ -140,7 +140,11 @@ export function entryEdge(c, at, { reach = 8, rise = 1.5, band = 2, margin = 10,
   while (wet(a - 1) && b - a < wMax) a--;
   while (wet(b + 1) && b - a < wMax) b++;
   const m = Math.ceil(margin / F), closed = [], cells = [];
-  for (let p = Math.max(0, a - m); p <= Math.min(s.n - 1, b + m); p++) if (c.mask[k(p, 0)]) closed.push(k(p, 0));
+  // wholeSide (a steady-flow test): the whole side the river enters by is closed, not only the channel. A river held
+  // at a high flow rises more than `rise` above its bed and spreads along the edge past the closed span, and an open
+  // edge there drains it straight back out (RT-2 Revision 10: 03500000 lost 52 %, 08053500 79 % of the inflow there)
+  const [p0, p1] = wholeSide ? [0, s.n - 1] : [Math.max(0, a - m), Math.min(s.n - 1, b + m)];
+  for (let p = p0; p <= p1; p++) if (c.mask[k(p, 0)]) closed.push(k(p, 0));
   for (let p = a; p <= b; p++) for (let d = 1; d <= band; d++) { const q = k(p, d); if (c.mask[q] && !used.has(q) && !(c.inside && !c.inside[q])) cells.push(q); }
   return { closed, cells, width: (b - a + 1) * F };
 }
