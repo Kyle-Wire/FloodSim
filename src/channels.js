@@ -247,6 +247,51 @@ export function bridgeMask(fine, f, bridges) {
 }
 
 /**
+ * Bridge form loss on the solver grid (the solvers' o.formLoss; benchmarks/physics/bridge): each OpenStreetMap bridge's
+ * deck is the band within half the deck width of its line (each fine cell's share of it from 4 × 4 points), and each
+ * solver cell gets K · (share of its area on that deck) / (2 · deck width), summed over bridges. Along any straight path across
+ * the deck at right angles to it, the sum of formLoss · length is then K / 2 per bridge and the head lost K·V²/2g,
+ * whatever the solver cell size or the bridge's angle to the grid.
+ * K: 0.05 suits piers in open-channel flow (a deck clear of the water); a deck the water touches loses far more (about
+ * 0.2 to 0.42, pressure flow), which OpenStreetMap cannot tell, so one K applies to every bridge.
+ * @param fine    the fine grid (dx, zone, x0, y1: toCells)
+ * @param f       the fine model (nx, ny)
+ * @param F       solver cell size in fine cells (the coarsening factor)
+ * @param bridges [{ line, width }] (src/ingest.js; width in m, default 8)
+ * @param K       loss coefficient per bridge
+ * @returns { formLoss: Float64Array(solver cells), cells: solver cells with a loss, bridges: bridges drawn }
+ */
+export function bridgeLossField(fine, f, F, bridges, K) {
+  const { nx, ny } = f, cnx = nx / F, cny = ny / F;
+  if (!Number.isInteger(cnx) || !Number.isInteger(cny)) throw new Error('grid extent must be divisible by the coarsening factor');
+  const out = new Float64Array(cnx * cny); let drawn = 0;
+  for (const b of bridges ?? []) {
+    const pts = toCells(fine, b.line), half = Math.max(0.5, (b.width ?? 8) / 2 / fine.dx); // half width in fine cells
+    if (pts.length < 2) continue;
+    // the share of each fine cell on the deck, from 4 × 4 points in it (a point is on the deck within half the width of
+    // any segment), so a deck at an angle to the grid keeps its width instead of a staircase of whole cells
+    const share = new Map(), Q = 4;
+    const on = (x, y) => { for (let s = 0; s + 1 < pts.length; s++) { const [x0, y0] = pts[s], [x1, y1] = pts[s + 1], dx = x1 - x0, dy = y1 - y0, L2 = dx * dx + dy * dy, px = x - x0, py = y - y0, t = L2 > 0 ? Math.max(0, Math.min(1, (px * dx + py * dy) / L2)) : 0; if ((px - t * dx) ** 2 + (py - t * dy) ** 2 <= half * half) return true; } return false; };
+    for (let s = 0; s + 1 < pts.length; s++) {
+      const [x0, y0] = pts[s], [x1, y1] = pts[s + 1];
+      const i0 = Math.max(0, Math.floor(Math.min(x0, x1) - half - 1)), i1 = Math.min(nx - 1, Math.ceil(Math.max(x0, x1) + half + 1));
+      const j0 = Math.max(0, Math.floor(Math.min(y0, y1) - half - 1)), j1 = Math.min(ny - 1, Math.ceil(Math.max(y0, y1) + half + 1));
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const k = j * nx + i; if (share.has(k)) continue;
+        let m = 0; for (let b = 0; b < Q; b++) for (let a = 0; a < Q; a++) if (on(i + (a + 0.5) / Q, j + (b + 0.5) / Q)) m++;
+        if (m) share.set(k, m / (Q * Q));
+      }
+    }
+    if (!share.size) continue;
+    drawn++;
+    const w = K / (2 * 2 * half * fine.dx) / (F * F);
+    for (const [k, v] of share) out[Math.floor(((k / nx) | 0) / F) * cnx + Math.floor((k % nx) / F)] += w * v;
+  }
+  let cells = 0; for (const v of out) if (v > 0) cells++;
+  return { formLoss: out, cells, bridges: drawn };
+}
+
+/**
  * Culvert links on the solver grid from OSM culverts.
  * @param c        coarse (solver) model: nx, ny, z, mask
  * @param F        solver cell size (m)

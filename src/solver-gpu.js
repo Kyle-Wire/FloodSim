@@ -31,6 +31,8 @@ export class GPUSolver {
    * o.lts: local time stepping (true = 3 levels: tiles step at up to 8× the base step; or 1–4), as CPUSolver o.lts. Each
    * "step" is then one cycle of 2^L base steps. Needs the tiles; off (stepping globally, the reason in this.ltsOff) in
    * the subgrid mode and with sediment transport.
+   * o.formLoss: a form (head) loss per metre of flow path per interior cell (1/m), as CPUSolver o.formLoss (bridges,
+   * src/channels.js bridgeLossField); a sparse kernel after sources. Refused with local time stepping and the subgrid mode.
    */
   constructor(device, o) {
     this.device = device;
@@ -77,6 +79,12 @@ export class GPUSolver {
       const k = j * this.nx + i, c = this.idx(i, j); if (!(o.gi.cap[k] > 0)) continue;
       this.GIh[c * 4] = o.gi.rate[k]; this.GIh[c * 4 + 1] = o.gi.cap[k]; this.GIh[c * 4 + 2] = o.gi.drain[k]; this.GIh[c * 4 + 3] = o.gi.under?.[k] ?? 0;
     }
+    // form loss (bridges): the cells that have one and their coefficient (formLoss kernel)
+    const lossAt = []; if (o.formLoss) { if (o.formLoss.length !== o.nx * o.ny) throw new Error('formLoss needs one value per interior cell'); for (let k = 0; k < o.formLoss.length; k++) if (o.formLoss[k] > 0) lossAt.push(k); }
+    this.nLoss = lossAt.length; this.LSCh = new Uint32Array(Math.max(4, this.nLoss)); this.LSKh = new Float32Array(Math.max(4, this.nLoss));
+    lossAt.forEach((k, m) => { this.LSCh[m] = this.idx(k % this.nx, (k / this.nx) | 0); this.LSKh[m] = o.formLoss[k]; });
+    if (this.nLoss && this.sg) throw new Error('formLoss (bridge losses) is not available in the subgrid mode');
+    if (this.nLoss && o.lts) throw new Error('formLoss (bridge losses) is not available with local time stepping');
     // underdrains (o.underdrains: interior cells whose GI store has one, gathered by readUnderdrains)
     this.nUnder = o.underdrains?.length ?? 0; this.UDCh = new Uint32Array(Math.max(1, this.nUnder));
     (o.underdrains ?? []).forEach((k, m) => { this.UDCh[m] = this.idx(k % this.nx, (k / this.nx) | 0); });
@@ -185,7 +193,7 @@ export class GPUSolver {
       TF: mk(this.tiles * 4), TS: mk(this.tiles * 4), TL: mk(this.tiles * 4 * (this.lts ? 2 * (this.lts + 1) + 3 : 2) + 8 * (this.lts + 1)), TC: mk(8 * (this.lts + 1)), // TL: the lists, then their lengths (tlTail)
       TA: mk(24 * (this.lts + 1), GPUBufferUsage.STORAGE | GPUBufferUsage.INDIRECT | GPUBufferUsage.COPY_DST),
       GI: mk(N * 16), GS: mk(N * 16), GAP: mk(N * 16),
-      CR: mk(N * 16), BF: mk(this.BFh.byteLength), BQ: mk(this.BFh.length * 48), HZ: mk(N * 64), LF: mk(this.LFh.byteLength), CL: mk(this.LFh.length * 16), UDC: mk(this.UDCh.byteLength), UDX: mk(this.UDCh.length * 4), SCR: mk(N * 16), SDA: mk(this.sed ? N * 80 : 16), SDB: mk(this.sed ? N * 80 : 16), SDP: mk(this.sed ? N * 16 : 16), SE0: mk(this.sed ? N * 32 : 16), BK: mk(this.BKh.byteLength), BR: mk(this.BRh.byteLength),
+      CR: mk(N * 16), BF: mk(this.BFh.byteLength), BQ: mk(this.BFh.length * 48), HZ: mk(N * 64), LF: mk(this.LFh.byteLength), CL: mk(this.LFh.length * 16), UDC: mk(this.UDCh.byteLength), UDX: mk(this.UDCh.length * 4), LSC: mk(this.LSCh.byteLength), LSK: mk(this.LSKh.byteLength), SCR: mk(N * 16), SDA: mk(this.sed ? N * 80 : 16), SDB: mk(this.sed ? N * 80 : 16), SDP: mk(this.sed ? N * 16 : 16), SE0: mk(this.sed ? N * 32 : 16), BK: mk(this.BKh.byteLength), BR: mk(this.BRh.byteLength),
       SGC: mk(this.sg ? N * CT * 4 : 16), SGF: mk(this.sg ? 2 * N * FT * 4 : 16), EO: mk(2 * (this.nx + this.ny) * 8),
     };
     this.read = {
@@ -210,6 +218,7 @@ export class GPUSolver {
     if (this.sg) { d.queue.writeBuffer(this.buf.SGC, 0, this.SGCh); d.queue.writeBuffer(this.buf.SGF, 0, this.SGFh); }
     const hz = new Float32Array(N * 16); for (let c = 0; c < N; c++) { hz[16 * c + 3] = -1; hz[16 * c + 13] = -1; } d.queue.writeBuffer(this.buf.HZ, 0, hz);
     d.queue.writeBuffer(this.buf.LF, 0, this.LFh); d.queue.writeBuffer(this.buf.UDC, 0, this.UDCh);
+    d.queue.writeBuffer(this.buf.LSC, 0, this.LSCh); d.queue.writeBuffer(this.buf.LSK, 0, this.LSKh);
     d.queue.writeBuffer(this.buf.SCR, 0, this.TCh);
     if (this.nBank) { d.queue.writeBuffer(this.buf.BK, 0, this.BKh); d.queue.writeBuffer(this.buf.BR, 0, this.BRh); }
     if (this.sed) { d.queue.writeBuffer(this.buf.SDA, 0, this.SDh); d.queue.writeBuffer(this.buf.SDB, 0, this.SDh); d.queue.writeBuffer(this.buf.SDP, 0, this.SDPh); d.queue.writeBuffer(this.buf.SE0, 0, this.SE0h); }
@@ -218,7 +227,7 @@ export class GPUSolver {
     const mod = d.createShaderModule({ code: KERNELS_WGSL });
     this.module = mod;
     const B = [this.buf.params, this.buf.U, this.buf.U0, this.buf.S, this.buf.W, this.buf.FX, this.buf.FY, this.buf.A, this.buf.DT, this.buf.RED, this.buf.OUT, this.buf.TH, this.buf.RF, this.buf.INC, this.buf.INQ, this.buf.INX, this.buf.STG,
-      this.buf.TF, this.buf.TS, this.buf.TL, this.buf.TC, this.buf.TA, this.buf.GI, this.buf.GS, this.buf.CR, this.buf.BF, this.buf.BQ, this.buf.HZ, this.buf.SGC, this.buf.SGF, this.buf.EO, this.buf.GAP, this.buf.SCR, this.buf.SDA, this.buf.SDB, this.buf.SDP, this.buf.SE0, this.buf.BK, this.buf.BR, this.buf.LF, this.buf.CL, this.buf.UDC, this.buf.UDX, this.buf.INA];
+      this.buf.TF, this.buf.TS, this.buf.TL, this.buf.TC, this.buf.TA, this.buf.GI, this.buf.GS, this.buf.CR, this.buf.BF, this.buf.BQ, this.buf.HZ, this.buf.SGC, this.buf.SGF, this.buf.EO, this.buf.GAP, this.buf.SCR, this.buf.SDA, this.buf.SDB, this.buf.SDP, this.buf.SE0, this.buf.BK, this.buf.BR, this.buf.LF, this.buf.CL, this.buf.UDC, this.buf.UDX, this.buf.INA, this.buf.LSC, this.buf.LSK];
     const uses = {
       prim: [0, 1, 3, 4, 8, 16], faceX: [0, 3, 4, 5, 8, 24], faceY: [0, 3, 4, 6, 8, 24], barrier: [0, 4, 5, 6, 8, 11, 24, 25, 26], hazard: [0, 1, 3, 8, 27, 32], resetTotals: [0, 7], edgeOut: [0, 4, 5, 6, 8, 11, 30],
       sgPrim: [0, 1, 4, 16, 28], sgFluxX: [0, 4, 5, 6, 8, 9, 11, 24, 29], sgFluxY: [0, 4, 5, 6, 8, 9, 11, 24, 29], sgUpdate: [0, 1, 3, 5, 6, 7, 8, 11],
@@ -241,7 +250,7 @@ export class GPUSolver {
       dtFinal: make('dtFinal', uses.dtFinal), pack: make('pack', uses.pack),
       exchange: make('exchange', uses.exchange), barrier0: make('barrier', uses.barrier, { STAGE: 0 }), barrier1: make('barrier', uses.barrier, { STAGE: 1 }),
       hazard: make('hazard', uses.hazard), resetTotals: make('resetTotals', uses.resetTotals), edgeOut: make('edgeOut', uses.edgeOut),
-      ...(this.nLine ? { lineFlux: make('lineFlux', [0, 4, 5, 6, 8, 11, 39, 40]) } : {}), ...(this.nUnder ? { udGather: make('udGather', [23, 41, 42]) } : {}),
+      ...(this.nLine ? { lineFlux: make('lineFlux', [0, 4, 5, 6, 8, 11, 39, 40]) } : {}), ...(this.nUnder ? { udGather: make('udGather', [23, 41, 42]) } : {}), ...(this.nLoss ? { formLoss: make('formLoss', [0, 1, 8, 44, 45]) } : {}),
     };
     if (this.tiled) Object.assign(this.k, {
       tileClear: make('tileClear', uses.tileClear), tileWet: make('tileWet', uses.tileWet),
@@ -294,7 +303,7 @@ export class GPUSolver {
     f[8] = this.cfl; f[9] = this.rainRate; f[10] = tEnd; f[11] = this.dtDry;
     u[12] = this.secondOrder ? 1 : 0; u[13] = this.limiter;
     u[18] = this.nInlets; f[19] = this.stage - this.zref; u[14] = BC[this.bc.west]; u[15] = BC[this.bc.east]; u[16] = BC[this.bc.south]; u[17] = BC[this.bc.north];
-    u[20] = this.tilesX; u[21] = this.tilesY; u[22] = this.tiles; u[23] = this.nBar; u[24] = this.nLine; u[25] = this.lts; u[26] = (this.implicitFriction ? 1 : 0) | (this.stepFlux ? 2 : 0);
+    u[20] = this.tilesX; u[21] = this.tilesY; u[22] = this.tiles; u[23] = this.nBar; u[24] = this.nLine; u[25] = this.lts; u[26] = (this.implicitFriction ? 1 : 0) | (this.stepFlux ? 2 : 0); u[27] = this.nLoss;
     this.device.queue.writeBuffer(this.buf.params, 0, ab);
   }
 
@@ -354,6 +363,7 @@ export class GPUSolver {
         }
       }
       if (this.tiled) this._indirect(pass, k.sourcesT, 1); else this._dispatch(pass, k.sources, w(nx), w(ny));
+      if (this.nLoss) this._dispatch(pass, k.formLoss, Math.ceil(this.nLoss / 64));
       if (this.tiled) this._indirect(pass, k.hazardT, 1); else this._dispatch(pass, k.hazard, w(nx), w(ny));
       if (this.sed) this._sed(pass, k.sedSource);
       if (this.debris) this._sed(pass, k.slopeFail);

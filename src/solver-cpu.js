@@ -47,6 +47,10 @@ export class CPUSolver {
    *  stepFlux     F26, default false (CPU only; ignored with lts): where a film with friction is thinner than the bed
    *               step to its neighbour, the face passes the upper cell's own discharge and the lower cell feels the
    *               whole step (benchmarks/physics/depth family R: kinematic sheet flow within 12 %, was 10 % to 100 %)
+   *  formLoss     optional Float64Array(nx*ny), default none: a form (head) loss per metre of flow path (1/m), such as a
+   *               bridge's (src/channels.js bridgeLossField): after the other sources each wet cell's speed is divided by
+   *               1 + dt·formLoss·|u| (implicit in the new speed with implicitFriction). A band of length L with
+   *               formLoss K/(2L) loses K·V²/2g of head (benchmarks/physics/bridge). Depth is untouched. Not with lts.
    *  Every step also tracks the hazard products of src/hazard.js per cell (this.hz, readHazard), as the GPU does.
    */
   constructor(o) {
@@ -119,6 +123,13 @@ export class CPUSolver {
     // local time stepping: per padded cell its tile (a ghost takes its edge cell's), per tile its level, per cell the
     // flux its finer neighbours have passed it while it waited (aH…, added at its own step); _lev = level stepping now
     this.lts = o.lts ? (o.lts === true ? 3 : Math.max(1, Math.min(4, o.lts | 0))) : 0; this._lev = -1;
+    // form loss (bridges): padded cell and coefficient of each cell that has one, applied in _sources
+    this.lossCells = []; this.lossK = [];
+    if (o.formLoss) {
+      if (o.formLoss.length !== this.nx * this.ny) throw new Error('formLoss needs one value per interior cell');
+      for (let k = 0; k < o.formLoss.length; k++) if (o.formLoss[k] > 0) { this.lossCells.push(nIn(k % this.nx, (k / this.nx) | 0)); this.lossK.push(o.formLoss[k]); }
+      if (this.lossCells.length && this.lts) throw new Error('formLoss (bridge losses) is not available with local time stepping');
+    }
     if (this.lts) {
       const tx = Math.ceil(this.nx / LTS_TILE), ty = Math.ceil(this.ny / LTS_TILE); // tiles that hold cells
       this.tilesX = tx; this.tilesY = ty; this.LV = new Int32Array(tx * ty); this.TI = new Int32Array(N); this._tsp = new Float64Array(tx * ty);
@@ -490,6 +501,12 @@ export class CPUSolver {
       if (h[c] > this.maxDepth[c]) this.maxDepth[c] = h[c];
     }
     this.vol.rain += rv * A; this.vol.infil += iv * A;
+    for (let m = 0; m < this.lossCells.length; m++) { // form loss (bridges), after the other sources, as the GPU formLoss kernel
+      const c = this.lossCells[m], d = h[c]; if (!M[c] || d <= hdry || (sel && !sel(c))) continue;
+      const a = dt * this.lossK[m] * Math.hypot(hu[c], hv[c]) / d;
+      const k = this.implicitFriction ? 0.5 * (1 + Math.sqrt(1 + 4 * a)) : 1 + a;
+      hu[c] /= k; hv[c] /= k;
+    }
     for (let j = 0; j < this.ny; j++) for (let i = 0; i < this.nx; i++) { // hazard products, as the GPU hazard kernel
       const c = this.idx(i, j); if (!M[c] || (sel && !sel(c))) continue;
       const d = h[c], k = j * this.nx + i; this.hz.cell(k, d, d >= VCUT ? Math.hypot(hu[c], hv[c]) / d : 0, tEnd, dt, this.scour ? this.scour.tauC[k] : Infinity, this.scour ? this.scour.n[k] : 0);
