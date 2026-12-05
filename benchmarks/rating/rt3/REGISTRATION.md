@@ -59,3 +59,20 @@ sites that fail, and only then runs the scoring runs.
 
 No threshold, step, scorer rule or stop rule changes after a P3 level is read. Anything learned during P1 or P2 that
 needs a change is a dated revision written here before P3 starts.
+
+## Revision 1 (5 Dec 2026, about 14:10 UTC; before P2, no level read)
+
+*Seen before writing:* P1 on the 37 roster sites gave 15 passes. Of the 22 fails, 2 are invalid plans (04125460, a 49 m
+stem; 01581920, a 142 m cut). The other 20 are a builder/app mismatch, not a site fault:
+- In 11, the inflow point lies 16 to 138 m inside the app's grid. The builder cuts the box in UTM, and the app
+  rebuilds its grid from the lon/lat box, so grid convergence pushes that side outward.
+- In 9, the stem crosses the inflow side 25 to 97 m from the inflow point.
+Either way the closed entry side (RT-2 Revision 10) and the inflow do not sit where the river enters. P1's 20 m
+tolerance (inflow point to side, stem crossing to inflow point) is set here, since item 4 gave none.
+
+*Changed now* (`rt3/build.mjs`, setup only):
+1. The box is cut on the app's own grid. The builder makes the grid the app will make from the lon/lat box
+   (`gridFromLonLatBox`), and moves the inflow side so it lies on the inflow point.
+2. The inflow point is where the NLDI stem crosses that side. Where the stem crosses it more than once, the inflow
+   point is the crossing nearest the planned cut, and the plan is invalid if the stem crosses back (as RT-2).
+3. P1 reruns on all 37 sites and every reserve. A plan still failing item 4 with these tolerances is replaced.
