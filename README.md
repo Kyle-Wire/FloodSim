@@ -1099,6 +1099,18 @@ wide. One is a road embankment (≤ 30 m long, ≤ 4 m high) where a stream cros
 other is a hump with no road that spans the whole valley floor (crest 0.5–2 m, ≤ 40 m long): a bridge deck the lidar
 kept, a culverted driveway or an artefact. Riffles, real ridges and humps the water can get round are left alone.
 
+**Bridge losses** (opt-in, Terrain and channels → Bridge losses; off by default; `benchmarks/physics/bridge`). Without
+it a river passes a mapped bridge as if the bridge were not there. With it, each OpenStreetMap bridge's deck (its line
+widened to the `width` tag, else 8 m) carries a form loss: after the other sources each wet cell's speed is divided by
+1 + dt·kb·|u| (the implicit root with the F26 thin-film fix), kb = K · (the cell's share of the deck) / (2 · deck width),
+so a river crossing the deck loses K·V²/2g of head (`bridgeLossField` in `src/channels.js`; the solvers' `formLoss`
+option; a sparse `formLoss` kernel on the GPU after `sources`). One K applies to every bridge: 0.05 for piers with the
+deck clear of the water, 0.42 for a deck in the water (pressure flow), since the map cannot tell which. Depth is never
+changed, so the books are untouched, and with no bridges the run is bit-identical to one without the option. Refused
+with local time stepping and the subgrid speed mode (the app says so and runs without it). Its sandbox (CASES.md,
+results in `benchmarks/physics/bridge/results/`) is in the PR that added it; `tests/run-bridge-tests.mjs` holds the
+quick checks.
+
 **Green infrastructure** (`src/gi.js`, Drainage → Green infrastructure and storage). Per solver cell, an extra
 infiltration path into a store of fixed capacity that drains to the native soil (SSURGO soil-group rate). Permeable
 pavement on a share of the streets stores 200 mm at up to 1000 mm/hr; rain gardens on a share of open ground store
