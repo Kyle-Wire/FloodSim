@@ -99,3 +99,11 @@ non-gating. If it is built and passes its own sandbox in FloodSim (both solvers,
 the same scored sites after P3, with the same steps and scorer. It is reported beside configuration A: per-site change
 in e_i and the change in the round 4 statistics. It cannot change RT-3's verdict. If it does better, gating on it
 needs a new registration on fresh sites.
+
+## Revision 3, outcome (5 Dec 2026, about 16:15 UTC; no level compared)
+
+The bridge face loss (FloodSim PR 41, off by default) did not fully pass its sandbox. It passes with piers clear of
+the water (K 0.05, 0.89×), but with the deck in the water it reaches 0.84× against a 0.85 bar (K 0.42), and the field
+fails at 4 m cells at 45°. Revision 3 required a full pass, so **configuration A+bridge does not run in RT-3**.
+Narrowing it now to the cases that passed would be choosing its scope from its own test results, so I am not doing
+that. The deck case goes back to the sandbox. Any later bridge configuration is a new registration on fresh sites.
