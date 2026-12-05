@@ -424,3 +424,9 @@ domain's boundary, not the river: upstream of the cut is more river, not a sink.
 
 This was decided from tool fields, books and wet extents only, after seeing which sites they affect, and is
 disclosed as such. `SHA256SUMS` is regenerated for this file.
+
+*Disclosure (5 Dec 2026, added about 07:15 UTC).* On 5 Dec at about 07:11 UTC, while the tool fields of 11372000's
+retry (run 2026-12-05_021035) were being read, its level fields were printed to a tool console: the step levels `z`
+and `spread`, and the `measurements`, `reference` and `shape` fields. They were not compared with measurements and
+were not reported anywhere. 11372000 is not scorable for another reason: at its lowest step no gauge cell is over
+10 cm deep, so that step has no level. From then on, only named tool fields are printed.
