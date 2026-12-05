@@ -1,0 +1,406 @@
+{
+ "revision": 10,
+ "what": "Filed runs redone under Revision 10: the top-step run (max depth over 5 cm) has at least one wet cell on the entry-side grid edge outside the channel span the old app closed. No level read.",
+ "method": "The built model's surface (zSurf) and the old closed cells are not saved in the run, so the span is rebuilt with entryEdge's old rule (lowest open edge cell within 8 m of the inflow point; run of edge cells up to 1.5 m above it, at most 1000 m; plus 10 m each side) on the model's cell size (summary.json grid.cellM, 2 m at every site), from 3DEP ground at 4 m (diag-setup.mjs), one model cell in from the entry side. The entry side is the grid side nearest the inflow point, as entryEdge picks it; it matches rt1.json entrySide at every site. Wet cells are counted on the run's 1 m max_depth grid along that side. wetEdgeCellsOutsideSpanPlus50m widens the span by 50 m each side, to show how much hangs on the span estimate.",
+ "marginal": "01581920 (1 cell, 1 m past the span) and 13047600 (1 cell, 2 m past) are within the error of the span estimate (3DEP at 4 m in place of the model's surface). They are on the list under the rule as written.",
+ "scripts": "benchmarks/rating/rt2/r10scan.py and benchmarks/rating/rt2/diag-setup.mjs; outside the repository's scorer",
+ "redo": [
+  "01581920",
+  "0242354750",
+  "03202750",
+  "03307000",
+  "03500000",
+  "04276842",
+  "05454000",
+  "06836500",
+  "06923250",
+  "08053500",
+  "10140700",
+  "13047600"
+ ],
+ "sites": [
+  {
+   "site": "010965852",
+   "run": "2026-12-04_083851",
+   "entrySide": "west",
+   "rt1EntrySide": "west",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    1354,
+    1566
+   ],
+   "channelWidthM": 192,
+   "inflowAlongM": 1445,
+   "wetEdgeCells": 170,
+   "wetEdgeCellsOutside": 0,
+   "wetEdgeCellsOutsideSpanPlus50m": 0
+  },
+  {
+   "site": "01115276",
+   "run": "2026-12-04_045816",
+   "entrySide": "south",
+   "rt1EntrySide": "south",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    338,
+    454
+   ],
+   "channelWidthM": 96,
+   "inflowAlongM": 371,
+   "wetEdgeCells": 21,
+   "wetEdgeCellsOutside": 0,
+   "wetEdgeCellsOutsideSpanPlus50m": 0
+  },
+  {
+   "site": "01452000",
+   "run": "2026-12-04_095934",
+   "entrySide": "west",
+   "rt1EntrySide": "west",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    110,
+    234
+   ],
+   "channelWidthM": 104,
+   "inflowAlongM": 192,
+   "wetEdgeCells": 99,
+   "wetEdgeCellsOutside": 0,
+   "wetEdgeCellsOutsideSpanPlus50m": 0
+  },
+  {
+   "site": "01581920",
+   "run": "2026-12-04_041812",
+   "entrySide": "west",
+   "rt1EntrySide": "west",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    102,
+    150
+   ],
+   "channelWidthM": 28,
+   "inflowAlongM": 135,
+   "wetEdgeCells": 42,
+   "wetEdgeCellsOutside": 1,
+   "wetEdgeCellsOutsideSpanPlus50m": 0
+  },
+  {
+   "site": "0242354750",
+   "run": "2026-12-04_013001",
+   "entrySide": "north",
+   "rt1EntrySide": "north",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    1958,
+    1994
+   ],
+   "channelWidthM": 16,
+   "inflowAlongM": 1972,
+   "wetEdgeCells": 119,
+   "wetEdgeCellsOutside": 83,
+   "wetEdgeCellsOutsideSpanPlus50m": 15
+  },
+  {
+   "site": "03202750",
+   "run": "2026-12-04_075441",
+   "entrySide": "east",
+   "rt1EntrySide": "east",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    58,
+    110
+   ],
+   "channelWidthM": 32,
+   "inflowAlongM": 99,
+   "wetEdgeCells": 73,
+   "wetEdgeCellsOutside": 35,
+   "wetEdgeCellsOutsideSpanPlus50m": 0
+  },
+  {
+   "site": "03307000",
+   "run": "2026-12-04_031818",
+   "entrySide": "south",
+   "rt1EntrySide": "south",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    3698,
+    3746
+   ],
+   "channelWidthM": 28,
+   "inflowAlongM": 3728,
+   "wetEdgeCells": 221,
+   "wetEdgeCellsOutside": 181,
+   "wetEdgeCellsOutsideSpanPlus50m": 131
+  },
+  {
+   "site": "03500000",
+   "run": "2026-12-04_074255",
+   "entrySide": "south",
+   "rt1EntrySide": "south",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    1586,
+    1634
+   ],
+   "channelWidthM": 28,
+   "inflowAlongM": 1626,
+   "wetEdgeCells": 238,
+   "wetEdgeCellsOutside": 198,
+   "wetEdgeCellsOutsideSpanPlus50m": 119
+  },
+  {
+   "site": "04276842",
+   "run": "2026-12-04_102703",
+   "entrySide": "west",
+   "rt1EntrySide": "west",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    1642,
+    1710
+   ],
+   "channelWidthM": 48,
+   "inflowAlongM": 1698,
+   "wetEdgeCells": 55,
+   "wetEdgeCellsOutside": 5,
+   "wetEdgeCellsOutsideSpanPlus50m": 0
+  },
+  {
+   "site": "05382325",
+   "run": "2026-12-04_164511",
+   "entrySide": "north",
+   "rt1EntrySide": "north",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    4882,
+    4958
+   ],
+   "channelWidthM": 56,
+   "inflowAlongM": 4932,
+   "wetEdgeCells": 64,
+   "wetEdgeCellsOutside": 0,
+   "wetEdgeCellsOutsideSpanPlus50m": 0
+  },
+  {
+   "site": "05454000",
+   "run": "2026-12-04_040529",
+   "entrySide": "north",
+   "rt1EntrySide": "north",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    3666,
+    3702
+   ],
+   "channelWidthM": 16,
+   "inflowAlongM": 3673,
+   "wetEdgeCells": 117,
+   "wetEdgeCellsOutside": 84,
+   "wetEdgeCellsOutsideSpanPlus50m": 34
+  },
+  {
+   "site": "06342260",
+   "run": "2026-12-04_082221",
+   "entrySide": "west",
+   "rt1EntrySide": "west",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    694,
+    746
+   ],
+   "channelWidthM": 32,
+   "inflowAlongM": 729,
+   "wetEdgeCells": 44,
+   "wetEdgeCellsOutside": 0,
+   "wetEdgeCellsOutsideSpanPlus50m": 0
+  },
+  {
+   "site": "06402430",
+   "run": "2026-12-04_013617",
+   "entrySide": "west",
+   "rt1EntrySide": "west",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    498,
+    542
+   ],
+   "channelWidthM": 24,
+   "inflowAlongM": 514,
+   "wetEdgeCells": 18,
+   "wetEdgeCellsOutside": 0,
+   "wetEdgeCellsOutsideSpanPlus50m": 0
+  },
+  {
+   "site": "06622700",
+   "run": "2026-12-04_165327",
+   "entrySide": "east",
+   "rt1EntrySide": "east",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    82,
+    166
+   ],
+   "channelWidthM": 64,
+   "inflowAlongM": 108,
+   "wetEdgeCells": 65,
+   "wetEdgeCellsOutside": 0,
+   "wetEdgeCellsOutsideSpanPlus50m": 0
+  },
+  {
+   "site": "06836500",
+   "run": "2026-12-03_232955",
+   "entrySide": "west",
+   "rt1EntrySide": "west",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    3902,
+    4022
+   ],
+   "channelWidthM": 100,
+   "inflowAlongM": 3941,
+   "wetEdgeCells": 134,
+   "wetEdgeCellsOutside": 16,
+   "wetEdgeCellsOutsideSpanPlus50m": 0
+  },
+  {
+   "site": "06923250",
+   "run": "2026-12-04_141832",
+   "entrySide": "west",
+   "rt1EntrySide": "west",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    2074,
+    2138
+   ],
+   "channelWidthM": 44,
+   "inflowAlongM": 2121,
+   "wetEdgeCells": 125,
+   "wetEdgeCellsOutside": 63,
+   "wetEdgeCellsOutsideSpanPlus50m": 13
+  },
+  {
+   "site": "08053500",
+   "run": "2026-12-04_194956",
+   "entrySide": "west",
+   "rt1EntrySide": "west",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    1286,
+    1338
+   ],
+   "channelWidthM": 32,
+   "inflowAlongM": 1323,
+   "wetEdgeCells": 244,
+   "wetEdgeCellsOutside": 199,
+   "wetEdgeCellsOutsideSpanPlus50m": 138
+  },
+  {
+   "site": "09143000",
+   "run": "2026-12-04_014300",
+   "entrySide": "east",
+   "rt1EntrySide": "east",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    150,
+    190
+   ],
+   "channelWidthM": 20,
+   "inflowAlongM": 173,
+   "wetEdgeCells": 18,
+   "wetEdgeCellsOutside": 0,
+   "wetEdgeCellsOutsideSpanPlus50m": 0
+  },
+  {
+   "site": "09258050",
+   "run": "2026-12-04_171622",
+   "entrySide": "east",
+   "rt1EntrySide": "east",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    522,
+    670
+   ],
+   "channelWidthM": 128,
+   "inflowAlongM": 543,
+   "wetEdgeCells": 19,
+   "wetEdgeCellsOutside": 0,
+   "wetEdgeCellsOutsideSpanPlus50m": 0
+  },
+  {
+   "site": "10140700",
+   "run": "2026-12-03_213939",
+   "entrySide": "east",
+   "rt1EntrySide": "east",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    1866,
+    1918
+   ],
+   "channelWidthM": 32,
+   "inflowAlongM": 1902,
+   "wetEdgeCells": 81,
+   "wetEdgeCellsOutside": 35,
+   "wetEdgeCellsOutsideSpanPlus50m": 5
+  },
+  {
+   "site": "10265150",
+   "run": "2026-12-04_104018",
+   "entrySide": "west",
+   "rt1EntrySide": "west",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    2058,
+    2102
+   ],
+   "channelWidthM": 24,
+   "inflowAlongM": 2086,
+   "wetEdgeCells": 19,
+   "wetEdgeCellsOutside": 0,
+   "wetEdgeCellsOutsideSpanPlus50m": 0
+  },
+  {
+   "site": "13047600",
+   "run": "2026-12-03_234137",
+   "entrySide": "east",
+   "rt1EntrySide": "east",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    58,
+    114
+   ],
+   "channelWidthM": 36,
+   "inflowAlongM": 88,
+   "wetEdgeCells": 51,
+   "wetEdgeCellsOutside": 1,
+   "wetEdgeCellsOutsideSpanPlus50m": 0
+  },
+  {
+   "site": "14046890",
+   "run": "2026-12-04_175345",
+   "entrySide": "east",
+   "rt1EntrySide": "east",
+   "modelCellM": 2.0,
+   "closedSpanM": [
+    386,
+    530
+   ],
+   "channelWidthM": 124,
+   "inflowAlongM": 410,
+   "wetEdgeCells": 8,
+   "wetEdgeCellsOutside": 0,
+   "wetEdgeCellsOutsideSpanPlus50m": 0
+  }
+ ],
+ "notScanned": {
+  "retry list (runs with Revision 10 already)": [
+   "05063398",
+   "01608000",
+   "01672500",
+   "11372000",
+   "03565500",
+   "03431060",
+   "13147900",
+   "07326000"
+  ],
+  "04125460": "invalid setup, not run",
+  "01632900": "job 33, running under the old app when Revision 10 was pushed; scanned when it is filed",
+  "jobs 34-38": "run with Revision 10"
+ }
+}
