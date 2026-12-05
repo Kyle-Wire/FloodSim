@@ -1,5 +1,5 @@
 {
- "run": "2026-12-04_150735",
+ "run": "2026-12-05_001014",
  "project": "RT-2 13147900 A",
  "revision": 4,
  "rt2Revision": 8,
@@ -76,7 +76,7 @@
     null
    ],
    "wetCells": 0,
-   "samples": 4,
+   "samples": 5,
    "driftMm": null,
    "qGauge": 0,
    "qOutlet": 0,
