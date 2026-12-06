@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06T14:50:10.382Z",
+ "made": "2026-12-06T16:36:56.616Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -909,6 +909,53 @@
     }
    ],
    "checked": "2026-12-06T14:50:10.380Z"
+  },
+  {
+   "id": "06923250",
+   "project": "RT-3 06923250 A dry",
+   "run": "2026-12-06_113616",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Niangua River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9877,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9952,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9959,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-06T16:36:56.614Z"
   }
  ]
 }
