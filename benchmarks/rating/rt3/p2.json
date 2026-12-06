@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06T05:47:55.239Z",
+ "made": "2026-12-06T07:13:10.778Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -528,6 +528,58 @@
     }
    ],
    "checked": "2026-12-06T05:47:55.238Z"
+  },
+  {
+   "id": "03500000",
+   "project": "RT-3 03500000 A dry",
+   "run": "2026-12-06_021231",
+   "pass": false,
+   "why": "gauge section passes 62 % of the top inflow (90 % needed)",
+   "setup": "ok",
+   "entry": [
+    "Little Tennessee River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.6188,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 9,
+      "driftMm": 0
+     }
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.7555,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9156,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    }
+   ],
+   "checked": "2026-12-06T07:13:10.777Z"
   }
  ]
 }
