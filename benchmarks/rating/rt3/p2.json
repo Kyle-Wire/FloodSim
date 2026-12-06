@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06T07:13:10.778Z",
+ "made": "2026-12-06T07:25:33.334Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -580,6 +580,53 @@
     }
    ],
    "checked": "2026-12-06T07:13:10.777Z"
+  },
+  {
+   "id": "03202750",
+   "project": "RT-3 03202750 A dry",
+   "run": "2026-12-06_022447",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Clear Fork"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1,
+     "wetCells": 21,
+     "deepCells": 21,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9998,
+     "wetCells": 21,
+     "deepCells": 21,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9996,
+     "wetCells": 21,
+     "deepCells": 21,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    }
+   ],
+   "checked": "2026-12-06T07:25:33.333Z"
   }
  ]
 }
