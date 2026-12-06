@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06T07:42:06.253Z",
+ "made": "2026-12-06T07:58:52.455Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -674,6 +674,53 @@
     }
    ],
    "checked": "2026-12-06T07:42:06.252Z"
+  },
+  {
+   "id": "010965852",
+   "project": "RT-3 010965852 A dry",
+   "run": "2026-12-06_025819",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Beaver Brook"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0003,
+     "wetCells": 8,
+     "deepCells": 8,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0014,
+     "wetCells": 8,
+     "deepCells": 8,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0104,
+     "wetCells": 8,
+     "deepCells": 8,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0.5,
+     "samples": 9
+    }
+   ],
+   "checked": "2026-12-06T07:58:52.453Z"
   }
  ]
 }
