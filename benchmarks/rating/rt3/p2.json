@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06T19:41:08.544Z",
+ "made": "2026-12-06T19:57:08.196Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -1258,6 +1258,53 @@
     }
    ],
    "checked": "2026-12-06T19:41:08.542Z"
+  },
+  {
+   "id": "09258050",
+   "project": "RT-3 09258050 A dry",
+   "run": "2026-12-06_145623",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Muddy Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0003,
+     "wetCells": 29,
+     "deepCells": 29,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9996,
+     "wetCells": 29,
+     "deepCells": 29,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0008,
+     "wetCells": 29,
+     "deepCells": 29,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    }
+   ],
+   "checked": "2026-12-06T19:57:08.195Z"
   }
  ]
 }
