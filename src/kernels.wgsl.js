@@ -9,6 +9,7 @@ struct Params {
   bcS: u32, bcN: u32, nInlets: u32, stage: f32,
   tilesX: u32, tilesY: u32, tiles: u32, nBar: u32,
   nLine: u32, lts: u32, flags: u32, nLoss: u32, // flags: 1 implicitFriction, 2 stepFlux (F26; stepFlux off under lts); nLoss: form-loss cells
+  nWall: u32, pw0: u32, pw1: u32, pw2: u32,     // cycle 1 F5: cells with a higher interior neighbour (wallFriction kernel)
 };
 const GH: i32 = 2;
 override STAGE: u32 = 0u;
@@ -1064,6 +1065,40 @@ fn formLoss(@builtin(global_invocation_id) gid: vec3u) {
   let a = dt * LSK[m] * sqrt(q.y * q.y + q.z * q.z) / q.x;
   let k = select(1.0 + a, 0.5 * (1.0 + sqrt(1.0 + 4.0 * a)), (P.flags & 1u) != 0u);
   q.y = q.y / k; q.z = q.z / k;
+  U[c] = q;
+}
+
+// ---- bank wall friction (cycle 1 F5; CPUSolver o.wallFriction): sparse, one thread per listed cell, after formLoss, as
+// CPUSolver._sources. Each face whose neighbour's ground is higher adds wetted bank perimeter e = (r/Δz)(√(dx² + Δz²) − dx),
+// r = min(Δz, h); faces across x slow hv, faces across y slow hu, by the cell's Manning factor × Σe/dx.
+@group(0) @binding(46) var<storage, read> WLC: array<u32>;          // padded cell
+fn wallPer(c: u32, q: u32, d: f32) -> f32 {
+  let dz = S[q].x - S[c].x;
+  if (!(dz > 0.0)) { return 0.0; }
+  let r = min(dz, d);
+  return (r / dz) * (sqrt(P.dx * P.dx + dz * dz) - P.dx);
+}
+@compute @workgroup_size(64)
+fn wallFriction(@builtin(global_invocation_id) gid: vec3u) {
+  let m = gid.x;
+  if (m >= P.nWall) { return; }
+  let dt = DT[0];
+  if (dt <= 0.0) { return; }
+  let c = WLC[m];
+  var q = U[c];
+  let d = q.x, nn = S[c].y;
+  if (d <= P.hdry || !(nn > 0.0)) { return; }
+  let i = c % P.NX; let j = c / P.NX; let gh = u32(GH);
+  var ex = 0.0; var ey = 0.0;
+  if (i > gh) { ex += wallPer(c, c - 1u, d); }
+  if (i < P.NX - gh - 1u) { ex += wallPer(c, c + 1u, d); }
+  if (j > gh) { ey += wallPer(c, c - P.NX, d); }
+  if (j < P.NY - gh - 1u) { ey += wallPer(c, c + P.NX, d); }
+  if (!(ex > 0.0 || ey > 0.0)) { return; }
+  let a = dt * P.g * nn * nn / pow(d, 4.0 / 3.0) * sqrt(q.y * q.y + q.z * q.z) / d;
+  let imp = (P.flags & 1u) != 0u;
+  if (ey > 0.0) { let w = a * ey / P.dx; q.y = q.y / select(1.0 + w, 0.5 * (1.0 + sqrt(1.0 + 4.0 * w)), imp); }
+  if (ex > 0.0) { let w = a * ex / P.dx; q.z = q.z / select(1.0 + w, 0.5 * (1.0 + sqrt(1.0 + 4.0 * w)), imp); }
   U[c] = q;
 }
 

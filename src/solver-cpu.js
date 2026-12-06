@@ -53,6 +53,12 @@ export class CPUSolver {
    *               formLoss K/(2L) loses K·V²/2g of head (benchmarks/physics/bridge). Depth is untouched. Not with lts.
    *  Every step also tracks the hazard products of src/hazard.js per cell (this.hz, readHazard), as the GPU does.
    */
+  /*  wallFriction  cycle 1 F5 (benchmarks/cycles/c1 S5), default false: a 2D model has no bank friction (F27). For a wet
+   *               cell and each face whose neighbour's ground is higher, the wetted part of the bank between the two
+   *               centres (a straight slope, rise Δz over dx) adds perimeter e = (r/Δz)(√(dx² + Δz²) − dx), r = min(Δz, h):
+   *               a vertical wall adds r, gentle ground about 0. Faces across x slow hv, faces across y slow hu, by the
+   *               cell's own Manning factor × Σe/dx, in the same explicit or implicit form as the bed friction.
+   *               Not with lts. */
   constructor(o) {
     this.nx = o.nx; this.ny = o.ny; this.dx = o.dx;
     this.NX = o.nx + 2 * GH; this.NY = o.ny + 2 * GH;
@@ -129,6 +135,16 @@ export class CPUSolver {
       if (o.formLoss.length !== this.nx * this.ny) throw new Error('formLoss needs one value per interior cell');
       for (let k = 0; k < o.formLoss.length; k++) if (o.formLoss[k] > 0) { this.lossCells.push(nIn(k % this.nx, (k / this.nx) | 0)); this.lossK.push(o.formLoss[k]); }
       if (this.lossCells.length && this.lts) throw new Error('formLoss (bridge losses) is not available with local time stepping');
+    }
+    // cycle 1 F5: the cells that have a higher interior neighbour (their wall faces are found each step from z and h)
+    this.wallFriction = !!o.wallFriction; this.wallCells = [];
+    if (this.wallFriction) {
+      if (this.lts) throw new Error('wallFriction is not available with local time stepping');
+      for (let j = GH; j < this.NY - GH; j++) for (let i = GH; i < this.NX - GH; i++) {
+        const c = j * this.NX + i; if (!this.M[c]) continue;
+        const nb = [i > GH ? c - 1 : -1, i < this.NX - GH - 1 ? c + 1 : -1, j > GH ? c - this.NX : -1, j < this.NY - GH - 1 ? c + this.NX : -1];
+        if (nb.some(q => q >= 0 && Number.isFinite(this.z[q]) && this.z[q] > this.z[c])) this.wallCells.push(c);
+      }
     }
     if (this.lts) {
       const tx = Math.ceil(this.nx / LTS_TILE), ty = Math.ceil(this.ny / LTS_TILE); // tiles that hold cells
@@ -506,6 +522,20 @@ export class CPUSolver {
       const a = dt * this.lossK[m] * Math.hypot(hu[c], hv[c]) / d;
       const k = this.implicitFriction ? 0.5 * (1 + Math.sqrt(1 + 4 * a)) : 1 + a;
       hu[c] /= k; hv[c] /= k;
+    }
+    if (this.wallFriction) { // cycle 1 F5: bank wall friction, after the bed friction (see the constructor's note)
+      const dx = this.dx, NXp = this.NX, z = this.z;
+      const per = (c, q, d) => { if (q < 0) return 0; const dz = z[q] - z[c]; if (!(dz > 0) || !Number.isFinite(dz)) return 0; const r = Math.min(dz, d); return (r / dz) * (Math.sqrt(dx * dx + dz * dz) - dx); };
+      for (const c of this.wallCells) {
+        const d = h[c]; if (d <= hdry || !(n[c] > 0) || (sel && !sel(c))) continue;
+        const i = c % NXp, j = (c / NXp) | 0;
+        const ex = per(c, i > GH ? c - 1 : -1, d) + per(c, i < NXp - GH - 1 ? c + 1 : -1, d); // faces across x: slow hv
+        const ey = per(c, j > GH ? c - NXp : -1, d) + per(c, j < this.NY - GH - 1 ? c + NXp : -1, d); // faces across y: slow hu
+        if (!(ex > 0 || ey > 0)) continue;
+        const a = dt * g * n[c] * n[c] / Math.pow(d, 4 / 3) * Math.hypot(hu[c], hv[c]) / d;
+        const f = (w) => (this.implicitFriction ? 0.5 * (1 + Math.sqrt(1 + 4 * a * w)) : 1 + a * w);
+        if (ey > 0) hu[c] /= f(ey / dx); if (ex > 0) hv[c] /= f(ex / dx);
+      }
     }
     for (let j = 0; j < this.ny; j++) for (let i = 0; i < this.nx; i++) { // hazard products, as the GPU hazard kernel
       const c = this.idx(i, j); if (!M[c] || (sel && !sel(c))) continue;

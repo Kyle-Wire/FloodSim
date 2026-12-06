@@ -1,0 +1,80 @@
+{
+ "run": "2026-12-06T15:12:18.014Z",
+ "commit": "a48fcad",
+ "srcDirty": false,
+ "cases": [
+  "S3"
+ ],
+ "candidate": false,
+ "pass": true,
+ "rows": [
+  {
+   "id": "S3a",
+   "name": "K 0.05: 2D afflux within 10 % of the 1D profile with the loss at 50 and 100 m",
+   "pass": true,
+   "ups": [
+    10,
+    50,
+    100,
+    300
+   ],
+   "afflux2D": [
+    0.0107,
+    0.0103,
+    0.0098,
+    0.008
+   ],
+   "afflux1D": [
+    0.0108,
+    0.0104,
+    0.0099,
+    0.008
+   ],
+   "ratio": [
+    0.9923,
+    0.9937,
+    0.9938,
+    0.994
+   ],
+   "formula": 0.011
+  },
+  {
+   "id": "S3b",
+   "name": "1D reference = K V²/2g/(1 − Fr²) within 5 % at 10 m (K 0.05)",
+   "pass": true,
+   "oneD": 0.0108,
+   "formula": 0.011,
+   "ratio": 0.9816
+  },
+  {
+   "id": "S3a",
+   "name": "K 0.42: 2D afflux within 10 % of the 1D profile with the loss at 50 and 100 m",
+   "pass": true,
+   "ups": [
+    10,
+    50,
+    100,
+    300
+   ],
+   "afflux2D": [
+    0.0844,
+    0.0813,
+    0.0774,
+    0.0635
+   ],
+   "afflux1D": [
+    0.0866,
+    0.0834,
+    0.0794,
+    0.0651
+   ],
+   "ratio": [
+    0.9746,
+    0.975,
+    0.975,
+    0.975
+   ],
+   "formula": 0.0926
+  }
+ ]
+}

@@ -55,11 +55,12 @@ import { markBands, mapBands } from '../src/uncertainty.js';
 import { gaugeScore, hydrographScore, matchEvent } from '../src/validate.js';
 import { findGauges, gaugeFlows, annualPeaks, lp3, designHydrograph, recordedHydrograph, riverEntries, entryCells, entryEdge, InflowLinks, CFS, basinAreaKm2, areaRatioScale } from '../src/inflow.js';
 import { STANDARDS, HazardTracker, WET, VCUT } from '../src/hazard.js';
-import { findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, steadyGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, levelGauge } from '../src/waterlevels.js';
+import { findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, steadyGaugeCells, sectionGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, levelGauge } from '../src/waterlevels.js';
 import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection, edgeBC, MAP_SIDE } from '../src/outlet.js';
 import * as FEMA from '../src/fema.js';
 import * as WIN from '../src/window.js';
-import { CURVES, flatWater, accumulation, carveChannels } from '../src/bathymetry.js';
+import { CURVES, flatWater, accumulation, carveChannels, bed1Bankfull } from '../src/bathymetry.js';
+import { channelRoughness, waterComponents } from '../src/roughness.js';
 import { blueTopoGrid, mergeSurvey } from '../src/topobathy.js';
 import * as CK from '../src/checkpoint.js';
 import { initBatch } from './batch-ui.js';
@@ -2083,7 +2084,11 @@ function gaugeWatchAt(r, levels, t0, steadyRun) {
   for (const g of levels) {
     const k = cellAt(fine, c, F, g.lon, g.lat); if (k < 0 || !c.mask[k] || (c.inside && !c.inside[k])) continue;
     const near = steadyRun ? steadyGaugeCells(c, water, k, R, Math.ceil(50 / (F * fine.dx))) : waterNear(c, water, k, R);
-    gauges.push({ g, cells: nearestCells(c, near, k, 200), series: [], wse: [] });
+    // cycle 1 F6 (steadyTest.reader 'section', with steadyTest.stem [[lon, lat], …]): read the gauge's own section across
+    // the main stem each minute (src/waterlevels.js sectionGaugeCells) instead of the cells nearest it
+    const sdr = steadyRun ? steady() : null, section = sdr?.reader === 'section' && Array.isArray(sdr.stem) && sdr.stem.length > 1
+      ? { stem: toCells(fine, sdr.stem).map(([x, y]) => [x / F, y / F]), gauge: [k % c.nx, (k / c.nx) | 0], halfAlong: Math.max(1, Math.ceil(10 / (F * fine.dx))) } : null;
+    gauges.push({ g, cells: nearestCells(c, near, k, 200), series: [], wse: [], ...(section ? { section, spread: [] } : {}) });
   }
   return gauges.length ? { t0, gauges, next: 0, steady: steadyRun } : null;
 }
@@ -2106,6 +2111,10 @@ async function pointWatch(r) {
 function recordGauges(r, out, t) {
   const w = r.gaugeWatch, z = r.c.z; w.next = t + 60;
   for (const gw of w.gauges) {
+    if (gw.section) { // cycle 1 F6: the median over the gauge's wet section, its range kept as the spread
+      const hv = new Proxy({}, { get: (_, q) => out[2 * Number(q)] }), sc = sectionGaugeCells({ nx: r.c.nx, ny: r.c.ny, z }, hv, gw.section.stem, gw.section.gauge, { halfAlong: gw.section.halfAlong });
+      gw.series.push([w.t0 + t * 1000, sc ? Math.round(sc.level * 1000) / 1000 : null]); gw.spread.push(sc ? Math.round(sc.spread * 1000) / 1000 : null); continue;
+    }
     const row = gw.cells.map(q => (out[2 * q] > 0.1 ? Math.round((z[q] + out[2 * q]) * 1000) / 1000 : null));
     gw.wse?.push(row); gw.series.push([w.t0 + t * 1000, median9(row)]);
   }
@@ -3803,11 +3812,22 @@ function carveBathymetry(m, mode, sv) {
   }
   const water = flatWater(m.zLidar, nx, ny, seeds);
   m.acc ??= accumulation(m.zLidar, nx, ny);
-  const r = carveChannels(m.zLidar, nx, ny, fine.dx, water, { entries: inflow.entries.filter(en => en.areaKm2).map(en => ({ x: en.at[0], y: en.at[1], areaKm2: en.areaKm2 })), curve: CURVES[mode], acc: m.acc });
+  const r = carveChannels(m.zLidar, nx, ny, fine.dx, water, { entries: inflow.entries.filter(en => en.areaKm2).map(en => ({ x: en.at[0], y: en.at[1], areaKm2: en.areaKm2 })), curve: CURVES[mode], acc: m.acc,
+    // cycle 1 F1 (A1): with the BED-1 curve and a known flood flow per km² (steadyTest.q2PerKm2), size by the runoff laws
+    bankfullAt: mode === 'BED1' && steady()?.q2PerKm2 > 0 ? (c) => bed1Bankfull(c.areaKm2, steady().q2PerKm2 * c.areaKm2) : null });
   // the bed's sources in order of trust: BlueTopo's survey, then HEC-RAS cross-sections (Area → Cross-sections), then the curves
   const beds = m.xsBed ? RAS.layerBeds(sv?.cells ? sv.z : null, m.xsBed.z, nx * ny) : sv?.cells ? { z: sv.z } : null;
   const mg = beds ? mergeSurvey(m.zLidar, water, beds.z, r.dz, fine.dx * fine.dx) : null, dz = mg ? mg.dz : r.dz, volume = mg ? mg.volume.surveyed + mg.volume.estimated : r.volume;
   for (let k = 0; k < dz.length; k++) if (dz[k]) base.z[k] = m.zLidar[k] - dz[k];
+  // cycle 1 F2 (steadyTest.channelN 'jarrett'): channel n rising with the river's own water-surface slope (src/roughness.js),
+  // R = the carved channel's mean depth; the land-cover table's n is kept to restore when the switch is off
+  if (m.f.manning0) m.f.manning.set(m.f.manning0);
+  if (steady()?.channelN === 'jarrett') {
+    m.f.manning0 ??= Float64Array.from(m.f.manning);
+    const comps = waterComponents(water, nx, ny).map(cells => ({ cells, R: Math.max(0.3, cells.reduce((a, k) => a + dz[k], 0) / cells.length) }));
+    const rr = channelRoughness(m.f.manning, m.zLidar, nx, ny, fine.dx, comps); m.f.manning.set(rr.n);
+    log(`Channel roughness by slope (Jarrett 1984): ${rr.comps.filter(c => c.n).map(c => `n ${c.n.toFixed(3)} at slope ${(c.slope * 1000).toFixed(1)} m/km`).join('; ') || 'no channel steeper than 2 m/km'}`, 'ok', 'Jarrett 1984 (USGS WRI 84-4247)');
+  }
   let xsCells = 0, xsVol = 0; if (m.xsBed) for (let k = 0; k < dz.length; k++) if (water[k] && !(sv?.cells && !Number.isNaN(sv.z[k])) && !Number.isNaN(m.xsBed.z[k])) { xsCells++; xsVol += dz[k] * fine.dx * fine.dx; }
   const bt = mg ? mg.surveyed - xsCells : 0;
   m.bathy = { curve: mode, dz, comps: r.comps, volume, surveyed: bt ? { cells: bt, volume: mg.volume.surveyed - xsVol, tiles: sv.tiles } : null, ...(xsCells ? { xs: { cells: xsCells, volume: xsVol, source: m.xsBed.label } } : {}) };

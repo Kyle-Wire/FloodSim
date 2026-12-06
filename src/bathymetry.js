@@ -31,6 +31,17 @@ export const CURVES = {
 // over curve ratios at 91 non-RT USGS gauges near Q2 (benchmarks/rating/bed/results.json: width × 1.896, depth × 2.033).
 // A separate choice: the curves above are unchanged, so a run that does not pick it is bit-identical.
 export const BED1_SCALE = { W: 1.896, D: 2.033 };
+/**
+ * Cycle 1 F1, amendment A1 (gridzip-lab Protocol 26 / FINDINGS-26): BED-1's 91 gauges say the measured channel over the
+ * nationwide curve grows with flood flow per km² of basin (Leopold & Maddock: geometry follows discharge). Bankfull W and
+ * D (m) for a drainage area (km²) and its Q2 (median annual peak, m³/s), the area clamped to 10-2,000 km² and Q2/A to
+ * 0.03-1.5 m³/s/km² inside the laws (the fit's range, widened slightly). Without a Q2 use CURVES.BED1.
+ */
+export function bed1Bankfull(areaKm2, q2) {
+  const A = Math.min(2000, Math.max(10, areaKm2)), r = Math.log(Math.min(1.5, Math.max(0.03, q2 / areaKm2)));
+  const b = bankfull(areaKm2, CURVES.USA);
+  return { W: b.W * Math.exp(0.100 + 0.185 * Math.log(A) + 0.417 * r), D: b.D * Math.exp(0.967 + 0.327 * r) };
+}
 CURVES.BED1 = { label: 'Nationwide, scaled by BED-1 (measured channels near Q2)', w: [CURVES.USA.w[0] * BED1_SCALE.W, CURVES.USA.w[1]], d: [CURVES.USA.d[0] * BED1_SCALE.D, CURVES.USA.d[1]] };
 /** Bankfull width and depth (m) for a drainage area (km²). */
 export function bankfull(areaKm2, curve = CURVES.USA) {
@@ -95,7 +106,7 @@ function maxFilter(v, nx, ny, r) {
  * extra drainage area (km²) entering at water cell k from off the model (NLDI at a river entry), or 0. curve: CURVES
  * entry. → { dz: Float32Array (depth carved below the surface, ≥ 0), comps: [{ cells, areaKm2, W, D, bank, dc, volume }], volume }
  */
-export function carveChannels(z, nx, ny, dx, water, { areaAt = () => 0, entries = [], reach = 40, curve = CURVES.USA, minDepth = 0.3, minCells = 20, acc = null } = {}) {
+export function carveChannels(z, nx, ny, dx, water, { areaAt = () => 0, entries = [], reach = 40, curve = CURVES.USA, minDepth = 0.3, minCells = 20, acc = null, bankfullAt = null } = {}) {
   const N = nx * ny, dz = new Float32Array(N), { id, count } = labels(water, nx, ny);
   acc ??= accumulation(z, nx, ny);
   const cellKm2 = dx * dx / 1e6, comps = Array.from({ length: count }, () => ({ cells: [], areaKm2: 0, ext: 0 }));
@@ -110,7 +121,7 @@ export function carveChannels(z, nx, ny, dx, water, { areaAt = () => 0, entries 
   let total = 0;
   for (const c of comps) {
     if (c.cells.length < minCells) { c.skipped = true; continue; }
-    c.areaKm2 += c.ext; const { W, D } = bankfull(c.areaKm2, curve); Object.assign(c, { W, D });
+    c.areaKm2 += c.ext; const { W, D } = (bankfullAt && bankfullAt(c)) || bankfull(c.areaKm2, curve); Object.assign(c, { W, D }); // bankfullAt: cycle 1 F1 hook (e.g. bed1Bankfull with a known Q2); null → the curve
     // bank height above the flattened surface: from each edge cell, the highest ground within half the bankfull width
     // walking straight away from the water (the bank top); the median over the edge
     const rises = [], R = Math.max(3, Math.min(15, Math.round(W / 2 / dx)));

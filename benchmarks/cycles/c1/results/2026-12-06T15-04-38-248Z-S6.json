@@ -1,0 +1,57 @@
+{
+ "run": "2026-12-06T15:04:38.248Z",
+ "commit": "a48fcad",
+ "srcDirty": false,
+ "cases": [
+  "S6"
+ ],
+ "candidate": false,
+ "pass": true,
+ "rows": [
+  {
+   "id": "S6a",
+   "name": "terrace 75 m",
+   "pass": true,
+   "level": 10.275,
+   "oneD": 10.278,
+   "err": -0.003,
+   "spread": 0.2708,
+   "cells": 96,
+   "dryIn": 0,
+   "oldCells": 200,
+   "oldDry": 200,
+   "oldLevel": null
+  },
+  {
+   "id": "S6b",
+   "name": "RT-2 fault shapes (01608000, 11372000): channel cells, no dry cell",
+   "pass": true,
+   "cases": [
+    {
+     "name": "01608000 shape (60 m off the line)",
+     "level": 10.2542,
+     "oneD": 10.254,
+     "err": 0.0002,
+     "spread": 0.2068,
+     "cells": 94,
+     "dryIn": 0,
+     "oldCells": 159,
+     "oldDry": 0,
+     "oldLevel": 10.2957
+    },
+    {
+     "name": "11372000 shape (set back 45 m)",
+     "level": 10.386,
+     "oneD": 10.382,
+     "err": 0.004,
+     "spread": 0.3952,
+     "cells": 90,
+     "dryIn": 0,
+     "oldCells": 378,
+     "oldDry": 0,
+     "oldLevel": 10.3648
+    }
+   ]
+  }
+ ]
+}
