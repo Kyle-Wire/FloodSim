@@ -27,6 +27,11 @@ export const CURVES = {
   IMP: { label: 'Intermontane Plateaus', w: [1.11, 0.415], d: [0.07, 0.329] },
   PMS: { label: 'Pacific Mountain System', w: [2.76, 0.399], d: [0.23, 0.294] },
 };
+// Cycle 1 F1 (benchmarks/cycles/c1, CANDIDATE.md S1): the nationwide curve scaled by FloodSim BED-1's median measured
+// over curve ratios at 91 non-RT USGS gauges near Q2 (benchmarks/rating/bed/results.json: width × 1.896, depth × 2.033).
+// A separate choice: the curves above are unchanged, so a run that does not pick it is bit-identical.
+export const BED1_SCALE = { W: 1.896, D: 2.033 };
+CURVES.BED1 = { label: 'Nationwide, scaled by BED-1 (measured channels near Q2)', w: [CURVES.USA.w[0] * BED1_SCALE.W, CURVES.USA.w[1]], d: [CURVES.USA.d[0] * BED1_SCALE.D, CURVES.USA.d[1]] };
 /** Bankfull width and depth (m) for a drainage area (km²). */
 export function bankfull(areaKm2, curve = CURVES.USA) {
   return { W: curve.w[0] * areaKm2 ** curve.w[1], D: curve.d[0] * areaKm2 ** curve.d[1] };

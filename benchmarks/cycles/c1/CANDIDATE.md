@@ -162,3 +162,18 @@ inside this cycle; it goes back to research.
 ## Results
 
 Written in `RESULTS.md` beside this file, with every case's verdict, the run files and the code commit.
+
+## Amendments
+
+**A1 (6 Dec 2026, ~16:30 UTC, before any S-case ran; seen: Protocol 26 results only, gridzip-lab FINDINGS-26).**
+Protocol 26 Part B named `bed_runoff` a lead for depth and `bed_runoff` + `bed_area` for width (5/5 folds each). As S1
+said it would, F1 changes before S1 runs:
+- `bed1Bankfull(areaKm2, q2)` gives W = Bieger_USA_W(A) · exp(0.100 + 0.185 ln A + 0.417 ln(Q2/A)) and
+  D = Bieger_USA_D(A) · exp(0.967 + 0.327 ln(Q2/A)), with A clamped to 10-2,000 km² and Q2/A to 0.03-1.5 m³/s/km² inside
+  the laws (the fit's range, widened slightly). Where Q2 is not known, `CURVES.BED1` (the national ×1.896 / ×2.033)
+  is used. `carveChannels` takes the law through a new optional `bankfullAt(comp)` hook; without it nothing changes.
+- **S1a** becomes: `CURVES.BED1` equals the national curve × (1.896, 2.033), and `bed1Bankfull` equals the two laws
+  to 1e-12 against the hand values in `ref.mjs` at five (A, Q2) points, including two clamped ones.
+- **S1b** is unchanged (B18b through `CURVES.BED1`; no Q2 in that valley).
+- **S1c**'s valley gets Q2 = the true channel's bankfull flow, and its area is chosen so that `bed1Bankfull` gives the
+  true W and D within 10 %; the pass rule is unchanged.
