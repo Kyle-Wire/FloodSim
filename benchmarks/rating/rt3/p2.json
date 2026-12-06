@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06T05:27:25.228Z",
+ "made": "2026-12-06T05:47:55.239Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -481,6 +481,53 @@
     }
    ],
    "checked": "2026-12-06T05:27:25.227Z"
+  },
+  {
+   "id": "05063398",
+   "project": "RT-3 05063398 A dry",
+   "run": "2026-12-06_004716",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "South Branch Wild Rice River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9238,
+     "wetCells": 28,
+     "deepCells": 28,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9619,
+     "wetCells": 28,
+     "deepCells": 28,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.987,
+     "wetCells": 28,
+     "deepCells": 28,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-06T05:47:55.238Z"
   }
  ]
 }
