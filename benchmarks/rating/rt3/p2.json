@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06T19:57:08.196Z",
+ "made": "2026-12-06T20:20:37.763Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -1305,6 +1305,53 @@
     }
    ],
    "checked": "2026-12-06T19:57:08.195Z"
+  },
+  {
+   "id": "14046890",
+   "project": "RT-3 14046890 A dry",
+   "run": "2026-12-06_152005",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Pine Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0001,
+     "wetCells": 7,
+     "deepCells": 7,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0006,
+     "wetCells": 5,
+     "deepCells": 5,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9998,
+     "wetCells": 2,
+     "deepCells": 2,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-06T20:20:37.762Z"
   }
  ]
 }
