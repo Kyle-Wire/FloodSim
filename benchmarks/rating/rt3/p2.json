@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06T07:25:33.334Z",
+ "made": "2026-12-06T07:42:06.253Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -627,6 +627,53 @@
     }
    ],
    "checked": "2026-12-06T07:25:33.333Z"
+  },
+  {
+   "id": "06342260",
+   "project": "RT-3 06342260 A dry",
+   "run": "2026-12-06_024132",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Square Butte Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9995,
+     "wetCells": 28,
+     "deepCells": 28,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0007,
+     "wetCells": 28,
+     "deepCells": 28,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0007,
+     "wetCells": 27,
+     "deepCells": 27,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    }
+   ],
+   "checked": "2026-12-06T07:42:06.252Z"
   }
  ]
 }
