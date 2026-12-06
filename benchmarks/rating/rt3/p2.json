@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06T04:58:44.451Z",
+ "made": "2026-12-06T05:27:25.228Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -434,6 +434,53 @@
     }
    ],
    "checked": "2026-12-06T04:58:44.450Z"
+  },
+  {
+   "id": "01608000",
+   "project": "RT-3 01608000 A dry",
+   "run": "2026-12-06_002653",
+   "pass": false,
+   "why": "no gauge cell over 10 cm at step 1, 2, 3; not steady at step 1L, 2L, 3L (L level, Q flow, R ordering; Revision 2: 20 min where 10 min has under 5 readings)",
+   "setup": "invalid: no water at the gauge at the top step",
+   "entry": [
+    "South Fork South Branch Potomac River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0002,
+     "wetCells": 0,
+     "deepCells": 0,
+     "steadyLevel": false,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 6
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0009,
+     "wetCells": 0,
+     "deepCells": 0,
+     "steadyLevel": false,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.001,
+     "wetCells": 0,
+     "deepCells": 0,
+     "steadyLevel": false,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-06T05:27:25.227Z"
   }
  ]
 }
