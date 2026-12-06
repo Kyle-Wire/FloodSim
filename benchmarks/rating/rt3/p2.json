@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06T18:01:23.296Z",
+ "made": "2026-12-06T18:56:56.720Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -1097,6 +1097,63 @@
     }
    ],
    "checked": "2026-12-06T18:01:23.294Z"
+  },
+  {
+   "id": "05382325",
+   "project": "RT-3 05382325 A dry",
+   "run": "2026-12-06_135614",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "La Crosse River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0009,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0019,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 8,
+      "driftMm": 0
+     }
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9984,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 7,
+      "driftMm": 0
+     }
+    }
+   ],
+   "checked": "2026-12-06T18:56:56.719Z"
   }
  ]
 }
