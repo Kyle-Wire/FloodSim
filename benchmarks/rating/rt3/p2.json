@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06T16:36:56.616Z",
+ "made": "2026-12-06T17:18:50.215Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -956,6 +956,53 @@
     }
    ],
    "checked": "2026-12-06T16:36:56.614Z"
+  },
+  {
+   "id": "03565500",
+   "project": "RT-3 03565500 A dry",
+   "run": "2026-12-06_121818",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Oostanaula Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0003,
+     "wetCells": 21,
+     "deepCells": 21,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9992,
+     "wetCells": 19,
+     "deepCells": 19,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9995,
+     "wetCells": 19,
+     "deepCells": 19,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    }
+   ],
+   "checked": "2026-12-06T17:18:50.214Z"
   }
  ]
 }
