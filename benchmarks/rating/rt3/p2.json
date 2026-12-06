@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06T17:48:18.277Z",
+ "made": "2026-12-06T18:01:23.296Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -1050,6 +1050,53 @@
     }
    ],
    "checked": "2026-12-06T17:48:18.275Z"
+  },
+  {
+   "id": "13147900",
+   "project": "RT-3 13147900 A dry",
+   "run": "2026-12-06_130041",
+   "pass": false,
+   "why": "gauge section passes 80 % of the top inflow (90 % needed)",
+   "setup": "ok",
+   "entry": [
+    "NLDI main stem"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.7965,
+     "wetCells": 167,
+     "deepCells": 167,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.863,
+     "wetCells": 113,
+     "deepCells": 113,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9335,
+     "wetCells": 104,
+     "deepCells": 104,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    }
+   ],
+   "checked": "2026-12-06T18:01:23.294Z"
   }
  ]
 }
