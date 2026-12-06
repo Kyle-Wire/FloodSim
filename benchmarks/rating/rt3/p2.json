@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06T17:18:50.215Z",
+ "made": "2026-12-06T17:48:18.277Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -1003,6 +1003,53 @@
     }
    ],
    "checked": "2026-12-06T17:18:50.214Z"
+  },
+  {
+   "id": "03431060",
+   "project": "RT-3 03431060 A dry",
+   "run": "2026-12-06_124740",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "NLDI main stem"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0002,
+     "wetCells": 189,
+     "deepCells": 189,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1,
+     "wetCells": 189,
+     "deepCells": 189,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0017,
+     "wetCells": 189,
+     "deepCells": 189,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    }
+   ],
+   "checked": "2026-12-06T17:48:18.275Z"
   }
  ]
 }
