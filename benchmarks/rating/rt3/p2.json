@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06T18:56:56.720Z",
+ "made": "2026-12-06T19:06:51.065Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -1154,6 +1154,53 @@
     }
    ],
    "checked": "2026-12-06T18:56:56.719Z"
+  },
+  {
+   "id": "06622700",
+   "project": "RT-3 06622700 A dry",
+   "run": "2026-12-06_140609",
+   "pass": false,
+   "why": "not steady at step 3R (L level, Q flow, R ordering; Revision 2: 20 min where 10 min has under 5 readings)",
+   "setup": "ok",
+   "entry": [
+    "North Brush Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0002,
+     "wetCells": 30,
+     "deepCells": 30,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0.5,
+     "samples": 8
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0003,
+     "wetCells": 30,
+     "deepCells": 30,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0006,
+     "wetCells": 28,
+     "deepCells": 28,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": false,
+     "driftMm": 0,
+     "samples": 9
+    }
+   ],
+   "checked": "2026-12-06T19:06:51.064Z"
   }
  ]
 }
