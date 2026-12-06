@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06T08:56:56.256Z",
+ "made": "2026-12-06T09:10:59.629Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -815,6 +815,53 @@
     }
    ],
    "checked": "2026-12-06T08:56:56.255Z"
+  },
+  {
+   "id": "04276842",
+   "project": "RT-3 04276842 A dry",
+   "run": "2026-12-06_041031",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Putnam Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9887,
+     "wetCells": 27,
+     "deepCells": 27,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9955,
+     "wetCells": 27,
+     "deepCells": 27,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9979,
+     "wetCells": 27,
+     "deepCells": 27,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    }
+   ],
+   "checked": "2026-12-06T09:10:59.628Z"
   }
  ]
 }
