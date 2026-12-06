@@ -1086,7 +1086,8 @@ fn wallFriction(@builtin(global_invocation_id) gid: vec3u) {
   if (dt <= 0.0) { return; }
   let c = WLC[m];
   var q = U[c];
-  let d = q.x, nn = S[c].y;
+  let d = q.x;
+  let nn = S[c].y;
   if (d <= P.hdry || !(nn > 0.0)) { return; }
   let i = c % P.NX; let j = c / P.NX; let gh = u32(GH);
   var ex = 0.0; var ey = 0.0;

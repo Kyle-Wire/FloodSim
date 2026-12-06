@@ -177,3 +177,22 @@ said it would, F1 changes before S1 runs:
 - **S1b** is unchanged (B18b through `CURVES.BED1`; no Q2 in that valley).
 - **S1c**'s valley gets Q2 = the true channel's bankfull flow, and its area is chosen so that `bed1Bankfull` gives the
   true W and D within 10 %; the pass rule is unchanged.
+
+**A2 (6 Dec 2026, ~16:00 UTC; seen: S3, S5, S6, S7 results, S1a, S2a, S2b, S4a; no real-event data).**
+- **F5 leaves the candidate.** S5a failed (W 6 m: −9.3 % at 1 m cells, −9.0 % at 2 m against the ±5 % rule; off −15 %).
+  The sloped-bank formula recovers only ~0.78 of the wall's wetted perimeter for a 4 m wall. Per the rule above it is
+  not retuned in this cycle; it goes back to research (gridzip-lab FLOOD_C1 `wall_deficit` keeps the term). The code
+  stays behind its switch, off by default (`wallFriction`), with its GPU kernel and test.
+- **Phase 2 reruns.** With F5 out, the only kept solver-level switch is F3 (`formLoss`), which does nothing without a
+  bridge field; every other kept fix acts in the build or the readers (F1 carve, F2 n field, F4 criterion, F6 reader,
+  F7 entry). `--candidate` therefore passes a zero `formLoss` field to every valley, and the S-case reruns check that
+  the numbers are unchanged. Because that alone cannot show the fixes working together, a new integrated case is added
+  before it runs:
+- **S8 (integrated).** A 12 m parabolic stream, 1.5 m mean depth, S 0.005 (Jarrett applies), hidden 0.75 m below the
+  flight-day water, 2 m cells, 200 m wide valley, 1.5 km long, Q = 1.5 × bankfull, 2.5 h. The build uses F1 (carve by
+  `bed1Bankfull` with the true Q2), F2 (`componentSlope` of the carved water, `channelN` at the carved section's
+  radius), F7 (conveyance entry); the gauge sits on the floodplain 30 m off the channel at x 750 m and is read every
+  300 s with F6, and F4 decides steady from that series. Truth: 1D normal depth of the true channel with n from the same
+  Jarrett rule at its own radius. *Pass:* steady declared, its η∞ within 0.01 m of the end level; the end level within
+  0.10 m of the truth (S1c's tolerance); the section reader within 0.01 m of the channel-centre mean; no dry cell in the
+  section.

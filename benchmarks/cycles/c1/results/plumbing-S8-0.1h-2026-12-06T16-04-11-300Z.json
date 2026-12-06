@@ -1,0 +1,34 @@
+{
+ "run": "2026-12-06T16:04:11.300Z",
+ "commit": "f427946",
+ "srcDirty": false,
+ "cases": [
+  "S8"
+ ],
+ "candidate": false,
+ "pass": false,
+ "rows": [
+  {
+   "id": "S8",
+   "name": "all kept switches on one stream: section level within 0.10 m of the true channel (Jarrett n), steady fit within 1 cm of the end, reader = centre within 1 cm",
+   "pass": false,
+   "A": 9.6106,
+   "Qbf": 53.2565,
+   "Q": 79.8848,
+   "nTrue": 0.0404,
+   "nCarved": 0.039,
+   "slope": 0.005,
+   "yTrue": 2.5655,
+   "yCarved1D": 2.5363,
+   "yHidden1D_n035": 2.7402,
+   "end": 2.5392,
+   "err": -0.0263,
+   "centreMinusReader": 0.001,
+   "steadyAt_h": null,
+   "fitMinusEnd": null,
+   "dryInSection": 0,
+   "sectionCells": 1000,
+   "balance": 0.0082
+  }
+ ]
+}

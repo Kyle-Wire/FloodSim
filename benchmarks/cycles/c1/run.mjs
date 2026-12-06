@@ -1,6 +1,6 @@
 // Cycle 1 sandbox runner (CANDIDATE.md S0-S7). One process runs the cases asked for and writes
 // results/<time>-<cases>.json (never overwriting).
-//   node benchmarks/cycles/c1/run.mjs S1,S2 [--candidate]      --candidate: every cycle 1 switch on (phase 2)
+//   node benchmarks/cycles/c1/run.mjs S1,S2 [--candidate]      --candidate: every kept cycle 1 switch on (phase 2, A2)
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
@@ -33,7 +33,7 @@ function valley({ S, W, Lx, dx, bedAt, nAt, Q, edgeDepth, hours = 4, steps = nul
   const nx = Math.round(Lx / dx), ny = Math.round(W / dx), yOf = (j) => -W / 2 + (j + 0.5) * dx, xOf = (i) => (i + 0.5) * dx;
   const z = new Float64Array(nx * ny), n = new Float64Array(nx * ny);
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const k = j * nx + i; z[k] = S * xOf(i) + bedAt(yOf(j)) + (zExtra ? zExtra(xOf(i), yOf(j)) : 0); n[k] = nAt(yOf(j)); }
-  const s = new CPUSolver({ nx, ny, dx, z, manning: n, bc: { west: 'wall', east: 'wall', south: 'wall', north: 'wall' }, stageCells: [...Array(ny).keys()].map(j => j * nx), ...(CAND ? { wallFriction: true } : {}), ...solverOpts });
+  const s = new CPUSolver({ nx, ny, dx, z, manning: n, bc: { west: 'wall', east: 'wall', south: 'wall', north: 'wall' }, stageCells: [...Array(ny).keys()].map(j => j * nx), ...(CAND ? { formLoss: new Float64Array(nx * ny) } : {}), ...solverOpts }); // A2: F5 out; F3 with no bridge field
   s.setStage(S * xOf(0) + edgeDepth);
   const st = steps ?? [[Q, hours * 3600]], wse0 = start ?? edgeDepth;
   // conveyance shares on the entry columns at the start depth (F7's function in both modes; point = one centre cell)
@@ -276,6 +276,46 @@ if (want.has('S7')) {
   const bErr = b.map((v, q) => v - c[q]), aErr = a.map((v, q) => v - c[q]), q300 = xs.indexOf(4700);
   const firstA = xs.slice().reverse().find((x, q) => Math.abs(aErr[xs.length - 1 - q]) <= 0.01);
   check('S7', 'conveyance entry: within 0.01 m of the long-valley level 300 m below the entry', Math.abs(bErr[q300]) <= 0.01, { xs, point: a.map(r3), conveyance: b.map(r3), long: c.map(r3), errConveyance: bErr.map(r3), errPoint: aErr.map(r3), pointWithin1cmFrom_m: firstA ? 5000 - firstA : null });
+}
+
+// ------------------------------------------------------------------------------------------------ S8 (phase 2, A2)
+// Every kept switch together on one stream: hidden channel carved by the BED-1 law (F1), channel n by Jarrett from the
+// carved section's slope (F2), conveyance entry (F7), steady by the balance fit (F4), gauge read on the section (F6).
+if (want.has('S8')) {
+  const Wc = 12, Dm = 1.5, Dc = 1.5 * Dm, S = 0.005, Wv = 200, sideFp = 1 / 500, nFp = 0.06, dx = 2, Lx = 1500, hidden = 0.75, hours = Number(process.env.S8_HOURS || 2.5);
+  const trueBed = (y) => { const a = Math.abs(y); return a <= Wc / 2 ? Dc - Dc * (1 - (2 * a / Wc) ** 2) : Dc + sideFp * (a - Wc / 2); };
+  const hiddenBed = (y) => (Math.abs(y) <= Wc / 2 ? Math.max(trueBed(y), Dc - hidden) : trueBed(y));
+  const chOnly = (bed, n) => { const o = []; for (let y = -Wc / 2 + 0.05; y < Wc / 2; y += 0.1) o.push({ z: bed(y), n, w: 0.1 }); return o; };
+  const strips = (bed, nCh) => { const o = []; for (let y = -Wv / 2 + 0.25; y < Wv / 2; y += 0.5) o.push({ z: bed(y), n: Math.abs(y) <= Wc / 2 ? nCh : nFp, w: 0.5 }); return o; };
+  // truth: the true channel, n by the same Jarrett rule at its own hydraulic radius
+  const Qbf = R.hyd(chOnly(trueBed, 0.035), Dc).K * Math.sqrt(S), Q = 1.5 * Qbf;
+  let nT = 0.035; for (let it = 0; it < 30; it++) { const y = R.normalDepth(strips(trueBed, nT), Q, S), h = R.hyd(chOnly(trueBed, nT), Math.min(y, Dc)); nT = channelN(S, h.A / Wc); }
+  const yTrue = R.normalDepth(strips(trueBed, nT), Q, S);
+  let A = 1, be = Infinity; for (let a = 1; a < 3000; a *= 1.001) { const b = bed1Bankfull(a, Qbf), e = Math.abs(Math.log(b.W / Wc)) + Math.abs(Math.log(b.D / Dm)); if (e < be) { be = e; A = a; } }
+  // the candidate's build: carve (F1), slope + Jarrett n on the carved water (F2)
+  const ny = Math.round(Wv / dx), nxg = Math.round(Lx / dx), yOf = (j) => -Wv / 2 + (j + 0.5) * dx, xOf = (i) => (i + 0.5) * dx;
+  const zH = new Float64Array(nxg * ny), water = new Uint8Array(nxg * ny), wCells = [];
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nxg; i++) { const k = j * nxg + i; zH[k] = S * xOf(i) + hiddenBed(yOf(j)); if (Math.abs(yOf(j)) <= Wc / 2 && hiddenBed(yOf(j)) === Dc - hidden) { water[k] = 1; wCells.push(k); } }
+  const cv = carveChannels(zH, nxg, ny, dx, water, { areaAt: () => A, bankfullAt: (c) => bed1Bankfull(c.areaKm2, Qbf) });
+  const zC = zH.map((v, k) => v - cv.dz[k]), slope = componentSlope(zC, nxg, ny, dx, wCells);
+  const mid = nxg >> 1, carvedRel = (j) => zC[j * nxg + mid] - S * xOf(mid), gridSec = (nCh) => [...Array(ny).keys()].map(j => ({ z: carvedRel(j), n: Math.abs(yOf(j)) <= Wc / 2 ? nCh : nFp, w: dx }));
+  let nC = 0.035; for (let it = 0; it < 30; it++) { const sec = gridSec(nC), y = R.normalDepth(sec, Q, S), h = R.hyd(sec.filter(c => c.n === nC), y); nC = channelN(slope, h.A / Wc); }
+  const yCarved = R.normalDepth(gridSec(nC), Q, S);
+  // the run: conveyance entry, gauge series every 300 s at x 750 (a floodplain gauge 30 m off the channel)
+  const gI = Math.round(750 / dx - 0.5), gJ = Math.round((30 + Wv / 2) / dx - 0.5), stem = []; for (let i = 0; i < nxg; i += 5) stem.push([i, ny / 2 - 0.5]);
+  const series = []; let sec = null, steadyAt = null, fitAt = null;
+  const interiorH = (s) => { const h = new Float64Array(nxg * ny); for (let j = 0; j < ny; j++) for (let i = 0; i < nxg; i++) h[j * nxg + i] = s.h[s.idx(i, j)]; return h; };
+  const { level, s: sv } = valley({ S, W: Wv, Lx, dx, bedAt: hiddenBed, nAt: (y) => (Math.abs(y) <= Wc / 2 ? nC : nFp), Q, edgeDepth: yCarved, hours,
+    zExtra: (x, y) => -cv.dz[Math.round((y + Wv / 2) / dx - 0.5) * nxg + Math.round(x / dx - 0.5)],
+    onRead: (s, q, t) => { const h = interiorH(s), r = sectionGaugeCells({ nx: nxg, ny, z: zC }, h, stem, [gI, gJ], { halfAlong: 5 });
+      let qg = 0; for (let j = 0; j < ny; j++) qg += -s.hu[s.idx(gI, j)] * dx;
+      series.push({ t, eta: r ? r.level : NaN, qin: q, qg }); const c = steadyCheck(series); if (c.steady && steadyAt == null) { steadyAt = t; fitAt = c.etaInf; } sec = r; } });
+  const end = series.at(-1).eta, wantLv = S * xOf(gI) + yTrue, centre = level(xOf(gI), Wc / 2 - 1) + S * xOf(gI);
+  const dry = sec ? sec.cells.filter(k => sv.h[sv.idx(k % nxg, (k / nxg) | 0)] <= 0.1).length : -1;
+  const ok = steadyAt != null && Math.abs(fitAt - end) <= 0.01 && Math.abs(end - wantLv) <= 0.10 && Math.abs(end - centre) <= 0.01 && dry === 0;
+  check('S8', 'all kept switches on one stream: section level within 0.10 m of the true channel (Jarrett n), steady fit within 1 cm of the end, reader = centre within 1 cm', ok,
+    { A: r3(A), Qbf: r3(Qbf), Q: r3(Q), nTrue: r3(nT), nCarved: r3(nC), slope: +slope.toFixed(6), yTrue: r3(yTrue), yCarved1D: r3(yCarved), yHidden1D_n035: r3(R.normalDepth(strips(hiddenBed, 0.035), Q, S)),
+      end: r3(end - S * xOf(gI)), err: r3(end - wantLv), centreMinusReader: r3(centre - end), steadyAt_h: steadyAt && r3(steadyAt / 3600), fitMinusEnd: fitAt != null ? r3(fitAt - end) : null, dryInSection: dry, sectionCells: sec?.cells.length, balance: r3(Math.abs(series.at(-1).qg - Q) / Q) });
 }
 
 // ------------------------------------------------------------------------------------------------ write
