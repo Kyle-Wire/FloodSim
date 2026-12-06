@@ -129,7 +129,7 @@ if (want.has('S2')) {
     const zl = new Float64Array(nx * ny).fill(12.3); const sl2 = componentSlope(zl, nx, ny, dx, lake);
     check('S2b', 'componentSlope within 5 % of 1/300 on a meander; < 1e-4 on a lake', Math.abs(sl * 300 - 1) <= 0.05 && sl2 < 1e-4, { slope: sl, ratio: r3(sl * 300), lake: sl2 }); }
   // S2c: B1 valley at S 0.01 and 0.02, channel n from jarrettN at the 1D hydraulic radius
-  for (const S of [0.01, 0.02]) {
+  for (const S of (process.env.S2C_SLOPES || "0.01,0.02").split(",").map(Number)) {
     let nC = 0.035; for (let it = 0; it < 30; it++) { const sec = R.valleySection({ nCh: nC, nFp: 0.06 }), d = R.normalDepth(sec, 600, S), h = R.hyd(sec.filter(x => x.n === nC || Math.abs(x.z) < 1e-9), d); nC = channelN(S, h.A / 40); }
     const sec = R.valleySection({ nCh: nC, nFp: 0.06 }), yn = R.normalDepth(sec, 600, S);
     const xs = [500, 1000, 2000, 3000], { lv } = valleyAvg({ S, W: EW, Lx: EV.Lx, dx: 10, bedAt: evBed(), nAt: evN(nC, 0.06), Q: 600, edgeDepth: yn, hours: 2 }, xs, EV.b / 2 - 5);

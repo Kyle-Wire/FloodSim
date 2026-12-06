@@ -24,7 +24,7 @@ each fix switched off in turn, (4) freeze and push the keep rule, (5) one held-o
 
 - 5 Dec audit (project files `model-audit/research/flood.md`; gridzip-lab Protocol 25): error map A1-A10, ranked fixes
   C1-C10, each with outside sources opened.
-- gridzip-lab Protocol 26 (6 Dec, `physics/PROTOCOL-26.md`, findings `FINDINGS-26.md`): compressor on the DEV misses
+- gridzip-lab Protocol 28 (6 Dec, `physics/PROTOCOL-28.md`, findings `FINDINGS-28.md`): compressor on the DEV misses
   (E7-E9 pairs; BED-1 channels). Its result is stated beside each fix below.
 - RT-2's nine unscorable sites (tool fields only, from `rt2/REGISTRATION.md` Revisions 4-10) and RT-3's two P2 drops
   (01608000 dry gauge cell; 03500000 gauge share 0.62), passed on by the RT-3 thread on 6 Dec, give the tool faults
@@ -59,7 +59,7 @@ Common rule for every case: **S0 (off is identical).** With each switch off, the
 ### S1 (F1): BED-1 curve
 
 - `CURVES.BED1` is the nationwide Bieger curve with width × 1.896 and depth × 2.033 (BED-1 median ratios,
-  `benchmarks/rating/bed/results.json`), unless Protocol 26 Part B names a lead law (bed_runoff or bed_area), in which
+  `benchmarks/rating/bed/results.json`), unless Protocol 28 Part B names a lead law (bed_runoff or bed_area), in which
   case this case is amended before it runs (that amendment is written, dated, before S1 runs).
 - **S1a.** `CURVES.BED1` reproduces B18b's curve exactly (w = [2.70 × 1.896, 0.352], d = [0.30 × 2.033, 0.213]).
 - **S1b.** Edge sandbox B18b rerun through `CURVES.BED1` (B5 valley, 2 m channel hidden under flattened water, 10 m
@@ -165,8 +165,8 @@ Written in `RESULTS.md` beside this file, with every case's verdict, the run fil
 
 ## Amendments
 
-**A1 (6 Dec 2026, ~16:30 UTC, before any S-case ran; seen: Protocol 26 results only, gridzip-lab FINDINGS-26).**
-Protocol 26 Part B named `bed_runoff` a lead for depth and `bed_runoff` + `bed_area` for width (5/5 folds each). As S1
+**A1 (6 Dec 2026, ~16:30 UTC, before any S-case ran; seen: Protocol 28 results only, gridzip-lab FINDINGS-28).**
+Protocol 28 Part B named `bed_runoff` a lead for depth and `bed_runoff` + `bed_area` for width (5/5 folds each). As S1
 said it would, F1 changes before S1 runs:
 - `bed1Bankfull(areaKm2, q2)` gives W = Bieger_USA_W(A) · exp(0.100 + 0.185 ln A + 0.417 ln(Q2/A)) and
   D = Bieger_USA_D(A) · exp(0.967 + 0.327 ln(Q2/A)), with A clamped to 10-2,000 km² and Q2/A to 0.03-1.5 m³/s/km² inside
@@ -196,3 +196,5 @@ said it would, F1 changes before S1 runs:
   Jarrett rule at its own radius. *Pass:* steady declared, its η∞ within 0.01 m of the end level; the end level within
   0.10 m of the truth (S1c's tolerance); the section reader within 0.01 m of the channel-centre mean; no dry cell in the
   section.
+
+*Note (6 Dec 2026 ~18:10 UTC): gridzip-lab's triage protocol was renumbered 26 → 28 (ground had merged its own 26); references above were updated, nothing else.*

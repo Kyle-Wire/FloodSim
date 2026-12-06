@@ -32,7 +32,7 @@ export const CURVES = {
 // A separate choice: the curves above are unchanged, so a run that does not pick it is bit-identical.
 export const BED1_SCALE = { W: 1.896, D: 2.033 };
 /**
- * Cycle 1 F1, amendment A1 (gridzip-lab Protocol 26 / FINDINGS-26): BED-1's 91 gauges say the measured channel over the
+ * Cycle 1 F1, amendment A1 (gridzip-lab Protocol 28 / FINDINGS-28): BED-1's 91 gauges say the measured channel over the
  * nationwide curve grows with flood flow per km² of basin (Leopold & Maddock: geometry follows discharge). Bankfull W and
  * D (m) for a drainage area (km²) and its Q2 (median annual peak, m³/s), the area clamped to 10-2,000 km² and Q2/A to
  * 0.03-1.5 m³/s/km² inside the laws (the fit's range, widened slightly). Without a Q2 use CURVES.BED1.
