@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06T07:58:52.455Z",
+ "made": "2026-12-06T08:43:12.751Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -721,6 +721,53 @@
     }
    ],
    "checked": "2026-12-06T07:58:52.453Z"
+  },
+  {
+   "id": "01672500",
+   "project": "RT-3 01672500 A dry",
+   "run": "2026-12-06_034248",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "South Anna River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9997,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9993,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9974,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    }
+   ],
+   "checked": "2026-12-06T08:43:12.749Z"
   }
  ]
 }
