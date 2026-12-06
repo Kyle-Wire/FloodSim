@@ -1,0 +1,164 @@
+# FloodSim cycle 1 candidate (pipeline v1.0): fixes and sandbox cases, fixed before any fix is built
+
+*Registered 6 Dec 2026, about 15:30 UTC, on branch `claude/project-thread-vztu8f` from `main` at c2319a8. No fix
+below existed in `src/` when this was written, except the bridge `formLoss` term (PR 41, off by default), and no case
+below had run. Answers and pass rules are fixed here and are not changed after a run. Amendments, if any, are appended
+at the end, dated, and say what had been seen.*
+
+## Where this sits in the pipeline
+
+Kyle adopted model pipeline v1.0 on 6 Dec 2026 (project rule 10; CHI `docs/library`, "Model testing pipeline v1.0").
+Each cycle: (0) triage, (1) build several fixes at once behind off switches, each with a sandbox case whose answer is
+fixed first, (2) one integrated candidate with every sandbox case rerun, (3) rehearsal on 2-3 spent real events with
+each fix switched off in turn, (4) freeze and push the keep rule, (5) one held-out look, (6) keep or drop each fix.
+
+- **The current model's held-out look is RT-3** (`benchmarks/rating/rt3`), running now on THE-COW. Its unscored sites
+  (every RT-2 and RT-3 roster or reserve site) are the TEST set. Nothing in this cycle reads, prints or joins a level,
+  score or results file for those sites. The sandbox cases are synthetic; the triage used DEV data only.
+- **DEV (spent, free to use):** CHI rounds 1-3 towns (San Lorenzo, Little Sioux, Meramec, Highland Falls, Lumber, Rock
+  River), round 4 gauge pairs E4-E9, RT-1's built sites, FloodSim's own sandboxes, BED-1's 91 gauges.
+- This document covers phases 0-2. Phase 3 (rehearsal) needs the GPU and waits until RT-3 ends; it is planned in
+  `REHEARSAL.md` before it runs.
+
+## Phase 0 triage (done before this registration)
+
+- 5 Dec audit (project files `model-audit/research/flood.md`; gridzip-lab Protocol 25): error map A1-A10, ranked fixes
+  C1-C10, each with outside sources opened.
+- gridzip-lab Protocol 26 (6 Dec, `physics/PROTOCOL-26.md`, findings `FINDINGS-26.md`): compressor on the DEV misses
+  (E7-E9 pairs; BED-1 channels). Its result is stated beside each fix below.
+- RT-2's nine unscorable sites (tool fields only, from `rt2/REGISTRATION.md` Revisions 4-10) and RT-3's two P2 drops
+  (01608000 dry gauge cell; 03500000 gauge share 0.62), passed on by the RT-3 thread on 6 Dec, give the tool faults
+  F4 and F6 answer.
+
+## The fixes
+
+Seven fixes. Each has an off switch; off means h, hu, hv (or the function's output) are bit-identical to `main`. Each
+has its own sandbox case with a hand answer computed by code that does not import `src/` (as `edge/ref.mjs`).
+Runners write `benchmarks/cycles/c1/results/<time>.json` and never overwrite.
+
+| # | Fix | Switch (default off) | Audit | Case |
+|---|---|---|---|---|
+| F1 | Deeper carve sized by BED-1 | `CURVES.BED1` (a new curve choice; existing curves untouched) | C1 | S1 |
+| F2 | Channel roughness rising with slope (Jarrett 1984) | `channelN: 'jarrett'` in the builder; `jarrettN`, `channelRoughness` | C2 | S2 |
+| F3 | Bridge form loss, checked against a 1D energy profile with the loss | `formLoss` (exists, PR 41) | C3 | S3 |
+| F4 | Steady criterion: flow balance plus level extrapolation | `steadyTest.criterion: 'balance'` | C4 | S4 |
+| F5 | Bank wall friction (sub-cell bank slope adds wetted perimeter) | solver option `wallFriction: true` | C6 | S5 |
+| F6 | Gauge read on the gauge's section across the main stem | `steadyTest.reader: 'section'` | C7 | S6 |
+| F7 | River entry spread across the section by conveyance | `steadyTest.entry: 'conveyance'` | C8 | S7 |
+
+Not in this cycle, with reasons: the GVF bed inversion (C1 part 2, Neal 2021) and the flight-day inversion (C9) need
+a reach-section builder that does not exist yet, and RT reaches have edges at ≥ 5 D/S, where backwater from the edge is
+small; next cycle. The CHI town edge extension (C5) is a CHI builder change, not FloodSim; it goes to the CHI flood
+thread. ML channel priors (C10) wait on HYDRoSWOT, which the cloud cannot reach.
+
+## The cases
+
+Common rule for every case: **S0 (off is identical).** With each switch off, the case's own run and the fast suite
+(`npm test`) give bit-identical arrays to `main` at c2319a8 on the same inputs. Every fix must pass S0.
+
+### S1 (F1): BED-1 curve
+
+- `CURVES.BED1` is the nationwide Bieger curve with width × 1.896 and depth × 2.033 (BED-1 median ratios,
+  `benchmarks/rating/bed/results.json`), unless Protocol 26 Part B names a lead law (bed_runoff or bed_area), in which
+  case this case is amended before it runs (that amendment is written, dated, before S1 runs).
+- **S1a.** `CURVES.BED1` reproduces B18b's curve exactly (w = [2.70 × 1.896, 0.352], d = [0.30 × 2.033, 0.213]).
+- **S1b.** Edge sandbox B18b rerun through `CURVES.BED1` (B5 valley, 2 m channel hidden under flattened water, 10 m
+  cells, 4 h): *pass* if the carve closes at least 70 % of B5's high bias at every read point x = 500-3,000 m (B18b's
+  recorded result was 68-83 % at 5 m cells; this is the 10 m case, and 70 % is set now, before it runs).
+- **S1c (narrow stream, new).** A 12 m channel 1.5 m deep hidden under flattened water in a 200 m valley (S 0.002,
+  n 0.035 channel, 0.06 floodplain), Q = 1.5 × bankfull of the true channel, 2 m cells, area chosen so that BED-1's
+  curve gives the true W and D within 10 %. *Pass:* the carved model's level is within 0.10 m of the true-channel 1D
+  normal depth, and the uncarved model's level is more than 0.10 m above it (proves the carve does the work).
+
+### S2 (F2): channel roughness by slope
+
+- `jarrettN(S, R)` = 0.39 S^0.38 (R / 0.3048)^-0.16 (Jarrett 1984, R in ft), with the rule n_ch = max(0.030, Jarrett)
+  for S > 0.002, else 0.035 (the current table value). Only water cells on a mapped stem change; floodplain n does not.
+- **S2a (law).** Against the hand table computed in `ref.mjs` (S 0.002, 0.005, 0.01, 0.02, 0.05; R 0.5, 1, 2, 4 m):
+  equal to 1e-12.
+- **S2b (slope from the water).** `componentSlope` on a synthetic flattened river (a 2 km meandering band, surface
+  falling 1 in 300, 1 cm lidar steps): within 5 % of 1/300. On a lake (flat), returns < 1e-4.
+- **S2c (2D carries varying n).** The B1 valley (10 m cells) at S 0.01 and 0.02, channel n from `jarrettN` at the 1D
+  normal depth's hydraulic radius, floodplain 0.06. *Pass:* the 2D level in the channel at x = 500-3,000 m is within
+  2 % (or 0.05 m, the larger) of the 1D normal depth with the same n, at both slopes. Froude number in the channel is
+  reported; if above 1, the 1D answer is critical depth (as B16c).
+
+### S3 (F3): bridge form loss against a 1D energy profile with the loss
+
+PR 41's BR-1 compared the afflux 100 m upstream with Δh = K V²/2g/(1 − Fr²) at the speed before the rise, and failed
+at K 0.42 (0.84×, rule 0.85). That result stands. The term is unchanged; this case asks a better-posed question,
+registered now: does the 2D afflux match a 1D standard-step profile (the same bed friction as the 2D model, R = h, no
+wall friction, as in a 2D model) with a point energy loss K V_b²/2g at the bridge, V_b the 1D speed just upstream?
+
+- **S3a.** BR-1's channel (40 m, S 0.001, n 0.035, Q 264, 5 m cells, 2 h, last 30 min averaged), K 0.05 and 0.42.
+  Afflux = level with the loss minus level without it, at 10, 50, 100 and 300 m upstream. *Pass:* at 50 and 100 m,
+  within 10 % of the 1D afflux at the same distance, at both K.
+- **S3b.** The 1D reference itself reproduces Δh = K V²/2g/(1 − Fr²) within 5 % at 10 m upstream when K is 0.05
+  (small loss, where the formula holds).
+- BR-2 to BR-6 are rerun unchanged and must still pass; BR-1 and BR-5 at 4 m/45° are reported, not gating (they failed
+  before and nothing here changes them).
+
+### S4 (F4): steady criterion
+
+- `steadyCheck(series, { dQ: 0.005, dEta: 0.005 })`, series = readings every 5 min of the gauge level η and the flows
+  in and through the gauge section. Fits η(t) = η∞ − a e^(−t/τ) to the last 60 min; steady when |η∞ − η_now| < 5 mm
+  and |Q_in − Q_gauge| / Q_in < 0.5 %. Returns η∞, τ, the balance, and the verdict.
+- **S4a.** A synthetic exponential series (τ 40 min, a 0.3 m) with 2 mm noise: η∞ within 5 mm; declares steady only
+  once |η∞ − η| < 5 mm (checked every reading).
+- **S4b (audit B22).** The B1 valley (10 m cells) with three floodplain hollows (5 %, 15 %, 30 % of floodplain area,
+  0.5-1 m deep, joined by 1 m low spills). Steps 600 → 300 → 150 m³/s. Truth: the level after 24 h at each step.
+  *Pass:* (c) the new criterion never declares steady while the gauge level is more than 5 mm from the 24 h level,
+  on all 3 steps × 3 hollow sizes, and declares within 1.5 × RT-3's six-travel-time hold in at least 6 of the 9.
+  Reported: RT-2's rule (1 mm in 10 min plus flow within 1 % over 5 min) and RT-3's hold, their level error at their
+  declared times.
+
+### S5 (F5): bank wall friction
+
+- The term: for a wet cell and each of its 4 faces whose neighbour's ground is higher, the wetted part of the bank
+  between the two cell centres (taken as a straight slope of rise Δz over Δx) adds perimeter
+  e = (r / Δz)(√(Δx² + Δz²) − Δx), r = min(Δz, h). Faces normal to x add to the friction on hv; faces normal to y add
+  to the friction on hu: the Manning friction coefficient on that component is multiplied by (1 + Σe / Δx), applied in
+  the same (explicit or implicit) form as the bed friction. A vertical wall gives e → r; a gentle slope gives e ≈ 0.
+- **S5a (audit B23).** Rectangular channels W 6, 10, 20, 40 m, vertical walls 4 m high, S 0.002, n 0.035, steady Q
+  set so the 1D depth is 1.5 m; dx 1, 2, 4 m (only cases with ≥ 3 cells across). Hand answer: 1D Manning normal depth
+  with R = A/P including the walls. *Pass:* with the term on, every case is within 5 % of the hand depth; and in every
+  case, the error with the term on is smaller than with it off.
+- **S5b (regression, off).** With the term off, the same cases reproduce F27's formula −0.6 ln(Wm/W) − 0.4 ln(1 + 2h/W)
+  for ln(depth / hand) within 0.03.
+- **S5c (gentle ground).** The B1 valley (floodplain 1 in 1,000 sideways, 10 m cells): the term moves the channel level
+  by less than 1 % (bank slopes at 10 m cells are not walls).
+- **S5d (still water).** BR-4's basin with the term on: largest speed under 1e-9 m/s.
+
+### S6 (F6): gauge read on the section
+
+- `sectionGaugeCells(c, h, stem, gauge, { halfAlong: 10 })`: project the gauge onto the main-stem polyline; take the
+  section line through that point at right angles to the stem; keep the wet cells (h > 0.1 m) within ±10 m along the
+  stem of that line that are connected to the stem cell through wet cells; the level is their median, the spread their
+  range.
+- **S6a (audit B24).** Synthetic reach on 2 m cells: a 20 m channel, the gauge on a dry terrace 75 m off the channel,
+  a 2 % cross-slope of the water surface across a bend, a bridge opening (deck cells dry). *Pass:* level within
+  0.01 m of the channel-centre value; no dry-bank cell in the set. The old reader (`steadyGaugeCells`) is reported.
+- **S6b.** RT-2's two tool-field faults as geometry only (no site data): a gauge 75 m from the stem with the mapped
+  line 60 m away (01608000's shape), and a gauge set back 45 m (11372000's shape): the new reader returns channel cells
+  in both.
+
+### S7 (F7): entry spread by conveyance
+
+- `conveyanceEntry(z, n, cells, wse)`: shares Q over the entry section's cells ∝ h^(5/3)/n with h = wse − z (wse from the
+  normal-depth guess), instead of one cell.
+- **S7.** The B1 valley (10 m cells, 5 km) fed (a) at one cell on the channel centre line, (b) across the section by
+  conveyance, at x = 5 km; reference (c) a 3 km longer valley fed by conveyance. *Pass:* with (b), the channel level
+  300 m below the entry is within 0.01 m of (c) at the same place. Reported: the distance where (a) comes within
+  0.01 m.
+
+## Phase 2: the integrated candidate
+
+All seven switches on together (`candidate: 'c1'` sets them), then every case S1-S7 rerun with everything on, plus BR-2
+to BR-6, `npm test`, and the GPU suite for the solver changes (F3, F5) on the cloud's software WebGPU adapter
+(`npm run test:gpu -- --only <section>`). *Pass:* every case that passed alone passes together, and the GPU agrees with
+the CPU within 2 % or 2 mm on S3a and S5a. A fix that fails its own case is dropped from the candidate, not retuned
+inside this cycle; it goes back to research.
+
+## Results
+
+Written in `RESULTS.md` beside this file, with every case's verdict, the run files and the code commit.
