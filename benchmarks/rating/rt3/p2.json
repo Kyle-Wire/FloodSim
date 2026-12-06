@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06T19:06:51.065Z",
+ "made": "2026-12-06T19:41:08.544Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -1201,6 +1201,63 @@
     }
    ],
    "checked": "2026-12-06T19:06:51.064Z"
+  },
+  {
+   "id": "07326000",
+   "project": "RT-3 07326000 A dry",
+   "run": "2026-12-06_144024",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "NLDI main stem"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0007,
+     "wetCells": 106,
+     "deepCells": 105,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 8,
+      "driftMm": 0
+     }
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0002,
+     "wetCells": 96,
+     "deepCells": 96,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 9,
+      "driftMm": 0
+     }
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9987,
+     "wetCells": 86,
+     "deepCells": 86,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-06T19:41:08.542Z"
   }
  ]
 }
