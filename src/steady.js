@@ -106,3 +106,47 @@ export function steadyEntryAt(entries, inflowCell, maxCells) {
   const near = entries.length ? entries.reduce((a, b) => (d(b) < d(a) ? b : a)) : null;
   return near && d(near) <= maxCells ? near : { at: [fi, fj], name: 'NLDI main stem', fromStem: true };
 }
+
+/**
+ * Cycle 1 F4 (benchmarks/cycles/c1 S4): is the reach steady? series: readings [{ t (s), eta (gauge level, m), qin
+ * (inflow, m³/s), qg (flow through the gauge section, m³/s) }], oldest first, every few minutes. Fits
+ * η(t) = η∞ − a·e^(−t/τ) to the readings in the last `window` s (τ on a log grid from 2 min to 20 h, η∞ and a by least
+ * squares), and calls the reach steady when the fitted level now is within dEta of η∞ and the gauge passes the inflow
+ * within dQ (share). A level-only test passes while floodplain storage is still filling (RT-2 Revision 7: the level held
+ * within 1 mm while the gauge passed 3-5 % less than the inflow); this one needs the books to balance as well.
+ * → { steady, etaInf, etaNow, tau, gap (m), balance (share), n }
+ */
+export function steadyCheck(series, { dEta = 0.005, dQ = 0.005, window = 3600 } = {}) {
+  if (!series?.length) return { steady: false, n: 0 };
+  const tEnd = series.at(-1).t, w = series.filter(r => r.t >= tEnd - window - 1e-9), n = w.length, last = series.at(-1);
+  const balance = last.qin > 0 ? Math.abs(last.qin - last.qg) / last.qin : Infinity;
+  if (n < 5) return { steady: false, n, balance };
+  const ts = w.map(r => r.t - tEnd), ys = w.map(r => r.eta);
+  let best = null;
+  for (let p = 0; p <= 60; p++) {
+    const tau = 120 * Math.pow(600, p / 60); // 2 min … 20 h
+    // y = c0 + c1·e^(t/τ) with t ≤ 0 (c1 = −a·e^(−tEnd/τ)): linear least squares in (c0, c1)
+    let s1 = 0, sx = 0, sxx = 0, sy = 0, sxy = 0;
+    for (let q = 0; q < n; q++) { const x = Math.exp(ts[q] / tau); s1++; sx += x; sxx += x * x; sy += ys[q]; sxy += x * ys[q]; }
+    const den = s1 * sxx - sx * sx; if (!(Math.abs(den) > 1e-18)) continue;
+    const c1 = (s1 * sxy - sx * sy) / den, c0 = (sy - c1 * sx) / s1;
+    let sse = 0; for (let q = 0; q < n; q++) { const e = ys[q] - c0 - c1 * Math.exp(ts[q] / tau); sse += e * e; }
+    if (!best || sse < best.sse) best = { sse, tau, c0, c1 };
+  }
+  if (!best) { const m = ys.reduce((a, b) => a + b, 0) / n; best = { tau: Infinity, c0: m, c1: 0 }; }
+  const etaInf = best.c0, etaNow = best.c0 + best.c1, gap = Math.abs(etaInf - etaNow);
+  return { steady: gap < dEta && balance < dQ, etaInf, etaNow, tau: best.tau, gap, balance, n };
+}
+
+/**
+ * Cycle 1 F7 (S7): share a river's inflow over its entry section by conveyance (h^(5/3)/n, h = wse − z), as the USGS
+ * FDST 2D guidance and HEC-RAS 2D do, instead of one cell. cells: the entry section's cells; z, n: per cell.
+ * → Float64Array of shares (sum 1); all on the deepest cell when none is wet.
+ */
+export function conveyanceEntry(z, n, cells, wse) {
+  const w = new Float64Array(cells.length); let s = 0, deep = 0;
+  cells.forEach((k, q) => { const h = wse - z[k]; if (z[k] < z[cells[deep]]) deep = q; if (h > 0) { w[q] = h ** (5 / 3) / n[k]; s += w[q]; } });
+  if (!(s > 0)) { w[deep] = 1; return w; }
+  for (let q = 0; q < w.length; q++) w[q] /= s;
+  return w;
+}

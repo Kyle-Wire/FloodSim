@@ -1,0 +1,60 @@
+{
+ "run": "2026-12-06T15:55:39.159Z",
+ "commit": "f427946",
+ "srcDirty": false,
+ "cases": [
+  "S7"
+ ],
+ "candidate": false,
+ "pass": true,
+ "rows": [
+  {
+   "id": "S7",
+   "name": "conveyance entry: within 0.01 m of the long-valley level 300 m below the entry",
+   "pass": true,
+   "xs": [
+    4400,
+    4500,
+    4600,
+    4700,
+    4800
+   ],
+   "point": [
+    4.3344,
+    4.3332,
+    4.3314,
+    4.3286,
+    4.3247
+   ],
+   "conveyance": [
+    4.3396,
+    4.3408,
+    4.3425,
+    4.3449,
+    4.3483
+   ],
+   "long": [
+    4.3403,
+    4.3401,
+    4.3399,
+    4.3397,
+    4.3396
+   ],
+   "errConveyance": [
+    -0.0006,
+    0.0008,
+    0.0026,
+    0.0051,
+    0.0087
+   ],
+   "errPoint": [
+    -0.0059,
+    -0.0069,
+    -0.0085,
+    -0.0111,
+    -0.0148
+   ],
+   "pointWithin1cmFrom_m": 400
+  }
+ ]
+}

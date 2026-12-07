@@ -1,0 +1,8 @@
+browser: /opt/pw-browsers/chromium-1243/chrome-linux64/chrome
+flags:   --enable-unsafe-webgpu --ignore-gpu-blocklist --use-webgpu-adapter=swiftshader --no-sandbox --enable-features=Vulkan
+server:  http://localhost:37095 (started here)
+storage buffers per stage: 10
+adapter: swiftshader
+wall friction (cycle 1 F5): depth GPU 1.1500 m  CPU 1.1500 m  off identical true  still water 9.6e-6 (without 9.6e-6)
+
+GPU suite passed in 762 s

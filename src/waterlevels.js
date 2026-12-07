@@ -316,3 +316,38 @@ export function waterNear(c, water, k, r = 30) {
   }
   return out;
 }
+
+/**
+ * Cycle 1 F6 (benchmarks/cycles/c1 S6): the cells a steady-flow gauge reads, on its own section across the main stem.
+ * The gauge point is projected onto the stem polyline (cells, [[i, j], …]); the section is the line through that point
+ * at right angles to the stem. Kept: wet cells (h > wet) within ±halfAlong (cells) along the stem of that line, joined
+ * to the stem cell at the section through wet cells inside that band. A gauge set back on a terrace or bank (RT-2
+ * 01608000, 11372000) then reads the river beside it, never the dry bank, and a bend's cross-slope is reported as the
+ * spread instead of mixed into a nearest-cells median. g: { nx, ny, z }, h: depths, gauge: [i, j] (cells).
+ * → { cells, level (median of z + h), spread (max − min), at: [i, j] (the projected point) } or null with no wet cell
+ */
+export function sectionGaugeCells(g, h, stem, gauge, { halfAlong = 5, wet = 0.1, maxAcross = 400 } = {}) {
+  if (!stem || stem.length < 2) return null;
+  let best = null;
+  for (let s = 0; s + 1 < stem.length; s++) {
+    const [ax, ay] = stem[s], [bx, by] = stem[s + 1], vx = bx - ax, vy = by - ay, L2 = vx * vx + vy * vy; if (!(L2 > 0)) continue;
+    const t = Math.max(0, Math.min(1, ((gauge[0] - ax) * vx + (gauge[1] - ay) * vy) / L2)), px = ax + t * vx, py = ay + t * vy, d = Math.hypot(gauge[0] - px, gauge[1] - py);
+    if (!best || d < best.d) { const L = Math.sqrt(L2); best = { d, px, py, tx: vx / L, ty: vy / L }; }
+  }
+  const { px, py, tx, ty } = best, { nx, ny, z } = g, along = (i, j) => (i + 0.5 - px) * tx + (j + 0.5 - py) * ty;
+  const across = (i, j) => Math.abs(-(i + 0.5 - px) * ty + (j + 0.5 - py) * tx);
+  const i0 = Math.floor(px), j0 = Math.floor(py), inBand = (i, j) => i >= 0 && j >= 0 && i < nx && j < ny && Math.abs(along(i, j)) <= halfAlong && across(i, j) <= maxAcross;
+  // the seed: the wettest cell on the section near the stem point (the stem line may sit a cell or two off the water)
+  let seed = -1;
+  for (let r = 0; r <= 10 && seed < 0; r++) for (let j = j0 - r; j <= j0 + r; j++) for (let i = i0 - r; i <= i0 + r; i++) {
+    if (!inBand(i, j)) continue; const k = j * nx + i; if (h[k] > wet && (seed < 0 || h[k] > h[seed])) seed = k;
+  }
+  if (seed < 0) return null;
+  const seen = new Uint8Array(nx * ny), q = [seed]; seen[seed] = 1;
+  for (let a = 0; a < q.length; a++) {
+    const k = q[a], i = k % nx, j = (k / nx) | 0;
+    for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const ii = i + di, jj = j + dj; if (!inBand(ii, jj)) continue; const p = jj * nx + ii; if (!seen[p] && h[p] > wet) { seen[p] = 1; q.push(p); } }
+  }
+  const lv = q.map(k => z[k] + h[k]).sort((a, b) => a - b);
+  return { cells: q, level: lv[lv.length >> 1], spread: lv.at(-1) - lv[0], at: [px, py] };
+}

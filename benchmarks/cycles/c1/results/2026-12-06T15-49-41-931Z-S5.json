@@ -1,0 +1,49 @@
+{
+ "run": "2026-12-06T15:49:41.931Z",
+ "commit": "f427946",
+ "srcDirty": false,
+ "cases": [
+  "S5"
+ ],
+ "candidate": false,
+ "pass": false,
+ "rows": [
+  {
+   "id": "S5a",
+   "name": "walls on: every case within 5 % of Manning with R = A/P, and closer than off",
+   "pass": false,
+   "cases": [
+    {
+     "W": 6,
+     "dx": 1,
+     "cells": 6,
+     "hand": 1.5,
+     "on": 1.3599,
+     "off": 1.2755,
+     "errOn": -0.0934,
+     "errOff": -0.1497,
+     "f27": -0.1622,
+     "lnOff": -0.1621
+    },
+    {
+     "W": 6,
+     "dx": 2,
+     "cells": 3,
+     "hand": 1.5,
+     "on": 1.3657,
+     "off": 1.2755,
+     "errOn": -0.0895,
+     "errOff": -0.1497,
+     "f27": -0.1622,
+     "lnOff": -0.1621
+    }
+   ]
+  },
+  {
+   "id": "S5b",
+   "name": "walls off: F27 formula within 0.03 in ln depth",
+   "pass": true,
+   "worst": 0.0001
+  }
+ ]
+}

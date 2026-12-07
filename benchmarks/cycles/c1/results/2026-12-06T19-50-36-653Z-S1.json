@@ -1,0 +1,106 @@
+{
+ "run": "2026-12-06T19:50:36.653Z",
+ "commit": "46715cc",
+ "srcDirty": false,
+ "cases": [
+  "S1"
+ ],
+ "candidate": false,
+ "pass": true,
+ "rows": [
+  {
+   "id": "S1a",
+   "name": "BED1 curve = national × (1.896, 2.033); runoff laws = hand to 1e-12",
+   "pass": true,
+   "curve": true,
+   "lawErr": 0
+  },
+  {
+   "id": "S1b",
+   "name": "BED-1 carve closes ≥ 70 % of the hidden-channel bias (x 500-3,000 m)",
+   "pass": true,
+   "xs": [
+    250,
+    500,
+    1000,
+    2000,
+    3000
+   ],
+   "true": [
+    4.338,
+    4.337,
+    4.336,
+    4.335,
+    4.335
+   ],
+   "hidden": [
+    4.683,
+    4.682,
+    4.681,
+    4.681,
+    4.68
+   ],
+   "carved": [
+    4.361,
+    4.36,
+    4.359,
+    4.358,
+    4.358
+   ],
+   "closed": [
+    0.9333,
+    0.9333,
+    0.9333,
+    0.9335,
+    0.9333
+   ],
+   "carve": [
+    {
+     "areaKm2": 345.6,
+     "W": 40.07,
+     "D": 2.118,
+     "bank": 1.025,
+     "dc": 2.152,
+     "volume_m3": 376663
+    }
+   ]
+  },
+  {
+   "id": "S1c",
+   "name": "narrow stream: carved within 0.10 m of the true channel, uncarved > 0.10 m high",
+   "pass": true,
+   "A": 9.6106,
+   "Qbf": 33.6824,
+   "law": {
+    "W": 11.9992,
+    "D": 1.4588
+   },
+   "lawWithin10": true,
+   "yTrue": 2.5138,
+   "carved": [
+    2.4933,
+    2.4931
+   ],
+   "hidden": [
+    2.7332,
+    2.7332
+   ],
+   "errCarved": [
+    -0.0206,
+    -0.0208
+   ],
+   "errHidden": [
+    0.2193,
+    0.2193
+   ],
+   "carve": [
+    {
+     "W": 12.0635,
+     "D": 1.4635,
+     "bank": 0.756,
+     "dc": 1.4393
+    }
+   ]
+  }
+ ]
+}

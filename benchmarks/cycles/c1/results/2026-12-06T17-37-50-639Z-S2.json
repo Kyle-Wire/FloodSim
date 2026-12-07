@@ -1,0 +1,42 @@
+{
+ "run": "2026-12-06T17:37:50.639Z",
+ "commit": "44aab53",
+ "srcDirty": false,
+ "cases": [
+  "S2"
+ ],
+ "candidate": false,
+ "pass": true,
+ "rows": [
+  {
+   "id": "S2a",
+   "name": "jarrettN = hand table to 1e-12; rule max(0.030, J) above S 0.002 else 0.035",
+   "pass": true,
+   "err": 0,
+   "ruleOk": true
+  },
+  {
+   "id": "S2b",
+   "name": "componentSlope within 5 % of 1/300 on a meander; < 1e-4 on a lake",
+   "pass": true,
+   "slope": 0.0033862285262038264,
+   "ratio": 1.0159,
+   "lake": 0
+  },
+  {
+   "id": "S2c",
+   "name": "S 0.02: 2D within 2 % (or 5 cm) of 1D normal depth with Jarrett n 0.0610",
+   "pass": true,
+   "S": 0.02,
+   "n": 0.061,
+   "yn": 3.0618,
+   "levels": [
+    3.0541,
+    3.0545,
+    3.0554,
+    3.0532
+   ],
+   "Fr_mean_section": 0.8669
+  }
+ ]
+}

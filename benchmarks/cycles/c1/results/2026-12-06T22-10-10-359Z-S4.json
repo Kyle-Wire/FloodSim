@@ -1,0 +1,69 @@
+{
+ "run": "2026-12-06T22:10:10.359Z",
+ "commit": "6e1cff7",
+ "srcDirty": false,
+ "cases": [
+  "S4"
+ ],
+ "candidate": false,
+ "pass": true,
+ "rows": [
+  {
+   "id": "S4a",
+   "name": "planted exponential: η∞ within 5 mm; never steady while > 5 mm off",
+   "pass": true,
+   "firstSteady_h": 3.6667,
+   "fitErr": -0.004,
+   "wrong": 0,
+   "bad": 0
+  },
+  {
+   "id": "S4b",
+   "name": "never steady while > 5 mm from the 24 h level; within 1.5 × RT-3 hold in ≥ 6 of 9",
+   "pass": true,
+   "fast": 3,
+   "of": 3,
+   "cases": [
+    {
+     "share": 0.05,
+     "Q": 600,
+     "truth": 4.3251,
+     "newT_h": 5.3333,
+     "newErr": 0.0001,
+     "wrongNew": 0,
+     "rt3Hold_h": 12.5701,
+     "rt3Err": 0,
+     "rt2T_h": 2.4167,
+     "rt2Err": 0.0039,
+     "within15x": true
+    },
+    {
+     "share": 0.05,
+     "Q": 300,
+     "truth": 3.7309,
+     "newT_h": 8.75,
+     "newErr": 0.0001,
+     "wrongNew": 0,
+     "rt3Hold_h": 12.9005,
+     "rt3Err": 0,
+     "rt2T_h": 5.1667,
+     "rt2Err": 0.005,
+     "within15x": true
+    },
+    {
+     "share": 0.05,
+     "Q": 150,
+     "truth": 3.3441,
+     "newT_h": 8.9167,
+     "newErr": 0.0001,
+     "wrongNew": 0,
+     "rt3Hold_h": 6.4262,
+     "rt3Err": 0.0016,
+     "rt2T_h": 5.4167,
+     "rt2Err": 0.0052,
+     "within15x": true
+    }
+   ]
+  }
+ ]
+}

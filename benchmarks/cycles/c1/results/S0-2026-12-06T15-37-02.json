@@ -1,0 +1,19 @@
+{
+ "run": "2026-12-06T15:37:02.107682Z",
+ "case": "S0",
+ "main": "c2319a8",
+ "main_hashes": {
+  "valley_impfalse": "d6e89c061735fe95",
+  "valley_imptrue": "540c10d6c2e8e88e",
+  "carve_USA": "b40221b7620c096f",
+  "carve_IPL": "b40221b7620c096f"
+ },
+ "branch_hashes": {
+  "valley_impfalse": "d6e89c061735fe95",
+  "valley_imptrue": "540c10d6c2e8e88e",
+  "carve_USA": "b40221b7620c096f",
+  "carve_IPL": "b40221b7620c096f"
+ },
+ "pass": true,
+ "note": "CPU solver (implicit friction off and on, held edge, rain) and the carve (USA, IPL curves) with every cycle 1 switch off; GPU off-identical is in the GPU suite walls section"
+}

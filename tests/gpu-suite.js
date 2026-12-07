@@ -89,6 +89,31 @@ export async function runGpuSuite(device, log = console.log, { only } = {}) {
     if (bad.length) throw new Error(`bridge loss: ${bad.join(', ')}`);
   }
   if (only === 'bridge') { await bridgeLoss(); return results; }
+  // Bank wall friction (cycle 1 F5, benchmarks/cycles/c1 S5): a walled channel (W 10 m, 2 m cells, walls 4 m high) on the
+  // GPU against the CPU with the term on (depth within 2 % or 2 mm), off identical on the GPU (absent vs false), and still
+  // water: the GPU's drift with the term no more than 1e-6 m/s above its own drift without it
+  async function wallFriction() {
+    const W = 10, dx = 2, S = 0.002, n = 0.035, L = 600, Q = 15, T = 1800, pad = 2 * dx, ny = Math.ceil((W + 2 * pad) / dx), nx = L / dx, y0 = (ny * dx - W) / 2;
+    const isCh = (j) => { const yc = (j + 0.5) * dx; return yc > y0 && yc < y0 + W; }, chJ = [...Array(ny).keys()].filter(isCh), z = new Float64Array(nx * ny);
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) z[j * nx + i] = S * (i + 0.5) * dx + (isCh(j) ? 0 : 4);
+    const h0 = 1.2, opts = (on) => ({ nx, ny, dx, z, manning: n, bc: { west: 'wall', east: 'wall', south: 'wall', north: 'wall' }, stageCells: chJ.map(j => j * nx), ...(on === undefined ? {} : { wallFriction: on }) });
+    const rf = new Float64Array(nx * ny); for (const j of chJ) for (const i of [nx - 2, nx - 1]) rf[j * nx + i] = Q / chJ.length / (2 * dx * dx);
+    const mid = (h) => { let a = 0, m = 0; for (let i = Math.round(200 / dx); i < Math.round(400 / dx); i++) for (const j of chJ) { a += h[j * nx + i]; m++; } return a / m; };
+    async function gpu(on, t = T) { const g = new GPUSolver(device, opts(on)); g.setStage(S * 0.5 * dx + h0); g.rainRate = 1; g.setRainField(rf); g.setDepth((x, y, zz) => Math.max(0, S * x + h0 - zz) * (zz < S * x + 3 ? 1 : 0)); await g.advance(t); const st = await g.readState(); g.destroy(); return st; }
+    function cpu(on) { const s = new CPUSolver(opts(on)); s.setStage(S * 0.5 * dx + h0); s.rainRate = 1; s.rainField = new Float64Array(s.NX * s.NY); for (const j of chJ) for (const i of [nx - 2, nx - 1]) s.rainField[s.idx(i, j)] = rf[j * nx + i]; s.setDepth((x, y, zz) => Math.max(0, S * x + h0 - zz) * (zz < S * x + 3 ? 1 : 0)); while (s.t < T - 1e-9) s.step(T - s.t); return mid(s.field('h')); }
+    const gOn = mid((await gpu(true)).h), cOn = cpu(true), gOffA = await gpu(undefined, 600), gOffB = await gpu(false, 600);
+    const same = ['h', 'hu', 'hv'].every(k => gOffA[k].every((v, q) => Object.is(v, gOffB[k][q])));
+    async function still(on) { const N = 20, zz = new Float64Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) zz[j * N + i] = 0.2 * Math.sin(i * 0.7) * Math.cos(j * 0.5) + (i === 10 && j < 15 ? 3 : 0);
+      const g = new GPUSolver(device, { nx: N, ny: N, dx: 2, z: zz, manning: 0.03, ...(on ? { wallFriction: true } : {}) }); g.setDepth((x, y, z0) => Math.max(0, 1 - z0)); await g.advance(1800); const st = await g.readState(); g.destroy();
+      let v = 0; for (let q = 0; q < st.h.length; q++) if (st.h[q] > 1e-4) v = Math.max(v, Math.hypot(st.hu[q], st.hv[q]) / st.h[q]); return v; }
+    const vOn = await still(true), vOff = await still(false);
+    const r = results.wallFriction = { depthGpu: gOn, depthCpu: cOn, offIdentical: same, stillOn: vOn, stillOff: vOff };
+    log(`wall friction (cycle 1 F5): depth GPU ${gOn.toFixed(4)} m  CPU ${cOn.toFixed(4)} m  off identical ${same}  still water ${vOn.toExponential(1)} (without ${vOff.toExponential(1)})`);
+    const bad = []; if (Math.abs(gOn - cOn) > Math.max(0.02 * cOn, 0.002)) bad.push('GPU vs CPU depth'); if (!same) bad.push('off not identical'); if (!(vOn <= vOff + 1e-6)) bad.push('still water');
+    if (bad.length) throw new Error(`wall friction: ${bad.join(', ')}`);
+    return r;
+  }
+  if (only === 'walls') { await wallFriction(); return results; }
 
 
   // Dam breaks
@@ -104,6 +129,7 @@ export async function runGpuSuite(device, log = console.log, { only } = {}) {
 
   await sheetFlowF26();
   await bridgeLoss();
+  await wallFriction();
 
   // Lake at rest
   for (const [name, bump] of [['lakeSubmerged', 0.8], ['lakeIsland', 1.2]]) {
