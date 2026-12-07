@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06T20:20:37.763Z",
+ "made": "2026-12-07T11:46:22.301Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -1352,6 +1352,53 @@
     }
    ],
    "checked": "2026-12-06T20:20:37.762Z"
+  },
+  {
+   "id": "08053500",
+   "project": "RT-3 08053500 A dry",
+   "run": "2026-12-07_064558",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Denton Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9994,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9995,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0002,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-07T11:46:22.300Z"
   }
  ]
 }
