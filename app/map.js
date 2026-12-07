@@ -2132,7 +2132,9 @@ function gaugeCellsRecord(r) {
     return { site: gw.g.site, name: gw.g.name, lon: gw.g.lon, lat: gw.g.lat, cellM: s,
       cells: gw.cells.map((k, m) => { const i = k % c.nx, j = (k / c.nx) | 0, x = fine.x0 + (i + 0.5) * s, y = fine.y1 - (j + 0.5) * s, [lon, lat] = fromUTM(x, y, fine.zone);
         return { k, i, j, lon: +lon.toFixed(7), lat: +lat.toFixed(7), x: rd(x), y: rd(y), distM: rd(Math.hypot(x - gx, y - gy)), lidar: rd(zs[k]), bed: rd(c.z[k]), used: gw.use ? gw.use[m] : true }; }),
-      t: gw.series.map(p => p[0]), wse: gw.wse ?? [] };
+      t: gw.series.map(p => p[0]), wse: gw.wse ?? [],
+      // cycle 1 F6: a section-read gauge keeps no per-cell surfaces; its own level and spread each minute go here instead
+      ...(gw.section ? { section: { level: gw.series.map(p => p[1]), spread: gw.spread } } : {}) };
   }) };
 }
 /** The median of the first 9 wet (non-null) of these surfaces, nearest first, or NaN. */
@@ -2226,7 +2228,10 @@ function edgeEntries(c, entries, used) {
     for (const k of ed.closed) mask[k] = 0;
     return { ...e, cells: ed.cells, edgeWidth: ed.width };
   });
-  return { entries: out.map(e => ({ ...e, cells: (e.cells ?? []).filter(k => mask[k]) })).filter(e => e.cells.length), mask };
+
+  // cycle 1 F7 (steadyTest.entry 'conveyance', A4): share each entry's flow by its cells' conveyance (src/inflow.js)
+  const conv = steady()?.entry === 'conveyance' && c.manning ? (cells) => ({ entryN: cells.map(k => (c.manning[k] > 0 ? c.manning[k] : 0.035)) }) : () => ({});
+  return { entries: out.map(e => { const cells = (e.cells ?? []).filter(k => mask[k]); return { ...e, cells, ...conv(cells) }; }).filter(e => e.cells.length), mask };
 }
 /**
  * Baseflow warm-up: before the storm, the rivers run at their flow at the storm's start (the design base, or the
@@ -4538,7 +4543,7 @@ async function runFiles() {
   if (run.inp) files.push({ path: 'network.inp', data: run.inp });
   if (run.watch) files.push({ path: 'barriers.csv', data: barrierCSV(run.watch.results()) });
   if (calSc) files.push({ path: 'calibration.csv', data: calCSV(calSc) });
-  if (run.gaugeWatch?.gauges.some(gw => gw.wse?.length)) files.push({ path: 'gauge_cells.json', data: JSON.stringify(gaugeCellsRecord(run)) });
+  if (run.gaugeWatch?.gauges.some(gw => gw.wse?.length || (gw.section && gw.series.length))) files.push({ path: 'gauge_cells.json', data: JSON.stringify(gaugeCellsRecord(run)) });
   if (run.pointWatch) files.push({ path: 'watch_points.json', data: JSON.stringify(run.pointWatch.record()) });
   if (run.swmmReport) files.push({ path: 'swmm_report.rpt', data: run.swmmReport });
   if (run.record) { // the 1 m comparison grids (.f32 + ESRI header), control-line hydrographs, new buildings

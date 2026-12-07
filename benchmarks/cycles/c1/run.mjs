@@ -29,7 +29,7 @@ if (/from ['"][./]*src\//.test(fs.readFileSync(path.join(here, 'ref.mjs'), 'utf8
  * Inflow over the last two columns by conveyance at the 1D depth (as edge/run.mjs), or `point` on the centre cell.
  * steps: [[Q, seconds], …] (default [[Q, hours·3600]]); every 300 s `onRead` gets the solver.
  */
-function valley({ S, W, Lx, dx, bedAt, nAt, Q, edgeDepth, hours = 4, steps = null, point = false, zExtra = null, solverOpts = {}, onRead = null, start = null }) {
+function valley({ S, W, Lx, dx, bedAt, nAt, Q, edgeDepth, hours = 4, steps = null, point = false, zExtra = null, solverOpts = {}, onRead = null, start = null, dynamicEntry = false }) {
   const nx = Math.round(Lx / dx), ny = Math.round(W / dx), yOf = (j) => -W / 2 + (j + 0.5) * dx, xOf = (i) => (i + 0.5) * dx;
   const z = new Float64Array(nx * ny), n = new Float64Array(nx * ny);
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const k = j * nx + i; z[k] = S * xOf(i) + bedAt(yOf(j)) + (zExtra ? zExtra(xOf(i), yOf(j)) : 0); n[k] = nAt(yOf(j)); }
@@ -44,7 +44,12 @@ function valley({ S, W, Lx, dx, bedAt, nAt, Q, edgeDepth, hours = 4, steps = nul
   let t = 0;
   for (const [q, dur] of st) {
     setQ(q); const t1 = t + dur;
-    while (t < t1 - 1e-9) { const nxt = Math.min(t1, t + 300); while (s.t < nxt - 1e-9) s.step(nxt - s.t); t = s.t; onRead && onRead(s, q, t); }
+    while (t < t1 - 1e-9) {
+      if (dynamicEntry) { // A4: the app's form of F7 (src/inflow.js InflowLinks with entryN): shares by h^(5/3)/n now
+        let sm = 0; const d = col.map((k, j) => s.h[s.idx(nx - 1, j)]); d.forEach((h, j) => { if (h > 0) sm += h ** (5 / 3) / n[col[j]]; });
+        if (sm > 0) d.forEach((h, j) => { w[j] = h > 0 ? h ** (5 / 3) / n[col[j]] / sm : 0; }); setQ(q);
+      }
+      const nxt = Math.min(t1, t + (dynamicEntry ? 60 : 300)); while (s.t < nxt - 1e-9) s.step(nxt - s.t); t = s.t; if (!dynamicEntry || Math.abs(t / 300 - Math.round(t / 300)) < 1e-6) onRead && onRead(s, q, t); }
   }
   const at = (x) => Math.round(x / dx - 0.5), jOf = (y) => Math.round((y + W / 2) / dx - 0.5);
   /** mean water surface above the bed line over cells with |y| ≤ half at x */
@@ -273,6 +278,10 @@ if (want.has('S7')) {
   const base = { S: 1 / 2000, W: EW, dx: 10, bedAt: evBed(), nAt: evN(0.035, 0.06), Q: 600, edgeDepth: yn, hours: 3 };
   const a = valleyAvg({ ...base, Lx: 5000, point: true }, xs, 15).lv, b = valleyAvg({ ...base, Lx: 5000 }, xs, 15).lv;
   const c = valleyAvg({ ...base, Lx: 8000 }, xs, 15).lv; // 3 km longer: the same x is 3.3 km below the entry
+  if (process.env.S7B) { // A4: the app's dynamic shares (every 60 s from the depth now) against the same long valley
+    const d = valleyAvg({ ...base, Lx: 5000, dynamicEntry: true }, xs, 15).lv, dErr = d.map((v, q) => v - c[q]);
+    check('S7b', 'dynamic conveyance entry (app form): within 0.01 m of the long-valley level 300 m below the entry', Math.abs(dErr[xs.indexOf(4700)]) <= 0.01, { xs, dynamic: d.map(r3), long: c.map(r3), errDynamic: dErr.map(r3) });
+  }
   const bErr = b.map((v, q) => v - c[q]), aErr = a.map((v, q) => v - c[q]), q300 = xs.indexOf(4700);
   const firstA = xs.slice().reverse().find((x, q) => Math.abs(aErr[xs.length - 1 - q]) <= 0.01);
   check('S7', 'conveyance entry: within 0.01 m of the long-valley level 300 m below the entry', Math.abs(bErr[q300]) <= 0.01, { xs, point: a.map(r3), conveyance: b.map(r3), long: c.map(r3), errConveyance: bErr.map(r3), errPoint: aErr.map(r3), pointWithin1cmFrom_m: firstA ? 5000 - firstA : null });

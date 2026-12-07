@@ -204,3 +204,20 @@ storage the balance fit never declared steady in 24 h. Before F4 and F7 are wire
 for phase 3): F4 declares steady at the first of (a) the balance fit or (b) RT-3's six-travel-time hold, and the run
 records which one fired and both levels; F7 replaces the point entry only when `steadyTest.entry: 'conveyance'`. No
 pass rule, keep rule or case changes.
+
+**A4 (7 Dec 2026 ~02:40 UTC; seen: every S-case result; no real-event data). Wiring F4, F6 and F7 for phase 3.**
+- **F7 in the app** shares each entry's flow by its cells' conveyance *now* (h^(5/3)/n from the depth at each link
+  exchange; equal shares while every entry cell is dry; `steadyTest.entry: 'conveyance'`, `src/inflow.js`). S7 tested
+  the shares fixed at the start depth, so before rehearsal a new case runs: **S7b**, S7's valley with the shares
+  updated every 60 s from the depth then. *Pass:* S7's rule (within 0.01 m of the long valley 300 m below the entry).
+- **F6 data path.** A section-read gauge kept no per-cell surfaces, so `gauge_cells.json` was never written and RT-2's
+  scorer would have had nothing to read. Found reading the code, before any run: the file now carries the section's
+  level and spread, and the rehearsal scorer (`rehearse/score.mjs`) hands that level to the scorer as one cell.
+- **F4 is a scoring rule, not a run change.** The steady test's step lengths stay RT-3's hold. Per step, the rehearsal
+  scorer takes the first reading where `steadyCheck` fires (readings every 5 min: gauge level, gauge-line flow), else
+  the hold's end (A3), and records which. F4 on/off therefore needs no run of its own.
+- **Rehearsal runs** (replacing the "seven fixes off in turn" count in REHEARSAL.md): F5 is out and F4 is scored, so
+  R1 and R2 each run main, candidate, and candidate without F1, F2, F3, F6, F7 in turn (7 runs each; F3 is kept in
+  the drop-one set because both reaches have mapped bridges); R3 runs main, candidate, candidate without F3 (3). 17 runs
+  in all. The keep rule is unchanged. Builder `rehearse/build.mjs` (a marked copy of rt3/build.mjs, which stays
+  untouched), queue `rehearse/run.sh`.
