@@ -17,7 +17,7 @@ filed when RT-3 stopped at about 21:40 UTC. Under 30 sites, so by rule this is *
 - Per-site rows: `intermediate.json`. Chart: `intermediate.png`.
 
 **Reading.** RT-2 and RT-3 were set up to remove setup faults, and they did: every scored site has its river placed,
->= 0.93 of the flow at the gauge and every step steady. What is left is a level bias, model too high on gentle reaches.
+at least 0.92 of the flow at the gauge and every step steady. What is left is a level bias, model too high on gentle reaches.
 That is the shape expected when the lidar ground in the channel is the water surface on the flight day rather than the
 bed, so the channel carries too little and the water stacks up. Candidate fix F1 (BED-1 carve law) in flood cycle 1 (c1)
 targets exactly this; F2 (Jarrett n on steep channels) bears on the three low steep sites. Not a conclusion: c1's
