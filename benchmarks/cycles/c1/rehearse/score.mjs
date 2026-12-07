@@ -7,13 +7,17 @@
 //   node benchmarks/cycles/c1/rehearse/score.mjs <run dir> <rt1.json> [--f4] [--levels]
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { score } from '../../../rating/rt2/score.mjs';
 import { steadyCheck, stepWindows } from '../../../../src/steady.js';
+
+/** Lowest bed of the point-read cells within 50 m (RT-2's window), so the scorer's reference fields still fill. */
+const sectionBed = (g) => { const b = (g.cells ?? []).filter(c => c.distM <= 50).map(c => c.bed ?? c.lidar).filter(Number.isFinite); return b.length ? Math.min(...b) : null; };
 
 /** gauge_cells.json with a section reading → the same file with one cell (distM 0) carrying the section level. */
 export function sectionAsCell(gc) {
   if (!gc?.gauges?.length) return gc;
-  return { ...gc, gauges: gc.gauges.map(g => (g.section ? { ...g, cells: [{ distM: 0, section: true }], wse: g.section.level.map(v => [v]) } : g)) };
+  return { ...gc, gauges: gc.gauges.map(g => (g.section ? { ...g, cells: [{ distM: 0, section: true, bed: sectionBed(g) }], wse: g.section.level.map(v => [v]) } : g)) };
 }
 
 /** Flow through a control line over [a, b] s, from its cumulative samples [[t, volume], …] (as rt2/score.mjs lineFlow). */
@@ -41,7 +45,7 @@ export function f4Readings(rt1, levelAt, gaugeLine, every = 300) {
   });
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { // Windows-safe (file:///C:/...)
   const [dir, rt1File] = process.argv.slice(2), f4 = process.argv.includes('--f4'), withLevels = process.argv.includes('--levels');
   const rt1 = JSON.parse(fs.readFileSync(rt1File, 'utf8')), read = (f, d) => (fs.existsSync(path.join(dir, f)) ? JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) : d);
   const gaugeCells = sectionAsCell(read('gauge_cells.json')), lines = read('lines.json', []);

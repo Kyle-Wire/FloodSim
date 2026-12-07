@@ -15,4 +15,7 @@ const t0 = Date.UTC(2000, 0, 1), ts = [], lev = []; for (let t = 0; t <= 72000; 
 const gc = sectionAsCell({ gauges: [{ site: 'x', cells: [], t: ts, wse: [], section: { level: lev, spread: lev.map(() => 0.1) } }] });
 const out = score(rt1, { gaugeCells: gc, lines: [{ name: 'gauge', samples }], summary: {} });
 check('F6 section level reaches RT-2 scorer (step levels = the section level at each hold end)', out.levels?.length === 2 && Math.abs(out.levels[0].z - lvl(36000)) < 0.002 && Math.abs(out.levels[1].z - lvl(72000)) < 0.002, JSON.stringify(out.levels?.map(l => l.z)));
+// the section cell keeps the point cells' lowest bed (reference fields), and the CLI runs when called by path
+const gb = sectionAsCell({ gauges: [{ cells: [{ distM: 3, bed: 10.2 }, { distM: 40, bed: 9.8 }, { distM: 80, bed: 1 }], t: [], wse: [], section: { level: [], spread: [] } }] });
+check('F6 section cell carries the lowest bed within 50 m', gb.gauges[0].cells[0].bed === 9.8, String(gb.gauges[0].cells[0].bed));
 console.log(fails ? `${fails} FAILED` : 'all rehearsal scorer checks passed'); process.exit(fails ? 1 : 0);
