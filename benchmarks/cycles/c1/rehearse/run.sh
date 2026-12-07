@@ -15,7 +15,7 @@ for s in "${SITES[@]}"; do node benchmarks/cycles/c1/rehearse/build.mjs --site "
 [[ "${1:-}" == "--build-only" ]] && { say "build only: done"; exit 0; }
 # RT-3 alternates P2/P3 jobs and the GPU idles briefly at each hand-off, so GPU idle alone is not enough:
 # wait for RT-3's DONE flag (or RT3_DONE path) AND no rt3.sh / run-dry.mjs process, then wait_for_gpu.sh.
-RT3_DONE="${RT3_DONE:-/mnt/c/Users/kylew/FloodSim-rt2/benchmarks/rating/rt3/DONE}"
+RT3_DONE="${RT3_DONE:-}"; for d in /c /mnt/c; do [[ -z "$RT3_DONE" && -d "$d/Users" ]] && RT3_DONE="$d/Users/kylew/FloodSim-rt2/benchmarks/rating/rt3/DONE"; done  # Git Bash or WSL
 say "waiting for RT-3 to finish ($RT3_DONE and no rt3 process)"
 while [[ ! -f "$RT3_DONE" ]] || pgrep -f 'rt3\.sh|rt3/run-dry\.mjs' >/dev/null 2>&1 || \
       { command -v powershell.exe >/dev/null && powershell.exe -NoProfile -Command \
