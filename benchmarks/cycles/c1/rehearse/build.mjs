@@ -115,7 +115,7 @@ export async function planSite(site) {
   const p = loc.properties, gauge = loc.geometry.coordinates, zone = utmZone(gauge[0]), epsg = utmEPSG(zone);
   const ms = await measurements(site.id), datum = p.altitude * FT, { qMean, days } = await meanFlow(site.id);
   // RT-3: a reserve from RT-3's own draw has its row (and Q2) in rt3/candidates.json
-  const rows = [path.join(RATING, 'rt2', 'candidates.json'), path.join(RATING, 'rt3', 'candidates.json'), path.join(RATING, 'candidates.json')] // c1: RT-1's rows too.filter(f => fs.existsSync(f)).flatMap(f => JSON.parse(fs.readFileSync(f, 'utf8')).rows);
+  const rows = [path.join(RATING, 'rt2', 'candidates.json'), path.join(RATING, 'rt3', 'candidates.json'), path.join(RATING, 'candidates.json')].filter(f => fs.existsSync(f)).flatMap(f => JSON.parse(fs.readFileSync(f, 'utf8')).rows); // c1: RT-1's rows too
   const cand = rows.find(r => r.id === 'USGS-' + site.id);
   if (!cand) throw new Error(`${site.id} is not in rt2/candidates.json or rt3/candidates.json`);
   const areaKm2 = p.drainage_area * 2.58999, bf = bankfull(areaKm2, CURVES[site.curve]);

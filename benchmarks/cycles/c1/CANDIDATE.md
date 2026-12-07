@@ -221,3 +221,8 @@ pass rule, keep rule or case changes.
   the drop-one set because both reaches have mapped bridges); R3 runs main, candidate, candidate without F3 (3). 17 runs
   in all. The keep rule is unchanged. Builder `rehearse/build.mjs` (a marked copy of rt3/build.mjs, which stays
   untouched), queue `rehearse/run.sh`.
+
+**A5 (7 Dec 2026 ~02:30 UTC; paper check only, no model run, no level).** The rehearsal builder's `--plan` on THE-COW
+(CPU) found R1 05485605 invalid under RT-3's rules: the main stem crosses back over the inflow cut. RT-1 never scored
+it either. R1 becomes RT-1's 06709530 (Colorado, run and read in RT-1, DEV), the same RT-1 site list's next spent
+site. Also fixed: a comment pasted mid-line in `rehearse/build.mjs` had cut off the candidate-row read.

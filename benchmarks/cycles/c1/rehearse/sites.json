@@ -1,5 +1,5 @@
-{ "note": "Cycle 1 rehearsal events R1-R2 (REHEARSAL.md): the two spent RT-1 sites, read in November 2026 (DEV). up = RT-1's inflow distance above the gauge (benchmarks/rating/build.mjs SITES).",
+{ "note": "Cycle 1 rehearsal events R1-R2 (REHEARSAL.md, A5): spent RT-1 sites, run and read in November 2026 (DEV). up = RT-1's inflow distance above the gauge (benchmarks/rating/build.mjs SITES). 05485605 was dropped at the paper check (A5).",
   "sites": [
-    { "id": "05485605", "state": "Iowa", "up": 400, "ok": true, "role": "site", "event": "R1" },
+    { "id": "06709530", "state": "Colorado", "up": 1000, "ok": true, "role": "site", "event": "R1" },
     { "id": "06730200", "state": "Colorado", "up": 1000, "ok": true, "role": "site", "event": "R2" }
   ] }

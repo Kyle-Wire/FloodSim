@@ -9,7 +9,7 @@ LOG="${SPARC_LIVE_LOGS:-/mnt/c/Users/kylew/sparc-live/logs}/Flood--c1-rehearsal.
 say() { echo "$(date -u +%FT%TZ)  $*" | tee -a "$LOG"; }
 cd "$FS"
 say "c1 rehearsal: FloodSim $(git rev-parse --short HEAD) on $(git rev-parse --abbrev-ref HEAD)"
-SITES=(05485605 06730200); VARIANTS=(main cand cand-F1 cand-F2 cand-F3 cand-F6 cand-F7)
+SITES=(06709530 06730200); VARIANTS=(main cand cand-F1 cand-F2 cand-F3 cand-F6 cand-F7)
 say "building ${#SITES[@]} sites x ${#VARIANTS[@]} variants (no GPU)"
 for s in "${SITES[@]}"; do node benchmarks/cycles/c1/rehearse/build.mjs --site "$s" 2>&1 | tee -a "$LOG"; done
 [[ "${1:-}" == "--build-only" ]] && { say "build only: done"; exit 0; }
