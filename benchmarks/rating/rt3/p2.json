@@ -1,5 +1,5 @@
 {
- "made": "2026-12-07T12:27:59.086Z",
+ "made": "2026-12-07T12:41:11.852Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -1446,6 +1446,53 @@
     }
    ],
    "checked": "2026-12-07T12:27:59.084Z"
+  },
+  {
+   "id": "01445500",
+   "project": "RT-3 01445500 A dry",
+   "run": "2026-12-07_074031",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Pequest River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9992,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0005,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0006,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    }
+   ],
+   "checked": "2026-12-07T12:41:11.851Z"
   }
  ]
 }
