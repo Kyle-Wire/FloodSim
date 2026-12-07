@@ -47,3 +47,7 @@ Board: project files `flood-cycle1/charts/c1_sandbox_board.png` (each case's err
   partial logs kept where they held a verdict line.
 - The plumbing run of S8 at 0.1 h (`plumbing-S8-0.1h-…json`) tested the code path only; it could not declare steady
   in 6 minutes and is not a verdict.
+
+## S7b (7 Dec 02:58Z, A4): F7 as wired in the app (dynamic shares)
+Rule fixed before the run: within 0.01 m of the long valley at x 4700 (300 m below the entry).
+**PASS.** Dynamic shares (recomputed every 60 s from live depth) +0.0041 m at x 4700 (static conveyance +0.0051, point entry -0.0111). Levels 4400-4800 m: -0.0010, +0.0002, +0.0018, +0.0041, +0.0073 m. F7 goes to rehearsal in its app form. Record: `results/2026-12-07T02-58-44-113Z-S7.json`.
