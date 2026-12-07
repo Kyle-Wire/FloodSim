@@ -19,7 +19,7 @@ RT3_DONE="${RT3_DONE:-/mnt/c/Users/kylew/FloodSim-rt2/benchmarks/rating/rt3/DONE
 say "waiting for RT-3 to finish ($RT3_DONE and no rt3 process)"
 while [[ ! -f "$RT3_DONE" ]] || pgrep -f 'rt3\.sh|rt3/run-dry\.mjs' >/dev/null 2>&1 || \
       { command -v powershell.exe >/dev/null && powershell.exe -NoProfile -Command \
-        "Get-CimInstance Win32_Process -Filter \\"Name='node.exe'\\" | Where-Object { \$_.CommandLine -match 'rt3' }" 2>/dev/null | grep -q .; }; do sleep 300; done
+        "Get-CimInstance Win32_Process | Where-Object { \$_.Name -eq 'node.exe' -and \$_.CommandLine -match 'rt3' }" 2>/dev/null | grep -q .; }; do sleep 300; done
 say "waiting for the GPU (RT-3 first)"; bash "$CHI/tools/gate2/wait_for_gpu.sh" 48 2>&1 | tee -a "$LOG"
 Q=(); for s in "${SITES[@]}"; do for v in "${VARIANTS[@]}"; do Q+=("C1 $s $v"); done; done
 node benchmarks/cycles/c1/rehearse/run-queue.mjs "${Q[@]}" 2>&1 | tee -a "$LOG"
