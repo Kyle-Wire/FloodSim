@@ -1,5 +1,5 @@
 {
- "made": "2026-12-07T12:52:04.892Z",
+ "made": "2026-12-07T13:38:17.473Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -1540,6 +1540,53 @@
     }
    ],
    "checked": "2026-12-07T12:52:04.891Z"
+  },
+  {
+   "id": "01197500",
+   "project": "RT-3 01197500 A dry",
+   "run": "2026-12-07_083736",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Housatonic River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9693,
+     "wetCells": 26,
+     "deepCells": 26,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9995,
+     "wetCells": 26,
+     "deepCells": 26,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0001,
+     "wetCells": 26,
+     "deepCells": 26,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-07T13:38:17.472Z"
   }
  ]
 }
