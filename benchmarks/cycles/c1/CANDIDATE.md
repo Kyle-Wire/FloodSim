@@ -198,3 +198,9 @@ said it would, F1 changes before S1 runs:
   section.
 
 *Note (6 Dec 2026 ~18:10 UTC): gridzip-lab's triage protocol was renumbered 26 → 28 (ground had merged its own 26); references above were updated, nothing else.*
+
+**A3 (7 Dec 2026 ~00:05 UTC; seen: every S-case result, no real-event data).** S4b passed, but at 30 % floodplain
+storage the balance fit never declared steady in 24 h. Before F4 and F7 are wired into the app's steady test (needed
+for phase 3): F4 declares steady at the first of (a) the balance fit or (b) RT-3's six-travel-time hold, and the run
+records which one fired and both levels; F7 replaces the point entry only when `steadyTest.entry: 'conveyance'`. No
+pass rule, keep rule or case changes.
