@@ -1,5 +1,5 @@
 {
- "made": "2026-12-07T13:51:35.664Z",
+ "made": "2026-12-07T14:21:33.832Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -1634,6 +1634,53 @@
     }
    ],
    "checked": "2026-12-07T13:51:35.663Z"
+  },
+  {
+   "id": "01123000",
+   "project": "RT-3 01123000 A dry",
+   "run": "2026-12-07_092111",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Little River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9997,
+     "wetCells": 21,
+     "deepCells": 21,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9993,
+     "wetCells": 21,
+     "deepCells": 21,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0008,
+     "wetCells": 21,
+     "deepCells": 21,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    }
+   ],
+   "checked": "2026-12-07T14:21:33.831Z"
   }
  ]
 }
