@@ -1,5 +1,5 @@
 {
- "made": "2026-12-07T12:41:11.852Z",
+ "made": "2026-12-07T12:52:04.892Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -1493,6 +1493,53 @@
     }
    ],
    "checked": "2026-12-07T12:41:11.851Z"
+  },
+  {
+   "id": "08386505",
+   "project": "RT-3 08386505 A dry",
+   "run": "2026-12-07_075134",
+   "pass": false,
+   "why": "not steady at step 1L, 3L (L level, Q flow, R ordering; Revision 2: 20 min where 10 min has under 5 readings)",
+   "setup": "ok",
+   "entry": [
+    "Rio Ruidoso"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0002,
+     "wetCells": 19,
+     "deepCells": 19,
+     "steadyLevel": false,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 2,
+     "samples": 8
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9996,
+     "wetCells": 18,
+     "deepCells": 18,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0004,
+     "wetCells": 18,
+     "deepCells": 18,
+     "steadyLevel": false,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 1.5,
+     "samples": 10
+    }
+   ],
+   "checked": "2026-12-07T12:52:04.891Z"
   }
  ]
 }
