@@ -1,5 +1,5 @@
 {
- "made": "2026-12-07T14:21:33.832Z",
+ "made": "2026-12-07T15:28:31.274Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -1681,6 +1681,63 @@
     }
    ],
    "checked": "2026-12-07T14:21:33.831Z"
+  },
+  {
+   "id": "06471800",
+   "project": "RT-3 06471800 A dry",
+   "run": "2026-12-07_102807",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Foot Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0009,
+     "wetCells": 30,
+     "deepCells": 30,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0011,
+     "wetCells": 30,
+     "deepCells": 30,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 7,
+      "driftMm": 0
+     }
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9998,
+     "wetCells": 29,
+     "deepCells": 29,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 3,
+     "rev2": {
+      "window": "20 min",
+      "samples": 6,
+      "driftMm": 0
+     }
+    }
+   ],
+   "checked": "2026-12-07T15:28:31.273Z"
   }
  ]
 }
