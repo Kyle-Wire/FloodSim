@@ -302,3 +302,18 @@ wetted channel. Per REHEARSAL.md the fault is fixed in the candidate before phas
          > 0.3 m within ±10 m of the stem.
       2. **No side line carved wider than 6 m** more than 60 m from the stem.
     - The old share is still reported, for the record.
+- **A6d (8 Dec ~08:45 UTC; written after the third THE-COW carve check (A6c), before any F1b level or run).**
+  - **What the A6c check found (geometry only).**
+    - Continuity passed: 93.6 % at Plum and 98.6 % at Boulder.
+    - The side-line rule failed. Plum's SW drain is still carved at 20-26 m, and Boulder has a 24 m plug at the end of
+      its NW ditch.
+    - Both lines lie on the D8 path that carries the injected entry area. On the unflattened lidar that path can run
+      down a side drain instead of the stem.
+  - **Fix.** When a stem is given, the off-model entry area belongs to the stem alone. The other lines are sized on
+    the plain in-model D8 accumulation, with no entry area injected. The app now logs the widest bankfull W on any
+    line other than the stem.
+  - **Gate (2) restated before the next check.** The A6c patch metric also counted the main river past the stem's end
+    and a main-stem meander loop as side lines. Its intent is that no line other than the stem is carved at creek
+    width. Gate (2) now reads: the widest W on any non-stem line, from the app log, is ≤ 6 m, and the maps show no
+    side-line trench wider than 6 m. Gate (1), continuity ≥ 80 % at both sites, is unchanged.
+  - S1d is rerun with side lines on the plain accumulation; S1b, S1c and S1d must all still pass.

@@ -23,7 +23,7 @@ const acc = accumulation(z, nx, ny, { inject: [{ k: best, cells: entryKm2 * 1e6 
 // the OSM main line drifts 30 m off the channel over rows 200-400; the NHD stem sits 2 m off the thalweg
 const osm = [[x0 + 3, 0], [x0 + 3, 180], [x0 + 33, 200], [x0 + 33, 400], [x0 + 3, 420], [x0 + 3, ny - 1]];
 const stem = [[x0 + 2, 0], [x0 + 2, ny - 1]], ways = [osm, [d0, d1]];
-const parts = ways.flatMap(p => partsAwayFrom(stationAreas(acc, nx, ny, dx, p), stem, 40 / dx));
+const parts = ways.flatMap(p => partsAwayFrom(stationAreas(acc0, nx, ny, dx, p), stem, 40 / dx)); // A6d: side lines on the plain D8 area
 const sStem = stationAreas(acc, nx, ny, dx, stem); parts.unshift({ pts: sStem.pts, area: sStem.area.map(a => Math.max(a, entryKm2)) });
 const lines = parts.map(sa => ({ pts: sa.pts, Wp: sa.area.map(a => law(a).W), Dp: sa.area.map(a => law(a).D) }));
 const sec = sectionCarve(z, nx, ny, dx, lines, { minW: 2 });

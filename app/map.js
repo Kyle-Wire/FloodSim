@@ -3838,17 +3838,19 @@ function carveBathymetry(m, mode, sv) {
     // A6c: with the NHD main stem (steadyTest.bedStem, [[lon, lat], …]; the rehearsal builder sets it with F1) the stem
     // is the main channel's line and OSM points within 40 m of it are dropped; the rest of each OSM line keeps its own size
     const stemLL = steady()?.bedStem, stem = Array.isArray(stemLL) && stemLL.length > 1 ? toCells(fine, stemLL) : null;
-    const parts = ways.flatMap((pts) => { const sa = stationAreas(m.accF1b.acc, nx, ny, fine.dx, pts); return stem ? partsAwayFrom(sa, stem, 40 / fine.dx) : [sa]; });
+    // A6d: with a stem the off-model entry area belongs to it alone; other lines are sized on the plain in-model D8 area
+    const parts = ways.flatMap((pts) => stem ? partsAwayFrom(stationAreas(m.acc, nx, ny, fine.dx, pts), stem, 40 / fine.dx) : [stationAreas(m.accF1b.acc, nx, ny, fine.dx, pts)]);
     if (stem) { // the stem lies below the entry: never smaller than the largest entry within 100 m of it
       const sa = stationAreas(m.accF1b.acc, nx, ny, fine.dx, stem), near = ents.filter(en => partsAwayFrom({ pts: [en.at, en.at], area: [0, 0] }, stem, 100 / fine.dx).length === 0);
-      const floor = Math.max(0, ...near.map(en => en.areaKm2)); parts.unshift({ pts: sa.pts, area: sa.area.map(a => Math.max(a, floor)) });
+      const floor = Math.max(0, ...near.map(en => en.areaKm2)); parts.unshift({ pts: sa.pts, area: sa.area.map(a => Math.max(a, floor)), stem: true });
     }
-    const lines = parts.map((sa) => { const b = sa.area.map(size); return { pts: sa.pts, Wp: b.map(q => q.W), Dp: b.map(q => q.D) }; })
+    const lines = parts.map((sa) => { const b = sa.area.map(size); return { pts: sa.pts, Wp: b.map(q => q.W), Dp: b.map(q => q.D), stem: !!sa.stem }; })
       .filter(l => l.pts.length > 1 && l.Wp.some(w => w >= 2));
     const sc = sectionCarve(m.zLidar, nx, ny, fine.dx, lines, { minW: 2 });
     water2 = Uint8Array.from(water, (v, k) => v | sc.mask[k]); let n = 0;
     for (let k = 0; k < r.dz.length; k++) if (sc.dz[k] > r.dz[k]) { r.dz[k] = sc.dz[k]; n++; }
-    log(`Channel by section (cycle 1 F1b, A6c${stem ? ' NHD stem +' : ''} per-station area): ${lines.length} mapped lines, ${sc.lines.reduce((t, q) => t + q.sections, 0)} sections, ${n.toLocaleString()} cells carved deeper than the flattened-surface carve`, 'ok', 'BED-1 bankfull W·D, section by section');
+    const sideW = Math.max(0, ...sc.lines.slice(stem && lines[0]?.stem ? 1 : 0).map(q => q.sections ? q.W : 0));
+    log(`Channel by section (cycle 1 F1b, A6d${stem ? ' NHD stem +' : ''} per-station area): ${lines.length} mapped lines, ${sc.lines.reduce((t, q) => t + q.sections, 0)} sections, ${n.toLocaleString()} cells carved deeper than the flattened-surface carve; widest W on a line other than the stem ${sideW.toFixed(1)} m`, 'ok', 'BED-1 bankfull W·D, section by section');
   }
   // the bed's sources in order of trust: BlueTopo's survey, then HEC-RAS cross-sections (Area → Cross-sections), then the curves
   const beds = m.xsBed ? RAS.layerBeds(sv?.cells ? sv.z : null, m.xsBed.z, nx * ny) : sv?.cells ? { z: sv.z } : null;
