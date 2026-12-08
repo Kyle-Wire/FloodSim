@@ -59,7 +59,7 @@ import { findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells
 import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection, edgeBC, MAP_SIDE } from '../src/outlet.js';
 import * as FEMA from '../src/fema.js';
 import * as WIN from '../src/window.js';
-import { CURVES, flatWater, accumulation, carveChannels, bed1Bankfull, bankfull, sectionCarve, stationAreas } from '../src/bathymetry.js';
+import { CURVES, flatWater, accumulation, carveChannels, bed1Bankfull, bankfull, sectionCarve, stationAreas, partsAwayFrom } from '../src/bathymetry.js';
 import { channelRoughness, waterComponents } from '../src/roughness.js';
 import { blueTopoGrid, mergeSurvey } from '../src/topobathy.js';
 import * as CK from '../src/checkpoint.js';
@@ -3835,12 +3835,20 @@ function carveBathymetry(m, mode, sv) {
     }
     const key = JSON.stringify(inject); if (m.accF1b?.key !== key) m.accF1b = { key, acc: inject.length ? accumulation(m.zLidar, nx, ny, { inject }) : m.acc };
     const size = (a) => (mode === 'BED1' && steady()?.q2PerKm2 > 0 ? bed1Bankfull(a, steady().q2PerKm2 * a) : bankfull(a, CURVES[mode]));
-    const lines = ways.map((pts) => { const sa = stationAreas(m.accF1b.acc, nx, ny, fine.dx, pts), b = sa.area.map(size); return { pts: sa.pts, Wp: b.map(q => q.W), Dp: b.map(q => q.D) }; })
+    // A6c: with the NHD main stem (steadyTest.bedStem, [[lon, lat], …]; the rehearsal builder sets it with F1) the stem
+    // is the main channel's line and OSM points within 40 m of it are dropped; the rest of each OSM line keeps its own size
+    const stemLL = steady()?.bedStem, stem = Array.isArray(stemLL) && stemLL.length > 1 ? toCells(fine, stemLL) : null;
+    const parts = ways.flatMap((pts) => { const sa = stationAreas(m.accF1b.acc, nx, ny, fine.dx, pts); return stem ? partsAwayFrom(sa, stem, 40 / fine.dx) : [sa]; });
+    if (stem) { // the stem lies below the entry: never smaller than the largest entry within 100 m of it
+      const sa = stationAreas(m.accF1b.acc, nx, ny, fine.dx, stem), near = ents.filter(en => partsAwayFrom({ pts: [en.at, en.at], area: [0, 0] }, stem, 100 / fine.dx).length === 0);
+      const floor = Math.max(0, ...near.map(en => en.areaKm2)); parts.unshift({ pts: sa.pts, area: sa.area.map(a => Math.max(a, floor)) });
+    }
+    const lines = parts.map((sa) => { const b = sa.area.map(size); return { pts: sa.pts, Wp: b.map(q => q.W), Dp: b.map(q => q.D) }; })
       .filter(l => l.pts.length > 1 && l.Wp.some(w => w >= 2));
     const sc = sectionCarve(m.zLidar, nx, ny, fine.dx, lines, { minW: 2 });
     water2 = Uint8Array.from(water, (v, k) => v | sc.mask[k]); let n = 0;
     for (let k = 0; k < r.dz.length; k++) if (sc.dz[k] > r.dz[k]) { r.dz[k] = sc.dz[k]; n++; }
-    log(`Channel by section (cycle 1 F1b, A6b per-station area): ${lines.length} mapped lines, ${sc.lines.reduce((t, q) => t + q.sections, 0)} sections, ${n.toLocaleString()} cells carved deeper than the flattened-surface carve`, 'ok', 'BED-1 bankfull W·D, section by section');
+    log(`Channel by section (cycle 1 F1b, A6c${stem ? ' NHD stem +' : ''} per-station area): ${lines.length} mapped lines, ${sc.lines.reduce((t, q) => t + q.sections, 0)} sections, ${n.toLocaleString()} cells carved deeper than the flattened-surface carve`, 'ok', 'BED-1 bankfull W·D, section by section');
   }
   // the bed's sources in order of trust: BlueTopo's survey, then HEC-RAS cross-sections (Area → Cross-sections), then the curves
   const beds = m.xsBed ? RAS.layerBeds(sv?.cells ? sv.z : null, m.xsBed.z, nx * ny) : sv?.cells ? { z: sv.z } : null;

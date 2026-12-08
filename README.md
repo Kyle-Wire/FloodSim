@@ -452,6 +452,9 @@ rivers at the flight-day water surface; the channel below is missing. The estima
   off-model area down its flow path, and a station takes the largest value within 6 m, as a running median over
   ±20 m. A side ditch touching the main stem is therefore not cut at creek width, and every way downstream of an
   entry gets the river's area. Sandbox S1c is `s1c.mjs`.
+  With `steadyTest.bedStem` set to the NHD main stem as `[[lon, lat], …]` (A6c), the stem is the main channel's
+  line. It is never sized below the largest nearby inflow entry. OSM points within 40 m of it are dropped, so an OSM
+  line drawn off the channel is not carved. Sandbox S1d is `s1d.mjs`.
 - **Surveyed bed where it exists** (`src/topobathy.js`, `src/tiff.js`). NOAA's National Bathymetric Source publishes
   BlueTopo: gridded hydrographic surveys of navigable water, such as harbours, estuaries and tidal rivers. It comes in
   2–16 m tiles, on NAVD88 in the lower 48.

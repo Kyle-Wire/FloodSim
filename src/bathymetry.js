@@ -183,6 +183,17 @@ export function stationAreas(acc, nx, ny, dx, pts, { step = 5, r = 6, win = 20 }
   return { pts: keep, area };
 }
 /**
+ * Cycle 1 F1b (A6c): the parts of a resampled line ({ pts, area } from stationAreas) farther than d cells from a
+ * reference polyline (the NHD main stem, in cells); → [{ pts, area }] runs of at least two points.
+ */
+export function partsAwayFrom(sa, ref, d) {
+  const near = ([x, y]) => { for (let s = 0; s + 1 < ref.length; s++) { const [ax, ay] = ref[s], [bx, by] = ref[s + 1], vx = bx - ax, vy = by - ay, l2 = vx * vx + vy * vy;
+    const t = l2 > 0 ? Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / l2)) : 0; if (Math.hypot(x - ax - t * vx, y - ay - t * vy) <= d) return true; } return false; };
+  const out = []; let cur = null;
+  sa.pts.forEach((p, k) => { if (near(p)) { cur = null; return; } if (!cur) out.push(cur = { pts: [], area: [] }); cur.pts.push(p); cur.area.push(sa.area[k]); });
+  return out.filter(r => r.pts.length > 1);
+}
+/**
  * Lines may carry per-point sizes (Wp, Dp aligned to pts, cycle 1 A6b) in place of W, D; stations where W < minW are
  * skipped and the carve is not bridged across them.
  */

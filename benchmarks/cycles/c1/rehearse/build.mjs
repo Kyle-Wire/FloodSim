@@ -316,7 +316,7 @@ export function projectFor(pl, variant) {
   const on = new Set(VARIANTS[variant]); if (!VARIANTS[variant]) throw new Error(`unknown variant ${variant}`);
   const name = `C1 ${pl.site.id} ${variant}`;
   const steadyTest = { steps: pl.steps, fill: pl.fill, settle: { startLevel: false, change: 0.01, capHours: +(pl.totalH + 12).toFixed(2) }, ramp: 10, inflow: pl.inflowAt, gauge: { site: pl.site.id, name: pl.name, lon: pl.gauge[0], lat: pl.gauge[1] },
-    ...(on.has('F1') ? { q2PerKm2: +((pl.q2Cfs * CFS_) / (pl.areaMi2 * 2.589988)).toFixed(5), bedMask: 'section' } : {}),
+    ...(on.has('F1') ? { q2PerKm2: +((pl.q2Cfs * CFS_) / (pl.areaMi2 * 2.589988)).toFixed(5), bedMask: 'section', bedStem: pl.stemLL } : {}),
     ...(on.has('F2') ? { channelN: 'jarrett' } : {}),
     ...(on.has('F6') ? { reader: 'section', stem: pl.stemLL } : {}),
     ...(on.has('F7') ? { entry: 'conveyance' } : {}) };

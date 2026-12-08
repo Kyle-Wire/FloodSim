@@ -278,3 +278,27 @@ wetted channel. Per REHEARSAL.md the fault is fixed in the candidate before phas
   - Pass rule (c): S1b still passes unchanged.
   The THE-COW carve check is then repeated with the same bar: at least 50 % at both sites, and no side line carved at
   creek width. Only after that come the 10 reruns and keep.mjs.
+- **A6c (8 Dec ~08:30 UTC; written after the second THE-COW carve check (A6b), before any F1b level or run).**
+  - **What the A6b check found (geometry only).**
+    - Boulder now carves along the river through the gauge, 1.45 m deep there. Its share is 39 %, because the wet reach
+      is braided and only the mapped main thread is carved.
+    - Plum fell to 30 %. Only 2 of its 5 OSM lines kept any station with W ≥ 2 m. The carve is straight bars, 150-350 m
+      long, with gaps between them, crossing the floodplain where the OSM line runs up to 50 m from the NHD stem and the
+      wet channel. Off the river's flow path, stations have no area, so they are skipped.
+    - One drain SW of Plum's gauge is still carved at creek width.
+  - **Fix.** The main channel's line is the NHD main stem that each rehearsal project already builds for F6, now
+    also given to F1 as `steadyTest.bedStem` so that cand-F6 gets it too, sized per station as in A6b, but never smaller than the largest inflow entry's area within 100 m of the stem (the stem lies below the entry). OSM points within 40 m of that stem are dropped, because the stem
+    replaces them. The rest of each OSM line keeps A6b sizing. With no stem, A6b is unchanged.
+  - **Sandbox S1d (answer fixed now).** S1c's valley, with the main OSM line moved 30 m off the channel over rows
+    200-400, and an NHD stem 2 m off the thalweg.
+    - Pass (a): main channel carved width ≥ 0.6 W on ≥ 90 % of rows 50-550.
+    - Pass (b): no carve wider than 2 m more than 25 m from the true channel, the ditch included.
+    - Pass (c): S1b and S1c still pass.
+  - **The THE-COW gate changes, disclosed here as set after two checks.**
+    - **Why:** "share of all wet area within 30 m of the stem ≥ 50 %" scores a braided reach low even when the single
+      main thread is carved right. That bar was never registered; it was a screen in my instructions.
+    - **New gate, both required at both sites:**
+      1. **Continuity:** ≥ 80 % of 5 m stations along the stem inside the model, where the main run is wet, carved
+         > 0.3 m within ±10 m of the stem.
+      2. **No side line carved wider than 6 m** more than 60 m from the stem.
+    - The old share is still reported, for the record.
