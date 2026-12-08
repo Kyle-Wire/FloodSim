@@ -134,6 +134,8 @@ function geoTiff(w, h, tw, th, spp, val, { x0, y0, d, zone = 18, vertical = 'nav
   check('G2: a station extra depth X adds about (2/3)·W·X to the section', Math.abs(A1 - A0 - 2 / 3 * 10 * 0.4) < 0.4, `${(A1 - A0).toFixed(2)} m² (want 2.67)`);
   const c = B.sectionCarve(z, nx, ny, 1, [line]);
   check('G1/G2 off: no extra depth leaves the carve bit-identical', c.dz.every((v, k) => v === a.dz[k]));
+  const fp = B.sectionCarve(z, nx, ny, 1, [{ ...line, Dp: [1e-6, 1e-6] }], { minW: 2 }), wcol = Array.from({ length: ny }, (_, j) => fp.mask[j * nx + 60] ? 1 : 0).reduce((x, y) => x + y, 0);
+  check('G3: a near-zero-depth section gives the bankfull footprint (about W cells across) and carves nothing', wcol >= 9 && wcol <= 13 && fp.dz.every(v => v < 0.01), `footprint ${wcol} cells across (W 10)`);
   const sb = B.stemCrossings([[0, 30], [100, 30]], [[[40, 20], [40, 40]], [[70, 0], [80, 10]]], 2);
   check('G2: deck crossings along the stem, in metres', sb.length === 1 && Math.abs(sb[0] - 80) < 1e-9, JSON.stringify(sb));
   const sd = (x) => B.scourDepth(x, [100], 20, 2, 0.5);

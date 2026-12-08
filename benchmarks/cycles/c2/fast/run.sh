@@ -14,8 +14,10 @@ say "c2 fast loop: FloodSim $(git rev-parse --short HEAD) on $(git rev-parse --a
 SITES=(09143000 06402430 0242354750 05063398 03202750 01452000 04276842 010965852 03431060 10265150)
 BRIDGE=(05063398 03202750 010965852 03431060)
 # PROBE=1 (Kyle, 8 Dec 18:42Z: quick signal tests): G1 only at 4 short sites, 2 low readers, 1 bridge site, 1 high reader
-PROBE_SITES=(09143000 06402430 03202750 04276842)
-if [[ "${SKIP_BUILD:-}" != 1 ]]; then
+PROBE_SITES=(09143000 06402430 03202750 04276842); PV="${VARIANT:-G1}"  # amendment P2: VARIANT=G3
+if [[ "${PROBE:-}" == 1 && "${SKIP_BUILD:-}" != 1 ]]; then
+  for s in "${PROBE_SITES[@]}"; do node benchmarks/cycles/c2/fast/build.mjs --site "$s" --variant "$PV" 2>&1 | tee -a "$LOG"; done
+elif [[ "${SKIP_BUILD:-}" != 1 ]]; then
   for s in "${SITES[@]}"; do node benchmarks/cycles/c2/fast/build.mjs --site "$s" --variant G1 2>&1 | tee -a "$LOG"; done
   node benchmarks/cycles/c2/fast/build.mjs --site 09143000 --variant main 2>&1 | tee -a "$LOG"
   for s in "${BRIDGE[@]}"; do node benchmarks/cycles/c2/fast/build.mjs --site "$s" --variant G12 2>&1 | tee -a "$LOG"; done
@@ -29,7 +31,7 @@ while [[ "${SKIP_WAIT:-}" != 1 ]]; do
   n=$(others); [[ "$done_" == 1 && "${n:-1}" == "0" ]] && break
   sleep 300
 done
-Q=(); if [[ "${PROBE:-}" == 1 ]]; then for s in "${PROBE_SITES[@]}"; do Q+=("C2 $s G1"); done; export C2_SITES="${PROBE_SITES[*]}"
+Q=(); if [[ "${PROBE:-}" == 1 ]]; then for s in "${PROBE_SITES[@]}"; do Q+=("C2 $s $PV"); done; export C2_SITES="${PROBE_SITES[*]}"
 else for s in "${SITES[@]}"; do Q+=("C2 $s G1"); done; Q+=("C2 09143000 main"); for s in "${BRIDGE[@]}"; do Q+=("C2 $s G12"); done; fi
 for attempt in 1 2 3; do
   bash "$CHI/tools/gate2/wait_for_gpu.sh" 48 2>&1 | tee -a "$LOG"

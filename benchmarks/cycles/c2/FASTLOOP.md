@@ -72,3 +72,15 @@ Median |error| fell from 0.792 to 0.731 m (gain 0.061 m, needed 0.10), and no si
 - Next: the compressor on the residual after G1 (roughness, downstream control, gauge datum), on CPU, before any GPU.
   G2 is not run.
 Chart: `fast/results/20261208_210537/fast-errors.png`.
+
+## Amendment P2 (8 Dec ~21:40 UTC, before any run): G3 channel roughness probe
+What is left after G1 (about 1.1-1.2 m high at WV and NY) tracks runoff per km² (ρ +0.44) and inversely the flow share
+(ρ −0.41), and the accidental WV run without NLCD (urban n 0.045 everywhere) moved WV by about 0.6 m. Lead: the
+channel cells sit under 30 m forest or wetland NLCD pixels and get n 0.10-0.12, about three times a channel's n.
+- **G3** (`steadyTest.channelN: 'bankfull'`, off by default): a footprint of the BED-3 bankfull width along the NHD
+  stem and side lines (sectionCarve with depth 1e-6 m, nothing carved) gets n 0.035 (`channelNValue`) wherever the
+  land cover gave more. No carve: G3 alone is RT-3 configuration A plus the channel n.
+- Probe: G3 alone at the same 4 sites (CO, SD, WV, NY), `PROBE=1 VARIANT=G3`. About 1.2 h of GPU.
+- **Pass line (one line):** KEEP if median |error| over the 4 sites falls ≥ 0.10 m vs RT-3 A and no site grows > 0.30 m.
+- Prediction before the run: WV and NY fall 0.3-0.8 m; CO and SD (already low) fall 0.1-0.3 m, which is the risk.
+  A KEEP widens to the other 6 DEV sites; G1+G3 together is the next probe either way only if G3 alone shows a signal.

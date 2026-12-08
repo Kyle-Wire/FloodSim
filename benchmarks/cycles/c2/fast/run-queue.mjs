@@ -45,7 +45,7 @@ for (const [i, p] of queue.entries()) {
     if (j > 600) throw new Error(`${p}: not ready after 10 min`);
     await sleep(1000);
   }
-  const carveLog = await page.evaluate(`[...document.getElementById('log').children].map(e => e.textContent).filter(t => /Channel by section|^Channel bathymetry|BED-3/.test(t)).map(t => t.slice(0, 300))`);
+  const carveLog = await page.evaluate(`[...document.getElementById('log').children].map(e => e.textContent).filter(t => /Channel by section|^Channel bathymetry|BED-3|Channel roughness/.test(t)).map(t => t.slice(0, 300))`);
   for (const l of carveLog) say(`  ${l}`);
   await sleep(5000);
   await page.evaluate(`document.getElementById('runBtn').click(), 1`);

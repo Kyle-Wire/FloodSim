@@ -3804,7 +3804,7 @@ function applyBathymetry() {
   if (mode === 'off') { m.zLidar ??= m.base.z.slice(); m.base.z.set(m.zLidar); m.bathy = null; $('bathyNote').textContent = ''; groundCache.clear(); applyScenario(); drawDesign(); resetRun(); return (m.bathyJob = null); }
   $('bathyNote').textContent = 'Looking for surveyed bathymetry (NOAA BlueTopo)…';
   // BED-3's trees (~3 MB) load only when that option is picked
-  const job = m.bathyJob = Promise.all([surveyOf(m), mode === 'BED3' || steady()?.bedFlight > 0 || steady()?.bridgeScour > 0 ? loadBed3() : null]).then(([sv]) => { if (model === m && m.bathyJob === job && $('bathySel').value === mode) carveBathymetry(m, mode, sv); });
+  const job = m.bathyJob = Promise.all([surveyOf(m), mode === 'BED3' || steady()?.bedFlight > 0 || steady()?.bridgeScour > 0 || steady()?.channelN === 'bankfull' ? loadBed3() : null]).then(([sv]) => { if (model === m && m.bathyJob === job && $('bathySel').value === mode) carveBathymetry(m, mode, sv); });
   return job;
 }
 function carveBathymetry(m, mode, sv) {
@@ -3842,8 +3842,13 @@ function carveBathymetry(m, mode, sv) {
   // the flight-day water, BED-3 at r × Q2, carved section by section on every mapped line; the flattened-surface carve
   // (bankfull less bank height) is dropped. G2 (steadyTest.bridgeScour = k): a scour pool below each road bridge on the stem.
   const flight = sd?.bedFlight > 0 && sd?.q2PerKm2 > 0 ? +sd.bedFlight : 0, scourK = sd?.bridgeScour > 0 && sd?.q2PerKm2 > 0 ? +sd.bridgeScour : 0;
-  if (flight) r.dz.fill(0);
-  if (steady()?.bedMask === 'section' || flight || scourK) {
+  // cycle 2 G3 (steadyTest.channelN 'bankfull', FASTLOOP.md amendment P2): the bankfull footprint of the mapped channel
+  // (BED-3 width along the stem and lines) gets channel roughness (n 0.035, NLCD open water, or steadyTest.channelNValue)
+  // where the 30 m land-cover pixel gave it more (a creek under a forest or wetland pixel gets n 0.10-0.12)
+  const chanN = sd?.channelN === 'bankfull' && sd?.q2PerKm2 > 0, carveOn = steady()?.bedMask === 'section' || flight || scourK;
+  if (flight || (chanN && !carveOn)) r.dz.fill(0);
+  let bfMask = null;
+  if (carveOn || chanN) {
     // A6b: drainage area per station: D8 accumulation with each entry's off-model area added at the highest-accumulation
     // cell within 40 m of it and carried down its flow path; per station the largest within 6 m, median over ±20 m
     const ents = inflow.entries.filter(en => en.areaKm2), r40 = Math.ceil(40 / fine.dx), inject = [];
@@ -3877,11 +3882,15 @@ function carveBathymetry(m, mode, sv) {
       L0.Xp = L0.area.map((a, i) => { const bf = bed3Bankfull(a, sd.q2PerKm2 * a, lat0, lon0, alt0), x = scourDepth(cum[i], sb, bf.W, bf.D, scourK); if (x > 0) c++; return x; });
       scourNote = `; scour below ${sb.length} bridge crossing${sb.length === 1 ? '' : 's'} at ${sb.map(v => v.toFixed(0)).join(', ')} m (k ${scourK}, ${c} stations)`;
     }
+    if (chanN) bfMask = sectionCarve(m.zLidar, nx, ny, fine.dx, parts.map((sa) => { const b = sa.area.map(a => bed3Bankfull(a, sd.q2PerKm2 * a, lat0, lon0, alt0)); return { pts: sa.pts, Wp: b.map(q => q.W), Dp: b.map(() => 1e-6) }; })
+      .filter(l => l.pts.length > 1 && l.Wp.some(w => w >= 2)), { minW: 2 }).mask;
+    if (carveOn) {
     const sc = sectionCarve(m.zLidar, nx, ny, fine.dx, lines, { minW: 2 });
     water2 = Uint8Array.from(water, (v, k) => v | sc.mask[k]); let n = 0;
     for (let k = 0; k < r.dz.length; k++) if (sc.dz[k] > r.dz[k]) { r.dz[k] = sc.dz[k]; n++; }
     const sideW = Math.max(0, ...sc.lines.slice(stem && lines[0]?.stem ? 1 : 0).map(q => q.sections ? q.W : 0));
     log(`Channel by section (${flight ? `cycle 2 G1 flight-day channel, BED-3 at ${flight} × Q2` : 'cycle 1 F1b, A6d'}${stem ? ' NHD stem +' : ''} per-station area): ${lines.length} mapped lines, ${sc.lines.reduce((t, q) => t + q.sections, 0)} sections, ${n.toLocaleString()} cells carved deeper than the flattened-surface carve; widest W on a line other than the stem ${sideW.toFixed(1)} m; stem mean centre depth ${(sc.lines[0]?.meanDc ?? 0).toFixed(2)} m, carved ${fmtVol(sc.dz.reduce((t, v) => t + v, 0) * fine.dx * fine.dx)}${scourNote}`, 'ok', flight ? 'BED-3 (USGS HYDRoSWOT) at the flight-day flow, section by section' : 'BED-1 bankfull W·D, section by section');
+    }
   }
   // the bed's sources in order of trust: BlueTopo's survey, then HEC-RAS cross-sections (Area → Cross-sections), then the curves
   const beds = m.xsBed ? RAS.layerBeds(sv?.cells ? sv.z : null, m.xsBed.z, nx * ny) : sv?.cells ? { z: sv.z } : null;
@@ -3890,6 +3899,12 @@ function carveBathymetry(m, mode, sv) {
   // cycle 1 F2 (steadyTest.channelN 'jarrett'): channel n rising with the river's own water-surface slope (src/roughness.js),
   // R = the carved channel's mean depth; the land-cover table's n is kept to restore when the switch is off
   if (m.f.manning0) m.f.manning.set(m.f.manning0);
+  if (chanN && bfMask) {
+    m.f.manning0 ??= Float64Array.from(m.f.manning);
+    const nCh = +(sd.channelNValue ?? 0.035); let cells = 0, was = 0;
+    for (let k = 0; k < bfMask.length; k++) if (bfMask[k] && m.f.manning[k] > nCh) { was += m.f.manning[k]; m.f.manning[k] = nCh; cells++; }
+    log(`Channel roughness (cycle 2 G3): ${cells.toLocaleString()} cells of the bankfull channel footprint set to n ${nCh} (land cover gave them a mean n ${cells ? (was / cells).toFixed(3) : '—'})`, 'ok', 'BED-3 bankfull width; NLCD open-water n');
+  }
   if (steady()?.channelN === 'jarrett') {
     m.f.manning0 ??= Float64Array.from(m.f.manning);
     const comps = waterComponents(water2, nx, ny).map(cells => ({ cells, R: Math.max(0.3, cells.reduce((a, k) => a + dz[k], 0) / cells.length) }));
