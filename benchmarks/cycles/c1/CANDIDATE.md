@@ -247,3 +247,7 @@ wetted channel. Per REHEARSAL.md the fault is fixed in the candidate before phas
   this valley covers < 10 % of the channel's top width (the fault reproduced).
 - After S1b passes: re-run the F1-on rehearsal variants (cand, cand-F2, cand-F3, cand-F6, cand-F7 at both sites, 10
   runs; main and cand-F1 do not change), then apply the unchanged keep rule with keep.mjs. Phase 4 waits for that.
+- **A6a (8 Dec ~07:15 UTC, sandbox only, before any real run).** First S1b run passed but (c) sat exactly at its 2 m
+  limit: on a noisy unflattened water surface the lowest lidar point is noise across the whole pool. The carve is now
+  centred on the middle of the bankfull span found at the thalweg (the thalweg still sets where the section is cut).
+  S1b re-run; both results files kept.

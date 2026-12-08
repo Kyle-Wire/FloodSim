@@ -442,6 +442,12 @@ rivers at the flight-day water surface; the channel below is missing. The estima
   stand 5.9 ft above the flight-day water, so 2.7 ft is carved below it at the centre. 6,967 m³ of channel, starts full;
   the run's water balance 1.8e-6. An estimate: use surveyed sections where you have them (Rivers, below).
   `npm run test:bathymetry`.
+- **Unflattened creeks (cycle 1 F1b, experimental, `steadyTest.bedMask: "section"`; unset = the behaviour above).**
+  The flattened-surface mask stays a 1-2 cell trench on creeks whose lidar is not hydro-flattened (2-3 % of the wetted
+  channel at two Colorado gauges, benchmarks/cycles/c1/REHEARSAL-RESULTS.md). With the switch, every 5 m along each
+  mapped line the section around the lowest lidar point is cut where its top width equals the bankfull width W, and the
+  area it lacks against W·D is carved as a parabola (`sectionCarve`); the deeper carve wins. Sandbox S1b
+  (`node benchmarks/cycles/c1/s1b.mjs`): a hidden 0.9 m of a 28 m × 2.4 m channel with the mapped line 6 m off.
 - **Surveyed bed where it exists** (`src/topobathy.js`, `src/tiff.js`). NOAA's National Bathymetric Source publishes
   BlueTopo: gridded hydrographic surveys of navigable water, such as harbours, estuaries and tidal rivers. It comes in
   2–16 m tiles, on NAVD88 in the lower 48.

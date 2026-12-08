@@ -59,7 +59,7 @@ import { findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells
 import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection, edgeBC, MAP_SIDE } from '../src/outlet.js';
 import * as FEMA from '../src/fema.js';
 import * as WIN from '../src/window.js';
-import { CURVES, flatWater, accumulation, carveChannels, bed1Bankfull } from '../src/bathymetry.js';
+import { CURVES, flatWater, accumulation, carveChannels, bed1Bankfull, bankfull, sectionCarve } from '../src/bathymetry.js';
 import { channelRoughness, waterComponents } from '../src/roughness.js';
 import { blueTopoGrid, mergeSurvey } from '../src/topobathy.js';
 import * as CK from '../src/checkpoint.js';
@@ -3809,9 +3809,9 @@ function applyBathymetry() {
 function carveBathymetry(m, mode, sv) {
   const fine = m.fine, base = m.base, nx = fine.nx, ny = fine.ny, t0 = performance.now();
   m.zLidar ??= base.z.slice(); base.z.set(m.zLidar); m.bathy = null;
-  const seeds = [];
+  const seeds = [], ways = [];
   for (const w of (m.osm.waterways || []).filter(w => /river|stream|canal/.test(w.kind))) {
-    const pts = toCells(fine, w.line);
+    const pts = toCells(fine, w.line); ways.push(pts);
     for (let s = 0; s + 1 < pts.length; s++) { const [ax, ay] = pts[s], [bx, by] = pts[s + 1], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) * 2));
       for (let t = 0; t <= n; t++) { const i = Math.floor(ax + (bx - ax) * t / n), j = Math.floor(ay + (by - ay) * t / n); if (i >= 0 && j >= 0 && i < nx && j < ny) seeds.push(j * nx + i); } }
   }
@@ -3820,23 +3820,39 @@ function carveBathymetry(m, mode, sv) {
   const r = carveChannels(m.zLidar, nx, ny, fine.dx, water, { entries: inflow.entries.filter(en => en.areaKm2).map(en => ({ x: en.at[0], y: en.at[1], areaKm2: en.areaKm2 })), curve: CURVES[mode], acc: m.acc,
     // cycle 1 F1 (A1): with the BED-1 curve and a known flood flow per km² (steadyTest.q2PerKm2), size by the runoff laws
     bankfullAt: mode === 'BED1' && steady()?.q2PerKm2 > 0 ? (c) => bed1Bankfull(c.areaKm2, steady().q2PerKm2 * c.areaKm2) : null });
+  // cycle 1 F1b (A6, steadyTest.bedMask 'section'): unflattened creeks get their channel section by section along the
+  // mapped lines; the deeper of the two carves wins and the union of the masks is the channel (F2 reads it too)
+  let water2 = water;
+  if (steady()?.bedMask === 'section') {
+    const cellKm2 = fine.dx * fine.dx / 1e6, ents = inflow.entries.filter(en => en.areaKm2);
+    const lines = ways.map((pts) => {
+      let a = 0; for (const [x, y] of pts) { const i = Math.floor(x), j = Math.floor(y); if (i >= 0 && j >= 0 && i < nx && j < ny) a = Math.max(a, m.acc[j * nx + i] * cellKm2); }
+      for (const en of ents) if (pts.some(([x, y]) => Math.hypot(x - en.at[0], y - en.at[1]) * fine.dx <= 40)) a = Math.max(a, en.areaKm2);
+      const b = mode === 'BED1' && steady()?.q2PerKm2 > 0 ? bed1Bankfull(a, steady().q2PerKm2 * a) : bankfull(a, CURVES[mode]);
+      return { pts, W: b.W, D: b.D };
+    }).filter(l => l.W >= 2);
+    const sc = sectionCarve(m.zLidar, nx, ny, fine.dx, lines);
+    water2 = Uint8Array.from(water, (v, k) => v | sc.mask[k]); let n = 0;
+    for (let k = 0; k < r.dz.length; k++) if (sc.dz[k] > r.dz[k]) { r.dz[k] = sc.dz[k]; n++; }
+    log(`Channel by section (cycle 1 F1b): ${lines.length} mapped lines, ${n.toLocaleString()} cells carved deeper than the flattened-surface carve`, 'ok', 'BED-1 bankfull W·D, section by section');
+  }
   // the bed's sources in order of trust: BlueTopo's survey, then HEC-RAS cross-sections (Area → Cross-sections), then the curves
   const beds = m.xsBed ? RAS.layerBeds(sv?.cells ? sv.z : null, m.xsBed.z, nx * ny) : sv?.cells ? { z: sv.z } : null;
-  const mg = beds ? mergeSurvey(m.zLidar, water, beds.z, r.dz, fine.dx * fine.dx) : null, dz = mg ? mg.dz : r.dz, volume = mg ? mg.volume.surveyed + mg.volume.estimated : r.volume;
+  const mg = beds ? mergeSurvey(m.zLidar, water2, beds.z, r.dz, fine.dx * fine.dx) : null, dz = mg ? mg.dz : r.dz, volume = mg ? mg.volume.surveyed + mg.volume.estimated : r.volume;
   for (let k = 0; k < dz.length; k++) if (dz[k]) base.z[k] = m.zLidar[k] - dz[k];
   // cycle 1 F2 (steadyTest.channelN 'jarrett'): channel n rising with the river's own water-surface slope (src/roughness.js),
   // R = the carved channel's mean depth; the land-cover table's n is kept to restore when the switch is off
   if (m.f.manning0) m.f.manning.set(m.f.manning0);
   if (steady()?.channelN === 'jarrett') {
     m.f.manning0 ??= Float64Array.from(m.f.manning);
-    const comps = waterComponents(water, nx, ny).map(cells => ({ cells, R: Math.max(0.3, cells.reduce((a, k) => a + dz[k], 0) / cells.length) }));
+    const comps = waterComponents(water2, nx, ny).map(cells => ({ cells, R: Math.max(0.3, cells.reduce((a, k) => a + dz[k], 0) / cells.length) }));
     const rr = channelRoughness(m.f.manning, m.zLidar, nx, ny, fine.dx, comps); m.f.manning.set(rr.n);
     log(`Channel roughness by slope (Jarrett 1984): ${rr.comps.filter(c => c.n).map(c => `n ${c.n.toFixed(3)} at slope ${(c.slope * 1000).toFixed(1)} m/km`).join('; ') || 'no channel steeper than 2 m/km'}`, 'ok', 'Jarrett 1984 (USGS WRI 84-4247)');
   }
-  let xsCells = 0, xsVol = 0; if (m.xsBed) for (let k = 0; k < dz.length; k++) if (water[k] && !(sv?.cells && !Number.isNaN(sv.z[k])) && !Number.isNaN(m.xsBed.z[k])) { xsCells++; xsVol += dz[k] * fine.dx * fine.dx; }
+  let xsCells = 0, xsVol = 0; if (m.xsBed) for (let k = 0; k < dz.length; k++) if (water2[k] && !(sv?.cells && !Number.isNaN(sv.z[k])) && !Number.isNaN(m.xsBed.z[k])) { xsCells++; xsVol += dz[k] * fine.dx * fine.dx; }
   const bt = mg ? mg.surveyed - xsCells : 0;
   m.bathy = { curve: mode, dz, comps: r.comps, volume, surveyed: bt ? { cells: bt, volume: mg.volume.surveyed - xsVol, tiles: sv.tiles } : null, ...(xsCells ? { xs: { cells: xsCells, volume: xsVol, source: m.xsBed.label } } : {}) };
-  const big = [...r.comps].sort((a, b) => b.areaKm2 - a.areaKm2)[0], nWater = water.reduce((a, b) => a + b, 0);
+  const big = [...r.comps].sort((a, b) => b.areaKm2 - a.areaKm2)[0], nWater = water2.reduce((a, b) => a + b, 0);
   const surveyText = (bt ? `Surveyed bed (NOAA BlueTopo ${sv.tiles.map(t => `${t.tile}, ${t.resolution}, ${String(t.delivered).slice(0, 10)}`).join('; ')}) under ${Math.round(100 * bt / Math.max(1, nWater))}% of the river surface: ${fmtVol(mg.volume.surveyed - xsVol)} below it; the rest estimated. `
     : sv?.error ? `No surveyed bathymetry (BlueTopo unavailable: ${sv.error}). ` : 'No surveyed bathymetry here (NOAA BlueTopo). ') +
     (m.xsBed ? `HEC-RAS cross-sections (${m.xsBed.label}) under ${Math.round(100 * xsCells / Math.max(1, nWater))}% of the river surface: ${fmtVol(xsVol)} below it. ` : '');

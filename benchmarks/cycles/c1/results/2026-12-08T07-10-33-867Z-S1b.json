@@ -1,0 +1,12 @@
+{
+ "case": "S1b",
+ "time": "2026-12-08T07:10:33.867Z",
+ "target": 44.79999999999999,
+ "medianArea": 47.1508456301718,
+ "lidarAreaBefore": 34.48761393130113,
+ "medianCarvedWidth": 29,
+ "thalwegOffset": 2,
+ "oldCarvedWidth": 1,
+ "meanDc": 0.5657292792415988,
+ "pass": true
+}
