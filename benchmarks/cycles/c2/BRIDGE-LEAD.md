@@ -45,3 +45,39 @@ is it a reader fix, not a bridge fix. Every outcome is written up, nulls include
 **B1-A1 (8 Dec ~13:50 UTC, before computing anything).** If a run folder does not keep a water surface per step, `ws_step`
 is taken on the run's maximum surface (ground plus max depth), and that is noted next to the result. The pass line is
 unchanged.
+
+## Step 1 result (8 Dec ~14:00 UTC; THE-COW CPU, script C:\Users\kylew\b1-bridge\b1-bridge.mjs)
+**PASS by the line as written, but weakly, and not for the reason the line was aimed at.**
+- **(1) Partial Spearman of ws_step against |error|, controlling for log area: 0.431 (needs ≥ 0.40).** This comes from
+  the bridge yes/no split. The plain yes/no gives 0.454. Within the 9 bridge sites, ws_step against |error| is ρ −0.03.
+  With the reach's normal fall removed from ws_step (two 30 m reaches), partial ρ falls to 0.13, which would fail.
+  Variant B (any OSM road or rail bridge from −100 to +10 m) gives 0.27.
+- **(2) Area-matched pair gap: 0.533 m (needs ≥ 0.30).** The median of the pairwise differences is 0.675 m. The MO and
+  VA pairs are poor matches (log-area gap 1.7-1.9).
+- **H1, the bridge dams the flow, is not supported.** fill_h is −0.01 to 0.17 m, so the lidar shows no fill or deck
+  under the bridges.
+- **H2, the reading is taken in the pool, is not supported.** The reading cells sit downstream of the bridge at 8 of 9
+  sites, 2-70 m below it; at MO they are under the deck.
+- **H4, coincidence, is not supported.** The area-matched gap holds.
+- **Reading.** Rivers with a gauge just below a bridge read high, and the modelled backwater at the deck does not
+  explain it. A new hypothesis, **H5**, comes out of this result and is not tested: the scour hole or constricted
+  section just below a bridge is under water that the lidar cannot see, so the model's bed at the gauge is too high.
+  It joins the F1b channel-carve line of work.
+- Compressor terms: gridzip-lab `FLOOD_C2` (`bridge_at_gauge`, `bridge_ws_step`, `bridge_fill`, `scour_below_bridge`).
+
+| site | bridge | fill_h m | ws_step m | gauge to bridge | area km² | abs error m |
+|---|---|---|---|---|---|---|
+| 010965852 NH | yes | 0.06 | 0.23 | 23 m downstream | 124 | 1.23 |
+| 01672500 VA | yes | 0.00 | 0.17 | 16 m downstream | 1023 | 2.13 |
+| 03202750 WV | yes | −0.01 | 0.08 | 70 m downstream | 326 | 1.22 |
+| 03307000 KY | yes | 0.00 | 0.02 | 6 m downstream | 487 | 2.06 |
+| 03431060 TN | yes | 0.00 | 0.03 | 24 m downstream | 242 | 0.82 |
+| 05063398 MN | yes | n/a | 0.53 | 14 m downstream | 492 | 0.64 |
+| 06836500 NE | yes | 0.17 | 0.06 | 12 m downstream | 935 | 0.31 |
+| 06923250 MO | yes | 0.00 | 0.03 | under the deck | 976 | 1.04 |
+| 13047600 ID | yes | n/a | 0.23 | 2 m downstream | 873 | 1.06 |
+
+The other 14 sites have no bridge (ws_step 0). Their abs error: RI 3.72, PA 0.18, AL 0.51, TN 03565500 0.53,
+NY 1.57, WI 0.24, IA 0.04, ND 0.54, SD 0.37, OK 0.85, CO 0.29, WY 0.54, UT 0.53, CA 0.36.
+
+n/a: the NHD line is offset from the channel there, so no stations fall under the OSM deck.
