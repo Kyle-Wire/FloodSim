@@ -52,3 +52,23 @@ cancelled the rest of its A2 queue (a tool fault) so the probe runs now. The G1 
 4 sites. A signal (median gain ≥ 0.10 m, no site worse by > 0.30 m) widens the test to the other 6 sites and G2. No signal
 means rethinking G1 (the flight ratio, or carving only where the lidar is hydro-flattened) before spending more GPU.
 `main` is not rerun: the off switches are tested bit-identical.
+
+## Probe result (8 Dec 21:05 UTC): G1 DROP
+| Site | RT-3 A | G1 | change | bed deficit |
+|---|---|---|---|---|
+| CO 09143000 | −0.29 | −0.29 | 0.00 | −1.60 |
+| SD 06402430 | −0.37 | −0.36 | +0.01 | −0.85 |
+| WV 03202750 (bridge) | +1.22 | +1.10 | −0.12 | +0.14 |
+| NY 04276842 | +1.57 | +1.19 | −0.38 | +0.39 |
+
+Median |error| fell from 0.792 to 0.731 m (gain 0.061 m, needed 0.10), and no site got worse: **DROP** by the rule.
+- The flight-day carve does no harm where the lidar already shows the channel (CO and SD moved ≤ 1 cm; centre depth
+  0.13-0.19 m), so c1 F1b's over-carve did not return.
+- At the high readers it lowered the level by about the bed deficit (NY −0.38 vs 0.39; WV −0.12 vs 0.14). The bed was
+  too high there, but only by that much, and about 1.1-1.2 m of high reading remains. That part is not the bed.
+- The first WV run lost NLCD land cover (mrlc.gov 500) and used urban defaults. It halved WV's error as an artifact and
+  was discarded (kept on THE-COW as runs/nlcd-fault.*). The table uses the clean re-run, 2026-12-08_160455.
+- NY ran about 3× slower with G1 (the deeper channel means smaller time steps).
+- Next: the compressor on the residual after G1 (roughness, downstream control, gauge datum), on CPU, before any GPU.
+  G2 is not run.
+Chart: `fast/results/20261208_210537/fast-errors.png`.
