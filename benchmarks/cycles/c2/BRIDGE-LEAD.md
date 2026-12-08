@@ -41,3 +41,7 @@ B1 becomes a cycle 2 fix track only if **both** hold:
 If (1) holds but (2) fails, B1 is reported as confounded and dropped. If (2) holds but (1) fails, the gap is real but
 not the water-surface step. H2 is then checked: are the reading cells in the bridge pool on ≥ 6 of 9 sites? Only then
 is it a reader fix, not a bridge fix. Every outcome is written up, nulls included.
+
+**B1-A1 (8 Dec ~13:50 UTC, before computing anything).** If a run folder does not keep a water surface per step, `ws_step`
+is taken on the run's maximum surface (ground plus max depth), and that is noted next to the result. The pass line is
+unchanged.
