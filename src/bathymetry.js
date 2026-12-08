@@ -14,6 +14,7 @@
 // replace it with surveyed sections where they exist.
 import { priorityFlood, flowDirections } from './watershed.js';
 import { edt } from './design.js';
+import { bed3Predict } from './bed3.js';
 
 /** Bieger et al. (2015) bankfull curves: width [a, b], depth [c, d], A in km², W and D in m. */
 export const CURVES = {
@@ -43,6 +44,23 @@ export function bed1Bankfull(areaKm2, q2) {
   return { W: b.W * Math.exp(0.100 + 0.185 * Math.log(A) + 0.417 * r), D: b.D * Math.exp(0.967 + 0.327 * r) };
 }
 CURVES.BED1 = { label: 'Nationwide, scaled by BED-1 (measured channels near Q2)', w: [CURVES.USA.w[0] * BED1_SCALE.W, CURVES.USA.w[1]], d: [CURVES.USA.d[0] * BED1_SCALE.D, CURVES.USA.d[1]] };
+/**
+ * BED-3 (benchmarks/rating/bed3, src/bed3.js): width and depth learned from USGS's measured channels at 5,747 gauges,
+ * by drainage area, Q2, location, altitude and physiographic division. Not a power law: it sizes a channel only through
+ * bed3Bankfull as carveChannels' bankfullAt hook (which needs the river's Q2 and location and `await loadBed3()`).
+ * Picked with no hook, CURVES.BED3 carries the nationwide curve's numbers, so the carve is the nationwide one.
+ * A separate choice: nothing else reads it, so a run that does not pick it is bit-identical.
+ */
+CURVES.BED3 = { label: 'Learned from measured channels (BED-3; needs Q2)', w: CURVES.USA.w, d: CURVES.USA.d, learned: true };
+export { loadBed3 } from './bed3.js';
+/**
+ * BED-3 bankfull W and D (m) for a drainage area (km²) and Q2 (m³/s) at lat/lon (°), altitude alt (m, NaN if unknown)
+ * and Fenneman division (code, or null to look it up from lat/lon). The flow is Q2 (bankfull). Also returns the p10-p90
+ * band (band.D, and band.Dwide widened for an ungauged Q2) and the shape (max / mean depth). Call loadBed3() first.
+ */
+export function bed3Bankfull(areaKm2, q2, lat, lon, alt = NaN, division = null) {
+  return bed3Predict({ areaKm2, q2, lat, lon, alt, division });
+}
 /** Bankfull width and depth (m) for a drainage area (km²). */
 export function bankfull(areaKm2, curve = CURVES.USA) {
   return { W: curve.w[0] * areaKm2 ** curve.w[1], D: curve.d[0] * areaKm2 ** curve.d[1] };

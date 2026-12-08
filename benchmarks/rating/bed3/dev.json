@@ -1,0 +1,189 @@
+{
+ "from": "FloodSim PR 44 benchmarks/rating/rt3/intermediate.json (DEV since 7 Dec 2026)",
+ "sites": [
+  {
+   "id": "010965852",
+   "state": "New Hampshire",
+   "name": "BEAVER BROOK AT NORTH PELHAM, NH",
+   "areaKm2": 123.80152199999998,
+   "slope": 0.002672020730395089,
+   "error": 1.228
+  },
+  {
+   "id": "01115276",
+   "state": "Rhode Island",
+   "name": "WESTCONNAUG STREAM AT PLAINFIELD PIKE, RI",
+   "areaKm2": 13.416148199999999,
+   "slope": 0.004023655602817828,
+   "error": 3.721
+  },
+  {
+   "id": "01452000",
+   "state": "Pennsylvania",
+   "name": "Jordan Creek at Allentown, PA",
+   "areaKm2": 196.32124199999998,
+   "slope": 0.001594228477138228,
+   "error": 0.182
+  },
+  {
+   "id": "01672500",
+   "state": "Virginia",
+   "name": "SOUTH ANNA RIVER NEAR ASHLAND, VA",
+   "areaKm2": 1023.0460499999999,
+   "slope": 0.0010018670014034226,
+   "error": 2.134
+  },
+  {
+   "id": "0242354750",
+   "state": "Alabama",
+   "name": "CAHABA VALLEY CREEK AT CROSS CR RD AT PELHAM, AL.",
+   "areaKm2": 66.303744,
+   "slope": 0.0015052630416746062,
+   "error": 0.514
+  },
+  {
+   "id": "03202750",
+   "state": "West Virginia",
+   "name": "CLEAR FORK AT CLEAR FORK, WV",
+   "areaKm2": 326.33874,
+   "slope": 0.003114356204147801,
+   "error": 1.218
+  },
+  {
+   "id": "03307000",
+   "state": "Kentucky",
+   "name": "RUSSELL CREEK NEAR COLUMBIA, KY",
+   "areaKm2": 486.91812,
+   "slope": 0.0008723735033981199,
+   "error": 2.065
+  },
+  {
+   "id": "03431060",
+   "state": "Tennessee",
+   "name": "MILL CREEK AT THOMPSON LANE, NEAR WOODBINE, TN",
+   "areaKm2": 241.905066,
+   "slope": 0.0012303624071295237,
+   "error": 0.824
+  },
+  {
+   "id": "03565500",
+   "state": "Tennessee",
+   "name": "OOSTANAULA CREEK NEAR SANFORD, TN",
+   "areaKm2": 147.62942999999999,
+   "slope": 0.0010770289585626974,
+   "error": 0.532
+  },
+  {
+   "id": "04276842",
+   "state": "New York",
+   "name": "PUTNAM CREEK EAST OF CROWN POINT CENTER NY",
+   "areaKm2": 133.643484,
+   "slope": 0.013468354670551302,
+   "error": 1.572
+  },
+  {
+   "id": "05063398",
+   "state": "Minnesota",
+   "name": "S. BR. WILD RICE RIVER AT CO. RD. 27 NR FELTON, MN",
+   "areaKm2": 492.0981,
+   "slope": 0.002073762316911699,
+   "error": 0.637
+  },
+  {
+   "id": "05382325",
+   "state": "Wisconsin",
+   "name": "LA CROSSE RIVER AT SPARTA, WI",
+   "areaKm2": 432.52833,
+   "slope": 0.0009075949982304668,
+   "error": 0.24
+  },
+  {
+   "id": "05454000",
+   "state": "Iowa",
+   "name": "Rapid Creek near Iowa City, IA",
+   "areaKm2": 65.526747,
+   "slope": 0.0011337549335372911,
+   "error": 0.042
+  },
+  {
+   "id": "06342260",
+   "state": "North Dakota",
+   "name": "SQUARE BUTTE CREEK BELOW CENTER, ND",
+   "areaKm2": 380.72853,
+   "slope": 0.002300212415576304,
+   "error": 0.54
+  },
+  {
+   "id": "06402430",
+   "state": "South Dakota",
+   "name": "BEAVER CREEK NEAR PRINGLE, SD",
+   "areaKm2": 118.103544,
+   "slope": 0.01753904372875644,
+   "error": -0.366
+  },
+  {
+   "id": "06836500",
+   "state": "Nebraska",
+   "name": "Driftwood Creek near McCook, Nebr.",
+   "areaKm2": 934.9863899999999,
+   "slope": 0.0014100715616531167,
+   "error": 0.31
+  },
+  {
+   "id": "06923250",
+   "state": "Missouri",
+   "name": "Niangua River at Windyville, MO",
+   "areaKm2": 976.4262299999999,
+   "slope": 0.0007233437087585394,
+   "error": 1.043
+  },
+  {
+   "id": "07326000",
+   "state": "Oklahoma",
+   "name": "Cobb Creek near Fort Cobb, OK",
+   "areaKm2": 805.4868899999999,
+   "slope": 0.0011115466826868792,
+   "error": 0.851
+  },
+  {
+   "id": "09143000",
+   "state": "Colorado",
+   "name": "SURFACE CREEK NEAR CEDAREDGE, CO",
+   "areaKm2": 70.96572599999999,
+   "slope": 0.06581851961732306,
+   "error": -0.29
+  },
+  {
+   "id": "09258050",
+   "state": "Wyoming",
+   "name": "Muddy Creek above Olson Draw, near Dad, WY",
+   "areaKm2": 326.33874,
+   "slope": 0.0022396858856283883,
+   "error": 0.543
+  },
+  {
+   "id": "10140700",
+   "state": "Utah",
+   "name": "OGDEN RIVER NR GIBSON AVENUE AT OGDEN, UT",
+   "areaKm2": 862.4666699999999,
+   "slope": 0.002188822262978487,
+   "error": 0.533
+  },
+  {
+   "id": "10265150",
+   "state": "California",
+   "name": "HOT C A FLUME NR MAMMOTH LAKES CA",
+   "areaKm2": 176.89631699999998,
+   "slope": 0.0062375183932503395,
+   "error": -0.359
+  },
+  {
+   "id": "13047600",
+   "state": "Idaho",
+   "name": "FALL RIVER NR ASHTON ID",
+   "areaKm2": 872.8266299999999,
+   "slope": 0.0047536460097673885,
+   "error": 1.065
+  }
+ ]
+}
