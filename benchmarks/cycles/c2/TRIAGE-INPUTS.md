@@ -19,3 +19,7 @@ These are leads, not findings. Each one needs a pass line written before it is s
 - **RT-3 intermediate (DEV):** 20 of 23 sites read high; only the 3 steepest read low (rt3/RESULTS-intermediate.md).
 - **c1 rehearsal:** Plum Creek reads +0.4 to +1.1 m and Boulder −0.17 to −0.34 m. Plum's reference is unstable: two
   measurements 0.1 m³/s apart differ by 0.55 m.
+- **c1 F1b rerun (8 Dec): the hidden channel is a big lever.** Carving it to BED-1 bankfull W·D along the stem moved
+  both Colorado rivers 0.8-1.0 m low (Plum +0.67 to −0.33, Boulder −0.24 to −1.01). Lead: size the hidden channel
+  from the measured low-flow depth at the gauge (BED-3, HYDRoSWOT), and find out why BED3-A1's measured-channel carve
+  moved levels only 4-7 cm. One possibility to check: a flattened versus an unflattened water surface.

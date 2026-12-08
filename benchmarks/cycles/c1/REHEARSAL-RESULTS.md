@@ -105,3 +105,9 @@ is on THE-COW in FloodSim-c1) is quoted above.
 - **Cycle 2 leads:** size the hidden channel from the measured low-flow depth at the gauge (USGS field measurements
   or HYDRoSWOT, as BED-3 does), not from bankfull W·D; test against the scour hole below bridges (B1 H5), which is
   the same quantity at a structure.
+
+## Cycle 1 closed (8 Dec 2026, 17:45 UTC)
+Kyle chose "Close cycle 1, start cycle 2" on the decision card. There is no held-out look, and the rt4 registration
+stays a draft. F1/F1b and F2 are dropped. F3, F4, F6 and F7 stay behind their switches, off by default. Each moves
+levels by less than 3 cm, and they ride with the next candidate. Test ledger: CHI flood/c1-rehearsal, fail
+(CHI PR 202). Cycle 2 inputs: `../c2/TRIAGE-INPUTS.md` and `../c2/BRIDGE-LEAD.md`.
