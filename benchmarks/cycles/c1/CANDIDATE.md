@@ -226,3 +226,24 @@ pass rule, keep rule or case changes.
 (CPU) found R1 05485605 invalid under RT-3's rules: the main stem crosses back over the inflow cut. RT-1 never scored
 it either. R1 becomes RT-1's 06709530 (Colorado, run and read in RT-1, DEV), the same RT-1 site list's next spent
 site. Also fixed: a comment pasted mid-line in `rehearse/build.mjs` had cut off the candidate-row read.
+
+**A6 (8 Dec 2026 ~07:30 UTC; written after the rehearsal levels and the carve diagnosis, before any F1b code or run).**
+The rehearsal (REHEARSAL-RESULTS.md) found a tool fault: F1's carve mask is `flatWater` grown from OSM lines over
+hydro-flattened lidar. On unflattened creeks it stays a 1-2 cell trench and covers 1.6 % (Plum) / 2.8 % (Boulder) of the
+wetted channel. Per REHEARSAL.md the fault is fixed in the candidate before phase 4, with its own sandbox case:
+- **F1b (data-path fix, rides in F1; switch `steadyTest.bedMask = 'section'`, unset = today's path, bit-identical).**
+  Along each OSM river/stream/canal line, cross-sections every 5 m: the thalweg is the lowest lidar point within one
+  bankfull width W of the line; the bankfull level is where the lidar section's top width around the thalweg equals W;
+  the lidar area below it is A_l; the missing area W·D − A_l (≥ 0) is carved as a parabola of width W centred on the
+  thalweg (centre depth 1.5 × missing area / W, at most 1.5 D). Lidar is only lowered. The section carve and the existing
+  flattened-surface carve combine by the deeper of the two, and the union of their masks is the channel F2 reads.
+  W and D are F1's (bed1Bankfull with the reach's Q2, else the chosen curve).
+- **Sandbox S1b (answer fixed now).** A 1 m grid valley, 600 m long, slope 0.005: a parabolic channel of top width 28 m
+  and centre depth 2.4 m (mean 1.6 m, so W·D = 44.8 m²), whose lower 0.9 m is hidden under an unflattened low-water
+  surface (±2 cm noise, so `flatWater` cannot grow), and an OSM line 6 m off the thalweg. Asked for W 28, D 1.6.
+  Pass, measured on the middle 400 m: (a) F1b's cross-section area below the bankfull level is within ±10 % of 44.8 m²;
+  (b) carved top width (dz > 0.05 m) at least 0.6 W = 16.8 m on the median section; (c) the deepest carved point within
+  2 m of the true thalweg; (d) with the switch off, the result is bit-identical to today's carve; (e) today's carve on
+  this valley covers < 10 % of the channel's top width (the fault reproduced).
+- After S1b passes: re-run the F1-on rehearsal variants (cand, cand-F2, cand-F3, cand-F6, cand-F7 at both sites, 10
+  runs; main and cand-F1 do not change), then apply the unchanged keep rule with keep.mjs. Phase 4 waits for that.
