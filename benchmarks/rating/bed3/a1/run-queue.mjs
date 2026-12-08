@@ -1,5 +1,5 @@
-// BED-3 A1 (../PROTOCOL.md): the 12 jobs one after another. ../../run-queue.mjs copied, with these changes:
-//   - the queue is fixed (A1 order: shortest sites first, O then L per site) and printed as "[k/12] job k of 12" and
+// BED-3 A1 (../PROTOCOL.md): the A1 jobs one after another (A2: 4 sites, 8 jobs). ../../run-queue.mjs copied, with these changes:
+//   - the queue is fixed (A1 order: shortest sites first, O then L per site) and printed as "[k/8] job k of 8" and
 //     "job k done in N s" lines for SPARC Live;
 //   - every project carves (O and L both use the BED3 option), so Run waits for the "Channel bathymetry" log line;
 //   - a project whose newest run already has rt2-score.json is skipped (resume after a drop); a run cut off mid-way
@@ -17,7 +17,7 @@ const root = fileURLToPath(new URL('../../../..', import.meta.url));
 const projectsDir = process.env.FLOODSIM_PROJECTS || path.join(homedir(), 'Documents', 'FloodSim Projects');
 const argv = process.argv.slice(2), ui = argv.indexOf('--url');
 let base = ui >= 0 ? argv[ui + 1] : null;
-const SITES = ['09143000', '01115276', '04276842', '05063398', '03307000', '01672500'];
+const SITES = ['09143000', '04276842', '01115276', '05063398']; // A2 (PROTOCOL.md): GPU budget ~8 h; VA, KY skipped
 const queue = SITES.flatMap(s => [`BED3-A1 ${s} O`, `BED3-A1 ${s} L`]), N = queue.length;
 const stamp = () => new Date().toISOString().slice(0, 19) + 'Z';
 const say = (s) => console.log(`${stamp()}  ${s}`);

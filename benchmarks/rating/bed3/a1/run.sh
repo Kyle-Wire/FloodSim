@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # BED-3 A1 on THE-COW (../PROTOCOL.md): waits for the c1 rehearsal to end ("queue done" in Flood--c1-rehearsal.log and
-# no rehearsal/rt3 node or shell left), then CHI tools/gate2/wait_for_gpu.sh, then the 12 jobs one at a time
+# no rehearsal/rt3 node or shell left), then CHI tools/gate2/wait_for_gpu.sh, then the A1 jobs one at a time (A2: 8 jobs, 4 sites)
 # (a1/run-queue.mjs). Checkpointed: run-queue skips projects already scored, so a restart resumes; a failed queue is
 # retried up to 3 times (each after wait_for_gpu). Logs to SPARC Live as Flood--bed3-dev.log. Detached:
 #   cd /c/Users/kylew/FloodSim-bed3 && CHI=/c/Users/kylew/Desktop/CHI-runner nohup bash benchmarks/rating/bed3/a1/run.sh > /dev/null 2>&1 &

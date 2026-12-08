@@ -92,3 +92,19 @@ run with any carve.
   - **L1:** learned median |error| no worse than oracle's by more than 0.10 m → BED-3 goes into the cycle 2 candidate.
 - Reported per site: A, O, L errors; the RI site separately (check B suggests a structure there).
 - Runs after the c1 rehearsal's ALL_DONE, through `wait_for_gpu.sh`, logged to SPARC Live as `Flood--bed3-dev.log`.
+
+## A2 (8 Dec 2026, ~04:10 UTC): GPU budget, written before any A1 job ran
+
+A1's 12 jobs came to roughly 20-30 GPU hours by the first estimate; the approved budget is 6-8 h, and a full day would
+block flood's GPU. The queue is capped at about 8 GPU hours by estimate.
+
+- **Estimate:** each site's RT-3 configuration A wall time (`flood--rt3.log`, 6 Dec) × 2 jobs + ~3 min per job to open,
+  carve and score. Per pair: 09143000 CO 0.55 h, 04276842 NY 1.06 h, 01115276 RI 1.31 h, 05063398 MN 1.47 h,
+  01672500 VA 3.9 h, 03307000 KY 6.3 h. Cumulative, shortest first: 0.55, 1.6, 2.9, 4.4, 8.3, 14.6 h.
+- **Sites that remain (4):** 09143000 CO, 04276842 NY, 01115276 RI, 05063398 MN, run shortest first, each site's O
+  then L back to back (8 jobs, ~4.4 h). VA would bring the estimate to 8.3 h before any slowdown from the carved channel
+  (a deeper channel can shorten the time step), so it does not fit "about 8 h"; KY (6.3 h alone) does not fit.
+  01672500 VA and 03307000 KY are skipped, not started.
+- **Scoring:** O1 and L1 are scored as written in A1, as medians over the 4 remaining sites instead of 6 (minimum 3
+  sites; if a job fails and fewer than 3 sites have both O and L, the result is reported as incomplete, not scored).
+  The RI site is still reported separately. The A1 pass lines and thresholds are unchanged.
