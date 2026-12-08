@@ -41,7 +41,7 @@ for (const [i, p] of queue.entries()) {
   await page.navigate(`${base}/app/map.html?project=${encodeURIComponent(p)}`);
   for (let j = 0; ; j++) {
     if (await page.evaluate(`!!(window.__floodsim?.run && document.getElementById('runBtn') && !document.getElementById('runBtn').disabled)
-      && (${/ main$/.test(p)} || [...document.getElementById('log').children].some(e => /^Channel bathymetry/.test(e.textContent))))`)) break; // c2: main has no carve
+      && (${/ main$/.test(p)} || [...document.getElementById('log').children].some(e => /^Channel bathymetry/.test(e.textContent)))`)) break; // c2: main has no carve
     if (j > 600) throw new Error(`${p}: not ready after 10 min`);
     await sleep(1000);
   }
