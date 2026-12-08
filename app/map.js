@@ -59,7 +59,7 @@ import { findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells
 import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection, edgeBC, MAP_SIDE } from '../src/outlet.js';
 import * as FEMA from '../src/fema.js';
 import * as WIN from '../src/window.js';
-import { CURVES, flatWater, accumulation, carveChannels, bed1Bankfull, bed3Bankfull, loadBed3, bankfull, sectionCarve, stationAreas, partsAwayFrom } from '../src/bathymetry.js';
+import { CURVES, flatWater, accumulation, carveChannels, bed1Bankfull, bed3Bankfull, bed3Flight, scourDepth, stemCrossings, loadBed3, bankfull, sectionCarve, stationAreas, partsAwayFrom } from '../src/bathymetry.js';
 import { channelRoughness, waterComponents } from '../src/roughness.js';
 import { blueTopoGrid, mergeSurvey } from '../src/topobathy.js';
 import * as CK from '../src/checkpoint.js';
@@ -3804,7 +3804,7 @@ function applyBathymetry() {
   if (mode === 'off') { m.zLidar ??= m.base.z.slice(); m.base.z.set(m.zLidar); m.bathy = null; $('bathyNote').textContent = ''; groundCache.clear(); applyScenario(); drawDesign(); resetRun(); return (m.bathyJob = null); }
   $('bathyNote').textContent = 'Looking for surveyed bathymetry (NOAA BlueTopo)…';
   // BED-3's trees (~3 MB) load only when that option is picked
-  const job = m.bathyJob = Promise.all([surveyOf(m), mode === 'BED3' ? loadBed3() : null]).then(([sv]) => { if (model === m && m.bathyJob === job && $('bathySel').value === mode) carveBathymetry(m, mode, sv); });
+  const job = m.bathyJob = Promise.all([surveyOf(m), mode === 'BED3' || steady()?.bedFlight > 0 || steady()?.bridgeScour > 0 ? loadBed3() : null]).then(([sv]) => { if (model === m && m.bathyJob === job && $('bathySel').value === mode) carveBathymetry(m, mode, sv); });
   return job;
 }
 function carveBathymetry(m, mode, sv) {
@@ -3838,7 +3838,12 @@ function carveBathymetry(m, mode, sv) {
   // cycle 1 F1b (A6, steadyTest.bedMask 'section'): unflattened creeks get their channel section by section along the
   // mapped lines; the deeper of the two carves wins and the union of the masks is the channel (F2 reads it too)
   let water2 = water;
-  if (steady()?.bedMask === 'section') {
+  // cycle 2 G1 (benchmarks/cycles/c2/FASTLOOP.md; steadyTest.bedFlight = r, with q2PerKm2 and bedStem): the hidden channel is
+  // the flight-day water, BED-3 at r × Q2, carved section by section on every mapped line; the flattened-surface carve
+  // (bankfull less bank height) is dropped. G2 (steadyTest.bridgeScour = k): a scour pool below each road bridge on the stem.
+  const flight = sd?.bedFlight > 0 && sd?.q2PerKm2 > 0 ? +sd.bedFlight : 0, scourK = sd?.bridgeScour > 0 && sd?.q2PerKm2 > 0 ? +sd.bridgeScour : 0;
+  if (flight) r.dz.fill(0);
+  if (steady()?.bedMask === 'section' || flight || scourK) {
     // A6b: drainage area per station: D8 accumulation with each entry's off-model area added at the highest-accumulation
     // cell within 40 m of it and carried down its flow path; per station the largest within 6 m, median over ±20 m
     const ents = inflow.entries.filter(en => en.areaKm2), r40 = Math.ceil(40 / fine.dx), inject = [];
@@ -3849,7 +3854,10 @@ function carveBathymetry(m, mode, sv) {
       if (best >= 0) inject.push({ k: best, cells: en.areaKm2 * 1e6 / (fine.dx * fine.dx) });
     }
     const key = JSON.stringify(inject); if (m.accF1b?.key !== key) m.accF1b = { key, acc: inject.length ? accumulation(m.zLidar, nx, ny, { inject }) : m.acc };
-    const size = (a) => (mode === 'BED1' && steady()?.q2PerKm2 > 0 ? bed1Bankfull(a, steady().q2PerKm2 * a) : bankfull(a, CURVES[mode]));
+    const [lon0, lat0] = fromUTM(fine.x0 + nx * fine.dx / 2, fine.y1 - ny * fine.dx / 2, fine.zone), alt0 = m.zLidar[(ny >> 1) * nx + (nx >> 1)];
+    const size = (a) => (flight ? bed3Flight(a, sd.q2PerKm2 * a, lat0, lon0, alt0, flight)
+      : mode === 'BED3' && sd?.q2PerKm2 > 0 ? bed3Bankfull(a, sd.q2PerKm2 * a, lat0, lon0, alt0)
+      : mode === 'BED1' && steady()?.q2PerKm2 > 0 ? bed1Bankfull(a, steady().q2PerKm2 * a) : bankfull(a, CURVES[mode]));
     // A6c: with the NHD main stem (steadyTest.bedStem, [[lon, lat], …]; the rehearsal builder sets it with F1) the stem
     // is the main channel's line and OSM points within 40 m of it are dropped; the rest of each OSM line keeps its own size
     const stemLL = steady()?.bedStem, stem = Array.isArray(stemLL) && stemLL.length > 1 ? toCells(fine, stemLL) : null;
@@ -3859,13 +3867,21 @@ function carveBathymetry(m, mode, sv) {
       const sa = stationAreas(m.accF1b.acc, nx, ny, fine.dx, stem), near = ents.filter(en => partsAwayFrom({ pts: [en.at, en.at], area: [0, 0] }, stem, 100 / fine.dx).length === 0);
       const floor = Math.max(0, ...near.map(en => en.areaKm2)); parts.unshift({ pts: sa.pts, area: sa.area.map(a => Math.max(a, floor)), stem: true });
     }
-    const lines = parts.map((sa) => { const b = sa.area.map(size); return { pts: sa.pts, Wp: b.map(q => q.W), Dp: b.map(q => q.D), stem: !!sa.stem }; })
+    const lines = parts.map((sa) => { const b = sa.area.map(size); return { pts: sa.pts, area: sa.area, Wp: b.map(q => q.W), Dp: b.map(q => q.D), stem: !!sa.stem }; })
       .filter(l => l.pts.length > 1 && l.Wp.some(w => w >= 2));
+    let scourNote = '';
+    if (scourK && lines[0]?.stem) { // G2: road and rail bridges (not foot or cycle) crossing the stem; bankfull size from BED-3
+      const L0 = lines[0], decks = (m.osm.bridges || []).filter(b => !/footway|cycleway|path|pedestrian|steps|bridleway/.test(b.kind || '')).map(b => toCells(fine, b.line));
+      const sb = stemCrossings(L0.pts, decks, fine.dx); let c = 0;
+      const cum = [0]; for (let i = 1; i < L0.pts.length; i++) cum.push(cum[i - 1] + Math.hypot(L0.pts[i][0] - L0.pts[i - 1][0], L0.pts[i][1] - L0.pts[i - 1][1]) * fine.dx);
+      L0.Xp = L0.area.map((a, i) => { const bf = bed3Bankfull(a, sd.q2PerKm2 * a, lat0, lon0, alt0), x = scourDepth(cum[i], sb, bf.W, bf.D, scourK); if (x > 0) c++; return x; });
+      scourNote = `; scour below ${sb.length} bridge crossing${sb.length === 1 ? '' : 's'} at ${sb.map(v => v.toFixed(0)).join(', ')} m (k ${scourK}, ${c} stations)`;
+    }
     const sc = sectionCarve(m.zLidar, nx, ny, fine.dx, lines, { minW: 2 });
     water2 = Uint8Array.from(water, (v, k) => v | sc.mask[k]); let n = 0;
     for (let k = 0; k < r.dz.length; k++) if (sc.dz[k] > r.dz[k]) { r.dz[k] = sc.dz[k]; n++; }
     const sideW = Math.max(0, ...sc.lines.slice(stem && lines[0]?.stem ? 1 : 0).map(q => q.sections ? q.W : 0));
-    log(`Channel by section (cycle 1 F1b, A6d${stem ? ' NHD stem +' : ''} per-station area): ${lines.length} mapped lines, ${sc.lines.reduce((t, q) => t + q.sections, 0)} sections, ${n.toLocaleString()} cells carved deeper than the flattened-surface carve; widest W on a line other than the stem ${sideW.toFixed(1)} m`, 'ok', 'BED-1 bankfull W·D, section by section');
+    log(`Channel by section (${flight ? `cycle 2 G1 flight-day channel, BED-3 at ${flight} × Q2` : 'cycle 1 F1b, A6d'}${stem ? ' NHD stem +' : ''} per-station area): ${lines.length} mapped lines, ${sc.lines.reduce((t, q) => t + q.sections, 0)} sections, ${n.toLocaleString()} cells carved deeper than the flattened-surface carve; widest W on a line other than the stem ${sideW.toFixed(1)} m; stem mean centre depth ${(sc.lines[0]?.meanDc ?? 0).toFixed(2)} m, carved ${fmtVol(sc.dz.reduce((t, v) => t + v, 0) * fine.dx * fine.dx)}${scourNote}`, 'ok', flight ? 'BED-3 (USGS HYDRoSWOT) at the flight-day flow, section by section' : 'BED-1 bankfull W·D, section by section');
   }
   // the bed's sources in order of trust: BlueTopo's survey, then HEC-RAS cross-sections (Area → Cross-sections), then the curves
   const beds = m.xsBed ? RAS.layerBeds(sv?.cells ? sv.z : null, m.xsBed.z, nx * ny) : sv?.cells ? { z: sv.z } : null;

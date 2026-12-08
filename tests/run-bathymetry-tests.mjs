@@ -118,5 +118,27 @@ function geoTiff(w, h, tw, th, spp, val, { x0, y0, d, zone = 18, vertical = 'nav
   check('merge: surveyed bed under the water, none above the lidar, the estimate where unsurveyed, land untouched', [...mg.dz].join(',') === '6.5,0,1,0,2.5' && mg.surveyed === 3 && mg.volume.surveyed === 9 && mg.volume.estimated === 1, [...mg.dz].join(','));
 }
 
+// cycle 2 G1/G2 (benchmarks/cycles/c2/FASTLOOP.md)
+{
+  await B.loadBed3();
+  const bf = B.bed3Bankfull(150, 40, 40.4, -80, 250), f10 = B.bed3Flight(150, 40, 40.4, -80, 250, 0.1), f30 = B.bed3Flight(150, 40, 40.4, -80, 250, 0.3);
+  check('G1: the flight-day channel (0.1 Q2) is shallower and narrower than bankfull, and grows with the flow', f10.D < bf.D && f10.W <= bf.W && f30.D >= f10.D, `bf ${bf.W.toFixed(1)}x${bf.D.toFixed(2)} f10 ${f10.W.toFixed(1)}x${f10.D.toFixed(2)} f30 ${f30.D.toFixed(2)}`);
+  // a straight creek along x (flat 0.4 m-wide-noise-free water 12 m wide at z = 10, banks rising 1:4), carved at W 10, D 0.5
+  const nx = 120, ny = 60, z = new Float32Array(nx * ny);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const e = Math.abs(j - 30) - 6; z[j * nx + i] = 10 + (e > 0 ? e / 4 : 0); }
+  const line = { pts: [[5, 30], [115, 30]], Wp: [10, 10], Dp: [0.5, 0.5] };
+  const area = (r) => { let t = 0; for (let j = 0; j < ny; j++) t += r.dz[j * nx + 60]; return t; };
+  const a = B.sectionCarve(z, nx, ny, 1, [line]), A0 = area(a);
+  check('G1: on flat water the section carve takes about W·D (5 m²) below it', Math.abs(A0 - 5) < 0.5, `section area ${A0.toFixed(2)} m²`);
+  const b = B.sectionCarve(z, nx, ny, 1, [{ ...line, Xp: [0.4, 0.4] }]), A1 = area(b);
+  check('G2: a station extra depth X adds about (2/3)·W·X to the section', Math.abs(A1 - A0 - 2 / 3 * 10 * 0.4) < 0.4, `${(A1 - A0).toFixed(2)} m² (want 2.67)`);
+  const c = B.sectionCarve(z, nx, ny, 1, [line]);
+  check('G1/G2 off: no extra depth leaves the carve bit-identical', c.dz.every((v, k) => v === a.dz[k]));
+  const sb = B.stemCrossings([[0, 30], [100, 30]], [[[40, 20], [40, 40]], [[70, 0], [80, 10]]], 2);
+  check('G2: deck crossings along the stem, in metres', sb.length === 1 && Math.abs(sb[0] - 80) < 1e-9, JSON.stringify(sb));
+  const sd = (x) => B.scourDepth(x, [100], 20, 2, 0.5);
+  check('G2: scour full under the deck, decaying downstream to 4 W, none upstream beyond W/2', sd(100) === 1 && sd(105) === 1 && sd(150) < 1 && sd(150) > 0.3 && sd(181) === 0 && sd(85) === 0, [sd(100), sd(150), sd(181), sd(85)].map(v => v.toFixed(3)).join(','));
+}
+
 console.log(fails ? `\n${fails} FAILED` : '\nall bathymetry tests passed');
 process.exit(fails ? 1 : 0);

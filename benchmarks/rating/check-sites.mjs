@@ -29,47 +29,16 @@ async function json(url, init) {
   }
 }
 
-const R = 6371000, rad = Math.PI / 180;
-const xy = ([lon, lat], lat0) => [lon * rad * R * Math.cos(lat0 * rad), lat * rad * R];
-
-/** Polyline from the gauge: upstream coords reversed + downstream, with chainage (m, 0 at the gauge). */
-function chain(up, down, gauge) {
-  const lat0 = gauge[1];
-  const join = lines => lines.flatMap(f => f.geometry.type === 'MultiLineString' ? f.geometry.coordinates.flat() : f.geometry.coordinates);
-  const proj = pts => pts.map(p => xy(p, lat0));
-  const g = xy(gauge, lat0);
-  // NLDI returns flowlines in no guaranteed order: order the points by walking from the point nearest the gauge
-  const order = (pts, sign) => {
-    const P = proj(pts); if (!P.length) return [];
-    let k = P.reduce((b, p, i) => Math.hypot(p[0] - g[0], p[1] - g[1]) < Math.hypot(P[b][0] - g[0], P[b][1] - g[1]) ? i : b, 0);
-    const used = new Set([k]), out = [{ p: P[k], s: 0 }]; let s = 0;
-    for (;;) {
-      let best = -1, bd = Infinity;
-      for (let i = 0; i < P.length; i++) if (!used.has(i)) { const d = Math.hypot(P[i][0] - P[k][0], P[i][1] - P[k][1]); if (d < bd) { bd = d; best = i; } }
-      if (best < 0 || bd > 500) break;
-      s += bd; used.add(best); out.push({ p: P[best], s: sign * s }); k = best;
-    }
-    return out;
-  };
-  return [...order(join(up), -1).reverse(), ...order(join(down), 1)];
-}
-function along(line, pt) {           // chainage and offset of pt nearest the line
-  let best = { d: Infinity, s: NaN };
-  for (let i = 1; i < line.length; i++) {
-    const [a, b] = [line[i - 1], line[i]], dx = b.p[0] - a.p[0], dy = b.p[1] - a.p[1], L2 = dx * dx + dy * dy || 1;
-    const t = Math.max(0, Math.min(1, ((pt[0] - a.p[0]) * dx + (pt[1] - a.p[1]) * dy) / L2));
-    const d = Math.hypot(a.p[0] + t * dx - pt[0], a.p[1] + t * dy - pt[1]);
-    if (d < best.d) best = { d, s: a.s + t * (b.s - a.s) };
-  }
-  return best;
-}
+// Stem in flow order and chainage: ./stem.mjs (cycle 2 fix of the stem-order bug, NBI-1 / PR 46).
+import { chain, along, xy } from './stem.mjs';
+const rad = Math.PI / 180;
 
 async function site(r) {
   const gauge = [r.lon, r.lat];
   const comid = (await cached(`nldi-pos ${gauge}`, () => json(`${NLDI}/comid/position?f=json&coords=POINT(${r.lon} ${r.lat})`))).features[0].properties.comid;
   const down = await cached(`nldi DM ${comid}`, () => json(`${NLDI}/comid/${comid}/navigation/DM/flowlines?distance=5&f=json`));
   const up = await cached(`nldi UM ${comid}`, () => json(`${NLDI}/comid/${comid}/navigation/UM/flowlines?distance=2&f=json`));
-  const line = chain(up.features, down.features, gauge);
+  const line = chain(up.features, down.features, gauge, comid);
   const lat0 = r.lat, pts = [...up.features, ...down.features].flatMap(f => f.geometry.type === 'MultiLineString' ? f.geometry.coordinates.flat() : f.geometry.coordinates);
   const lons = pts.map(p => p[0]), lats = pts.map(p => p[1]), pad = 0.001;
   const bb = [Math.min(...lats) - pad, Math.min(...lons) - pad, Math.max(...lats) + pad, Math.max(...lons) + pad].join(',');
