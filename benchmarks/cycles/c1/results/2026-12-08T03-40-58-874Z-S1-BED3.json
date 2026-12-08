@@ -1,0 +1,179 @@
+{
+ "run": "2026-12-08T03:40:58.874Z",
+ "what": "S1b and S1c with BED-3 sizing the carve at four stated places",
+ "q2b": 159.4700169340012,
+ "rows": [
+  {
+   "id": "S1b-BED3",
+   "place": "IPL Kansas",
+   "lat": 38.5,
+   "lon": -98,
+   "alt": 450,
+   "q2": 159.47,
+   "pass": true,
+   "closedMin": 1.361,
+   "closedMax": 1.365,
+   "carve": [
+    {
+     "areaKm2": 345.6,
+     "W": 45.81,
+     "D": 2.635,
+     "bank": 1.025,
+     "dc": 2.928,
+     "volume_m3": 512348
+    }
+   ]
+  },
+  {
+   "id": "S1c-BED3",
+   "place": "IPL Kansas",
+   "lat": 38.5,
+   "lon": -98,
+   "alt": 450,
+   "pass": true,
+   "law": {
+    "W": 18.3933,
+    "D": 1.5998
+   },
+   "lawWithin10": false,
+   "errCarved": [
+    -0.0749,
+    -0.0757
+   ],
+   "errHidden": [
+    0.2193,
+    0.2193
+   ],
+   "file": "2026-12-08T02-41-22-248Z-S1.json"
+  },
+  {
+   "id": "S1b-BED3",
+   "place": "AHI Pittsburgh",
+   "lat": 40.4,
+   "lon": -80,
+   "alt": 250,
+   "q2": 159.47,
+   "pass": true,
+   "closedMin": 0.881,
+   "closedMax": 0.882,
+   "carve": [
+    {
+     "areaKm2": 345.6,
+     "W": 49.38,
+     "D": 2.052,
+     "bank": 1.025,
+     "dc": 2.053,
+     "volume_m3": 359334
+    }
+   ]
+  },
+  {
+   "id": "S1c-BED3",
+   "place": "AHI Pittsburgh",
+   "lat": 40.4,
+   "lon": -80,
+   "alt": 250,
+   "pass": true,
+   "law": {
+    "W": 17.9977,
+    "D": 1.1437
+   },
+   "lawWithin10": false,
+   "errCarved": [
+    0.082,
+    0.082
+   ],
+   "errHidden": [
+    0.2193,
+    0.2193
+   ],
+   "file": "2026-12-08T03-36-41-216Z-S1.json"
+  },
+  {
+   "id": "S1b-BED3",
+   "place": "APL east Texas",
+   "lat": 30.5,
+   "lon": -95.5,
+   "alt": 60,
+   "q2": 159.47,
+   "pass": true,
+   "closedMin": 1.39,
+   "closedMax": 1.391,
+   "carve": [
+    {
+     "areaKm2": 345.6,
+     "W": 57.77,
+     "D": 2.666,
+     "bank": 1.025,
+     "dc": 2.974,
+     "volume_m3": 520485
+    }
+   ]
+  },
+  {
+   "id": "S1c-BED3",
+   "place": "APL east Texas",
+   "lat": 30.5,
+   "lon": -95.5,
+   "alt": 60,
+   "pass": true,
+   "law": {
+    "W": 22.9458,
+    "D": 1.4726
+   },
+   "lawWithin10": false,
+   "errCarved": [
+    -0.021,
+    -0.0212
+   ],
+   "errHidden": [
+    0.2193,
+    0.2193
+   ],
+   "file": "2026-12-08T03-40-51-168Z-S1.json"
+  },
+  {
+   "id": "S1b-BED3",
+   "place": "RMS Colorado foothills",
+   "lat": 39.7,
+   "lon": -105.3,
+   "alt": 1900,
+   "q2": 159.47,
+   "pass": true,
+   "closedMin": 0.736,
+   "closedMax": 0.739,
+   "carve": [
+    {
+     "areaKm2": 345.6,
+     "W": 46.32,
+     "D": 1.859,
+     "bank": 1.025,
+     "dc": 1.764,
+     "volume_m3": 308738
+    }
+   ]
+  },
+  {
+   "id": "S1c-BED3",
+   "place": "RMS Colorado foothills",
+   "lat": 39.7,
+   "lon": -105.3,
+   "alt": 1900,
+   "pass": false,
+   "law": {
+    "W": 19.1618,
+    "D": 0.8451
+   },
+   "lawWithin10": false,
+   "errCarved": [
+    0.1551,
+    0.1551
+   ],
+   "errHidden": [
+    0.2193,
+    0.2193
+   ],
+   "file": "2026-12-08T03-32-37-510Z-S1.json"
+  }
+ ]
+}
