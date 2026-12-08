@@ -93,5 +93,5 @@ const out = { case: id, ...C, carve_result: carve, dx, hours, nx, ny, normal_dep
   xs, ws_above_bedline: ws, books: { inflow_m3: V2.rain, outflow_m3: V2.outflow, initial_m3: V2.initial, now_m3: vol, error_frac: (V2.initial + V2.rain - V2.outflow - vol) / Math.max(1, V2.rain) },
   steps: s.steps, wall_min: +((Date.now() - t0) / 60e3).toFixed(1), trace };
 fs.mkdirSync(path.join(here, 'raw'), { recursive: true });
-fs.writeFileSync(path.join(here, 'raw', `${id}.json`), JSON.stringify(out, null, 1));
+fs.writeFileSync(path.join(here, 'raw', `${id}${opt('tag', '') ? '-' + opt('tag', '') : ''}.json`), JSON.stringify(out, null, 1));
 console.log(`${id} done: ws ${ws.join(', ')} (1D normal ${yn.toFixed(3)}), books ${(out.books.error_frac * 100).toFixed(3)} %, ${out.wall_min} min`);

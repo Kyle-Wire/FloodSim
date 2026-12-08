@@ -1,0 +1,56 @@
+{
+ "run": "2026-12-08T03:32:37.510Z",
+ "commit": "bd859f6",
+ "srcDirty": false,
+ "cases": [
+  "S1"
+ ],
+ "candidate": false,
+ "pass": false,
+ "rows": [
+  {
+   "id": "S1a",
+   "name": "BED1 curve = national × (1.896, 2.033); runoff laws = hand to 1e-12",
+   "pass": true,
+   "curve": true,
+   "lawErr": 0
+  },
+  {
+   "id": "S1c-BED3 at 39.7,-105.3,1900",
+   "name": "narrow stream: carved within 0.10 m of the true channel, uncarved > 0.10 m high",
+   "pass": false,
+   "A": 9.6106,
+   "Qbf": 33.6824,
+   "law": {
+    "W": 19.1618,
+    "D": 0.8451
+   },
+   "lawWithin10": false,
+   "yTrue": 2.5138,
+   "carved": [
+    2.669,
+    2.669
+   ],
+   "hidden": [
+    2.7332,
+    2.7332
+   ],
+   "errCarved": [
+    0.1551,
+    0.1551
+   ],
+   "errHidden": [
+    0.2193,
+    0.2193
+   ],
+   "carve": [
+    {
+     "W": 19.1618,
+     "D": 0.8451,
+     "bank": 0.764,
+     "dc": 0.5036
+    }
+   ]
+  }
+ ]
+}
