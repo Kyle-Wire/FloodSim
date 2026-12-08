@@ -73,3 +73,22 @@ Log `Flood--bed3.log` with `[k/N]` progress lines and a final `ALL_DONE` or `rc=
 
 `bed3/results/<time>/`: `checkB.json`, `bed3-cv.json`, `bed3-dev.json`, charts (error against D_m; predicted against
 measured depth, model vs curves; band coverage). Never overwritten. Raw downloads stay in a git-ignored cache.
+
+## A1 (8 Dec 2026, ~03:45 UTC): riverbed runs on DEV sites (GPU), written before any run
+
+Seen before writing: BED-3 results P1-P4 pass, check B ρ 0.27 (inconclusive); BED-3b sandbox 7 of 8. No DEV site has been
+run with any carve.
+
+- **Sites (6 of the 23 DEV):** 01115276 RI (+3.72), 03307000 KY (+2.06), 01672500 VA (+2.13), 04276842 NY (+1.57),
+  05063398 MN (+0.64, middle), 09143000 CO (−0.29, steep, low).
+- **Variants (12 jobs):** (O) **oracle**: carve each site's channel with W and D from its own gauge's measured channel near
+  bankfull (median of channel measurements at 0.5-1.5 × Q2, the BED-1 rule; in-bank only if fewer than 2); (L) **learned**:
+  `CURVES.BED3` / `bed3Bankfull` with the gauge's Q2 (the ungauged version, no channel material). Everything else as
+  RT-3 configuration A: same build, steps, steady rules and scorer. The configuration A errors already in `dev.json` are
+  the baseline; no rerun of A.
+- **Pass lines:**
+  - **O1:** oracle median |error| over the 6 sites ≤ 0.30 m → the riverbed is the main cause; ≥ 0.40 m → not, and
+    roughness and structures go first in cycle 2.
+  - **L1:** learned median |error| no worse than oracle's by more than 0.10 m → BED-3 goes into the cycle 2 candidate.
+- Reported per site: A, O, L errors; the RI site separately (check B suggests a structure there).
+- Runs after the c1 rehearsal's ALL_DONE, through `wait_for_gpu.sh`, logged to SPARC Live as `Flood--bed3-dev.log`.
