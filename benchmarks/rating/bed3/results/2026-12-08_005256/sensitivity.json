@@ -1,0 +1,22 @@
+{
+ "no_material": {
+  "depth": {
+   "n": 4101,
+   "R2_ln": 0.709,
+   "R2_linear": 0.696,
+   "median_ln_ratio": -0.011,
+   "median_abs_ln_ratio": 0.217
+  },
+  "coverage": 0.723
+ },
+ "no_material_Q2_noise_0.5": {
+  "depth": {
+   "n": 4101,
+   "R2_ln": 0.665,
+   "R2_linear": 0.641,
+   "median_ln_ratio": -0.011,
+   "median_abs_ln_ratio": 0.236
+  },
+  "coverage": 0.694
+ }
+}

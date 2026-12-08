@@ -1,0 +1,33 @@
+{
+ "checkB": {
+  "n": 23,
+  "rho_error_Dm": 0.265,
+  "rho_error_Wm": 0.394,
+  "B1": "fail: between 0.2 and 0.4, inconclusive"
+ },
+ "P1": {
+  "rule": "state-held-out depth R2 >= 0.5 and |median ln(Dpred/Dmeas)| <= 0.1 (R2 on ln D over gauges)",
+  "R2_ln": 0.724,
+  "R2_linear": 0.702,
+  "median_ln_ratio": -0.01,
+  "pass": true
+ },
+ "P2": {
+  "rule": "median |ln(Dpred/Dmeas)| at least 25 % below the BED-1 law",
+  "bed3": 0.209,
+  "bed1": 0.324,
+  "reduction": 0.355,
+  "pass": true
+ },
+ "P3": {
+  "bed3": 0.101,
+  "bed1": 0.306,
+  "n": 23,
+  "pass": true
+ },
+ "P4": {
+  "rule": "p10-p90 band contains the measured depth at 70-90 % of held-out gauges",
+  "coverage": 0.72,
+  "pass": true
+ }
+}
