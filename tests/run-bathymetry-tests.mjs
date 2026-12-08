@@ -1,9 +1,10 @@
-// Channel bathymetry tests: the regional curves against Bieger et al. (2015), the flattened water surface found among
+// Channel bathymetry tests: the regional curves against Bieger et al. (2015), BED-3's learned model (JS = sklearn), the flattened water surface found among
 // noisy ground, D8 accumulation, and the carved section (centre depth = bankfull depth less the bank height, parabolic
 // across the width, volume ≈ ⅔·depth·width·length); surveyed bathymetry: a tiled, deflated float GeoTIFF read across
 // tile edges, sampled onto a model grid, and merged under the flattened water only.
 // Usage: node tests/run-bathymetry-tests.mjs
 import { deflateSync } from 'node:zlib';
+import { readFileSync } from 'node:fs';
 import * as B from '../src/bathymetry.js';
 import { parseTiff } from '../src/tiff.js';
 import { blueTopoGrid, mergeSurvey } from '../src/topobathy.js';
@@ -41,6 +42,27 @@ for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
   const small = B.carveChannels(z, nx, ny, 1, m, { areaAt: (k) => (k % nx === 0 ? 20 : 0) }).comps[0];
   check('a small river well below its banks: the minimum depth', small.dc === 0.3 && 1.5 * small.D < small.bank, `centre depth ${(1.5 * small.D).toFixed(2)} m vs bank ${small.bank.toFixed(2)} m`);
   check('nothing carved outside the water', [...big.dz].every((v, k) => !v || m[k]));
+
+  // ---- BED-3 (src/bed3.js, benchmarks/rating/bed3): the learned channel model
+  const bed3 = await import('../src/bed3.js'), M3 = await B.loadBed3();
+  const T = JSON.parse(readFileSync(new URL('./data/bed3-check.json', import.meta.url), 'utf8'));
+  let e3 = 0; for (const k in T.pred) T.rows.forEach((r, i) => { e3 = Math.max(e3, Math.abs(bed3.evalTrees(M3.models[k], r.map(v => (v == null ? NaN : v))) - T.pred[k][i])); });
+  check('BED-3: the JS trees reproduce sklearn (9 outputs × 509 rows, every division, a missing altitude)', e3 < 1e-6, `max difference ${e3.toExponential(1)}`);
+  const areaAt = (k) => (k % nx === 0 ? 2000 : 0), noHook = B.carveChannels(z, nx, ny, 1, m, { areaAt, curve: B.CURVES.BED3 });
+  check('BED-3 picked with no Q2 hook: the nationwide carve, bit for bit', noHook.dz.every((v, k) => v === big.dz[k]));
+  const divs = { RMS: [39.7, -105.5], IPL: [38.5, -98], APL: [29.8, -95.4], AHI: [40.4, -80.0], PMS: [45.5, -122.7] };
+  check('BED-3 division grid: Denver foothills, Kansas, Houston, Pittsburgh, Portland', Object.entries(divs).every(([d, [la, lo]]) => bed3.divisionAt(la, lo) === d) && bed3.divisionAt(10, -150) === 'NA',
+    Object.entries(divs).map(([d, [la, lo]]) => `${d}:${bed3.divisionAt(la, lo)}`).join(' '));
+  const p = B.bed3Bankfull(150, 40, 39, -90, 150), small3 = B.bed3Bankfull(20, 8, 39, -90, 150), big3 = B.bed3Bankfull(2000, 400, 39, -90, 150);
+  check('BED-3 bankfull: ordered bands, the widened band outside p10-p90, bigger rivers wider and deeper',
+    p.band.D[0] <= p.D && p.D <= p.band.D[1] && p.band.W[0] <= p.W && p.W <= p.band.W[1] && p.band.Dwide[0] <= p.band.D[0] && p.band.Dwide[1] >= p.band.D[1] && M3.bandK > 1
+    && small3.W < p.W && p.W < big3.W && small3.D < p.D && p.D < big3.D && p.shape >= 1 && p.shape <= 3,
+    `150 km², Q2 40: W ${p.W.toFixed(1)} m (${p.band.W.map(v => v.toFixed(1)).join('–')}), D ${p.D.toFixed(2)} m (${p.band.D.map(v => v.toFixed(2)).join('–')}; widened ×${M3.bandK} ${p.band.Dwide.map(v => v.toFixed(2)).join('–')}), shape ${p.shape.toFixed(2)}`);
+  const hooked = B.carveChannels(z, nx, ny, 1, m, { areaAt, curve: B.CURVES.BED3, bankfullAt: (c) => B.bed3Bankfull(c.areaKm2, 300, 39, -90, 150) }).comps[0], want3 = B.bed3Bankfull(hooked.areaKm2, 300, 39, -90, 150);
+  check('BED-3 through carveChannels\' bankfullAt: the carve takes its W and D', Math.abs(hooked.W - want3.W) < 1e-12 && Math.abs(hooked.D - want3.D) < 1e-12 && Math.abs(hooked.dc - Math.min(1.5 * want3.D, Math.max(0.3, 1.5 * want3.D - hooked.bank))) < 1e-12,
+    `W ${hooked.W.toFixed(1)} m, D ${hooked.D.toFixed(2)} m, centre ${hooked.dc.toFixed(2)} m`);
+  let threw = false; bed3.setBed3Model(null); try { B.bed3Bankfull(150, 40, 39, -90); } catch { threw = true; } bed3.setBed3Model(M3);
+  check('BED-3 before the model is loaded: a clear error, not a silent curve', threw);
 }
 
 // ---- surveyed bathymetry

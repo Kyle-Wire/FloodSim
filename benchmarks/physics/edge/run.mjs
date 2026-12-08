@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CPUSolver } from '../../../src/solver-cpu.js';
 import { V, bedAt, section, normalDepth } from './ref.mjs';
-import { carveChannels } from '../../../src/bathymetry.js';
+import { carveChannels, bed3Bankfull, loadBed3 } from '../../../src/bathymetry.js';
 import { AREA_KM2, BED1 } from './ref-carve.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -27,6 +27,7 @@ const CASES = {
   B10b: { nFp: 0.06, edge: 'held', above: 0, ramp: { x0: 1000, x1: 1100, h: 3 } },   // rapids; edge at normal
   B18a: { nFp: 0.06, edge: 'held', above: 0, fill: 2, carve: { rW: 1, rD: 1 } },      // B5 + FloodSim's carve, Bieger nationwide
   B18b: { nFp: 0.06, edge: 'held', above: 0, fill: 2, carve: BED1 },                  // B5 + the carve scaled by BED-1
+  B18c: { nFp: 0.06, edge: 'held', above: 0, fill: 2, carve: { rW: 1, rD: 1 }, bed3: true }, // B5 + the carve sized by BED-3 (--bed3 lat,lon,alt --q2 m³/s)
 };
 // B9's cross-valley ground (above the bed line): the B1 valley to 330 m, a ridge 8 m high to 400 m, a second valley
 // floor 2 m high to 900 m, a 10 m wall to 920 m. Only |y| <= 330 m gets the held edge, the inflow and the start water.
@@ -49,7 +50,10 @@ let carve = null, ynCarved = null;
 if (C.carve) {
   const water = new Uint8Array(nx * ny); for (let j = 0; j < ny; j++) if (Math.abs(yOf(j)) <= V.b / 2) for (let i = 0; i < nx; i++) water[j * nx + i] = 1;
   const curve = { w: [2.70 * C.carve.rW, 0.352], d: [0.30 * C.carve.rD, 0.213] };
-  const r = carveChannels(z, nx, ny, dx, water, { areaAt: () => AREA_KM2, curve });
+  // B18c: BED-3 (src/bed3.js) at a stated place and Q2; the valley has no place of its own, so the place is an input
+  const b3 = C.bed3 ? opt('bed3', '38.5,-98,450').split(',').map(Number) : null, q2 = Number(opt('q2', 0));
+  if (C.bed3) { if (!(q2 > 0)) throw new Error('B18c needs --q2'); await loadBed3(); }
+  const r = carveChannels(z, nx, ny, dx, water, { areaAt: () => AREA_KM2, curve, bankfullAt: C.bed3 ? (c) => bed3Bankfull(c.areaKm2, q2, b3[0], b3[1], b3[2]) : null });
   for (let k = 0; k < z.length; k++) z[k] -= r.dz[k];
   carve = r.comps.map(({ areaKm2, W, D, bank, Dmax, dc, volume }) => ({ areaKm2: +areaKm2.toFixed(1), W: +W.toFixed(2), D: +D.toFixed(3), bank: +bank.toFixed(3), dc: +dc.toFixed(3), volume_m3: Math.round(volume) }));
   // 1D normal depth of the section as carved on the grid (mid-valley column, 1 m strips taking each cell's ground)

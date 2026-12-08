@@ -59,7 +59,7 @@ import { findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells
 import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection, edgeBC, MAP_SIDE } from '../src/outlet.js';
 import * as FEMA from '../src/fema.js';
 import * as WIN from '../src/window.js';
-import { CURVES, flatWater, accumulation, carveChannels, bed1Bankfull } from '../src/bathymetry.js';
+import { CURVES, flatWater, accumulation, carveChannels, bed1Bankfull, bed3Bankfull, loadBed3 } from '../src/bathymetry.js';
 import { channelRoughness, waterComponents } from '../src/roughness.js';
 import { blueTopoGrid, mergeSurvey } from '../src/topobathy.js';
 import * as CK from '../src/checkpoint.js';
@@ -3798,7 +3798,8 @@ function applyBathymetry() {
   const m = model, mode = $('bathySel').value;
   if (mode === 'off') { m.zLidar ??= m.base.z.slice(); m.base.z.set(m.zLidar); m.bathy = null; $('bathyNote').textContent = ''; groundCache.clear(); applyScenario(); drawDesign(); resetRun(); return (m.bathyJob = null); }
   $('bathyNote').textContent = 'Looking for surveyed bathymetry (NOAA BlueTopo)…';
-  const job = m.bathyJob = surveyOf(m).then((sv) => { if (model === m && m.bathyJob === job && $('bathySel').value === mode) carveBathymetry(m, mode, sv); });
+  // BED-3's trees (~3 MB) load only when that option is picked
+  const job = m.bathyJob = Promise.all([surveyOf(m), mode === 'BED3' ? loadBed3() : null]).then(([sv]) => { if (model === m && m.bathyJob === job && $('bathySel').value === mode) carveBathymetry(m, mode, sv); });
   return job;
 }
 function carveBathymetry(m, mode, sv) {
@@ -3814,7 +3815,12 @@ function carveBathymetry(m, mode, sv) {
   m.acc ??= accumulation(m.zLidar, nx, ny);
   const r = carveChannels(m.zLidar, nx, ny, fine.dx, water, { entries: inflow.entries.filter(en => en.areaKm2).map(en => ({ x: en.at[0], y: en.at[1], areaKm2: en.areaKm2 })), curve: CURVES[mode], acc: m.acc,
     // cycle 1 F1 (A1): with the BED-1 curve and a known flood flow per km² (steadyTest.q2PerKm2), size by the runoff laws
-    bankfullAt: mode === 'BED1' && steady()?.q2PerKm2 > 0 ? (c) => bed1Bankfull(c.areaKm2, steady().q2PerKm2 * c.areaKm2) : null });
+    bankfullAt: mode === 'BED1' && steady()?.q2PerKm2 > 0 ? (c) => bed1Bankfull(c.areaKm2, steady().q2PerKm2 * c.areaKm2)
+      // BED-3: learned from USGS's measured channels; needs Q2 (steadyTest.q2PerKm2), the reach's middle cell and its ground
+      : mode === 'BED3' && steady()?.q2PerKm2 > 0 ? (c) => { const k = c.cells[c.cells.length >> 1], [lon, lat] = fromUTM(fine.x0 + (k % nx + 0.5) * fine.dx, fine.y1 - (((k / nx) | 0) + 0.5) * fine.dx, fine.zone);
+        return bed3Bankfull(c.areaKm2, steady().q2PerKm2 * c.areaKm2, lat, lon, m.zLidar[k]); }
+      : null });
+  if (mode === 'BED3' && !(steady()?.q2PerKm2 > 0)) log('BED-3 needs the river Q2 (none given): the nationwide curve sized the channel', 'warn');
   // the bed's sources in order of trust: BlueTopo's survey, then HEC-RAS cross-sections (Area → Cross-sections), then the curves
   const beds = m.xsBed ? RAS.layerBeds(sv?.cells ? sv.z : null, m.xsBed.z, nx * ny) : sv?.cells ? { z: sv.z } : null;
   const mg = beds ? mergeSurvey(m.zLidar, water, beds.z, r.dz, fine.dx * fine.dx) : null, dz = mg ? mg.dz : r.dz, volume = mg ? mg.volume.surveyed + mg.volume.estimated : r.volume;

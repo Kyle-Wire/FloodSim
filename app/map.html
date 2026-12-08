@@ -546,7 +546,7 @@ input[type=range]::-moz-range-thumb { width: 11px; height: 11px; border-radius: 
         <div class="field"><label for="bathySel" title="Lidar flattens rivers at the flight-day water surface. Where NOAA BlueTopo has surveyed the bed (harbours, estuaries, tidal rivers) that is used; elsewhere this carves an estimated channel from regional bankfull curves (Bieger et al. 2015)">Channel bathymetry</label>
           <select id="bathySel"><option value="off">Lidar surface (none)</option><option value="USA">Estimate: nationwide curve</option><option value="APL">Estimate: Atlantic Plain</option><option value="AHI">Estimate: Appalachian Highlands</option>
             <option value="IPL">Estimate: Interior Plains</option><option value="IHI">Estimate: Interior Highlands</option><option value="LUP">Estimate: Laurentian Upland</option><option value="RMS">Estimate: Rocky Mountains</option>
-            <option value="IMP">Estimate: Intermontane Plateaus</option><option value="PMS">Estimate: Pacific Mountains</option><option value="BED1">Estimate: nationwide, scaled by measured channels (BED-1)</option></select></div>
+            <option value="IMP">Estimate: Intermontane Plateaus</option><option value="PMS">Estimate: Pacific Mountains</option><option value="BED1">Estimate: nationwide, scaled by measured channels (BED-1)</option><option value="BED3">Estimate: learned from measured channels (BED-3, needs Q2)</option></select></div>
         <p class="note" id="bathyNote"></p>
         <input type="hidden" id="steadyTest" value=""><!-- steady-flow test (src/steady.js, benchmarks/rating): set only by a test project -->
         <p class="subhead">HEC-RAS cross-sections (optional)</p>

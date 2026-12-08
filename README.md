@@ -432,6 +432,21 @@ rivers at the flight-day water surface; the channel below is missing. The estima
 - **Bankfull width and mean depth:** the regional curves of Bieger et al. (2015), nationwide (W = 2.70·A^0.352,
   D = 0.30·A^0.213, A in km², metres) or by physiographic division (pick it: Atlantic Plain for Houston, Appalachian
   Highlands for the Piedmont, …).
+- **Learned from measured channels (BED-3; option *learned from measured channels*, `CURVES.BED3`, off by default).**
+  Trained on USGS HYDRoSWOT (CC0): 119,952 measured widths and depths at 5,747 gauges, minus every rating-test
+  gauge (`benchmarks/rating/bed3`). Inputs are drainage area, Q2 (the median annual peak), flood flow per km², flow over
+  Q2, latitude, longitude, altitude and Fenneman division. It gives width, mean depth and max/mean depth at the
+  10th, 50th and 90th percentiles.
+  - **Accuracy (whole states held out, 4,101 gauges):** typical depth miss 22 % (median |ln ratio| 0.217), against 32 %
+    for the BED-1 law and 55 % for the nationwide curve. Depth R²(ln) 0.71.
+  - **Band:** the p10–p90 band is widened ×1.30 about p50 (`band.Dwide`) so it holds about 80 % of measured depths when
+    Q2 carries regression-like error (±50 %).
+  - **Needs:** the river's Q2 (a test project's `steadyTest.q2PerKm2`). Without it, the nationwide curve sizes the
+    channel and the log says so.
+  - **Code:** `bed3Bankfull(areaKm2, q2, lat, lon, alt, division)` in `src/bathymetry.js` is `carveChannels`' `bankfullAt`
+    hook. The trees (`src/bed3-model.js`, ~3 MB, from `benchmarks/rating/bed3/export.py`) load only when the option is
+    picked, through `loadBed3()`. The dependency-free evaluator in `src/bed3.js` reproduces sklearn to 1e-9.
+  - **Unchanged runs:** not picking BED-3 is bit-identical.
 - **The section:** parabolic across the flattened width, its centre 1.5 × the mean bankfull depth below the bank tops,
   less the bank height above the water (that part was full on the flight day), at least 0.3 m; bank height is the
   median rise from the water's edge to the highest ground within half the bankfull width.
@@ -1661,7 +1676,7 @@ node tests/run-bank-tests.mjs     # bank stability: friction-angle failure, cohe
 node tests/run-report-tests.mjs   # report: hydrographs, profiles, HGL flags, stage–storage–discharge, gutter spread, charts
 node tests/run-fema-tests.mjs     # FEMA NFHL: zone codes, BFE between lines, zone and BFE grids (--live: Meyerland)
 node tests/run-compound-tests.mjs # compound flooding: datums, SLR to the epoch, design tides, GEV, Kendall's τ, Gumbel copula, isolines, design pairs, report (--live: Philadelphia)
-node tests/run-bathymetry-tests.mjs # channel bathymetry: regional curves, flattened surface, carved section, GeoTIFF, surveyed bed
+node tests/run-bathymetry-tests.mjs # channel bathymetry: regional curves, BED-3 trees = sklearn, flattened surface, carved section, GeoTIFF, surveyed bed
 node tests/run-hecras-tests.mjs   # HEC-RAS: GeoTIFF and shapefile round trips, .g01 parsing, bed between sections, the 2D package
 node tests/run-window-tests.mjs   # window reruns: the window, its edge segments (+ outward), inflow rates, the edge check, merging
 node tests/run-emulator-tests.mjs # emulator: Latin hypercube, Gaussian process, leave-one-out, PCA, synthetic floods, Atlas 14 between columns
@@ -1757,7 +1772,8 @@ src/checks.js         model checks (edge, inflow, books, run length, marks near 
 src/damage-curves.js  USACE depth–damage functions per occupancy type (generated from USACE go-consequences)
 src/report.js         H&H report outputs: hydrograph stats, profiles, HGL path and checks, stage–storage–discharge, gutter spread, SVG charts
 src/fema.js           FEMA NFHL: flood zones, BFE lines and cross-sections, zone and BFE grids
-src/bathymetry.js     estimated channel bathymetry from regional bankfull curves
+src/bathymetry.js     estimated channel bathymetry from regional bankfull curves (or BED-3)
+src/bed3.js           BED-3: channel width and depth learned from USGS measured channels (trees in src/bed3-model.js)
 src/topobathy.js      surveyed bathymetry (NOAA BlueTopo) on the model grid, merged under the flattened water
 src/tiff.js           small GeoTIFF reader (tiled / striped, deflate, float samples, GeoKeys)
 src/tiff-write.js     small GeoTIFF writer (striped, deflate, float32 / uint8, projected or lon/lat, NAVD88 GeoKeys)

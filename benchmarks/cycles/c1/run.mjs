@@ -6,7 +6,7 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { CPUSolver } from '../../../src/solver-cpu.js';
-import { CURVES, bed1Bankfull, carveChannels } from '../../../src/bathymetry.js';
+import { CURVES, bed1Bankfull, bed3Bankfull, loadBed3, carveChannels } from '../../../src/bathymetry.js';
 import { jarrettN, channelN, componentSlope } from '../../../src/roughness.js';
 import { steadyCheck, conveyanceEntry } from '../../../src/steady.js';
 import { sectionGaugeCells, steadyGaugeCells } from '../../../src/waterlevels.js';
@@ -85,6 +85,11 @@ if (want.has('S1')) {
   }
   // S1c: narrow stream, 12 m parabolic channel, 1.5 m mean depth, hidden below the flight-day water, 2 m cells
   {
+    // --bed3 lat,lon,alt: the same case with BED-3 (src/bed3.js) sizing the carve at that place (BED-3b); the case was built
+    // for BED-1's law, so the law's 10 % match is reported, not required; the level rule is the same
+    const B3 = (() => { const i = argv.indexOf('--bed3'); return i >= 0 ? argv[i + 1].split(',').map(Number) : null; })();
+    if (B3) await loadBed3();
+    const lawAt = (a, q) => (B3 ? bed3Bankfull(a, q, B3[0], B3[1], B3[2]) : bed1Bankfull(a, q));
     const Wc = 12, Dm = 1.5, Dc = 1.5 * Dm, S = 0.002, Wv = 200, sideFp = 1 / 500, nCh = 0.035, nFp = 0.06, dx = 2, Lx = 1500, hidden = 0.75;
     const trueBed = (y) => { const a = Math.abs(y); return a <= Wc / 2 ? Dc - Dc * (1 - (2 * a / Wc) ** 2) : Dc + sideFp * (a - Wc / 2); }; // banks at Dc above the thalweg line
     const nAt = (y) => (Math.abs(y) <= Wc / 2 ? nCh : nFp);
@@ -93,14 +98,14 @@ if (want.has('S1')) {
     const Qbf = R.hyd(chOnly, Dc).K * Math.sqrt(S), Q = 1.5 * Qbf;
     // the area for which bed1Bankfull gives W and D nearest 12 m and 1.5 m with Q2 = Qbf
     let A = 1, be = Infinity; for (let a = 1; a < 3000; a *= 1.001) { const b = bed1Bankfull(a, Qbf), e = Math.abs(Math.log(b.W / Wc)) + Math.abs(Math.log(b.D / Dm)); if (e < be) { be = e; A = a; } }
-    const law = bed1Bankfull(A, Qbf), within = Math.abs(law.W / Wc - 1) <= 0.10 && Math.abs(law.D / Dm - 1) <= 0.10;
+    const law = lawAt(A, Qbf), within = Math.abs(law.W / Wc - 1) <= 0.10 && Math.abs(law.D / Dm - 1) <= 0.10;
     const hiddenBed = (y) => (Math.abs(y) <= Wc / 2 ? Math.max(trueBed(y), Dc - hidden) : trueBed(y)); // flattened at the flight-day water
     const yTrue = R.normalDepth(strips(trueBed), Q, S);
     // the carve on the 2 m grid, from FloodSim's own carveChannels with the law
     const ny = Math.round(Wv / dx), nxg = Math.round(Lx / dx), yOf = (j) => -Wv / 2 + (j + 0.5) * dx, xOf = (i) => (i + 0.5) * dx;
     const zH = new Float64Array(nxg * ny), water = new Uint8Array(nxg * ny);
     for (let j = 0; j < ny; j++) for (let i = 0; i < nxg; i++) { const k = j * nxg + i; zH[k] = S * xOf(i) + hiddenBed(yOf(j)); if (Math.abs(yOf(j)) <= Wc / 2 && hiddenBed(yOf(j)) === Dc - hidden) water[k] = 1; }
-    const cv = carveChannels(zH, nxg, ny, dx, water, { areaAt: () => A, bankfullAt: (c) => bed1Bankfull(c.areaKm2, Qbf) });
+    const cv = carveChannels(zH, nxg, ny, dx, water, { areaAt: () => A, bankfullAt: (c) => lawAt(c.areaKm2, Qbf) });
     const dzC = cv.dz, carvedRel = (j) => zH[j * nxg + (nxg >> 1)] - dzC[j * nxg + (nxg >> 1)] - S * xOf(nxg >> 1);
     const gridSec = (rel) => { const out = []; for (let j = 0; j < ny; j++) out.push({ z: rel(j), n: nAt(yOf(j)), w: dx }); return out; };
     const yCarvedGrid = R.normalDepth(gridSec(carvedRel), Q, S), yHiddenGrid = R.normalDepth(gridSec((j) => hiddenBed(yOf(j))), Q, S);
@@ -108,7 +113,7 @@ if (want.has('S1')) {
     const cellDz = (x, y) => { const i = Math.round(x / dx - 0.5), j = Math.round((y + Wv / 2) / dx - 0.5); return -dzC[j * nxg + i]; };
     const lvH = run(null, yHiddenGrid), lvC = run(cellDz, yCarvedGrid);
     const errC = lvC.map(v => v - yTrue), errH = lvH.map(v => v - yTrue);
-    check('S1c', 'narrow stream: carved within 0.10 m of the true channel, uncarved > 0.10 m high', within && errC.every(e => Math.abs(e) <= 0.10) && errH.every(e => e > 0.10),
+    check(B3 ? `S1c-BED3 at ${B3.join(',')}` : 'S1c', 'narrow stream: carved within 0.10 m of the true channel, uncarved > 0.10 m high', (B3 || within) && errC.every(e => Math.abs(e) <= 0.10) && errH.every(e => e > 0.10),
       { A: r3(A), Qbf: r3(Qbf), law: { W: r3(law.W), D: r3(law.D) }, lawWithin10: within, yTrue: r3(yTrue), carved: lvC.map(r3), hidden: lvH.map(r3), errCarved: errC.map(r3), errHidden: errH.map(r3), carve: cv.comps.map(c => ({ W: r3(c.W), D: r3(c.D), bank: r3(c.bank), dc: r3(c.dc) })) });
   }
 }
@@ -296,7 +301,7 @@ if (want.has('S8')) {
   const ny = Math.round(Wv / dx), nxg = Math.round(Lx / dx), yOf = (j) => -Wv / 2 + (j + 0.5) * dx, xOf = (i) => (i + 0.5) * dx;
   const zH = new Float64Array(nxg * ny), water = new Uint8Array(nxg * ny), wCells = [];
   for (let j = 0; j < ny; j++) for (let i = 0; i < nxg; i++) { const k = j * nxg + i; zH[k] = S * xOf(i) + hiddenBed(yOf(j)); if (Math.abs(yOf(j)) <= Wc / 2 && hiddenBed(yOf(j)) === Dc - hidden) { water[k] = 1; wCells.push(k); } }
-  const cv = carveChannels(zH, nxg, ny, dx, water, { areaAt: () => A, bankfullAt: (c) => bed1Bankfull(c.areaKm2, Qbf) });
+  const cv = carveChannels(zH, nxg, ny, dx, water, { areaAt: () => A, bankfullAt: (c) => lawAt(c.areaKm2, Qbf) });
   const zC = zH.map((v, k) => v - cv.dz[k]), slope = componentSlope(zC, nxg, ny, dx, wCells);
   const mid = nxg >> 1, carvedRel = (j) => zC[j * nxg + mid] - S * xOf(mid), gridSec = (nCh) => [...Array(ny).keys()].map(j => ({ z: carvedRel(j), n: Math.abs(yOf(j)) <= Wc / 2 ? nCh : nFp, w: dx }));
   let nC = 0.035; for (let it = 0; it < 30; it++) { const sec = gridSec(nC), y = R.normalDepth(sec, Q, S), h = R.hyd(sec.filter(c => c.n === nC), y); nC = channelN(slope, h.A / Wc); }
