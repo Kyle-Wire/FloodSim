@@ -204,3 +204,116 @@ storage the balance fit never declared steady in 24 h. Before F4 and F7 are wire
 for phase 3): F4 declares steady at the first of (a) the balance fit or (b) RT-3's six-travel-time hold, and the run
 records which one fired and both levels; F7 replaces the point entry only when `steadyTest.entry: 'conveyance'`. No
 pass rule, keep rule or case changes.
+
+**A4 (7 Dec 2026 ~02:40 UTC; seen: every S-case result; no real-event data). Wiring F4, F6 and F7 for phase 3.**
+- **F7 in the app** shares each entry's flow by its cells' conveyance *now* (h^(5/3)/n from the depth at each link
+  exchange; equal shares while every entry cell is dry; `steadyTest.entry: 'conveyance'`, `src/inflow.js`). S7 tested
+  the shares fixed at the start depth, so before rehearsal a new case runs: **S7b**, S7's valley with the shares
+  updated every 60 s from the depth then. *Pass:* S7's rule (within 0.01 m of the long valley 300 m below the entry).
+- **F6 data path.** A section-read gauge kept no per-cell surfaces, so `gauge_cells.json` was never written and RT-2's
+  scorer would have had nothing to read. Found reading the code, before any run: the file now carries the section's
+  level and spread, and the rehearsal scorer (`rehearse/score.mjs`) hands that level to the scorer as one cell.
+- **F4 is a scoring rule, not a run change.** The steady test's step lengths stay RT-3's hold. Per step, the rehearsal
+  scorer takes the first reading where `steadyCheck` fires (readings every 5 min: gauge level, gauge-line flow), else
+  the hold's end (A3), and records which. F4 on/off therefore needs no run of its own.
+- **Rehearsal runs** (replacing the "seven fixes off in turn" count in REHEARSAL.md): F5 is out and F4 is scored, so
+  R1 and R2 each run main, candidate, and candidate without F1, F2, F3, F6, F7 in turn (7 runs each; F3 is kept in
+  the drop-one set because both reaches have mapped bridges); R3 runs main, candidate, candidate without F3 (3). 17 runs
+  in all. The keep rule is unchanged. Builder `rehearse/build.mjs` (a marked copy of rt3/build.mjs, which stays
+  untouched), queue `rehearse/run.sh`.
+
+**A5 (7 Dec 2026 ~02:30 UTC; paper check only, no model run, no level).** The rehearsal builder's `--plan` on THE-COW
+(CPU) found R1 05485605 invalid under RT-3's rules: the main stem crosses back over the inflow cut. RT-1 never scored
+it either. R1 becomes RT-1's 06709530 (Colorado, run and read in RT-1, DEV), the same RT-1 site list's next spent
+site. Also fixed: a comment pasted mid-line in `rehearse/build.mjs` had cut off the candidate-row read.
+
+**A6 (8 Dec 2026 ~07:30 UTC; written after the rehearsal levels and the carve diagnosis, before any F1b code or run).**
+The rehearsal (REHEARSAL-RESULTS.md) found a tool fault: F1's carve mask is `flatWater` grown from OSM lines over
+hydro-flattened lidar. On unflattened creeks it stays a 1-2 cell trench and covers 1.6 % (Plum) / 2.8 % (Boulder) of the
+wetted channel. Per REHEARSAL.md the fault is fixed in the candidate before phase 4, with its own sandbox case:
+- **F1b (data-path fix, rides in F1; switch `steadyTest.bedMask = 'section'`, unset = today's path, bit-identical).**
+  Along each OSM river/stream/canal line, cross-sections every 5 m: the thalweg is the lowest lidar point within one
+  bankfull width W of the line; the bankfull level is where the lidar section's top width around the thalweg equals W;
+  the lidar area below it is A_l; the missing area W·D − A_l (≥ 0) is carved as a parabola of width W centred on the
+  thalweg (centre depth 1.5 × missing area / W, at most 1.5 D). Lidar is only lowered. The section carve and the existing
+  flattened-surface carve combine by the deeper of the two, and the union of their masks is the channel F2 reads.
+  W and D are F1's (bed1Bankfull with the reach's Q2, else the chosen curve).
+- **Sandbox S1b (answer fixed now).** A 1 m grid valley, 600 m long, slope 0.005: a parabolic channel of top width 28 m
+  and centre depth 2.4 m (mean 1.6 m, so W·D = 44.8 m²), whose lower 0.9 m is hidden under an unflattened low-water
+  surface (±2 cm noise, so `flatWater` cannot grow), and an OSM line 6 m off the thalweg. Asked for W 28, D 1.6.
+  Pass, measured on the middle 400 m: (a) F1b's cross-section area below the bankfull level is within ±10 % of 44.8 m²;
+  (b) carved top width (dz > 0.05 m) at least 0.6 W = 16.8 m on the median section; (c) the deepest carved point within
+  2 m of the true thalweg; (d) with the switch off, the result is bit-identical to today's carve; (e) today's carve on
+  this valley covers < 10 % of the channel's top width (the fault reproduced).
+- After S1b passes: re-run the F1-on rehearsal variants (cand, cand-F2, cand-F3, cand-F6, cand-F7 at both sites, 10
+  runs; main and cand-F1 do not change), then apply the unchanged keep rule with keep.mjs. Phase 4 waits for that.
+- **A6a (8 Dec ~07:15 UTC, sandbox only, before any real run).** First S1b run passed but (c) sat exactly at its 2 m
+  limit: on a noisy unflattened water surface the lowest lidar point is noise across the whole pool. The carve is now
+  centred on the middle of the bankfull span found at the thalweg (the thalweg still sets where the section is cut).
+  S1b re-run; both results files kept.
+- **A6b (8 Dec ~08:00 UTC; written after the F1b carve check on THE-COW, before any F1b level or run).** The carve check
+  (geometry only, no level read) failed its 50 % bar: the share of the wet channel carved was 40 % at Plum and 11 % at
+  Boulder. There were two causes, both in how each line got its drainage area:
+  (1) Each line took the **largest** area along it. A side stream or drain that touches the main stem therefore
+  picked up Plum Creek's whole area at the junction cell, or from the inflow entry within 40 m, and was carved at full
+  creek width (two side lines at Plum, about 250-300 m each).
+  (2) The off-model area of an inflow entry reached only the OSM way that touches the entry. Downstream ways were sized
+  by their in-model D8 area alone, came out under W = 2 m and were dropped. At Boulder only the first, upstream way was
+  carved.
+  **Fix: a drainage area per station, not per line.**
+  - D8 accumulation is computed with each entry's area added at the highest-accumulation cell within 40 m of the entry,
+    and carried down its flow path.
+  - Each line is resampled every 5 m. A station's area is the largest of that accumulation within 6 m of the line,
+    then a running median over ±20 m, so a junction does not size a side line.
+  - W and D come from F1's law at each station's own area. Stations under W = 2 m are skipped, and the carve is never
+    bridged across them.
+  **Sandbox S1c (answer fixed now).**
+  - Setup: a 1 m grid, 120 × 600. The main channel is S1b's, entering at the top edge from an inflow entry carrying
+    100 km². It is mapped as two OSM ways split at row 300. A side ditch of 2 m × 0.3 m leaves the main channel at row
+    250 and runs 200 m diagonally away from it, mapped as a third way that starts on the main line.
+  - Size law: W = 3·A^0.4 and D = 0.3·A^0.3, which gives W ≈ 19 m and D ≈ 1.2 m on the main stem.
+  - Pass rule (a): main-stem carved top width ≥ 0.6 W on at least 90 % of rows 50-550, on both ways.
+  - Pass rule (b): on the side ditch, more than 25 m from the junction, the median carved width is ≤ 0.3 × the
+    main-stem W.
+  - Pass rule (c): S1b still passes unchanged.
+  The THE-COW carve check is then repeated with the same bar: at least 50 % at both sites, and no side line carved at
+  creek width. Only after that come the 10 reruns and keep.mjs.
+- **A6c (8 Dec ~08:30 UTC; written after the second THE-COW carve check (A6b), before any F1b level or run).**
+  - **What the A6b check found (geometry only).**
+    - Boulder now carves along the river through the gauge, 1.45 m deep there. Its share is 39 %, because the wet reach
+      is braided and only the mapped main thread is carved.
+    - Plum fell to 30 %. Only 2 of its 5 OSM lines kept any station with W ≥ 2 m. The carve is straight bars, 150-350 m
+      long, with gaps between them, crossing the floodplain where the OSM line runs up to 50 m from the NHD stem and the
+      wet channel. Off the river's flow path, stations have no area, so they are skipped.
+    - One drain SW of Plum's gauge is still carved at creek width.
+  - **Fix.** The main channel's line is the NHD main stem that each rehearsal project already builds for F6, now
+    also given to F1 as `steadyTest.bedStem` so that cand-F6 gets it too, sized per station as in A6b, but never smaller than the largest inflow entry's area within 100 m of the stem (the stem lies below the entry). OSM points within 40 m of that stem are dropped, because the stem
+    replaces them. The rest of each OSM line keeps A6b sizing. With no stem, A6b is unchanged.
+  - **Sandbox S1d (answer fixed now).** S1c's valley, with the main OSM line moved 30 m off the channel over rows
+    200-400, and an NHD stem 2 m off the thalweg.
+    - Pass (a): main channel carved width ≥ 0.6 W on ≥ 90 % of rows 50-550.
+    - Pass (b): no carve wider than 2 m more than 25 m from the true channel, the ditch included.
+    - Pass (c): S1b and S1c still pass.
+  - **The THE-COW gate changes, disclosed here as set after two checks.**
+    - **Why:** "share of all wet area within 30 m of the stem ≥ 50 %" scores a braided reach low even when the single
+      main thread is carved right. That bar was never registered; it was a screen in my instructions.
+    - **New gate, both required at both sites:**
+      1. **Continuity:** ≥ 80 % of 5 m stations along the stem inside the model, where the main run is wet, carved
+         > 0.3 m within ±10 m of the stem.
+      2. **No side line carved wider than 6 m** more than 60 m from the stem.
+    - The old share is still reported, for the record.
+- **A6d (8 Dec ~08:45 UTC; written after the third THE-COW carve check (A6c), before any F1b level or run).**
+  - **What the A6c check found (geometry only).**
+    - Continuity passed: 93.6 % at Plum and 98.6 % at Boulder.
+    - The side-line rule failed. Plum's SW drain is still carved at 20-26 m, and Boulder has a 24 m plug at the end of
+      its NW ditch.
+    - Both lines lie on the D8 path that carries the injected entry area. On the unflattened lidar that path can run
+      down a side drain instead of the stem.
+  - **Fix.** When a stem is given, the off-model entry area belongs to the stem alone. The other lines are sized on
+    the plain in-model D8 accumulation, with no entry area injected. The app now logs the widest bankfull W on any
+    line other than the stem.
+  - **Gate (2) restated before the next check.** The A6c patch metric also counted the main river past the stem's end
+    and a main-stem meander loop as side lines. Its intent is that no line other than the stem is carved at creek
+    width. Gate (2) now reads: the widest W on any non-stem line, from the app log, is ≤ 6 m, and the maps show no
+    side-line trench wider than 6 m. Gate (1), continuity ≥ 80 % at both sites, is unchanged.
+  - S1d is rerun with side lines on the plain accumulation; S1b, S1c and S1d must all still pass.

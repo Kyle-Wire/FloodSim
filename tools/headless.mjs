@@ -64,7 +64,9 @@ export async function openBrowser({ exe = findBrowser(), headed = false, flags =
   const profile = mkdtempSync(join(tmpdir(), 'floodsim-batch-'));
   const args = [...(headed ? [] : ['--headless=new']), `--user-data-dir=${profile}`, '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check',
     '--disable-extensions', '--disable-background-networking', '--disable-sync', '--disable-component-update', '--disable-renderer-backgrounding',
-    '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', ...flags, 'about:blank'];
+    '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows',
+    // Windows native occlusion still slowed a covered headed Edge to ~0 % GPU (c1 rehearsal, 8 Dec 2026)
+    ...(process.platform === 'win32' ? ['--disable-features=CalculateNativeWinOcclusion'] : []), ...flags, 'about:blank'];
   const browser = spawn(exe, args, { stdio: ['ignore', 'pipe', 'pipe'] });
   let stderr = '', crashed = null, ws = null, nextId = 1, closing = false;
   browser.stdout.on('data', () => {}); browser.stderr.on('data', (d) => { if (stderr.length < 1e5) stderr += d; });

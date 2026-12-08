@@ -75,6 +75,12 @@ check('normal quantiles', Math.abs(normInv(0.99) - 2.326348) < 1e-5 && Math.abs(
   check('entry edge, whole side: every edge cell on that side closed, the same inflow cells', w.closed.length === nx && w.cells.length === e.cells.length);
   check('an overbank flow leaks past a closed channel span; a closed entry side holds it', span > 0.01 && whole < 1e-3, `${(100 * span).toFixed(1)}% → ${(100 * whole).toFixed(2)}%`);
 }
+{ // cycle 1 F7 (A4): conveyance shares h^(5/3)/n over the entry cells; equal shares while dry
+  const L = new InflowLinks([{ cells: [0, 1, 2], flow: () => 12, entryN: [0.035, 0.035, 0.07] }]);
+  const q = L.step(new Float32Array(3), Float32Array.from([2, 1, 0]), 2, 0).slice(), w0 = 2 ** (5 / 3) / 0.035, w1 = 1 / 0.035;
+  const dry = L.step(new Float32Array(3), new Float32Array(3), 2, 2);
+  check('F7: entry flow shared by conveyance, nothing to a dry cell, equal while all dry', Math.abs(q[0] + 12 * w0 / (w0 + w1)) < 1e-4 && Math.abs(q[1] + 12 * w1 / (w0 + w1)) < 1e-4 && q[2] === 0 && dry.every(v => v === -4), Array.from(q).join(','));
+}
 if (process.argv.includes('--live')) {
   const fetcher = (url) => fetch('http://localhost:8770/api/fetch', { method: 'POST', headers: { 'x-floodsim': '1' }, body: JSON.stringify({ url }) });
   const { annualPeaks } = await import('../src/inflow.js');

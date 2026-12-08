@@ -75,10 +75,11 @@ export function flatWater(z, nx, ny, seeds, { tol = 0.02, flat = 0.003, maxCells
   return m;
 }
 /** D8 flow accumulation (cells draining through each cell, itself included) on the depression-filled DEM. */
-export function accumulation(z, nx, ny) {
+export function accumulation(z, nx, ny, { inject = [] } = {}) {
   const zf = priorityFlood(Float64Array.from(z), nx, ny), dir = flowDirections(zf, nx, ny), N = nx * ny;
   const D8 = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]]; // the order flowDirections indexes
   const order = Uint32Array.from({ length: N }, (_, k) => k).sort((a, b) => zf[b] - zf[a]), acc = new Float64Array(N).fill(1);
+  for (const { k, cells } of inject) if (k >= 0 && k < N) acc[k] += cells; // cycle 1 F1b (A6b): off-model area entering at k
   for (const k of order) { const d = dir[k]; if (d < 0) continue; const i = k % nx + D8[d][0], j = ((k / nx) | 0) + D8[d][1]; acc[j * nx + i] += acc[k]; }
   return acc;
 }
@@ -147,4 +148,106 @@ export function carveChannels(z, nx, ny, dx, water, { areaAt = () => 0, entries 
     dz[k] = d; c.volume += d * dx * dx; total += d * dx * dx;
   }
   return { dz, comps: comps.filter(c => !c.skipped).map(({ cells, ...rest }) => ({ ...rest, cells: cells.length })), volume: total };
+}
+
+/**
+ * Cycle 1 F1b (CANDIDATE.md A6): the channel below unflattened lidar, section by section along mapped river lines.
+ * flatWater only finds hydro-flattened water; on a creek the lidar is not flattened and that mask stays a 1-2 cell
+ * trench along the mapped line. Here, every `step` m along each line: the thalweg is the lowest lidar point within one
+ * bankfull width W of the line; the bankfull level is where the lidar section's top width around the thalweg equals W;
+ * the lidar area below it is A_l; the missing area W·D − A_l (≥ 0) is carved as a parabola of width W centred on the
+ * middle of that bankfull span (A6a), centre depth 1.5·missing/W, at most 1.5 D. Ground is only lowered.
+ * lines: [{ pts: [[x, y], …] in cells, W, D }] → { dz: Float32Array, mask: Uint8Array, lines: [{ W, D, sections, meanDc }] }
+ */
+/**
+ * Cycle 1 F1b (A6b): drainage area per station along a mapped line. pts in cells; acc: D8 accumulation (cells) with
+ * off-model entries injected. The line is resampled every `step` m (inside the grid only); a station's area is the
+ * largest accumulation within r m of it, then a running median over ±win m so a junction does not size a side line.
+ * → { pts: [[x, y], …], area: [km², …] }
+ */
+export function stationAreas(acc, nx, ny, dx, pts, { step = 5, r = 6, win = 20 } = {}) {
+  const dense = [];
+  for (let s = 0; s + 1 < pts.length; s++) {
+    const [ax, ay] = pts[s], [bx, by] = pts[s + 1], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) * dx / step));
+    for (let t = 0; t < n; t++) dense.push([ax + (bx - ax) * t / n, ay + (by - ay) * t / n]);
+  }
+  if (pts.length) dense.push(pts[pts.length - 1]);
+  const keep = dense.filter(([x, y]) => x >= 0 && y >= 0 && x <= nx - 1 && y <= ny - 1), rc = Math.ceil(r / dx), cellKm2 = dx * dx / 1e6;
+  const raw = keep.map(([x, y]) => {
+    let a = 0; const i0 = Math.round(x), j0 = Math.round(y);
+    for (let j = Math.max(0, j0 - rc); j <= Math.min(ny - 1, j0 + rc); j++) for (let i = Math.max(0, i0 - rc); i <= Math.min(nx - 1, i0 + rc); i++)
+      if ((i - x) ** 2 + (j - y) ** 2 <= rc * rc) a = Math.max(a, acc[j * nx + i]);
+    return a * cellKm2;
+  });
+  const h = Math.round(win / step), area = raw.map((_, k) => { const w = raw.slice(Math.max(0, k - h), k + h + 1).sort((p, q) => p - q); return w[w.length >> 1]; });
+  return { pts: keep, area };
+}
+/**
+ * Cycle 1 F1b (A6c): the parts of a resampled line ({ pts, area } from stationAreas) farther than d cells from a
+ * reference polyline (the NHD main stem, in cells); → [{ pts, area }] runs of at least two points.
+ */
+export function partsAwayFrom(sa, ref, d) {
+  const near = ([x, y]) => { for (let s = 0; s + 1 < ref.length; s++) { const [ax, ay] = ref[s], [bx, by] = ref[s + 1], vx = bx - ax, vy = by - ay, l2 = vx * vx + vy * vy;
+    const t = l2 > 0 ? Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / l2)) : 0; if (Math.hypot(x - ax - t * vx, y - ay - t * vy) <= d) return true; } return false; };
+  const out = []; let cur = null;
+  sa.pts.forEach((p, k) => { if (near(p)) { cur = null; return; } if (!cur) out.push(cur = { pts: [], area: [] }); cur.pts.push(p); cur.area.push(sa.area[k]); });
+  return out.filter(r => r.pts.length > 1);
+}
+/**
+ * Lines may carry per-point sizes (Wp, Dp aligned to pts, cycle 1 A6b) in place of W, D; stations where W < minW are
+ * skipped and the carve is not bridged across them.
+ */
+export function sectionCarve(z, nx, ny, dx, lines, { step = 5, minW = 0 } = {}) {
+  const N = nx * ny, dz = new Float32Array(N), mask = new Uint8Array(N);
+  const at = (x, y) => { const i = Math.round(x), j = Math.round(y); return i >= 0 && j >= 0 && i < nx && j < ny ? z[j * nx + i] : NaN; };
+  const out = [];
+  for (const ln of lines) {
+    const pts = ln.pts, per = Array.isArray(ln.Wp); if (pts.length < 2 || (!per && !(ln.W > 0 && ln.D > 0))) continue;
+    // stations every `step` m along the line, with unit tangents (and, per point, the size interpolated along)
+    const st = []; let carry = 0;
+    for (let s = 0; s + 1 < pts.length; s++) {
+      const [ax, ay] = pts[s], [bx, by] = pts[s + 1], L = Math.hypot(bx - ax, by - ay) * dx; if (!(L > 0)) continue;
+      const tx = (bx - ax) * dx / L, ty = (by - ay) * dx / L;
+      for (let d = carry; d <= L; d += step) {
+        const f = d / L, W = per ? ln.Wp[s] + (ln.Wp[s + 1] - ln.Wp[s]) * f : ln.W, D = per ? ln.Dp[s] + (ln.Dp[s + 1] - ln.Dp[s]) * f : ln.D;
+        st.push({ x: ax + (bx - ax) * f, y: ay + (by - ay) * f, tx, ty, W, D, n: st.length });
+      }
+      carry = (carry - L) % step; if (carry < 0) carry += step;
+    }
+    const du = 0.5, secs = [];
+    for (const p of st) {
+      const { W, D } = p; if (!(W > 0 && D > 0) || W < minW) continue;
+      const nxv = -p.ty, nyv = p.tx, prof = (cx, cy, r) => { const u = [], v = []; for (let q = -r; q <= r + 1e-9; q += du) { const x = cx + nxv * q / dx, y = cy + nyv * q / dx; u.push(q); v.push(at(x, y)); } return { u, v }; };
+      // thalweg: lowest lidar within W of the line
+      const a = prof(p.x, p.y, W); let kmin = -1;
+      for (let k = 0; k < a.v.length; k++) if (Number.isFinite(a.v[k]) && (kmin < 0 || a.v[k] < a.v[kmin])) kmin = k;
+      if (kmin < 0) continue;
+      const cx = p.x + nxv * a.u[kmin] / dx, cy = p.y + nyv * a.u[kmin] / dx, zt = a.v[kmin];
+      const b = prof(cx, cy, W), c0 = Math.round(W / du);
+      // top width at level L: the contiguous run around the centre where lidar is below L
+      const span = (L) => { let l = c0, r = c0; while (l > 0 && Number.isFinite(b.v[l - 1]) && b.v[l - 1] < L) l--; while (r < b.v.length - 1 && Number.isFinite(b.v[r + 1]) && b.v[r + 1] < L) r++; return [l, r]; };
+      let lo = zt, hi = zt + 10;
+      for (let it = 0; it < 40; it++) { const mid = (lo + hi) / 2, [l, r] = span(mid); if ((r - l + 1) * du >= W) hi = mid; else lo = mid; }
+      const Lbf = hi, [l, r] = span(Lbf); let Al = 0; for (let k = l; k <= r; k++) Al += Math.max(0, Lbf - b.v[k]) * du;
+      const miss = Math.max(0, W * D - Al), dc = Math.min(1.5 * D, 1.5 * miss / W);
+      // centre the carve on the middle of the bankfull span: on an unflattened water surface the lowest point is noise
+      const um = (b.u[l] + b.u[r]) / 2, mx = cx + nxv * um / dx, my = cy + nyv * um / dx;
+      secs.push({ x: mx, y: my, dc, Al, Lbf, W, n: p.n });
+    }
+    // smooth the thalweg centres (3-point) so the carved channel does not zigzag cell to cell
+    const cs = secs.map((s, k) => { const p = secs[Math.max(0, k - 1)], q = secs[Math.min(secs.length - 1, k + 1)]; return { x: (p.x + s.x + q.x) / 3, y: (p.y + s.y + q.y) / 3, dc: s.dc, W: s.W, n: s.n }; });
+    for (let k = 0; k + 1 < cs.length; k++) {
+      const A = cs[k], B = cs[k + 1]; if (B.n !== A.n + 1) continue; // a skipped station: no bridge
+      const half = Math.max(A.W, B.W) / 2, hc = half / dx, vx = B.x - A.x, vy = B.y - A.y, l2 = vx * vx + vy * vy;
+      const i0 = Math.max(0, Math.floor(Math.min(A.x, B.x) - hc - 1)), i1 = Math.min(nx - 1, Math.ceil(Math.max(A.x, B.x) + hc + 1));
+      const j0 = Math.max(0, Math.floor(Math.min(A.y, B.y) - hc - 1)), j1 = Math.min(ny - 1, Math.ceil(Math.max(A.y, B.y) + hc + 1));
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const t = l2 > 0 ? Math.max(0, Math.min(1, ((i - A.x) * vx + (j - A.y) * vy) / l2)) : 0, e = Math.hypot(i - (A.x + t * vx), j - (A.y + t * vy)) * dx;
+        if (e >= half) continue; const dcv = A.dc + t * (B.dc - A.dc), d = dcv * (1 - (e / half) ** 2), kk = j * nx + i;
+        if (d > dz[kk]) dz[kk] = d; mask[kk] = 1;
+      }
+    }
+    out.push({ W: per ? Math.max(0, ...secs.map(q => q.W)) : ln.W, D: per ? null : ln.D, sections: secs.length, meanDc: secs.length ? secs.reduce((s, q) => s + q.dc, 0) / secs.length : 0 });
+  }
+  return { dz, mask, lines: out };
 }
