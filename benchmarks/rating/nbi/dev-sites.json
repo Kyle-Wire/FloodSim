@@ -1,0 +1,1025 @@
+{
+ "source": "rt3/intermediate.json (branch claude/project-thread-hegmj6, FloodSim PR 44) + rating structures lists (OSM, NID; s = m along the NHD main stem, + downstream)",
+ "sites": [
+  {
+   "id": "010965852",
+   "state": "New Hampshire",
+   "name": "BEAVER BROOK AT NORTH PELHAM, NH",
+   "comid": 6744642,
+   "error": 1.228,
+   "osm": [
+    {
+     "kind": "bridge",
+     "name": "Mammoth Road",
+     "what": "secondary",
+     "s": -101
+    },
+    {
+     "kind": "bridge",
+     "name": "Castle Hill Road",
+     "what": "residential",
+     "s": 1134
+    },
+    {
+     "kind": "bridge",
+     "name": "Tallant Road",
+     "what": "tertiary",
+     "s": 1614
+    }
+   ]
+  },
+  {
+   "id": "01115276",
+   "state": "Rhode Island",
+   "name": "WESTCONNAUG STREAM AT PLAINFIELD PIKE, RI",
+   "comid": 6128797,
+   "error": 3.721,
+   "osm": [
+    {
+     "kind": "NID dam",
+     "name": "Jordan Pond (RI04298, Westconnaug Brook, 22 ft, Water Supply, 11 m off)",
+     "what": "",
+     "s": -1234
+    },
+    {
+     "kind": "dam",
+     "name": "Jordan Pond Dam",
+     "what": "",
+     "s": -1229
+    }
+   ]
+  },
+  {
+   "id": "01452000",
+   "state": "Pennsylvania",
+   "name": "Jordan Creek at Allentown, PA",
+   "comid": 4188007,
+   "error": 0.182,
+   "osm": [
+    {
+     "kind": "bridge",
+     "name": "Jordan Creek Greenway",
+     "what": "cycleway",
+     "s": -3084
+    },
+    {
+     "kind": "bridge",
+     "name": "Bridge to Nowhere (BTN)",
+     "what": "path",
+     "s": -2089
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -1277
+    },
+    {
+     "kind": "bridge",
+     "name": "Mickley Road",
+     "what": "tertiary",
+     "s": -1271
+    },
+    {
+     "kind": "bridge",
+     "name": "Jordan Creek Greenway",
+     "what": "cycleway",
+     "s": -1268
+    },
+    {
+     "kind": "bridge",
+     "name": "Jordan Creek Greenway",
+     "what": "cycleway",
+     "s": -968
+    },
+    {
+     "kind": "bridge",
+     "name": "Lehigh Valley Thruway",
+     "what": "motorway",
+     "s": -470
+    },
+    {
+     "kind": "bridge",
+     "name": "Lehigh Valley Thruway",
+     "what": "motorway",
+     "s": -460
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 103
+    },
+    {
+     "kind": "bridge",
+     "name": "MacArthur Road",
+     "what": "primary",
+     "s": 108
+    },
+    {
+     "kind": "bridge",
+     "name": "MacArthur Road",
+     "what": "primary",
+     "s": 119
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 124
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 2122
+    },
+    {
+     "kind": "bridge",
+     "name": "Sumner Avenue",
+     "what": "tertiary",
+     "s": 2126
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 3052
+    },
+    {
+     "kind": "bridge",
+     "name": "Gordon Street",
+     "what": "tertiary",
+     "s": 3060
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 3067
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 3597
+    },
+    {
+     "kind": "bridge",
+     "name": "Linden Street",
+     "what": "secondary",
+     "s": 3598
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 3610
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 3762
+    },
+    {
+     "kind": "bridge",
+     "name": "Hamilton Street",
+     "what": "primary",
+     "s": 3772
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 3783
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 4084
+    },
+    {
+     "kind": "bridge",
+     "name": "Union Street",
+     "what": "secondary",
+     "s": 4090
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "abandoned",
+     "s": 4184
+    }
+   ]
+  },
+  {
+   "id": "01672500",
+   "state": "Virginia",
+   "name": "SOUTH ANNA RIVER NEAR ASHLAND, VA",
+   "comid": 8507536,
+   "error": 2.134,
+   "osm": [
+    {
+     "kind": "bridge",
+     "name": "West Patrick Henry Road",
+     "what": "primary",
+     "s": -53
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": 2129
+    },
+    {
+     "kind": "bridge",
+     "name": "Horseshoe Bridge Road",
+     "what": "tertiary",
+     "s": 3169
+    }
+   ]
+  },
+  {
+   "id": "0242354750",
+   "state": "Alabama",
+   "name": "CAHABA VALLEY CREEK AT CROSS CR RD AT PELHAM, AL.",
+   "comid": 21655846,
+   "error": 0.514,
+   "osm": [
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -3803
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -3449
+    },
+    {
+     "kind": "bridge",
+     "name": "Pelham Parkway",
+     "what": "primary",
+     "s": -2846
+    },
+    {
+     "kind": "bridge",
+     "name": "Pelham Parkway",
+     "what": "primary",
+     "s": -2830
+    },
+    {
+     "kind": "bridge",
+     "name": "Chandalar Drive",
+     "what": "residential",
+     "s": -534
+    },
+    {
+     "kind": "bridge",
+     "name": "Crosscreek Trail",
+     "what": "tertiary",
+     "s": 38
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 43
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 2055
+    },
+    {
+     "kind": "bridge",
+     "name": "Bearden Road",
+     "what": "tertiary",
+     "s": 2061
+    },
+    {
+     "kind": "bridge",
+     "name": "Industrial Park Drive",
+     "what": "residential",
+     "s": 4166
+    },
+    {
+     "kind": "bridge",
+     "name": "CSX Lineville Subdivision",
+     "what": "rail",
+     "s": 4194
+    }
+   ]
+  },
+  {
+   "id": "03202750",
+   "state": "West Virginia",
+   "name": "CLEAR FORK AT CLEAR FORK, WV",
+   "comid": 6934710,
+   "error": 1.218,
+   "osm": [
+    {
+     "kind": "bridge",
+     "name": "Charley Hatfield Road",
+     "what": "tertiary",
+     "s": -129
+    },
+    {
+     "kind": "bridge",
+     "name": "Charley Hatfield Road",
+     "what": "unclassified",
+     "s": 2043
+    },
+    {
+     "kind": "bridge",
+     "name": "Charley Hatfield Road",
+     "what": "unclassified",
+     "s": 2887
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "unclassified",
+     "s": 5381
+    }
+   ]
+  },
+  {
+   "id": "03307000",
+   "state": "Kentucky",
+   "name": "RUSSELL CREEK NEAR COLUMBIA, KY",
+   "comid": 4002008,
+   "error": 2.065,
+   "osm": [
+    {
+     "kind": "bridge",
+     "name": "Milltown Road",
+     "what": "tertiary",
+     "s": -16
+    }
+   ]
+  },
+  {
+   "id": "03431060",
+   "state": "Tennessee",
+   "name": "MILL CREEK AT THOMPSON LANE, NEAR WOODBINE, TN",
+   "comid": 18408240,
+   "error": 0.824,
+   "osm": [
+    {
+     "kind": "bridge",
+     "name": "Currey Road",
+     "what": "tertiary",
+     "s": -961
+    },
+    {
+     "kind": "bridge",
+     "name": "Briley Parkway",
+     "what": "trunk",
+     "s": -957
+    },
+    {
+     "kind": "bridge",
+     "name": "Briley Parkway",
+     "what": "trunk",
+     "s": -941
+    },
+    {
+     "kind": "bridge",
+     "name": "East Thompson Lane",
+     "what": "tertiary",
+     "s": 200
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 694
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 2587
+    },
+    {
+     "kind": "bridge",
+     "name": "Murfreesboro Pike",
+     "what": "primary",
+     "s": 2594
+    },
+    {
+     "kind": "bridge",
+     "name": "Murfreesboro Pike",
+     "what": "primary",
+     "s": 2607
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": 2615
+    }
+   ]
+  },
+  {
+   "id": "03565500",
+   "state": "Tennessee",
+   "name": "OOSTANAULA CREEK NEAR SANFORD, TN",
+   "comid": 19677799,
+   "error": 0.532,
+   "osm": [
+    {
+     "kind": "bridge",
+     "name": "County Road 730",
+     "what": "residential",
+     "s": -45
+    },
+    {
+     "kind": "bridge",
+     "name": "County Road 732",
+     "what": "residential",
+     "s": 1763
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "service",
+     "s": 3284
+    },
+    {
+     "kind": "bridge",
+     "name": "Bowater Road",
+     "what": "secondary",
+     "s": 3443
+    }
+   ]
+  },
+  {
+   "id": "04276842",
+   "state": "New York",
+   "name": "PUTNAM CREEK EAST OF CROWN POINT CENTER NY",
+   "comid": 10312264,
+   "error": 1.572,
+   "osm": [
+    {
+     "kind": "bridge",
+     "name": "Fish Hatchery Road",
+     "what": "residential",
+     "s": 91
+    },
+    {
+     "kind": "bridge",
+     "name": "Creek Road",
+     "what": "tertiary",
+     "s": 1126
+    },
+    {
+     "kind": "bridge",
+     "name": "State Highway 9N",
+     "what": "primary",
+     "s": 3696
+    },
+    {
+     "kind": "bridge",
+     "name": "CPKC Canadian Subdivision",
+     "what": "rail",
+     "s": 5811
+    }
+   ]
+  },
+  {
+   "id": "05063398",
+   "state": "Minnesota",
+   "name": "S. BR. WILD RICE RIVER AT CO. RD. 27 NR FELTON, MN",
+   "comid": 7027349,
+   "error": 0.637,
+   "osm": [
+    {
+     "kind": "bridge",
+     "name": "200th Street North",
+     "what": "tertiary",
+     "s": 22
+    },
+    {
+     "kind": "bridge",
+     "name": "190th Street North",
+     "what": "tertiary",
+     "s": 3755
+    }
+   ]
+  },
+  {
+   "id": "05382325",
+   "state": "Wisconsin",
+   "name": "LA CROSSE RIVER AT SPARTA, WI",
+   "comid": 2454098,
+   "error": 0.24,
+   "osm": [
+    {
+     "kind": "bridge",
+     "name": "East Wisconsin Street",
+     "what": "primary",
+     "s": -455
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": -266
+    },
+    {
+     "kind": "bridge",
+     "name": "South Water Street",
+     "what": "tertiary",
+     "s": -243
+    },
+    {
+     "kind": "bridge",
+     "name": "South Court Street",
+     "what": "residential",
+     "s": 70
+    },
+    {
+     "kind": "bridge",
+     "name": "South Black River Street",
+     "what": "primary",
+     "s": 1383
+    },
+    {
+     "kind": "bridge",
+     "name": "Hammer Road",
+     "what": "residential",
+     "s": 6165
+    }
+   ]
+  },
+  {
+   "id": "05454000",
+   "state": "Iowa",
+   "name": "Rapid Creek near Iowa City, IA",
+   "comid": 11915429,
+   "error": 0.042,
+   "osm": [
+    {
+     "kind": "bridge",
+     "name": "Highway 1 Northeast",
+     "what": "primary",
+     "s": 0
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "service",
+     "s": 837
+    }
+   ]
+  },
+  {
+   "id": "06342260",
+   "state": "North Dakota",
+   "name": "SQUARE BUTTE CREEK BELOW CENTER, ND",
+   "comid": 14519511,
+   "error": 0.54,
+   "osm": []
+  },
+  {
+   "id": "06402430",
+   "state": "South Dakota",
+   "name": "BEAVER CREEK NEAR PRINGLE, SD",
+   "comid": 14396988,
+   "error": -0.366,
+   "osm": [
+    {
+     "kind": "bridge",
+     "name": "State Highway 87",
+     "what": "secondary",
+     "s": -1586
+    },
+    {
+     "kind": "bridge",
+     "name": "Centennial Trail #89",
+     "what": "path",
+     "s": -750
+    },
+    {
+     "kind": "bridge",
+     "name": "Centennial Trail #89",
+     "what": "path",
+     "s": -268
+    },
+    {
+     "kind": "bridge",
+     "name": "Centennial Trail #89",
+     "what": "path",
+     "s": -235
+    },
+    {
+     "kind": "bridge",
+     "name": "Centennial Trail #89",
+     "what": "path",
+     "s": 222
+    },
+    {
+     "kind": "bridge",
+     "name": "Centennial Trail #89",
+     "what": "path",
+     "s": 437
+    },
+    {
+     "kind": "bridge",
+     "name": "Centennial Trail #89",
+     "what": "path",
+     "s": 981
+    },
+    {
+     "kind": "bridge",
+     "name": "Centennial Trail #89",
+     "what": "path",
+     "s": 1286
+    },
+    {
+     "kind": "bridge",
+     "name": "Centennial Trail #89",
+     "what": "path",
+     "s": 1580
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": 1974
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": 2114
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": 2318
+    },
+    {
+     "kind": "bridge",
+     "name": "Highland Creek Trail",
+     "what": "path",
+     "s": 2735
+    }
+   ]
+  },
+  {
+   "id": "06836500",
+   "state": "Nebraska",
+   "name": "Driftwood Creek near McCook, Nebr.",
+   "comid": 19095401,
+   "error": 0.31,
+   "osm": [
+    {
+     "kind": "culvert",
+     "name": "Driftwood Creek",
+     "what": "",
+     "s": -4402
+    },
+    {
+     "kind": "culvert",
+     "name": "Driftwood Creek",
+     "what": "",
+     "s": -2291
+    },
+    {
+     "kind": "bridge",
+     "name": "Road 712",
+     "what": "tertiary",
+     "s": -8
+    }
+   ]
+  },
+  {
+   "id": "06923250",
+   "state": "Missouri",
+   "name": "Niangua River at Windyville, MO",
+   "comid": 7404139,
+   "error": 1.043,
+   "osm": [
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "tertiary",
+     "s": -5
+    }
+   ]
+  },
+  {
+   "id": "07326000",
+   "state": "Oklahoma",
+   "name": "Cobb Creek near Fort Cobb, OK",
+   "comid": 682561,
+   "error": 0.851,
+   "osm": []
+  },
+  {
+   "id": "09143000",
+   "state": "Colorado",
+   "name": "SURFACE CREEK NEAR CEDAREDGE, CO",
+   "comid": 3233449,
+   "error": -0.29,
+   "osm": [
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "track",
+     "s": -50
+    }
+   ]
+  },
+  {
+   "id": "09258050",
+   "state": "Wyoming",
+   "name": "Muddy Creek above Olson Draw, near Dad, WY",
+   "comid": 18272094,
+   "error": 0.543,
+   "osm": []
+  },
+  {
+   "id": "10140700",
+   "state": "Utah",
+   "name": "OGDEN RIVER NR GIBSON AVENUE AT OGDEN, UT",
+   "comid": 10274376,
+   "error": 0.533,
+   "osm": [
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -5034
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -4461
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -4337
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -4321
+    },
+    {
+     "kind": "bridge",
+     "name": "Harrison Boulevard",
+     "what": "primary",
+     "s": -3544
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -2819
+    },
+    {
+     "kind": "bridge",
+     "name": "Monroe Boulevard",
+     "what": "secondary",
+     "s": -2796
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -2780
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -2541
+    },
+    {
+     "kind": "bridge",
+     "name": "Gramercy Avenue",
+     "what": "residential",
+     "s": -2537
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -2532
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -2317
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -2249
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "footway",
+     "s": -2115
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -1409
+    },
+    {
+     "kind": "bridge",
+     "name": "Washington Boulevard",
+     "what": "primary",
+     "s": -1396
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -1380
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -1250
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -1214
+    },
+    {
+     "kind": "bridge",
+     "name": "Grant Avenue",
+     "what": "tertiary",
+     "s": -1139
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -1127
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -959
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -846
+    },
+    {
+     "kind": "bridge",
+     "name": "Lincoln Avenue",
+     "what": "tertiary",
+     "s": -832
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -591
+    },
+    {
+     "kind": "bridge",
+     "name": "Wall Avenue",
+     "what": "secondary",
+     "s": -583
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "footway",
+     "s": -575
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -485
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -276
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": -25
+    },
+    {
+     "kind": "bridge",
+     "name": "Ogden River Parkway",
+     "what": "cycleway",
+     "s": 10
+    },
+    {
+     "kind": "bridge",
+     "name": "20th Street",
+     "what": "secondary",
+     "s": 180
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "cycleway",
+     "s": 181
+    },
+    {
+     "kind": "bridge",
+     "name": "FrontRunner North Line",
+     "what": "rail",
+     "s": 239
+    },
+    {
+     "kind": "bridge",
+     "name": "UP Evanston Subdivision",
+     "what": "rail",
+     "s": 250
+    },
+    {
+     "kind": "bridge",
+     "name": "UP Evanston Subdivision",
+     "what": "rail",
+     "s": 253
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "service",
+     "s": 271
+    }
+   ]
+  },
+  {
+   "id": "10265150",
+   "state": "California",
+   "name": "HOT C A FLUME NR MAMMOTH LAKES CA",
+   "comid": 20273931,
+   "error": -0.359,
+   "osm": [
+    {
+     "kind": "bridge",
+     "name": "Owens River Road",
+     "what": "unclassified",
+     "s": 1238
+    }
+   ]
+  },
+  {
+   "id": "13047600",
+   "state": "Idaho",
+   "name": "FALL RIVER NR ASHTON ID",
+   "comid": 23141919,
+   "error": 1.065,
+   "osm": [
+    {
+     "kind": "bridge",
+     "name": "East 1200 North",
+     "what": "tertiary",
+     "s": -33
+    },
+    {
+     "kind": "bridge",
+     "name": "East 1200 North",
+     "what": "tertiary",
+     "s": 22
+    },
+    {
+     "kind": "bridge",
+     "name": "3800 East",
+     "what": "residential",
+     "s": 3817
+    }
+   ]
+  }
+ ]
+}
