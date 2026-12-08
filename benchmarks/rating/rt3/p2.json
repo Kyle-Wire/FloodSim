@@ -1,5 +1,5 @@
 {
- "made": "2026-12-05T14:17:55.124Z",
+ "made": "2026-12-07T15:44:01.357Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -53,6 +53,1753 @@
     }
    ],
    "checked": "2026-12-05T14:17:55.123Z"
+  },
+  {
+   "id": "06836500",
+   "project": "RT-3 06836500 A dry",
+   "run": "2026-12-05_111133",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Driftwood Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0002,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0015,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0006,
+     "wetCells": 22,
+     "deepCells": 22,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 6,
+      "driftMm": 0
+     }
+    }
+   ],
+   "checked": "2026-12-05T16:17:03.244Z"
+  },
+  {
+   "id": "13047600",
+   "project": "RT-3 13047600 A dry",
+   "run": "2026-12-05_113149",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Fall River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0001,
+     "wetCells": 21,
+     "deepCells": 21,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0002,
+     "wetCells": 21,
+     "deepCells": 21,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9999,
+     "wetCells": 21,
+     "deepCells": 21,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    }
+   ],
+   "checked": "2026-12-05T16:32:23.618Z"
+  },
+  {
+   "id": "0242354750",
+   "project": "RT-3 0242354750 A dry",
+   "run": "2026-12-05_115114",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Cahaba Valley Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1,
+     "wetCells": 28,
+     "deepCells": 28,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9997,
+     "wetCells": 28,
+     "deepCells": 28,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0004,
+     "wetCells": 28,
+     "deepCells": 28,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    }
+   ],
+   "checked": "2026-12-05T16:51:57.708Z"
+  },
+  {
+   "id": "06402430",
+   "project": "RT-3 06402430 A dry",
+   "run": "2026-12-05_120114",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Beaver Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0001,
+     "wetCells": 23,
+     "deepCells": 23,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0008,
+     "wetCells": 18,
+     "deepCells": 18,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    }
+   ],
+   "checked": "2026-12-05T17:01:36.526Z"
+  },
+  {
+   "id": "09143000",
+   "project": "RT-3 09143000 A dry",
+   "run": "2026-12-05_121128",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Surface Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0001,
+     "wetCells": 20,
+     "deepCells": 20,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9998,
+     "wetCells": 19,
+     "deepCells": 19,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0007,
+     "wetCells": 19,
+     "deepCells": 19,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    }
+   ],
+   "checked": "2026-12-05T17:12:06.663Z"
+  },
+  {
+   "id": "03307000",
+   "project": "RT-3 03307000 A dry",
+   "run": "2026-12-05_131247",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Russell Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9844,
+     "wetCells": 30,
+     "deepCells": 30,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9964,
+     "wetCells": 30,
+     "deepCells": 30,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9961,
+     "wetCells": 30,
+     "deepCells": 30,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    }
+   ],
+   "checked": "2026-12-05T18:13:24.701Z"
+  },
+  {
+   "id": "05454000",
+   "project": "RT-3 05454000 A dry",
+   "run": "2026-12-05_134005",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Rapid Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1,
+     "wetCells": 27,
+     "deepCells": 27,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0006,
+     "wetCells": 27,
+     "deepCells": 27,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0011,
+     "wetCells": 27,
+     "deepCells": 27,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    }
+   ],
+   "checked": "2026-12-05T18:40:28.269Z"
+  },
+  {
+   "id": "01115276",
+   "project": "RT-3 01115276 A dry",
+   "run": "2026-12-05_235809",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    ""
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9999,
+     "wetCells": 23,
+     "deepCells": 23,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9991,
+     "wetCells": 22,
+     "deepCells": 22,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.001,
+     "wetCells": 21,
+     "deepCells": 21,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-06T04:58:44.450Z"
+  },
+  {
+   "id": "01608000",
+   "project": "RT-3 01608000 A dry",
+   "run": "2026-12-06_002653",
+   "pass": false,
+   "why": "no gauge cell over 10 cm at step 1, 2, 3; not steady at step 1L, 2L, 3L (L level, Q flow, R ordering; Revision 2: 20 min where 10 min has under 5 readings)",
+   "setup": "invalid: no water at the gauge at the top step",
+   "entry": [
+    "South Fork South Branch Potomac River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0002,
+     "wetCells": 0,
+     "deepCells": 0,
+     "steadyLevel": false,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 6
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0009,
+     "wetCells": 0,
+     "deepCells": 0,
+     "steadyLevel": false,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.001,
+     "wetCells": 0,
+     "deepCells": 0,
+     "steadyLevel": false,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-06T05:27:25.227Z"
+  },
+  {
+   "id": "05063398",
+   "project": "RT-3 05063398 A dry",
+   "run": "2026-12-06_004716",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "South Branch Wild Rice River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9238,
+     "wetCells": 28,
+     "deepCells": 28,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9619,
+     "wetCells": 28,
+     "deepCells": 28,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.987,
+     "wetCells": 28,
+     "deepCells": 28,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-06T05:47:55.238Z"
+  },
+  {
+   "id": "03500000",
+   "project": "RT-3 03500000 A dry",
+   "run": "2026-12-06_021231",
+   "pass": false,
+   "why": "gauge section passes 62 % of the top inflow (90 % needed)",
+   "setup": "ok",
+   "entry": [
+    "Little Tennessee River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.6188,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 9,
+      "driftMm": 0
+     }
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.7555,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9156,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    }
+   ],
+   "checked": "2026-12-06T07:13:10.777Z"
+  },
+  {
+   "id": "03202750",
+   "project": "RT-3 03202750 A dry",
+   "run": "2026-12-06_022447",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Clear Fork"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1,
+     "wetCells": 21,
+     "deepCells": 21,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9998,
+     "wetCells": 21,
+     "deepCells": 21,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9996,
+     "wetCells": 21,
+     "deepCells": 21,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    }
+   ],
+   "checked": "2026-12-06T07:25:33.333Z"
+  },
+  {
+   "id": "06342260",
+   "project": "RT-3 06342260 A dry",
+   "run": "2026-12-06_024132",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Square Butte Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9995,
+     "wetCells": 28,
+     "deepCells": 28,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0007,
+     "wetCells": 28,
+     "deepCells": 28,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0007,
+     "wetCells": 27,
+     "deepCells": 27,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    }
+   ],
+   "checked": "2026-12-06T07:42:06.252Z"
+  },
+  {
+   "id": "010965852",
+   "project": "RT-3 010965852 A dry",
+   "run": "2026-12-06_025819",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Beaver Brook"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0003,
+     "wetCells": 8,
+     "deepCells": 8,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0014,
+     "wetCells": 8,
+     "deepCells": 8,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0104,
+     "wetCells": 8,
+     "deepCells": 8,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0.5,
+     "samples": 9
+    }
+   ],
+   "checked": "2026-12-06T07:58:52.453Z"
+  },
+  {
+   "id": "01672500",
+   "project": "RT-3 01672500 A dry",
+   "run": "2026-12-06_034248",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "South Anna River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9997,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9993,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9974,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    }
+   ],
+   "checked": "2026-12-06T08:43:12.749Z"
+  },
+  {
+   "id": "01452000",
+   "project": "RT-3 01452000 A dry",
+   "run": "2026-12-06_035631",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Jordan Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9999,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0002,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    }
+   ],
+   "checked": "2026-12-06T08:56:56.255Z"
+  },
+  {
+   "id": "04276842",
+   "project": "RT-3 04276842 A dry",
+   "run": "2026-12-06_041031",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Putnam Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9887,
+     "wetCells": 27,
+     "deepCells": 27,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9955,
+     "wetCells": 27,
+     "deepCells": 27,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9979,
+     "wetCells": 27,
+     "deepCells": 27,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    }
+   ],
+   "checked": "2026-12-06T09:10:59.628Z"
+  },
+  {
+   "id": "10265150",
+   "project": "RT-3 10265150 A dry",
+   "run": "2026-12-06_094948",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Hot Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0004,
+     "wetCells": 6,
+     "deepCells": 6,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0001,
+     "wetCells": 6,
+     "deepCells": 6,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9999,
+     "wetCells": 6,
+     "deepCells": 6,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    }
+   ],
+   "checked": "2026-12-06T14:50:10.380Z"
+  },
+  {
+   "id": "06923250",
+   "project": "RT-3 06923250 A dry",
+   "run": "2026-12-06_113616",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Niangua River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9877,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9952,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9959,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-06T16:36:56.614Z"
+  },
+  {
+   "id": "03565500",
+   "project": "RT-3 03565500 A dry",
+   "run": "2026-12-06_121818",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Oostanaula Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0003,
+     "wetCells": 21,
+     "deepCells": 21,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9992,
+     "wetCells": 19,
+     "deepCells": 19,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9995,
+     "wetCells": 19,
+     "deepCells": 19,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    }
+   ],
+   "checked": "2026-12-06T17:18:50.214Z"
+  },
+  {
+   "id": "03431060",
+   "project": "RT-3 03431060 A dry",
+   "run": "2026-12-06_124740",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "NLDI main stem"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0002,
+     "wetCells": 189,
+     "deepCells": 189,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1,
+     "wetCells": 189,
+     "deepCells": 189,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0017,
+     "wetCells": 189,
+     "deepCells": 189,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    }
+   ],
+   "checked": "2026-12-06T17:48:18.275Z"
+  },
+  {
+   "id": "13147900",
+   "project": "RT-3 13147900 A dry",
+   "run": "2026-12-06_130041",
+   "pass": false,
+   "why": "gauge section passes 80 % of the top inflow (90 % needed)",
+   "setup": "ok",
+   "entry": [
+    "NLDI main stem"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.7965,
+     "wetCells": 167,
+     "deepCells": 167,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.863,
+     "wetCells": 113,
+     "deepCells": 113,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9335,
+     "wetCells": 104,
+     "deepCells": 104,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    }
+   ],
+   "checked": "2026-12-06T18:01:23.294Z"
+  },
+  {
+   "id": "05382325",
+   "project": "RT-3 05382325 A dry",
+   "run": "2026-12-06_135614",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "La Crosse River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0009,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0019,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 8,
+      "driftMm": 0
+     }
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9984,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 7,
+      "driftMm": 0
+     }
+    }
+   ],
+   "checked": "2026-12-06T18:56:56.719Z"
+  },
+  {
+   "id": "06622700",
+   "project": "RT-3 06622700 A dry",
+   "run": "2026-12-06_140609",
+   "pass": false,
+   "why": "not steady at step 3R (L level, Q flow, R ordering; Revision 2: 20 min where 10 min has under 5 readings)",
+   "setup": "ok",
+   "entry": [
+    "North Brush Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0002,
+     "wetCells": 30,
+     "deepCells": 30,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0.5,
+     "samples": 8
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0003,
+     "wetCells": 30,
+     "deepCells": 30,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0006,
+     "wetCells": 28,
+     "deepCells": 28,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": false,
+     "driftMm": 0,
+     "samples": 9
+    }
+   ],
+   "checked": "2026-12-06T19:06:51.064Z"
+  },
+  {
+   "id": "07326000",
+   "project": "RT-3 07326000 A dry",
+   "run": "2026-12-06_144024",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "NLDI main stem"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0007,
+     "wetCells": 106,
+     "deepCells": 105,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 8,
+      "driftMm": 0
+     }
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0002,
+     "wetCells": 96,
+     "deepCells": 96,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 9,
+      "driftMm": 0
+     }
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9987,
+     "wetCells": 86,
+     "deepCells": 86,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-06T19:41:08.542Z"
+  },
+  {
+   "id": "09258050",
+   "project": "RT-3 09258050 A dry",
+   "run": "2026-12-06_145623",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Muddy Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0003,
+     "wetCells": 29,
+     "deepCells": 29,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9996,
+     "wetCells": 29,
+     "deepCells": 29,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0008,
+     "wetCells": 29,
+     "deepCells": 29,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    }
+   ],
+   "checked": "2026-12-06T19:57:08.195Z"
+  },
+  {
+   "id": "14046890",
+   "project": "RT-3 14046890 A dry",
+   "run": "2026-12-06_152005",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Pine Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0001,
+     "wetCells": 7,
+     "deepCells": 7,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0006,
+     "wetCells": 5,
+     "deepCells": 5,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9998,
+     "wetCells": 2,
+     "deepCells": 2,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-06T20:20:37.762Z"
+  },
+  {
+   "id": "08053500",
+   "project": "RT-3 08053500 A dry",
+   "run": "2026-12-07_064558",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Denton Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9994,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9995,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0002,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-07T11:46:22.300Z"
+  },
+  {
+   "id": "01632900",
+   "project": "RT-3 01632900 A dry",
+   "run": "2026-12-07_072719",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Smith Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9991,
+     "wetCells": 29,
+     "deepCells": 29,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9982,
+     "wetCells": 29,
+     "deepCells": 29,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0005,
+     "wetCells": 29,
+     "deepCells": 29,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-07T12:27:59.084Z"
+  },
+  {
+   "id": "01445500",
+   "project": "RT-3 01445500 A dry",
+   "run": "2026-12-07_074031",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Pequest River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9992,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0005,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0006,
+     "wetCells": 24,
+     "deepCells": 24,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    }
+   ],
+   "checked": "2026-12-07T12:41:11.851Z"
+  },
+  {
+   "id": "08386505",
+   "project": "RT-3 08386505 A dry",
+   "run": "2026-12-07_075134",
+   "pass": false,
+   "why": "not steady at step 1L, 3L (L level, Q flow, R ordering; Revision 2: 20 min where 10 min has under 5 readings)",
+   "setup": "ok",
+   "entry": [
+    "Rio Ruidoso"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0002,
+     "wetCells": 19,
+     "deepCells": 19,
+     "steadyLevel": false,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 2,
+     "samples": 8
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9996,
+     "wetCells": 18,
+     "deepCells": 18,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0004,
+     "wetCells": 18,
+     "deepCells": 18,
+     "steadyLevel": false,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 1.5,
+     "samples": 10
+    }
+   ],
+   "checked": "2026-12-07T12:52:04.891Z"
+  },
+  {
+   "id": "01197500",
+   "project": "RT-3 01197500 A dry",
+   "run": "2026-12-07_083736",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Housatonic River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9693,
+     "wetCells": 26,
+     "deepCells": 26,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9995,
+     "wetCells": 26,
+     "deepCells": 26,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0001,
+     "wetCells": 26,
+     "deepCells": 26,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-07T13:38:17.472Z"
+  },
+  {
+   "id": "08266820",
+   "project": "RT-3 08266820 A dry",
+   "run": "2026-12-07_085114",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Red River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0003,
+     "wetCells": 29,
+     "deepCells": 29,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0004,
+     "wetCells": 29,
+     "deepCells": 29,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0002,
+     "wetCells": 29,
+     "deepCells": 29,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    }
+   ],
+   "checked": "2026-12-07T13:51:35.663Z"
+  },
+  {
+   "id": "01123000",
+   "project": "RT-3 01123000 A dry",
+   "run": "2026-12-07_092111",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Little River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9997,
+     "wetCells": 21,
+     "deepCells": 21,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9993,
+     "wetCells": 21,
+     "deepCells": 21,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0008,
+     "wetCells": 21,
+     "deepCells": 21,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 9
+    }
+   ],
+   "checked": "2026-12-07T14:21:33.831Z"
+  },
+  {
+   "id": "06471800",
+   "project": "RT-3 06471800 A dry",
+   "run": "2026-12-07_102807",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Foot Creek"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0009,
+     "wetCells": 30,
+     "deepCells": 30,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0011,
+     "wetCells": 30,
+     "deepCells": 30,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 7,
+      "driftMm": 0
+     }
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9998,
+     "wetCells": 29,
+     "deepCells": 29,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 3,
+     "rev2": {
+      "window": "20 min",
+      "samples": 6,
+      "driftMm": 0
+     }
+    }
+   ],
+   "checked": "2026-12-07T15:28:31.273Z"
+  },
+  {
+   "id": "042490673",
+   "project": "RT-3 042490673 A dry",
+   "run": "2026-12-07_104332",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "NLDI main stem"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1.0004,
+     "wetCells": 168,
+     "deepCells": 168,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 8,
+      "driftMm": 0
+     }
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.999,
+     "wetCells": 167,
+     "deepCells": 167,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 8,
+      "driftMm": 0
+     }
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0007,
+     "wetCells": 165,
+     "deepCells": 165,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 9,
+      "driftMm": 0
+     }
+    }
+   ],
+   "checked": "2026-12-07T15:44:01.356Z"
   }
  ]
 }

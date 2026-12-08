@@ -99,3 +99,38 @@ non-gating. If it is built and passes its own sandbox in FloodSim (both solvers,
 the same scored sites after P3, with the same steps and scorer. It is reported beside configuration A: per-site change
 in e_i and the change in the round 4 statistics. It cannot change RT-3's verdict. If it does better, gating on it
 needs a new registration on fresh sites.
+
+## Revision 3, outcome (5 Dec 2026, about 16:15 UTC; no level compared)
+
+The bridge face loss (FloodSim PR 41, off by default) did not fully pass its sandbox. It passes with piers clear of
+the water (K 0.05, 0.89×), but with the deck in the water it reaches 0.84× against a 0.85 bar (K 0.42), and the field
+fails at 4 m cells at 45°. Revision 3 required a full pass, so **configuration A+bridge does not run in RT-3**.
+Narrowing it now to the cases that passed would be choosing its scope from its own test results, so I am not doing
+that. The deck case goes back to the sandbox. Any later bridge configuration is a new registration on fresh sites.
+
+## Revision 4: stop now, score what has filed as an intermediate look (7 Dec 2026, about 21:35 UTC; no level compared)
+
+*Seen before writing:* P3 tool fields only. 24 sites filed across batches 1 to 3, 1 of them not scorable (14046890,
+steps 2 and 3 fail ordering). Batch 4 is under way (08053500 stalled once and is on its one rerun). P2 stands at 27
+pass, 5 fail, with 12 P1 passers not yet dry-run. No P3 level has been compared with a measurement, printed or read.
+
+*Kyle's call* (project thread, 7 Dec 2026, 21:27 UTC): "this isn't the final exam so we don't need to use the 37. Just
+score what's currently done and treat that as the intermediate exam. I wanna keep cranking through possible
+solutions." This follows the testing pipeline v1.0 he adopted on 6 Dec (build many fixes, look at held-out data
+rarely), and his choice that the full fresh 30+ site set is kept for the final pre-buyer exam.
+
+*Changed now:*
+1. **P3 stops now.** `rt3.sh` and P2 stop. The site running at the stop is not filed and its levels are not read. The
+   `DONE` flag is written by hand after the stop, so the GPU queue behind RT-3 can start.
+2. **What gets scored:** every site with a filed P3 result in `rt3/results/` at the stop (`<id>.json`, not `.rt1.json`),
+   once, with `../rt2/verdict.mjs` `siteError()` and `pool()` unchanged.
+3. **What the result is called:** an **intermediate look**, not a verdict. Item 7's 38 sites and round 4's minimum of
+   30 are not met, so `pool()` returns "NO VERDICT" by its own rule, and that label stands. The three statistics
+   (median |e|, mean e, share over 0.60 m) are reported against round 4's thresholds, row by row, as they come out.
+   Nothing about the thresholds, the scorer or the site set changes after the read.
+4. **Buckets (pipeline v1.0):** this read is one look at the RT-3 site set. Every site scored here becomes DEV
+   (spent) for flood. Sites in `rt3/sites.json` that never filed a P3 result (unrun P2, P2 passes still queued, the
+   site running at the stop) stay TEST: none of their levels has been compared. P2 dry runs never read a level against
+   a measurement (item 5), so they do not spend a site.
+5. **Not scorable** sites are listed with their reason, as in RT-2. The stop rule (item 8, 6 or more) is reported as it
+   stands at the stop.
