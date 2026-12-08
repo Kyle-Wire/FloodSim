@@ -3813,14 +3813,23 @@ function carveBathymetry(m, mode, sv) {
   }
   const water = flatWater(m.zLidar, nx, ny, seeds);
   m.acc ??= accumulation(m.zLidar, nx, ny);
+  // BED-3 A1 oracle (steadyTest.bankfull { W, D }, a test project only): the gauge's own measured channel sizes the
+  // flattened water nearest the gauge (within 150 m); every other reach is sized as the option says
+  const sd = steady(); let gk = -1;
+  if (sd?.bankfull?.W > 0 && sd.bankfull.D > 0 && sd.gauge) {
+    const [gx, gy] = toUTM(sd.gauge.lon, sd.gauge.lat, fine.zone), gi = (gx - fine.x0) / fine.dx, gj = (fine.y1 - gy) / fine.dx, R = Math.ceil(150 / fine.dx); let bd = Infinity;
+    for (let j = Math.max(0, Math.floor(gj) - R); j <= Math.min(ny - 1, Math.floor(gj) + R); j++) for (let i = Math.max(0, Math.floor(gi) - R); i <= Math.min(nx - 1, Math.floor(gi) + R); i++) { const d = Math.hypot(i + 0.5 - gi, j + 0.5 - gj); if (water[j * nx + i] && d < bd) { bd = d; gk = j * nx + i; } }
+    log(gk >= 0 ? `Measured channel at the gauge: W ${sd.bankfull.W} m, D ${sd.bankfull.D} m (${(bd * fine.dx).toFixed(0)} m from the gauge)` : 'Measured channel at the gauge: no flattened water within 150 m, not used', gk >= 0 ? 'ok' : 'warn');
+  }
+  const byOption = mode === 'BED1' && sd?.q2PerKm2 > 0 ? (c) => bed1Bankfull(c.areaKm2, sd.q2PerKm2 * c.areaKm2)
+    // BED-3: learned from USGS's measured channels; needs Q2 (steadyTest.q2PerKm2), the reach's middle cell and its ground
+    : mode === 'BED3' && sd?.q2PerKm2 > 0 ? (c) => { const k = c.cells[c.cells.length >> 1], [lon, lat] = fromUTM(fine.x0 + (k % nx + 0.5) * fine.dx, fine.y1 - (((k / nx) | 0) + 0.5) * fine.dx, fine.zone);
+      return bed3Bankfull(c.areaKm2, sd.q2PerKm2 * c.areaKm2, lat, lon, m.zLidar[k]); }
+    : null;
   const r = carveChannels(m.zLidar, nx, ny, fine.dx, water, { entries: inflow.entries.filter(en => en.areaKm2).map(en => ({ x: en.at[0], y: en.at[1], areaKm2: en.areaKm2 })), curve: CURVES[mode], acc: m.acc,
     // cycle 1 F1 (A1): with the BED-1 curve and a known flood flow per km² (steadyTest.q2PerKm2), size by the runoff laws
-    bankfullAt: mode === 'BED1' && steady()?.q2PerKm2 > 0 ? (c) => bed1Bankfull(c.areaKm2, steady().q2PerKm2 * c.areaKm2)
-      // BED-3: learned from USGS's measured channels; needs Q2 (steadyTest.q2PerKm2), the reach's middle cell and its ground
-      : mode === 'BED3' && steady()?.q2PerKm2 > 0 ? (c) => { const k = c.cells[c.cells.length >> 1], [lon, lat] = fromUTM(fine.x0 + (k % nx + 0.5) * fine.dx, fine.y1 - (((k / nx) | 0) + 0.5) * fine.dx, fine.zone);
-        return bed3Bankfull(c.areaKm2, steady().q2PerKm2 * c.areaKm2, lat, lon, m.zLidar[k]); }
-      : null });
-  if (mode === 'BED3' && !(steady()?.q2PerKm2 > 0)) log('BED-3 needs the river Q2 (none given): the nationwide curve sized the channel', 'warn');
+    bankfullAt: gk >= 0 ? (c) => (c.cells.includes(gk) ? { W: sd.bankfull.W, D: sd.bankfull.D } : byOption && byOption(c)) : byOption });
+  if (mode === 'BED3' && !(sd?.q2PerKm2 > 0)) log('BED-3 needs the river Q2 (none given): the nationwide curve sized the channel', 'warn');
   // the bed's sources in order of trust: BlueTopo's survey, then HEC-RAS cross-sections (Area → Cross-sections), then the curves
   const beds = m.xsBed ? RAS.layerBeds(sv?.cells ? sv.z : null, m.xsBed.z, nx * ny) : sv?.cells ? { z: sv.z } : null;
   const mg = beds ? mergeSurvey(m.zLidar, water, beds.z, r.dz, fine.dx * fine.dx) : null, dz = mg ? mg.dz : r.dz, volume = mg ? mg.volume.surveyed + mg.volume.estimated : r.volume;
