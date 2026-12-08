@@ -84,3 +84,20 @@ channel cells sit under 30 m forest or wetland NLCD pixels and get n 0.10-0.12, 
 - **Pass line (one line):** KEEP if median |error| over the 4 sites falls ≥ 0.10 m vs RT-3 A and no site grows > 0.30 m.
 - Prediction before the run: WV and NY fall 0.3-0.8 m; CO and SD (already low) fall 0.1-0.3 m, which is the risk.
   A KEEP widens to the other 6 DEV sites; G1+G3 together is the next probe either way only if G3 alone shows a signal.
+
+## Probe P2 result (8 Dec 23:16 UTC): G3 KEEP
+| Site | RT-3 A | G1 | G3 | channel cells | land-cover n there |
+|---|---|---|---|---|---|
+| CO 09143000 | −0.29 | −0.29 | −0.29 | 27,992 | 0.117 |
+| SD 06402430 | −0.37 | −0.36 | −0.34 | 14,445 | 0.070 |
+| WV 03202750 (bridge) | +1.22 | +1.10 | +0.60 | 97,799 | 0.107 |
+| NY 04276842 | +1.57 | +1.19 | +1.12 | 57,513 | 0.100 |
+
+report.mjs: "G3: KEEP — median |error| 0.792 → 0.471 m over 4 sites (gain 0.322, needs ≥ 0.10), worst site growth 0 m".
+Median signed error +0.46 (A) → +0.41 (G1) → +0.16 (G3). All 4 runs loaded NLCD (no "unavailable" line).
+- The channel cells really were under forest/brush n (mean 0.10-0.12 at 3 of 4 sites). Smoothing them lowered WV 0.6 m,
+  close to the 0.6 m the NLCD-outage accident showed. CO and SD (low readers) did not move down: no harm.
+- NY moved only 0.45 m vs A (0.07 m beyond G1): about 1.1 m high remains there, cause still unknown.
+- Caveat: 4 sites, the gain leans on WV. A signal, not proof. G3 runs are slower (NY 3805 s vs 2201 s with G1).
+- Next (pre-registered in P2): G3 at the other 6 DEV sites, same pass line over all 10; then G1+G3 together.
+Run folder on THE-COW: fast/results/20261208_231628 (README.md, fast.json); chart `fast-errors-A-G1-G3.png` here.
