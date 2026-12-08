@@ -48,3 +48,19 @@ lowest step flow at the gauge (11.017), so it drops out for 4 of 8 versions. The
 ## Disclosure
 At 03:20Z, with 7 of 14 runs filed, a diagnostic chart on THE-COW put Plum's gauge levels beside its measurements
 before all runs were in (REHEARSAL.md says after). DEV data; nothing in keep.mjs or the plan changed after it.
+
+## Diagnosis (8 Dec 07:00-07:20Z, read-only on THE-COW, DEV runs)
+1. **Downstream control ruled out.** Plum's 11 unsized culverts are all off the main stem (39-552 m away, on tributaries
+   and the High Line Canal); Boulder has one, on the Feeder Ditch. Neither water surface ponds behind a fill; both fall
+   at about the bed slope. Profiles: THE-COW `sparc-live/logs/c1-profile-<site>.json`.
+2. **Tool fault found: F1's carve barely reaches the channel.** Re-running the candidate's own applyBathymetry without
+   the solver: carved cells 8,670 (Plum) / 6,681 (Boulder), median 1.34 / 0.91 m deep, but only **1.6 % / 2.8 %** of the
+   channel the run wets at the top flow (main max depth > 0.3 m within 30 m of the stem); 32 % / 36 % of stem samples
+   have a carved cell within 6 m; no carve at the Boulder gauge. Cause: the carve mask is `flatWater` grown from OSM
+   waterway lines over hydro-flattened lidar. These creeks are not flattened, so the mask stays a 1-2 cell trench along
+   the OSM line (which often leaves the real channel, and also follows ditches and drains). BED-1's ~28 m bankfull width
+   at Plum would be ~30× the carved area. Maps: THE-COW `sparc-live/logs/c1-carve-<site>.png`.
+   F2 (Jarrett n) reads its channel from the same mask, so it is equally narrow.
+3. Under REHEARSAL.md ("any tool fault stops the rehearsal, becomes a sandbox case, and is fixed in the candidate
+   before phase 4"), **phase 4 and the rt4 look are on hold** until F1 has a channel mask that covers the channel
+   on unflattened streams, its sandbox case passes, and the F1-on variants are re-run.
