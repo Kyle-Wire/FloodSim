@@ -158,7 +158,14 @@ export class InflowLinks {
   step(vol, h, interval, t) {
     for (let k = 0; k < vol.length; k++) this.totals.volume -= vol[k]; // what actually came in last interval
     let o = 0;
-    for (const e of this.entries) { const q = Math.max(0, e.flow(t + interval / 2)) * (e.scale ?? 1); for (let k = 0; k < e.cells.length; k++) this.q[o + k] = -q / e.cells.length; o += e.cells.length; }
+    for (const e of this.entries) {
+      const q = Math.max(0, e.flow(t + interval / 2)) * (e.scale ?? 1), m = e.cells.length;
+      // cycle 1 F7 (A4): e.entryN (Manning n per entry cell) shares the flow by each cell's conveyance now, h^(5/3)/n, as
+      // the S7 sandbox's conveyanceEntry; equal shares (as before) while no entry cell is wet or without entryN
+      let s = 0; if (e.entryN) for (let k = 0; k < m; k++) { const d = h ? h[o + k] : 0; if (d > 0) s += d ** (5 / 3) / e.entryN[k]; }
+      for (let k = 0; k < m; k++) { const d = h ? h[o + k] : 0; this.q[o + k] = s > 0 ? -q * (d > 0 ? d ** (5 / 3) / e.entryN[k] : 0) / s : -q / m; }
+      o += m;
+    }
     return this.q;
   }
 }

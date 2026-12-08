@@ -1,0 +1,24 @@
+{
+ "case": "S1d",
+ "time": "2026-12-08T08:25:03.101Z",
+ "Wmain": 18.9287203344058,
+ "Dmain": 1.1943215116604917,
+ "rowsShare": 1,
+ "medianMainWidth": 18,
+ "widestFarRun": 0,
+ "lines": [
+  {
+   "W": 18.933971128963343,
+   "D": null,
+   "sections": 120,
+   "meanDc": 0.5930381925748875
+  },
+  {
+   "W": 0,
+   "D": null,
+   "sections": 0,
+   "meanDc": 0
+  }
+ ],
+ "pass": true
+}

@@ -1,0 +1,30 @@
+{
+ "case": "S1c",
+ "time": "2026-12-08T08:25:02.911Z",
+ "Wmain": 18.9287203344058,
+ "Dmain": 1.1943215116604917,
+ "rowsShare": 1,
+ "medianMainWidth": 18,
+ "ditchMedianWidth": 0,
+ "lines": [
+  {
+   "W": 18.931699741829398,
+   "D": null,
+   "sections": 107,
+   "meanDc": 0.593061394738637
+  },
+  {
+   "W": 18.933971128963343,
+   "D": null,
+   "sections": 57,
+   "meanDc": 0.5829869074536133
+  },
+  {
+   "W": 0,
+   "D": null,
+   "sections": 0,
+   "meanDc": 0
+  }
+ ],
+ "pass": true
+}

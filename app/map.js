@@ -60,6 +60,7 @@ import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSectio
 import * as FEMA from '../src/fema.js';
 import * as WIN from '../src/window.js';
 import { CURVES, flatWater, accumulation, carveChannels, bed1Bankfull, bed3Bankfull, loadBed3 } from '../src/bathymetry.js';
+import { CURVES, flatWater, accumulation, carveChannels, bed1Bankfull, bankfull, sectionCarve, stationAreas, partsAwayFrom } from '../src/bathymetry.js';
 import { channelRoughness, waterComponents } from '../src/roughness.js';
 import { blueTopoGrid, mergeSurvey } from '../src/topobathy.js';
 import * as CK from '../src/checkpoint.js';
@@ -2132,7 +2133,9 @@ function gaugeCellsRecord(r) {
     return { site: gw.g.site, name: gw.g.name, lon: gw.g.lon, lat: gw.g.lat, cellM: s,
       cells: gw.cells.map((k, m) => { const i = k % c.nx, j = (k / c.nx) | 0, x = fine.x0 + (i + 0.5) * s, y = fine.y1 - (j + 0.5) * s, [lon, lat] = fromUTM(x, y, fine.zone);
         return { k, i, j, lon: +lon.toFixed(7), lat: +lat.toFixed(7), x: rd(x), y: rd(y), distM: rd(Math.hypot(x - gx, y - gy)), lidar: rd(zs[k]), bed: rd(c.z[k]), used: gw.use ? gw.use[m] : true }; }),
-      t: gw.series.map(p => p[0]), wse: gw.wse ?? [] };
+      t: gw.series.map(p => p[0]), wse: gw.wse ?? [],
+      // cycle 1 F6: a section-read gauge keeps no per-cell surfaces; its own level and spread each minute go here instead
+      ...(gw.section ? { section: { level: gw.series.map(p => p[1]), spread: gw.spread } } : {}) };
   }) };
 }
 /** The median of the first 9 wet (non-null) of these surfaces, nearest first, or NaN. */
@@ -2226,7 +2229,10 @@ function edgeEntries(c, entries, used) {
     for (const k of ed.closed) mask[k] = 0;
     return { ...e, cells: ed.cells, edgeWidth: ed.width };
   });
-  return { entries: out.map(e => ({ ...e, cells: (e.cells ?? []).filter(k => mask[k]) })).filter(e => e.cells.length), mask };
+
+  // cycle 1 F7 (steadyTest.entry 'conveyance', A4): share each entry's flow by its cells' conveyance (src/inflow.js)
+  const conv = steady()?.entry === 'conveyance' && c.manning ? (cells) => ({ entryN: cells.map(k => (c.manning[k] > 0 ? c.manning[k] : 0.035)) }) : () => ({});
+  return { entries: out.map(e => { const cells = (e.cells ?? []).filter(k => mask[k]); return { ...e, cells, ...conv(cells) }; }).filter(e => e.cells.length), mask };
 }
 /**
  * Baseflow warm-up: before the storm, the rivers run at their flow at the storm's start (the design base, or the
@@ -3805,9 +3811,9 @@ function applyBathymetry() {
 function carveBathymetry(m, mode, sv) {
   const fine = m.fine, base = m.base, nx = fine.nx, ny = fine.ny, t0 = performance.now();
   m.zLidar ??= base.z.slice(); base.z.set(m.zLidar); m.bathy = null;
-  const seeds = [];
+  const seeds = [], ways = [];
   for (const w of (m.osm.waterways || []).filter(w => /river|stream|canal/.test(w.kind))) {
-    const pts = toCells(fine, w.line);
+    const pts = toCells(fine, w.line); ways.push(pts);
     for (let s = 0; s + 1 < pts.length; s++) { const [ax, ay] = pts[s], [bx, by] = pts[s + 1], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) * 2));
       for (let t = 0; t <= n; t++) { const i = Math.floor(ax + (bx - ax) * t / n), j = Math.floor(ay + (by - ay) * t / n); if (i >= 0 && j >= 0 && i < nx && j < ny) seeds.push(j * nx + i); } }
   }
@@ -3830,23 +3836,56 @@ function carveBathymetry(m, mode, sv) {
     // cycle 1 F1 (A1): with the BED-1 curve and a known flood flow per km² (steadyTest.q2PerKm2), size by the runoff laws
     bankfullAt: gk >= 0 ? (c) => (c.cells.includes(gk) ? { W: sd.bankfull.W, D: sd.bankfull.D } : byOption && byOption(c)) : byOption });
   if (mode === 'BED3' && !(sd?.q2PerKm2 > 0)) log('BED-3 needs the river Q2 (none given): the nationwide curve sized the channel', 'warn');
+    bankfullAt: mode === 'BED1' && steady()?.q2PerKm2 > 0 ? (c) => bed1Bankfull(c.areaKm2, steady().q2PerKm2 * c.areaKm2) : null });
+  // cycle 1 F1b (A6, steadyTest.bedMask 'section'): unflattened creeks get their channel section by section along the
+  // mapped lines; the deeper of the two carves wins and the union of the masks is the channel (F2 reads it too)
+  let water2 = water;
+  if (steady()?.bedMask === 'section') {
+    // A6b: drainage area per station: D8 accumulation with each entry's off-model area added at the highest-accumulation
+    // cell within 40 m of it and carried down its flow path; per station the largest within 6 m, median over ±20 m
+    const ents = inflow.entries.filter(en => en.areaKm2), r40 = Math.ceil(40 / fine.dx), inject = [];
+    for (const en of ents) {
+      let best = -1; const i0 = Math.round(en.at[0]), j0 = Math.round(en.at[1]);
+      for (let j = Math.max(0, j0 - r40); j <= Math.min(ny - 1, j0 + r40); j++) for (let i = Math.max(0, i0 - r40); i <= Math.min(nx - 1, i0 + r40); i++)
+        if (Math.hypot(i - en.at[0], j - en.at[1]) <= r40 && (best < 0 || m.acc[j * nx + i] > m.acc[best])) best = j * nx + i;
+      if (best >= 0) inject.push({ k: best, cells: en.areaKm2 * 1e6 / (fine.dx * fine.dx) });
+    }
+    const key = JSON.stringify(inject); if (m.accF1b?.key !== key) m.accF1b = { key, acc: inject.length ? accumulation(m.zLidar, nx, ny, { inject }) : m.acc };
+    const size = (a) => (mode === 'BED1' && steady()?.q2PerKm2 > 0 ? bed1Bankfull(a, steady().q2PerKm2 * a) : bankfull(a, CURVES[mode]));
+    // A6c: with the NHD main stem (steadyTest.bedStem, [[lon, lat], …]; the rehearsal builder sets it with F1) the stem
+    // is the main channel's line and OSM points within 40 m of it are dropped; the rest of each OSM line keeps its own size
+    const stemLL = steady()?.bedStem, stem = Array.isArray(stemLL) && stemLL.length > 1 ? toCells(fine, stemLL) : null;
+    // A6d: with a stem the off-model entry area belongs to it alone; other lines are sized on the plain in-model D8 area
+    const parts = ways.flatMap((pts) => stem ? partsAwayFrom(stationAreas(m.acc, nx, ny, fine.dx, pts), stem, 40 / fine.dx) : [stationAreas(m.accF1b.acc, nx, ny, fine.dx, pts)]);
+    if (stem) { // the stem lies below the entry: never smaller than the largest entry within 100 m of it
+      const sa = stationAreas(m.accF1b.acc, nx, ny, fine.dx, stem), near = ents.filter(en => partsAwayFrom({ pts: [en.at, en.at], area: [0, 0] }, stem, 100 / fine.dx).length === 0);
+      const floor = Math.max(0, ...near.map(en => en.areaKm2)); parts.unshift({ pts: sa.pts, area: sa.area.map(a => Math.max(a, floor)), stem: true });
+    }
+    const lines = parts.map((sa) => { const b = sa.area.map(size); return { pts: sa.pts, Wp: b.map(q => q.W), Dp: b.map(q => q.D), stem: !!sa.stem }; })
+      .filter(l => l.pts.length > 1 && l.Wp.some(w => w >= 2));
+    const sc = sectionCarve(m.zLidar, nx, ny, fine.dx, lines, { minW: 2 });
+    water2 = Uint8Array.from(water, (v, k) => v | sc.mask[k]); let n = 0;
+    for (let k = 0; k < r.dz.length; k++) if (sc.dz[k] > r.dz[k]) { r.dz[k] = sc.dz[k]; n++; }
+    const sideW = Math.max(0, ...sc.lines.slice(stem && lines[0]?.stem ? 1 : 0).map(q => q.sections ? q.W : 0));
+    log(`Channel by section (cycle 1 F1b, A6d${stem ? ' NHD stem +' : ''} per-station area): ${lines.length} mapped lines, ${sc.lines.reduce((t, q) => t + q.sections, 0)} sections, ${n.toLocaleString()} cells carved deeper than the flattened-surface carve; widest W on a line other than the stem ${sideW.toFixed(1)} m`, 'ok', 'BED-1 bankfull W·D, section by section');
+  }
   // the bed's sources in order of trust: BlueTopo's survey, then HEC-RAS cross-sections (Area → Cross-sections), then the curves
   const beds = m.xsBed ? RAS.layerBeds(sv?.cells ? sv.z : null, m.xsBed.z, nx * ny) : sv?.cells ? { z: sv.z } : null;
-  const mg = beds ? mergeSurvey(m.zLidar, water, beds.z, r.dz, fine.dx * fine.dx) : null, dz = mg ? mg.dz : r.dz, volume = mg ? mg.volume.surveyed + mg.volume.estimated : r.volume;
+  const mg = beds ? mergeSurvey(m.zLidar, water2, beds.z, r.dz, fine.dx * fine.dx) : null, dz = mg ? mg.dz : r.dz, volume = mg ? mg.volume.surveyed + mg.volume.estimated : r.volume;
   for (let k = 0; k < dz.length; k++) if (dz[k]) base.z[k] = m.zLidar[k] - dz[k];
   // cycle 1 F2 (steadyTest.channelN 'jarrett'): channel n rising with the river's own water-surface slope (src/roughness.js),
   // R = the carved channel's mean depth; the land-cover table's n is kept to restore when the switch is off
   if (m.f.manning0) m.f.manning.set(m.f.manning0);
   if (steady()?.channelN === 'jarrett') {
     m.f.manning0 ??= Float64Array.from(m.f.manning);
-    const comps = waterComponents(water, nx, ny).map(cells => ({ cells, R: Math.max(0.3, cells.reduce((a, k) => a + dz[k], 0) / cells.length) }));
+    const comps = waterComponents(water2, nx, ny).map(cells => ({ cells, R: Math.max(0.3, cells.reduce((a, k) => a + dz[k], 0) / cells.length) }));
     const rr = channelRoughness(m.f.manning, m.zLidar, nx, ny, fine.dx, comps); m.f.manning.set(rr.n);
     log(`Channel roughness by slope (Jarrett 1984): ${rr.comps.filter(c => c.n).map(c => `n ${c.n.toFixed(3)} at slope ${(c.slope * 1000).toFixed(1)} m/km`).join('; ') || 'no channel steeper than 2 m/km'}`, 'ok', 'Jarrett 1984 (USGS WRI 84-4247)');
   }
-  let xsCells = 0, xsVol = 0; if (m.xsBed) for (let k = 0; k < dz.length; k++) if (water[k] && !(sv?.cells && !Number.isNaN(sv.z[k])) && !Number.isNaN(m.xsBed.z[k])) { xsCells++; xsVol += dz[k] * fine.dx * fine.dx; }
+  let xsCells = 0, xsVol = 0; if (m.xsBed) for (let k = 0; k < dz.length; k++) if (water2[k] && !(sv?.cells && !Number.isNaN(sv.z[k])) && !Number.isNaN(m.xsBed.z[k])) { xsCells++; xsVol += dz[k] * fine.dx * fine.dx; }
   const bt = mg ? mg.surveyed - xsCells : 0;
   m.bathy = { curve: mode, dz, comps: r.comps, volume, surveyed: bt ? { cells: bt, volume: mg.volume.surveyed - xsVol, tiles: sv.tiles } : null, ...(xsCells ? { xs: { cells: xsCells, volume: xsVol, source: m.xsBed.label } } : {}) };
-  const big = [...r.comps].sort((a, b) => b.areaKm2 - a.areaKm2)[0], nWater = water.reduce((a, b) => a + b, 0);
+  const big = [...r.comps].sort((a, b) => b.areaKm2 - a.areaKm2)[0], nWater = water2.reduce((a, b) => a + b, 0);
   const surveyText = (bt ? `Surveyed bed (NOAA BlueTopo ${sv.tiles.map(t => `${t.tile}, ${t.resolution}, ${String(t.delivered).slice(0, 10)}`).join('; ')}) under ${Math.round(100 * bt / Math.max(1, nWater))}% of the river surface: ${fmtVol(mg.volume.surveyed - xsVol)} below it; the rest estimated. `
     : sv?.error ? `No surveyed bathymetry (BlueTopo unavailable: ${sv.error}). ` : 'No surveyed bathymetry here (NOAA BlueTopo). ') +
     (m.xsBed ? `HEC-RAS cross-sections (${m.xsBed.label}) under ${Math.round(100 * xsCells / Math.max(1, nWater))}% of the river surface: ${fmtVol(xsVol)} below it. ` : '');
@@ -4553,7 +4592,7 @@ async function runFiles() {
   if (run.inp) files.push({ path: 'network.inp', data: run.inp });
   if (run.watch) files.push({ path: 'barriers.csv', data: barrierCSV(run.watch.results()) });
   if (calSc) files.push({ path: 'calibration.csv', data: calCSV(calSc) });
-  if (run.gaugeWatch?.gauges.some(gw => gw.wse?.length)) files.push({ path: 'gauge_cells.json', data: JSON.stringify(gaugeCellsRecord(run)) });
+  if (run.gaugeWatch?.gauges.some(gw => gw.wse?.length || (gw.section && gw.series.length))) files.push({ path: 'gauge_cells.json', data: JSON.stringify(gaugeCellsRecord(run)) });
   if (run.pointWatch) files.push({ path: 'watch_points.json', data: JSON.stringify(run.pointWatch.record()) });
   if (run.swmmReport) files.push({ path: 'swmm_report.rpt', data: run.swmmReport });
   if (run.record) { // the 1 m comparison grids (.f32 + ESRI header), control-line hydrographs, new buildings

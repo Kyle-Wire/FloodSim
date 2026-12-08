@@ -15,7 +15,7 @@ them.
 
 | # | Event | Why it is DEV | What it exercises |
 |---|---|---|---|
-| R1 | RT-1 site 05485605 (Iowa), steady steps | RT-1 was run and read in November | carve (F1), section reader (F6), entry (F7), steady criterion (F4) |
+| R1 | RT-1 site 06709530 (Colorado; replaces 05485605, invalid at the paper check, A5), steady steps | RT-1 was run and read in November | carve (F1), section reader (F6), entry (F7), steady criterion (F4) |
 | R2 | RT-1 site 06730200 (Colorado Front Range), steady steps | as R1; steeper | slope roughness (F2), bank walls (F5) |
 | R3 | CHI round 3: Rock River IA, 2024 flood (scored once 1 Dec, spent) | read in CHI FLOOD-WALLS-3-RESULTS | bridges (F3), the upper marks 0.3-0.9 m low |
 
