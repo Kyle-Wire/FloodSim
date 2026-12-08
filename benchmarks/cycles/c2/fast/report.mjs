@@ -11,7 +11,8 @@ import { siteError } from '../../../rating/rt2/verdict.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const projectsDir = process.env.FLOODSIM_PROJECTS || path.join(homedir(), 'Documents', 'FloodSim Projects');
-const SITES = JSON.parse(fs.readFileSync(path.join(here, 'sites.json'), 'utf8')).sites;
+const ONLY = (process.env.C2_SITES || '').split(/\s+/).filter(Boolean); // PROBE: only the probe sites
+const SITES = JSON.parse(fs.readFileSync(path.join(here, 'sites.json'), 'utf8')).sites.filter(s => !ONLY.length || ONLY.includes(s.id));
 const rd = (x, n = 3) => (Number.isFinite(x) ? +x.toFixed(n) : null);
 const median = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : NaN; };
 const newest = (p) => {

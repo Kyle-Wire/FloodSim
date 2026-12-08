@@ -43,3 +43,12 @@ G1 at all 10, `main` at CO (reproduces RT-3 A?), G12 (G1 + G2) at the 4 bridge s
   than 0.30 m.
 - `main` at CO must match RT-3 A within 0.05 m, or the A baselines are rerun before any call.
 - A kept fix goes to the intermediate exam (a modest held-out set) only when it clearly wins; otherwise the next fast loop.
+
+## Amendment P1 (8 Dec ~18:50 UTC, before any run): the probe
+Kyle asked for quick signal tests, not a 15-job queue. Fast loop 1 starts as a **G1 probe**: G1 only, at 4 short sites
+(CO 09143000 and SD 06402430 read low; WV 03202750 has a bridge and reads high; NY 04276842 reads high with a deficit).
+That is about 1.5 h of GPU (RT-3 wall times 812 + 609 + 1289 + 1730 s, plus carve overhead). The riverbed thread
+cancelled the rest of its A2 queue (a tool fault) so the probe runs now. The G1 rule above applies unchanged over these
+4 sites. A signal (median gain ≥ 0.10 m, no site worse by > 0.30 m) widens the test to the other 6 sites and G2. No signal
+means rethinking G1 (the flight ratio, or carving only where the lidar is hydro-flattened) before spending more GPU.
+`main` is not rerun: the off switches are tested bit-identical.
