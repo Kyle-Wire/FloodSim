@@ -448,6 +448,10 @@ rivers at the flight-day water surface; the channel below is missing. The estima
   mapped line the section around the lowest lidar point is cut where its top width equals the bankfull width W, and the
   area it lacks against W·D is carved as a parabola (`sectionCarve`); the deeper carve wins. Sandbox S1b
   (`node benchmarks/cycles/c1/s1b.mjs`): a hidden 0.9 m of a 28 m × 2.4 m channel with the mapped line 6 m off.
+  W and D are sized per station, not per line (A6b, `stationAreas`). The D8 accumulation carries each river entry's
+  off-model area down its flow path, and a station takes the largest value within 6 m, as a running median over
+  ±20 m. A side ditch touching the main stem is therefore not cut at creek width, and every way downstream of an
+  entry gets the river's area. Sandbox S1c is `s1c.mjs`.
 - **Surveyed bed where it exists** (`src/topobathy.js`, `src/tiff.js`). NOAA's National Bathymetric Source publishes
   BlueTopo: gridded hydrographic surveys of navigable water, such as harbours, estuaries and tidal rivers. It comes in
   2–16 m tiles, on NAVD88 in the lower 48.

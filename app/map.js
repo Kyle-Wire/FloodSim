@@ -59,7 +59,7 @@ import { findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells
 import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection, edgeBC, MAP_SIDE } from '../src/outlet.js';
 import * as FEMA from '../src/fema.js';
 import * as WIN from '../src/window.js';
-import { CURVES, flatWater, accumulation, carveChannels, bed1Bankfull, bankfull, sectionCarve } from '../src/bathymetry.js';
+import { CURVES, flatWater, accumulation, carveChannels, bed1Bankfull, bankfull, sectionCarve, stationAreas } from '../src/bathymetry.js';
 import { channelRoughness, waterComponents } from '../src/roughness.js';
 import { blueTopoGrid, mergeSurvey } from '../src/topobathy.js';
 import * as CK from '../src/checkpoint.js';
@@ -3824,17 +3824,23 @@ function carveBathymetry(m, mode, sv) {
   // mapped lines; the deeper of the two carves wins and the union of the masks is the channel (F2 reads it too)
   let water2 = water;
   if (steady()?.bedMask === 'section') {
-    const cellKm2 = fine.dx * fine.dx / 1e6, ents = inflow.entries.filter(en => en.areaKm2);
-    const lines = ways.map((pts) => {
-      let a = 0; for (const [x, y] of pts) { const i = Math.floor(x), j = Math.floor(y); if (i >= 0 && j >= 0 && i < nx && j < ny) a = Math.max(a, m.acc[j * nx + i] * cellKm2); }
-      for (const en of ents) if (pts.some(([x, y]) => Math.hypot(x - en.at[0], y - en.at[1]) * fine.dx <= 40)) a = Math.max(a, en.areaKm2);
-      const b = mode === 'BED1' && steady()?.q2PerKm2 > 0 ? bed1Bankfull(a, steady().q2PerKm2 * a) : bankfull(a, CURVES[mode]);
-      return { pts, W: b.W, D: b.D };
-    }).filter(l => l.W >= 2);
-    const sc = sectionCarve(m.zLidar, nx, ny, fine.dx, lines);
+    // A6b: drainage area per station: D8 accumulation with each entry's off-model area added at the highest-accumulation
+    // cell within 40 m of it and carried down its flow path; per station the largest within 6 m, median over ±20 m
+    const ents = inflow.entries.filter(en => en.areaKm2), r40 = Math.ceil(40 / fine.dx), inject = [];
+    for (const en of ents) {
+      let best = -1; const i0 = Math.round(en.at[0]), j0 = Math.round(en.at[1]);
+      for (let j = Math.max(0, j0 - r40); j <= Math.min(ny - 1, j0 + r40); j++) for (let i = Math.max(0, i0 - r40); i <= Math.min(nx - 1, i0 + r40); i++)
+        if (Math.hypot(i - en.at[0], j - en.at[1]) <= r40 && (best < 0 || m.acc[j * nx + i] > m.acc[best])) best = j * nx + i;
+      if (best >= 0) inject.push({ k: best, cells: en.areaKm2 * 1e6 / (fine.dx * fine.dx) });
+    }
+    const key = JSON.stringify(inject); if (m.accF1b?.key !== key) m.accF1b = { key, acc: inject.length ? accumulation(m.zLidar, nx, ny, { inject }) : m.acc };
+    const size = (a) => (mode === 'BED1' && steady()?.q2PerKm2 > 0 ? bed1Bankfull(a, steady().q2PerKm2 * a) : bankfull(a, CURVES[mode]));
+    const lines = ways.map((pts) => { const sa = stationAreas(m.accF1b.acc, nx, ny, fine.dx, pts), b = sa.area.map(size); return { pts: sa.pts, Wp: b.map(q => q.W), Dp: b.map(q => q.D) }; })
+      .filter(l => l.pts.length > 1 && l.Wp.some(w => w >= 2));
+    const sc = sectionCarve(m.zLidar, nx, ny, fine.dx, lines, { minW: 2 });
     water2 = Uint8Array.from(water, (v, k) => v | sc.mask[k]); let n = 0;
     for (let k = 0; k < r.dz.length; k++) if (sc.dz[k] > r.dz[k]) { r.dz[k] = sc.dz[k]; n++; }
-    log(`Channel by section (cycle 1 F1b): ${lines.length} mapped lines, ${n.toLocaleString()} cells carved deeper than the flattened-surface carve`, 'ok', 'BED-1 bankfull W·D, section by section');
+    log(`Channel by section (cycle 1 F1b, A6b per-station area): ${lines.length} mapped lines, ${sc.lines.reduce((t, q) => t + q.sections, 0)} sections, ${n.toLocaleString()} cells carved deeper than the flattened-surface carve`, 'ok', 'BED-1 bankfull W·D, section by section');
   }
   // the bed's sources in order of trust: BlueTopo's survey, then HEC-RAS cross-sections (Area → Cross-sections), then the curves
   const beds = m.xsBed ? RAS.layerBeds(sv?.cells ? sv.z : null, m.xsBed.z, nx * ny) : sv?.cells ? { z: sv.z } : null;

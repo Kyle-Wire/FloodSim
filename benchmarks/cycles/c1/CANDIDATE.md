@@ -251,3 +251,30 @@ wetted channel. Per REHEARSAL.md the fault is fixed in the candidate before phas
   limit: on a noisy unflattened water surface the lowest lidar point is noise across the whole pool. The carve is now
   centred on the middle of the bankfull span found at the thalweg (the thalweg still sets where the section is cut).
   S1b re-run; both results files kept.
+- **A6b (8 Dec ~08:00 UTC; written after the F1b carve check on THE-COW, before any F1b level or run).** The carve check
+  (geometry only, no level read) failed its 50 % bar: the share of the wet channel carved was 40 % at Plum and 11 % at
+  Boulder. There were two causes, both in how each line got its drainage area:
+  (1) Each line took the **largest** area along it. A side stream or drain that touches the main stem therefore
+  picked up Plum Creek's whole area at the junction cell, or from the inflow entry within 40 m, and was carved at full
+  creek width (two side lines at Plum, about 250-300 m each).
+  (2) The off-model area of an inflow entry reached only the OSM way that touches the entry. Downstream ways were sized
+  by their in-model D8 area alone, came out under W = 2 m and were dropped. At Boulder only the first, upstream way was
+  carved.
+  **Fix: a drainage area per station, not per line.**
+  - D8 accumulation is computed with each entry's area added at the highest-accumulation cell within 40 m of the entry,
+    and carried down its flow path.
+  - Each line is resampled every 5 m. A station's area is the largest of that accumulation within 6 m of the line,
+    then a running median over ±20 m, so a junction does not size a side line.
+  - W and D come from F1's law at each station's own area. Stations under W = 2 m are skipped, and the carve is never
+    bridged across them.
+  **Sandbox S1c (answer fixed now).**
+  - Setup: a 1 m grid, 120 × 600. The main channel is S1b's, entering at the top edge from an inflow entry carrying
+    100 km². It is mapped as two OSM ways split at row 300. A side ditch of 2 m × 0.3 m leaves the main channel at row
+    250 and runs 200 m diagonally away from it, mapped as a third way that starts on the main line.
+  - Size law: W = 3·A^0.4 and D = 0.3·A^0.3, which gives W ≈ 19 m and D ≈ 1.2 m on the main stem.
+  - Pass rule (a): main-stem carved top width ≥ 0.6 W on at least 90 % of rows 50-550, on both ways.
+  - Pass rule (b): on the side ditch, more than 25 m from the junction, the median carved width is ≤ 0.3 × the
+    main-stem W.
+  - Pass rule (c): S1b still passes unchanged.
+  The THE-COW carve check is then repeated with the same bar: at least 50 % at both sites, and no side line carved at
+  creek width. Only after that come the 10 reruns and keep.mjs.
