@@ -1,0 +1,45 @@
+# Flood cycle 2: fast loop 1 (written 8 Dec 2026 ~18:45 UTC, before any cycle 2 run)
+
+Project rule 10 (two-speed testing): fixes behind off switches, scored in hours on a small fixed DEV set, a one-line pass
+rule written before scoring. Spent DEV data only (the 23 RT-3 intermediate sites).
+
+## What the triage found (gridzip-lab Protocol 29, `physics/flood_triage_c2.py`, 8 Dec)
+- Across the 23 DEV sites, error (model − measured, high flows) ranks with the **bed deficit**, the model's lowest bed at
+  the gauge minus the lowest level USGS ever measured there: Spearman ρ 0.74 (p 5e-5). Where the measured river ran below
+  the model's bed, the model reads high. The compressor names `bed_deficit` (null p 0.02, sign in 5 of 5 state folds;
+  inclusion 0.57, under the 0.8 lead line, n = 23). The ungauged terms (flight-day depth ρ 0.42, bridge ρ 0.52, bankfull
+  depth, slope, overbank) don't beat the null on their own at n = 23.
+- Bridge sites have the larger deficits (NH 0.72, VA 1.42, KY 0.77, MN 0.45, NE 0.42 m), so the bridge lead (B1/H5) and
+  the hidden-channel lead look like one mechanism: the bed at the gauge is too high.
+- BED3-A1's "a correct bed barely moves the level" was a tool fault (the flatWater carve was a thin trench holding 11-14 %
+  of the measured channel; riverbed thread, 8 Dec), so it is not evidence against the bed.
+- c1's F1b carved the bankfull section (BED-1 W·D) and set two Colorado rivers 0.8-1.0 m low. The lidar hides only the
+  water it was flown over, which is a low flow, not bankfull.
+
+## Fixes (each off by default; off = bit-identical; tests in `tests/run-bathymetry-tests.mjs`)
+- **G1 flight-day hidden channel** (`steadyTest.bedFlight = r`, with `q2PerKm2` and `bedStem`): BED-3 width and mean depth
+  at r × Q2 (r = 0.1 here; the flight's own flow is not known), carved section by section on every mapped line (c1's
+  `sectionCarve`: it carves W·D minus what the lidar already shows, so where the lidar sees the channel it carves little).
+  The flattened-surface carve (bankfull less bank height) is dropped.
+- **G2 bridge scour** (`steadyTest.bridgeScour = k`): extra depth k × BED-3 bankfull depth under each road or rail bridge
+  crossing the stem and for half a width either side, decaying as exp(−x / 2W) to 4 W downstream. k = 0.5. Untested
+  physics (lead H5); a fast-loop switch, not a design rule.
+- **T1 stem-order fix** in `benchmarks/rating/check-sites.mjs` (`benchmarks/rating/stem.mjs`, tests/run-stem-tests.mjs):
+  a tool fix, not scored here.
+- F3 (bridge form loss), F6 and F7 from cycle 1 stay available and off; not in this loop.
+
+## DEV set (`fast/sites.json`)
+10 sites: CO 09143000, SD 06402430, AL 0242354750, MN 05063398*, WV 03202750*, PA 01452000, NY 04276842,
+NH 010965852*, TN 03431060*, CA 10265150 (* road bridge just above the gauge). 5 read high, 2 near zero, 3 low. VA and
+KY are left out as the longest runs, RI as a likely structure that the riverbed thread is running.
+
+## Runs (THE-COW GPU, after the riverbed A2 queue; `fast/run.sh`, SPARC Live `Flood--c2-fast.log`)
+G1 at all 10, `main` at CO (reproduces RT-3 A?), G12 (G1 + G2) at the 4 bridge sites: 15 jobs.
+
+## Pass rule (one line each, fixed now)
+- **G1 is kept** if, over the scored DEV sites, median |error| falls by ≥ 0.10 m from RT-3 A and no site's |error| grows by
+  more than 0.30 m.
+- **G2 is kept** if, over the 4 bridge sites, G12's median |error| is ≥ 0.10 m below G1's and no bridge site grows by more
+  than 0.30 m.
+- `main` at CO must match RT-3 A within 0.05 m, or the A baselines are rerun before any call.
+- A kept fix goes to the intermediate exam (a modest held-out set) only when it clearly wins; otherwise the next fast loop.
