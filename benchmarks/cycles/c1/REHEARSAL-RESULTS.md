@@ -64,3 +64,44 @@ before all runs were in (REHEARSAL.md says after). DEV data; nothing in keep.mjs
 3. Under REHEARSAL.md ("any tool fault stops the rehearsal, becomes a sandbox case, and is fixed in the candidate
    before phase 4"), **phase 4 and the rt4 look are on hold** until F1 has a channel mask that covers the channel
    on unflattened streams, its sandbox case passes, and the F1-on variants are re-run.
+
+## F1b rerun (8 Dec 2026, 09:44-17:37Z; CANDIDATE A6-A6d)
+The 10 F1-on variants were rerun with F1b, the section carve along the NHD stem, which passed its geometry gate
+(continuity 93.6 % / 98.6 %, no side line carved). main and cand-F1 keep the first rehearsal's runs. A power trip
+killed job 10 at 16:17Z; it was rerun fresh (stale checkpoint set aside), so no run resumed. Tool fields: all 10
+setup ok, all steps steady, F4 "fit" on every step except Boulder cand-F2 step 1 ("hold"). Run times 30-58 min.
+
+| version | pooled median abs error | Plum median / mean error | Boulder median / mean error |
+|---|---|---|---|
+| main | 0.293 (n 10) | 0.562 / +0.67 | 0.237 / −0.24 |
+| cand (F1b) | **0.989** (n 9) | 0.478 / −0.33 | 1.002 / −1.01 |
+| cand−F1 | 0.291 | 0.518 / +0.62 | 0.235 / −0.24 |
+| cand−F2 | 0.580 | 0.396 / −0.31 | 0.637 / −0.64 |
+| cand−F3 | 0.996 | 0.478 / −0.33 | 1.007 / −1.02 |
+| cand−F4 | 0.989 | as cand | as cand |
+| cand−F6 | 0.965 | 0.477 / −0.33 | 0.976 / −0.98 |
+| cand−F7 | 0.989 | 0.477 / −0.33 | 1.002 / −1.01 |
+
+Chart: `rehearse/results/c1_rehearsal_f1b.png`. The decision part of `keep-summary-f1b.json` (the full file, 293 KB,
+is on THE-COW in FloodSim-c1) is quoted above.
+
+### Verdict under the frozen rules (unchanged since 1c9acc7)
+- **Rule 1: FAIL.** The candidate is worse than main by 0.696 m (limit 0.05).
+- **Rule 2:** drop **F1** (its removal improves the score by 0.698 m) and **F2** (by 0.409 m; F2 reads the carved
+  channel F1 makes). F3, F4, F6 and F7 stay: each moves the score by 0.024 m or less.
+- **Under pipeline v1.0, a candidate that loses on rehearsal gets no held-out run.** What is left after the drops
+  (F3, F4, F6, F7) is cand−F1 at 0.291 against main's 0.293, the same within noise.
+
+### What it shows
+- **The riverbed matters a lot here.** Carving the hidden channel to the bankfull size from BED-1 lowered both
+  rivers by 0.8-1.0 m. Plum overshot from +0.67 to −0.33; Boulder, already low, went from −0.24 to −1.01. A carve that
+  barely touched the channel (old F1) moved nothing, and one sized by BED-1 moves far too much.
+  So the size of the hidden part of the channel is the lever, and BED-1's W·D minus the lidar area overstates it
+  here. A likely reason: at low flow on these Colorado creeks the lidar sees close to the bed, so the "missing" area
+  is small.
+- **This differs from the riverbed thread (BED3-A1),** where a measured channel moved the level only 4-7 cm at
+  CO 09143000 and NY. The difference to test in cycle 2: there the surface was hydro-flattened and the carve sat
+  under it; here the carve cut into unflattened lidar that already held part of the channel.
+- **Cycle 2 leads:** size the hidden channel from the measured low-flow depth at the gauge (USGS field measurements
+  or HYDRoSWOT, as BED-3 does), not from bankfull W·D; test against the scour hole below bridges (B1 H5), which is
+  the same quantity at a structure.
