@@ -1,0 +1,93 @@
+[
+ {
+  "site": "05063398",
+  "state": "MN",
+  "window": 50,
+  "cells": 52,
+  "up": 18,
+  "down": 30,
+  "zAll": 294.312,
+  "zDown": 294.286,
+  "zUp": 294.969,
+  "scoredTop": 294.318,
+  "errorG3": 0.477
+ },
+ {
+  "site": "03202750",
+  "state": "WV",
+  "window": 50,
+  "cells": 43,
+  "up": 0,
+  "down": 43,
+  "zAll": 349.416,
+  "zDown": 349.416,
+  "zUp": null,
+  "scoredTop": 349.417,
+  "errorG3": 0.605
+ },
+ {
+  "site": "010965852",
+  "state": "NH",
+  "window": 50,
+  "cells": 16,
+  "up": 2,
+  "down": 9,
+  "zAll": 49.613,
+  "zDown": 49.55,
+  "zUp": 49.989,
+  "scoredTop": 49.6205,
+  "errorG3": 0.738
+ },
+ {
+  "site": "03431060",
+  "state": "TN",
+  "window": 50,
+  "cells": 199,
+  "up": 0,
+  "down": 199,
+  "zAll": 136.836,
+  "zDown": 136.836,
+  "zUp": null,
+  "scoredTop": 136.845,
+  "errorG3": 0.538
+ },
+ {
+  "site": "04276842",
+  "state": "NY",
+  "window": 50,
+  "cells": 48,
+  "up": 48,
+  "down": 0,
+  "zAll": 67.877,
+  "zDown": null,
+  "zUp": 67.877,
+  "scoredTop": 67.8815,
+  "errorG3": 1.121
+ },
+ {
+  "site": "0242354750",
+  "state": "AL",
+  "window": 50,
+  "cells": 58,
+  "up": 33,
+  "down": 20,
+  "zAll": 133.67,
+  "zDown": 133.637,
+  "zUp": 133.747,
+  "scoredTop": 133.677,
+  "errorG3": -0.123
+ },
+ {
+  "site": "01452000",
+  "state": "PA",
+  "window": 50,
+  "cells": 47,
+  "up": 46,
+  "down": 0,
+  "zAll": 80.24,
+  "zDown": null,
+  "zUp": 80.241,
+  "scoredTop": 80.248,
+  "errorG3": -0.042
+ }
+]

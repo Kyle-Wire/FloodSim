@@ -1,0 +1,151 @@
+# Flood cycle 2: fast loop 1 (written 8 Dec 2026 ~18:45 UTC, before any cycle 2 run)
+
+Project rule 10 (two-speed testing): fixes behind off switches, scored in hours on a small fixed DEV set, a one-line pass
+rule written before scoring. Spent DEV data only (the 23 RT-3 intermediate sites).
+
+## What the triage found (gridzip-lab Protocol 29, `physics/flood_triage_c2.py`, 8 Dec)
+- Across the 23 DEV sites, error (model − measured, high flows) ranks with the **bed deficit**, the model's lowest bed at
+  the gauge minus the lowest level USGS ever measured there: Spearman ρ 0.74 (p 5e-5). Where the measured river ran below
+  the model's bed, the model reads high. The compressor names `bed_deficit` (null p 0.02, sign in 5 of 5 state folds;
+  inclusion 0.57, under the 0.8 lead line, n = 23). The ungauged terms (flight-day depth ρ 0.42, bridge ρ 0.52, bankfull
+  depth, slope, overbank) don't beat the null on their own at n = 23.
+- Bridge sites have the larger deficits (NH 0.72, VA 1.42, KY 0.77, MN 0.45, NE 0.42 m), so the bridge lead (B1/H5) and
+  the hidden-channel lead look like one mechanism: the bed at the gauge is too high.
+- BED3-A1's "a correct bed barely moves the level" was a tool fault (the flatWater carve was a thin trench holding 11-14 %
+  of the measured channel; riverbed thread, 8 Dec), so it is not evidence against the bed.
+- c1's F1b carved the bankfull section (BED-1 W·D) and set two Colorado rivers 0.8-1.0 m low. The lidar hides only the
+  water it was flown over, which is a low flow, not bankfull.
+
+## Fixes (each off by default; off = bit-identical; tests in `tests/run-bathymetry-tests.mjs`)
+- **G1 flight-day hidden channel** (`steadyTest.bedFlight = r`, with `q2PerKm2` and `bedStem`): BED-3 width and mean depth
+  at r × Q2 (r = 0.1 here; the flight's own flow is not known), carved section by section on every mapped line (c1's
+  `sectionCarve`: it carves W·D minus what the lidar already shows, so where the lidar sees the channel it carves little).
+  The flattened-surface carve (bankfull less bank height) is dropped.
+- **G2 bridge scour** (`steadyTest.bridgeScour = k`): extra depth k × BED-3 bankfull depth under each road or rail bridge
+  crossing the stem and for half a width either side, decaying as exp(−x / 2W) to 4 W downstream. k = 0.5. Untested
+  physics (lead H5); a fast-loop switch, not a design rule.
+- **T1 stem-order fix** in `benchmarks/rating/check-sites.mjs` (`benchmarks/rating/stem.mjs`, tests/run-stem-tests.mjs):
+  a tool fix, not scored here.
+- F3 (bridge form loss), F6 and F7 from cycle 1 stay available and off; not in this loop.
+
+## DEV set (`fast/sites.json`)
+10 sites: CO 09143000, SD 06402430, AL 0242354750, MN 05063398*, WV 03202750*, PA 01452000, NY 04276842,
+NH 010965852*, TN 03431060*, CA 10265150 (* road bridge just above the gauge). 5 read high, 2 near zero, 3 low. VA and
+KY are left out as the longest runs, RI as a likely structure that the riverbed thread is running.
+
+## Runs (THE-COW GPU, after the riverbed A2 queue; `fast/run.sh`, SPARC Live `Flood--c2-fast.log`)
+G1 at all 10, `main` at CO (reproduces RT-3 A?), G12 (G1 + G2) at the 4 bridge sites: 15 jobs.
+
+## Pass rule (one line each, fixed now)
+- **G1 is kept** if, over the scored DEV sites, median |error| falls by ≥ 0.10 m from RT-3 A and no site's |error| grows by
+  more than 0.30 m.
+- **G2 is kept** if, over the 4 bridge sites, G12's median |error| is ≥ 0.10 m below G1's and no bridge site grows by more
+  than 0.30 m.
+- `main` at CO must match RT-3 A within 0.05 m, or the A baselines are rerun before any call.
+- A kept fix goes to the intermediate exam (a modest held-out set) only when it clearly wins; otherwise the next fast loop.
+
+## Amendment P1 (8 Dec ~18:50 UTC, before any run): the probe
+Kyle asked for quick signal tests, not a 15-job queue. Fast loop 1 starts as a **G1 probe**: G1 only, at 4 short sites
+(CO 09143000 and SD 06402430 read low; WV 03202750 has a bridge and reads high; NY 04276842 reads high with a deficit).
+That is about 1.5 h of GPU (RT-3 wall times 812 + 609 + 1289 + 1730 s, plus carve overhead). The riverbed thread
+cancelled the rest of its A2 queue (a tool fault) so the probe runs now. The G1 rule above applies unchanged over these
+4 sites. A signal (median gain ≥ 0.10 m, no site worse by > 0.30 m) widens the test to the other 6 sites and G2. No signal
+means rethinking G1 (the flight ratio, or carving only where the lidar is hydro-flattened) before spending more GPU.
+`main` is not rerun: the off switches are tested bit-identical.
+
+## Probe result (8 Dec 21:05 UTC): G1 DROP
+| Site | RT-3 A | G1 | change | bed deficit |
+|---|---|---|---|---|
+| CO 09143000 | −0.29 | −0.29 | 0.00 | −1.60 |
+| SD 06402430 | −0.37 | −0.36 | +0.01 | −0.85 |
+| WV 03202750 (bridge) | +1.22 | +1.10 | −0.12 | +0.14 |
+| NY 04276842 | +1.57 | +1.19 | −0.38 | +0.39 |
+
+Median |error| fell from 0.792 to 0.731 m (gain 0.061 m, needed 0.10), and no site got worse: **DROP** by the rule.
+- The flight-day carve does no harm where the lidar already shows the channel (CO and SD moved ≤ 1 cm; centre depth
+  0.13-0.19 m), so c1 F1b's over-carve did not return.
+- At the high readers it lowered the level by about the bed deficit (NY −0.38 vs 0.39; WV −0.12 vs 0.14). The bed was
+  too high there, but only by that much, and about 1.1-1.2 m of high reading remains. That part is not the bed.
+- The first WV run lost NLCD land cover (mrlc.gov 500) and used urban defaults. It halved WV's error as an artifact and
+  was discarded (kept on THE-COW as runs/nlcd-fault.*). The table uses the clean re-run, 2026-12-08_160455.
+- NY ran about 3× slower with G1 (the deeper channel means smaller time steps).
+- Next: the compressor on the residual after G1 (roughness, downstream control, gauge datum), on CPU, before any GPU.
+  G2 is not run.
+Chart: `fast/results/20261208_210537/fast-errors.png`.
+
+## Amendment P2 (8 Dec ~21:40 UTC, before any run): G3 channel roughness probe
+What is left after G1 (about 1.1-1.2 m high at WV and NY) tracks runoff per km² (ρ +0.44) and inversely the flow share
+(ρ −0.41), and the accidental WV run without NLCD (urban n 0.045 everywhere) moved WV by about 0.6 m. Lead: the
+channel cells sit under 30 m forest or wetland NLCD pixels and get n 0.10-0.12, about three times a channel's n.
+- **G3** (`steadyTest.channelN: 'bankfull'`, off by default): a footprint of the BED-3 bankfull width along the NHD
+  stem and side lines (sectionCarve with depth 1e-6 m, nothing carved) gets n 0.035 (`channelNValue`) wherever the
+  land cover gave more. No carve: G3 alone is RT-3 configuration A plus the channel n.
+- Probe: G3 alone at the same 4 sites (CO, SD, WV, NY), `PROBE=1 VARIANT=G3`. About 1.2 h of GPU.
+- **Pass line (one line):** KEEP if median |error| over the 4 sites falls ≥ 0.10 m vs RT-3 A and no site grows > 0.30 m.
+- Prediction before the run: WV and NY fall 0.3-0.8 m; CO and SD (already low) fall 0.1-0.3 m, which is the risk.
+  A KEEP widens to the other 6 DEV sites; G1+G3 together is the next probe either way only if G3 alone shows a signal.
+
+## Probe P2 result (8 Dec 23:16 UTC): G3 KEEP
+| Site | RT-3 A | G1 | G3 | channel cells | land-cover n there |
+|---|---|---|---|---|---|
+| CO 09143000 | −0.29 | −0.29 | −0.29 | 27,992 | 0.117 |
+| SD 06402430 | −0.37 | −0.36 | −0.34 | 14,445 | 0.070 |
+| WV 03202750 (bridge) | +1.22 | +1.10 | +0.60 | 97,799 | 0.107 |
+| NY 04276842 | +1.57 | +1.19 | +1.12 | 57,513 | 0.100 |
+
+report.mjs: "G3: KEEP — median |error| 0.792 → 0.471 m over 4 sites (gain 0.322, needs ≥ 0.10), worst site growth 0 m".
+Median signed error +0.46 (A) → +0.41 (G1) → +0.16 (G3). All 4 runs loaded NLCD (no "unavailable" line).
+- The channel cells really were under forest/brush n (mean 0.10-0.12 at 3 of 4 sites). Smoothing them lowered WV 0.6 m,
+  close to the 0.6 m the NLCD-outage accident showed. CO and SD (low readers) did not move down: no harm.
+- NY moved only 0.45 m vs A (0.07 m beyond G1): about 1.1 m high remains there, cause still unknown.
+- Caveat: 4 sites, the gain leans on WV. A signal, not proof. G3 runs are slower (NY 3805 s vs 2201 s with G1).
+- Next (pre-registered in P2): G3 at the other 6 DEV sites, same pass line over all 10; then G1+G3 together.
+Run folder on THE-COW: fast/results/20261208_231628 (README.md, fast.json); chart `fast-errors-A-G1-G3.png` here.
+
+## G3 widened to all 10 DEV sites (9 Dec 03:52 UTC, Kyle's go 00:14Z): KEEP, marginally
+| Site | RT-3 A | G3 | land-cover n on channel |
+|---|---|---|---|
+| CO 09143000 | −0.29 | −0.29 | 0.117 |
+| SD 06402430 | −0.37 | −0.34 | 0.070 |
+| AL 0242354750 | +0.51 | −0.12 | 0.076 |
+| MN 05063398 * | +0.64 | +0.48 | 0.055 |
+| WV 03202750 * | +1.22 | +0.60 | 0.107 |
+| PA 01452000 | +0.18 | −0.04 | 0.054 |
+| NY 04276842 | +1.57 | +1.12 | 0.100 |
+| NH 010965852 * | +1.23 | +0.74 | 0.097 |
+| TN 03431060 * | +0.82 | +0.54 | 0.068 |
+| CA 10265150 | −0.36 | −0.46 | — |
+
+report.mjs: "G3: KEEP — median |error| 0.576 → 0.471 m over 10 sites (gain 0.105, needs ≥ 0.10), worst site growth 0.105 m".
+Median signed error +0.58 → +0.22 m. 8 better, CO same, CA worse 0.10. Within ±0.30: 2 → 3.
+- Cleared the line by 0.005 m: keep, but weakly. The rough-land-cover sites gain 0.5-0.6 m, smooth ones 0.1-0.2 m.
+- A single n 0.035 pushes low readers lower (CA, AL overshoot): channel n is not one number.
+- All 4 bridge sites (*) and NY stay 0.5-1.1 m high: G3 fixes the general high bias, not those. G2 (scour) untested.
+- TN: a measurement exactly at the lowest step flow was dropped ("outside stepped range"), 2 of 3 points; median is
+  0.471 either way. Scorer edge case to fix (inclusive bound).
+- Not an intermediate-exam candidate yet: the gain is marginal. Next probes: G3+G2 at the 4 bridge sites; NY on its own.
+
+## Amendment P3 (9 Dec 04:45 UTC, Kyle chose it on a card; before any run): G2 scour on top of G3 at the bridge sites
+- **G32** = G3 + `bridgeScour: 0.5` with no G1: the stem gets a near-zero section (BED-3 bankfull footprint, depth 1e-6 m)
+  plus the scour depth k·Dbf under road/rail decks, decaying to 4W downstream. Only the scour hole is carved. The
+  flattened-surface carve is dropped as in G3.
+- Sites: MN 05063398, WV 03202750, NH 010965852, TN 03431060 (all still +0.48 to +0.74 m after G3). About 2.5 h of GPU.
+- **Pass line:** KEEP if median |error| over the 4 bridge sites falls ≥ 0.10 m vs G3 and no site grows > 0.30 m.
+- Prediction: if the scour hole is the cause, 0.2-0.5 m off each; if the reading cells sit upstream of the deck (backwater),
+  little change and the lead moves to deck contraction or the gauge's position.
+
+## Probe P3 result (9 Dec 15:35 UTC): G32 (bridge scour on G3) DROP, stopped after 3 of 4
+| Site | G3 biasM | G32 biasM | bridges scoured | scour volume |
+|---|---|---|---|---|
+| MN 05063398 | +0.452 | +0.452 (identical) | 0 (OSM deck does not reach the NHD stem) | 0 |
+| WV 03202750 | +0.425 (n 3) | +0.505 (n 4; shared 3 points each +2 cm) | 1 | 2,551 m³ |
+| NH 010965852 | +0.663 | +0.681 (each point +1-3 cm) | 2 | 729 m³ |
+| TN 03431060 | +0.54 | not run | | |
+
+- The pass line cannot be met whatever TN does (TN at 0.00 m would give a ~0.02 m median gain, needs 0.10), so the
+  probe was stopped to free the GPU. THE-COW rebooted at 05:32Z mid-probe; MN had finished, WV/NH/TN were resumed.
+- A scour hole below the deck raises the gauge 1-3 cm instead of lowering it: the extra area slows the water there.
+  The bed at the bridge is not what holds the bridge sites 0.5-0.7 m high. G2 is dropped.
+- Leads left for the bridge sites: where the reading cells sit relative to the deck (gauges on bridges read the
+  upstream face), deck/pier contraction, or a downstream control. A CPU look at gauge-vs-deck geometry comes first.
+- MN found no crossing: steadyTest.bridgeTol (db4f8e4) extends deck ends for later use.

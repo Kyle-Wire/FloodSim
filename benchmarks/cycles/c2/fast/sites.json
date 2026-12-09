@@ -1,0 +1,13 @@
+{ "note": "Flood cycle 2 fast-loop DEV set (../FASTLOOP.md): 10 of the 23 RT-3 intermediate sites, spent DEV since 7 Dec 2026. Picked for spread (5 high with a positive bed deficit, 4 of them with a road bridge just above the gauge; 2 near zero; 3 low) and to keep GPU time down (VA and KY left out as the longest runs; RI left out as a likely structure, the riverbed thread runs it). error = RT-3 configuration A high-row error (m, model minus measured).",
+  "sites": [
+    { "id": "09143000", "state": "Colorado", "error": -0.290, "bridge": false },
+    { "id": "06402430", "state": "South Dakota", "error": -0.366, "bridge": false },
+    { "id": "0242354750", "state": "Alabama", "error": 0.514, "bridge": false },
+    { "id": "05063398", "state": "Minnesota", "error": 0.637, "bridge": true },
+    { "id": "03202750", "state": "West Virginia", "error": 1.218, "bridge": true },
+    { "id": "01452000", "state": "Pennsylvania", "error": 0.182, "bridge": false },
+    { "id": "04276842", "state": "New York", "error": 1.572, "bridge": false },
+    { "id": "010965852", "state": "New Hampshire", "error": 1.228, "bridge": true },
+    { "id": "03431060", "state": "Tennessee", "error": 0.824, "bridge": true },
+    { "id": "10265150", "state": "California", "error": -0.359, "bridge": false }
+  ] }

@@ -1,0 +1,77 @@
+RT-3 stall, 08053500 (p3), 2026-12-07 19:11:56Z; no level read
+rule: past first Fill: line; log quiet 1322 s (> 1200); GPU 0/0/0 % at 1 min apart (< 5)
+--- job log, last 60 lines:
+12:34:55 PM    model time 4.1 h
+12:35:25 PM    model time 4.2 h
+12:35:55 PM    model time 4.3 h
+12:37:56 PM    Checkpoint at 4:40 of the run: 198 MB in 7.4 s
+12:39:26 PM    model time 5.1 h
+12:39:56 PM    model time 5.2 h
+12:40:26 PM    model time 5.3 h
+12:43:27 PM    model time 6.0 h
+12:43:57 PM    model time 6.2 h
+12:44:27 PM    model time 6.3 h
+12:47:27 PM    model time 7.0 h
+12:47:57 PM    Checkpoint at 7:03 of the run: 199 MB in 7.6 s
+12:47:57 PM    model time 7.1 h
+12:48:27 PM    model time 7.2 h
+12:48:57 PM    model time 7.3 h
+12:51:57 PM    model time 8.0 h
+12:52:27 PM    model time 8.2 h
+12:52:57 PM    model time 8.3 h
+12:56:28 PM    model time 9.1 h
+12:56:58 PM    model time 9.2 h
+12:57:58 PM    Checkpoint at 9:26 of the run: 199 MB in 7.5 s
+1:00:28 PM    model time 10.0 h
+1:00:58 PM    model time 10.2 h
+1:01:28 PM    model time 10.3 h
+1:04:28 PM    model time 11.0 h
+1:04:58 PM    model time 11.1 h
+1:05:28 PM    model time 11.3 h
+1:08:33 PM    Checkpoint at 11:50 of the run: 197 MB in 7.2 s
+1:09:03 PM    model time 12.1 h
+1:09:33 PM    model time 12.2 h
+1:10:03 PM    model time 12.3 h
+1:13:03 PM    model time 13.1 h
+1:13:33 PM    model time 13.2 h
+1:14:03 PM    model time 13.3 h
+1:17:04 PM    model time 14.1 h
+1:17:34 PM    model time 14.2 h
+1:18:11 PM    model time 14.3 h
+1:18:41 PM    Checkpoint at 14:19 of the run: 195 MB in 7.4 s
+1:21:11 PM    model time 15.1 h
+1:21:41 PM    model time 15.2 h
+1:22:12 PM    model time 15.3 h
+1:25:10 PM    model time 16.1 h
+1:25:40 PM    model time 16.2 h
+1:28:46 PM    Checkpoint at 16:50 of the run: 195 MB in 7.4 s
+1:29:16 PM    model time 17.1 h
+1:29:46 PM    model time 17.2 h
+1:33:17 PM    model time 18.1 h
+1:33:47 PM    model time 18.2 h
+1:36:47 PM    model time 19.1 h
+1:37:17 PM    model time 19.3 h
+1:38:54 PM    Checkpoint at 19:35 of the run: 195 MB in 7.7 s
+1:39:54 PM    model time 20.1 h
+1:40:24 PM    model time 20.2 h
+1:42:54 PM    model time 21.0 h
+1:43:24 PM    model time 21.2 h
+1:46:24 PM    model time 22.2 h
+1:46:54 PM    model time 22.3 h
+1:48:54 PM    Checkpoint at 22:49 of the run: 193 MB in 8.0 s
+1:49:24 PM    model time 23.1 h
+1:49:54 PM    model time 23.3 h
+--- nvidia-smi:
+utilization.gpu [%], memory.used [MiB], temperature.gpu, clocks.current.sm [MHz]
+0 %, 3847 MiB, 36, 180 MHz
+--- page snapshot:
+profile C:\Users\kylew\AppData\Local\Temp\floodsim-batch-Epw4AC, DevTools port 57855
+page: FloodSim Map http://localhost:57854/app/map.html?project=RT-3%2008053500%20A
+visibility/time: {"vis":"hidden","hasFocus":false,"nowS":12473.6005,"gpu":true}
+--- app log panel (#log), last 80 lines:
+"46 entries\nDEM 2,648 × 4,688 at 1 mnative 1 m lidar · TX_Pecos_Dallas_2018_D19, TX_Pecos_Dallas_2018_D19\n436 buildings, 191 road segmentsOpenStreetMap contributors, ODbL\nNLCD 2021 land cover → Manning’s n, impervious %\n93 soil map units → infiltrationD, B, C, A\nAtlas 14 at site: 100-yr 1-hr 91 mmVol. 11 v2, Texas\nFEMA: 21 % of the area in the 1 % floodplain, BFE 607.3–633.1 ftX 52 %, AE 14 %, A 7 %, floodway 0 % · 35 BFE lines / cross-sections · NAVD88 · FEMA NFHL\nTerrain conditioned10.28 ha buildings as walls · 28.85 ha streets (lidar curbs kept as surveyed) · 0 mapped culverts linked · 3 mapped streams moved onto the 1 m thalweg (mean 2.8 m off the line) · 0 road embankments, 0 fills under mapped bridges and 1 channel humps breached\nWatershed: a river enters from a large basin; 21289.92 ha more drains in locallysurface drainage on 3DEP at 10 m\nOpened project RT-3 08053500 Asaved \nRiver inflow: steady-flow test at Denton Creek: 265.05 m³/s for 620 min, 176.70 m³/s for 620 min, 117.80 m³/s for 620 minbenchmarks/rating\nFill: 1 of 20.67 h at 265.046 m³/s (953,628 m³ in)\nFill: 2 of 20.67 h at 265.046 m³/s (1,907,698 m³ in)\nFill: 3 of 20.67 h at 265.046 m³/s (2,861,922 m³ in)\nFill: 4 of 20.67 h at 265.046 m³/s (3,816,210 m³ in)\nFill: 5 of 20.67 h at 265.046 m³/s (4,770,289 m³ in)\nFill: 6 of 20.67 h at 265.046 m³/s (5,724,112 m³ in)\nFill: 7 of 20.67 h at 265.046 m³/s (6,677,935 m³ in)\nFill: 8 of 20.67 h at 265.046 m³/s (7,631,758 m³ in)\nFill: 9 of 20.67 h at 265.046 m³/s (8,585,581 m³ in)\nFill: 10 of 20.67 h at 265.046 m³/s (9,540,240 m³ in)\nFill: 11 of 20.67 h at 265.046 m³/s (10,494,995 m³ in)\nFill: 12 of 20.67 h at 265.046 m³/s (11,449,750 m³ in)\nFill: 13 of 20.67 h at 265.046 m³/s (12,404,504 m³ in)\nFill: 14 of 20.67 h at 265.046 m³/s (13,359,259 m³ in)\nFill: 15 of 20.67 h at 265.046 m³/s (14,314,014 m³ in)\nFill: 16 of 20.67 h at 265.046 m³/s (15,268,768 m³ in)\nFill: 17 of 20.67 h at 265.046 m³/s (16,223,523 m³ in)\nFill: 18 of 20.67 h at 265.046 m³/s (17,178,278 m³ in)\nFill: 19 of 20.67 h at 265.046 m³/s (18,131,550 m³ in)\nFill: 20 of 20.67 h at 265.046 m³/s (19,084,442 m³ in)\nSettle: hour 21, 95 % of wet cells changed under 0.0 cm (limit 1.0 cm), 267.6 ha wet\nSettled after 20.67 h of fill\nFill: 20.67 h at 265.046 m³/s before the steps (19,722,879 m³ in, 5517.7 s)\nDenton Creek: enters across the model edge over 18 m of channel; the edge is closed across it and the flow goes in just inside\nCheckpoint at 2:20 of the run: 198 MB in 7.3 s\nCheckpoint at 4:40 of the run: 198 MB in 7.4 s\nExport frames now every 10 min: at the one chosen they would pass 1.5 GB in the page\nCheckpoint at 7:03 of the run: 199 MB in 7.6 s\nCheckpoint at 9:26 of the run: 199 MB in 7.5 s\nExport frames now every 20 min: at the one chosen they would pass 1.5 GB in the page\nCheckpoint at 11:50 of the run: 197 MB in 7.2 s\nCheckpoint at 14:19 of the run: 195 MB in 7.4 s\nCheckpoint at 16:50 of the run: 195 MB in 7.4 s\nCheckpoint at 19:35 of the run: 195 MB in 7.7 s\nExport frames now every 40 min: at the one chosen they would pass 1.5 GB in the page\nCheckpoint at 22:49 of the run: 193 MB in 8.0 s"
+--- console messages Edge still holds (4):
+[log warning] rendering: The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127
+[log error] network: Failed to load resource: the server responded with a status of 404 (Not Found)
+[log error] network: Failed to load resource: the server responded with a status of 404 (Not Found)
+[log error] network: Failed to load resource: the server responded with a status of 404 (Not Found)

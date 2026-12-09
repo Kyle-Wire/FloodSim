@@ -61,6 +61,53 @@ export { loadBed3 } from './bed3.js';
 export function bed3Bankfull(areaKm2, q2, lat, lon, alt = NaN, division = null) {
   return bed3Predict({ areaKm2, q2, lat, lon, alt, division });
 }
+/**
+ * Cycle 2 G1 (benchmarks/cycles/c2/FASTLOOP.md): the channel the lidar could not see is the water it was flown over,
+ * not the bankfull section (c1 F1b carved bankfull W·D and set two Colorado rivers 0.8-1.0 m low). BED-3 width and mean
+ * depth at the flight-day flow, taken as `ratio` × Q2 when the flight's flow is not known (leaf-off flights fly low to
+ * moderate water). Same arguments as bed3Bankfull plus the ratio. Call loadBed3() first.
+ */
+export function bed3Flight(areaKm2, q2, lat, lon, alt = NaN, ratio = 0.1) {
+  const p = bed3Predict({ areaKm2, q2, q: ratio * q2, lat, lon, alt });
+  return { W: p.W, D: p.D, shape: p.shape };
+}
+/**
+ * Cycle 2 G2 (FASTLOOP.md, lead H5): extra depth for the scour pool a road bridge leaves just below it, which the lidar
+ * can't see under the water. Per station s (m along a stem, downstream positive) and bridges at sb (same chainage):
+ * k · Dbf · 1 within half a bankfull width of the deck, then exp(−x / (2 W)) to 4 W downstream, 0 elsewhere. Untested
+ * physics (B1 step 1 found the gap, not the cause): a switch for the fast loop, not a design rule.
+ */
+export function scourDepth(s, sb, Wbf, Dbf, k) {
+  let best = 0;
+  for (const b of sb) {
+    const x = s - b; let f = 0;
+    if (x >= -Wbf / 2 && x <= Wbf / 2) f = 1; else if (x > Wbf / 2 && x <= 4 * Wbf) f = Math.exp(-(x - Wbf / 2) / (2 * Wbf));
+    best = Math.max(best, k * Dbf * f);
+  }
+  return best;
+}
+/**
+ * Cycle 2 G2: where lines (e.g. bridge decks, [[x, y], …] in cells) cross a polyline (the stem, cells, in flow order).
+ * → chainages along the stem in metres (cell size dx), sorted.
+ */
+export function stemCrossings(stem, lines, dx, tol = 0) { // tol (m): each deck's end segments are extended by tol, for a stem a few metres off the mapped deck end (MN 05063398, P3)
+  const cum = [0]; for (let i = 1; i < stem.length; i++) cum.push(cum[i - 1] + Math.hypot(stem[i][0] - stem[i - 1][0], stem[i][1] - stem[i - 1][1]) * dx);
+  const out = [];
+  for (const L0 of lines) {
+    const L = L0.map(p => [...p]), ext = (i, j) => { const dxy = [L[i][0] - L[j][0], L[i][1] - L[j][1]], d = Math.hypot(...dxy); if (d > 0 && tol > 0) { L[i][0] += dxy[0] / d * tol / dx; L[i][1] += dxy[1] / d * tol / dx; } };
+    if (L.length > 1) { ext(0, 1); ext(L.length - 1, L.length - 2); }
+    for (let a = 0; a + 1 < L.length; a++) {
+    const [p0, p1] = [L[a], L[a + 1]];
+    for (let i = 0; i + 1 < stem.length; i++) {
+      const [q0, q1] = [stem[i], stem[i + 1]], rx = p1[0] - p0[0], ry = p1[1] - p0[1], sx = q1[0] - q0[0], sy = q1[1] - q0[1], den = rx * sy - ry * sx;
+      if (!den) continue;
+      const t = ((q0[0] - p0[0]) * sy - (q0[1] - p0[1]) * sx) / den, u = ((q0[0] - p0[0]) * ry - (q0[1] - p0[1]) * rx) / den;
+      if (t >= 0 && t <= 1 && u >= 0 && u <= 1) out.push(cum[i] + u * (cum[i + 1] - cum[i]));
+    }
+  }
+  }
+  return out.sort((x, y) => x - y);
+}
 /** Bankfull width and depth (m) for a drainage area (km²). */
 export function bankfull(areaKm2, curve = CURVES.USA) {
   return { W: curve.w[0] * areaKm2 ** curve.w[1], D: curve.d[0] * areaKm2 ** curve.d[1] };
@@ -228,7 +275,8 @@ export function sectionCarve(z, nx, ny, dx, lines, { step = 5, minW = 0 } = {}) 
       const tx = (bx - ax) * dx / L, ty = (by - ay) * dx / L;
       for (let d = carry; d <= L; d += step) {
         const f = d / L, W = per ? ln.Wp[s] + (ln.Wp[s + 1] - ln.Wp[s]) * f : ln.W, D = per ? ln.Dp[s] + (ln.Dp[s + 1] - ln.Dp[s]) * f : ln.D;
-        st.push({ x: ax + (bx - ax) * f, y: ay + (by - ay) * f, tx, ty, W, D, n: st.length });
+        const X = ln.Xp ? ln.Xp[s] + (ln.Xp[s + 1] - ln.Xp[s]) * f : 0; // c2 G2: extra depth (scour) at this station
+        st.push({ x: ax + (bx - ax) * f, y: ay + (by - ay) * f, tx, ty, W, D, X, n: st.length });
       }
       carry = (carry - L) % step; if (carry < 0) carry += step;
     }
@@ -247,7 +295,7 @@ export function sectionCarve(z, nx, ny, dx, lines, { step = 5, minW = 0 } = {}) 
       let lo = zt, hi = zt + 10;
       for (let it = 0; it < 40; it++) { const mid = (lo + hi) / 2, [l, r] = span(mid); if ((r - l + 1) * du >= W) hi = mid; else lo = mid; }
       const Lbf = hi, [l, r] = span(Lbf); let Al = 0; for (let k = l; k <= r; k++) Al += Math.max(0, Lbf - b.v[k]) * du;
-      const miss = Math.max(0, W * D - Al), dc = Math.min(1.5 * D, 1.5 * miss / W);
+      const miss = Math.max(0, W * D - Al), dc = Math.min(1.5 * D, 1.5 * miss / W) + (p.X || 0);
       // centre the carve on the middle of the bankfull span: on an unflattened water surface the lowest point is noise
       const um = (b.u[l] + b.u[r]) / 2, mx = cx + nxv * um / dx, my = cy + nyv * um / dx;
       secs.push({ x: mx, y: my, dc, Al, Lbf, W, n: p.n });
