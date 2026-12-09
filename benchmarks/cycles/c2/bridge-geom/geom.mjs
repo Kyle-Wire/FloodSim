@@ -14,6 +14,7 @@ const projectsDir = process.env.FLOODSIM_PROJECTS || path.join(homedir(), 'Docum
 const SITES = [['05063398', 'MN', true], ['03202750', 'WV', true], ['010965852', 'NH', true], ['03431060', 'TN', true], ['04276842', 'NY', false],
   ['09143000', 'CO', false], ['06402430', 'SD', false], ['0242354750', 'AL', false], ['01452000', 'PA', false], ['10265150', 'CA', false]];
 const fast = JSON.parse(fs.readFileSync(path.join(here, '..', 'fast', 'results', '20261209_035239', 'fast.json'), 'utf8'));
+const VARIANT = process.env.C2_VARIANT || 'G3', ONLY_SITES = (process.env.C2_PROBE || '').split(/\s+/).filter(Boolean); // e.g. C2_VARIANT=G34 C2_PROBE=04276842: writes geom-G34.json only
 const NOT_ROAD = /footway|cycleway|path|pedestrian|steps|bridleway/; // as app/map.js G2
 
 // every cached Overpass answer: bridges by the src/ingest.js rule (highway or railway way, bridge tag not no/low-water)
@@ -60,8 +61,8 @@ function at(stem, cum, ch) { // point on the stem at chainage ch
 const r2 = v => v == null ? null : Math.round(v * 100) / 100, r0 = v => v == null ? null : Math.round(v);
 
 const out = [];
-for (const [site, st, bridgeSite] of SITES) {
-  const name = `C2 ${site} G3`, dir = path.join(projectsDir, name);
+for (const [site, st, bridgeSite] of SITES.filter(([id]) => !ONLY_SITES.length || ONLY_SITES.includes(id))) {
+  const name = `C2 ${site} ${VARIANT}`, dir = path.join(projectsDir, name);
   const proj = JSON.parse(fs.readFileSync(path.join(dir, 'project.json'), 'utf8')), rt1 = JSON.parse(fs.readFileSync(path.join(dir, 'rt1.json'), 'utf8'));
   const sd = JSON.parse(proj.inputs.steadyTest), zone = rt1.zone, W = rt1.bankfull.W;
   const runs = fs.readdirSync(path.join(dir, 'runs')).filter(r => /^2/.test(r) && fs.existsSync(path.join(dir, 'runs', r, 'rt2-score.json'))).sort(), run = runs.at(-1);
@@ -107,6 +108,7 @@ for (const [site, st, bridgeSite] of SITES) {
     errorG3: fs_?.G3 ?? null, errorA: fs_?.A ?? null,
   });
 }
+if (VARIANT !== 'G3') { fs.writeFileSync(path.join(here, `geom-${VARIANT}.json`), JSON.stringify({ made: new Date().toISOString(), variant: VARIANT, sites: out }, null, 1)); console.log(JSON.stringify(out.map(s => ({ site: s.site, run: s.run, nearestDeck: s.nearestDeck, wseTop: s.wseTop })), null, 1)); process.exit(0); }
 fs.writeFileSync(path.join(here, 'geom.json'), JSON.stringify({ made: new Date().toISOString(), note: 'chainage m along steadyTest.bedStem from its upstream end, downstream positive; decks = cached Overpass road/rail bridge ways (src/ingest.js rule, G2 kind filter) with any vertex within 300 m of the stem; crossings with a 20 m deck-end tolerance; WSE from the scored G3 run max_wse grid (= top step)', sites: out }, null, 1));
 const row = s => `| ${s.state} ${s.site} | ${s.bridgeSite ? 'yes' : ''} | ${s.chainage.crossings.length ? s.chainage.crossings.join(', ') : '—'} | ${s.chainage.gauge} (${s.gaugeOffStemM} m off) | ${s.chainage.cells.mean} [${s.chainage.cells.min}…${s.chainage.cells.max}] | ${s.nearestDeck ? s.nearestDeck.gaugeMinusDeckM : '—'} | ${s.nearestDeck?.cellsWhere ?? 'no deck on the stem'}${s.nearestDeck?.cellsSplit ? ` (${s.nearestDeck.cellsSplit.up} up / ${s.nearestDeck.cellsSplit.under} under / ${s.nearestDeck.cellsSplit.down} down)` : ''} | ${s.nearestDeck && !s.nearestDeck.within5W ? '(' + (s.wseTop.headDropAcrossDeckM ?? '—') + ', far)' : s.wseTop.headDropAcrossDeckM ?? '—'} | ${s.wseTop.slopeDropOver2W} | ${s.wseTop.gaugeUpW ?? '—'} / ${s.wseTop.gauge ?? '—'} / ${s.wseTop.gaugeDownW ?? '—'} | ${s.wseTop.cells ?? '—'} / ${s.wseTop.scoredLevel ?? '—'} | ${s.errorG3 == null ? '—' : (s.errorG3 > 0 ? '+' : '') + s.errorG3.toFixed(2)} |`;
 fs.writeFileSync(path.join(here, 'README.md'), `# Cycle 2: gauges and bridge decks on the DEV stems (G3 runs)

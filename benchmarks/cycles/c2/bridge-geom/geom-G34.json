@@ -1,0 +1,105 @@
+{
+ "made": "2026-12-09T16:34:28.925Z",
+ "variant": "G34",
+ "sites": [
+  {
+   "site": "04276842",
+   "state": "NY",
+   "bridgeSite": false,
+   "project": "C2 04276842 G34",
+   "run": "2026-12-09_113303",
+   "stemLenM": 3070,
+   "bankfullW": 15.13,
+   "gaugeOffStemM": 1,
+   "chainage": {
+    "gauge": 1044,
+    "cells": {
+     "mean": 1048,
+     "min": 993,
+     "max": 1101,
+     "n": 58
+    },
+    "crossings": [
+     316,
+     1127,
+     2149
+    ]
+   },
+   "decks": [
+    {
+     "id": 1415222436,
+     "kind": "tertiary",
+     "name": "Middle Road",
+     "widthM": null,
+     "cross0": [],
+     "cross20": [
+      316
+     ],
+     "nearCh": 317,
+     "nearOffM": 4
+    },
+    {
+     "id": 1415222434,
+     "kind": "residential",
+     "name": "Fish Hatchery Road",
+     "widthM": null,
+     "cross0": [],
+     "cross20": [
+      1127
+     ],
+     "nearCh": 1127,
+     "nearOffM": 1
+    },
+    {
+     "id": 1415222432,
+     "kind": "tertiary",
+     "name": "Creek Road",
+     "widthM": null,
+     "cross0": [
+      2149
+     ],
+     "cross20": [
+      2149
+     ],
+     "nearCh": 2139,
+     "nearOffM": 13
+    }
+   ],
+   "nearestDeck": {
+    "ch": 1127,
+    "id": 1415222434,
+    "kind": "residential",
+    "name": "Fish Hatchery Road",
+    "gaugeMinusDeckM": -83,
+    "cellsMinusDeckM": -79,
+    "cellsWhere": "upstream face",
+    "cellsSplit": {
+     "up": 58,
+     "under": 0,
+     "down": 0
+    },
+    "within5W": true
+   },
+   "wseTop": {
+    "stepQ": 48.988,
+    "scoredLevel": 67.8815,
+    "cells": 67.91,
+    "gaugeUpW": 68.21,
+    "gauge": 67.7,
+    "gaugeDownW": 67.74,
+    "deckUpW": 66.49,
+    "deckDownW": 65.95,
+    "cellsBySide": {
+     "up": 67.91,
+     "under": null,
+     "down": null
+    },
+    "headDropAcrossDeckM": 0.55,
+    "sampleRadiusM": 7.56,
+    "slopeDropOver2W": 0.41
+   },
+   "errorG3": 1.121,
+   "errorA": 1.572
+  }
+ ]
+}
