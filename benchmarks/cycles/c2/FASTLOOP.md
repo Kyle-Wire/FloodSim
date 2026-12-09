@@ -164,3 +164,11 @@ NY error +1.12 → +1.12 m; gauge levels identical to 0.1 mm. 3 decks opened (51
 Fish Hatchery Rd fell 0.38 → 0.14 m and the water above Middle Road dropped up to 1.9 m, but the creek is steep (1.35 %)
 and the gauge sits ~1.2 m above that backwater. Bridges are ruled out at all five high sites (bridge-geom/FINDINGS.md P4).
 Next: the channel shape and bed in the reach at each gauge (CPU look first).
+
+## Amendment P5 (9 Dec ~17:30 UTC, Kyle: "you can use the GPU"; written before scoring): G13
+gauge-reach/FINDINGS.md: after G3 the error tracks the bed deficit at the gauge (ρ 0.84, n 10; P29 had 0.74 before G3).
+NY's +1.12 is likely the gauge's mapped position on a 1.35 % creek (the model matches the top stage 60 m downstream).
+WV holds water up to a 1.5 m drop 200 m below the gauge (cause unknown); CO/SD/CA read low with model channels far
+bigger than measured (weir/flume control missing; CA is a flume).
+- **G13** = G3 + G1 (bedFlight 0.1). G1 was only tested without G3. Order NY, NH, MN, WV, TN, then AL, PA, CA (~5 h).
+- **Pass line:** median |error| falls ≥ 0.10 m vs G3 over the sites run and no site grows > 0.30 m.
