@@ -199,3 +199,10 @@ water (AL, PA, CA). A gauge-free stand-in for "lidar hides the bed": the station
   Expect high at NY/NH, low at AL/PA/CA. If the split goes the wrong way, stop: the gate does not see what we need.
 - Probe: the same 8 sites as G13 (NY, NH, MN, WV, TN, AL, PA, CA), overnight.
 - **Pass line:** median |error| over the 8 falls ≥ 0.10 m vs G3 and no site grows > 0.30 m.
+
+## P6 step 0 result (9 Dec ~23:50 UTC): STOP, G135 not run
+Share of stem stations within 300 m of the gauge that G5 calls hydro-flattened (tol 0.05): NY 0.42, NH 0.76, MN 0.34,
+WV 0.61, TN 0.84 vs AL 0.36, PA 0.61, CA 0.94. The controls are as flat or flatter (CA flattest at every tolerance), so
+the gate cannot target the high readers; GPU not used. Flatness is not the signal: lidar bed height vs measured water is,
+and that needs a gauge-free stand-in (idea: lowest lidar per station vs a regional low-flow depth, CPU check first).
+gauge-reach/flatgate.mjs, flatgate-*.json, FINDINGS.md item 9. G5 code stays, off by default.
