@@ -158,3 +158,9 @@ than the slope. FloodSim leaves the ground under mapped bridges as the lidar has
 - Probe: NY 04276842 only (~1 h GPU). **Pass line:** keep for a wider look if NY's error falls ≥ 0.10 m vs G3 (+1.12)
   and the log shows a deck opened. Prediction: 0.2-0.4 m off NY if the deck fill is the backwater; ~0 if the backwater
   comes from the bridge's form loss or the abutments outside the bankfull footprint.
+
+## Probe P4 result (9 Dec 16:33 UTC): G34 open NY decks: no change, G4 not kept
+NY error +1.12 → +1.12 m; gauge levels identical to 0.1 mm. 3 decks opened (511 cells, 434 m³). The extra head at
+Fish Hatchery Rd fell 0.38 → 0.14 m and the water above Middle Road dropped up to 1.9 m, but the creek is steep (1.35 %)
+and the gauge sits ~1.2 m above that backwater. Bridges are ruled out at all five high sites (bridge-geom/FINDINGS.md P4).
+Next: the channel shape and bed in the reach at each gauge (CPU look first).
