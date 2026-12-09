@@ -22,7 +22,7 @@ const newest = (p) => {
 };
 const rows = SITES.map(s => {
   const r = { id: s.id, state: s.state, bridge: s.bridge, A: s.error };
-  for (const v of ['G1', 'G12', 'G3', 'G32', 'main']) {
+  for (const v of ['G1', 'G12', 'G3', 'G32', 'G34', 'main']) {
     const n = newest(`C2 ${s.id} ${v}`); if (!n) { r[v] = null; continue; }
     const e = siteError(n.sc); r[v] = e.scored ? rd(e.error) : null; r[v + 'why'] = e.scored ? null : e.why; r[v + 'run'] = n.run;
   }

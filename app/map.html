@@ -866,6 +866,7 @@ input[type=range]::-moz-range-thumb { width: 11px; height: 11px; border-radius: 
         <button data-v="froude" title="Froude number |u| / √(gh): below 1 the flow is subcritical (waves travel upstream), above 1 supercritical (they cannot); a jump back to subcritical is a hydraulic jump">Froude</button><button data-v="step" title="The time step each cell allows, CFL · Δx / (|u| + |v| + 2√(gh)), against the step the whole grid takes now: the darkest cells set it">Time step</button><button data-v="flow" title="Flow per metre of width, q = h · |u| (m²/s): where the water is actually going">Flow</button>
       </div>
       <div class="legend"><div class="ramp" id="ramp"></div><div class="ticks" id="ticks"></div></div>
+      <div class="note" id="layerNote" hidden></div>
       <div class="note" id="physNote" hidden></div>
       <details class="adv" id="engineHow">
         <summary>How the engine works <small>Physics</small></summary>

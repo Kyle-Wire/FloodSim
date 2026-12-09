@@ -643,6 +643,15 @@ a crest, set either as a height above the lidar ground under it (so it follows t
 - Velocity counts only where the water is at least 5 cm deep. Thinner water at wetting fronts can show 4–6 m/s on steep
   curbs, which would otherwise paint spurious H5/H6 cells.
 - The hover probe shows each at the cursor; under the run readouts, the area in each class and the peak force.
+- **Map colours** (`src/layers.js`). *Arrival* and *Duration* scale to the run: 0 to the time by which 98 % of the
+  flooded cells had flooded (or stayed flooded), rounded to a round end (20 min … 24 h …), so a 24 h storm spreads
+  across the colours as a 1 h storm does; neither end is near white. A line under the legend gives the area that got
+  15 cm deep and when (or for how long). *Grain* is neutral within ±2 % of the soil's own size. *Banks* draws each bank
+  top as a solid square a few metres across.
+- **Empty layers say why.** A peak view with nothing to draw shows the reason under the legend (sediment transport off,
+  the subgrid solver, no river banks in the area, no collapsible soils mapped, nothing reached 15 cm ...) and, where a
+  setting would fix it, a *Turn it on* button. `npm run test:layers` (tests/run-layers-tests.mjs) covers the scales,
+  colours and notes, and that every script in `app/` and `src/` parses.
 - Each run folder gets `hazard_arr.asc`, `hazard_fd2320.asc`, `hazard_fd2320_urban.asc`, `max_dv.asc`,
   `max_force.asc`, `flood_duration_min.asc` and `arrival_min.asc` (with `.prj`), and the class areas in `summary.json`.
 - All of these are tracked every solver step on the GPU (a hazard kernel after the sources), as max depth is; the GPU

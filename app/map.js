@@ -49,6 +49,7 @@ import { antecedentRain } from '../src/antecedent.js';
 import { sedimentCells } from '../src/sediment.js';
 import { findBanks, bankClass, BANK_CLASSES, UNRATED } from '../src/banks.js';
 import { scourCells, scourClass, SCOUR_CLASSES, NOT_ERODIBLE } from '../src/scour.js';
+import { timeRamp, timeSummary, GRAIN_RAMP, bankMarkRadius, layerStatus, rampColor } from '../src/layers.js';
 import { parseObservations, scoreRun, sweepPlan, PARAMS, fromSTN } from '../src/calibrate.js';
 import { fromGeoJSONMap, scoreFloodMap, DEP_CLASSES } from '../src/floodmaps.js';
 import { markBands, mapBands } from '../src/uncertainty.js';
@@ -3085,7 +3086,7 @@ const RAMPS = {
   max: null,
   speed: { stops: [[0, [255, 245, 200]], [0.5, [250, 190, 80]], [1, [235, 110, 40]], [2, [180, 30, 40]], [3, [90, 0, 40]]], max: 3, unit: 'm/s', ticks: [0, 1, 2, 3] },
   hazard: { classes: true }, peakHaz: { classes: true }, scour: { classes: true }, collapse: { classes: true },
-  grain: { stops: [[-50, [40, 90, 170]], [-10, [150, 190, 230]], [0, [240, 240, 240]], [10, [225, 190, 140]], [50, [130, 80, 30]]], min: -50, max: 50, unit: '%', ticks: [-50, -25, 0, 25, 50] },
+  grain: GRAIN_RAMP, // src/layers.js: ±2 % neutral, so a few per cent of coarsening or fining shows
   banks: { classes: true },
   bed: { stops: [[-10, [150, 20, 30]], [-3, [225, 90, 60]], [-0.5, [250, 200, 170]], [0, [240, 240, 240]], [0.5, [190, 215, 245]], [3, [80, 140, 220]], [10, [20, 50, 140]]], min: -10, max: 10, unit: 'cm', ticks: [-10, -5, 0, 5, 10] },
   force: { stops: [[0, [235, 245, 210]], [1, [180, 220, 120]], [3, [250, 190, 70]], [6, [225, 90, 40]], [10, [120, 20, 60]]], max: 10, unit: 'kN/m', ticks: [0, 2, 4, 6, 8, 10] },
@@ -3100,13 +3101,36 @@ const PHYS = new Set(['froude', 'step', 'flow']);
 RAMPS.max = RAMPS.depth;
 const PEAK = new Set(['peakHaz', 'force', 'duration', 'arrival', 'scour', 'bed', 'collapse', 'banks', 'grain']);
 const hazStd = () => STANDARDS[$('hazStd').value];
-function rampColor(r, v) {
-  const st = r.stops; if (v >= st[st.length - 1][0]) return st[st.length - 1][1];
-  for (let i = 1; i < st.length; i++) if (v < st[i][0]) { const [a, ca] = st[i - 1], [b, cb] = st[i], t = (v - a) / (b - a); return [0, 1, 2].map(c => ca[c] + t * (cb[c] - ca[c])); }
-  return st[0][1];
+/** The colour scale for a view: Arrival and Duration follow this run's own spread (src/layers.js timeRamp), the rest are fixed. */
+function rampFor(view) {
+  if ((view === 'duration' || view === 'arrival') && run?.haz) {
+    const hz = run.haz, key = `${view}:${hz.t}`;
+    if (run.timeRamp?.key !== key) run.timeRamp = { key, ramp: timeRamp(view, hz[view]) };
+    return run.timeRamp.ramp;
+  }
+  return RAMPS[view];
+}
+/** The legend's note when the view has nothing to draw: why, and how to get it (src/layers.js layerStatus). */
+function showLayerNote(shown) {
+  const el = $('layerNote'); if (!el) return;
+  const msg = PEAK.has(S.view) ? layerStatus({ view: S.view, run: !!run?.out, sedOn: $('sedOn').checked, sed: !!run?.sed, sub: !!run?.c?.sg, texture: !!model?.f?.texture,
+    bankOn: $('bankOn').checked, banks: run?.banks?.length ?? 0, bankNote: $('bankNote')?.textContent || '', collapseMapped: !!model?.f?.collapse?.some(v => v > 0), scour: !!run?.scour, shown }) : null;
+  if (!msg && (S.view === 'duration' || S.view === 'arrival') && run?.haz) { // proof of life: what the layer holds
+    const line = timeSummary(S.view, run.haz[S.view], (run.F * model.fine.dx) ** 2);
+    el.hidden = !line; el.textContent = line ?? ''; return;
+  }
+  el.hidden = !msg; if (!msg) return;
+  const fix = /“Sediment transport/.test(msg) ? 'sedOn' : /“Bank collapse/.test(msg) ? 'bankOn' : null;
+  el.innerHTML = '';
+  el.append(msg);
+  if (fix) {
+    const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = 'Turn it on'; b.style.marginLeft = '6px';
+    b.onclick = () => { $(fix).checked = true; $(fix).dispatchEvent(new Event('change', { bubbles: true })); const d = $(fix).closest('details'); if (d) { d.open = true; d.closest('details.step')?.setAttribute('open', ''); } $(fix).scrollIntoView({ block: 'center' }); };
+    el.append(b);
+  }
 }
 function drawLegend() {
-  const r = RAMPS[S.view];
+  const r = rampFor(S.view);
   if (r.classes) {
     const st = S.view === 'banks' ? { classes: BANK_CLASSES.map(c => ({ label: c.name.split(' (')[0], text: 'Probability of bank collapse: ' + c.name, color: c.color })), note: 'Bank collapse: the highest probability over the run that each bank top fails, given it stood at the start (planar failure through the toe, the soil’s c′ and φ′ with roots, river confinement, lagged bank water table; c′ ±40 %, tan φ′ ±10 %). Grey: stands only on strength the survey lacks (rock, cementation), not rated. No bathymetry: the toe is the lidar water surface.' }
       : S.view === 'collapse' ? { classes: COLLAPSE_CLASSES.map((label, i) => ({ label, text: label + ' collapse susceptibility, wetted by the flood', color: [[225, 225, 210], [245, 210, 120], [230, 130, 60], [150, 40, 90]][i] })), note: 'Collapsible soils: SSURGO screening (loess / eolian / fan parent material, low dry density, silty, dry climate, gypsum) where the flood ponded 5 cm or soaked in 5 cm. A flag for geotechnical follow-up, not a prediction.' }
@@ -3117,7 +3141,8 @@ function drawLegend() {
   } else {
     const lo = r.min ?? 0; $('ramp').style.background = `linear-gradient(90deg, ${r.stops.map(([v, c]) => `rgb(${c}) ${((v - lo) / (r.max - lo) * 100).toFixed(0)}%`).join(',')})`;
     $('ticks').innerHTML = r.ticks.map((t, i) => `<span>${t}${i === r.ticks.length - 1 ? '+ ' + r.unit : ''}</span>`).join('');
-    $('ticks').title = S.view === 'step' ? 'How many times the grid’s step this cell could take on its own: the darkest cells set the step for every cell (local time stepping lets the rest take up to 8×)' : '';
+    if (S.view === 'duration' || S.view === 'arrival') $('ticks').title = S.view === 'arrival' ? 'When each cell first got 15 cm deep, from the start of the rain. The scale follows this run (0 to the time 98 % of flooded cells had flooded by).' : 'How long each cell stayed deeper than 15 cm. The scale follows this run (0 to the time 98 % of flooded cells stayed under).';
+    else $('ticks').title = S.view === 'step' ? 'How many times the grid’s step this cell could take on its own: the darkest cells set the step for every cell (local time stepping lets the rest take up to 8×)' : '';
   }
 }
 
@@ -3150,10 +3175,11 @@ function drawDepth() {
   const img = ctx.createImageData(W, H), px = img.data, view = S.view;
   const peak = PEAK.has(view), depth = fineField(view === 'max' || peak ? 'max' : 'depth'), hmin = S.hmin;
   const phys = PHYS.has(view) ? physicsNow() : null;
-  const r = RAMPS[view], st = hazStd(), hz = run.haz, std = $('hazStd').value;
-  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+  const r = rampFor(view), st = hazStd(), hz = run.haz, std = $('hazStd').value;
+  let shown = 0;
+  for (let j = 0; j < H && view !== 'banks'; j++) for (let i = 0; i < W; i++) { // banks: marks drawn below
     const k = j * W + i, d = depth[k];
-    if ((!(d > hmin) && view !== 'banks') || (run.c.inside && !run.c.inside[ck(i, j)])) continue; // bank tops show dry too
+    if (!(d > hmin) || (run.c.inside && !run.c.inside[ck(i, j)])) continue;
     let col;
     if (view === 'depth' || view === 'max') col = rampColor(r, d);
     else if (peak) { // per solver cell, shown where the cell ever got wet
@@ -3162,7 +3188,6 @@ function drawDepth() {
       else if (view === 'force') { if (!(hz.force[c] > 0)) continue; col = rampColor(r, hz.force[c]); }
       else if (view === 'duration') { if (!(hz.duration[c] > 0)) continue; col = rampColor(r, hz.duration[c] / 60); }
       else if (view === 'bed') { const b = run.sedState?.bed[c] ?? 0; if (Math.abs(b) < 0.001) continue; col = rampColor(r, Math.max(-10, Math.min(10, b * 100))); }
-      else if (view === 'banks') { const p = run.bankCell?.[c]; if (!(p >= 0) && p !== UNRATED) continue; col = p === UNRATED ? [175, 175, 175] : BANK_CLASSES[bankClass(p)].color; }
       else if (view === 'grain') { const sd = run.sedState, d0 = run.sed?.d50[c]; if (!sd || !(sd.size[c] > 0) || !(d0 > 0) || Math.abs(sd.bed[c]) < 0.001) continue; col = rampColor(r, Math.max(-50, Math.min(50, (sd.size[c] / d0 - 1) * 100))); }
       else if (view === 'collapse') { const n = collapseAt(k, i, j); if (n <= 0) continue; col = r.classes ? [[225, 225, 210], [245, 210, 120], [230, 130, 60], [150, 40, 90]][n] : col; }
       else if (view === 'scour') { const n = run.scour ? scourClass(hz.shear[c], run.scour.tauC[c]) : -1; if (n < 0) continue; col = SCOUR_CLASSES[n].color; }
@@ -3177,11 +3202,23 @@ function drawDepth() {
       else { if (d < WET) continue; col = st.classes[st.classify(d, d >= VCUT ? v : 0) - 1].color; }
     }
     const a = Math.min(1, 0.35 + d * 3) * 255;
-    px[4 * k] = col[0]; px[4 * k + 1] = col[1]; px[4 * k + 2] = col[2]; px[4 * k + 3] = a;
+    px[4 * k] = col[0]; px[4 * k + 1] = col[1]; px[4 * k + 2] = col[2]; px[4 * k + 3] = a; shown++;
   }
+  if (view === 'banks' && run.banks && run.bankState) { // each bank top a solid square, a few metres across, so one-cell banks show at any zoom
+    const R = bankMarkRadius(fine.dx), F = run.F, nx = run.c.nx;
+    for (let m = 0; m < run.banks.length; m++) {
+      const p = run.bankState.maxPf[m], top = run.banks[m].top; if (!(p >= 0) && p !== UNRATED) continue;
+      const col = p === UNRATED ? [150, 150, 150] : BANK_CLASSES[bankClass(p)].color, ci = top % nx, cj = (top / nx) | 0;
+      for (let j = Math.max(0, cj * F - R); j < Math.min(H, (cj + 1) * F + R); j++) for (let i = Math.max(0, ci * F - R); i < Math.min(W, (ci + 1) * F + R); i++) {
+        const k = j * W + i; px[4 * k] = col[0]; px[4 * k + 1] = col[1]; px[4 * k + 2] = col[2]; px[4 * k + 3] = 255;
+      }
+      shown++;
+    }
+  }
+  showLayerNote(shown);
   ctx.putImageData(img, 0, 0);
   if (phys) physNote(phys);
-  run.lastDraw = { depth };
+  run.lastDraw = { depth, view };
   refreshCanvas('depth');
 }
 
@@ -3258,7 +3295,7 @@ function probe(e) {
 for (const seg of ['viewSeg', 'viewSeg2', 'viewSeg3']) $(seg).onclick = async (e) => {
   const b = e.target.closest('button'); if (!b) return;
   S.view = b.dataset.v; for (const x of [...$('viewSeg').children, ...$('viewSeg2').children, ...$('viewSeg3').children]) x.setAttribute('aria-pressed', x === b);
-  drawLegend(); $('physNote').hidden = !PHYS.has(S.view); if (!run?.out) $('physNote').textContent = 'Shown while a run is on the map.';
+  drawLegend(); if (!run?.out) showLayerNote(0); $('physNote').hidden = !PHYS.has(S.view); if (!run?.out) $('physNote').textContent = 'Shown while a run is on the map.';
   if (PEAK.has(S.view) && run?.solver) { const r = run; r.haz.load(await r.solver.readHazard(), r.solver.t); await readGround(); if (run !== r) return; } // latest every-step totals
   if (run?.out) { if (run.view) run.view.lastMax = 0; drawDepth(); }
 };
@@ -3897,6 +3934,25 @@ function carveBathymetry(m, mode, sv) {
   const beds = m.xsBed ? RAS.layerBeds(sv?.cells ? sv.z : null, m.xsBed.z, nx * ny) : sv?.cells ? { z: sv.z } : null;
   const mg = beds ? mergeSurvey(m.zLidar, water2, beds.z, r.dz, fine.dx * fine.dx) : null, dz = mg ? mg.dz : r.dz, volume = mg ? mg.volume.surveyed + mg.volume.estimated : r.volume;
   for (let k = 0; k < dz.length; k++) if (dz[k]) base.z[k] = m.zLidar[k] - dz[k];
+  // cycle 2 G4 (steadyTest.openDecks: m, FASTLOOP amendment P4): under each mapped deck, the bankfull channel footprint is
+  // lowered to the 20th-percentile ground of the footprint cells within that many metres around the deck (not under it),
+  // as if the deck and any fill left under it were gone. Needs channelN 'bankfull' (its footprint). Off: nothing changes.
+  if (+sd?.openDecks > 0 && bfMask && m.f.bridge) {
+    const R = Math.round(+sd.openDecks / fine.dx), seen = new Uint8Array(nx * ny); let decks = 0, cells = 0, vol = 0;
+    for (let k0 = 0; k0 < nx * ny; k0++) if (m.f.bridge[k0] && bfMask[k0] && !seen[k0]) {
+      const comp = [k0]; seen[k0] = 1;
+      for (let q = 0; q < comp.length; q++) { const k = comp[q], i = k % nx, j = (k / nx) | 0;
+        for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj, kk = b * nx + a;
+          if (a >= 0 && b >= 0 && a < nx && b < ny && !seen[kk] && m.f.bridge[kk] && bfMask[kk]) { seen[kk] = 1; comp.push(kk); } } }
+      let i0 = nx, i1 = 0, j0 = ny, j1 = 0; for (const k of comp) { const i = k % nx, j = (k / nx) | 0; i0 = Math.min(i0, i); i1 = Math.max(i1, i); j0 = Math.min(j0, j); j1 = Math.max(j1, j); }
+      const ring = [];
+      for (let j = Math.max(0, j0 - R); j <= Math.min(ny - 1, j1 + R); j++) for (let i = Math.max(0, i0 - R); i <= Math.min(nx - 1, i1 + R); i++) { const k = j * nx + i; if (bfMask[k] && !m.f.bridge[k]) ring.push(base.z[k]); }
+      if (ring.length < 4) continue;
+      ring.sort((a, b) => a - b); const zo = ring[Math.floor(0.2 * (ring.length - 1))]; decks++;
+      for (const k of comp) if (base.z[k] > zo) { vol += (base.z[k] - zo) * fine.dx * fine.dx; base.z[k] = zo; cells++; }
+    }
+    log(`Decks opened (cycle 2 G4): ${decks} deck${decks === 1 ? '' : 's'} over the bankfull channel, ${cells.toLocaleString()} cells lowered to the channel ground within ${sd.openDecks} m, ${fmtVol(vol)} removed`, 'ok', 'OSM bridge decks; BED-3 bankfull footprint');
+  }
   // cycle 1 F2 (steadyTest.channelN 'jarrett'): channel n rising with the river's own water-surface slope (src/roughness.js),
   // R = the carved channel's mean depth; the land-cover table's n is kept to restore when the switch is off
   if (m.f.manning0) m.f.manning.set(m.f.manning0);
