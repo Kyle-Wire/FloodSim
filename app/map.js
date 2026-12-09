@@ -3923,11 +3923,12 @@ function carveBathymetry(m, mode, sv) {
     if (chanN) bfMask = sectionCarve(m.zLidar, nx, ny, fine.dx, parts.map((sa) => { const b = sa.area.map(a => bed3Bankfull(a, sd.q2PerKm2 * a, lat0, lon0, alt0)); return { pts: sa.pts, Wp: b.map(q => q.W), Dp: b.map(() => 1e-6) }; })
       .filter(l => l.pts.length > 1 && l.Wp.some(w => w >= 2)), { minW: 2 }).mask;
     if (carveOn) {
-    const sc = sectionCarve(m.zLidar, nx, ny, fine.dx, lines, { minW: 2 });
+    const flatTol = +(sd?.flatOnly ?? 0); // c2 G5 (FASTLOOP P6): carve only hydro-flattened stations
+    const sc = sectionCarve(m.zLidar, nx, ny, fine.dx, lines, { minW: 2, flatTol });
     water2 = Uint8Array.from(water, (v, k) => v | sc.mask[k]); let n = 0;
     for (let k = 0; k < r.dz.length; k++) if (sc.dz[k] > r.dz[k]) { r.dz[k] = sc.dz[k]; n++; }
     const sideW = Math.max(0, ...sc.lines.slice(stem && lines[0]?.stem ? 1 : 0).map(q => q.sections ? q.W : 0));
-    log(`Channel by section (${flight ? `cycle 2 G1 flight-day channel, BED-3 at ${flight} × Q2` : scourK ? 'cycle 2 G2 scour only, no channel carve' : 'cycle 1 F1b, A6d'}${stem ? ' NHD stem +' : ''} per-station area): ${lines.length} mapped lines, ${sc.lines.reduce((t, q) => t + q.sections, 0)} sections, ${n.toLocaleString()} cells carved deeper than the flattened-surface carve; widest W on a line other than the stem ${sideW.toFixed(1)} m; stem mean centre depth ${(sc.lines[0]?.meanDc ?? 0).toFixed(2)} m, carved ${fmtVol(sc.dz.reduce((t, v) => t + v, 0) * fine.dx * fine.dx)}${scourNote}`, 'ok', flight ? 'BED-3 (USGS HYDRoSWOT) at the flight-day flow, section by section' : 'BED-1 bankfull W·D, section by section');
+    log(`Channel by section (${flight ? `cycle 2 G1 flight-day channel, BED-3 at ${flight} × Q2` : scourK ? 'cycle 2 G2 scour only, no channel carve' : 'cycle 1 F1b, A6d'}${stem ? ' NHD stem +' : ''} per-station area): ${lines.length} mapped lines, ${sc.lines.reduce((t, q) => t + q.sections, 0)} sections, ${n.toLocaleString()} cells carved deeper than the flattened-surface carve; widest W on a line other than the stem ${sideW.toFixed(1)} m; stem mean centre depth ${(sc.lines[0]?.meanDc ?? 0).toFixed(2)} m${flatTol ? ` (G5: ${sc.lines[0]?.flat ?? 0} of ${sc.lines[0]?.sections ?? 0} stem sections hydro-flattened within ${flatTol} m, only those carved)` : ''}, carved ${fmtVol(sc.dz.reduce((t, v) => t + v, 0) * fine.dx * fine.dx)}${scourNote}`, 'ok', flight ? 'BED-3 (USGS HYDRoSWOT) at the flight-day flow, section by section' : 'BED-1 bankfull W·D, section by section');
     }
   }
   // the bed's sources in order of trust: BlueTopo's survey, then HEC-RAS cross-sections (Area → Cross-sections), then the curves

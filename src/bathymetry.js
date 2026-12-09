@@ -262,7 +262,7 @@ export function partsAwayFrom(sa, ref, d) {
  * Lines may carry per-point sizes (Wp, Dp aligned to pts, cycle 1 A6b) in place of W, D; stations where W < minW are
  * skipped and the carve is not bridged across them.
  */
-export function sectionCarve(z, nx, ny, dx, lines, { step = 5, minW = 0 } = {}) {
+export function sectionCarve(z, nx, ny, dx, lines, { step = 5, minW = 0, flatTol = 0 } = {}) { // flatTol > 0 (c2 G5): carve only hydro-flattened stations
   const N = nx * ny, dz = new Float32Array(N), mask = new Uint8Array(N);
   const at = (x, y) => { const i = Math.round(x), j = Math.round(y); return i >= 0 && j >= 0 && i < nx && j < ny ? z[j * nx + i] : NaN; };
   const out = [];
@@ -295,10 +295,16 @@ export function sectionCarve(z, nx, ny, dx, lines, { step = 5, minW = 0 } = {}) 
       let lo = zt, hi = zt + 10;
       for (let it = 0; it < 40; it++) { const mid = (lo + hi) / 2, [l, r] = span(mid); if ((r - l + 1) * du >= W) hi = mid; else lo = mid; }
       const Lbf = hi, [l, r] = span(Lbf); let Al = 0; for (let k = l; k <= r; k++) Al += Math.max(0, Lbf - b.v[k]) * du;
-      const miss = Math.max(0, W * D - Al), dc = Math.min(1.5 * D, 1.5 * miss / W) + (p.X || 0);
+      // c2 G5: a station is hydro-flattened when most of the central half of the bankfull span sits within flatTol of the
+      // lowest lidar (a flat water surface, bed unseen); where the lidar shows relief across the channel, its bed is seen
+      let flat = true;
+      if (flatTol > 0) { const q0 = Math.round(l + (r - l) / 4), q1 = Math.round(r - (r - l) / 4); let nf = 0, nt = 0;
+        for (let k = q0; k <= q1; k++) if (Number.isFinite(b.v[k])) { nt++; if (b.v[k] - zt <= flatTol) nf++; }
+        flat = nt > 0 && nf / nt >= 0.6; }
+      const miss = Math.max(0, W * D - Al), dc = (flat ? Math.min(1.5 * D, 1.5 * miss / W) : 0) + (p.X || 0);
       // centre the carve on the middle of the bankfull span: on an unflattened water surface the lowest point is noise
       const um = (b.u[l] + b.u[r]) / 2, mx = cx + nxv * um / dx, my = cy + nyv * um / dx;
-      secs.push({ x: mx, y: my, dc, Al, Lbf, W, n: p.n });
+      secs.push({ x: mx, y: my, dc, Al, Lbf, W, n: p.n, flat });
     }
     // smooth the thalweg centres (3-point) so the carved channel does not zigzag cell to cell
     const cs = secs.map((s, k) => { const p = secs[Math.max(0, k - 1)], q = secs[Math.min(secs.length - 1, k + 1)]; return { x: (p.x + s.x + q.x) / 3, y: (p.y + s.y + q.y) / 3, dc: s.dc, W: s.W, n: s.n }; });
@@ -313,7 +319,7 @@ export function sectionCarve(z, nx, ny, dx, lines, { step = 5, minW = 0 } = {}) 
         if (d > dz[kk]) dz[kk] = d; mask[kk] = 1;
       }
     }
-    out.push({ W: per ? Math.max(0, ...secs.map(q => q.W)) : ln.W, D: per ? null : ln.D, sections: secs.length, meanDc: secs.length ? secs.reduce((s, q) => s + q.dc, 0) / secs.length : 0 });
+    out.push({ W: per ? Math.max(0, ...secs.map(q => q.W)) : ln.W, D: per ? null : ln.D, sections: secs.length, flat: secs.filter(q => q.flat).length, meanDc: secs.length ? secs.reduce((s, q) => s + q.dc, 0) / secs.length : 0 });
   }
   return { dz, mask, lines: out };
 }

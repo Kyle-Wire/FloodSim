@@ -188,3 +188,14 @@ Median |error| 0.51 → 0.54; PA grows 0.45 (> 0.30). DROP. Flight-day deepening
 measured water (NY, NH) and over-digs where lidar already reaches low water (AL, PA, CA). Next candidate (not built):
 deepen only where the lidar shows no channel below the flattened water surface, by a rule needing no gauge data.
 Cycle 2 keeps G3 only. Results fast/results/20261209_230946.
+
+## Amendment P6 (9 Dec ~23:30 UTC, before any run): G135, deepen only where the lidar hides the bed
+G13 helped where the lidar bed sits above measured water (NY, NH) and over-dug where the lidar already reaches low
+water (AL, PA, CA). A gauge-free stand-in for "lidar hides the bed": the station is hydro-flattened.
+- **G5** (`steadyTest.flatOnly: tol` m, off by default): sectionCarve carves a station only if ≥ 60 % of the central half
+  of its bankfull span lies within tol of the lowest lidar (a flat water surface). Elsewhere the flight-day carve is 0.
+  **G135** = G3 + G1 (bedFlight 0.1) + flatOnly 0.05.
+- Step 0 (CPU, before GPU): per site, the share of stem stations within 300 m of the gauge that G5 calls flattened.
+  Expect high at NY/NH, low at AL/PA/CA. If the split goes the wrong way, stop: the gate does not see what we need.
+- Probe: the same 8 sites as G13 (NY, NH, MN, WV, TN, AL, PA, CA), overnight.
+- **Pass line:** median |error| over the 8 falls ≥ 0.10 m vs G3 and no site grows > 0.30 m.
