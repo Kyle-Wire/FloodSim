@@ -1,0 +1,24 @@
+{
+ "events": 950,
+ "sensors": 252,
+ "held_days_removed": 4,
+ "thresholds": {
+  "spike": 1.477,
+  "step": 4.639,
+  "stuck": 120.0,
+  "wet_end": 1.332,
+  "no_storm": 0.0,
+  "odd": 5.197
+ },
+ "flag_rate_train": 0.1253,
+ "flag_rate_check": 0.2341,
+ "by_flag_check": {
+  "spike": 3,
+  "step": 4,
+  "dropout": 15,
+  "stuck": 0,
+  "wet_end": 2,
+  "no_storm": 92,
+  "odd": 14
+ }
+}
