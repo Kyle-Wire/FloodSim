@@ -133,3 +133,19 @@ Median signed error +0.58 → +0.22 m. 8 better, CO same, CA worse 0.10. Within 
 - **Pass line:** KEEP if median |error| over the 4 bridge sites falls ≥ 0.10 m vs G3 and no site grows > 0.30 m.
 - Prediction: if the scour hole is the cause, 0.2-0.5 m off each; if the reading cells sit upstream of the deck (backwater),
   little change and the lead moves to deck contraction or the gauge's position.
+
+## Probe P3 result (9 Dec 15:35 UTC): G32 (bridge scour on G3) DROP, stopped after 3 of 4
+| Site | G3 biasM | G32 biasM | bridges scoured | scour volume |
+|---|---|---|---|---|
+| MN 05063398 | +0.452 | +0.452 (identical) | 0 (OSM deck does not reach the NHD stem) | 0 |
+| WV 03202750 | +0.425 (n 3) | +0.505 (n 4; shared 3 points each +2 cm) | 1 | 2,551 m³ |
+| NH 010965852 | +0.663 | +0.681 (each point +1-3 cm) | 2 | 729 m³ |
+| TN 03431060 | +0.54 | not run | | |
+
+- The pass line cannot be met whatever TN does (TN at 0.00 m would give a ~0.02 m median gain, needs 0.10), so the
+  probe was stopped to free the GPU. THE-COW rebooted at 05:32Z mid-probe; MN had finished, WV/NH/TN were resumed.
+- A scour hole below the deck raises the gauge 1-3 cm instead of lowering it: the extra area slows the water there.
+  The bed at the bridge is not what holds the bridge sites 0.5-0.7 m high. G2 is dropped.
+- Leads left for the bridge sites: where the reading cells sit relative to the deck (gauges on bridges read the
+  upstream face), deck/pier contraction, or a downstream control. A CPU look at gauge-vs-deck geometry comes first.
+- MN found no crossing: steadyTest.bridgeTol (db4f8e4) extends deck ends for later use.
