@@ -3218,7 +3218,7 @@ function drawDepth() {
   showLayerNote(shown);
   ctx.putImageData(img, 0, 0);
   if (phys) physNote(phys);
-  run.lastDraw = { depth };
+  run.lastDraw = { depth, view };
   refreshCanvas('depth');
 }
 
