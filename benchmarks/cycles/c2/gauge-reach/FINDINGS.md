@@ -69,3 +69,28 @@ Median |error| over the 8 rivers went 0.508 → 0.540 m (gain −0.032, needs �
    digs too deep. So a uniform flight-day carve is the wrong shape. The candidate is a carve applied only where the
    lidar shows no channel below the flight-day surface, and it needs a test the model can run without gauge data (for
    example, the lidar's lowest ground along the reach compared with a BED-3 depth floor). Not designed or run.
+
+## P6 step 0: would the G5 flatOnly gate tell the sites apart? No, so G135 was not run (9 Dec 2026, 23:25Z)
+
+`flatgate.mjs` applies the gate (sectionCarve with flatTol, FloodSim fba6e65) to cached 1 m 3DEP lidar. It works along the
+NHD stem every 5 m over ±300 m around each gauge, using the stem's BED-3 bankfull W and D at the gauge's drainage area,
+and reports the share of stations the gate calls hydro-flattened:
+
+| River | G3 error | flatTol 0.02 | **0.05 (G135)** | 0.10 |
+|---|---|---|---|---|
+| NY 04276842 | +1.12 | 0.22 | **0.42** | 0.69 |
+| NH 010965852 | +0.74 | 0.52 | **0.76** | 0.90 |
+| MN 05063398 | +0.48 | 0.17 | **0.34** | 0.51 |
+| WV 03202750 | +0.60 | 0.20 | **0.61** | 0.88 |
+| TN 03431060 | +0.54 | 0.79 | **0.84** | 0.89 |
+| AL 0242354750 | −0.12 | 0.15 | **0.36** | 0.58 |
+| PA 01452000 | −0.04 | 0.30 | **0.61** | 0.80 |
+| CA 10265150 | −0.46 | 0.72 | **0.94** | 0.97 |
+
+9. **The gate cannot separate the high readers from the controls at any tolerance.**
+   - CA, which reads low, is among the flattest at every tolerance. PA matches WV, and AL matches NY and MN.
+   - G135 would therefore carve AL, PA and CA about as much as NY and MN, which is how G13 failed.
+   - Flatness of the lidar across the channel is not the signal. Finding 2's signal is how high the lidar bed sits
+     relative to the water actually measured, and the model cannot know that without gauge data.
+   - A gate that needs no gauge data has still to be found. One idea to try on the CPU next: compare the lidar's lowest
+     ground at each station with a regional low-flow depth (BED-3 depth at the flight-day flow vs the bankfull depth).
