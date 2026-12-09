@@ -1,0 +1,892 @@
+{
+ "made": "2026-12-09T15:55:21.225Z",
+ "note": "chainage m along steadyTest.bedStem from its upstream end, downstream positive; decks = cached Overpass road/rail bridge ways (src/ingest.js rule, G2 kind filter) with any vertex within 300 m of the stem; crossings with a 20 m deck-end tolerance; WSE from the scored G3 run max_wse grid (= top step)",
+ "sites": [
+  {
+   "site": "05063398",
+   "state": "MN",
+   "bridgeSite": true,
+   "project": "C2 05063398 G3",
+   "run": "2026-12-08_203915",
+   "stemLenM": 3353,
+   "bankfullW": 23.93,
+   "gaugeOffStemM": 28,
+   "chainage": {
+    "gauge": 848,
+    "cells": {
+     "mean": 865,
+     "min": 794,
+     "max": 988,
+     "n": 63
+    },
+    "crossings": [
+     833
+    ]
+   },
+   "decks": [
+    {
+     "id": 1259166107,
+     "kind": "tertiary",
+     "name": "200th Street North",
+     "widthM": null,
+     "cross0": [],
+     "cross20": [
+      833
+     ],
+     "nearCh": 826,
+     "nearOffM": 47
+    }
+   ],
+   "nearestDeck": {
+    "ch": 833,
+    "id": 1259166107,
+    "kind": "tertiary",
+    "name": "200th Street North",
+    "gaugeMinusDeckM": 15,
+    "cellsMinusDeckM": 32,
+    "cellsWhere": "downstream",
+    "cellsSplit": {
+     "up": 24,
+     "under": 4,
+     "down": 35
+    },
+    "within5W": true
+   },
+   "wseTop": {
+    "stepQ": 41.059,
+    "scoredLevel": 294.318,
+    "cells": 294.56,
+    "gaugeUpW": null,
+    "gauge": null,
+    "gaugeDownW": 294.26,
+    "deckUpW": 295.01,
+    "deckDownW": 294.26,
+    "cellsBySide": {
+     "up": 294.96,
+     "under": 294.54,
+     "down": 294.28
+    },
+    "headDropAcrossDeckM": 0.75,
+    "sampleRadiusM": 11.97,
+    "slopeDropOver2W": 0.1
+   },
+   "errorG3": 0.477,
+   "errorA": 0.637
+  },
+  {
+   "site": "03202750",
+   "state": "WV",
+   "bridgeSite": true,
+   "project": "C2 03202750 G3",
+   "run": "2026-12-08_171218",
+   "stemLenM": 2789,
+   "bankfullW": 20.71,
+   "gaugeOffStemM": 46,
+   "chainage": {
+    "gauge": 707,
+    "cells": {
+     "mean": 704,
+     "min": 656,
+     "max": 752,
+     "n": 56
+    },
+    "crossings": [
+     629
+    ]
+   },
+   "decks": [
+    {
+     "id": 607642425,
+     "kind": "tertiary",
+     "name": "Charley Hatfield Road",
+     "widthM": null,
+     "cross0": [
+      629
+     ],
+     "cross20": [
+      629
+     ],
+     "nearCh": 630,
+     "nearOffM": 0
+    },
+    {
+     "id": 487701614,
+     "kind": "unclassified",
+     "name": "Charley Hatfield Road",
+     "widthM": null,
+     "cross0": [],
+     "cross20": [],
+     "nearCh": 2789,
+     "nearOffM": 37
+    }
+   ],
+   "nearestDeck": {
+    "ch": 629,
+    "id": 607642425,
+    "kind": "tertiary",
+    "name": "Charley Hatfield Road",
+    "gaugeMinusDeckM": 78,
+    "cellsMinusDeckM": 75,
+    "cellsWhere": "downstream",
+    "cellsSplit": {
+     "up": 0,
+     "under": 0,
+     "down": 56
+    },
+    "within5W": true
+   },
+   "wseTop": {
+    "stepQ": 185.475,
+    "scoredLevel": 349.417,
+    "cells": 349.42,
+    "gaugeUpW": 349.42,
+    "gauge": 349.41,
+    "gaugeDownW": 349.42,
+    "deckUpW": 349.5,
+    "deckDownW": 349.41,
+    "cellsBySide": {
+     "up": null,
+     "under": null,
+     "down": 349.42
+    },
+    "headDropAcrossDeckM": 0.08,
+    "sampleRadiusM": 10.35,
+    "slopeDropOver2W": 0.13
+   },
+   "errorG3": 0.605,
+   "errorA": 1.218
+  },
+  {
+   "site": "010965852",
+   "state": "NH",
+   "bridgeSite": true,
+   "project": "C2 010965852 G3",
+   "run": "2026-12-08_213030",
+   "stemLenM": 2998,
+   "bankfullW": 14.72,
+   "gaugeOffStemM": 44,
+   "chainage": {
+    "gauge": 964,
+    "cells": {
+     "mean": 996,
+     "min": 923,
+     "max": 1078,
+     "n": 57
+    },
+    "crossings": [
+     940,
+     2151,
+     2622
+    ]
+   },
+   "decks": [
+    {
+     "id": 69340879,
+     "kind": "secondary",
+     "name": "Mammoth Road",
+     "widthM": null,
+     "cross0": [
+      940
+     ],
+     "cross20": [
+      940
+     ],
+     "nearCh": 938,
+     "nearOffM": 4
+    },
+    {
+     "id": 69340881,
+     "kind": "residential",
+     "name": "Castle Hill Road",
+     "widthM": null,
+     "cross0": [
+      2151
+     ],
+     "cross20": [
+      2151
+     ],
+     "nearCh": 2152,
+     "nearOffM": 17
+    },
+    {
+     "id": 82391573,
+     "kind": "tertiary",
+     "name": "Tallant Road",
+     "widthM": null,
+     "cross0": [],
+     "cross20": [
+      2622
+     ],
+     "nearCh": 2624,
+     "nearOffM": 5
+    }
+   ],
+   "nearestDeck": {
+    "ch": 940,
+    "id": 69340879,
+    "kind": "secondary",
+    "name": "Mammoth Road",
+    "gaugeMinusDeckM": 24,
+    "cellsMinusDeckM": 56,
+    "cellsWhere": "downstream",
+    "cellsSplit": {
+     "up": 8,
+     "under": 5,
+     "down": 44
+    },
+    "within5W": true
+   },
+   "wseTop": {
+    "stepQ": 39.077,
+    "scoredLevel": 49.6205,
+    "cells": 49.66,
+    "gaugeUpW": 49.57,
+    "gauge": 49.61,
+    "gaugeDownW": 49.65,
+    "deckUpW": 50.06,
+    "deckDownW": 49.59,
+    "cellsBySide": {
+     "up": 50.05,
+     "under": 49.69,
+     "down": 49.58
+    },
+    "headDropAcrossDeckM": 0.47,
+    "sampleRadiusM": 7.36,
+    "slopeDropOver2W": 0.08
+   },
+   "errorG3": 0.738,
+   "errorA": 1.228
+  },
+  {
+   "site": "03431060",
+   "state": "TN",
+   "bridgeSite": true,
+   "project": "C2 03431060 G3",
+   "run": "2026-12-08_222933",
+   "stemLenM": 4975,
+   "bankfullW": 18.64,
+   "gaugeOffStemM": 8,
+   "chainage": {
+    "gauge": 1250,
+    "cells": {
+     "mean": 1276,
+     "min": 1256,
+     "max": 1298,
+     "n": 200
+    },
+    "crossings": [
+     92,
+     108,
+     1246,
+     3624,
+     3637
+    ]
+   },
+   "decks": [
+    {
+     "id": 27696194,
+     "kind": "trunk",
+     "name": "Briley Parkway",
+     "widthM": null,
+     "cross0": [
+      92
+     ],
+     "cross20": [
+      92
+     ],
+     "nearCh": 88,
+     "nearOffM": 10
+    },
+    {
+     "id": 27696192,
+     "kind": "trunk",
+     "name": "Briley Parkway",
+     "widthM": null,
+     "cross0": [
+      108
+     ],
+     "cross20": [
+      108
+     ],
+     "nearCh": 108,
+     "nearOffM": 16
+    },
+    {
+     "id": 27696186,
+     "kind": "tertiary",
+     "name": "Currey Road",
+     "widthM": null,
+     "cross0": [],
+     "cross20": [],
+     "nearCh": 133,
+     "nearOffM": 43
+    },
+    {
+     "id": 681048855,
+     "kind": "tertiary",
+     "name": "East Thompson Lane",
+     "widthM": null,
+     "cross0": [
+      1246
+     ],
+     "cross20": [
+      1246
+     ],
+     "nearCh": 1246,
+     "nearOffM": 12
+    },
+    {
+     "id": 276926364,
+     "kind": "primary",
+     "name": "Murfreesboro Pike",
+     "widthM": null,
+     "cross0": [
+      3624
+     ],
+     "cross20": [
+      3624
+     ],
+     "nearCh": 3620,
+     "nearOffM": 34
+    },
+    {
+     "id": 276926362,
+     "kind": "primary",
+     "name": "Murfreesboro Pike",
+     "widthM": null,
+     "cross0": [
+      3637
+     ],
+     "cross20": [
+      3637
+     ],
+     "nearCh": 3639,
+     "nearOffM": 20
+    }
+   ],
+   "nearestDeck": {
+    "ch": 1246,
+    "id": 681048855,
+    "kind": "tertiary",
+    "name": "East Thompson Lane",
+    "gaugeMinusDeckM": 4,
+    "cellsMinusDeckM": 30,
+    "cellsWhere": "downstream",
+    "cellsSplit": {
+     "up": 0,
+     "under": 0,
+     "down": 200
+    },
+    "within5W": true
+   },
+   "wseTop": {
+    "stepQ": 236.163,
+    "scoredLevel": 136.845,
+    "cells": 136.85,
+    "gaugeUpW": 136.89,
+    "gauge": 136.89,
+    "gaugeDownW": 136.87,
+    "deckUpW": 136.89,
+    "deckDownW": 136.87,
+    "cellsBySide": {
+     "up": null,
+     "under": null,
+     "down": 136.85
+    },
+    "headDropAcrossDeckM": 0.02,
+    "sampleRadiusM": 9.32,
+    "slopeDropOver2W": 0.05
+   },
+   "errorG3": 0.538,
+   "errorA": 0.824
+  },
+  {
+   "site": "04276842",
+   "state": "NY",
+   "bridgeSite": false,
+   "project": "C2 04276842 G3",
+   "run": "2026-12-08_181602",
+   "stemLenM": 3070,
+   "bankfullW": 15.13,
+   "gaugeOffStemM": 1,
+   "chainage": {
+    "gauge": 1044,
+    "cells": {
+     "mean": 1048,
+     "min": 993,
+     "max": 1101,
+     "n": 58
+    },
+    "crossings": [
+     316,
+     1127,
+     2149
+    ]
+   },
+   "decks": [
+    {
+     "id": 1415222436,
+     "kind": "tertiary",
+     "name": "Middle Road",
+     "widthM": null,
+     "cross0": [],
+     "cross20": [
+      316
+     ],
+     "nearCh": 317,
+     "nearOffM": 4
+    },
+    {
+     "id": 1415222434,
+     "kind": "residential",
+     "name": "Fish Hatchery Road",
+     "widthM": null,
+     "cross0": [],
+     "cross20": [
+      1127
+     ],
+     "nearCh": 1127,
+     "nearOffM": 1
+    },
+    {
+     "id": 1415222432,
+     "kind": "tertiary",
+     "name": "Creek Road",
+     "widthM": null,
+     "cross0": [
+      2149
+     ],
+     "cross20": [
+      2149
+     ],
+     "nearCh": 2139,
+     "nearOffM": 13
+    }
+   ],
+   "nearestDeck": {
+    "ch": 1127,
+    "id": 1415222434,
+    "kind": "residential",
+    "name": "Fish Hatchery Road",
+    "gaugeMinusDeckM": -83,
+    "cellsMinusDeckM": -79,
+    "cellsWhere": "upstream face",
+    "cellsSplit": {
+     "up": 58,
+     "under": 0,
+     "down": 0
+    },
+    "within5W": true
+   },
+   "wseTop": {
+    "stepQ": 48.988,
+    "scoredLevel": 67.8815,
+    "cells": 67.91,
+    "gaugeUpW": 68.21,
+    "gauge": 67.7,
+    "gaugeDownW": 67.74,
+    "deckUpW": 66.65,
+    "deckDownW": 65.86,
+    "cellsBySide": {
+     "up": 67.91,
+     "under": null,
+     "down": null
+    },
+    "headDropAcrossDeckM": 0.79,
+    "sampleRadiusM": 7.56,
+    "slopeDropOver2W": 0.41
+   },
+   "errorG3": 1.121,
+   "errorA": 1.572
+  },
+  {
+   "site": "09143000",
+   "state": "CO",
+   "bridgeSite": false,
+   "project": "C2 09143000 G3",
+   "run": "2026-12-08_164257",
+   "stemLenM": 2325,
+   "bankfullW": 12.1,
+   "gaugeOffStemM": 60,
+   "chainage": {
+    "gauge": 285,
+    "cells": {
+     "mean": 283,
+     "min": 241,
+     "max": 323,
+     "n": 57
+    },
+    "crossings": []
+   },
+   "decks": [
+    {
+     "id": 1418236645,
+     "kind": "track",
+     "name": null,
+     "widthM": null,
+     "cross0": [],
+     "cross20": [],
+     "nearCh": 262,
+     "nearOffM": 31
+    }
+   ],
+   "nearestDeck": null,
+   "wseTop": {
+    "stepQ": 8.099,
+    "scoredLevel": 2512.843,
+    "cells": 2513.19,
+    "gaugeUpW": null,
+    "gauge": null,
+    "gaugeDownW": null,
+    "deckUpW": null,
+    "deckDownW": null,
+    "cellsBySide": null,
+    "headDropAcrossDeckM": null,
+    "sampleRadiusM": 6.05,
+    "slopeDropOver2W": 1.59
+   },
+   "errorG3": -0.29,
+   "errorA": -0.29
+  },
+  {
+   "site": "06402430",
+   "state": "SD",
+   "bridgeSite": false,
+   "project": "C2 06402430 G3",
+   "run": "2026-12-08_165211",
+   "stemLenM": 2230,
+   "bankfullW": 14.48,
+   "gaugeOffStemM": 19,
+   "chainage": {
+    "gauge": 155,
+    "cells": {
+     "mean": 155,
+     "min": 99,
+     "max": 209,
+     "n": 63
+    },
+    "crossings": []
+   },
+   "decks": [],
+   "nearestDeck": null,
+   "wseTop": {
+    "stepQ": 1.396,
+    "scoredLevel": 1254.871,
+    "cells": 1254.84,
+    "gaugeUpW": null,
+    "gauge": null,
+    "gaugeDownW": null,
+    "deckUpW": null,
+    "deckDownW": null,
+    "cellsBySide": null,
+    "headDropAcrossDeckM": null,
+    "sampleRadiusM": 7.24,
+    "slopeDropOver2W": 0.51
+   },
+   "errorG3": -0.336,
+   "errorA": -0.366
+  },
+  {
+   "site": "0242354750",
+   "state": "AL",
+   "bridgeSite": false,
+   "project": "C2 0242354750 G3",
+   "run": "2026-12-08_195642",
+   "stemLenM": 3390,
+   "bankfullW": 11.82,
+   "gaugeOffStemM": 5,
+   "chainage": {
+    "gauge": 1048,
+    "cells": {
+     "mean": 1046,
+     "min": 988,
+     "max": 1106,
+     "n": 71
+    },
+    "crossings": [
+     503,
+     1057
+    ]
+   },
+   "decks": [
+    {
+     "id": 822071232,
+     "kind": "residential",
+     "name": "Chandalar Drive",
+     "widthM": null,
+     "cross0": [
+      503
+     ],
+     "cross20": [
+      503
+     ],
+     "nearCh": 506,
+     "nearOffM": 13
+    },
+    {
+     "id": 39219044,
+     "kind": "tertiary",
+     "name": "Crosscreek Trail",
+     "widthM": null,
+     "cross0": [
+      1057
+     ],
+     "cross20": [
+      1057
+     ],
+     "nearCh": 1063,
+     "nearOffM": 31
+    },
+    {
+     "id": 822071227,
+     "kind": "tertiary",
+     "name": "Bearden Road",
+     "widthM": null,
+     "cross0": [],
+     "cross20": [],
+     "nearCh": 3035,
+     "nearOffM": 58
+    }
+   ],
+   "nearestDeck": {
+    "ch": 1057,
+    "id": 39219044,
+    "kind": "tertiary",
+    "name": "Crosscreek Trail",
+    "gaugeMinusDeckM": -9,
+    "cellsMinusDeckM": -11,
+    "cellsWhere": "upstream face",
+    "cellsSplit": {
+     "up": 40,
+     "under": 5,
+     "down": 26
+    },
+    "within5W": true
+   },
+   "wseTop": {
+    "stepQ": 42.192,
+    "scoredLevel": 133.677,
+    "cells": 133.7,
+    "gaugeUpW": 133.68,
+    "gauge": 133.65,
+    "gaugeDownW": 133.67,
+    "deckUpW": 133.65,
+    "deckDownW": 133.67,
+    "cellsBySide": {
+     "up": 133.76,
+     "under": 133.68,
+     "down": 133.61
+    },
+    "headDropAcrossDeckM": -0.01,
+    "sampleRadiusM": 5.91,
+    "slopeDropOver2W": 0.04
+   },
+   "errorG3": -0.123,
+   "errorA": 0.514
+  },
+  {
+   "site": "01452000",
+   "state": "PA",
+   "bridgeSite": false,
+   "project": "C2 01452000 G3",
+   "run": "2026-12-08_210214",
+   "stemLenM": 3332,
+   "bankfullW": 17.32,
+   "gaugeOffStemM": 42,
+   "chainage": {
+    "gauge": 483,
+    "cells": {
+     "mean": 479,
+     "min": 423,
+     "max": 534,
+     "n": 58
+    },
+    "crossings": [
+     528,
+     540,
+     1626,
+     2532,
+     2985
+    ]
+   },
+   "decks": [
+    {
+     "id": 826064449,
+     "kind": "primary",
+     "name": "MacArthur Road",
+     "widthM": null,
+     "cross0": [
+      528
+     ],
+     "cross20": [
+      528
+     ],
+     "nearCh": 554,
+     "nearOffM": 44
+    },
+    {
+     "id": 30996012,
+     "kind": "primary",
+     "name": "MacArthur Road",
+     "widthM": null,
+     "cross0": [
+      540
+     ],
+     "cross20": [
+      540
+     ],
+     "nearCh": 535,
+     "nearOffM": 10
+    },
+    {
+     "id": 96566496,
+     "kind": "tertiary",
+     "name": null,
+     "widthM": null,
+     "cross0": [
+      1626
+     ],
+     "cross20": [
+      1626
+     ],
+     "nearCh": 1627,
+     "nearOffM": 42
+    },
+    {
+     "id": 169332631,
+     "kind": "tertiary",
+     "name": "Sumner Avenue",
+     "widthM": null,
+     "cross0": [
+      2532
+     ],
+     "cross20": [
+      2532
+     ],
+     "nearCh": 2532,
+     "nearOffM": 22
+    },
+    {
+     "id": 41738889,
+     "kind": "primary",
+     "name": "Tilghman Street",
+     "widthM": null,
+     "cross0": [
+      2985
+     ],
+     "cross20": [
+      2985
+     ],
+     "nearCh": 2998,
+     "nearOffM": 53
+    }
+   ],
+   "nearestDeck": {
+    "ch": 528,
+    "id": 826064449,
+    "kind": "primary",
+    "name": "MacArthur Road",
+    "gaugeMinusDeckM": -45,
+    "cellsMinusDeckM": -49,
+    "cellsWhere": "upstream face",
+    "cellsSplit": {
+     "up": 52,
+     "under": 4,
+     "down": 2
+    },
+    "within5W": true
+   },
+   "wseTop": {
+    "stepQ": 81.553,
+    "scoredLevel": 80.248,
+    "cells": 80.23,
+    "gaugeUpW": null,
+    "gauge": 80.23,
+    "gaugeDownW": 80.05,
+    "deckUpW": 80.08,
+    "deckDownW": 80.06,
+    "cellsBySide": {
+     "up": 80.25,
+     "under": 80.07,
+     "down": 80.04
+    },
+    "headDropAcrossDeckM": 0.02,
+    "sampleRadiusM": 8.66,
+    "slopeDropOver2W": 0.06
+   },
+   "errorG3": -0.042,
+   "errorA": 0.182
+  },
+  {
+   "site": "10265150",
+   "state": "CA",
+   "bridgeSite": false,
+   "project": "C2 10265150 G3",
+   "run": "2026-12-08_225219",
+   "stemLenM": 3079,
+   "bankfullW": 16.69,
+   "gaugeOffStemM": 35,
+   "chainage": {
+    "gauge": 1022,
+    "cells": {
+     "mean": 1014,
+     "min": 926,
+     "max": 1082,
+     "n": 75
+    },
+    "crossings": [
+     2276
+    ]
+   },
+   "decks": [
+    {
+     "id": 1259130739,
+     "kind": "unclassified",
+     "name": "Owens River Road",
+     "widthM": null,
+     "cross0": [],
+     "cross20": [
+      2276
+     ],
+     "nearCh": 2276,
+     "nearOffM": 2
+    }
+   ],
+   "nearestDeck": {
+    "ch": 2276,
+    "id": 1259130739,
+    "kind": "unclassified",
+    "name": "Owens River Road",
+    "gaugeMinusDeckM": -1254,
+    "cellsMinusDeckM": -1262,
+    "cellsWhere": "no deck within 5W",
+    "cellsSplit": {
+     "up": 75,
+     "under": 0,
+     "down": 0
+    },
+    "within5W": false
+   },
+   "wseTop": {
+    "stepQ": 7.985,
+    "scoredLevel": 2119.612,
+    "cells": 2119.58,
+    "gaugeUpW": 2120,
+    "gauge": 2119.87,
+    "gaugeDownW": 2119.74,
+    "deckUpW": 2112.83,
+    "deckDownW": 2112.19,
+    "cellsBySide": {
+     "up": 2119.58,
+     "under": null,
+     "down": null
+    },
+    "headDropAcrossDeckM": 0.64,
+    "sampleRadiusM": 8.35,
+    "slopeDropOver2W": 0.21
+   },
+   "errorG3": -0.464,
+   "errorA": -0.359
+  }
+ ]
+}
