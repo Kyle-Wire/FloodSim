@@ -1,0 +1,425 @@
+{
+ "made": "2026-12-08_190549",
+ "rule": "Sentinel-2 median |ln(W_pred/W_meas)| < BED-3 median on the same measurements (split < 40 m and >= 40 m)",
+ "groups": {
+  "all": {
+   "nMeas": 260,
+   "nSites": 13,
+   "medAbsLn_s2": 0.9807765029344514,
+   "medAbsLn_bed3": 0.16012101608632953,
+   "medAbsLn_jrc": null,
+   "nJrc": 0,
+   "pass": false
+  },
+  "W<40m": {
+   "nMeas": 247,
+   "nSites": 13,
+   "medAbsLn_s2": 0.9708283352397297,
+   "medAbsLn_bed3": 0.15913132995614016,
+   "medAbsLn_jrc": null,
+   "nJrc": 0,
+   "pass": false
+  },
+  "W>=40m": {
+   "nMeas": 13,
+   "nSites": 4,
+   "medAbsLn_s2": 1.155261769694955,
+   "medAbsLn_bed3": 0.38630463035988344,
+   "medAbsLn_jrc": null,
+   "nJrc": 0,
+   "pass": false
+  }
+ },
+ "sites": [
+  {
+   "id": "010965852",
+   "state": "New Hampshire",
+   "nMeas": 29,
+   "measW": 9.50976,
+   "fit": {
+    "n": 13,
+    "nDates": 20,
+    "nZero": 7,
+    "a": 1.5905762855209957,
+    "b": 0.0,
+    "medW": 4.826672854846988
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": 0.6617423541247952,
+   "medAbsLn_bed3": 0.2742652216740264,
+   "why": null
+  },
+  {
+   "id": "01115276",
+   "state": "Rhode Island",
+   "nMeas": 0,
+   "measW": null,
+   "fit": {
+    "n": 6,
+    "nDates": 20,
+    "nZero": 14,
+    "a": 2.1816111637572404,
+    "b": 1.0,
+    "medW": 5.312190190404781
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": null,
+   "medAbsLn_bed3": null,
+   "why": "no HYDRoSWOT measurement"
+  },
+  {
+   "id": "01452000",
+   "state": "Pennsylvania",
+   "nMeas": 3,
+   "measW": 36.05784,
+   "fit": {
+    "n": 16,
+    "nDates": 16,
+    "nZero": 0,
+    "a": 2.6727603137648877,
+    "b": 0.0,
+    "medW": 15.949326267976799
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": 0.9123640020498076,
+   "medAbsLn_bed3": 0.38630463035988344,
+   "why": null
+  },
+  {
+   "id": "01672500",
+   "state": "Virginia",
+   "nMeas": 34,
+   "measW": 21.550884,
+   "fit": {
+    "n": 16,
+    "nDates": 20,
+    "nZero": 4,
+    "a": 1.7233897242315206,
+    "b": 0.14426397275152647,
+    "medW": 6.2062880987832445
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": 0.9885628115518168,
+   "medAbsLn_bed3": 0.3467305203982751,
+   "why": null
+  },
+  {
+   "id": "0242354750",
+   "state": "Alabama",
+   "nMeas": 32,
+   "measW": 8.70204,
+   "fit": {
+    "n": 0,
+    "nDates": 16,
+    "nZero": 16
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": null,
+   "medAbsLn_bed3": 0.20615674600207434,
+   "why": "fewer than 5 dates with water"
+  },
+  {
+   "id": "03202750",
+   "state": "West Virginia",
+   "nMeas": 3,
+   "measW": 24.478488,
+   "fit": {
+    "n": 19,
+    "nDates": 20,
+    "nZero": 1,
+    "a": 1.5688074927245266,
+    "b": 0.18077703958552374,
+    "medW": 4.5689608726447135
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": 1.3301522125235523,
+   "medAbsLn_bed3": 0.15913132995614016,
+   "why": null
+  },
+  {
+   "id": "03307000",
+   "state": "Kentucky",
+   "nMeas": 10,
+   "measW": 31.47822,
+   "fit": {
+    "n": 20,
+    "nDates": 20,
+    "nZero": 0,
+    "a": 1.4006370681526714,
+    "b": 0.3396240450073417,
+    "medW": 5.780013809143217
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": 1.1228733031523184,
+   "medAbsLn_bed3": 0.21737148992637814,
+   "why": null
+  },
+  {
+   "id": "03431060",
+   "state": "Tennessee",
+   "nMeas": 2,
+   "measW": 32.35452,
+   "fit": {
+    "n": 9,
+    "nDates": 20,
+    "nZero": 11,
+    "a": 0.7883272163745033,
+    "b": 0.0,
+    "medW": 2.5847661427812465
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": 2.6810451289382646,
+   "medAbsLn_bed3": 0.11198326308268726,
+   "why": null
+  },
+  {
+   "id": "03565500",
+   "state": "Tennessee",
+   "nMeas": 1,
+   "measW": 15.27048,
+   "fit": {
+    "n": 13,
+    "nDates": 20,
+    "nZero": 7,
+    "a": 1.0985038543823615,
+    "b": 0.09119910672584834,
+    "medW": 4.414954083530678
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": 1.3560741280683934,
+   "medAbsLn_bed3": 0.15155518887995312,
+   "why": null
+  },
+  {
+   "id": "04276842",
+   "state": "New York",
+   "nMeas": 32,
+   "measW": 12.42822,
+   "fit": {
+    "n": 7,
+    "nDates": 20,
+    "nZero": 13,
+    "a": 1.482212129283798,
+    "b": 0.7806231628382636,
+    "medW": 7.31110504016326
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": 0.585760588063331,
+   "medAbsLn_bed3": 0.09211541877048489,
+   "why": null
+  },
+  {
+   "id": "05063398",
+   "state": "Minnesota",
+   "nMeas": 18,
+   "measW": 14.173200000000001,
+   "fit": {
+    "n": 3,
+    "nDates": 17,
+    "nZero": 14
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": null,
+   "medAbsLn_bed3": 0.12059981496117173,
+   "why": "fewer than 5 dates with water"
+  },
+  {
+   "id": "05382325",
+   "state": "Wisconsin",
+   "nMeas": 58,
+   "measW": 16.145256000000003,
+   "fit": {
+    "n": 19,
+    "nDates": 19,
+    "nZero": 0,
+    "a": -0.47995136284776624,
+    "b": 1.0,
+    "medW": 3.5492375530233318
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": 1.7889414597039848,
+   "medAbsLn_bed3": 0.10808651027266458,
+   "why": null
+  },
+  {
+   "id": "05454000",
+   "state": "Iowa",
+   "nMeas": 10,
+   "measW": 23.986235999999998,
+   "fit": {
+    "n": 1,
+    "nDates": 19,
+    "nZero": 18
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": null,
+   "medAbsLn_bed3": 0.26219272437329977,
+   "why": "fewer than 5 dates with water"
+  },
+  {
+   "id": "06342260",
+   "state": "North Dakota",
+   "nMeas": 7,
+   "measW": 9.939528,
+   "fit": {
+    "n": 1,
+    "nDates": 20,
+    "nZero": 19
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": null,
+   "medAbsLn_bed3": 0.08686032219858415,
+   "why": "fewer than 5 dates with water"
+  },
+  {
+   "id": "06402430",
+   "state": "South Dakota",
+   "nMeas": 0,
+   "measW": null,
+   "fit": {
+    "n": 0,
+    "nDates": 20,
+    "nZero": 20
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": null,
+   "medAbsLn_bed3": null,
+   "why": "no HYDRoSWOT measurement"
+  },
+  {
+   "id": "06836500",
+   "state": "Nebraska",
+   "nMeas": 0,
+   "measW": null,
+   "fit": {
+    "n": 7,
+    "nDates": 20,
+    "nZero": 12,
+    "a": 2.6549124668171658,
+    "b": 0.0,
+    "medW": 28.100371939478617
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": null,
+   "medAbsLn_bed3": null,
+   "why": "no HYDRoSWOT measurement"
+  },
+  {
+   "id": "06923250",
+   "state": "Missouri",
+   "nMeas": 51,
+   "measW": 24.838152,
+   "fit": {
+    "n": 20,
+    "nDates": 20,
+    "nZero": 0,
+    "a": 2.1950309452944903,
+    "b": 0.21775022638211802,
+    "medW": 10.676776643613287
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": 0.6657373705520819,
+   "medAbsLn_bed3": 0.20626362881539387,
+   "why": null
+  },
+  {
+   "id": "07326000",
+   "state": "Oklahoma",
+   "nMeas": 0,
+   "measW": null,
+   "fit": {
+    "n": 4,
+    "nDates": 20,
+    "nZero": 16
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": null,
+   "medAbsLn_bed3": null,
+   "why": "no HYDRoSWOT measurement"
+  },
+  {
+   "id": "09143000",
+   "state": "Colorado",
+   "nMeas": 1,
+   "measW": 7.562088,
+   "fit": {
+    "n": 15,
+    "nDates": 19,
+    "nZero": 4,
+    "a": 0.6546274537678994,
+    "b": 0.150712086891077,
+    "medW": 2.8926263467216335
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": 1.3091339698041617,
+   "medAbsLn_bed3": 0.14656144659274692,
+   "why": null
+  },
+  {
+   "id": "09258050",
+   "state": "Wyoming",
+   "nMeas": 0,
+   "measW": null,
+   "fit": {
+    "n": 3,
+    "nDates": 19,
+    "nZero": 15
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": null,
+   "medAbsLn_bed3": null,
+   "why": "no HYDRoSWOT measurement"
+  },
+  {
+   "id": "10140700",
+   "state": "Utah",
+   "nMeas": 8,
+   "measW": 12.013692,
+   "fit": {
+    "n": 17,
+    "nDates": 19,
+    "nZero": 2,
+    "a": 1.5697280299179601,
+    "b": 0.053952663022557225,
+    "medW": 6.3521941886893245
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": 0.8652278796340984,
+   "medAbsLn_bed3": 0.17606970203954891,
+   "why": null
+  },
+  {
+   "id": "10265150",
+   "state": "California",
+   "nMeas": 1,
+   "measW": 5.0292,
+   "fit": {
+    "n": 0,
+    "nDates": 0,
+    "nZero": 0
+   },
+   "jrcW": null,
+   "medAbsLn_s2": null,
+   "medAbsLn_bed3": 0.48132991344477577,
+   "why": "fewer than 5 dates with water"
+  },
+  {
+   "id": "13047600",
+   "state": "Idaho",
+   "nMeas": 28,
+   "measW": 30.3276,
+   "fit": {
+    "n": 19,
+    "nDates": 19,
+    "nZero": 0,
+    "a": 1.7535470246301141,
+    "b": 0.05256916242659798,
+    "medW": 7.25139601341823
+   },
+   "jrcW": 0.0,
+   "medAbsLn_s2": 1.487262646338126,
+   "medAbsLn_bed3": 0.07836185626348369,
+   "why": null
+  }
+ ]
+}
