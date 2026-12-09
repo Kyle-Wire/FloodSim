@@ -101,3 +101,26 @@ Median signed error +0.46 (A) → +0.41 (G1) → +0.16 (G3). All 4 runs loaded N
 - Caveat: 4 sites, the gain leans on WV. A signal, not proof. G3 runs are slower (NY 3805 s vs 2201 s with G1).
 - Next (pre-registered in P2): G3 at the other 6 DEV sites, same pass line over all 10; then G1+G3 together.
 Run folder on THE-COW: fast/results/20261208_231628 (README.md, fast.json); chart `fast-errors-A-G1-G3.png` here.
+
+## G3 widened to all 10 DEV sites (9 Dec 03:52 UTC, Kyle's go 00:14Z): KEEP, marginally
+| Site | RT-3 A | G3 | land-cover n on channel |
+|---|---|---|---|
+| CO 09143000 | −0.29 | −0.29 | 0.117 |
+| SD 06402430 | −0.37 | −0.34 | 0.070 |
+| AL 0242354750 | +0.51 | −0.12 | 0.076 |
+| MN 05063398 * | +0.64 | +0.48 | 0.055 |
+| WV 03202750 * | +1.22 | +0.60 | 0.107 |
+| PA 01452000 | +0.18 | −0.04 | 0.054 |
+| NY 04276842 | +1.57 | +1.12 | 0.100 |
+| NH 010965852 * | +1.23 | +0.74 | 0.097 |
+| TN 03431060 * | +0.82 | +0.54 | 0.068 |
+| CA 10265150 | −0.36 | −0.46 | — |
+
+report.mjs: "G3: KEEP — median |error| 0.576 → 0.471 m over 10 sites (gain 0.105, needs ≥ 0.10), worst site growth 0.105 m".
+Median signed error +0.58 → +0.22 m. 8 better, CO same, CA worse 0.10. Within ±0.30: 2 → 3.
+- Cleared the line by 0.005 m: keep, but weakly. The rough-land-cover sites gain 0.5-0.6 m, smooth ones 0.1-0.2 m.
+- A single n 0.035 pushes low readers lower (CA, AL overshoot): channel n is not one number.
+- All 4 bridge sites (*) and NY stay 0.5-1.1 m high: G3 fixes the general high bias, not those. G2 (scour) untested.
+- TN: a measurement exactly at the lowest step flow was dropped ("outside stepped range"), 2 of 3 points; median is
+  0.471 either way. Scorer edge case to fix (inclusive bound).
+- Not an intermediate-exam candidate yet: the gain is marginal. Next probes: G3+G2 at the 4 bridge sites; NY on its own.
