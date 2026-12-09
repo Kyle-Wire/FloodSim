@@ -26,7 +26,7 @@ export const GH_W = [0.6108626337, 0.2401386111, 0.0338743945, 0.0013436457, 0.0
 /** A bank that cannot be rated: it stands only on strength the survey lacks. */
 export const UNRATED = -1;
 export const BANK_CLASSES = [
-  { name: 'Unlikely (< 5 %)', max: 0.05, color: [255, 255, 178] },
+  { name: 'Unlikely (< 5 %)', max: 0.05, color: [120, 185, 110] }, // green, not pale yellow: it must show on a light basemap
   { name: 'Possible (5–25 %)', max: 0.25, color: [254, 204, 92] },
   { name: 'Likely (25–60 %)', max: 0.6, color: [253, 141, 60] },
   { name: 'Very likely (> 60 %)', max: 1.01, color: [189, 0, 38] },
