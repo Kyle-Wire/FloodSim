@@ -43,3 +43,29 @@ Inputs:
    bed at NY by 0.84 m and at WV by 1.3 m.
 
 Not done: checking the NY gauge position against the USGS station description, and finding the WV hold-up at +200 m.
+
+## P5 result: G13 = G3 + flight-day carve, 8 rivers (ALL_DONE 23:09Z, verdict DROP)
+
+fast/results/20261209_230946. Site error at high flow (m), G3 → G13:
+
+| River | G3 | G13 | change in miss |
+|---|---|---|---|
+| NY 04276842 | +1.12 | +0.72 | −0.40 |
+| NH 010965852 | +0.74 | +0.56 | −0.18 |
+| MN 05063398 | +0.48 | +0.42 | −0.06 |
+| WV 03202750 | +0.60 | +0.58 | −0.02 |
+| TN 03431060 | +0.54 | +0.52 | −0.02 |
+| AL 0242354750 | −0.12 | −0.26 | +0.14 |
+| PA 01452000 | −0.04 | −0.49 | +0.45 |
+| CA 10265150 | −0.46 | −0.60 | +0.14 |
+
+Median |error| over the 8 rivers went 0.508 → 0.540 m (gain −0.032, needs ≥ 0.10). The worst growth was 0.451 m at PA
+(limit 0.30). **DROP.** There were no land-cover faults. PA's first attempt timed out ("not ready after 10 min",
+22:07Z), and the built-in retry completed it cleanly.
+
+8. The carve lowers every river, about 0.02–0.45 m. That helps only where the lidar bed sits above water that USGS has
+   measured: NY and NH most, MN a little. At WV and TN it barely moves the level; their excess is a hold-up downstream (WV)
+   or along the whole reach (TN), not the bed at the gauge. Where the lidar already reaches the low water (AL, PA, CA), it
+   digs too deep. So a uniform flight-day carve is the wrong shape. The candidate is a carve applied only where the
+   lidar shows no channel below the flight-day surface, and it needs a test the model can run without gauge data (for
+   example, the lidar's lowest ground along the reach compared with a BED-3 depth floor). Not designed or run.
