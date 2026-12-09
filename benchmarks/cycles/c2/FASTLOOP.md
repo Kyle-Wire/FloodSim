@@ -124,3 +124,12 @@ Median signed error +0.58 → +0.22 m. 8 better, CO same, CA worse 0.10. Within 
 - TN: a measurement exactly at the lowest step flow was dropped ("outside stepped range"), 2 of 3 points; median is
   0.471 either way. Scorer edge case to fix (inclusive bound).
 - Not an intermediate-exam candidate yet: the gain is marginal. Next probes: G3+G2 at the 4 bridge sites; NY on its own.
+
+## Amendment P3 (9 Dec 04:45 UTC, Kyle chose it on a card; before any run): G2 scour on top of G3 at the bridge sites
+- **G32** = G3 + `bridgeScour: 0.5` with no G1: the stem gets a near-zero section (BED-3 bankfull footprint, depth 1e-6 m)
+  plus the scour depth k·Dbf under road/rail decks, decaying to 4W downstream. Only the scour hole is carved. The
+  flattened-surface carve is dropped as in G3.
+- Sites: MN 05063398, WV 03202750, NH 010965852, TN 03431060 (all still +0.48 to +0.74 m after G3). About 2.5 h of GPU.
+- **Pass line:** KEEP if median |error| over the 4 bridge sites falls ≥ 0.10 m vs G3 and no site grows > 0.30 m.
+- Prediction: if the scour hole is the cause, 0.2-0.5 m off each; if the reading cells sit upstream of the deck (backwater),
+  little change and the lead moves to deck contraction or the gauge's position.

@@ -3846,7 +3846,7 @@ function carveBathymetry(m, mode, sv) {
   // (BED-3 width along the stem and lines) gets channel roughness (n 0.035, NLCD open water, or steadyTest.channelNValue)
   // where the 30 m land-cover pixel gave it more (a creek under a forest or wetland pixel gets n 0.10-0.12)
   const chanN = sd?.channelN === 'bankfull' && sd?.q2PerKm2 > 0, carveOn = steady()?.bedMask === 'section' || flight || scourK;
-  if (flight || (chanN && !carveOn)) r.dz.fill(0);
+  if (flight || chanN || scourK) r.dz.fill(0); // G1/G2/G3 replace the flattened-surface carve (G2 alone: scour only, amendment P3)
   let bfMask = null;
   if (carveOn || chanN) {
     // A6b: drainage area per station: D8 accumulation with each entry's off-model area added at the highest-accumulation
@@ -3861,6 +3861,7 @@ function carveBathymetry(m, mode, sv) {
     const key = JSON.stringify(inject); if (m.accF1b?.key !== key) m.accF1b = { key, acc: inject.length ? accumulation(m.zLidar, nx, ny, { inject }) : m.acc };
     const [lon0, lat0] = fromUTM(fine.x0 + nx * fine.dx / 2, fine.y1 - ny * fine.dx / 2, fine.zone), alt0 = m.zLidar[(ny >> 1) * nx + (nx >> 1)];
     const size = (a) => (flight ? bed3Flight(a, sd.q2PerKm2 * a, lat0, lon0, alt0, flight)
+      : scourK ? { ...bed3Bankfull(a, sd.q2PerKm2 * a, lat0, lon0, alt0), D: 1e-6 } // G2 without G1: bankfull footprint, depth only where scoured
       : mode === 'BED3' && sd?.q2PerKm2 > 0 ? bed3Bankfull(a, sd.q2PerKm2 * a, lat0, lon0, alt0)
       : mode === 'BED1' && steady()?.q2PerKm2 > 0 ? bed1Bankfull(a, steady().q2PerKm2 * a) : bankfull(a, CURVES[mode]));
     // A6c: with the NHD main stem (steadyTest.bedStem, [[lon, lat], …]; the rehearsal builder sets it with F1) the stem
@@ -3889,7 +3890,7 @@ function carveBathymetry(m, mode, sv) {
     water2 = Uint8Array.from(water, (v, k) => v | sc.mask[k]); let n = 0;
     for (let k = 0; k < r.dz.length; k++) if (sc.dz[k] > r.dz[k]) { r.dz[k] = sc.dz[k]; n++; }
     const sideW = Math.max(0, ...sc.lines.slice(stem && lines[0]?.stem ? 1 : 0).map(q => q.sections ? q.W : 0));
-    log(`Channel by section (${flight ? `cycle 2 G1 flight-day channel, BED-3 at ${flight} × Q2` : 'cycle 1 F1b, A6d'}${stem ? ' NHD stem +' : ''} per-station area): ${lines.length} mapped lines, ${sc.lines.reduce((t, q) => t + q.sections, 0)} sections, ${n.toLocaleString()} cells carved deeper than the flattened-surface carve; widest W on a line other than the stem ${sideW.toFixed(1)} m; stem mean centre depth ${(sc.lines[0]?.meanDc ?? 0).toFixed(2)} m, carved ${fmtVol(sc.dz.reduce((t, v) => t + v, 0) * fine.dx * fine.dx)}${scourNote}`, 'ok', flight ? 'BED-3 (USGS HYDRoSWOT) at the flight-day flow, section by section' : 'BED-1 bankfull W·D, section by section');
+    log(`Channel by section (${flight ? `cycle 2 G1 flight-day channel, BED-3 at ${flight} × Q2` : scourK ? 'cycle 2 G2 scour only, no channel carve' : 'cycle 1 F1b, A6d'}${stem ? ' NHD stem +' : ''} per-station area): ${lines.length} mapped lines, ${sc.lines.reduce((t, q) => t + q.sections, 0)} sections, ${n.toLocaleString()} cells carved deeper than the flattened-surface carve; widest W on a line other than the stem ${sideW.toFixed(1)} m; stem mean centre depth ${(sc.lines[0]?.meanDc ?? 0).toFixed(2)} m, carved ${fmtVol(sc.dz.reduce((t, v) => t + v, 0) * fine.dx * fine.dx)}${scourNote}`, 'ok', flight ? 'BED-3 (USGS HYDRoSWOT) at the flight-day flow, section by section' : 'BED-1 bankfull W·D, section by section');
     }
   }
   // the bed's sources in order of trust: BlueTopo's survey, then HEC-RAS cross-sections (Area → Cross-sections), then the curves

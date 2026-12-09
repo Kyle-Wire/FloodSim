@@ -307,7 +307,7 @@ export function sectionFault(pl) {
 }
 
 /** c2: the variants (../FASTLOOP.md). Every switch here is off in main, which is RT-3 configuration A. */
-export const VARIANTS = { main: {}, G1: { bedFlight: 0.1 }, G12: { bedFlight: 0.1, bridgeScour: 0.5 }, G3: { channelN: 'bankfull' } };
+export const VARIANTS = { main: {}, G1: { bedFlight: 0.1 }, G12: { bedFlight: 0.1, bridgeScour: 0.5 }, G3: { channelN: 'bankfull' }, G32: { channelN: 'bankfull', bridgeScour: 0.5 } };
 export function projectFor(pl, config) {
   const v = VARIANTS[config]; if (!v) throw new Error(`c2 variant ${config}?`);
   const name = `C2 ${pl.site.id} ${config}`, on = Object.keys(v).length > 0;
