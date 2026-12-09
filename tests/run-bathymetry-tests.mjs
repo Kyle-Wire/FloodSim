@@ -140,6 +140,8 @@ function geoTiff(w, h, tw, th, spp, val, { x0, y0, d, zone = 18, vertical = 'nav
   check('G2 without G1 (P3): a near-zero section plus scour X carves about (2/3)·W·X and no more', Math.abs(As - 2 / 3 * 10 * 0.4) < 0.5, `${As.toFixed(2)} m² (want 2.67)`);
   const sb = B.stemCrossings([[0, 30], [100, 30]], [[[40, 20], [40, 40]], [[70, 0], [80, 10]]], 2);
   check('G2: deck crossings along the stem, in metres', sb.length === 1 && Math.abs(sb[0] - 80) < 1e-9, JSON.stringify(sb));
+  const sbt = [B.stemCrossings([[0, 30], [100, 30]], [[[50, 10], [50, 25]]], 2), B.stemCrossings([[0, 30], [100, 30]], [[[50, 10], [50, 25]]], 2, 20)];
+  check('G2 deck tolerance: a deck ending 5 cells (10 m) short of the stem crosses only with tol 20 m', sbt[0].length === 0 && sbt[1].length === 1 && Math.abs(sbt[1][0] - 100) < 1e-9, JSON.stringify(sbt));
   const sd = (x) => B.scourDepth(x, [100], 20, 2, 0.5);
   check('G2: scour full under the deck, decaying downstream to 4 W, none upstream beyond W/2', sd(100) === 1 && sd(105) === 1 && sd(150) < 1 && sd(150) > 0.3 && sd(181) === 0 && sd(85) === 0, [sd(100), sd(150), sd(181), sd(85)].map(v => v.toFixed(3)).join(','));
 }

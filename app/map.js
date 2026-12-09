@@ -3878,7 +3878,7 @@ function carveBathymetry(m, mode, sv) {
     let scourNote = '';
     if (scourK && lines[0]?.stem) { // G2: road and rail bridges (not foot or cycle) crossing the stem; bankfull size from BED-3
       const L0 = lines[0], decks = (m.osm.bridges || []).filter(b => !/footway|cycleway|path|pedestrian|steps|bridleway/.test(b.kind || '')).map(b => toCells(fine, b.line));
-      const sb = stemCrossings(L0.pts, decks, fine.dx); let c = 0;
+      const sb = stemCrossings(L0.pts, decks, fine.dx, +(sd.bridgeTol ?? 0)); let c = 0;
       const cum = [0]; for (let i = 1; i < L0.pts.length; i++) cum.push(cum[i - 1] + Math.hypot(L0.pts[i][0] - L0.pts[i - 1][0], L0.pts[i][1] - L0.pts[i - 1][1]) * fine.dx);
       L0.Xp = L0.area.map((a, i) => { const bf = bed3Bankfull(a, sd.q2PerKm2 * a, lat0, lon0, alt0), x = scourDepth(cum[i], sb, bf.W, bf.D, scourK); if (x > 0) c++; return x; });
       scourNote = `; scour below ${sb.length} bridge crossing${sb.length === 1 ? '' : 's'} at ${sb.map(v => v.toFixed(0)).join(', ')} m (k ${scourK}, ${c} stations)`;

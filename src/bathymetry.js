@@ -90,10 +90,13 @@ export function scourDepth(s, sb, Wbf, Dbf, k) {
  * Cycle 2 G2: where lines (e.g. bridge decks, [[x, y], …] in cells) cross a polyline (the stem, cells, in flow order).
  * → chainages along the stem in metres (cell size dx), sorted.
  */
-export function stemCrossings(stem, lines, dx) {
+export function stemCrossings(stem, lines, dx, tol = 0) { // tol (m): each deck's end segments are extended by tol, for a stem a few metres off the mapped deck end (MN 05063398, P3)
   const cum = [0]; for (let i = 1; i < stem.length; i++) cum.push(cum[i - 1] + Math.hypot(stem[i][0] - stem[i - 1][0], stem[i][1] - stem[i - 1][1]) * dx);
   const out = [];
-  for (const L of lines) for (let a = 0; a + 1 < L.length; a++) {
+  for (const L0 of lines) {
+    const L = L0.map(p => [...p]), ext = (i, j) => { const dxy = [L[i][0] - L[j][0], L[i][1] - L[j][1]], d = Math.hypot(...dxy); if (d > 0 && tol > 0) { L[i][0] += dxy[0] / d * tol / dx; L[i][1] += dxy[1] / d * tol / dx; } };
+    if (L.length > 1) { ext(0, 1); ext(L.length - 1, L.length - 2); }
+    for (let a = 0; a + 1 < L.length; a++) {
     const [p0, p1] = [L[a], L[a + 1]];
     for (let i = 0; i + 1 < stem.length; i++) {
       const [q0, q1] = [stem[i], stem[i + 1]], rx = p1[0] - p0[0], ry = p1[1] - p0[1], sx = q1[0] - q0[0], sy = q1[1] - q0[1], den = rx * sy - ry * sx;
@@ -101,6 +104,7 @@ export function stemCrossings(stem, lines, dx) {
       const t = ((q0[0] - p0[0]) * sy - (q0[1] - p0[1]) * sx) / den, u = ((q0[0] - p0[0]) * ry - (q0[1] - p0[1]) * rx) / den;
       if (t >= 0 && t <= 1 && u >= 0 && u <= 1) out.push(cum[i] + u * (cum[i + 1] - cum[i]));
     }
+  }
   }
   return out.sort((x, y) => x - y);
 }
