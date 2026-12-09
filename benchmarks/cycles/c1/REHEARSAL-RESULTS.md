@@ -99,9 +99,8 @@ is on THE-COW in FloodSim-c1) is quoted above.
   So the size of the hidden part of the channel is the lever, and BED-1's W·D minus the lidar area overstates it
   here. A likely reason: at low flow on these Colorado creeks the lidar sees close to the bed, so the "missing" area
   is small.
-- **This differs from the riverbed thread (BED3-A1),** where a measured channel moved the level only 4-7 cm at
-  CO 09143000 and NY. The difference to test in cycle 2: there the surface was hydro-flattened and the carve sat
-  under it; here the carve cut into unflattened lidar that already held part of the channel.
+- **The riverbed thread's BED3-A1 "small effect" (4-7 cm) was later withdrawn (8 Dec 17:57Z).** Its carves were thin
+  flatWater trenches holding 11-14 % of the measured channel, the same fault as c1's F1, so there is no conflict.
 - **Cycle 2 leads:** size the hidden channel from the measured low-flow depth at the gauge (USGS field measurements
   or HYDRoSWOT, as BED-3 does), not from bankfull W·D; test against the scour hole below bridges (B1 H5), which is
   the same quantity at a structure.
