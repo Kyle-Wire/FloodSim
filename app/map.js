@@ -3934,6 +3934,25 @@ function carveBathymetry(m, mode, sv) {
   const beds = m.xsBed ? RAS.layerBeds(sv?.cells ? sv.z : null, m.xsBed.z, nx * ny) : sv?.cells ? { z: sv.z } : null;
   const mg = beds ? mergeSurvey(m.zLidar, water2, beds.z, r.dz, fine.dx * fine.dx) : null, dz = mg ? mg.dz : r.dz, volume = mg ? mg.volume.surveyed + mg.volume.estimated : r.volume;
   for (let k = 0; k < dz.length; k++) if (dz[k]) base.z[k] = m.zLidar[k] - dz[k];
+  // cycle 2 G4 (steadyTest.openDecks: m, FASTLOOP amendment P4): under each mapped deck, the bankfull channel footprint is
+  // lowered to the 20th-percentile ground of the footprint cells within that many metres around the deck (not under it),
+  // as if the deck and any fill left under it were gone. Needs channelN 'bankfull' (its footprint). Off: nothing changes.
+  if (+sd?.openDecks > 0 && bfMask && m.f.bridge) {
+    const R = Math.round(+sd.openDecks / fine.dx), seen = new Uint8Array(nx * ny); let decks = 0, cells = 0, vol = 0;
+    for (let k0 = 0; k0 < nx * ny; k0++) if (m.f.bridge[k0] && bfMask[k0] && !seen[k0]) {
+      const comp = [k0]; seen[k0] = 1;
+      for (let q = 0; q < comp.length; q++) { const k = comp[q], i = k % nx, j = (k / nx) | 0;
+        for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj, kk = b * nx + a;
+          if (a >= 0 && b >= 0 && a < nx && b < ny && !seen[kk] && m.f.bridge[kk] && bfMask[kk]) { seen[kk] = 1; comp.push(kk); } } }
+      let i0 = nx, i1 = 0, j0 = ny, j1 = 0; for (const k of comp) { const i = k % nx, j = (k / nx) | 0; i0 = Math.min(i0, i); i1 = Math.max(i1, i); j0 = Math.min(j0, j); j1 = Math.max(j1, j); }
+      const ring = [];
+      for (let j = Math.max(0, j0 - R); j <= Math.min(ny - 1, j1 + R); j++) for (let i = Math.max(0, i0 - R); i <= Math.min(nx - 1, i1 + R); i++) { const k = j * nx + i; if (bfMask[k] && !m.f.bridge[k]) ring.push(base.z[k]); }
+      if (ring.length < 4) continue;
+      ring.sort((a, b) => a - b); const zo = ring[Math.floor(0.2 * (ring.length - 1))]; decks++;
+      for (const k of comp) if (base.z[k] > zo) { vol += (base.z[k] - zo) * fine.dx * fine.dx; base.z[k] = zo; cells++; }
+    }
+    log(`Decks opened (cycle 2 G4): ${decks} deck${decks === 1 ? '' : 's'} over the bankfull channel, ${cells.toLocaleString()} cells lowered to the channel ground within ${sd.openDecks} m, ${fmtVol(vol)} removed`, 'ok', 'OSM bridge decks; BED-3 bankfull footprint');
+  }
   // cycle 1 F2 (steadyTest.channelN 'jarrett'): channel n rising with the river's own water-surface slope (src/roughness.js),
   // R = the carved channel's mean depth; the land-cover table's n is kept to restore when the switch is off
   if (m.f.manning0) m.f.manning.set(m.f.manning0);

@@ -149,3 +149,12 @@ Median signed error +0.58 → +0.22 m. 8 better, CO same, CA worse 0.10. Within 
 - Leads left for the bridge sites: where the reading cells sit relative to the deck (gauges on bridges read the
   upstream face), deck/pier contraction, or a downstream control. A CPU look at gauge-vs-deck geometry comes first.
 - MN found no crossing: steadyTest.bridgeTol (db4f8e4) extends deck ends for later use.
+
+## Amendment P4 (9 Dec 16:15 UTC, Kyle chose it on a card; before any run): open the NY deck
+bridge-geom/FINDINGS.md: NY's gauge reads 83 m upstream of the Fish Hatchery Road deck, which holds ~0.38 m more head
+than the slope. FloodSim leaves the ground under mapped bridges as the lidar has it (breachChannels skips them).
+- **G4** (`steadyTest.openDecks: R` m, off by default): within the G3 bankfull footprint, cells under a mapped deck are
+  lowered to the 20th-percentile footprint ground within R m around the deck (not under it). **G34** = G3 + openDecks 30.
+- Probe: NY 04276842 only (~1 h GPU). **Pass line:** keep for a wider look if NY's error falls ≥ 0.10 m vs G3 (+1.12)
+  and the log shows a deck opened. Prediction: 0.2-0.4 m off NY if the deck fill is the backwater; ~0 if the backwater
+  comes from the bridge's form loss or the abutments outside the bankfull footprint.
