@@ -172,3 +172,19 @@ WV holds water up to a 1.5 m drop 200 m below the gauge (cause unknown); CO/SD/C
 bigger than measured (weir/flume control missing; CA is a flume).
 - **G13** = G3 + G1 (bedFlight 0.1). G1 was only tested without G3. Order NY, NH, MN, WV, TN, then AL, PA, CA (~5 h).
 - **Pass line:** median |error| falls ≥ 0.10 m vs G3 over the sites run and no site grows > 0.30 m.
+
+## Probe P5 result (9 Dec 23:09 UTC): G13 DROP
+| Site | G3 | G13 |
+|---|---|---|
+| NY | +1.12 | +0.72 |
+| NH | +0.74 | +0.56 |
+| MN | +0.48 | +0.42 |
+| WV | +0.60 | +0.58 |
+| TN | +0.54 | +0.52 |
+| AL | −0.12 | −0.26 |
+| PA | −0.04 | −0.49 |
+| CA | −0.46 | −0.60 |
+Median |error| 0.51 → 0.54; PA grows 0.45 (> 0.30). DROP. Flight-day deepening helps where the lidar bed sits above
+measured water (NY, NH) and over-digs where lidar already reaches low water (AL, PA, CA). Next candidate (not built):
+deepen only where the lidar shows no channel below the flattened water surface, by a rule needing no gauge data.
+Cycle 2 keeps G3 only. Results fast/results/20261209_230946.
