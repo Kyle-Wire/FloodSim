@@ -22,7 +22,7 @@ const newest = (p) => {
 };
 const rows = SITES.map(s => {
   const r = { id: s.id, state: s.state, bridge: s.bridge, A: s.error };
-  for (const v of ['G1', 'G12', 'G3', 'G32', 'G34', 'main']) {
+  for (const v of ['G1', 'G12', 'G3', 'G32', 'G34', 'G13', 'main']) {
     const n = newest(`C2 ${s.id} ${v}`); if (!n) { r[v] = null; continue; }
     const e = siteError(n.sc); r[v] = e.scored ? rd(e.error) : null; r[v + 'why'] = e.scored ? null : e.why; r[v + 'run'] = n.run;
   }
@@ -35,7 +35,7 @@ const rule = (base, cand, set) => {
 };
 const co = rows.find(r => r.id === '09143000'), repro = co?.main == null ? 'not run' : Math.abs(co.main - co.A) <= 0.05 ? 'PASS' : 'FAIL: rerun main before any call';
 const out = { made: new Date().toISOString(), rule: 'FASTLOOP.md', sites: rows, repro: { A: co?.A, main: co?.main, verdict: repro },
-  G1: rule('A', 'G1', rows), G2: rule('G1', 'G12', rows.filter(r => r.bridge)), G3: rule('A', 'G3', rows), G32: rule('G3', 'G32', rows.filter(r => r.bridge)),
+  G1: rule('A', 'G1', rows), G2: rule('G1', 'G12', rows.filter(r => r.bridge)), G3: rule('A', 'G3', rows), G32: rule('G3', 'G32', rows.filter(r => r.bridge)), G13: rule('G3', 'G13', rows.filter(r => r.G13 != null)),
   bias: { A: rd(median(rows.map(r => r.A))), G1: rd(median(rows.filter(r => r.G1 != null).map(r => r.G1))), G3: rd(median(rows.filter(r => r.G3 != null).map(r => r.G3))) } };
 const dir = path.join(here, 'results', out.made.slice(0, 19).replace(/[-:]/g, '').replace('T', '_'));
 fs.mkdirSync(dir, { recursive: true });
@@ -43,8 +43,9 @@ fs.writeFileSync(path.join(dir, 'fast.json'), JSON.stringify(out, null, 1));
 const f = (x) => (x == null ? '—' : `${x >= 0 ? '+' : ''}${x.toFixed(2)}`);
 const md = [`# Flood cycle 2 fast loop, ${out.made.slice(0, 16)}Z`, '',
   'Error = mean model-minus-measured level over the high-flow measurements, m. A = RT-3 configuration A (no carve).', '',
-  '| Site | State | bridge | A | G1 | G12 | G3 | G32 |', '|---|---|---|---|---|---|---|---|',
-  ...rows.map(r => `| ${r.id} | ${r.state} | ${r.bridge ? 'yes' : ''} | ${f(r.A)} | ${r.G1 != null ? f(r.G1) : r.G1why ?? '—'} | ${r.bridge ? (r.G12 != null ? f(r.G12) : r.G12why ?? '—') : ''} | ${r.G3 != null ? f(r.G3) : r.G3why ?? '—'} | ${r.bridge ? (r.G32 != null ? f(r.G32) : r.G32why ?? '—') : ''} |`), '',
+  '| Site | State | bridge | A | G1 | G12 | G3 | G32 | G13 |', '|---|---|---|---|---|---|---|---|---|',
+  ...rows.map(r => `| ${r.id} | ${r.state} | ${r.bridge ? 'yes' : ''} | ${f(r.A)} | ${r.G1 != null ? f(r.G1) : r.G1why ?? '—'} | ${r.bridge ? (r.G12 != null ? f(r.G12) : r.G12why ?? '—') : ''} | ${r.G3 != null ? f(r.G3) : r.G3why ?? '—'} | ${r.bridge ? (r.G32 != null ? f(r.G32) : r.G32why ?? '—') : ''} | ${r.G13 != null ? f(r.G13) : r.G13why ?? ''} |`), '',
+  `- **G13 (G3 + G1 flight-day carve, gauge-reach):** ${out.G13.verdict} — median |error| ${out.G13.medianBase} → ${out.G13.medianCand} m over ${out.G13.n} sites run (gain ${out.G13.gain}, needs ≥ 0.10), worst site growth ${out.G13.worstGrowth} m (needs ≤ 0.30).`,
   `- Reproduction (main at CO vs RT-3 A): ${repro} (A ${f(co?.A)}, main ${f(co?.main)}).`,
   `- **G1:** ${out.G1.verdict} — median |error| ${out.G1.medianBase} → ${out.G1.medianCand} m over ${out.G1.n} sites (gain ${out.G1.gain}, needs ≥ 0.10), worst site growth ${out.G1.worstGrowth} m (needs ≤ 0.30).`,
   `- **G2:** ${out.G2.verdict} — bridge sites, G1 → G12 median |error| ${out.G2.medianBase} → ${out.G2.medianCand} m (gain ${out.G2.gain}), worst growth ${out.G2.worstGrowth} m.`,
