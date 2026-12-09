@@ -1,0 +1,156 @@
+{
+ "source": "FloodNet NYC via NYC Open Data (kb2e-tjy3, aq7i-eu5q), read 2026-12-09",
+ "seed": 31,
+ "storms": [
+  {
+   "date": "2025-10-30",
+   "role": "DEV"
+  },
+  {
+   "date": "2026-05-20",
+   "role": "TEST"
+  },
+  {
+   "date": "2026-07-18",
+   "role": "SEALED"
+  },
+  {
+   "date": "2026-08-20",
+   "role": "DEV"
+  },
+  {
+   "date": "2026-08-23",
+   "role": "TEST"
+  },
+  {
+   "date": "2026-11-12",
+   "role": "SEALED"
+  }
+ ],
+ "dev_storms": [
+  "2025-10-30",
+  "2026-08-20"
+ ],
+ "sites": [
+  {
+   "sensor": "BK-ocean-pkwy-avenue-w-20rtno",
+   "name": "BK - Ocean Pkwy/Avenue W",
+   "lat": 40.593196,
+   "lon": -73.96431,
+   "borough": "Brooklyn",
+   "low_point_offset_in": "5.98",
+   "peak_in": {
+    "2025-10-30": 4.45,
+    "2026-08-20": 0.0
+   }
+  },
+  {
+   "sensor": "Q-bell-blvd-northern-blvd-2kxsno",
+   "name": "Q - Bell Blvd / Northern Blvd",
+   "lat": 40.760432,
+   "lon": -73.769284,
+   "borough": "Queens",
+   "low_point_offset_in": "9.13",
+   "peak_in": {
+    "2025-10-30": 11.06,
+    "2026-08-20": 4.06
+   }
+  },
+  {
+   "sensor": "BK-utica-ave-rutland-rd-215zzc",
+   "name": "BK - Utica Ave/Rutland Rd",
+   "lat": 40.660655,
+   "lon": -73.931103,
+   "borough": "Brooklyn",
+   "low_point_offset_in": "11.02",
+   "peak_in": {
+    "2025-10-30": 5.04,
+    "2026-08-20": 0.0
+   }
+  },
+  {
+   "sensor": "Q-133rd-st-97th-ave-21vxbc",
+   "name": "Q - 133rd St/97th Ave",
+   "lat": 40.694502,
+   "lon": -73.815287,
+   "borough": "Queens",
+   "low_point_offset_in": "5.08",
+   "peak_in": {
+    "2025-10-30": 0.0,
+    "2026-08-20": 13.03
+   }
+  },
+  {
+   "sensor": "BK-wallabout-st-throop-ave-19qu40",
+   "name": "BK - Wallabout St/Throop Ave",
+   "lat": 40.702661,
+   "lon": -73.946878,
+   "borough": "Brooklyn",
+   "low_point_offset_in": "9.13",
+   "peak_in": {
+    "2025-10-30": 18.11,
+    "2026-08-20": 9.61
+   }
+  },
+  {
+   "sensor": "Q-51st-ave-jacobus-st-20q7k0",
+   "name": "Q - 51st Ave/Jacobus St",
+   "lat": 40.736665,
+   "lon": -73.887746,
+   "borough": "Queens",
+   "low_point_offset_in": "10.71",
+   "peak_in": {
+    "2025-10-30": 1.14,
+    "2026-08-20": 0.0
+   }
+  },
+  {
+   "sensor": "Q-whitestone-expressway-linden-pl-2kxrqc",
+   "name": "Q - Linden Pl/ 28th Ave",
+   "lat": 40.772019,
+   "lon": -73.833792,
+   "borough": "Queens",
+   "low_point_offset_in": "4.69",
+   "peak_in": {
+    "2025-10-30": 0.0,
+    "2026-08-20": 2.68
+   }
+  },
+  {
+   "sensor": "BX-allerton-ave-e-gun-hill-rd-2918u0",
+   "name": "BX - E Gun Hill Rd/ Gunther Ave",
+   "lat": 40.864261,
+   "lon": -73.834248,
+   "borough": "Bronx",
+   "low_point_offset_in": "21.02",
+   "peak_in": {
+    "2025-10-30": 0.0,
+    "2026-08-20": 2.44
+   }
+  },
+  {
+   "sensor": "M-w-125th-st-12th-ave-1yji80",
+   "name": "M - W 125th St/12th Ave",
+   "lat": 40.818058,
+   "lon": -73.959927,
+   "borough": "Manhattan",
+   "low_point_offset_in": "24.25",
+   "peak_in": {
+    "2025-10-30": 0.0,
+    "2026-08-20": 0.0
+   }
+  },
+  {
+   "sensor": "M-e-108th-st-1st-ave-1vrco0",
+   "name": "M - E 108th St/1st Ave",
+   "lat": 40.790943,
+   "lon": -73.939451,
+   "borough": "Manhattan",
+   "low_point_offset_in": "1.81",
+   "peak_in": {
+    "2025-10-30": 0.0,
+    "2026-08-20": 0.0
+   }
+  }
+ ]
+}
