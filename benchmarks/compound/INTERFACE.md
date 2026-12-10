@@ -75,3 +75,8 @@ sum. Hurricanes with surveyed marks follow, with Florence 2018 as the exam.
 Fast loops in every flood kind use the same loop: `benchmarks/cycles/bo/bo.py suggest` for 1-2 knobs (PR 56), then the
 residuals at the best setting through the gridzip-lab compressor, then each named term as a new off-by-default switch
 for the next round. Tuning reads DEV only; a pinned model is scored once on TEST. Detail: `FASTLOOP.md` amendment A2.
+
+Helper (gridzip-lab PR 52, read `physics/BO-LOOP.md`): for GPU runs `python -m physlib.bo_loop suggest tried.json` one
+setting at a time, then `compress_at_best` on the best run's residuals; for CPU work `tune_then_compress` does both. It
+flags a knob whose best value sits on its bound and a score that plateaus while a term is still named. Log each turn
+(knobs, budget, best, named term, verdict) in the test ledger.

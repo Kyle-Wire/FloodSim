@@ -150,4 +150,7 @@ Every compound fast loop follows this order. Nothing here changes a pass rule.
 2. **Residuals at the best setting go through the compressor** (gridzip-lab physlib, terms `FLOOD_COMPOUND`, with the
    null test). Commit the terms and report what it names with a chart.
 3. **Each named term becomes a new off-by-default switch** that the next BO round tunes.
+Helper for steps 1-2: gridzip-lab `physlib/bo_loop.py` (PR 52, `physics/BO-LOOP.md`): `python -m physlib.bo_loop suggest
+tried.json` across GPU runs then `compress_at_best`; `tune_then_compress` for CPU sandbox work.
+
 4. Tuning reads DEV only. TEST and SEALED are scored once, at the pinned setting, and those are the results we quote.
