@@ -106,3 +106,16 @@ of 7. Check each run's books show roof water reaching the sewer (roofToSewer > 0
 Blocked-cell rule (scoring, applies to every variant alike): where the sensor's own cell is never wet in the run's
 grids, score it at the nearest open cell within 5 m, then apply the app's rule from there; if none within 5 m, the
 sensor is unscored. Rescore the three such sensors from the saved grids (CPU, no rerun) and report both ways.
+
+### A4.1 (10 Dec 2026, 1:15 PM ET, before any RS run)
+
+The compressor thread's forecast, on record before the runs (gridzip-lab results/physics/sweep38/calibration.json): RS
+lowers the five over-wet sensors by 0.9 to 4.6 in but deepens the miss at the two the model already under-reads
+(Ocean, Bell), so the median |miss| likely does not fall (3.90 to about 4.0 to 4.7 in), while the mean |miss| falls
+(5.49 to about 4.7 to 5.1 in); 10 to 40 % chance of clearing the 1 in line. Two readings are therefore fixed now:
+1. As a FIX, RS is judged by the A4 rule unchanged (median over the 7, >= 1 in, wet/dry >= 3 of 7): KEEP or DROP.
+2. As a SETUP CORRECTION (roofs on the street is a wrong input for New York, whatever it does to the score), RS becomes
+   the New York baseline setting if roof water reaches the sewer in every run and the mean |miss| over the 7 does not
+   rise; later variants are then scored against the RS baseline. If the mean rises, it stays off and the cause
+   (extra roof water backing pipes up at Ocean, Utica, Bell) is the next thing looked at.
+Both are reported, with the per-sensor table, whichever way they fall.
