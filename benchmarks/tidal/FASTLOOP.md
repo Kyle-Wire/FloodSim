@@ -185,7 +185,7 @@ Rule (A3, restated for these 10 scored site-tides, 7 wet, 5 m reading): KEPT if 
 the median no worse; AND every sensor dry on 1 Mar 2025 stays dry; AND no node over its rim in the first 15 min; AND
 SWMM continuity within 1 %. It must still beat B1 before any TEST look.
 
-## Amendment A3.2 (10 Dec 2026, 23:00Z): TSH3 result, its two faults explained, and no rerun yet
+## Amendment A3.2 (10 Dec 2026, about 22:50Z; commit times are the record): TSH3 result, its two faults explained, and no rerun yet
 
 **TSH3 result (results/20261210T2210Z-SH3.json): NOT KEPT.** 12 scored site-tides, 7 wet. Wet median |miss| at 5 m
 5.87 to 5.87 in (point 8.55 to 5.87); wet misses over 6 in 3 to 2 (Davenport Ct 6.03 to 5.95, a threshold crossing);
@@ -211,7 +211,7 @@ Rule for the next real run (TSH4), unchanged from A3.1, with one clarification m
 continuity is also reported as m3 (in - out - flooding - change in stored), because a per cent of a near-zero
 throughflow is not a stable number; the 1 % line stays the rule.
 
-## Amendment A4 (10 Dec 2026, 23:55Z, before any run): the tide input, a local bay gauge (variant TI)
+## Amendment A4 (10 Dec 2026, 23:15Z by the commit clock, before any run): the tide input, a local bay gauge (variant TI)
 
 CPU finding (pathcheck/baygauge.json, DEV dates only): every run so far put The Battery's level on the edges of the
 Jamaica Bay boxes. USGS gauges inside the bay (Inwood 01311850, Rockaway Inlet 01311875; water-surface elevation in
