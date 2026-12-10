@@ -54,3 +54,15 @@ model and wet/dry agreement does not fall; the model is ready for its TEST exam 
 Order: a 3-site probe of A, S and P5 first (about 9 short runs), and widen only on a signal. CPU or AWS while the
 river fast loop holds THE-COW's GPU. Then the compressor (gridzip-lab `physlib/pluvial_terms.py`, Protocol 31) on the
 misses before any hand tuning.
+
+## Amendments
+**A1 (9 Dec 2026, evening; no model run has been made or read).**
+- Scoring uses the app's own point score, so every thread reads the same number from a run's `calibration.csv`: the
+  highest wet 1 m pixel within 3 m of the sensor whose ground is not above the sensor's (+0.3 m), minus the ground at
+  the sensor (`app/map.js scoreNow`). This replaces "the lowest cell within 5 m". `score.mjs` reads it.
+- A batch cannot change the replay date or the drainage source per job, so each site-storm is its own project and S is
+  a second project (`build.mjs`); P5 and P2 are batch variants of the first.
+- New variant **O**: an off-site tailwater or capacity cap. The compound thread found that pipes leaving the box end
+  100 m off-site at a normal-depth outlet with nothing full downstream, which may be why the synthetic network drains
+  better than real sewers. Tried only after A, S and P5 are read.
+- Kept drain variants are rerun by the compound thread with the tide on before they are called kept (`localTail`).
