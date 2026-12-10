@@ -196,7 +196,9 @@ this session's runs and the project's saved runs.
     freeboard (under the setting, default 1 ft), surcharged (above the crown of the pipe leaving it);
   - a pipe table with max flow, max depth / D and max velocity;
   - from new per-run books: the coupler keeps each node's max head and time, time surcharged and flooded volume, and
-    each pipe's peaks, at every 2 s exchange.
+    each pipe's peaks, at every 2 s exchange. Each inlet's books also carry `backVol` (water pushed back out of that
+    grate by pipe head above the street; the per-grate parts of the run's backflow total) and `retVol` (its share of
+    its manhole's overflow), so a street that floods through its drain can be told from one that only fails to drain.
 - **Water surface profiles:** along each profile line (Site design → *Profile*):
   - the ground (before and after), max water surface and depth every 1 m;
   - marks for the finished floors of buildings within 5 m (existing ones estimated);
