@@ -207,3 +207,15 @@ say their miss is not drains. A run is void if its summary does not show real in
 tonight and the app then falls back to assumed grates without a message).
 Confound, stated: the real-basin build also changes manhole spacing (100 m, not 60), pipe sizes, and adds real outfalls
 at W 125th (4) and Linden (3). Wallabout, Bell and Utica get none and are the cleaner position test.
+
+### A6.2 (10 Dec 2026, 8:20 PM ET, before any run): forecast on record, set cut to 3
+
+Forecast (compressor thread, gridzip-lab f911e0a, FINDINGS-38C "Loop cycle 7"): Linden 11.5 to 5 in (0 to 9), Utica
+11.2 to 10.5 (pipe-limited), Bell 6.9 to 5.4 (worse); W 125th and Wallabout unchanged at the sensor (the pool does not
+reach the sensor's ground). Median gain over the 5: 0.7 in (0 to 2.2); chance the keep rule passes 35 %. Every pool
+stands 9 to 14 in above its grate, so capacity, not grate height alone, holds them up.
+So W 125th and Wallabout are dropped (they cannot test the lead, and they needed 2 extra baseline runs): probe 5 is
+CB at Linden, Utica and Bell, 3 runs. Rule unchanged in form: KEEP if the median |miss| over the 3 falls 1 in or
+more from 6.2 in (RS: Linden 11.5, Utica 6.2, Bell 4.1). If Linden falls more than 9 in, read it as the outfall and
+manhole change, not the basins. The ground question (A6.1, dips deeper in the model's lidar than the city's at 5
+sensors) is checked on CPU first and is the larger lead.
