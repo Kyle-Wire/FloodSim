@@ -799,8 +799,10 @@ function surgeM() {
 function slrM(year = Number($('slrYear').value), scen = $('slrScen').value) {
   const I = cmpd.info; if (!I || scen === 'none') return 0;
   if (scen === 'trend') { const r = I.ewl?.trendMmYr ?? (I.slr ? I.slr.background * 1000 : null); return r == null ? 0 : r / 1000 * (year - I.datums.epochMid); }
-  return I.slr ? CPD.slrAt(I.slr, scen, year) : 0;
+  return I.slr ? (slrMeasuredOn() ? CPD.slrAnchored(I.slr, scen, year, I.measured) : CPD.slrAt(I.slr, scen, year)) : 0;
 }
+/** Start the scenarios from the measured sea (off by default: off is the scenario curve as NOAA serves it). */
+const slrMeasuredOn = () => !!($('slrMeasured')?.checked && cmpd.info?.measured);
 const slrName = () => ({ none: 'no sea-level rise', trend: 'the observed trend' }[$('slrScen').value] ?? `2022 Interagency ${$('slrScen').value}`);
 /** The rain peak (s from the start): the centre of the heaviest block, the middle for a uniform storm. */
 const peakTime = (st) => { if (!st.depth?.length || st.pattern === 'uniform' || st.pattern === 'constant') return st.durationMin * 30; const k = st.depth.indexOf(Math.max(...st.depth)); return (k + 0.5) * st.blockMin * 60; };
@@ -830,7 +832,7 @@ function withCoast(st) {
   // from an hour before the start to a day past the longest tail, so a tide cycle keeps turning however long the run is
   const wl = CPD.designTide(I.datums, { mode, phase: $('dtPhase').value, peakS: peakTime(st), startS: -3600, endS: st.durationMin * 60 + 25 * 3600, surge: sg.m, slr,
     pred, predAt: Date.parse($('dtDate').value + 'T12:00Z'), station: I.station, name: cmpd.gauge.name });
-  wl.design = { ...wl.design, surge: sg.label, ...(sg.T ? { surgeT: sg.T } : {}), slr: { scenario: $('slrScen').value, year, m: slr }, epoch: I.datums.epoch, ...(mode === 'predicted' ? { date: $('dtDate').value } : {}) };
+  wl.design = { ...wl.design, surge: sg.label, ...(sg.T ? { surgeT: sg.T } : {}), slr: { scenario: $('slrScen').value, year, m: slr, ...(slrMeasuredOn() && !['none', 'trend'].includes($('slrScen').value) ? { measured: I.measured } : {}) }, epoch: I.datums.epoch, ...(mode === 'predicted' ? { date: $('dtDate').value } : {}) };
   return { ...st, wl };
 }
 /** Before a run: the station data and a prediction loaded; an error when a design tide is set but cannot be made. */
@@ -874,7 +876,7 @@ function cmpdForm() {
     cmpd.predError ? `No NOAA prediction for ${$('dtDate').value}: ${cmpd.predError}.` : `NOAA's tide prediction for ${$('dtDate').value}…`;
 }
 function cmpdChanged() { if ($('dtMode').value === 'predicted') cmpdPred(); updateStorm(); }
-for (const id of ['dtMode', 'dtPhase', 'dtDate', 'dtSurge', 'dtSurgeM', 'slrScen', 'slrYear', 'slrHist']) $(id).addEventListener('input', cmpdChanged);
+for (const id of ['dtMode', 'dtPhase', 'dtDate', 'dtSurge', 'dtSurgeM', 'slrScen', 'slrYear', 'slrHist', 'slrMeasured']) $(id).addEventListener('input', cmpdChanged);
 /** Storm label suffix: the design tide, or the rise added to an observed one. */
 function cmpdLabel(st) {
   const w = st?.wl; if (!w) return '';
@@ -2743,7 +2745,7 @@ const batchUI = initBatch({
   scenarios: () => design.scenarios.map(sc => sc.name), aris: () => [...$('ari').options].map(o => Number(o.value)), durations: () => [...$('a14dur').options].map(o => ({ value: Number(o.value), label: o.textContent })),
   project: () => projects.current, readText: (p) => readProjectFile(projects.current.folder, p), writeFile: (p, d) => writeProjectFile(projects.current.folder, p, d),
   runJob, checkpointMeta, inputs: () => ({ dxSel: $('dxSel').value, ari: $('ari').value, a14dur: $('a14dur').value, calManning: $('calManning').value, calInfil: $('calInfil').value, gwShare: $('gwShare').value, gwLag: $('gwLag').value, uplift: $('uplift').value,
-    ...Object.fromEntries(['dtMode', 'dtPhase', 'dtDate', 'dtSurge', 'dtSurgeM', 'slrScen', 'slrYear', 'slrHist'].map(id => [id, $(id).type === 'checkbox' ? $(id).checked : $(id).value])) }),
+    ...Object.fromEntries(['dtMode', 'dtPhase', 'dtDate', 'dtSurge', 'dtSurgeM', 'slrScen', 'slrYear', 'slrHist', 'slrMeasured'].map(id => [id, $(id).type === 'checkbox' ? $(id).checked : $(id).value])) }),
   extraVariants: cmpdVariants, extraStorms: () => [...cmpdStorms(), ...ncStorms()], // compound flooding: SLR variants, joint design pairs; the nowcast's dry / middle / wet members
   stormSrc: () => stormSrc, ready: () => !!(model && device), log,
   // pause at the next frame boundary: a checkpoint first, then the run stops (unrecorded) and resumes from it later

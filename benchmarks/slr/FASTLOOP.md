@@ -64,3 +64,8 @@ the first W usable years served, **late** = the last W usable years ending 2025.
   can't sit below the mean), and that year was in the base window. `score.mjs` now drops any year whose MHHW − MSL is
   more than 0.3 m from the station's median. Verdicts as first scored: S1 fail (median 0.030 m, worst 0.083 m),
   S2 pass 8 of 10, S3 pass 9 of 10. After A1: `results/2026-12-10_dev/`. No pass rule changed.
+- **A2 (10 Dec 2026, written before the candidate was scored).** Candidate fix for S1: `slrMeasured` (off by default;
+  `measuredRise`, `slrAnchored` in src/compound.js) starts the scenario from the gauge's measured five-year mean sea.
+  Scored as a hindcast, **S1c**: anchor on 2016-2020, let the Intermediate curve carry it to 2023, compare with the
+  2021-2025 measurement (not used by the anchor). **Keep rule: S1c passes S1's own rule (median ≤ 0.03 m, worst
+  ≤ 0.08 m) and its median |miss| is lower than S1's.** Compressor (gridzip-lab Protocol 36) named nothing on S2/S3.

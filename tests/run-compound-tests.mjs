@@ -24,6 +24,17 @@ let seed = 12345; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0
   check('SLR: linear between projection years, the background rate before the epoch', near(C.slrAt(s, 'Intermediate', 2040), (0.24 + 0.43) / 2, 1e-9) && near(C.slrAt(s, 'Low', 1982), -10 * s.background, 1e-9),
     `2040 ${C.slrAt(s, 'Intermediate', 2040).toFixed(3)} m (2030 and 2050 kept in the fixture)`);
   check('SLR: the report\'s 2000 baseline is 3 cm above the epoch', near(s.from2000, 0.03, 1e-9));
+  { // the measured sea (benchmarks/slr S1): five full years of monthly MSL against the MSL datum; the scenario moved through it
+    const mon = []; for (let y = 2019; y <= 2025; y++) for (let m = 1; m <= (y === 2020 ? 9 : 12); m++) mon.push({ year: String(y), month: String(m), MSL: (2.228 + 0.10 + 0.004 * (y - 2021) + 0.05 * Math.sin(m / 12 * 2 * Math.PI)).toFixed(3) });
+    mon.push({ year: '2026', month: '1', MSL: '9.999' }, { year: '2024', month: '13', MSL: '' });
+    const ms = C.measuredRise({ data: mon }, 2.228);
+    check('measured rise: the last five full years (2021–2025; 2026 has one month), centred 2023', ms && ms.from === 2021 && ms.to === 2025 && ms.n === 5 && ms.year === 2023 && near(ms.m, 0.108, 2e-3), ms ? `${ms.m.toFixed(3)} m, ${ms.from}–${ms.to}` : 'null');
+    check('measured rise: null with too few full years or no datum', C.measuredRise({ data: mon.filter(r => r.year < 2021) }, 2.228) === null && C.measuredRise({ data: mon }, NaN) === null && C.measuredRise(null, 2.228) === null);
+    const a23 = C.slrAnchored(s, 'Intermediate', 2023, ms), a50 = C.slrAnchored(s, 'Intermediate', 2050, ms);
+    check('anchored scenario: passes through the measurement, keeps the scenario\'s own rise between years, and is the plain curve with no measurement',
+      near(a23, ms.m, 1e-12) && near(a50 - a23, C.slrAt(s, 'Intermediate', 2050) - C.slrAt(s, 'Intermediate', 2023), 1e-12) && C.slrAnchored(s, 'High', 2100, null) === C.slrAt(s, 'High', 2100),
+      `2023 ${a23.toFixed(3)} m, 2050 ${a50.toFixed(3)} m (plain ${C.slrAt(s, 'Intermediate', 2050).toFixed(3)} m)`);
+  }
   const L = C.ewlLevels(fx.extremewaterlevels);
   check('EWL: NOAA levels above MHHW, exact at a listed return period, log-linear between', near(C.ewlAt(L, 100), L.find(e => e.rp === 100).level, 1e-12) && C.ewlAt(L, 70) > C.ewlAt(L, 50) && C.ewlAt(L, 70) < C.ewlAt(L, 100),
     `100-yr ${C.ewlAt(L, 100)} m above MHHW`);

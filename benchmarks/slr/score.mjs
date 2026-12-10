@@ -72,6 +72,11 @@ async function station({ id, name }) {
     const hw = mean(recent.map(y => yr.get(y).mhhw)) - D.mhhwStnd; // post hoc, not a pass rule: the high-water line itself (S1 and S2 together)
     out.s1 = { measured, model, miss: model - measured, measuredMhhw: hw, edgeMiss: model - hw, trend, trendMiss: trend - measured, noRiseMiss: -measured, years: recent.length,
       scenarios: Object.fromEntries(CPD.SLR_SCENARIOS.map(s => [s, CPD.slrAt(info.slr, s, 2023)])), y2050: CPD.slrAt(info.slr, 'Intermediate', 2050), y2100: CPD.slrAt(info.slr, 'Intermediate', 2100), y2100High: CPD.slrAt(info.slr, 'High', 2100) };
+    // S1c (candidate, FASTLOOP amendment A2): start from the sea measured 2016-2020 with FloodSim's own measuredRise /
+    // slrAnchored, then let the scenario carry it to 2023. A hindcast: the 2021-2025 measurement is not used.
+    const rows5 = []; for (const [y, e] of yr) if (y >= 2014 && y <= 2020) for (let k = 0; k < e.n; k++) rows5.push({ year: y, MSL: e.msl });
+    const anchor = CPD.measuredRise({ data: rows5 }, mslStnd, { end: 2020 });
+    if (anchor) { const m = CPD.slrAnchored(info.slr, 'Intermediate', 2023, anchor); out.s1.anchored = { anchor, model: m, miss: m - measured }; }
   } else out.s1 = { notScored: !info.slr ? 'no NOAA scenario at this station' : 'fewer than 4 of 2021-2025 with monthly means' };
 
   // S2: high water rises with the mean.
@@ -118,6 +123,7 @@ const verdict = {
   s2: s2.length < 7 ? null : { n: s2.length, within: s2.filter(r => Math.abs(r.s2.dRange) <= 0.03).length, need: need(s2.length) },
   s3: s3.length < 7 ? null : { n: s3.length, close: s3.filter(r => r.s3.pass).length, beatNoRise: s3.filter(r => r.s3.beatsNoRise).length, need: need(s3.length) },
 };
+if (verdict.s1) { const a = s1.filter(r => r.s1.anchored).map(r => Math.abs(r.s1.anchored.miss)); if (a.length >= 7) verdict.s1c = { n: a.length, medianAbsMiss: median(a), maxAbsMiss: Math.max(...a), pass: median(a) <= 0.03 && Math.max(...a) <= 0.08 }; }
 if (verdict.s1) verdict.s1.pass = verdict.s1.medianAbsMiss <= 0.03 && verdict.s1.maxAbsMiss <= 0.08;
 if (verdict.s2) verdict.s2.pass = verdict.s2.within >= verdict.s2.need;
 if (verdict.s3) verdict.s3.pass = verdict.s3.close >= verdict.s3.need && verdict.s3.beatNoRise >= verdict.s3.need;

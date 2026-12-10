@@ -62,6 +62,28 @@ export function slrAt(curves, scenario, year) {
   const [ya, va] = pts.at(-2), [yb, vb] = pts.at(-1); return vb + (vb - va) * (year - yb) / (yb - ya); // past the last year: its last decade's rate
 }
 
+/**
+ * The rise that has been measured (sea-level fast loop 1, benchmarks/slr: NOAA's Intermediate curve sat 0.03 m above the
+ * 2021-2025 sea at the median of 10 gauges, 0.08 m on the Gulf). From CO-OPS `monthly_mean` (MSL on the station datum, m)
+ * and the station's MSL datum on that datum: the mean of the last `years` full calendar years (each with ≥ 10 months,
+ * at least `years − 1` of them) minus the datum. → { m, year (the window's middle), from, to, n } | null
+ */
+export function measuredRise(monthly, mslStnd, { years = 5, end = null } = {}) {
+  const by = new Map();
+  for (const r of monthly?.data ?? monthly ?? []) { const v = Number(r.MSL); if (r.MSL === '' || r.MSL == null || !Number.isFinite(v)) continue; const y = Number(r.year), e = by.get(y) ?? []; e.push(v); by.set(y, e); }
+  const full = [...by].filter(([, e]) => e.length >= 10).map(([y]) => y).sort((a, b) => a - b);
+  if (!full.length || !Number.isFinite(mslStnd)) return null;
+  const to = end ?? full.at(-1), ys = full.filter(y => y > to - years && y <= to);
+  if (ys.length < years - 1) return null;
+  const mean = ys.reduce((s, y) => s + by.get(y).reduce((a, b) => a + b, 0) / by.get(y).length, 0) / ys.length;
+  return { m: mean - mslStnd, year: to - (years - 1) / 2, from: to - years + 1, to, n: ys.length };
+}
+/** A scenario started from the measured sea: the scenario's curve moved so it passes through the measurement
+ *  (the same shift in every year, so the rise between two years is the scenario's own). */
+export function slrAnchored(curves, scenario, year, measured) {
+  return measured ? slrAt(curves, scenario, year) + (measured.m - slrAt(curves, scenario, measured.year)) : slrAt(curves, scenario, year);
+}
+
 // ------------------------------------------------------------------ datums and extreme water levels
 
 /** Station datums (CO-OPS mdapi datums.json, metres on the station datum) → levels on NAVD88 (or MSL where it has none). */
@@ -280,15 +302,18 @@ const getJSON = async (fetcher, url, opts) => { const r = await fetcher(url, opt
 export async function fetchTideInfo(station, fetcher) {
   const notes = [];
   const datums = stationDatums(await getJSON(fetcher, `${COOPS}/mdapi/prod/webapi/stations/${station}/datums.json?units=metric`));
-  const [proj, off, exc, ann] = await Promise.all([
+  const yNow = new Date().getUTCFullYear();
+  const [proj, off, exc, ann, mon] = await Promise.all([
     getJSON(fetcher, `${COOPS}/dpapi/prod/webapi/product/slr_projections.json?station=${station}&units=metric`).catch(e => { notes.push('SLR projections: ' + e.message); return null; }),
     getJSON(fetcher, `${COOPS}/dpapi/prod/webapi/product/slr_projectionOffsets.json?station=${station}`).catch(() => null),
     getJSON(fetcher, `${COOPS}/dpapi/prod/webapi/product.json?name=extremewaterlevels&station=${station}&details=exceedancelevels&levelType=high&units=metric`).catch(e => { notes.push('extreme water levels: ' + e.message); return null; }),
     getJSON(fetcher, `${COOPS}/dpapi/prod/webapi/product.json?name=extremewaterlevels&station=${station}&extremeType=annuals&levelType=high&units=metric`).catch(() => null),
+    getJSON(fetcher, `${COOPS}/api/prod/datagetter?product=monthly_mean&application=FloodSim&begin_date=${yNow - 7}0101&end_date=${yNow - 1}1231&datum=STND&station=${station}&time_zone=GMT&units=metric&format=json`).catch(() => null),
   ]);
   const slr = proj ? slrCurves(proj, off, datums.epochMid) : null;
   const ewl = exc ? { levels: ewlLevels(exc), annual: (ann?.extremes ?? []).filter(e => Number.isFinite(e.value)).map(e => ({ year: e.year, m: e.value })), trendMmYr: ann?.trend ?? null, datum: 'MHHW (detrended to the datum epoch mid-year)' } : null;
-  return { station, datums, slr, ewl, notes };
+  const measured = mon ? measuredRise(mon, datums.msl - datums.stnd) : null; // the sea of the last five full years, above the MSL datum
+  return { station, datums, slr, ewl, measured, notes };
 }
 
 /** NOAA harmonic tide prediction (6 min) on the station's reference datum, for a UTC window. → { t, v } */
