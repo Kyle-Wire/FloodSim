@@ -12,7 +12,8 @@ say() { echo "$(date -u +%FT%TZ)  $*" | tee -a "$LOG"; }
 cd "$FS"; D=benchmarks/tidal/data
 say "compound probe: FloodSim $(git rev-parse --short HEAD) on $(git rev-parse --abbrev-ref HEAD), boxes $BOXES, date $DATE, pid $$"
 b() { node benchmarks/tidal/build.mjs --sensors $D/floodnet-sensors.csv --box "$BOXES" --dates "$DATE" --tag "$1" ${2:+--set "$2"} 2>&1 | tee -a "$LOG"; }
-b C; b R tCoast=false; b T histDry=true
+# downspout=100: the shared New York drain baseline (roofs to the sewer, benchmarks/pluvial/FASTLOOP.md A4.1)
+b C downspout=100; b R tCoast=false,downspout=100; b T histDry=true,downspout=100
 Q=(); IFS=, read -ra BB <<< "$BOXES"
 for x in "${BB[@]}"; do Q+=("TIDE-$x-$DATE-C:rain,coast,drains" "TIDE-$x-$DATE-R:rain,drains" "TIDE-$x-$DATE-T:coast,drains"); done
 for attempt in 1 2 3; do

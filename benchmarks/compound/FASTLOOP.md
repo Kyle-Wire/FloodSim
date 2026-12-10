@@ -186,6 +186,7 @@ ends). Without it a coastal New York box has no outfall inside the area, so `loc
 CS are dropped from this probe. It runs R, T and C only: 9 runs, as a baseline of today's model on a rain-plus-tide
 day and the first real compound residuals.
 
+- All nine projects are built with `downspout=100` (the shared New York drain baseline, set before any build).
 - Tools: `probe.sh` (build, wait for the GPU, run, verify, score), `probe-run.mjs`, `probe_score.py`. Projects come
   from the tidal builder (`benchmarks/tidal/build.mjs`, this branch now includes branch fu9288): C = the dated replay
   as it is; R = `tCoast` off; T = new input `histDry` (rain off, off by default).

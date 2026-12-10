@@ -90,3 +90,9 @@ box area, or a polygon drawn to the edge at the water. The run summary now recor
 inward neighbour is modelled), the app warns when it is 0, and `verify.mjs --want coast` fails such a run. LaPlace is
 also the first report place where the off-site outfall gap is real (16 outlets, inverts −2.87 to −0.85 m NAVD88,
 below today's high tide of 0.29 m).
+
+## Shared drain setting for New York boxes (10 Dec 2026, from the street-ponding thread)
+
+Roof downspouts go 100 % to the sewer (`downspout: 100`; NYC plumbing code 1101.2), adopted as the drain baseline in
+`benchmarks/pluvial/FASTLOOP.md` A4.1. The builders copy a Charlotte template with 0, which puts all roof rain on the
+street. Every New York box in any flood loop is built with `--set downspout=100`; the compound probe does (probe.sh).
