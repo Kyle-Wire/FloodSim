@@ -119,3 +119,29 @@ lowers the five over-wet sensors by 0.9 to 4.6 in but deepens the miss at the tw
    rise; later variants are then scored against the RS baseline. If the mean rises, it stays off and the cause
    (extra roof water backing pipes up at Ocean, Utica, Bell) is the next thing looked at.
 Both are reported, with the per-sensor table, whichever way they fall.
+
+## A4 result (10 Dec 2026, probe 3, 7 of 7 runs, roof water reached the sewer in every run: 2,198 to 7,656 m3)
+
+| Sensor | Sensor, in | Base, in | RS, in | Miss base to RS, in |
+|---|---|---|---|---|
+| Linden Pl | 0.0 | 12.0 | 11.5 | +12.0 to +11.5 |
+| Utica Ave | 5.0 | 15.2 | 11.2 | +10.2 to +6.2 |
+| E Gun Hill Rd | 0.0 | 5.7 | 5.1 | +5.7 to +5.1 |
+| 51st Ave | 1.1 | 5.0 | 4.0 | +3.9 to +2.9 |
+| E 108th St | 0.0 | 3.3 | 2.5 | +3.3 to +2.5 |
+| Ocean Pkwy | 4.5 | 4.0 | 1.1 | -0.5 to -3.4 (now reads dry) |
+| Bell Blvd | 11.1 | 8.3 | 6.9 | -2.8 to -4.1 |
+
+1. As a FIX: **DROP.** Median |miss| 3.90 to 4.13 in (needed a 1 in fall); wet/dry right 3 to 2 of 7.
+2. As a SETUP CORRECTION: **adopted as the New York baseline** under A4.1: roof water reached the sewer in all 7 and
+   the mean |miss| fell, 5.49 to 5.10 in (bias +4.57 to +2.95 in). Later variants run with `--with downspout=100` and
+   are scored against the RS column above (median 4.13 in, mean 5.10 in, wet/dry 2 of 7).
+The forecast made before the runs held: median 4.0 to 4.7 in (got 4.13), mean 4.7 to 5.1 in (got 5.10). Its untested
+worry did not happen: pipes backed up less, not more (nodes surcharged Bell 6 to 3, Ocean 3 to 1; nearest-manhole
+surcharge time Utica 33 to 21 min, Bell 54 to 39, Ocean 19 to 0; backflow 0 everywhere). Bell's start time moved from
+13 min early to on time. RS shifts every site the same way; what separates the sites is still there, and it is not
+one thing: Linden (grate full, pipe has room, dip holds 9.6 in, wet from light rain 6 h before the burst), Gun Hill
+(nearest grate 39 m away, no dip), 51st Ave (water does not reach the grate), Utica (12 in pipe backs up), and
+Ocean/Bell now too shallow. Next: compressor and one sandbox case per cause before any multi-site run.
+Engines differ between base (428df15 / 199176e) and RS (3466b29) by books and off-by-default options only; base was
+not rerun on the new commit.
