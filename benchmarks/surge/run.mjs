@@ -14,10 +14,17 @@ const argv = process.argv.slice(2), ui = argv.indexOf('--url'), url = ui >= 0 ? 
 const queue = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--url'), N = queue.length;
 const say = (s) => console.log(`${new Date().toISOString().slice(0, 19)}Z  ${s}`);
 const scoreFile = (p) => { const r = latestRun(p, undefined, true); return r ? path.join(projectsDir, p, 'runs', r.dir, 'surge-score.json') : null; };
+// Overpass has banned THE-COW (10 Dec 2026): with a local OSM folder (server/server.mjs, FLOODSIM_OSM_DIR) a site builds
+// only when its state's Geofabrik extract is there; the others are skipped and named, not failed.
+const OSM = process.env.FLOODSIM_OSM_DIR || (fs.existsSync('C:/Users/kylew/sparc-data/osm') ? 'C:/Users/kylew/sparc-data/osm' : null);
+if (OSM) process.env.FLOODSIM_OSM_DIR = OSM;
+const STATE = { NY: 'new-york', NJ: 'new-jersey', CT: 'connecticut', RI: 'rhode-island', MA: 'massachusetts', VA: 'virginia', PA: 'pennsylvania' };
+const hasOSM = (p) => { if (!OSM) return true; const st = /^Surge ([A-Z]{2})-/.exec(p)?.[1], files = fs.existsSync(OSM) ? fs.readdirSync(OSM) : []; return !STATE[st] || files.some(f => f.startsWith(STATE[st])); };
 let failed = 0;
 for (const [i, p] of queue.entries()) {
   const k = i + 1, t0 = Date.now();
   if (scoreFile(p) && fs.existsSync(scoreFile(p))) { say(`[${k}/${N}] job ${k} of ${N}: ${p} already scored, skipped`); continue; }
+  if (!hasOSM(p)) { say(`[${k}/${N}] job ${k} of ${N}: ${p} skipped: no OpenStreetMap extract for its state in ${OSM}`); continue; }
   say(`[${k}/${N}] job ${k} of ${N}: ${p}`);
   try {
     runStudy(p, expandJobs({ storms: [{ label: 'Surge', stormSrc: 'current', inputs: {} }] }), { url });
