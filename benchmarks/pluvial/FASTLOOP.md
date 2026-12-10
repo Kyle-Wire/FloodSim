@@ -145,3 +145,13 @@ one thing: Linden (grate full, pipe has room, dip holds 9.6 in, wet from light r
 Ocean/Bell now too shallow. Next: compressor and one sandbox case per cause before any multi-site run.
 Engines differ between base (428df15 / 199176e) and RS (3466b29) by books and off-by-default options only; base was
 not rerun on the new commit.
+
+## A5 (10 Dec 2026, 6:25 PM ET, before the runs): second DEV storm, New York baseline
+
+The misses on 2025-10-30 look site-specific, and with one storm a site's miss cannot be told from that storm's rain or
+that sensor's position. So the held stage B runs now, as data for the compressor (a second event per sensor makes
+groups), not as a test of a fix: storm 2026-08-20, all 10 DEV sensors, New York baseline (`downspout 100`), base only,
+10 runs overnight behind the river chain. Read against the exam-ready line, with the A4 curb-cell rule. Question it
+answers, fixed now: does each sensor's miss keep its sign and rough size across the two storms (a site cause: terrain,
+drains, sensor position) or not (a storm cause: rain depth, timing)? Counted as "repeats" when the sign matches and
+both |miss| are 2 in or more.
