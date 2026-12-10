@@ -300,7 +300,7 @@ export function annualRain(rainDaily, minDays = 330) {
 const getJSON = async (fetcher, url, opts) => { const r = await fetcher(url, opts); if (!r.ok) throw new Error(`${new URL(url).hostname} ${r.status}`); const j = await r.json(); if (j.error) throw new Error(j.error.message ?? String(j.error)); return j; };
 
 /** Datums, SLR curves and NOAA extreme water levels for a CO-OPS station. → { station, datums, slr, ewl, notes } */
-export async function fetchTideInfo(station, fetcher) {
+export async function fetchTideInfo(station, fetcher, { lonLat = null } = {}) {
   const notes = [];
   const datums = stationDatums(await getJSON(fetcher, `${COOPS}/mdapi/prod/webapi/stations/${station}/datums.json?units=metric`));
   const yNow = new Date().getUTCFullYear();
@@ -311,10 +311,33 @@ export async function fetchTideInfo(station, fetcher) {
     getJSON(fetcher, `${COOPS}/dpapi/prod/webapi/product.json?name=extremewaterlevels&station=${station}&extremeType=annuals&levelType=high&units=metric`).catch(() => null),
     getJSON(fetcher, `${COOPS}/api/prod/datagetter?product=monthly_mean&application=FloodSim&begin_date=${yNow - SLR_ANCHOR_YEARS - 2}0101&end_date=${yNow - 1}1231&datum=STND&station=${station}&time_zone=GMT&units=metric&format=json`).catch(() => null),
   ]);
-  const slr = proj ? slrCurves(proj, off, datums.epochMid) : null;
+  let slr = proj ? slrCurves(proj, off, datums.epochMid) : null;
+  if (!slr && lonLat) { // `coastFallback`: the station has no scenario of its own, so NOAA's 1° grid cell at the site (same 2022 report, same service)
+    const g = await getJSON(fetcher, `${COOPS}/dpapi/prod/webapi/product/slr_projections.json?lat=${lonLat[1].toFixed(2)}&lon=${lonLat[0].toFixed(2)}&units=metric`).catch(() => null);
+    const rows = g?.SlrProjections ?? [];
+    if (rows.length) { slr = slrCurves(rows, null, datums.epochMid); slr.source = { grid: rows[0].stationName, lat: rows[0].latitude, lon: rows[0].longitude }; notes.push(`sea-level scenarios from NOAA's grid cell ${rows[0].stationName} (the station has none of its own)`); }
+  }
   const ewl = exc ? { levels: ewlLevels(exc), annual: (ann?.extremes ?? []).filter(e => Number.isFinite(e.value)).map(e => ({ year: e.year, m: e.value })), trendMmYr: ann?.trend ?? null, datum: 'MHHW (detrended to the datum epoch mid-year)' } : null;
   const measured = mon ? measuredRise(mon, datums.msl - datums.stnd) : null; // the sea of the last SLR_ANCHOR_YEARS full years, above the MSL datum
   return { station, datums, slr, ewl, measured, notes };
+}
+
+/**
+ * The nearest CO-OPS water-level station that can carry a design tide (`coastFallback`): MHHW and a reference datum.
+ * FloodSim's own pick (history.js nearestTideGauge) is the nearest station of any kind, and some have water levels but
+ * no tidal datums (St. John the Baptist Parish, Louisiana: Bayou Gauche at 34 km has none, New Canal at 36 km has).
+ * → { gauge: { id, name, km, tidal }, info, passed: [{ id, name, km, why }] } | null
+ */
+export async function usableTideGauge(lon, lat, fetcher, { km = 60, skip = [], max = 6 } = {}) {
+  const st = (await getJSON(fetcher, `${COOPS}/mdapi/prod/webapi/stations.json?type=waterlevels`)).stations ?? [];
+  const dist = (s) => { const R = Math.PI / 180, a = Math.sin((s.lat - lat) * R / 2) ** 2 + Math.cos(lat * R) * Math.cos(s.lat * R) * Math.sin((s.lng - lon) * R / 2) ** 2; return 12742 * Math.asin(Math.sqrt(a)); };
+  const near = st.map(s => ({ id: s.id, name: s.name, km: dist(s), tidal: s.tidal })).filter(s => s.km <= km && !skip.includes(s.id)).sort((a, b) => a.km - b.km).slice(0, max);
+  const passed = [];
+  for (const gauge of near) {
+    try { return { gauge, info: await fetchTideInfo(gauge.id, fetcher, { lonLat: [lon, lat] }), passed }; }
+    catch (e) { passed.push({ id: gauge.id, name: gauge.name, km: gauge.km, why: e.message }); }
+  }
+  return null;
 }
 
 /** NOAA harmonic tide prediction (6 min) on the station's reference datum, for a UTC window. → { t, v } */

@@ -120,11 +120,34 @@ let seed = 12345; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0
   check('report: no section without a tide gauge or a run water level', compoundSection({ runs: [['after', {}]], theme: 'light', size: {}, u: { len: 'm', L: (m) => m, dpL: 2 }, tag: () => 'Run', data: null }) === null);
 }
 
+{ // coastFallback: the next usable gauge, and NOAA's grid-cell scenario where a station has none (a made-up service)
+  const J = (o, ok = true) => ({ ok, status: ok ? 200 : 400, json: async () => o, text: async () => JSON.stringify(o) });
+  const datums = (mhhw) => ({ epoch: '1983-2001', datums: [{ name: 'NAVD88', value: 1.381 }, { name: 'MSL', value: 1.394 }, { name: 'MLLW', value: 1.31 }, ...(mhhw ? [{ name: 'MHHW', value: 1.475 }] : [])] });
+  const grid = [2005, 2050, 2100].flatMap(y => C.SLR_SCENARIOS.map((sc, i) => ({ stationName: 'grid_30.0_270.0', latitude: 30, longitude: -90, scenario: sc, projectionYear: y, backgroundRslPerYear: 0.548, projectionRsl: (y - 2005) * (0.5 + 0.2 * i), projectionCiLow: 0, projectionCiHigh: 0 })));
+  const asked = [];
+  const fake = async (url) => { asked.push(url);
+    if (/stations\.json/.test(url)) return J({ stations: [{ id: 'A', name: 'No datums', lat: 29.79, lng: -90.42, tidal: false }, { id: 'B', name: 'Lake gauge', lat: 30.03, lng: -90.11, tidal: true }, { id: 'Z', name: 'Far', lat: 27, lng: -90, tidal: true }] });
+    if (/stations\/A\/datums/.test(url)) return J(datums(false)); if (/stations\/B\/datums/.test(url)) return J(datums(true));
+    if (/slr_projections\.json\?station=/.test(url)) return J({ errorMsg: 'Station not found.' }, false);
+    if (/slr_projections\.json\?lat=30\.09&lon=-90\.48/.test(url)) return J({ SlrProjections: grid });
+    return J({}, false); };
+  const u = await C.usableTideGauge(-90.48, 30.09, fake);
+  check('fallback gauge: the nearest station without MHHW is passed over for the next one within 60 km', u && u.gauge.id === 'B' && u.passed.length === 1 && u.passed[0].id === 'A' && near(u.info.datums.mhhw, 0.094, 1e-9) && near(u.gauge.km, 36, 3),
+    u ? `${u.gauge.id} at ${u.gauge.km.toFixed(0)} km; passed ${u.passed.map(p => p.id + ' (' + p.why + ')').join(', ')}` : 'null');
+  check('fallback scenario: NOAA grid cell at the site where the station has none, named in the notes', u?.info.slr?.source?.grid === 'grid_30.0_270.0' && C.slrAt(u.info.slr, 'Intermediate', 2050) > C.slrAt(u.info.slr, 'Intermediate', 2026) && u.info.notes.some(n => /grid cell/.test(n)),
+    u?.info.slr ? `Intermediate 2050 ${C.slrAt(u.info.slr, 'Intermediate', 2050).toFixed(2)} m since the epoch` : 'no curves');
+  const plain = await C.fetchTideInfo('B', fake);
+  check('fallback off: no lat/lon request, no scenario, as before', plain.slr === null && !asked.slice(-6).some(a => /lat=/.test(a)) && (await C.usableTideGauge(-90.48, 30.09, fake, { skip: ['B'] })) === null);
+}
+
 if (process.argv.includes('--live')) {
   const fetcher = (url, o = {}) => fetch(url, { method: o.method ?? 'GET', body: o.body, headers: { 'user-agent': 'FloodSim/0.1 (tests)', ...(o.contentType ? { 'content-type': o.contentType } : {}) } });
   const info = await C.fetchTideInfo('8545240', fetcher), d = info.datums;
   check('live: Philadelphia datums, SLR and extremes', d.datum === 'NAVD88' && info.slr && info.ewl?.levels.length > 10 && info.ewl.annual.length > 100,
     `MHHW ${d.mhhw.toFixed(3)} m NAVD88; SLR Int 2050 ${C.slrAt(info.slr, 'Intermediate', 2050).toFixed(2)} m, 2100 ${C.slrAt(info.slr, 'Intermediate', 2100).toFixed(2)} m since ${d.epochMid}; 100-yr ${C.ewlAt(info.ewl.levels, 100)} m above MHHW`);
+  const la = await C.usableTideGauge(-90.48125, 30.0922, fetcher);
+  check('live: St. John the Baptist Parish, Louisiana takes New Canal (Lake Pontchartrain) and a NOAA grid-cell scenario', la?.gauge.id === '8761927' && la.info.slr?.source && la.info.ewl?.levels.length > 5,
+    la ? `${la.gauge.name} ${la.gauge.km.toFixed(0)} km (passed ${la.passed.map(p => p.id).join(', ') || 'none'}); MHHW ${la.info.datums.mhhw.toFixed(3)} m ${la.info.datums.datum}; Int ${[2026, 2050, 2100].map(y => y + ' ' + C.slrAt(la.info.slr, 'Intermediate', y).toFixed(2)).join(', ')} m, High 2100 ${C.slrAt(la.info.slr, 'High', 2100).toFixed(2)} m; 100-yr ${C.ewlAt(la.info.ewl.levels, 100)} m above MHHW; ${la.info.notes.join('; ')}` : 'null');
   const J = await C.fetchJoint(-75.150, 39.942, info, fetcher);
   check('live: joint analysis (ACIS rain + CO-OPS highs)', J.pairYears >= 20, `${J.gauge.name} ${J.gauge.km.toFixed(1)} km, ${J.rainYears} rain years, ${J.pairYears} paired years; τ rain-driven ${J.samples.rain.tau.toFixed(2)}, surge-driven ${J.samples.wl.tau.toFixed(2)}`);
   for (const p of J.design) console.log(`      ${p.label}: ${p.rainMM.toFixed(0)} mm (${p.rainT.toFixed(1)} yr) with ${p.wlM.toFixed(2)} m above MHHW (${p.wlT.toFixed(1)} yr)`);

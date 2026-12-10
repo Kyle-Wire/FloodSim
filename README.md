@@ -1278,6 +1278,13 @@ extreme water levels load with the model:
   0.056 m). An 11-year window won the tuning on the first 10 gauges and lost to five years on the held-out 12, so
   the window stays at five (FASTLOOP A3-A6). A run records the
   measurement it used in `wl.design.slr.measured`.
+  **Use the next usable gauge and NOAA's gridded scenario** (`coastFallback`, off by default; off is unchanged).
+  The gauge FloodSim finds is the nearest CO-OPS water-level station of any kind, and some have no tidal datums or no
+  sea-level scenario of their own; a design tide there was refused, or ran with no rise. With the switch on, the next
+  station within 60 km that has MHHW and a reference datum carries the design tide (`usableTideGauge`), and a station
+  with no scenario takes NOAA's 1-degree grid cell at the site from the same 2022 report (`slr_projections` by
+  lat/lon). The log says which, and the run record's `tide` block carries `insteadOf` and `slrSource`. First case: St.
+  John the Baptist Parish, Louisiana (Bayou Gauche at 34 km has no MHHW; New Canal on Lake Pontchartrain at 36 km has).
 - **Design tide** for a design storm (Atlas 14, site record or custom): the open water on the edges takes
   - still water: MHHW + a surge + the rise, for the whole run;
   - a tide cycle between MLLW and MHHW (period M2, 12.42 h), with high or low water at the rain peak;
