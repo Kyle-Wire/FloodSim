@@ -81,5 +81,17 @@ const nodes = [
   check('the orifice law of the moment (follow: false) swings on the same manhole', e.spread > 0.01, `spread ${e.spread.toFixed(4)} m³/s`);
 }
 
+{ // books: backflow per grate. Two grates on two manholes, one pressurised 0.5 m above a dry street, one not: the
+  // pressurised one's backVol is the whole of totals.backflow, the other's is 0, and neither took water in
+  const net = { nodes: [node('J0', 4, 4), node('J1', 4, 4), node('O1', 10, 10, { outfall: true })], pipes: [], inlets: [{ node: 0, cell: 0, grates: 1 }, { node: 1, cell: 1, grates: 1 }], opts: DESIGN_DEFAULTS };
+  const swmm = { index: (k, name) => (k === 'NODE' ? ['J0', 'J1', 'O1'].indexOf(name) : -1), setLatFlow() {}, setOutfallStage() {}, stepTo(t, cb) { cb(2); },
+    node: (what, i) => (what === 'HEAD' ? (i === 0 ? 10.5 : 6) : what === 'INFLOW' ? 5 : 0), link: () => 0 };
+  const cp = new Coupler({ rainRate: 0 }, net, swmm, new Float32Array(4).fill(10), { interval: 2, twoWay: true, follow: false });
+  let q = [0, 0]; for (let n = 1; n <= 10; n++) q = Array.from(cp.step(Float64Array.of(q[0] * 2, q[1] * 2), Float64Array.of(0, 0), 2, 2 * n));
+  const I = cp.report().inlets, want = DESIGN_DEFAULTS.Co * DESIGN_DEFAULTS.inletArea * Math.sqrt(2 * 9.81 * 0.5) * 20;
+  check('books: backflow per grate adds up to the run total and sits on the pressurised grate only', I[0].backVol > 0 && Math.abs(I[0].backVol / want - 1) < 1e-9 && I[1].backVol === 0 && Math.abs(I[0].backVol + I[1].backVol - cp.totals.backflow) < 1e-9 && I[0].volume === 0 && I[0].retVol === 0,
+    `grate 0 ${I[0].backVol.toFixed(3)} m³ (orifice law ${want.toFixed(3)}), grate 1 ${I[1].backVol}, total ${cp.totals.backflow.toFixed(3)}`);
+}
+
 console.log(fails ? `\n${fails} FAILED` : '\nall passed');
 process.exit(fails ? 1 : 0);

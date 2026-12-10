@@ -192,7 +192,8 @@ export class Coupler {
       }
       this.q[m] = take - share - bk; this.ret[m] = share;
       if (this.prescribe?.has(m)) { this.q[m] = 0; this.ret[m] = 0; } // replayed: no surface exchange (the cell is outside the window)
-      if (back) this.totals.backflow += bk * interval;
+      if (back) { this.totals.backflow += bk * interval; (this.backVol ??= new Float64Array(M))[m] += bk * interval; } // per grate too, for the books
+      if (share > 0) (this.retVol ??= new Float64Array(M))[m] += share * interval;
       flooding += share;
     }
     for (let k = 0; k < this.returns.length; k++) this.q[M + k] = -this.retQ[k]; // negative: onto the ground
@@ -206,7 +207,9 @@ export class Coupler {
   /**
    * Report books every exchange: per node the max head (HGL) and its time, time surcharged (head within 5 cm of the rim
    * or above, as `surcharged` counts) and flooded volume; per pipe max flow, max depth / D and max velocity; per inlet the
-   * volume taken in, the peak rate and the peak depth at its grate; outfall inflows every 10 s.
+   * volume taken in, the peak rate and the peak depth at its grate, plus what the exchange asked back out of it: `backVol`
+   * (pipe head above the street: backflow, the per-grate parts of `totals.backflow`) and `retVol` (its share of its
+   * manhole's overflow); outfall inflows every 10 s.
    */
   record(vol, h, interval, t, flood) {
     const { swmm, net } = this, N = net.nodes.length, P = net.pipes.length, M = this.inletNodes.length;
@@ -241,6 +244,6 @@ export class Coupler {
     const r = this.rec; if (!r) return null;
     const fin = (v) => (Number.isFinite(v) ? v : null);
     return { nodes: r.nodes.map(s => ({ maxHead: fin(s.maxHead), tMax: fin(s.tMax), surchargedS: s.surchargedS, floodVol: s.floodVol })), pipes: r.pipes.map(s => ({ ...s, tMaxQ: fin(s.tMaxQ) })),
-      inlets: r.inlets.map(s => ({ ...s, tPeakQ: fin(s.tPeakQ) })), outfalls: r.outfalls, series: r.series, outVol: Array.from(this.outVol), ...(r.inletSeries ? { inletSeries: r.inletSeries } : {}) };
+      inlets: r.inlets.map((s, m) => ({ ...s, tPeakQ: fin(s.tPeakQ), backVol: this.backVol?.[m] ?? 0, retVol: this.retVol?.[m] ?? 0 })), outfalls: r.outfalls, series: r.series, outVol: Array.from(this.outVol), ...(r.inletSeries ? { inletSeries: r.inletSeries } : {}) };
   }
 }
