@@ -199,6 +199,10 @@ this session's runs and the project's saved runs.
     each pipe's peaks, at every 2 s exchange. Each inlet's books also carry `backVol` (water pushed back out of that
     grate by pipe head above the street; the per-grate parts of the run's backflow total) and `retVol` (its share of
     its manhole's overflow), so a street that floods through its drain can be told from one that only fails to drain.
+- **Synthetic network, long straight streets:** the builder lays a manhole (and grate) only at street vertices, so a
+  straight block has none along it. Option `splitLong` (builder option, off by default; off is the network as before)
+  adds one every `spacing` or less. A street that only crosses the area edge to edge, with no vertex inside, used to
+  come back as a network with zero nodes; it now gives no network (`null`), as any area with nothing to pipe does.
 - **Water surface profiles:** along each profile line (Site design → *Profile*):
   - the ground (before and after), max water surface and depth every 1 m;
   - marks for the finished floors of buildings within 5 m (existing ones estimated);
