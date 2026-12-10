@@ -19,6 +19,7 @@ for ep in SJ['episodes']:
     if ep['role'] != 'DEV':
         d0 = dt.date.fromisoformat(ep['start'])
         for i in range(-1, ep['days'] + 1): held.add(d0 + dt.timedelta(days=i))
+for d in BJ.get('also_held', []): held.add(dt.date.fromisoformat(d))
 T = lambda s: dt.datetime.strptime(s, '%m/%d/%Y %I:%M:%S %p')
 S = {r['Sensor ID']: r for r in csv.DictReader(open(A.sensors, encoding='utf-8'))}
 EV = {}
@@ -43,6 +44,7 @@ for b in BJ['boxes']:
         wl = (sm.get('storm') or {}).get('waterLevel')
         if not wl: notes.append(f"{os.path.basename(pj)}: run has NO water level on its edges (tide not applied): not scored"); continue
         k = max(range(len(wl['m'])), key=lambda i: wl['m'][i]); hw = wl['m'][k]; thw = dt.datetime.fromisoformat(wl['tUTC'][k].replace('Z', '')).replace(tzinfo=None)
+        if (thw - dt.timedelta(hours=5)).date() in held: notes.append(f"{os.path.basename(pj)}: its high water falls on a held-out day, not scored"); continue
         rain = (sm.get('storm') or {}).get('total'); edge = (sm.get('storm') or {}).get('label', '')
         if rain is not None and rain > 2.5: notes.append(f"{os.path.basename(pj)}: {rain:.1f} mm of rain in the replay: not a sunny-day tide, not scored"); continue
         pts = ((sm.get('validation') or {}).get('hwm') or {}).get('points') or []

@@ -1,9 +1,9 @@
 {
- "note": "Fast-loop boxes (FASTLOOP.md amendment A1). bbox = w,s,e,n, drawn to reach open tidal water. 'scored' sensors are the tide-driven ones (triage/onset.csv, CSI >= 0.45); 'info' sensors sit in the box and are reported, not scored. dev_dates: four big sunny-day tides from the DEV episodes plus 2025-03-01, an ordinary spring tide (Sandy Hook 1.16 m NAVD88) picked by rule as the dry control.",
+ "note": "Fast-loop boxes (FASTLOOP.md amendment A1). bbox = w,s,e,n, drawn to reach open tidal water. 'scored' sensors are the tide-driven ones (triage/onset.csv, CSI >= 0.45); 'info' sensors sit in the box and are reported, not scored. dev_dates: four big sunny-day tides from the DEV episodes plus 2025-03-01, an ordinary spring tide (Sandy Hook 1.16 m NAVD88) picked by rule as the dry control. also_held: the compound thread's TEST days (rain plus tide); never scored or read here.",
  "dev_dates": [
   "2024-11-15",
   "2025-03-01",
-  "2026-09-25",
+  "2026-09-24",
   "2024-08-19",
   "2026-04-18"
  ],
@@ -136,5 +136,9 @@
     "Q - Beach 66th St/Thursby Ave"
    ]
   }
+ ],
+ "also_held": [
+  "2026-09-26",
+  "2026-09-27"
  ]
 }

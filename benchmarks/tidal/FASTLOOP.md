@@ -114,3 +114,11 @@ variant is KEPT when it gains 1 in or more of median |miss| without wet/dry fall
 **Order:** one smoke run (Hamilton Beach, 15 Nov 2024) to prove the tooling, then the 6-run probe: Hamilton Beach,
 Beach 84 St and City Island on 15 Nov 2024 and 1 Mar 2025. Widen only on a signal. `run.sh` queues behind
 `wait_for_gpu.sh`.
+
+**A1 note 2 (10 Dec 2026, 00:35Z, before any model run).** The compound thread's TEST episode is 26-27 Sep 2026 (rain
+plus tide). The dated replay for 25 Sep 2026 loads 24 to 26 Sep and would have simulated the 26 Sep storm tide, so the
+DEV date moves to 24 Sep 2026 (highest water of 23 to 25 Sep is 25 Sep 11:48 UTC, 1.26 m at Sandy Hook, dry) and
+26-27 Sep join the held-out days in `score.py` and `triage/`. Disclosure: before this note the triage table held 48
+tidal-sensor events from 26-27 Sep and a scorer dry-run printed the peaks of the scored sensors at the 26 Sep 12:30
+UTC high water. No model was compared with them. The onset fits used dry-proxy tides only, which excluded that tide;
+`onset.csv` is kept as fitted (26 Sep 00:18 UTC, a dry tide on local 25 Sep, was in it).

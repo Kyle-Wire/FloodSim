@@ -10,6 +10,7 @@ for ep in sites['episodes']:
     if ep['role']!='DEV':
         d0=dt.date.fromisoformat(ep['start'])
         for i in range(-1,ep['days']+1): held.add(d0+dt.timedelta(days=i))
+for _d in ('2026-09-26','2026-09-27'): held.add(dt.date.fromisoformat(_d))  # compound thread's TEST days (A1 note 2)
 E['lday']=(E.start-pd.Timedelta(hours=5)).dt.date; E=E[~E.lday.isin(held)]
 nt=E[~E.sid.isin(tid)]; ns=nt.start.values; ne=nt.end.values; nsid=nt.sid.values
 # high waters at each gauge

@@ -13,6 +13,7 @@ for ep in sites['episodes']:
     if ep['role']!='DEV':
         d0=dt.date.fromisoformat(ep['start'])
         for i in range(-1,ep['days']+1): held.add(d0+dt.timedelta(days=i))   # +-1 day margin
+for _d in ('2026-09-26','2026-09-27'): held.add(dt.date.fromisoformat(_d))  # compound thread's TEST days (A1 note 2)
 E['lday']=(E.start-pd.Timedelta(hours=5)).dt.date
 n0=len(E); E=E[~E.lday.isin(held)].copy(); print("events",n0,"->",len(E),"after dropping held-out days")
 # rain proxy: non-tidal sensors with an event overlapping +-3 h of the peak
