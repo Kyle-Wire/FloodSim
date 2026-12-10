@@ -1279,6 +1279,8 @@ extreme water levels load with the model:
   water-level series like an observed one, so it drives the same tidal edge cells, the warm-up, the starting tidal
   water and the forcing fingerprint exactly as a historic tide does. A historic event's observed level can be raised by
   the scenario's rise from the event's year to the scenario year.
+  A run waits for the site's record search to find the tide gauge before it checks the design tide (a batch job
+  that started within seconds of the project opening used to be refused with "no tide gauge within 60 km").
 - **Joint rain–surge probability** (button). Two-sided conditional sampling (Bender and Jensen 2017; Jane et al. 2020):
   - each year's wettest day with the highest water within ±1 day (rain-driven), and each year's highest water with
     the most rain within ±1 day (surge-driven);
