@@ -154,3 +154,10 @@ Helper for steps 1-2: gridzip-lab `physlib/bo_loop.py` (PR 52, `physics/BO-LOOP.
 tried.json` across GPU runs then `compress_at_best`; `tune_then_compress` for CPU sandbox work.
 
 4. Tuning reads DEV only. TEST and SEALED are scored once, at the pinned setting, and those are the results we quote.
+
+## Amendment A3 (10 Dec 2026, before any real run): variants of a site share one build
+
+The sea-level thread compared two South Street runs built on different days: a rebuild from fresh open data moved SWMM
+inverts by up to 0.4 m and depths by a mean 0.016 m (both signs) with no physics change. So R, T, C and CL at a site
+are run from ONE built project (batch variants), never from separate builds. Their check also confirms the open gap in
+`INTERFACE.md`: a design tide never reaches off-site outfalls (written NORMAL, no stage), with or without `localTail`.
