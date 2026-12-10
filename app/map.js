@@ -1652,7 +1652,7 @@ function setDrainSource(d) {
   if (model) resetRun();
 }
 $('drainSrc').onclick = (e) => { const b = e.target.closest('button'); if (b && !(run?.solver)) setDrainSource(b.dataset.d); };
-for (const id of ['designAri', 'spacing', 'lumpRate', 'downspout', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'inletType', 'inletArea', 'inletPerim', 'inletCw', 'inletCo', 'inletCrest', 'inletStd', 'inletTypePicks', 'swmmPreset', 'swmmStep', 'swmmVarStep', 'swmmHeadTol', 'swmmTrials', 'swmmMinArea', 'swmmSurcharge', 'swmmDamping', 'swmmNormal', 'swmmMinSlope', 'swmmLengthen', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates']) $(id).addEventListener('change', () => { if (model && !(run?.solver)) resetRun(); });
+for (const id of ['designAri', 'spacing', 'lumpRate', 'downspout', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'shoreOutfalls', 'inletType', 'inletArea', 'inletPerim', 'inletCw', 'inletCo', 'inletCrest', 'inletStd', 'inletTypePicks', 'swmmPreset', 'swmmStep', 'swmmVarStep', 'swmmHeadTol', 'swmmTrials', 'swmmMinArea', 'swmmSurcharge', 'swmmDamping', 'swmmNormal', 'swmmMinSlope', 'swmmLengthen', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates']) $(id).addEventListener('change', () => { if (model && !(run?.solver)) resetRun(); });
 for (const [id, fmt] of [['giPave', v => v + ' %'], ['giGarden', v => v + ' %'], ['giRoof', v => v + ' %'], ['giTank', v => (v > 0 ? Number(v).toLocaleString() + ' m³' : 'none')]]) {
   const show = () => { $(id + 'Out').textContent = fmt($(id).value); }; $(id).addEventListener('input', show); show();
 }
@@ -1708,7 +1708,7 @@ function makeNetwork(c, F, { ignoreLayer = false } = {}) {
     if (net) return withQ(net);
   }
   return withQ(synthNetwork(model.fine, model.f, model.osm, model.atlas14, { ...c, F }, { designARI: Number($('designAri').value), spacing: Number($('spacing').value),
-    realInlets: inlets, realOutfalls: outfalls }));
+    realInlets: inlets, realOutfalls: outfalls, shoreWater: $('shoreOutfalls')?.checked ? fineWater() : null }));
 }
 const nodeLL = (n) => { const fine = model.fine; return fromUTM(fine.x0 + n.p[0] * fine.dx, fine.y1 - n.p[1] * fine.dx, fine.zone); };
 function drawNetwork(net) {
@@ -2440,7 +2440,7 @@ function forcingRecord(r) {
     solver: { hdry: 1e-5, hfront: 1e-3, dtDry: 2, quantum: STEP_QUANTUM, ...(r.thinFilm ? { thinFilm: true, implicitFriction: true, stepFlux: !r.solver?.lts } : {}), ...(r.bridgeLoss ? { bridgeLoss: r.bridgeLoss.K } : {}), ...(r.sides && r.sides !== 'free' ? { sides: r.sides } : {}) },
     runLength: { stop: tStop(), ...(r.warm ? { warmUpH: r.warm.hours } : {}), ...(r.warm?.settle ? { settle: r.warm.settle } : {}) },
     options: { sediment: !!r.sed, debris: !!r.debris, ...val('topsoil'), banks: !!r.banks },
-    drainage: { src: drainSrc, ...linkedPart(), ...val('designAri', 'spacing', 'downspout', 'roof', 'lumpRate', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates', 'csoIet'), infra: CMP.hashOf(infra.layer), linked: linkedLinks(), cal: cal() },
+    drainage: { src: drainSrc, ...linkedPart(), ...val('designAri', 'spacing', 'downspout', 'roof', 'lumpRate', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates', 'csoIet'), ...($('shoreOutfalls')?.checked ? { shoreOutfalls: true } : {}), infra: CMP.hashOf(infra.layer), linked: linkedLinks(), cal: cal() },
     drainSettings: drainSettings(),
     utilityData: utilityData(),
     area: { box: S.area, poly: S.poly, curb: model.curb, curbSel: $('curbSel').value, ...(model.bathy ? { bathy: model.bathy.curve, bathyVol: Math.round(model.bathy.volume), ...(model.bathy.surveyed ? { bathySurveyed: { source: 'NOAA BlueTopo', tiles: model.bathy.surveyed.tiles, volume: Math.round(model.bathy.surveyed.volume) } } : {}), ...(model.bathy.xs ? { bathyXS: { source: model.bathy.xs.source, volume: Math.round(model.bathy.xs.volume) } } : {}) } : {}) },

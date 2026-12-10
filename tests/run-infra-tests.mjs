@@ -50,6 +50,19 @@ const fc = (features) => ({ type: 'FeatureCollection', features });
   check('estimated inverts survive the round trip', near(Math.min(...synth.nodes.filter(n => !n.offsite).map(n => n.invert)), invNet, 1e-3), `lowest on-site invert ${invNet.toFixed(3)} m (synthetic ${invSynth.toFixed(3)})`);
 }
 
+// ---- shore outfalls (benchmarks/tidal): a street end by open water becomes an outfall that feels the tide; off = unchanged
+{
+  const roads = [{ line: [ll(-5, 100), ll(100, 100), ll(180, 100)], kind: 'residential', width: 8 }]; // dead end at x = 180, 10 m from the "bay"
+  const water = new Uint8Array(N); for (let j = 0; j < 200; j++) for (let i = 190; i < 200; i++) water[j * 200 + i] = 1;
+  const off = synthNetwork(g, f, { roads, waterways: [] }, null, sim, {}), off2 = synthNetwork(g, f, { roads, waterways: [] }, null, sim, { shoreWater: null });
+  const on = synthNetwork(g, f, { roads, waterways: [] }, null, sim, { shoreWater: water });
+  const far = synthNetwork(g, f, { roads, waterways: [] }, null, sim, { shoreWater: water, shoreDist: 5 });
+  const tidal = (n) => n.nodes.filter(x => x.outfall && x.toStream);
+  check('shore outfalls off: no outfall feels the tide, network unchanged', tidal(off).length === 0 && JSON.stringify(off.nodes) === JSON.stringify(off2.nodes) && JSON.stringify(off.pipes) === JSON.stringify(off2.pipes));
+  check('shore outfalls on: the street end by the water is a tide outfall', tidal(on).length >= 1 && tidal(on).every(x => x.p[0] > 150) && tidal(on).every(returnsHere), `${tidal(on).length} outfall(s) at x ${tidal(on).map(x => x.p[0].toFixed(0)).join()}`);
+  check('shore distance is respected', tidal(far).length === 0);
+}
+
 // ---- direction: a rising placeholder invert must not cut a main; a culvert head at an endwall takes water
 {
   const P = (x0, x1, upInv, dnInv, D = 0.9) => ({ line: [ll(x0, 100), ll(x1, 100)], h: D, upInv, dnInv });

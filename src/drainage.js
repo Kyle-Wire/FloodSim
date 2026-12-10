@@ -191,8 +191,21 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
   const nadj = nodes.map(() => []);
   for (const [a, b, L] of pipesRaw) if (a !== b) { nadj[a].push([b, L]); nadj[b].push([a, L]); }
   const realOut = (o.realOutfalls || []).map(q => toCells(fine, [[q.lon, q.lat]])[0]);
+  // shoreWater (off by default): a street end within `shoreDist` m of open water (the fine-grid water mask: a bay, a
+  // harbour, a tidal creek that is not a mapped stream line) discharges there, like an outfall into a stream, so it
+  // feels the tide. Without it a coastal network drains only to the edges of the area and never sees the sea
+  // (benchmarks/tidal, probe of 10 Dec 2026).
+  const shoreR = o.shoreWater ? Math.ceil((o.shoreDist ?? 30) / dx) : 0;
+  const nearShore = (p) => {
+    if (!shoreR) return false;
+    const ci = Math.floor(p[0]), cj = Math.floor(p[1]);
+    for (let j = Math.max(0, cj - shoreR); j <= Math.min(H - 1, cj + shoreR); j++) for (let i = Math.max(0, ci - shoreR); i <= Math.min(W - 1, ci + shoreR); i++)
+      if (o.shoreWater[j * W + i] && Math.hypot(i - ci, j - cj) <= shoreR) return true;
+    return false;
+  };
   for (const n of nodes) {
-    n.stream = nearStream(n.p); n.realOutfall = realOut.some(q => Math.hypot(q[0] - n.p[0], q[1] - n.p[1]) * dx < 50);
+    n.shore = nearShore(n.p);
+    n.stream = nearStream(n.p) || n.shore; n.realOutfall = realOut.some(q => Math.hypot(q[0] - n.p[0], q[1] - n.p[1]) * dx < 50);
     n.outfall = n.edge || n.stream || n.realOutfall;
   }
 

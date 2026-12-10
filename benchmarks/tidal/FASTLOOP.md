@@ -122,3 +122,24 @@ DEV date moves to 24 Sep 2026 (highest water of 23 to 25 Sep is 25 Sep 11:48 UTC
 tidal-sensor events from 26-27 Sep and a scorer dry-run printed the peaks of the scored sensors at the 26 Sep 12:30
 UTC high water. No model was compared with them. The onset fits used dry-proxy tides only, which excluded that tide;
 `onset.csv` is kept as fitted (26 Sep 00:18 UTC, a dry tide on local 25 Sep, was in it).
+
+## Amendment A2 (10 Dec 2026, after the 6-run probe; post hoc, said so)
+
+Seen before writing this: probe `results/20261210T0526Z.json` (TO fails: wet median |miss| 7.2 in, wet/dry 69 %;
+bathtub B1 2.3 in, 92 %) and `pathcheck/FINDINGS.md`.
+
+1. **Where the model is read.** The probe read the model at the sensor's exact point. FloodNet points sit a few
+   metres off the street they hang over, and at Hamilton Beach the same run has 0.12 to 0.39 m of water within 5 m of
+   sensors that scored 0. From now on the model AND the bathtub B1 are read at the deepest open (non-building) cell
+   within 5 m of the point. Because this was chosen after seeing that it helps (TO on the 6 wet readings of
+   15 Nov: 8.9 in at the point, about 4.6 in within 5 m), every table shows both readings, and the point reading
+   stays the one quoted for the first probe.
+2. **Variant TSH, shore outfalls** (`shoreOutfalls`, off by default, `src/drainage.js` option `shoreWater`). The path
+   check found that no outfall in either box feels the tide: the synthetic network ends only at mapped streams and at
+   the edges of the area, as NORMAL off-site outlets, so pipes only carry tide water away (141,208 m³ at Hamilton
+   Beach, backflow 0), and Beach 84 St sits in a pocket behind a 1.63 to 1.80 m crest that no surface route crosses on
+   a 1.46 m tide. TSH makes a street end within 30 m of open water an outfall that takes the tide level.
+   Rule, written before any TSH run: KEPT if the wet median |miss| (5 m reading) falls at least 1 in against TO on the
+   same readings without wet/dry falling, and Beach 84 St is wet on 15 Nov 2024. The dry control date must stay
+   right before it goes wider (it can over-flood on ordinary tides: run 1 Mar 2025 next if kept).
+3. TO-S (drains off) stays as a diagnostic at Hamilton Beach: it shows how much the pipes draining the tide away costs.
