@@ -77,6 +77,15 @@ export function bed3Flight(areaKm2, q2, lat, lon, alt = NaN, ratio = 0.1) {
  * k · Dbf · 1 within half a bankfull width of the deck, then exp(−x / (2 W)) to 4 W downstream, 0 elsewhere. Untested
  * physics (B1 step 1 found the gap, not the cause): a switch for the fast loop, not a design rule.
  */
+/**
+ * Cycle 2 G6 (FASTLOOP P8): extra bed depth X (m) at the gauge reach, from a surveyed bed: full X within `reach` m of
+ * the gauge's chainage s0 along the stem, tapering linearly to 0 at 2 × reach. s, s0 in metres.
+ */
+export function surveyDepth(s, s0, X, reach) {
+  if (!(X > 0) || !(reach > 0)) return 0;
+  const d = Math.abs(s - s0);
+  return d <= reach ? X : d >= 2 * reach ? 0 : X * (2 - d / reach);
+}
 export function scourDepth(s, sb, Wbf, Dbf, k) {
   let best = 0;
   for (const b of sb) {

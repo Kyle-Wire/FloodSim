@@ -229,3 +229,11 @@ or the regional flow duration on the 3DEP collection date); on DEV, USGS daily f
 ### P7 step 0 result (10 Dec 2026, ~02:30Z): NO-GO, GPU not used
 Lidar flight-day flow over Q2 (fast/flight.py, FLIGHT-P7.md) does not track the bed deficit: Spearman −0.38 over 9 sites (wrong sign). CA, a control that overshoots low, has the highest ratio (0.318); NH 0.145; WV, TN, MN, AL ~0.02; PA 0.003; NY has no daily flow record. All flights were at low flow (≤ 15 % of Q2 except CA 32 %), so flight-day water depth cannot be what separates the high sites. Under the P7 rule G13F was not run and no BO step was taken.
 Next lead: real bed geometry at the gauge (USGS channel measurements / HYDRoSWOT cross-sections near each site) as a CPU check against the lidar lowest point, before any new carve rule. Side leads: abrupt-step excess head at WV (F32 sandbox), BO on G3 channelNValue (CA/AL overshoot), weir/flume controls at CO/SD/CA.
+
+## Amendment P8 (10 Dec 2026, ~14:40Z): G36, the surveyed bed at the gauge (diagnosis probe)
+Step 0 (CPU, bedsurvey/FINDINGS.md, 9b6fa8f): GO. Surveyed bed (HYDRoSWOT max depth or 1.45 × mean depth) below the lidar's low point tracks the G3 error, ρ 0.84 (n 10; 0.83 on the 6 max-depth sites); 0.58 m median still missing after G13's carve at NY, NH, WV, MN.
+G36 = G3 + `steadyTest.bedSurvey { X, reach }`: the NHD stem lowered X = max(0, true deficit) × SURVEY_K (1) within ±200 m of the gauge, tapering to 0 at 400 m, bankfull footprint, parabolic across. Off = G3 bit-identical (sites with X 0 get G3 exactly). X: NY 2.66, MN 1.18, NH 1.09, PA 0.20.
+Sites: MN 05063398, NH 010965852, NY 04276842 + PA 01452000 control (WV skipped: G13 already carved deeper than its survey and it stays high; that is the downstream hold-up).
+**Pass rule (one line, before scoring): KEEP as a diagnosis if median |error| vs G3 over the 4 sites falls ≥ 0.10 m and no site grows > 0.30 m.** A KEEP says the bed is the missing piece at the high rivers; it is not a product switch (surveys exist only at gauges) until a no-gauge proxy reproduces X.
+BO: if KEEP, SURVEY_K is the knob (bo_loop suggest from k 1), then the compressor on the residual at the best k.
+Caveats: NY's 2.66 m includes the gauge-position offset (gauge-reach finding 4); PA rests on one survey.

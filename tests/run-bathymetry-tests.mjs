@@ -149,6 +149,8 @@ function geoTiff(w, h, tw, th, spp, val, { x0, y0, d, zone = 18, vertical = 'nav
   check('G2 deck tolerance: a deck ending 5 cells (10 m) short of the stem crosses only with tol 20 m', sbt[0].length === 0 && sbt[1].length === 1 && Math.abs(sbt[1][0] - 100) < 1e-9, JSON.stringify(sbt));
   const sd = (x) => B.scourDepth(x, [100], 20, 2, 0.5);
   check('G2: scour full under the deck, decaying downstream to 4 W, none upstream beyond W/2', sd(100) === 1 && sd(105) === 1 && sd(150) < 1 && sd(150) > 0.3 && sd(181) === 0 && sd(85) === 0, [sd(100), sd(150), sd(181), sd(85)].map(v => v.toFixed(3)).join(','));
+  const sv = (x) => B.surveyDepth(x, 500, 1.2, 200);
+  check('G6: surveyed-bed depth full within ±reach of the gauge, linear to 0 at 2 × reach, off for X 0', sv(500) === 1.2 && sv(300) === 1.2 && Math.abs(sv(800) - 0.6) < 1e-12 && sv(900) === 0 && sv(50) === 0 && B.surveyDepth(500, 500, 0, 200) === 0, [sv(500), sv(800), sv(900)].join(','));
 }
 
 console.log(fails ? `\n${fails} FAILED` : '\nall bathymetry tests passed');
