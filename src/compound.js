@@ -65,11 +65,10 @@ export function slrAt(curves, scenario, year) {
 /**
  * The rise that has been measured (sea-level fast loop 1, benchmarks/slr: NOAA's Intermediate curve sat 0.03 m above the
  * 2021-2025 sea at the median of 10 gauges, 0.08 m on the Gulf). From CO-OPS `monthly_mean` (MSL on the station datum, m)
- * and the station's MSL datum on that datum: the mean of the last `years` full calendar years (11 by default: a
- * five-year window follows ocean and weather swings too closely; each with ≥ 10 months,
+ * and the station's MSL datum on that datum: the mean of the last `years` full calendar years (5 by default; each with ≥ 10 months,
  * at least `years − 1` of them) minus the datum. → { m, year (the window's middle), from, to, n } | null
  */
-export const SLR_ANCHOR_YEARS = 11; // tuned on the DEV rolling hindcast (benchmarks/slr FASTLOOP A3-A5, gridzip-lab Protocol 43); was 5
+export const SLR_ANCHOR_YEARS = 5; // 11 won the DEV tuning but lost to 5 on the held-out gauges (benchmarks/slr FASTLOOP A3-A6, gridzip-lab Protocol 43)
 export function measuredRise(monthly, mslStnd, { years = SLR_ANCHOR_YEARS, end = null } = {}) {
   const by = new Map();
   for (const r of monthly?.data ?? monthly ?? []) { const v = Number(r.MSL); if (r.MSL === '' || r.MSL == null || !Number.isFinite(v)) continue; const y = Number(r.year), e = by.get(y) ?? []; e.push(v); by.set(y, e); }

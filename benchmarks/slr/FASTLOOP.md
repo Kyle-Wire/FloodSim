@@ -105,3 +105,19 @@ the first W usable years served, **late** = the last W usable years ending 2025.
   the pin. Honest size of it: the long-window gain is 3-4 mm on DEV, the table is bumpy at that scale, and Charleston
   gets worse. So one more rule, fixed now: **TEST reports H at N = 11 and at N = 5; if H(11) is not lower there, the
   window goes back to 5** and S1c's quoted TEST number is the N = 5 one, flagged as chosen on TEST.
+- **A6 (10 Dec 2026): the TEST look, once** (`results/2026-12-10_test/`, FloodSim f07e17b, 12 gauges).
+  | check | rule | TEST result | verdict |
+  |---|---|---|---|
+  | S1 today's level, plain Intermediate curve | median ≤ 0.03 m, worst ≤ 0.08 m | median 0.022 m, worst 0.063 m (Honolulu); model high at 10 of 12 | **pass** (failed narrowly on DEV) |
+  | S2 high water rises with the mean | ≥ 10 of 12 within 0.03 m | 12 of 12 (largest +0.027 m, Wilmington NC) | **pass** |
+  | S3 flood days from lifted old tides | ≥ 10 of 12 close and ≥ 10 better than no rise | 10 close, 12 better than no rise (misses: Wilmington 0.5 predicted vs 3.0, Honolulu 3.4 vs 7.8) | **pass** |
+  | S1c measured-sea start, 11-year window (the pin) | passes S1's rule, median below S1's | median 0.011 m, worst 0.034 m | pass |
+  | H, rolling hindcast (A5's rule) | H(11) lower than H(5) or the window goes back | H(11) 0.0192 m, H(5) 0.0175 m, plain curve 0.0178 m | **11 years withdrawn** |
+  | S1c at the 5-year window (quoted, chosen on TEST per A5) | as S1c | median 0.015 m, worst 0.056 m | **pass** |
+  **What it means.** The method holds on gauges it had never seen: the tide rides on the mean sea, and old tides lifted
+  by the measured rise give the flood days. `slrMeasured` passes its rule and is **recommended to CHI for coastal
+  report runs**, at its five-year window. Its size, plainly: on TEST's rolling hindcast it is no better than the plain
+  curve (0.0175 vs 0.0178 m); it earns its place where NOAA's curve sits far from the gauge (Gulf: Galveston and Grand
+  Isle 0.08 m on DEV; Honolulu 0.06 m on TEST), not at a typical gauge. The DEV-tuned 11-year window did not hold up
+  (gridzip-lab Protocol 43): a 4 mm gain found by tuning on 10 gauges was noise. `SLR_ANCHOR_YEARS` is back to 5.
+  TEST is now spent. SEALED: none drawn yet; a final exam would need new gauges.

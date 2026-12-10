@@ -1270,12 +1270,13 @@ extreme water levels load with the model:
   +0.21 m today (2026), +0.43 m by 2050, +1.21 m by 2100 (High: +2.04 m). "Observed trend" is NOAA's trend at the
   gauge (3.15 mm/yr). Years from today to 2150.
   **Start from the measured sea level** (`slrMeasured`, off by default; off is the curve exactly as above) moves the
-  scenario so it passes through the gauge's mean sea level over the last 11 full years (`SLR_ANCHOR_YEARS`, `measuredRise`,
+  scenario so it passes through the gauge's mean sea level over the last five full years (`SLR_ANCHOR_YEARS`, `measuredRise`,
   `slrAnchored`; CO-OPS `monthly_mean` against the MSL datum) and keeps the scenario's own rise from there. Why: the
   sea-level fast loop (`benchmarks/slr/`, 10 Dec 2026) found NOAA's Intermediate curve 0.03 m above the measured
-  2021-2025 sea at the median of 10 gauges and 0.08 m above it at Galveston and Grand Isle. The window was 5 years
-  as first built; tuning on rolling hindcasts at the same gauges (FASTLOOP A3-A5) moved it to 11, because five years
-  follow ocean and weather swings too closely. A run records the
+  2021-2025 sea at the median of 10 gauges and 0.08 m above it at Galveston and Grand Isle. On the 12 held-out gauges (one look, 10 Dec 2026) the plain
+  curve was within 0.022 m at the median (worst 0.063 m, Honolulu) and the switch brought that to 0.015 m (worst
+  0.056 m). An 11-year window won the tuning on the first 10 gauges and lost to five years on the held-out 12, so
+  the window stays at five (FASTLOOP A3-A6). A run records the
   measurement it used in `wl.design.slr.measured`.
 - **Design tide** for a design storm (Atlas 14, site record or custom): the open water on the edges takes
   - still water: MHHW + a surge + the rise, for the whole run;
