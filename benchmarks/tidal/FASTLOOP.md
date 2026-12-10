@@ -25,7 +25,7 @@ DEV, TEST, SEALED:
 | 19 Sep 2024 | 4 | TEST | 12 / 36 | 9.1 in |
 | 18 Oct 2024 | 1 | SEALED | 13 / 39 | 7.5 in |
 | 14 Nov 2024 | 3 | DEV | 13 / 39 | 9.2 in |
-| 25 Jun 2025 | 1 | TEST | 10 / 40 | 4.3 in |
+| 26 Jun 2025 | 1 | TEST | 10 / 40 | 4.3 in |
 | 21 Aug 2025 | 2 | SEALED | 13 / 40 | 7.4 in |
 | 18 Apr 2026 | 1 | DEV | 14 / 47 | 10.4 in |
 | 15 Jun 2026 | 1 | TEST | 12 / 56 | 8.5 in |
