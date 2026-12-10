@@ -15,6 +15,7 @@ a.barh(y, m, color=[GOOD if abs(v) <= 0.08 * IN else BAD for v in m]); a.axvline
 for x in (-0.08 * IN, 0.08 * IN): a.axvline(x, color=BAD, ls='--', lw=1)
 a.plot([r['s1']['trendMiss'] * IN for r in R], y, 'D', color=BLUE, label="FloodSim's 'observed trend' option")
 a.plot([r['s1']['noRiseMiss'] * IN for r in R], y, 'x', color=GREY, label='no rise since the 1992 datum')
+if V.get('s1c'): a.plot([r['s1']['anchored']['miss'] * IN for r in R], y, 'o', color='#f39c12', mec=INK, ms=8, zorder=5, label=f"fix: start from the measured sea (hindcast from 2016-20): median {V['s1c']['medianAbsMiss']*IN:.1f} in, worst {V['s1c']['maxAbsMiss']*IN:.1f} in, {'PASS' if V['s1c']['pass'] else 'FAIL'}")
 a.set_yticks(y); a.set_yticklabels(names); a.invert_yaxis(); a.set_xlabel('model minus measured 2021-2025 mean sea level (inches)')
 a.set_title(f"S1  Is today's sea level set right?  {verd('s1')}\nmedian miss {V['s1']['medianAbsMiss']*IN:.1f} in (rule 1.2), worst {V['s1']['maxAbsMiss']*IN:.1f} in (rule 3.1)", fontsize=11, loc='left', color=INK)
 a.barh([], [], color=GOOD, label='NOAA Intermediate scenario (what reports use); right of 0 = model sea too high'); a.legend(fontsize=7.5, loc='upper center', bbox_to_anchor=(0.5, -0.11), frameon=False)
