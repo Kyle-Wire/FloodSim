@@ -92,3 +92,40 @@ beats it (0.07 vs 0.21 m). P2 asks where the model earns its keep and whether S2
   S2 sites drops at least 1 in against the same sites' A (NJ: S1) runs and no site grows by more than 3 in.
 - After P2 the model misses (measured minus model, per mark) go to the compressor with nulls clustered by gauge
   (`guards.analyse(null_clusters=gauge)`), and any named term becomes the next switch for `physlib.bo_loop`.
+
+## Results, probes 1 and 2 (10 Dec 2026; scores in `results/2026-12-10-03-39.json` and `results/2026-12-10-15-43.json`)
+Wet marks only; a mark the model leaves dry is listed apart (its model value is ground, not water).
+
+| Site | Water | Run | Edge peak (m) | Wet marks | Model median miss (m) | Gauge-peak baseline (m) |
+|---|---|---|---|---|---|---|
+| NY-1356--1850 | East River | A | 3.438 | 4 of 4 | 0.06 | 0.05 |
+| NY-1358--1851 | Hudson side | A | 3.438 | 7 of 7 | 0.26 | 0.27 |
+| CT-1372--1828 | sound | A / S2 | 2.836 / 2.837 | 3 of 3 | 0.07 / 0.07 | 0.21 |
+| CT-1371--1835 | tidal river | A / S2 | 2.836 / 2.867 | 1 of 3 | 0.27 / 0.23 | 0.27 |
+| NJ-1348--1857 | tidal creek | A / S2 | 3.175 / 3.319 | 1 of 3 | 0.96 / 0.83 | 0.71 |
+| NJ-1348--1856 | Raritan Bay | A / S1 / S2 | 3.175 / 3.438 / 3.317 | 3 of 5 | 1.70 / 1.70 / 1.70 | 0.98 |
+
+- Model vs baseline (P2 rule): 9 wet marks at the three P2 A sites, model 0.267 m, baseline 0.273 m, gain 0.2 in.
+  FAIL: the model does not earn its keep on rivers and far sites. It carries the nearest gauge's level in unchanged;
+  it beats the baseline only at Stratford. Over all six A sites: 19 wet of 27 marks, 0.24 m model, 0.245 m baseline.
+- S2 (P2 rule): 8 wet marks pooled over the four S2 sites, 0.301 m (A, NJ-1348--1856 S1) to 0.283 m (S2), gain 0.7 in,
+  no site worse. DROP by the rule (under 1 in). Read by site medians the gain is 3.3 in, but it rests on two single
+  marks, and at NJ-1348--1857 most of it is the guard (Sandy Hook to The Battery), which had no S1 run there.
+- Blending time series lowers the peak (The Battery 3.438 m, blend 3.317 m at Raritan Bay) because the gauges peak at
+  different times. Protocol 35 tuned a blend of peaks. If the blend is tried again it must keep the peak.
+- S1 `wlGuard`: KEEP as a data fix (17.0 vs 19.0 in at the 87 marks nearest the dead gauge, no model needed); in the
+  model it changes the edge by 0.26 m at Raritan Bay and no mark, because those marks sit behind 3.6 to 4.0 m ground.
+- Raritan Bay is an edge-level miss: marks record 3.96 to 4.42 m, no NOAA gauge read above 3.44 m (`nj_crest.py`).
+- Scorer caution: at CT-1371--1835 the two "dry" marks' model value rose with the edge level (2.841 to 2.877 m), so
+  they sit at the water's edge and behave as wet; treat that site as 3 marks at about -0.27 / -0.23 m.
+- Cost: 15 to 40 min a run at 2 m for boxes under 3 km2; NY-1358--1851 (9.3 km2) took 4.7 h. Two large A boxes
+  (CT-1375--1821, NY-1363--1839) were dropped under the 10 Dec rule (sandbox first, sites specific to the issue).
+
+## S3: reanalysis lift (`wlLiftM`, NOAA CORA), data check only so far
+`cora_check.py`: edge = nearest complete gauge peak + (CORA at mark - CORA at gauge). 812 marks: 10.7 to 7.6 in
+(tidal rivers 10.6 to 6.5; NY 9.4 to 6.0; CT 7.5 to 5.2; NJ flat; RI worse 8.6 to 10.4). Raritan Bay 0.52 to 0.44 m:
+fails the second half of its pre-written rule (under 0.25 m). Built as a test switch on Kyle's word (10 Dec);
+per-site lifts in `data/cora-lift.json` are small where the model missed most (Raritan +0.09 and +0.14 m against
+about 0.5 m needed). gridzip-lab `physics/flood_surge_p38.py` (null clustered by gauge): after the lift nothing is
+named reliably; the dead-gauge zone (84 marks) keeps a 0.38 m median miss against 0.17 m elsewhere. No model run yet.
+Next probe, if run: small tidal-river or far-from-gauge boxes with a real lift, forecast written first.
