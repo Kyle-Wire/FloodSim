@@ -253,6 +253,9 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
   for (const n of nodes) n.invert = Infinity;
   for (const q of pipes) { nodes[q.from].invert = Math.min(nodes[q.from].invert, q.invUp); nodes[q.to].invert = Math.min(nodes[q.to].invert, q.invDown); }
   const used = new Set(); for (const q of pipes) { used.add(q.from); used.add(q.to); }
+  // a shore outfall that no pipe reaches (every node of a waterfront street is its own outfall) still drains its own
+  // inlet to the water: keep it, or the streets nearest the water would have no drain at all
+  nodes.forEach((n, i) => { if (parent[i] < 0 && n.shore && drained[i] && !used.has(i)) { used.add(i); n.invert = n.ground - o.cover - SIZES[0]; } });
   const keep = [...used].sort((a, b) => a - b), remap = new Map(keep.map((v, i) => [v, i]));
   const outNodes = keep.map((i) => {
     const n = nodes[i], isOut = parent[i] < 0;
@@ -289,6 +292,7 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
  */
 export function addOutlets(outNodes, outPipes, o, dx) {
   const nIn = new Map(); outPipes.forEach(q => nIn.set(q.to, (nIn.get(q.to) || 0) + 1));
+  outNodes.forEach((n, k) => { if (n.outfall && n.shore && !nIn.has(k)) nIn.set(k, 0); }); // a lone shore outfall (no pipe comes in)
   for (const [k, cnt] of [...nIn]) {
     const node = outNodes[k]; if (!node.outfall) continue;
     const boundary = !node.toStream && !node.realOutfall;
@@ -296,13 +300,16 @@ export function addOutlets(outNodes, outPipes, o, dx) {
     if (!boundary && cnt < 2 && !shore) continue;
     const ins = outPipes.filter(q => q.to === k), Q = ins.reduce((s, q) => s + q.Q, 0);
     const L = boundary ? o.continuation : shore ? Math.max(10, Math.hypot(shore[0] - node.p[0], shore[1] - node.p[1]) * dx) : 10;
-    const S = boundary ? Math.max(o.minSlope, ins.reduce((s, q) => s + q.S, 0) / ins.length) : o.minSlope;
+    const S = boundary && ins.length ? Math.max(o.minSlope, ins.reduce((s, q) => s + q.S, 0) / ins.length) : o.minSlope;
     let D = Math.pow(Q * o.n / (0.3117 * Math.sqrt(S)), 3 / 8);
-    D = Math.max(Math.max(...ins.map(q => q.D)), boundary ? 0 : SIZES.find(s => s >= D) ?? SIZES[SIZES.length - 1]);
+    D = Math.max(ins.length ? Math.max(...ins.map(q => q.D)) : SIZES[0], boundary ? 0 : SIZES.find(s => s >= D) ?? SIZES[SIZES.length - 1]);
     let ux = 0, uy = 0; for (const q of ins) { const a = outNodes[q.from].p; ux += node.p[0] - a[0]; uy += node.p[1] - a[1]; }
     const ul = Math.hypot(ux, uy) || 1, reach = boundary ? L / dx : 0;
     const out = { ...node, name: node.name + 'X', p: shore ?? [node.p[0] + ux / ul * reach, node.p[1] + uy / ul * reach], invert: node.invert - S * L,
       depth: Math.max(0.5, node.ground - node.invert + S * L), outfallType: boundary ? 'NORMAL' : 'FREE', offsite: boundary,
+      // shoreWater: an off-site outlet of a shoreline network ends in the same water, behind a flap gate (tideGate): the
+      // coupler gives it the tide as tailwater, so it cannot drain below the tide and nothing comes in through it
+      ...(boundary && o.shoreWater && o.shoreGate !== false ? { gated: true, tideGate: true } : {}),
       ...(shore ? { inletFine: [], grateOpen: [], grateCrest: [], grateHyd: [] } : {}) };
     delete out.shore; if (shore) out.shoreOutfall = true;
     Object.assign(node, { name: 'J' + node.name.slice(1), outfall: false, toStream: false, realOutfall: false, ...(shore ? {} : { inletFine: [] }) });

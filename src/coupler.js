@@ -82,7 +82,7 @@ export class Coupler {
     this.ret = new Float64Array(this.inletNodes.length); // overflow (m³/s) netted out of each inlet's rate this interval
     this.tNext = interval;
     this.stage = null; // observed water level (m) applied to outfalls that discharge to a stream
-    this.streamOutfalls = net.nodes.map((n, i) => (n.toStream ? i : -1)).filter(i => i >= 0);
+    this.streamOutfalls = net.nodes.map((n, i) => (n.toStream || n.tideGate ? i : -1)).filter(i => i >= 0); // tideGate: off-site outlets of a shoreline network (drainage.js shoreWater)
     this.totals = { toNetwork: 0, toSurface: 0, overflowReturned: 0, overflowLost: 0, roofToSewer: 0, backflow: 0, latOut: 0, extra: 0, outfallReturned: 0 };
     // lateral inflow (m³/s) other link models add at nodes for the coming interval (pond outlets, underdrains); they
     // step before the coupler in the hub, and it is cleared once given to SWMM
@@ -132,7 +132,7 @@ export class Coupler {
     for (let i = 0; i < lat.length; i++) if (this.perNode[i] || this.roofArea?.[i] || this.extraNodes?.has(i)) swmm.setLatFlow(this.swIdx[i], lat[i]);
     if (this.stage != null) {
       const w = this.stageRamp > 0 ? Math.min(1, tNext / this.stageRamp) : 1;
-      for (const i of this.streamOutfalls) { const inv = net.nodes[i].invert; swmm.setOutfallStage(this.swIdx[i], Math.max(w < 1 ? inv + w * (this.stage - inv) : this.stage, inv)); }
+      for (const i of this.streamOutfalls) { const inv = net.nodes[i].invert; swmm.setOutfallStage(this.swIdx[i], Math.max(w < 1 && !net.nodes[i].gated ? inv + w * (this.stage - inv) : this.stage, inv)); } // a gated outfall is never ramped: a low stage would let water out past a shut gate (compound K5)
     }
     // advance SWMM step by step, integrating each node's overflow (flooding) volume exactly as SWMM books it
     const flood = new Float64Array(net.nodes.length), junc = this.junctions ??= net.nodes.map((n, i) => (n.outfall ? -1 : i)).filter(i => i >= 0);

@@ -165,3 +165,22 @@ bathtub B1 2.3 in, 92 %) and `pathcheck/FINDINGS.md`.
   every dry sensor dry, AND no start-up shock (no node over its rim in the first 15 min), AND continuity within 1 %.
   It still has to beat B1 before any TEST look; TSH2 alone is not expected to.
 - Queue: no tidal GPU run until the surge thread's probe 2 finishes (agreed 10 Dec 07:45Z).
+
+## Amendment A3.1 (10 Dec 2026, 15:05Z, before the rerun): sandbox first, fewer runs, places picked for the fault
+
+Kyle's rule (10 Dec, 9:06 AM ET): research, compressor, sandbox, and only then long runs, at places specific to the
+problem. `shoreOutfalls` had gone to a real tide without a closed case. Done now: `benchmarks/tidal/sandbox/`
+(`CASES.md`, answers fixed first). It passes T1 to T8 and it found two more faults before any GPU time:
+- with the switch on, every node within 30 m of water became its own outfall and, having no pipe coming in, was
+  dropped with its inlet: waterfront streets lost their drains (why no outfall sat at the end of Beach 84 St). Fixed:
+  a lone shore outfall keeps its inlet and gets its pipe to the water.
+- D1 reproduces the Hamilton Beach effect: with free off-site outlets the street stands 0.28 m below a 1.46 m tide
+  (3,542 m³ carried out in 8 h). Fix, part of the same switch: off-site outlets of a shoreline network get the tide
+  as tailwater behind a flap gate (`tideGate`; T7 reaches 1.459 m, nothing enters through them; T8 still drains at
+  low tide). Gated outfalls are never ramped (compound K5).
+Rerun = **TSH3**, 4 runs instead of 6: Hamilton Beach (edge drains carry tide away) and Beach 84 St (drain-only
+pocket), 15 Nov 2024 and the 1 Mar 2025 control. City Island is not about either fault and runs only if TSH3 is kept.
+Rule (A3, restated for these 10 scored site-tides, 7 wet, 5 m reading): KEPT if the wet median |miss| falls at least
+1 in against TO on the same readings OR the count of wet readings missed by more than 6 in falls by at least 2 with
+the median no worse; AND every sensor dry on 1 Mar 2025 stays dry; AND no node over its rim in the first 15 min; AND
+SWMM continuity within 1 %. It must still beat B1 before any TEST look.
