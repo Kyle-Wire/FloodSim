@@ -206,3 +206,9 @@ WV 0.61, TN 0.84 vs AL 0.36, PA 0.61, CA 0.94. The controls are as flat or flatt
 the gate cannot target the high readers; GPU not used. Flatness is not the signal: lidar bed height vs measured water is,
 and that needs a gauge-free stand-in (idea: lowest lidar per station vs a regional low-flow depth, CPU check first).
 gauge-reach/flatgate.mjs, flatgate-*.json, FINDINGS.md item 9. G5 code stays, off by default.
+
+## Lead from the compound thread (10 Dec 00:57 UTC; not yet tested here)
+FloodSim PR 57, FINDINGS F32: a vertical-faced sill (1.18 m, 12 m channel, 30 m³/s, 2 m cells, CPU) holds 1.94 m
+upstream vs 1.54 m from critical flow over the crest; 1:5 faces give 1.69 m. So ~0.25 m of excess head comes from an abrupt
+bed step. That fits WV (model water held up to a 1.5 m drop ~200 m below the gauge, gauge-reach/FINDINGS.md). Next cheap
+step: sandbox a vertical sill vs the broad-crested weir formula at 1, 2 and 4 m cells, then check WV's drop for a step.
