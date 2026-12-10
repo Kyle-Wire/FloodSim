@@ -1,0 +1,233 @@
+{
+ "source": "USGS OFR 2013-1043 Tables 3-4 (data/sandy-sensor-peaks.json): mean peak of up to 3 USGS water-level sensors within 5 km of the box centre, minus the peak at the nearest complete NOAA gauge; chosen by distance to the box, never by the marks; DEV sites only",
+ "sites": {
+  "NJ-1343--1850": {
+   "lift_m": -0.39,
+   "gauge": "8518750",
+   "gauge_peak": 3.438,
+   "sensor_peak_m": 3.048,
+   "sensors": [
+    {
+     "id": "01407590",
+     "km": 1.5,
+     "peak_m": 3.048,
+     "sensor": "tidal crest-stage gauge"
+    }
+   ]
+  },
+  "NJ-1348--1857": {
+   "lift_m": 0.491,
+   "gauge": "8518750",
+   "gauge_peak": 3.438,
+   "sensor_peak_m": 3.929,
+   "sensors": [
+    {
+     "id": "SSS-NJ-MID-001WL",
+     "km": 0.3,
+     "peak_m": 3.569,
+     "sensor": "storm tide"
+    },
+    {
+     "id": "01407030",
+     "km": 4.3,
+     "peak_m": 4.133,
+     "sensor": "tidal crest-stage gauge"
+    },
+    {
+     "id": "01406710",
+     "km": 4.7,
+     "peak_m": 4.084,
+     "sensor": "real-time tidegage"
+    }
+   ]
+  },
+  "NJ-1348--1856": {
+   "lift_m": 0.413,
+   "gauge": "8518750",
+   "gauge_peak": 3.438,
+   "sensor_peak_m": 3.851,
+   "sensors": [
+    {
+     "id": "01407030",
+     "km": 1.5,
+     "peak_m": 4.133,
+     "sensor": "tidal crest-stage gauge"
+    },
+    {
+     "id": "SSS-NJ-MID-001WL",
+     "km": 2.8,
+     "peak_m": 3.569,
+     "sensor": "storm tide"
+    }
+   ]
+  },
+  "NY-1355--1851": {
+   "lift_m": -0.061,
+   "gauge": "8518750",
+   "gauge_peak": 3.438,
+   "sensor_peak_m": 3.377,
+   "sensors": [
+    {
+     "id": "SSS-NY-KIN-003WL",
+     "km": 2.3,
+     "peak_m": 3.377,
+     "sensor": "storm tide"
+    }
+   ]
+  },
+  "NY-1356--1850": {
+   "lift_m": -0.061,
+   "gauge": "8518750",
+   "gauge_peak": 3.438,
+   "sensor_peak_m": 3.377,
+   "sensors": [
+    {
+     "id": "SSS-NY-KIN-003WL",
+     "km": 3.3,
+     "peak_m": 3.377,
+     "sensor": "storm tide"
+    }
+   ]
+  },
+  "NY-1363--1839": {
+   "lift_m": 0.019,
+   "gauge": "8516945",
+   "gauge_peak": 3.081,
+   "sensor_peak_m": 3.1,
+   "sensors": [
+    {
+     "id": "SSS-NY-NAS-006WL",
+     "km": 3.1,
+     "peak_m": 3.115,
+     "sensor": "storm tide"
+    },
+    {
+     "id": "SSS-NY-NAS-001WL",
+     "km": 3.7,
+     "peak_m": 3.085,
+     "sensor": "storm tide"
+    }
+   ]
+  },
+  "CT-1367--1841": {
+   "lift_m": 0.049,
+   "gauge": "8516945",
+   "gauge_peak": 3.081,
+   "sensor_peak_m": 3.13,
+   "sensors": [
+    {
+     "id": "SSS-CT-FFD-001WL",
+     "km": 3.9,
+     "peak_m": 3.13,
+     "sensor": "storm tide"
+    }
+   ]
+  },
+  "CT-1371--1835": {
+   "lift_m": 0.282,
+   "gauge": "8467150",
+   "gauge_peak": 2.836,
+   "sensor_peak_m": 3.118,
+   "sensors": [
+    {
+     "id": "SSS-CT-FFD-005WL",
+     "km": 0.1,
+     "peak_m": 3.142,
+     "sensor": "storm tide"
+    },
+    {
+     "id": "SSS-CT-FFD-006WL",
+     "km": 2.7,
+     "peak_m": 3.094,
+     "sensor": "storm tide"
+    }
+   ]
+  },
+  "CT-1374--1823": {
+   "lift_m": 0.018,
+   "gauge": "8467150",
+   "gauge_peak": 2.836,
+   "sensor_peak_m": 2.854,
+   "sensors": [
+    {
+     "id": "SSS-CT-NHV-013WL",
+     "km": 2.9,
+     "peak_m": 2.896,
+     "sensor": "storm tide"
+    },
+    {
+     "id": "SSS-CT-NHV-019WL",
+     "km": 2.9,
+     "peak_m": 2.813,
+     "sensor": "storm tide"
+    }
+   ]
+  },
+  "CT-1375--1821": {
+   "lift_m": -0.163,
+   "gauge": "8467150",
+   "gauge_peak": 2.836,
+   "sensor_peak_m": 2.673,
+   "sensors": [
+    {
+     "id": "SSS-CT-NHV-018WL",
+     "km": 1.0,
+     "peak_m": 2.673,
+     "sensor": "storm tide"
+    }
+   ]
+  },
+  "CT-1378--1800": {
+   "lift_m": 0.001,
+   "gauge": "8461490",
+   "gauge_peak": 1.876,
+   "sensor_peak_m": 1.877,
+   "sensors": [
+    {
+     "id": "SSS-CT-NLD-029WL",
+     "km": 0.6,
+     "peak_m": 1.817,
+     "sensor": "storm tide"
+    },
+    {
+     "id": "SSS-CT-NLD-027WL",
+     "km": 3.2,
+     "peak_m": 1.878,
+     "sensor": "storm tide"
+    },
+    {
+     "id": "SSS-CT-NLD-015WL",
+     "km": 3.2,
+     "peak_m": 1.935,
+     "sensor": "storm tide"
+    }
+   ]
+  },
+  "CT-1378--1799": {
+   "lift_m": -0.033,
+   "gauge": "8461490",
+   "gauge_peak": 1.876,
+   "sensor_peak_m": 1.843,
+   "sensors": [
+    {
+     "id": "SSS-CT-NLD-029WL",
+     "km": 2.3,
+     "peak_m": 1.817,
+     "sensor": "storm tide"
+    },
+    {
+     "id": "SSS-CT-NLD-030WL",
+     "km": 2.6,
+     "peak_m": 1.777,
+     "sensor": "storm tide"
+    },
+    {
+     "id": "SSS-CT-NLD-015WL",
+     "km": 4.3,
+     "peak_m": 1.935,
+     "sensor": "storm tide"
+    }
+   ]
+  }
+ }
+}

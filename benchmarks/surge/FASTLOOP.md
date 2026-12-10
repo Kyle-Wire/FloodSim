@@ -129,3 +129,25 @@ per-site lifts in `data/cora-lift.json` are small where the model missed most (R
 about 0.5 m needed). gridzip-lab `physics/flood_surge_p38.py` (null clustered by gauge): after the lift nothing is
 named reliably; the dead-gauge zone (84 marks) keeps a 0.38 m median miss against 0.17 m elsewhere. No model run yet.
 Next probe, if run: small tidal-river or far-from-gauge boxes with a real lift, forecast written first.
+
+## S4: USGS storm-tide sensors as the local sea level (10 Dec 2026, Kyle's card "Fetch USGS Sandy sensor levels")
+Source: USGS Open-File Report 2013-1043, Tables 3 to 5 (public domain), `fetch-sensors.py`, `data/sandy-sensor-peaks.json`
+(250 water-level peaks in NAVD88; 13 NGVD29 gauges and 9 wave sensors left out).
+Data check (`sensor_check.py`, rule in its header, written first): nearest sensor at least 0.5 km from the mark, 836
+marks: 10.7 to 6.6 in (NY 9.0 to 4.6, NJ 14.6 to 8.1, CT 7.8 to 6.0, far from a gauge 13.5 to 7.0, open ocean 25.3 to
+19.4). Raritan Bay 20.6 to 14.8 in: FAILS the second half of the rule (under 0.25 m), so DROP as written. The 28
+Raritan marks scatter 8 in around their own median, so 0.25 m was close to the floor there.
+Sensors exist only for storms USGS instrumented: this is a test tool that takes the edge-level error out so the model's
+own physics can be scored, not an input a report can use for a future storm.
+
+### Amendment P3 (written before any run): S4 in the model at the three edge-limited sites
+Variant S4 = `wlGuard` + `wlLiftM` from `data/sensor-lift.json` (mean peak of up to 3 USGS sensors within 5 km of the
+box centre minus the gauge peak; chosen by distance to the box, never by the marks).
+Runs (3, about 1.5 h): NJ-1348--1856 (+0.41 m, edge 3.85 m), NJ-1348--1857 (+0.49 m, edge 3.93 m), CT-1371--1835
+(+0.28 m, edge 3.12 m).
+Forecast: CT-1371--1835 all 3 marks within 0.05 m (now 0.23 to 0.27). NJ-1348--1857 marks flood, median miss about
+0.1 m (now 0.83 wet, 2 dry). NJ-1348--1856: mark 6162 floods (crest 3.58 m), marks 6160 and 6159 stay cut off behind
+the 4.02 m crest, so the site median stays above 1 m.
+Rule: the model "passes with the right edge" if the median |miss| over all 12 marks at the three sites (dry marks
+scored at ground) is under 0.30 m and at least 2 of the 3 forecasts hold. A fail at NJ-1348--1856 alone points at
+the crest (lidar ground or a missing opening), not the edge.
