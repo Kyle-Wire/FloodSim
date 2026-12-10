@@ -1105,6 +1105,18 @@ $('histLoad').onclick = async () => {
           if (!swapped) log(`Water level: ${hist.gauge.name}: ${why}, and no complete record within 100 km: the run holds the last reading`, 'warn');
         }
       }
+      if ($('wlBlend')?.checked) { // surge fast loop S2: the edge level between gauges, not the nearest gauge's alone
+        const recs = [{ wl, km: wl.guard?.km ?? hist.gauge.km }];
+        for (const g of (await H.tideGaugesNear(lon, lat, fetcher, 85).catch(() => [])).filter(g => g.id !== hist.gauge.id && g.id !== wl.station).slice(0, 5)) {
+          const alt = await H.fetchWaterLevel(g.id, w0, w1, fetcher).catch(() => null); if (!alt || H.recordFault(alt, w0, w1)) continue;
+          alt.name = g.name; recs.push({ wl: alt, km: g.km });
+        }
+        if (H.recordFault(wl, w0, w1)) recs.shift(); // a record that missed the peak does not join the blend
+        recs.sort((a, b) => a.km - b.km);
+        const b = H.blendWaterLevels(recs);
+        if (b?.blend) { if (wl.guard) b.guard = wl.guard; wl = b; log(`Water level: blended from ${b.blend.gauges.map(g => `${g.name} (${g.km.toFixed(0)} km, ${(100 * g.weight).toFixed(0)} %)`).join(', ')}`); }
+        else if (b) wl = b;
+      }
       st = padForSurge(st, wl); st.wl = wl;
     }
     st.rp = stormRP(st);
@@ -2444,7 +2456,7 @@ function forcingRecord(r) {
   return {
     storm: st ? { ...stormMeta(st), waterLevel: undefined, depth: st.depth, t0: st.t0 ?? null } : null,
     inflow: (r.inflowReady ?? []).map(e => ({ label: e.label, site: e.site ?? null, at: e.at, flow: typeof e.flow === 'function' ? sample(e.flow) : e.flow, ...(e.scale != null && e.scale !== 1 ? { scale: e.scale } : {}), ...(e.ungauged ? { ungauged: e.ungauged } : {}) })),
-    tide: st?.wl ? { station: st.wl.station, t: st.wl.t, v: st.wl.v, edges: st.wl.design ? true : $('tCoast').checked, ...(st.wl.design ? { design: st.wl.design } : {}), ...(st.wl.slr ? { slr: st.wl.slr } : {}), ...(st.wl.guard ? { guard: st.wl.guard } : {}), ...(st.wl.observedUntil ? { observedUntil: st.wl.observedUntil, surge: st.wl.surge } : {}), ...(emu?.tide ? { offset: emu.tide } : {}) } : null,
+    tide: st?.wl ? { station: st.wl.station, t: st.wl.t, v: st.wl.v, edges: st.wl.design ? true : $('tCoast').checked, ...(st.wl.design ? { design: st.wl.design } : {}), ...(st.wl.slr ? { slr: st.wl.slr } : {}), ...(st.wl.guard ? { guard: st.wl.guard } : {}), ...(st.wl.blend ? { blend: st.wl.blend } : {}), ...(st.wl.observedUntil ? { observedUntil: st.wl.observedUntil, surge: st.wl.surge } : {}), ...(emu?.tide ? { offset: emu.tide } : {}) } : null,
     startLevels: { mode: $('startWater').value, ...(Number.isFinite(startReach()) ? { reachM: startReach() } : {}), readings: r.levelsReady ? [...r.levelsReady.lv].map(([site, v]) => [site, v]) : null },
     outlet: r.outletReady?.fixed != null ? { fixed: r.outletReady.fixed, side: r.outletReady.side } : r.outletReady ? { site: r.outletReady.g.site, length: Number($('outLen').value) || null, readings: r.outletReady.level.length, flows: r.outletReady.flow.length,
       reach: r.outletReady.reach ? { sections: r.outletReady.reach.sections.length, km: r.outletReady.reach.length / 1000, depth: r.outletReady.reach.depth } : 'prismatic' } : null,

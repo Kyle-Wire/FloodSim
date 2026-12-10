@@ -12,7 +12,7 @@ const projectsDir = process.env.FLOODSIM_PROJECTS || path.join(homedir(), 'Docum
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 export const EVENT = { date: '2012-10-29', label: 'Storm of 2012-10-29', stn: 'USGS STN, 2012 Sandy' };
 /** A: the app as it is (drains off: the surge alone). S1: A + the gauge record guard. P: A with the synthetic sewer (outfalls under the surge). */
-export const VARIANTS = { A: {}, S1: { wlGuard: true }, P: { drainSrc: 'network' } };
+export const VARIANTS = { A: {}, S1: { wlGuard: true }, S2: { wlGuard: true, wlBlend: true }, P: { drainSrc: 'network' } };
 export const SITES = JSON.parse(fs.readFileSync(path.join(here, 'sites.json'), 'utf8')).sites;
 const MARKS = JSON.parse(fs.readFileSync(path.join(here, 'data', 'sandy-hwms.json'), 'utf8')).marks;
 
@@ -23,7 +23,7 @@ export function projectFor(site, variant) {
   const obs = MARKS.filter(h => h.environment === 'Coastal' && Number.isFinite(h.elev_ft) && h.longitude_dd >= w && h.longitude_dd <= e && h.latitude_dd >= s && h.latitude_dd <= n)
     .map(h => ({ name: `HWM ${h.id}`, lon: h.longitude_dd, lat: h.latitude_dd, flooded: true, source: EVENT.stn, quality: h.hwm_quality_name ?? '', environment: h.environment ?? '', wse: h.elev_ft * FT, where: h.location_description ?? '' }));
   const { drainSrc = 'none', ...sw } = v;
-  const inputs = { dxSel: '2', bathySel: 'off', histEvent: 'date', histDate: EVENT.date, histSrc: 'hourly', tCoast: true, wlGuard: false, dtMode: 'off', dtSurge: 'none',
+  const inputs = { dxSel: '2', bathySel: 'off', histEvent: 'date', histDate: EVENT.date, histSrc: 'hourly', tCoast: true, wlGuard: false, wlBlend: false, dtMode: 'off', dtSurge: 'none',
     tail: '120', infilModel: 'ga', wetness: 'normal', startWater: 'gauge', roof: '100', bankOn: false, sedOn: false, debrisOn: false, csoOn: false,
     giPave: '0', giGarden: '0', giRoof: '0', giTank: '0', speed: '100', calManning: '1', calInfil: '1', frameEvery: '0', hwmEvent: EVENT.stn, ...sw };
   const project = { version: 1, area: site.box, poly: null, place: `${site.id} (storm surge fast loop, Sandy 2012, ${variant})`, stormSrc: 'hist', drainSrc, inputs,

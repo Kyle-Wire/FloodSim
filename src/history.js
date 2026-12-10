@@ -265,6 +265,22 @@ export function recordFault(wl, startMs, endMs, { gapMin = 60, edgeMin = 60, min
 }
 
 /**
+ * One water level from several gauges, weighted by distance^-power (surge fast loop S2, benchmarks/surge/FASTLOOP.md):
+ * the surge peak differs between neighbouring gauges, so the nearest alone is the wrong edge level for a site that
+ * lies between them. `records` = [{ wl: {t, v, datum}, km }], nearest first; only records on the nearest one's datum
+ * and within `reachKm` join it (at most `max`). The time axis is the nearest record's. One record returns itself.
+ * Defaults are the Bayesian-optimization best on the Sandy 2012 marks (gridzip-lab Protocol 35), a fitted DEV score.
+ */
+export function blendWaterLevels(records, { power = 2.1, reachKm = 85, max = 4 } = {}) {
+  const first = records[0]; if (!first) return null;
+  const use = records.filter((r, i) => i === 0 || (r.km <= reachKm && r.wl.datum === first.wl.datum)).slice(0, max);
+  if (use.length < 2) return first.wl;
+  const w = use.map(r => Math.max(r.km, 0.05) ** -power), sum = w.reduce((a, b) => a + b, 0);
+  const v = first.wl.t.map(ms => use.reduce((a, r, i) => a + w[i] * levelAt(r.wl, ms), 0) / sum);
+  return { ...first.wl, v, blend: { power, reachKm, gauges: use.map((r, i) => ({ id: r.wl.station ?? r.id, name: r.wl.name ?? r.name, km: +r.km.toFixed(1), weight: +(w[i] / sum).toFixed(3) })) } };
+}
+
+/**
  * Observed 6-minute water level for a UTC window (split into ≤ 30-day requests), in NAVD88 where the station has it,
  * else mean sea level (Hawaii and the Pacific islands, where 3DEP elevations are on local MSL datums too).
  */

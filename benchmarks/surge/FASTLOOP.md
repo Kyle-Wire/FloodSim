@@ -41,7 +41,7 @@ Hook: with the app's gauge their median miss is 0.61 m (bias −0.24 m); with th
 | Key | Switch | What | State |
 |---|---|---|---|
 | S1 | `wlGuard` | a gauge whose highest reading sits at the end of its record or beside a gap of over an hour is skipped for the next nearest complete record within 100 km (`recordFault`, `tideGaugesNear`; `tests/run-surge-tests.mjs`) | built; data-only gain 0.14 m at the 111 clipped marks |
-| S2 | not built | blend the two nearest complete gauges by distance. The compressor's one named term (gridzip-lab Protocol 33: `gauge_gradient`, coefficient 0.84, null p 0.02, 5 of 5 folds). Data-only: 0.273 → 0.245 m over 836 marks (NY 0.23 → 0.19 m; NJ and MA barely move) | lead; build if the model probe shows the edge level, not spreading, is the larger miss |
+| S2 | `wlBlend` | blend the complete gauge records within 85 km by distance^-2.1 (`blendWaterLevels`; variant S2 = S1 + blend). Came from the BO + compressor loop: Protocol 33 named `gauge_gradient`; Bayesian optimization then tuned power and reach in 12 tries on the Sandy marks (gridzip-lab Protocol 35): 0.273 → 0.234 m (10.7 → 9.2 in) over 836 marks, NY 0.23 → 0.15 m, CT 0.20 → 0.16 m, NJ and MA barely move, better in 4 of 5 held-out state folds, neither knob on a bound. At the tuned setting the compressor names nothing that transfers. The fit is on gauge peaks, on DEV | built, off by default; model run pending |
 | P | `drainSrc network` | the synthetic sewer under a surge (outfalls below the water) | existing switch |
 
 Not fixable by a switch: waves on the open coast (the open-ocean row). Those marks are scored apart and the report

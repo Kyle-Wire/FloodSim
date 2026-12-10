@@ -3,7 +3,7 @@
 // through the peak (3.44 m NAVD88 at 01:24 UTC on 30 Oct).
 //   node tests/run-surge-tests.mjs
 import { readFileSync } from 'node:fs';
-import { recordFault, tideGaugesNear, levelAt } from '../src/history.js';
+import { recordFault, blendWaterLevels, tideGaugesNear, levelAt } from '../src/history.js';
 
 let fails = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  ' + detail : ''}`); if (!ok) fails++; };
@@ -35,6 +35,18 @@ const w0 = Date.parse('2012-10-28T00:00Z'), w1 = Date.parse('2012-10-30T23:59Z')
   const fetcher = async () => ({ json: async () => ({ stations }) });
   const g = await tideGaugesNear(-74.0, 40.5, fetcher, 100);
   check('tide gauges near: nearest first, the distant one left out', g.map(x => x.id).join() === 'B,A', g.map(x => `${x.id} ${x.km.toFixed(0)} km`).join(', '));
+}
+{ // S2: distance-weighted blend of complete records
+  const mk = (peak, datum = 'NAVD88') => { const t = [], v = []; for (let ms = w0; ms <= w1; ms += 360e3) { t.push(ms); v.push(peak * Math.exp(-(((ms - (w0 + w1) / 2) / 2e7) ** 2))); } return { t, v, datum, station: 'S' + peak }; };
+  const a = mk(3), b = mk(2);
+  check('blend: one record returns itself (off = the nearest gauge, unchanged)', blendWaterLevels([{ wl: a, km: 5 }]) === a);
+  const eq = blendWaterLevels([{ wl: a, km: 10 }, { wl: b, km: 10 }]);
+  check('blend: two gauges at the same distance give the mean', Math.abs(Math.max(...eq.v) - 2.5) < 1e-3, Math.max(...eq.v).toFixed(3));
+  const nr = blendWaterLevels([{ wl: a, km: 2 }, { wl: b, km: 40 }]);
+  check('blend: a gauge 20 times closer takes nearly all the weight', Math.max(...nr.v) > 2.99 && nr.blend.gauges[0].weight > 0.99, `${Math.max(...nr.v).toFixed(3)} m, weight ${nr.blend.gauges[0].weight}`);
+  check('blend: a gauge beyond the reach is left out', blendWaterLevels([{ wl: a, km: 10 }, { wl: b, km: 90 }]) === a);
+  check('blend: a gauge on another datum is left out', blendWaterLevels([{ wl: a, km: 10 }, { wl: mk(2, 'MSL'), km: 12 }]) === a);
+  check('blend: the result lies between its members at every time', eq.v.every((x, i) => x <= a.v[i] + 1e-12 && x >= b.v[i] - 1e-12) && eq.t.length === a.t.length);
 }
 console.log(fails ? `\n${fails} FAILED` : '\nall surge tests passed');
 process.exit(fails ? 1 : 0);
