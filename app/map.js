@@ -56,7 +56,7 @@ import { markBands, mapBands } from '../src/uncertainty.js';
 import { gaugeScore, hydrographScore, matchEvent } from '../src/validate.js';
 import { findGauges, gaugeFlows, annualPeaks, lp3, designHydrograph, recordedHydrograph, riverEntries, entryCells, entryEdge, InflowLinks, CFS, basinAreaKm2, areaRatioScale } from '../src/inflow.js';
 import { STANDARDS, HazardTracker, WET, VCUT } from '../src/hazard.js';
-import { findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, steadyGaugeCells, sectionGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, levelGauge } from '../src/waterlevels.js';
+import { findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, steadyGaugeCells, sectionGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, overlandSeeds, levelGauge } from '../src/waterlevels.js';
 import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection, edgeBC, MAP_SIDE } from '../src/outlet.js';
 import * as FEMA from '../src/fema.js';
 import * as WIN from '../src/window.js';
@@ -890,7 +890,7 @@ function cmpdForm() {
     cmpd.predError ? `No NOAA prediction for ${$('dtDate').value}: ${cmpd.predError}.` : `NOAA's tide prediction for ${$('dtDate').value}…`;
 }
 function cmpdChanged() { if ($('dtMode').value === 'predicted') cmpdPred(); updateStorm(); }
-for (const id of ['dtMode', 'dtPhase', 'dtDate', 'dtSurge', 'dtSurgeM', 'slrScen', 'slrYear', 'slrHist', 'slrMeasured', 'coastFallback']) $(id).addEventListener('input', cmpdChanged);
+for (const id of ['dtMode', 'dtPhase', 'dtDate', 'dtSurge', 'dtSurgeM', 'slrScen', 'slrYear', 'slrHist', 'slrMeasured', 'coastFallback', 'coastSpill']) $(id).addEventListener('input', cmpdChanged);
 /** Storm label suffix: the design tide, or the rise added to an observed one. */
 function cmpdLabel(st) {
   const w = st?.wl; if (!w) return '';
@@ -1579,7 +1579,8 @@ function stageEdgeCells(c, F, mask, st) {
   }
   const t0 = st.t0 ?? 0, t1 = t0 + st.durationMin * 60e3 + Number($('tail').value) * 60e3; // a design tide runs from 0
   const top = Math.max(...st.wl.v.filter((_, i) => st.wl.t[i] >= t0 - 36e5 && st.wl.t[i] <= t1 + 36e5), stageAt(st, 0)) + (emu?.tide ?? 0);
-  return tidalEdgeCells(c, mask, water, top);
+  const spill = parseFloat($('coastSpill').value); // blank = off: mapped water only, as before
+  return tidalEdgeCells(c, mask, overlandSeeds(c, water, top, spill), top);
 }
 
 /** Water-level chart (single series, m NAVD88) on the hyetograph's time axis. */
@@ -2760,7 +2761,7 @@ const batchUI = initBatch({
   scenarios: () => design.scenarios.map(sc => sc.name), aris: () => [...$('ari').options].map(o => Number(o.value)), durations: () => [...$('a14dur').options].map(o => ({ value: Number(o.value), label: o.textContent })),
   project: () => projects.current, readText: (p) => readProjectFile(projects.current.folder, p), writeFile: (p, d) => writeProjectFile(projects.current.folder, p, d),
   runJob, checkpointMeta, inputs: () => ({ dxSel: $('dxSel').value, ari: $('ari').value, a14dur: $('a14dur').value, calManning: $('calManning').value, calInfil: $('calInfil').value, gwShare: $('gwShare').value, gwLag: $('gwLag').value, uplift: $('uplift').value,
-    ...Object.fromEntries(['dtMode', 'dtPhase', 'dtDate', 'dtSurge', 'dtSurgeM', 'slrScen', 'slrYear', 'slrHist', 'slrMeasured', 'coastFallback'].map(id => [id, $(id).type === 'checkbox' ? $(id).checked : $(id).value])) }),
+    ...Object.fromEntries(['dtMode', 'dtPhase', 'dtDate', 'dtSurge', 'dtSurgeM', 'slrScen', 'slrYear', 'slrHist', 'slrMeasured', 'coastFallback', 'coastSpill'].map(id => [id, $(id).type === 'checkbox' ? $(id).checked : $(id).value])) }),
   extraVariants: cmpdVariants, extraStorms: () => [...cmpdStorms(), ...ncStorms()], // compound flooding: SLR variants, joint design pairs; the nowcast's dry / middle / wet members
   stormSrc: () => stormSrc, ready: () => !!(model && device), log,
   // pause at the next frame boundary: a checkpoint first, then the run stops (unrecorded) and resumes from it later

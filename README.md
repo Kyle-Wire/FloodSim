@@ -1278,6 +1278,13 @@ extreme water levels load with the model:
   0.056 m). An 11-year window won the tuning on the first 10 gauges and lost to five years on the held-out 12, so
   the window stays at five (FASTLOOP A3-A6). A run records the
   measurement it used in `wl.design.slr.measured`.
+  **Let a high tide come in over land** (`coastSpill`, a level in m NAVD88, blank = off and unchanged). The tide
+  edge is seeded only where the box edge meets mapped water (NLCD water or wetland, or an OSM waterway within 30 m).
+  A box on low ground with no mapped water on its edge holds no tide cells at all, however high the level
+  (the Louisiana tract: 0 edge cells below about 1.9 m). When the design level is at or above the spill level
+  typed here, every edge cell below the level carries the tide (`overlandSeeds` in `src/waterlevels.js`). The spill
+  level is the lowest level at which open water outside the box reaches it overland; it comes from a regional
+  ground check, not from this box. Unit-tested only; no model run has used it.
   **Use the next usable gauge and NOAA's gridded scenario** (`coastFallback`, off by default; off is unchanged).
   The gauge FloodSim finds is the nearest CO-OPS water-level station of any kind, and some have no tidal datums or no
   sea-level scenario of their own; a design tide there was refused, or ran with no rise. With the switch on, the next
