@@ -1,0 +1,83 @@
+"""TSH (shore outfalls) checks, CPU only, from a finished run's saved network and books (FASTLOOP A2 point 2).
+Per box, against the same box's TO run (drains as built, switch off):
+  - outfalls: off-site vs shore (shore = in the model, not offsite), where they are, the nearest one to each sensor;
+  - the tide at the outfalls: a shore outfall's max head in the books (hgl.json nodes) against the run's peak tide
+    (the coupler sets the head of toStream outfalls to the stage, src/coupler.js; a max head at the tide = it was set);
+  - each shore outfall's return cell: wet tidal water at the start (start_depth.asc) or not;
+  - books: water into the pipes, backflow up through inlets, returned at outfalls, off-site outflow (outfall series),
+    SWMM continuity, wall time;
+  - the inlets nearest each sensor: max head in the pipe node against the rim (ground) and the grate (inlets.json);
+    a return needs head over the rim; whether the grate orifice or the pipe inflow caps it is not booked per inlet
+    (only the total backflow is), so the caps are judged from the heads.
+  python benchmarks/tidal/pathcheck/tshcheck.py hamilton beach84 [--date 2024-11-15]
+"""
+import argparse, csv, glob, json, os
+import numpy as np
+from pyproj import Transformer
+ap = argparse.ArgumentParser(); ap.add_argument('boxes', nargs='+'); ap.add_argument('--date', default='2024-11-15')
+ap.add_argument('--root', default=os.environ.get('FLOODSIM_PROJECTS', os.path.join(os.path.expanduser('~'), 'Documents', 'FloodSim Projects')))
+ap.add_argument('--out', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tshcheck.json')); A = ap.parse_args()
+here = os.path.dirname(os.path.abspath(__file__))
+BJ = json.load(open(os.path.join(here, '..', 'boxes.json'), encoding='utf-8'))
+SEN = {r['Sensor Name']: r for r in csv.DictReader(open(os.path.join(here, '..', 'data', 'floodnet-sensors.csv'), encoding='utf-8'))}
+
+def lastrun(p):
+    return sorted(d for d in glob.glob(os.path.join(A.root, p, 'runs', '2*')) if os.path.exists(os.path.join(d, 'summary.json')))[-1]
+def asc(fn):
+    with open(fn) as f:
+        h = {}
+        for _ in range(6): k, v = f.readline().split(); h[k.lower()] = float(v)
+        a = np.loadtxt(f, dtype=np.float32)
+    a[a == h.get('nodata_value', -9999)] = np.nan; return h, a
+def books(run):
+    s = json.load(open(os.path.join(run, 'summary.json'), encoding='utf-8')); net = json.load(open(os.path.join(run, 'network.json'), encoding='utf-8'))
+    hgl = json.load(open(os.path.join(run, 'hgl.json'), encoding='utf-8')); inl = json.load(open(os.path.join(run, 'inlets.json'), encoding='utf-8'))
+    ex = s['results']['network'].get('exchange') or json.loads(json.dumps(s))['results'].get('exchange') or {}
+    if not ex:
+        t = json.dumps(s); i = t.find('"exchange"'); ex = json.loads('{' + t[i:t.index('}', i) + 1] + '}')['exchange']
+    ser = hgl['series']; outs = hgl['outfalls']; dt = np.diff([r[0] for r in ser], prepend=0)
+    offs = [k for k, i in enumerate(outs) if net['nodes'][i].get('offsite')]
+    offVol = float(sum(dt[n] * sum(max(0, ser[n][1 + k]) for k in offs) for n in range(len(ser))))
+    rpt = open(os.path.join(run, 'swmm_report.rpt'), encoding='utf-8', errors='replace').read()
+    cont = [l.strip() for l in rpt.splitlines() if 'Continuity Error (%)' in l]
+    return s, net, hgl, inl, ex, offVol, cont
+tr = Transformer.from_crs('EPSG:4326', 'EPSG:32618', always_xy=True)
+out = {}
+for key in A.boxes:
+    box = next(b for b in BJ['boxes'] if b['key'] == key); res = {}
+    for tag, proj in (('TO', f'TIDE-{key}-{A.date}'), ('TSH', f'TIDE-{key}-{A.date}-SH')):
+        run = lastrun(proj); s, net, hgl, inl, ex, offVol, cont = books(run)
+        top = s['tide']['peak']; meta = json.load(open(os.path.join(A.root, f'TIDE-{key}-{A.date}', 'pathcheck', 'meta.json')))['grid']
+        _, sd = asc(os.path.join(run, 'start_depth.asc')); F = int(s['grid']['cellM'])
+        shore = [(i, n) for i, n in enumerate(net['nodes']) if n.get('outfall') and not n.get('offsite')]
+        so = []
+        for i, n in shore:
+            J, I = int(n['p'][1] // F), int(n['p'][0] // F); w = sd[max(0, J - 1):J + 2, max(0, I - 1):I + 2]
+            so.append(dict(name=n['name'], lonlat=[round(v, 6) for v in n['ll']], invert_m=round(n['invert'], 2), ground_m=round(n['ground'], 2),
+                           max_head_m=round(hgl['nodes'][i]['maxHead'], 3) if hgl['nodes'][i]['maxHead'] is not None else None, t_max_h=round((hgl['nodes'][i]['tMax'] or 0) / 3600, 2),
+                           return_cell_wet_at_start=bool(np.nan_to_num(sd[J, I]) > 0), start_depth_m=round(float(np.nan_to_num(sd[J, I])), 2), any_wet_within_2_cells=bool((np.nan_to_num(w) > 0).any())))
+        sens = []
+        for nm in box['scored_names']:
+            r = SEN.get(nm)
+            if not r: continue
+            x, y = tr.transform(float(r['Longitude']), float(r['Latitude'])); px, py = x - meta['x0'], meta['y1'] - y
+            d = lambda n: float(np.hypot(n['p'][0] - px, n['p'][1] - py)) * meta['dx']
+            nearO = min(([d(n), n['name']] for _, n in shore), default=None)
+            ins = sorted(((d(net['nodes'][q['node']]), m, q) for m, q in enumerate(inl)), key=lambda t: t[0])[:3]
+            sens.append(dict(sensor=nm, nearest_shore_outfall=None if nearO is None else dict(name=nearO[1], m=round(nearO[0])),
+                             nearest_inlets=[dict(m=round(dd), node=net['nodes'][q['node']]['name'], rim_m=round(net['nodes'][q['node']]['ground'], 2),
+                                                  max_head_m=round(hgl['nodes'][q['node']]['maxHead'], 3) if hgl['nodes'][q['node']]['maxHead'] is not None else None,
+                                                  head_over_rim_m=round(hgl['nodes'][q['node']]['maxHead'] - net['nodes'][q['node']]['ground'], 3) if hgl['nodes'][q['node']]['maxHead'] is not None else None,
+                                                  taken_in_m3=round(q['volume'], 1), grates=q['grates'], max_gutter_depth_m=round(q['maxDepth'], 3)) for dd, m, q in ins]))
+        res[tag] = dict(run=os.path.basename(run), wall_s=round(s['results']['wallClockS']), peak_tide_m=top, n_outfalls=sum(1 for n in net['nodes'] if n.get('outfall')),
+                        n_offsite=sum(1 for n in net['nodes'] if n.get('outfall') and n.get('offsite')), shore_outfalls=so,
+                        books=dict(into_pipes_m3=round(ex.get('toNetwork', 0)), backflow_up_inlets_m3=round(ex.get('backflow', 0)), returned_at_outfalls_m3=round(ex.get('outfallReturned', 0)),
+                                   offsite_outflow_m3=round(offVol), swmm_external_in_m3=s['results']['network']['externalInflow'], swmm_external_out_m3=s['results']['network']['externalOutflow'],
+                                   swmm_error_pct=s['results']['network']['errorPct'], surface_mass_rel=s['results']['surfaceMass']['rel']), continuity=cont, sensors=sens)
+    out[key] = res
+    for tag in ('TO', 'TSH'):
+        r = res[tag]; print(f"\n{key} {tag}: {r['run']}, {r['wall_s']} s, outfalls {r['n_outfalls']} ({r['n_offsite']} off-site, {len(r['shore_outfalls'])} shore); books {r['books']}")
+        for o in r['shore_outfalls']: print('  shore outfall', o)
+        for c in r['continuity']: print('  ', c)
+        for q in r['sensors']: print('  ', q['sensor'], 'nearest shore outfall', q['nearest_shore_outfall'], '| inlets', [(i['m'], i['node'], i['rim_m'], i['max_head_m'], i['taken_in_m3']) for i in q['nearest_inlets']])
+json.dump(out, open(A.out, 'w', encoding='utf-8'), indent=1)

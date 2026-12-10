@@ -48,3 +48,25 @@ mapped tidal waterways). Peak tide 1.463 m NAVD88 (The Battery) in both.
 The real drain layout (NYC DEP outfalls, tide gates) is not in the model; the synthetic network is the only one.
 The path and crest are the minimax path; water can arrive by other routes (Davenport's 5 m reading is wet although the
 minimax path's water stopped 78 m away).
+
+## TSH (shore outfalls) checks, 10 Dec 2026 (`tshcheck.py`, `tshcheck.json`; runs on b3178b5 + result commits)
+
+- Shore outfalls: Hamilton 3 (19 off-site kept), Beach 84 4 (12 off-site). Every one's head peaks at 1.463 m at 12.6 h,
+  so the coupler sets the tide stage on them through the replay. Return cells wet tidal water at the start: Hamilton 1 of 3
+  (O61X; O182X has water within 2 cells; O213X sits at 1.89 m), Beach 84 1 of 4 (O49X; O105X, O25X, O73X sit at 1.78
+  to 2.18 m on dry ground).
+- Nearest shore outfall to Beach 84 St: O49X, 150 m west. None is at the Beach 84 St street end.
+- Beach 84 St is wet with the switch on: 11.85 in at the point, 14.46 in within 5 m (0 and 0 with it off), first wet at
+  11.45 h on the rising tide. The water comes up through inlets: J91 (rim 1.21 m, at the street end next to the bulkhead
+  crest, surcharged 11,288 s) and J87 (rim 0.54 m, head 1.47 m at 12.60 h).
+- Books, switch on vs off: into the pipes 82,355 vs 141,208 m3 (Hamilton), 646 vs 1,206 (Beach 84); off-site outflow
+  80,155 vs 140,731 and 0 vs 1,206; backflow up inlets 2,032 vs 0 and 1,302 vs 0; returned at shore outfalls 8,941 and
+  4,153. SWMM continuity -0.05 % (Hamilton) and -1.39 % (Beach 84; 0.00 % off). Wall time about as before (1,190 s,
+  792 s of replay).
+- Start-up shock: in the first 2 to 3 minutes the empty pipes behind the shore outfalls jump to heads far over the
+  tide (up to 11.6 m at Hamilton, 3.0 m at Beach 84; 51 Hamilton nodes over their rims, all before 0.05 h). Part of the
+  backflow total is that shock, not the tide; the books keep backflow only as a total, so it cannot be split. Pipes
+  should start at the outfall's stage (or the stage should ramp in).
+- Per-inlet backflow is not booked (coupler record() keeps intake only), so whether the grate or the pipe caps a return
+  cannot be told per inlet. After the first 10 minutes only J65, J87 and O49X (Beach 84) and J154, J178, J255 (Hamilton)
+  go over their rims; J87 stands 0.93 m over its rim at the peak.
