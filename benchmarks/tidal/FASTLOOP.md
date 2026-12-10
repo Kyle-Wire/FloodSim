@@ -143,3 +143,25 @@ bathtub B1 2.3 in, 92 %) and `pathcheck/FINDINGS.md`.
    same readings without wet/dry falling, and Beach 84 St is wet on 15 Nov 2024. The dry control date must stay
    right before it goes wider (it can over-flood on ordinary tides: run 1 Mar 2025 next if kept).
 3. TO-S (drains off) stays as a diagnostic at Hamilton Beach: it shows how much the pipes draining the tide away costs.
+
+## Result log and Amendment A3 (10 Dec 2026, after TO-S and TSH)
+
+- **TO-S (drains off)**, `results/20261210T0727Z-S.json`: point reading 8.88 → 5.71 in, wet/dry 3 → 4 of 6: KEPT by
+  the rule as written (point). At the 5 m reading it gains nothing (5.38 → 5.43). The whole effect is 102nd St. A
+  diagnostic, not a candidate: real streets have drains.
+- **TSH (shore outfalls, first shape)**, `results/20261210T0805Z-SH.json`, `pathcheck/tshcheck.json`: Beach 84 St goes
+  from dry to 11.8 in at the point (14.5 in within 5 m; sensor 21.6 in), wet/dry 6 of 6 at 5 m, mean |miss| at 5 m
+  8.2 → 5.9 in, but the median moves 0.01 in. **NOT KEPT under the A2 rule as written**; the rule is not changed
+  after the fact. The mechanism works (the tide comes up through inlets J91 and J87), and nothing changes at Hamilton.
+- Faults found in that shape, fixed before any rerun: (1) 5 of 7 shore outfalls landed on dry ground 0.3 to 0.7 m
+  above the tide, because the water mask overlaps the banks: the outfall now goes to the LOWEST water-mask cell within
+  30 m. (2) Start-up shock: empty pipes took the whole tide head at t = 0 (heads to 11.6 m, 51 nodes over their rims in
+  the first 3 min): the stage at stream outfalls now ramps from the invert over 900 s when the switch is on
+  (`Coupler` option `stageRamp`, 0 = as before). (3) SWMM continuity −1.39 % at Beach 84 St: watch it on the rerun.
+- **A3, rule for the rerun (TSH2), written before it runs.** The median over 6 readings cannot see one sensor going
+  from a 21.6 in miss to a 7 in miss, so TSH2 is judged on the full DEV probe set instead (3 boxes × 2 tides, 8 wet
+  readings, 5 m reading): KEPT if the wet median |miss| falls at least 1 in against TO (5.29 in) OR the count of wet
+  readings missed by more than 6 in falls by at least 2 with the median no worse, AND the 1 Mar 2025 control keeps
+  every dry sensor dry, AND no start-up shock (no node over its rim in the first 15 min), AND continuity within 1 %.
+  It still has to beat B1 before any TEST look; TSH2 alone is not expected to.
+- Queue: no tidal GPU run until the surge thread's probe 2 finishes (agreed 10 Dec 07:45Z).

@@ -62,6 +62,11 @@ const fc = (features) => ({ type: 'FeatureCollection', features });
   const end = on.nodes.find(x => !x.outfall && Math.abs(x.p[0] - 180) < 1.5);
   check('shore outfalls on: the outfall sits on the water, the street end keeps its inlet', tidal(on).length === 1 && tidal(on).every(x => x.p[0] >= 190 && x.shoreOutfall) && tidal(on).every(returnsHere) && end?.inletFine.length === 1 && on.inlets.some(g => g.node === on.nodes.indexOf(end)), `${tidal(on).length} outfall(s) at x ${tidal(on).map(x => x.p[0].toFixed(0)).join()}`);
   check('shore distance is respected', tidal(far).length === 0);
+  { // the mask overlaps a dry bank (30 m land-cover pixels): the outfall goes to the lowest masked cell, not the nearest
+    const z2 = Float32Array.from(z), w2 = new Uint8Array(N); for (let j = 0; j < 200; j++) for (let i = 184; i < 200; i++) { w2[j * 200 + i] = 1; if (i >= 195) z2[j * 200 + i] = 5; }
+    const low = synthNetwork(g, { ...f, z: z2 }, { roads, waterways: [] }, null, sim, { shoreWater: w2 });
+    check('shore outfall lands on the lowest water-mask cell', tidal(low).length === 1 && tidal(low)[0].p[0] >= 195, `x ${tidal(low).map(x => x.p[0].toFixed(0)).join()}`);
+  }
 }
 
 // ---- direction: a rising placeholder invert must not cut a main; a culvert head at an endwall takes water

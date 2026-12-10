@@ -38,7 +38,10 @@ export class Coupler {
    * @param swmm   SWMM engine already opened with the network's .inp
    * @param zs     solver bed elevations (absolute, m) to read the surface level at each inlet cell
    */
-  constructor(solver, net, swmm, zs, { interval = 2, roofArea = null, twoWay = false, returns = [], follow = true, nodeArea = 1.2 } = {}) {
+  constructor(solver, net, swmm, zs, { interval = 2, roofArea = null, twoWay = false, returns = [], follow = true, nodeArea = 1.2, stageRamp = 0 } = {}) {
+    // stageRamp (s): the level given to stream outfalls rises from each outfall's invert to the stage over this long, so
+    // empty pipes behind a tide outfall fill instead of taking the whole head at t = 0 (0 = off, as before)
+    this.stageRamp = stageRamp;
     Object.assign(this, { solver, net, swmm, interval });
     // follow: with twoWay, a manhole's exchange follows the street level (see the top of this file); false = the
     // orifice law on the head difference of the moment, as before. nodeArea: SWMM's MIN_SURFAREA (m²)
@@ -127,7 +130,10 @@ export class Coupler {
     this.extra.fill(0);
     for (let i = 0; i < lat.length; i++) if (lat[i] < 0 && (this.perNode[i] || this.roofArea?.[i])) this.totals.latOut += -lat[i] * interval;
     for (let i = 0; i < lat.length; i++) if (this.perNode[i] || this.roofArea?.[i] || this.extraNodes?.has(i)) swmm.setLatFlow(this.swIdx[i], lat[i]);
-    if (this.stage != null) for (const i of this.streamOutfalls) swmm.setOutfallStage(this.swIdx[i], Math.max(this.stage, net.nodes[i].invert));
+    if (this.stage != null) {
+      const w = this.stageRamp > 0 ? Math.min(1, tNext / this.stageRamp) : 1;
+      for (const i of this.streamOutfalls) { const inv = net.nodes[i].invert; swmm.setOutfallStage(this.swIdx[i], Math.max(w < 1 ? inv + w * (this.stage - inv) : this.stage, inv)); }
+    }
     // advance SWMM step by step, integrating each node's overflow (flooding) volume exactly as SWMM books it
     const flood = new Float64Array(net.nodes.length), junc = this.junctions ??= net.nodes.map((n, i) => (n.outfall ? -1 : i)).filter(i => i >= 0);
     const into = new Float64Array(net.nodes.length); // m³ into each outfall this interval

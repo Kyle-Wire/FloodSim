@@ -196,12 +196,15 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
   // feels the tide. Without it a coastal network drains only to the edges of the area and never sees the sea
   // (benchmarks/tidal, probe of 10 Dec 2026).
   const shoreR = o.shoreWater ? Math.ceil((o.shoreDist ?? 30) / dx) : 0;
-  const nearShore = (p) => { // the nearest open-water cell centre within shoreDist, or null
+  const nearShore = (p) => { // the lowest open-water cell centre within shoreDist (nearest on a tie), or null
+    // lowest, not nearest: the water mask carries 30 m land-cover pixels that overlap dry banks (TSH run, 10 Dec 2026:
+    // 5 of 7 outfalls landed on ground 0.3 to 0.7 m above the tide), and the lowest masked cell is the water itself
     if (!shoreR) return null;
-    const ci = Math.floor(p[0]), cj = Math.floor(p[1]); let best = null, bd = Infinity;
+    const ci = Math.floor(p[0]), cj = Math.floor(p[1]); let best = null, bz = Infinity, bd = Infinity;
     for (let j = Math.max(0, cj - shoreR); j <= Math.min(H - 1, cj + shoreR); j++) for (let i = Math.max(0, ci - shoreR); i <= Math.min(W - 1, ci + shoreR); i++) {
-      if (!o.shoreWater[j * W + i]) continue;
-      const d = Math.hypot(i - ci, j - cj); if (d <= shoreR && d < bd) { bd = d; best = [i + 0.5, j + 0.5]; }
+      const k = j * W + i; if (!o.shoreWater[k] || f.bld[k]) continue;
+      const d = Math.hypot(i - ci, j - cj); if (d > shoreR) continue;
+      if (f.z[k] < bz - 1e-3 || (Math.abs(f.z[k] - bz) <= 1e-3 && d < bd)) { bz = f.z[k]; bd = d; best = [i + 0.5, j + 0.5]; }
     }
     return best;
   };
