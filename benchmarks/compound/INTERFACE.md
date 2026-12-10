@@ -38,7 +38,7 @@ Read from the code at main `6a0a3ba` and shown by the sandbox (CASES.md, RESULTS
 4. **River → drains: missing on main.** An outfall never sees the water standing where it discharges. A river in
    flood, a surge that has run inland past the edge, or a full pond does not hold its pipe back, and the street drains
    into water higher than itself (K8–K11 fail). Fixed behind `localTail` (`Coupler` option `tailwater: 'local'`).
-5. **Backflow books: wrong on main (finding F27).** SWMM reports an outfall's inflow as positive whichever way the
+5. **Backflow books: wrong on main (finding F30).** SWMM reports an outfall's inflow as positive whichever way the
    pipe runs, so water running up a pipe from its outfall is *also* added to the outfall's cell: it appears twice.
    Under `localTail` the pipes are read signed and the outfall's cell gives the water up.
 6. **River outlet + tide: one or the other.** The solver holds one external level; with a tide on the edges the river

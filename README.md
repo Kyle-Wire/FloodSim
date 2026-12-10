@@ -1259,6 +1259,18 @@ the channel (land cover marks only its middle as water), plus 138 cells where th
 inflow edge above the dam and a corner 12 m up. The baseflow warm-up holds the tide at its level at the storm's start.
 The rest of the edge stays a free outfall.
 
+**One flood system** (`benchmarks/compound/`). Rain, drains, river and coast are forcing in one run, never separate
+models added afterwards; `INTERFACE.md` lists the five blocks, their app inputs and owners, and where the blocks do
+not yet meet. `node benchmarks/compound/run.mjs` runs the one-system sandbox (11 made-up cases with answers fixed
+first: a tide or a river holding a storm drain shut, water coming up a drain, rain that cannot leave; CPU, about 6 min
+on 4 cores; `--check` exits 1 unless the kept rule passes). `node benchmarks/compound/verify.mjs <run folder> --want
+rain,coast,drains,river` says whether a saved run carried every block it was asked for. Drainage → *Outfalls feel
+local water* (`localTail`, off by default, experimental): each outfall that discharges inside the area sees the water
+standing on its own cell and gives up what runs back up its pipe (`Coupler` option `tailwater: 'local'`; FINDINGS
+F30–F31). `summary.json` now records river entries (`inflow`) and the outfall rule (`coupling`).
+`benchmarks/compound/FASTLOOP.md` registers the real-event loop (rain on a high tide at NYC street sensors; hurricanes
+with Florence 2018 as the exam). No real event has been scored.
+
 **Compound flooding and sea-level rise** (Storm → under the design storm; `src/compound.js`, report section
 `app/report-compound.js`). Where a tide gauge was found, its NOAA CO-OPS station datums, sea-level rise projections and
 extreme water levels load with the model:

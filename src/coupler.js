@@ -157,7 +157,7 @@ export class Coupler {
       if (drawn) for (let k = 0; k < drawn.length; k++) for (const s of this.retPipes[k]) drawn[k] -= Math.sign(s) * swmm.link('FLOW', this.lkIdx[Math.abs(s) - 1]) * dt;
     });
     // 'stage': what SWMM calls each outfall's inflow goes back on its cell (so water running up a pipe from its outfall
-    // is also put on the cell: FINDINGS F27). 'local': the pipes' net volume, negative when the cell gives water up
+    // is also put on the cell: FINDINGS F30). 'local': the pipes' net volume, negative when the cell gives water up
     this.returns.forEach((r, k) => { let v = 0; for (const i of r.nodes) v += Math.max(0, into[i]); this.retQ[k] = (drawn ? -drawn[k] : v) / interval; });
     // network state → next interval's exchange: flooded volume goes back on the street over the next interval
     let surcharged = 0, flooding = 0;

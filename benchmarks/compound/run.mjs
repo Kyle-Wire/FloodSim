@@ -26,7 +26,9 @@ export function scene(sill) {
   const z = new Float32Array(NX * NY), manning = new Float32Array(NX * NY), rainField = new Float32Array(NX * NY), hood = [];
   for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
     const x = (i + 0.5) * DX, y = (j + 0.5) * DX, c = k(i, j);
-    if (j < CH) { z[c] = -1.0 + 0.002 * (119 - x); manning[c] = 0.03; if (sill && i >= SILL[0] && i <= SILL[1]) z[c] = SILL_Z; }
+    if (j < CH) { z[c] = -1.0 + 0.002 * (119 - x); manning[c] = 0.03; if (sill && i >= SILL[0] && i <= SILL[1]) z[c] = SILL_Z;
+      // diagnostic D1 (not a case): the same crest with 1:5 faces, to see how much of the head is the abrupt step
+      if (sill && process.env.COMPOUND_RAMP) { const d = i < SILL[0] ? SILL[0] - i : i > SILL[1] ? i - SILL[1] : 0; z[c] = Math.max(z[c], SILL_Z - d * DX / 5); } }
     else if (j <= BERM[1]) { z[c] = 3.0; manning[c] = 0.03; }
     else { z[c] = 0.80 + 0.02 * Math.max(Math.abs(x - 60), Math.abs(y - 48)); manning[c] = 0.02; rainField[c] = 1; hood.push(c); }
   }
@@ -141,8 +143,10 @@ export function score(r, peers = {}) {
   const routed = 1000 * Math.max(r.swmm.externalInflow ?? 0, r.swmm.externalOutflow ?? 0);
   if (routed >= 10) add('SWMM continuity (≤ 1 %)', Math.abs(r.swmm.errorPct) <= 1, `${r.swmm.errorPct} %`, '≤ 1 %');
   if (['K3', 'K6', 'K8', 'K10', 'K11'].includes(r.case)) {
-    const pipeV = Math.min(1, r.pipeDepthEnd / 0.6) * 44 * Math.PI * 0.09 + 1.2 * 1.5, gained = end.hoodV + pipeV - Math.max(0, r.rainV - r.outVol), drawn = (r.totals.outfallDrawn ?? 0);
-    add('no water from nowhere (taken from the outfall cell within 10 %)', gained > 1 && Math.abs(drawn - gained) <= 0.1 * gained, `${drawn.toFixed(0)} m³ taken`, `${gained.toFixed(0)} m³ gained`);
+    // amendment A2: net of the rain the neighborhood kept and of what the outfall gave back (the first form took SWMM's
+    // outfall volume off the rain, and SWMM counts backflow in that volume)
+    const pipeV = Math.min(1, r.pipeDepthEnd / 0.6) * 44 * Math.PI * 0.09 + 1.2 * 1.5, gained = end.hoodV + pipeV - r.rainV, drawn = (r.totals.outfallDrawn ?? 0) - (r.totals.outfallDrawn != null ? r.totals.outfallReturned : 0);
+    add('no water from nowhere (net taken from the outfall cell within 10 %)', gained > 1 && Math.abs(drawn - gained) <= 0.1 * gained, `${drawn.toFixed(0)} m³ taken`, `${gained.toFixed(0)} m³ gained`);
   }
   if (r.case === 'K6' && peers.K2 && peers.K3) { const p = (x) => Math.max(...x.series.map(q => q.sagLevel ?? -Infinity)), m = Math.max(p(peers.K2), p(peers.K3)); add('superposition: peak ≥ rain-only and tide-only peaks', peak >= m - 1e-3, peak.toFixed(3), `≥ ${m.toFixed(3)}`); }
   return rows;
@@ -153,7 +157,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const ids = opt('cases') ? opt('cases').split(',') : Object.keys(CASES), rules = opt('rules') ? opt('rules').split(',') : ['stage', 'local'];
   const dir = path.join(here, 'results'); fs.mkdirSync(dir, { recursive: true });
   let out;
-  if (opt('merge')) { // parts written by parallel runs (--stamp S --part n) → one scored file
+  if (opt('rescore')) out = JSON.parse(fs.readFileSync(path.join(dir, opt('rescore') + '.json'))); // score a results file again (measurements unchanged)
+  else if (opt('merge')) { // parts written by parallel runs (--stamp S --part n) → one scored file
     const parts = fs.readdirSync(dir).filter(f => f.startsWith(opt('merge') + '.part')); out = { written: opt('merge'), runs: [] };
     for (const f of parts) { const p = JSON.parse(fs.readFileSync(path.join(dir, f))); out.engine = p.engine; out.runs.push(...p.runs); }
     for (const f of parts) fs.unlinkSync(path.join(dir, f));
