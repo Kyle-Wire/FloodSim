@@ -78,3 +78,17 @@ Surge, tidal and sea-level rise share the coast block. Every surge fix is an app
 change to the stage edge run `node benchmarks/compound/run.mjs --check`; check each real run with
 `node benchmarks/compound/verify.mjs <run folder> --want coast,surge` (a tide that finds no edge water quietly becomes
 a free outfall). With drains on, `localTail` (that branch) is the variant to try beside P.
+
+## Amendment P2 (10 Dec 2026, written before any P2 run): rivers and far-from-gauge sites, and S2 in the model
+Why: the compressor sweep (gridzip-lab Protocol 37) found the gauge-peak baseline misses most up tidal rivers and
+creeks and far from the gauge, and that the `gauge_gradient` term does not survive a null that keeps each gauge's marks
+together. Probe 1 so far: next to The Battery the model equals the baseline (0.06 vs 0.05 m); at Stratford CT the model
+beats it (0.07 vs 0.21 m). P2 asks where the model earns its keep and whether S2 helps inside the model.
+- A runs (5): NJ-1348--1857 (river, 34 km from a complete gauge), CT-1371--1835 (river, 16 km), NY-1358--1851 (river,
+  7 km), CT-1375--1821 (river, 32 km), NY-1363--1839 (bay, 22 km).
+- S2 runs (4, `wlGuard` + `wlBlend`): NJ-1348--1856, NJ-1348--1857, CT-1372--1828, CT-1371--1835.
+- One-line rules. Model vs baseline: the model "earns its keep" on rivers and far sites if its median |miss| over the
+  P2 A marks is at least 1 in below the gauge-peak baseline at the same marks. S2: KEEP if median |miss| over the four
+  S2 sites drops at least 1 in against the same sites' A (NJ: S1) runs and no site grows by more than 3 in.
+- After P2 the model misses (measured minus model, per mark) go to the compressor with nulls clustered by gauge
+  (`guards.analyse(null_clusters=gauge)`), and any named term becomes the next switch for `physlib.bo_loop`.
