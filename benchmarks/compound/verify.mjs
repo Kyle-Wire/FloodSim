@@ -11,7 +11,7 @@ export function verify(sm, want) {
   const tide = sm.tide, v = tide?.pts ?? tide?.v ?? [];
   for (const w of want) switch (w) {
     case 'rain': add(w, (sm.storm?.totalMM ?? 0) > 0, `storm: ${sm.storm?.label ?? 'none'}, ${sm.storm?.totalMM ?? 0} mm`); break;
-    case 'coast': add(w, sm.boundary?.kind === 'tide' && (sm.boundary.cells ?? 0) > 0 && v.length > 0, `boundary ${sm.boundary?.kind ?? 'none'} on ${sm.boundary?.cells ?? 0} edge cells, ${v.length} tide values`); break;
+    case 'coast': add(w, sm.boundary?.kind === 'tide' && (sm.boundary.cells ?? 0) > 0 && (sm.boundary.open ?? 1) > 0 && v.length > 0, `boundary ${sm.boundary?.kind ?? 'none'} on ${sm.boundary?.cells ?? 0} edge cells${sm.boundary?.open === 0 ? ', ALL behind the polygon sink band (the tide never reaches the model)' : sm.boundary?.open != null ? `, ${sm.boundary.open} open to the model` : ''}, ${v.length} tide values`); break;
     case 'surge': add(w, (tide?.design?.surgeM ?? 0) > 0 || tide?.kind === 'observed', `surge: ${tide?.design ? `${tide.design.surge ?? ''} ${tide.design.surgeM ?? 0} m` : tide?.kind === 'observed' ? 'in the observed level' : 'none'}`); break;
     case 'slr': add(w, (tide?.design?.slr?.m ?? tide?.slr?.m ?? 0) > 0, `sea-level rise: ${tide?.design?.slr?.m ?? tide?.slr?.m ?? 0} m`); break;
     case 'river': add(w, sm.inflow === undefined ? false : sm.inflow.some(e => e.peakM3s > 0 && e.cells > 0), sm.inflow === undefined ? 'summary has no inflow record (saved before 10 Dec 2026)' : `${sm.inflow.length} river entries, peaks ${sm.inflow.map(e => e.peakM3s).join(', ') || 'none'} m³/s`); break;

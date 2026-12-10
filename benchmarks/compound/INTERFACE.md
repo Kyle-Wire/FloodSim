@@ -80,3 +80,13 @@ Helper (gridzip-lab PR 52, read `physics/BO-LOOP.md`): for GPU runs `python -m p
 setting at a time, then `compress_at_best` on the best run's residuals; for CPU work `tune_then_compress` does both. It
 flags a knob whose best value sits on its bound and a score that plateaus while a term is still named. Log each turn
 (knobs, budget, best, named term, verdict) in the test ledger.
+
+## Polygon areas swallow an edge level (10 Dec 2026, found by the sea-level thread at LaPlace)
+
+A project drawn as a polygon inside its box has a strip of sink cells between the polygon and the box (`o.sink`): they
+remove whatever flows in. A tide, surge or river-outlet level is held on the box's edge ring, outside that strip, so
+it is swallowed before it reaches the model. Read from the code; no run yet. Rules: coast and river-outlet runs use a
+box area, or a polygon drawn to the edge at the water. The run summary now records `boundary.open` (edge cells whose
+inward neighbour is modelled), the app warns when it is 0, and `verify.mjs --want coast` fails such a run. LaPlace is
+also the first report place where the off-site outfall gap is real (16 outlets, inverts −2.87 to −0.85 m NAVD88,
+below today's high tide of 0.29 m).

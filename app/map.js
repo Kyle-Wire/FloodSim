@@ -1968,6 +1968,10 @@ function ensureSolver() {
       `${o.series.v[0].toFixed(2)} m NAVD88 at the start, ${o.series.v[pk].toFixed(2)} m at its crest (gauge ${o.series.down[pk].toFixed(2)} m + ${(o.series.v[pk] - o.series.down[pk]).toFixed(2)} m at ${Math.round(o.series.q[pk]).toLocaleString()} m³/s)`, 'ok', 'USGS NWIS');
   } else if (stageCells && run.outletReady) log('River outlet: not used with a tide on the edges (the solver holds one external level)', 'warn');
   run.stageCells = stageCells?.length ?? 0;
+  // stage cells whose inward neighbour is modelled: in a polygon area the cells between the polygon and the box are sinks
+  // (solver o.sink), so a tide held on the box edge behind that band never reaches the model (benchmarks/compound INTERFACE.md)
+  run.stageOpen = (stageCells ?? []).filter(K => { const i = Math.max(1, Math.min(c.nx - 2, K % c.nx)), j = Math.max(1, Math.min(c.ny - 2, (K / c.nx) | 0)); return !c.inside || c.inside[j * c.nx + i]; }).length;
+  if (run.stageCells && !run.stageOpen) log(`The water level on the edge cannot reach the model: all ${run.stageCells} edge cells sit behind the strip between the polygon and the box, which removes water. Draw the area as a box, or to the edge.`, 'warn');
   inflows.forEach(e => e.cells.forEach(k => used.add(k)));
   for (const e of inflows.filter(e => e.edgeWidth)) log(`${e.name || e.label}: enters across the model edge over ${e.edgeWidth} m of channel; the edge is closed across it and the flow goes in just inside`, 'ok');
   run.inflow = inflows.length ? new InflowLinks(inflows) : null;
@@ -4629,7 +4633,7 @@ async function runFiles() {
     coupling: run.coupler ? { twoWay: !!run.twoWay, tailwater: run.coupler.tailwater, outfallCells: run.netReturns?.length ?? 0, ...(run.coupler.totals.outfallDrawn != null ? { outfallDrawnM3: Math.round(run.coupler.totals.outfallDrawn) } : {}) } : null,
     // the downstream boundary the run actually had (requested in the inputs; a level that finds no edge water is a free outfall)
     boundary: run.outlet ? (run.outlet.fixed != null ? { kind: 'fixed', level: run.outlet.fixed, side: run.outlet.side, cells: run.outlet.cells.length }
-      : { kind: 'river outlet', site: run.outlet.g.site, side: run.outlet.side, cells: run.outlet.cells.length }) : run.stageCells ? { kind: 'tide', cells: run.stageCells } : { kind: 'free outfall' },
+      : { kind: 'river outlet', site: run.outlet.g.site, side: run.outlet.side, cells: run.outlet.cells.length, open: run.stageOpen ?? run.outlet.cells.length }) : run.stageCells ? { kind: 'tide', cells: run.stageCells, open: run.stageOpen ?? run.stageCells } : { kind: 'free outfall' },
     // whether the run was resumed from a checkpoint, and at what model time (s); runs before 10 Nov 2026 do not say, and
     // a run resumed before 742b56e stopped reading frames back at the resume (gauge series, max speeds, saved frames)
     resume: { at: run.resumedAt ?? null },
