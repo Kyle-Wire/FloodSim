@@ -1,0 +1,285 @@
+{
+ "run": "2026-12-10T22:22:35.775Z",
+ "cases": [
+  {
+   "case": "T8",
+   "offsiteIn": 0,
+   "offsiteOut": 0,
+   "wallSeconds": 91.864,
+   "series": [
+    {
+     "t": 300,
+     "depth": 0.07107583944426046,
+     "level": 0.9710758156024025,
+     "tide": 0.7
+    },
+    {
+     "t": 600,
+     "depth": 0.058482548021435,
+     "level": 0.9584825241795771,
+     "tide": 0.7
+    },
+    {
+     "t": 900,
+     "depth": 0.04763070540344704,
+     "level": 0.9476306815615891,
+     "tide": 0.7
+    },
+    {
+     "t": 1200,
+     "depth": 0.03916569931788395,
+     "level": 0.939165675476026,
+     "tide": 0.7
+    },
+    {
+     "t": 1500,
+     "depth": 0.03164062451597897,
+     "level": 0.931640600674121,
+     "tide": 0.7
+    },
+    {
+     "t": 1800,
+     "depth": 0.025518735590973146,
+     "level": 0.9255187117491153,
+     "tide": 0.7
+    },
+    {
+     "t": 2100,
+     "depth": 0.021304732511173114,
+     "level": 0.9213047086693152,
+     "tide": 0.7
+    },
+    {
+     "t": 2400,
+     "depth": 0.017987238592281317,
+     "level": 0.9179872147504234,
+     "tide": 0.7
+    },
+    {
+     "t": 2700,
+     "depth": 0.015379118281663074,
+     "level": 0.9153790944398051,
+     "tide": 0.7
+    },
+    {
+     "t": 3000,
+     "depth": 0.013130752973640754,
+     "level": 0.9131307291317828,
+     "tide": 0.7
+    },
+    {
+     "t": 3300,
+     "depth": 0.010827767601874372,
+     "level": 0.9108277437600165,
+     "tide": 0.7
+    },
+    {
+     "t": 3600,
+     "depth": 0.008969260974956086,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 3900,
+     "depth": 0.007649865401638319,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 4200,
+     "depth": 0.006672981535605698,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 4500,
+     "depth": 0.005920708711427765,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 4800,
+     "depth": 0.005323230249214333,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 5100,
+     "depth": 0.004836857649567644,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 5400,
+     "depth": 0.004433121531385519,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 5700,
+     "depth": 0.004092405540089754,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 6000,
+     "depth": 0.003800964995382387,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 6300,
+     "depth": 0.0035487622285930126,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 6600,
+     "depth": 0.003328318924542648,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 6900,
+     "depth": 0.0031339497176865135,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 7200,
+     "depth": 0.0029612546017702313,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 7500,
+     "depth": 0.0028067744940474823,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 7800,
+     "depth": 0.002602774970455791,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 8100,
+     "depth": 0.00239333840087333,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 8400,
+     "depth": 0.0022582075399834194,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 8700,
+     "depth": 0.002147228991180848,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 9000,
+     "depth": 0.0020496267058478426,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 9300,
+     "depth": 0.0019616422307642853,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 9600,
+     "depth": 0.0018841953336702771,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 9900,
+     "depth": 0.0018132043542236445,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 10200,
+     "depth": 0.001657895443669319,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 10500,
+     "depth": 0.0015107653057232241,
+     "level": null,
+     "tide": 0.7
+    },
+    {
+     "t": 10800,
+     "depth": 0.0014322951522345736,
+     "level": null,
+     "tide": 0.7
+    }
+   ],
+   "maxDepth": 0.07107583944426046,
+   "end": {
+    "t": 10800,
+    "depth": 0.0014322951522345736,
+    "level": null,
+    "tide": 0.7
+   },
+   "earlyHead": 0.712564270256195,
+   "earlyNode": "J0",
+   "swmm": {
+    "externalInflow": 0.083,
+    "dryWeatherInflow": 0,
+    "externalOutflow": 0.079,
+    "flooding": 0,
+    "initialStored": 0,
+    "finalStored": 0.003,
+    "errorPct": 1.923
+   },
+   "totals": {
+    "toNetwork": 83.44246211987041,
+    "toSurface": 0,
+    "overflowReturned": 0,
+    "overflowLost": 0,
+    "roofToSewer": 0,
+    "backflow": 0,
+    "latOut": 0,
+    "extra": 0,
+    "outfallReturned": 79.01696806544457
+   },
+   "network": {
+    "nodes": 9,
+    "pipes": 6,
+    "inlets": 6,
+    "tideOutfalls": [
+     {
+      "name": "O0X",
+      "ground": -1
+     }
+    ],
+    "offsite": 2,
+    "endInlet": false
+   },
+   "rows": [
+    {
+     "check": "T8 low tide: the bowl drains through the pipes (< 0.02 m at 3 h)",
+     "pass": true,
+     "got": "0.001 m",
+     "want": "< 0.02"
+    },
+    {
+     "check": "T9 SWMM continuity within 1 % with gated outlets (T8 scene; -7.06 % before the fix)",
+     "pass": false,
+     "got": "1.923 % (in 0.083 out 0.079 stored 0.003)",
+     "want": "≤ 1 %"
+    }
+   ]
+  }
+ ]
+}

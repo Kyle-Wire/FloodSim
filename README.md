@@ -1296,6 +1296,17 @@ extreme water levels load with the model:
   - the 100-yr rain with its conditional median water;
   - the 100-yr high water with its conditional median rain.
 
+**Shore outfalls (experimental, off by default; Drainage → *Shore outfalls feel the tide*).** A synthetic network has
+outfalls only at mapped streams and at the edge of the area, so in a shoreline block no pipe feels the tide and the
+pipes carry tide water out of the model. With the switch on (`synthNetwork` option `shoreWater`): a street node within
+30 m of the tidal-water mask gets its own outfall pipe to the lowest water cell there and keeps its inlet; off-site
+outlets get the tide as tailwater behind a flap gate (`tideGate`; given the tide only while the node upstream holds
+water, since SWMM books a held stage above a shut gate as stored water that never came in); and the pipes of a network
+that ends in an open tidal outfall start filled to the starting tide (`toINP` option `hotStage`), because pipes that
+start empty under a standing tide fill in a rush and surge at their far ends. Off is identical to before. Known
+answers: `benchmarks/tidal/sandbox` (`run.mjs --check`, `surge.mjs --check`). Real-tide tests so far do not keep it
+(`benchmarks/tidal/FASTLOOP.md`): it floods Beach 84 St through its drain but does not lower the typical miss.
+
   "Use" sets a pair as the storm: Atlas 14 24 h at the rain's return period (annual maximum converted to partial
   duration, nearest offered), with a still design tide at the pair's water level.
   

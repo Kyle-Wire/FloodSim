@@ -42,3 +42,47 @@ the drain owner), so T1 as first run was empty and D1/T7/T8 read nothing. The ed
 slope) with a cross street one cell behind the street end that leaves the area on both sides; its two low inlets
 (ground 0.94 m) drain to off-site outlets. The trough holds about 940 m³ below the tide, so T7 runs 8 h and is read
 at 8 h. Expected answers and tolerances are unchanged. T1 is rerun on this scene (it must have a network: checked).
+
+## Added 10 Dec 2026, 22:40Z, after the TSH3 real runs (SWMM continuity -4 to -13 % with the switch on)
+
+Lead, checked on SWMM alone before writing this (one dry junction, one pipe, a flap-gated outfall held at a stage, no
+inflow for 3 h): SWMM reports 5 to 57 m3 "stored" with nothing in or out, about a third to a half of the outlet pipe.
+The held stage above a shut gate is booked as water in the pipe. T8 already shows it (in 83, out 79, stored 10 m3,
+error -7.06 %, two gated outlets); T7 hides it behind a large throughflow (-0.03 %).
+
+Fix to test: a tide-gated outlet is given the tide only while the node upstream of it holds water (depth >= 0.01 m);
+with a dry node upstream it is given its own invert (nothing to hold back, so no flow can change). First try, logged:
+"the lower of the tide and the upstream head" left T8 at -6.68 %, because the outlet pipe slopes 0.5 m, so the
+upstream head still stands above the outlet's invert; and matching depths instead would let water out under the tide.
+
+| Case | Scene | Expected | Pass rule (written before the fix is run) |
+|---|---|---|---|
+| T9 | T8 and T7 rerun with the fix | SWMM's books close; depths as before | T8 continuity within 1 % (was -7.06 %) and sensor depth < 0.02 m at 3 h; T7 continuity within 1 %, level 1.46 +- 0.05 m at 8 h, 0 m3 in through the off-site outlets, and no more than 1 m3 more OUT through them than before the fix (15.1 m3 to the network in total before) |
+
+T9 result, 22:25Z: phantom storage gone (T8 stored 10 to 3 m3, the real volume of the two flooded pipes; outlet pipes
+depth 0.25 to 0.00). T8 continuity -7.06 to +1.92 %: FAILS the 1 % rule as written (1.6 m3 of 83 unaccounted; T4, which
+has no gate at all, shows +0.8 m3 of 7 the same way, so the rest is on the shore-outfall side). T7 passes (-0.03 %,
+1.459 m, 0 m3 in, 0 m3 out). Real runs: the phantom estimate matches the gap to within 2 m3 at Beach 84
+(pathcheck/sh3faults.json).
+
+## Added 10 Dec 2026, 22:50Z: the start-up surge (S cases, `surge.mjs`, SWMM alone)
+
+Real runs: 12 Hamilton nodes stand 0.37 to 0.96 m above the tide of the moment at 786 to 892 s (sh3faults.json). T3
+cannot see it: its network is two pipes. Reproduced on SWMM alone before writing this: a 720 m dead-end chain (12
+pipes of 60 m, 0.45 m, 0.1 % slope, FloodSim's routing options), empty, outfall raised to 1.15 m over 900 s: the far
+end peaks at 1.535 m, 0.385 m above the tide. A 3600 s ramp gives 0.065 m; no ramp 0.385 m.
+
+Fix to test: `toINP` option `hotStage`: junctions of a network that ends in an open tidal outfall start filled to the
+starting tide (capped at the rim), and the stage is not ramped.
+
+| Case | Scene | Expected | Pass rule (written before the fix is run) |
+|---|---|---|---|
+| S1 | the chain, empty, 900 s ramp (the run as it was) | the fault | peak above the tide > 0.30 m (shows the case can see it) |
+| S2 | the chain written by `toINP` with `hotStage` 1.15, no ramp | still water stays still | peak head <= tide + 0.05 m in 2 h; far-end head 1.15 +- 0.02 m at 2 h |
+| S3 | the chain plus a branch behind a tide-gated outlet | the gated branch starts empty | every node of the gated branch has InitDepth 0 in the .inp |
+| T2, T5, T7, T8 again with hotStage and no ramp | as before | same pass rules as before, T3 jolt rule included |
+
+Result, 23:10Z (`results/20261210T2243Z.json`, `surge.mjs`): S1 0.385 m (the fault shows), S2 0.042 m and 1.152 m at
+2 h, S3 and off = identical pass. Whole sandbox with both fixes: every check passes. With the pipes starting full
+T8's continuity is -0.62 % (the +1.92 % was the empty pipes filling), T3's is 0 %, T7 -0.16 %, 1.459 m. `RAMP=1`
+reruns the cases as they were (empty pipes, 900 s ramp).
