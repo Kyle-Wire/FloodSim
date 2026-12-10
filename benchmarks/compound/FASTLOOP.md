@@ -137,3 +137,17 @@ against the station records, after the hydraulics pass).
 - **Blocker for every new box**: THE-COW cannot build new areas at the moment (the OpenStreetMap Overpass server has
   blocked its address and the mirrors are down; the tidal thread has asked Kyle). No compound build until that clears
   or builds move to AWS.
+
+## Amendment A2 (10 Dec 2026, before any real run): Bayesian optimization paired with the compressor
+
+Kyle (9 Dec 7:59 PM ET): "Make sure that our coordinator is aware of the bayesian optimization results and using those
+with the compressor or adding them to it so we can uncover the missing pieces."
+
+Every compound fast loop follows this order. Nothing here changes a pass rule.
+
+1. **Tune 1-2 knobs with `benchmarks/cycles/bo/bo.py suggest`** (FloodSim PR 56), not a grid. Scores are the DEV
+   median |miss|. Budget 8 runs per knob set. On/off switches (`localTail`) are not tuned: run both sides.
+2. **Residuals at the best setting go through the compressor** (gridzip-lab physlib, terms `FLOOD_COMPOUND`, with the
+   null test). Commit the terms and report what it names with a chart.
+3. **Each named term becomes a new off-by-default switch** that the next BO round tunes.
+4. Tuning reads DEV only. TEST and SEALED are scored once, at the pinned setting, and those are the results we quote.

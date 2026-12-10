@@ -69,3 +69,9 @@ Read from the code at main `6a0a3ba` and shown by the sandbox (CASES.md, RESULTS
 Sandbox first (known answers, minutes), then the compound fast loop (FASTLOOP.md): real rain-on-high-tide days at
 NYC street sensors, each site run as rain only, tide only and both, so the *interaction* is scored and not just the
 sum. Hurricanes with surveyed marks follow, with Florence 2018 as the exam.
+
+## Rule for every flood thread (10 Dec 2026): tune with BO, explain with the compressor
+
+Fast loops in every flood kind use the same loop: `benchmarks/cycles/bo/bo.py suggest` for 1-2 knobs (PR 56), then the
+residuals at the best setting through the gridzip-lab compressor, then each named term as a new off-by-default switch
+for the next round. Tuning reads DEV only; a pinned model is scored once on TEST. Detail: `FASTLOOP.md` amendment A2.
