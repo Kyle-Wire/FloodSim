@@ -212,3 +212,16 @@ FloodSim PR 57, FINDINGS F32: a vertical-faced sill (1.18 m, 12 m channel, 30 m�
 upstream vs 1.54 m from critical flow over the crest; 1:5 faces give 1.69 m. So ~0.25 m of excess head comes from an abrupt
 bed step. That fits WV (model water held up to a 1.5 m drop ~200 m below the gauge, gauge-reach/FINDINGS.md). Next cheap
 step: sandbox a vertical sill vs the broad-crested weir formula at 1, 2 and 4 m cells, then check WV's drop for a step.
+
+## Amendment P7 (10 Dec ~02:40 UTC; Kyle: work the compressor-sweep leads overnight; before any run): carve at the lidar-day flow
+Protocol 37 (gridzip PR 53): after G3 the bed deficit still leads (ρ +0.76) and the bed effect is curved or gated, not
+linear. G1/G13 carved the same flight-day channel (0.1 × Q2) everywhere, which over-dug where the lidar was flown at low
+water. Gauge-free physics: hydro-flattened lidar hides exactly the channel that was under water *on its collection day*, so
+the depth to restore is BED-3's depth at that day's flow, Q_L. That flow is gauge-free in the product (NWM retrospective
+or the regional flow duration on the 3DEP collection date); on DEV, USGS daily flow at the gauge stands in for it.
+- **G13F** = G3 + bedFlight = FLIGHT_K × Q_L / Q2 per site (benchmarks/cycles/c2/fast/flight.json), capped at 1.
+  FLIGHT_K is the Bayesian-optimization knob (physlib.bo_loop), first try 1.
+- **Step 0 (CPU):** per DEV site the 3DEP collection date, Q_L, Q_L/Q2, and Spearman of Q_L/Q2 with the bed deficit. Go to the
+  GPU only if the high readers (NY, NH, MN, TN) have clearly higher Q_L/Q2 than AL, PA, CA, and ρ ≥ 0.5.
+- Probe: the 8 G13 sites overnight. **Pass line:** median |error| falls ≥ 0.10 m vs G3, no site grows > 0.30 m.
+- Then the BO loop: `bo_loop suggest` on FLIGHT_K with the scored runs, and compress_at_best on the best residual.

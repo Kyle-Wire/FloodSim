@@ -307,9 +307,13 @@ export function sectionFault(pl) {
 }
 
 /** c2: the variants (../FASTLOOP.md). Every switch here is off in main, which is RT-3 configuration A. */
-export const VARIANTS = { main: {}, G1: { bedFlight: 0.1 }, G12: { bedFlight: 0.1, bridgeScour: 0.5 }, G3: { channelN: 'bankfull' }, G32: { channelN: 'bankfull', bridgeScour: 0.5 }, G34: { channelN: 'bankfull', openDecks: 30 }, G13: { channelN: 'bankfull', bedFlight: 0.1 }, G135: { channelN: 'bankfull', bedFlight: 0.1, flatOnly: 0.05 } };
+export const VARIANTS = { main: {}, G1: { bedFlight: 0.1 }, G12: { bedFlight: 0.1, bridgeScour: 0.5 }, G3: { channelN: 'bankfull' }, G32: { channelN: 'bankfull', bridgeScour: 0.5 }, G34: { channelN: 'bankfull', openDecks: 30 }, G13: { channelN: 'bankfull', bedFlight: 0.1 }, G135: { channelN: 'bankfull', bedFlight: 0.1, flatOnly: 0.05 }, G13F: { channelN: 'bankfull', bedFlight: 'site' } };
+// P7: G13F carves the channel the lidar missed at the flow on the lidar's own collection day, per site:
+// flight.json in this folder maps site id -> { ratio: Q(lidar day) / Q2 }, times the BO knob FLIGHT_K (default 1)
+const FLIGHT = (() => { try { return JSON.parse(fs.readFileSync(new URL('./flight.json', import.meta.url), 'utf8')); } catch { return {}; } })();
 export function projectFor(pl, config) {
-  const v = VARIANTS[config]; if (!v) throw new Error(`c2 variant ${config}?`);
+  let v = VARIANTS[config]; if (!v) throw new Error(`c2 variant ${config}?`);
+  if (v.bedFlight === 'site') { const f = FLIGHT[pl.site.id]?.ratio; if (!(f > 0)) throw new Error(`G13F: no flight-day ratio for ${pl.site.id} in flight.json`); v = { ...v, bedFlight: +Math.min(1, f * +(process.env.FLIGHT_K ?? 1)).toPrecision(4) }; }
   const name = `C2 ${pl.site.id} ${config}`, on = Object.keys(v).length > 0;
   const steadyTest = { steps: pl.steps, fill: pl.fill, settle: { startLevel: false, change: 0.01, capHours: +(pl.totalH + 12).toFixed(2) }, ramp: 10, inflow: pl.inflowAt, gauge: { site: pl.site.id, name: pl.name, lon: pl.gauge[0], lat: pl.gauge[1] },
     ...(on ? { q2PerKm2: +((pl.q2Cfs * CFS) / pl.areaKm2).toPrecision(6), bedStem: pl.stemLL, ...v } : {}) };
