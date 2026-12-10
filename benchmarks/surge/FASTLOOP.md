@@ -41,7 +41,7 @@ Hook: with the app's gauge their median miss is 0.61 m (bias −0.24 m); with th
 | Key | Switch | What | State |
 |---|---|---|---|
 | S1 | `wlGuard` | a gauge whose highest reading sits at the end of its record or beside a gap of over an hour is skipped for the next nearest complete record within 100 km (`recordFault`, `tideGaugesNear`; `tests/run-surge-tests.mjs`) | built; data-only gain 0.14 m at the 111 clipped marks |
-| S2 | not built | blend the two nearest complete gauges by distance. The compressor's one named term (gridzip-lab Protocol 33: `gauge_gradient`, coefficient 0.84, null p 0.02, 5 of 5 folds). Data-only: 0.273 → 0.245 m over 836 marks (NY 0.23 → 0.19 m; NJ and MA barely move) | lead; build if the model probe shows the edge level, not spreading, is the larger miss |
+| S2 | `wlBlend` | blend the complete gauge records within 85 km by distance^-2.1 (`blendWaterLevels`; variant S2 = S1 + blend). Came from the BO + compressor loop: Protocol 33 named `gauge_gradient`; Bayesian optimization then tuned power and reach in 12 tries on the Sandy marks (gridzip-lab Protocol 35): 0.273 → 0.234 m (10.7 → 9.2 in) over 836 marks, NY 0.23 → 0.15 m, CT 0.20 → 0.16 m, NJ and MA barely move, better in 4 of 5 held-out state folds, neither knob on a bound. At the tuned setting the compressor names nothing that transfers. The fit is on gauge peaks, on DEV | built, off by default; model run pending |
 | P | `drainSrc network` | the synthetic sewer under a surge (outfalls below the water) | existing switch |
 
 Not fixable by a switch: waves on the open coast (the open-ocean row). Those marks are scored apart and the report
@@ -78,3 +78,17 @@ Surge, tidal and sea-level rise share the coast block. Every surge fix is an app
 change to the stage edge run `node benchmarks/compound/run.mjs --check`; check each real run with
 `node benchmarks/compound/verify.mjs <run folder> --want coast,surge` (a tide that finds no edge water quietly becomes
 a free outfall). With drains on, `localTail` (that branch) is the variant to try beside P.
+
+## Amendment P2 (10 Dec 2026, written before any P2 run): rivers and far-from-gauge sites, and S2 in the model
+Why: the compressor sweep (gridzip-lab Protocol 37) found the gauge-peak baseline misses most up tidal rivers and
+creeks and far from the gauge, and that the `gauge_gradient` term does not survive a null that keeps each gauge's marks
+together. Probe 1 so far: next to The Battery the model equals the baseline (0.06 vs 0.05 m); at Stratford CT the model
+beats it (0.07 vs 0.21 m). P2 asks where the model earns its keep and whether S2 helps inside the model.
+- A runs (5): NJ-1348--1857 (river, 34 km from a complete gauge), CT-1371--1835 (river, 16 km), NY-1358--1851 (river,
+  7 km), CT-1375--1821 (river, 32 km), NY-1363--1839 (bay, 22 km).
+- S2 runs (4, `wlGuard` + `wlBlend`): NJ-1348--1856, NJ-1348--1857, CT-1372--1828, CT-1371--1835.
+- One-line rules. Model vs baseline: the model "earns its keep" on rivers and far sites if its median |miss| over the
+  P2 A marks is at least 1 in below the gauge-peak baseline at the same marks. S2: KEEP if median |miss| over the four
+  S2 sites drops at least 1 in against the same sites' A (NJ: S1) runs and no site grows by more than 3 in.
+- After P2 the model misses (measured minus model, per mark) go to the compressor with nulls clustered by gauge
+  (`guards.analyse(null_clusters=gauge)`), and any named term becomes the next switch for `physlib.bo_loop`.
