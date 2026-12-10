@@ -80,3 +80,29 @@ Probe 1 scored 3 of 20 site-storms. Round 2 runs today's model only (drains "net
 the baseline every later variant is scored against, read against the exam-ready line (median |miss| <= 6 in and
 wet/dry >= 75 %). Engine = probe 1's plus 171d41c (per-grate backflow books; exchange untouched), so the three
 probe-1 base runs stay comparable. Alongside, a CPU look at why Utica Ave reads about 10 in too deep.
+
+## A3 result (10 Dec 2026): baseline, 10 DEV sensors, 2025-10-30
+
+Today's model: median |miss| 4.82 in, wet/dry right 4 of 10, bias +2.17 in (exam-ready line: <= 6 in and >= 75 %).
+Three sensors (Wallabout St, W 125th St, 133rd St) fall on a cell the model never wets (a building or structure in
+the model grid), so their scores are artefacts. At the 7 on open cells: median |miss| 3.90 in, wet/dry right 3 of 7,
+bias +4.57 in; the model is wet at 4 sensors that stayed dry or under 2 in. Every nearest grate ran full; pipes
+surcharged at Utica, Bell, Ocean only. Compressor screen (gridzip-lab physics/pluvial_round2, 15-20 inputs, n = 10 and
+n = 7, one storm): nothing named (largest |rho| 0.61, family p 0.55 or worse). Rows: diag/probe2-rows.json.
+
+## A4 (10 Dec 2026, written before any run or rescore): roofs to the sewer (RS), and sensors on blocked cells
+
+Research: the practice projects were built with roof downspouts 0 %, so all roof rain lands on the ground. New York
+City's plumbing code (2022 PC 1101.2, opened) requires roofs to drain to a sewer or an approved place of disposal,
+and about 60 % of the city is combined sewer (DEP sewer system page, opened). The model's own precedent: South
+Street, 100-yr 1-h, roofs to the sewer cut the area over 15 cm from 5,026 to 2,332 m2 (README, Roofs and outlets).
+Sandbox: roof routing is a closed bookkeeping case already in the CPU suites (run-phase1 "ground + piped shares
+conserve roof rain", run-design roof drains to the nearest manhole); no new physics, so no new case.
+Variant RS = `downspout: 100` (batch variant, drains "network"). Probe at the places the problem shows: the 4 sensors
+the model wets that stayed dry (Linden Pl, E Gun Hill Rd, E 108th St, 51st Ave), plus the 3 other open-cell sensors
+as guards, where more roof water in the pipes could make backing-up worse (Utica, Bell) or change a good score (Ocean).
+Pass rule: KEEP RS if median |miss| over those 7 falls by >= 1 in from 3.90 and wet/dry right does not fall below 3
+of 7. Check each run's books show roof water reaching the sewer (roofToSewer > 0), else the run is void.
+Blocked-cell rule (scoring, applies to every variant alike): where the sensor's own cell is never wet in the run's
+grids, score it at the nearest open cell within 5 m, then apply the app's rule from there; if none within 5 m, the
+sensor is unscored. Rescore the three such sensors from the saved grids (CPU, no rerun) and report both ways.
