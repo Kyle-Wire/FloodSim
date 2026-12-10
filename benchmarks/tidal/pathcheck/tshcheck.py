@@ -48,7 +48,7 @@ for key in A.boxes:
     for tag, proj in (('TO', f'TIDE-{key}-{A.date}'), (A.tag, f'TIDE-{key}-{A.date}-{A.tag}')):
         run = lastrun(proj); s, net, hgl, inl, ex, offVol, cont = books(run)
         Co, Ai = float(s['settings']['inputs'].get('inletCo') or 0.6), float(s['settings']['inputs'].get('inletArea') or 0.2)
-        top = s['tide']['peak']; meta = json.load(open(os.path.join(A.root, f'TIDE-{key}-{A.date}', 'pathcheck', 'meta.json')))['grid']
+        top = s['tide']['peak']; meta = json.load(open(next(f for f in (os.path.join(A.root, f'TIDE-{key}-{d}', 'pathcheck', 'meta.json') for d in (A.date, '2024-11-15')) if os.path.exists(f))))['grid']  # same box, same grid
         _, sd = asc(os.path.join(run, 'start_depth.asc')); F = int(s['grid']['cellM'])
         shore = [(i, n) for i, n in enumerate(net['nodes']) if n.get('outfall') and not n.get('offsite')]
         so = []
@@ -74,16 +74,26 @@ for key in A.boxes:
                                                   surcharged_s=hgl['nodes'][q['node']]['surchargedS'],
                                                   grate_orifice_at_max_head_m3s=round(Co * Ai * q['grates'] * np.sqrt(2 * 9.81 * max(0.0, hgl['nodes'][q['node']]['maxHead'] - net['nodes'][q['node']]['ground'])), 3) if hgl['nodes'][q['node']]['maxHead'] is not None else None) for dd, m, q in ins]))
         early = [net['nodes'][i]['name'] for i, nd in enumerate(hgl['nodes']) if not net['nodes'][i].get('outfall') and nd['maxHead'] is not None and nd['tMax'] is not None and nd['tMax'] <= 900 and nd['maxHead'] > net['nodes'][i]['ground']]
+        early_m = {net['nodes'][i]['name']: [round(nd['maxHead'] - net['nodes'][i]['ground'], 3), round(nd['tMax'])] for i, nd in enumerate(hgl['nodes']) if net['nodes'][i]['name'] in early}
+        # off-site outfalls behind a flap gate, from the SWMM input the run used; their max head shows the tide reached them
+        inp = open(os.path.join(run, 'network.inp'), encoding='utf-8').read().split('[OUTFALLS]')[1].split('[')[0]
+        gate = {l.split()[0] for l in inp.splitlines() if l.strip() and not l.startswith(';') and l.split()[-1] == 'YES'}
+        ofs = [(n['name'], hgl['nodes'][i]['maxHead']) for i, n in enumerate(net['nodes']) if n.get('outfall') and n.get('offsite')]
+        # whole-box wet area: at peak depth, and cells that were dry at the start
+        _, md = asc(os.path.join(run, 'max_depth.asc')); md = np.nan_to_num(md); dry0 = ~(np.nan_to_num(sd) > 0)
+        wet = {f'wet_over_{int(c * 100)}cm_m2': int((md > c).sum() * F * F) for c in (0.05, 0.3)} | {f'newly_wet_over_{int(c * 100)}cm_m2': int(((md > c) & dry0).sum() * F * F) for c in (0.05, 0.3)}
         overall = [net['nodes'][i]['name'] for i, nd in enumerate(hgl['nodes']) if not net['nodes'][i].get('outfall') and nd['maxHead'] is not None and nd['maxHead'] > net['nodes'][i]['ground']]
         res[tag] = dict(run=os.path.basename(run), wall_s=round(s['results']['wallClockS']), peak_tide_m=top, n_outfalls=sum(1 for n in net['nodes'] if n.get('outfall')),
                         n_offsite=sum(1 for n in net['nodes'] if n.get('outfall') and n.get('offsite')), shore_outfalls=so,
                         books=dict(into_pipes_m3=round(ex.get('toNetwork', 0)), backflow_up_inlets_m3=round(ex.get('backflow', 0)), returned_at_outfalls_m3=round(ex.get('outfallReturned', 0)),
                                    offsite_outflow_m3=round(offVol), swmm_external_in_m3=s['results']['network']['externalInflow'], swmm_external_out_m3=s['results']['network']['externalOutflow'],
-                                   swmm_error_pct=s['results']['network']['errorPct'], surface_mass_rel=s['results']['surfaceMass']['rel']), continuity=cont, sensors=sens, over_rim_max_in_first_15_min=early, over_rim_ever=overall,
+                                   swmm_error_pct=s['results']['network']['errorPct'], surface_mass_rel=s['results']['surfaceMass']['rel']), continuity=cont, sensors=sens, over_rim_max_in_first_15_min=early, over_rim_early_m_and_s=early_m, offsite_gated=sum(a in gate for a, _ in ofs),
+                        offsite_at_tide=sum(b is not None and abs(b - top) < 0.02 for _, b in ofs), area=wet, over_rim_ever=overall,
                         total_back_m3=round(sum(q.get('backVol', 0) for q in hgl['inlets'])), total_ret_m3=round(sum(q.get('retVol', 0) for q in hgl['inlets'])))
     out[key] = res
     for tag in ('TO', A.tag):
         r = res[tag]; print(f"\n{key} {tag}: {r['run']}, {r['wall_s']} s, outfalls {r['n_outfalls']} ({r['n_offsite']} off-site, {len(r['shore_outfalls'])} shore); books {r['books']}")
+        print('   off-site outlets gated', r['offsite_gated'], 'of', r['n_offsite'], '| max head at the tide:', r['offsite_at_tide'], '| area', r['area'], '| early over rim (m, s):', r['over_rim_early_m_and_s'])
         for o in r['shore_outfalls']: print('  shore outfall', o)
         for c in r['continuity']: print('  ', c)
         print('   nodes whose max head is over the rim within the first 15 min:', r['over_rim_max_in_first_15_min'], '| over the rim at any time:', len(r['over_rim_ever']))

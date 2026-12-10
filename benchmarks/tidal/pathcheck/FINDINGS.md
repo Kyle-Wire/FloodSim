@@ -70,3 +70,32 @@ minimax path's water stopped 78 m away).
 - Per-inlet backflow is not booked (coupler record() keeps intake only), so whether the grate or the pipe caps a return
   cannot be told per inlet. After the first 10 minutes only J65, J87 and O49X (Beach 84) and J154, J178, J255 (Hamilton)
   go over their rims; J87 stands 0.93 m over its rim at the peak.
+
+## TSH3 (10 Dec 2026): shore outfalls with lone-outfall inlets and tide gates. NOT KEPT under A3.1
+
+Runs: Hamilton Beach and Beach 84 St, 15 Nov 2024 and 1 Mar 2025, FloodSim 267b544 (model code = d6091c6), `TAG=SH3 SET=shoreOutfalls=true`.
+Score: `results/20261210T2210Z-SH3.json`. Drain checks: `tshcheck-SH3-2024-11-15.json`, `tshcheck-SH3-2025-03-01.json`.
+score.py scores 12 site-tides for these boxes, not the 10 in the brief and A3.1; 7 are wet, as A3.1 says.
+
+| A3.1 condition | TO (same 12) | TSH3 | result |
+|---|---|---|---|
+| wet median miss, 5 m, falls at least 1 in | 5.87 in | 5.87 in | no |
+| or wet misses over 6 in fall by at least 2 | 3 | 2 | no |
+| sensors dry on 1 Mar 2025 stay dry | 5 of 5 | 5 of 5 | yes |
+| no node over its rim in the first 15 min | Hamilton 1 (both dates) | Hamilton 12 and 10, Beach 84 0 | no |
+| SWMM continuity within 1 %: Hamilton 15 Nov, 1 Mar | -0.02, -0.02 | -4.11, -5.30 | no |
+| same: Beach 84 15 Nov, 1 Mar | 0, 0 | -6.49, -12.89 | no |
+
+At the sensor point the wet median goes 8.55 to 5.87 in and misses over 6 in go 4 to 3. B1 is 2.44 in (5 m) and 2.37 in
+(point), so TSH3 does not beat B1 either. The one fewer 5 m miss is a threshold crossing, not a gain: Davenport Ct 1 went
+from 6.03 to 5.95 in. Real changes are two: 102nd St/160th Ave (5 m 4.76 to 13.55 in, observed 9.21; point 0 to 8.27) and
+Beach 84 St (5 m 0 to 14.41, observed 21.65; point 0 to 11.77). Beach 84 St on 1 Mar was observed at 5.87 in and stays dry.
+
+What the fixes did: every off-site outlet is gated and reaches the tide (19 of 19, 12 of 12). Off-site outflow at Hamilton,
+15 Nov, 140,731 to 3,314 m3. All 4 Hamilton return cells are wet tidal water; at Beach 84 3 of 5 are, O25X and O73X still
+return to dry ground. Beach 84 St still has no outfall at its end: the nearest, O49X, is 160 m from the sensor, and J91
+reaches it through five pipes. Backflow at Beach 84 is 1,302 m3, the same as the first TSH shape; 814 m3 of it is at J91.
+
+Not explained yet: the balance error and the overshoot. Both boxes have the error with few non-converging steps (0.08 % and
+0.01 %), and Hamilton's overshoots peak at 786 to 900 s, at the end of the 900 s stage ramp. Sandbox T3 checks both on a
+small dead-end network and passes, so it does not reproduce what these networks do.
