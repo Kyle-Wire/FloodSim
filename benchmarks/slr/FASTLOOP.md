@@ -96,3 +96,12 @@ the first W usable years served, **late** = the last W usable years ending 2025.
   knob **s** for round 2: anchor pulled a share s toward the gauge's 30-year trend line. Adopt only if the
   leave-one-gauge-out H beats the built setting by ≥ 0.003 m (Protocol 43 A1). TEST rules unchanged; "the pinned
   window" in A3 means the pinned (N, s).
+- **A5 (10 Dec 2026, after tuning round 2 on DEV, before TEST was fetched): the pin.** Round 2 (gridzip-lab
+  `results/physics/sealevel_p43_round2.json`): leave-one-gauge-out H 0.0144 m against 0.0182 m as built, a gain of
+  0.0038 m, so the change is adopted. Grid best N = 11, s = 0.1 (H 0.0112 m); BO's 16 runs found N = 11, s = 0.5
+  (0.0121 m). The pull toward the trend line is worth 0.0001 m at N = 11, far under the 0.005 m a new switch must
+  earn (A3), so **s is not built: the pin is an 11-year window, no pull, c = 1** (`SLR_ANCHOR_YEARS = 11`; a deviation
+  from Protocol 43 A1's "lower of the two bests", toward the simpler model, disclosed). The compressor names nothing at
+  the pin. Honest size of it: the long-window gain is 3-4 mm on DEV, the table is bumpy at that scale, and Charleston
+  gets worse. So one more rule, fixed now: **TEST reports H at N = 11 and at N = 5; if H(11) is not lower there, the
+  window goes back to 5** and S1c's quoted TEST number is the N = 5 one, flagged as chosen on TEST.

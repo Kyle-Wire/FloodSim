@@ -27,9 +27,9 @@ let seed = 12345; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0
   { // the measured sea (benchmarks/slr S1): five full years of monthly MSL against the MSL datum; the scenario moved through it
     const mon = []; for (let y = 2019; y <= 2025; y++) for (let m = 1; m <= (y === 2020 ? 9 : 12); m++) mon.push({ year: String(y), month: String(m), MSL: (2.228 + 0.10 + 0.004 * (y - 2021) + 0.05 * Math.sin(m / 12 * 2 * Math.PI)).toFixed(3) });
     mon.push({ year: '2026', month: '1', MSL: '9.999' }, { year: '2024', month: '13', MSL: '' });
-    const ms = C.measuredRise({ data: mon }, 2.228);
+    const ms = C.measuredRise({ data: mon }, 2.228, { years: 5 });
     check('measured rise: the last five full years (2021–2025; 2026 has one month), centred 2023', ms && ms.from === 2021 && ms.to === 2025 && ms.n === 5 && ms.year === 2023 && near(ms.m, 0.108, 2e-3), ms ? `${ms.m.toFixed(3)} m, ${ms.from}–${ms.to}` : 'null');
-    check('measured rise: null with too few full years or no datum', C.measuredRise({ data: mon.filter(r => r.year < 2021) }, 2.228) === null && C.measuredRise({ data: mon }, NaN) === null && C.measuredRise(null, 2.228) === null);
+    check('measured rise: null with too few full years or no datum', C.measuredRise({ data: mon.filter(r => r.year < 2021) }, 2.228, { years: 5 }) === null && C.measuredRise({ data: mon }, NaN) === null && C.measuredRise(null, 2.228) === null);
     const a23 = C.slrAnchored(s, 'Intermediate', 2023, ms), a50 = C.slrAnchored(s, 'Intermediate', 2050, ms);
     check('anchored scenario: passes through the measurement, keeps the scenario\'s own rise between years, and is the plain curve with no measurement',
       near(a23, ms.m, 1e-12) && near(a50 - a23, C.slrAt(s, 'Intermediate', 2050) - C.slrAt(s, 'Intermediate', 2023), 1e-12) && C.slrAnchored(s, 'High', 2100, null) === C.slrAt(s, 'High', 2100),

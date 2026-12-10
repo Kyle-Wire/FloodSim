@@ -65,10 +65,12 @@ export function slrAt(curves, scenario, year) {
 /**
  * The rise that has been measured (sea-level fast loop 1, benchmarks/slr: NOAA's Intermediate curve sat 0.03 m above the
  * 2021-2025 sea at the median of 10 gauges, 0.08 m on the Gulf). From CO-OPS `monthly_mean` (MSL on the station datum, m)
- * and the station's MSL datum on that datum: the mean of the last `years` full calendar years (each with ≥ 10 months,
+ * and the station's MSL datum on that datum: the mean of the last `years` full calendar years (11 by default: a
+ * five-year window follows ocean and weather swings too closely; each with ≥ 10 months,
  * at least `years − 1` of them) minus the datum. → { m, year (the window's middle), from, to, n } | null
  */
-export function measuredRise(monthly, mslStnd, { years = 5, end = null } = {}) {
+export const SLR_ANCHOR_YEARS = 11; // tuned on the DEV rolling hindcast (benchmarks/slr FASTLOOP A3-A5, gridzip-lab Protocol 43); was 5
+export function measuredRise(monthly, mslStnd, { years = SLR_ANCHOR_YEARS, end = null } = {}) {
   const by = new Map();
   for (const r of monthly?.data ?? monthly ?? []) { const v = Number(r.MSL); if (r.MSL === '' || r.MSL == null || !Number.isFinite(v)) continue; const y = Number(r.year), e = by.get(y) ?? []; e.push(v); by.set(y, e); }
   const full = [...by].filter(([, e]) => e.length >= 10).map(([y]) => y).sort((a, b) => a - b);
@@ -308,11 +310,11 @@ export async function fetchTideInfo(station, fetcher) {
     getJSON(fetcher, `${COOPS}/dpapi/prod/webapi/product/slr_projectionOffsets.json?station=${station}`).catch(() => null),
     getJSON(fetcher, `${COOPS}/dpapi/prod/webapi/product.json?name=extremewaterlevels&station=${station}&details=exceedancelevels&levelType=high&units=metric`).catch(e => { notes.push('extreme water levels: ' + e.message); return null; }),
     getJSON(fetcher, `${COOPS}/dpapi/prod/webapi/product.json?name=extremewaterlevels&station=${station}&extremeType=annuals&levelType=high&units=metric`).catch(() => null),
-    getJSON(fetcher, `${COOPS}/api/prod/datagetter?product=monthly_mean&application=FloodSim&begin_date=${yNow - 7}0101&end_date=${yNow - 1}1231&datum=STND&station=${station}&time_zone=GMT&units=metric&format=json`).catch(() => null),
+    getJSON(fetcher, `${COOPS}/api/prod/datagetter?product=monthly_mean&application=FloodSim&begin_date=${yNow - SLR_ANCHOR_YEARS - 2}0101&end_date=${yNow - 1}1231&datum=STND&station=${station}&time_zone=GMT&units=metric&format=json`).catch(() => null),
   ]);
   const slr = proj ? slrCurves(proj, off, datums.epochMid) : null;
   const ewl = exc ? { levels: ewlLevels(exc), annual: (ann?.extremes ?? []).filter(e => Number.isFinite(e.value)).map(e => ({ year: e.year, m: e.value })), trendMmYr: ann?.trend ?? null, datum: 'MHHW (detrended to the datum epoch mid-year)' } : null;
-  const measured = mon ? measuredRise(mon, datums.msl - datums.stnd) : null; // the sea of the last five full years, above the MSL datum
+  const measured = mon ? measuredRise(mon, datums.msl - datums.stnd) : null; // the sea of the last SLR_ANCHOR_YEARS full years, above the MSL datum
   return { station, datums, slr, ewl, measured, notes };
 }
 

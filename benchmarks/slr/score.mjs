@@ -11,7 +11,7 @@ import * as CPD from '../../src/compound.js';
 const HERE = dirname(fileURLToPath(import.meta.url)), CACHE = join(HERE, '.cache');
 const set = process.argv[2] === 'test' ? 'test' : 'dev';
 const outArg = process.argv.indexOf('--out');
-const yrsArg = process.argv.indexOf('--years'), PIN_YEARS = yrsArg > 0 ? Number(process.argv[yrsArg + 1]) : 5; // S1c's averaging window (FASTLOOP A3)
+const yrsArg = process.argv.indexOf('--years'), PIN_YEARS = yrsArg > 0 ? Number(process.argv[yrsArg + 1]) : CPD.SLR_ANCHOR_YEARS; // S1c's averaging window (FASTLOOP A3)
 const END = 2025, API = `${CPD.COOPS}/api/prod/datagetter`;
 mkdirSync(CACHE, { recursive: true });
 
