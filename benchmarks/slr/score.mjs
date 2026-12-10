@@ -38,7 +38,12 @@ async function yearly(id) {
   const j = await getJSON(`${API}?${q({ product: 'monthly_mean', application: 'FloodSim', begin_date: '18500101', end_date: `${END}1231`, datum: 'STND', station: id, time_zone: 'GMT', units: 'metric', format: 'json' })}`);
   const by = new Map();
   for (const r of j.data ?? []) { const msl = Number(r.MSL), mhhw = Number(r.MHHW); if (r.MSL === '' || r.MHHW === '' || !Number.isFinite(msl) || !Number.isFinite(mhhw)) continue; const y = Number(r.year), e = by.get(y) ?? { msl: [], mhhw: [] }; e.msl.push(msl); e.mhhw.push(mhhw); by.set(y, e); }
-  return new Map([...by].filter(([y, e]) => e.msl.length >= 10 && y <= END).sort((a, b) => a[0] - b[0]).map(([y, e]) => [y, { msl: mean(e.msl), mhhw: mean(e.mhhw), n: e.msl.length }]));
+  const sd = (a) => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
+  // A1 (10 Dec, after the first score): a year whose MHHW - MSL is more than 0.3 m from the station's median is a bad
+  // record, not a tide (Atlantic City 1927 reads -1.93 m), and is dropped.
+  const rng = median([...by.values()].filter(e => e.msl.length >= 10).map(e => mean(e.mhhw) - mean(e.msl)));
+  for (const [y, e] of by) if (Math.abs(mean(e.mhhw) - mean(e.msl) - rng) > 0.3) by.delete(y);
+  return new Map([...by].filter(([y, e]) => e.msl.length >= 10 && y <= END).sort((a, b) => a[0] - b[0]).map(([y, e]) => [y, { msl: mean(e.msl), mhhw: mean(e.mhhw), seas: sd(e.msl), n: e.msl.length }]));
 }
 /** Daily highest hourly height (STND, m, GMT days with ≥ 20 hours) for one year. → [m] */
 async function dailyHighs(id, year) {
@@ -92,8 +97,12 @@ async function station({ id, name }) {
       out.s3 = { W: w3.W, base: [w3.base[0], w3.base.at(-1)], late: [w3.late[0], w3.late.at(-1)], threshold: thr, thresholdSource: fl.nos_minor != null ? 'nos_minor' : 'nws_minor', thresholdAboveMhhw: thr - D.mhhwStnd,
         shift, observed, predicted, noRise, pass: close(predicted), beatsNoRise: Math.abs(predicted - observed) < Math.abs(noRise - observed),
         perYearLate: L.map(e => [e.y, e.h.filter(v => v > thr).length]) };
+      // for the compressor (rule 8): each late year against the base highs lifted to that year's own mean sea level
+      const mB = mslOf(B); out.s3.years = L.map(e => ({ y: e.y, obs: e.h.filter(v => v > thr).length / e.h.length * 365.25, pred: perYear(B, yr.get(e.y).msl - mB) }));
     } else out.s3 = { notScored: `only ${ok.length} years with ≥ 300 daily highs` };
   } else out.s3 = { notScored: 'no NOAA minor flood level' };
+  out.annual = years.map(y => ({ y, msl: +yr.get(y).msl.toFixed(4), mhhw: +yr.get(y).mhhw.toFixed(4), seas: +yr.get(y).seas.toFixed(4) }));
+  out.gt = D.gt;
   return out;
 }
 

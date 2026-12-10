@@ -57,3 +57,10 @@ the first W usable years served, **late** = the last W usable years ending 2025.
 - S2 or S3 fails somewhere: per rule 8, add sea-level terms to the compressor (gridzip-lab `physlib`, domain
   `FLOOD_SEALEVEL`: tidal-range trend, nodal phase, river flow, seasonal cycle, land motion) and run it on the misses
   before changing FloodSim. Candidate fix = a per-gauge range-growth term on top of the scenario, behind a switch.
+
+## Amendments
+- **A1 (10 Dec 2026, after the first DEV score; a tool fix, disclosed).** The first score read Atlantic City's S2 as
+  +0.129 m. Its served record has one stray year, 1927, whose MHHW − MSL is −1.93 m (a record fault: the high tide
+  can't sit below the mean), and that year was in the base window. `score.mjs` now drops any year whose MHHW − MSL is
+  more than 0.3 m from the station's median. Verdicts as first scored: S1 fail (median 0.030 m, worst 0.083 m),
+  S2 pass 8 of 10, S3 pass 9 of 10. After A1: `results/2026-12-10_dev/`. No pass rule changed.

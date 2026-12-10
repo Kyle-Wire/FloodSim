@@ -25,7 +25,7 @@ for x in (-0.03 * IN, 0.03 * IN): a.axvline(x, color=BAD, ls='--', lw=1)
 for i, r in enumerate(R): a.text(max(m[i], 0) + 0.1, i, f"sea +{r['s2']['dMsl']*IN:.1f} in, high tide +{r['s2']['dMhhw']*IN:.1f} in  ({r['s2']['base'][0]}-{str(r['s2']['base'][1])[2:]} to {r['s2']['late'][0]}-{str(r['s2']['late'][1])[2:]})", va='center', fontsize=7.5, color=INK)
 a.set_yticks(y); a.set_yticklabels([]); a.invert_yaxis(); a.set_xlim(-1.2, 9.5); a.set_xlabel('extra rise of the daily high tide beyond the mean sea (inches)')
 a.set_title(f"S2  Does high tide rise by the same amount as the sea?  {verd('s2')}\n{V['s2']['within']} of {V['s2']['n']} gauges within 1.2 in (rule: 8)", fontsize=11, loc='left', color=INK)
-a.text(0.5, -0.17, 'Atlantic City: gappy early record (1927-95 pieced together); treat as a data artifact until checked', transform=a.transAxes, ha='center', fontsize=8, color=BAD)
+a.text(0.5, -0.17, 'Atlantic City first scored +5.1 in from one bad record year (1927); dropped under amendment A1', transform=a.transAxes, ha='center', fontsize=8, color=INK)
 # S3
 a = ax[2]; h = 0.27
 a.barh([i - h for i in y], [r['s3']['noRise'] for r in R], h, color=GREY, label='no sea-level rise (old period as it was)')
