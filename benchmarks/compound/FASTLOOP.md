@@ -116,3 +116,24 @@ A river gauge inside a box is a bonus check, not a gate: the river block is the 
 Wind setup and waves inside the box (none in FloodSim), levee or dune breaches, groundwater coming up, and joint
 probability (the copula in `src/compound.js` gives design pairs; it is a statistics question with its own check
 against the station records, after the hydraulics pass).
+
+## Amendments
+
+**A1, 10 Dec 2026** (before any build or run; nothing scored; from the sibling threads' first replies):
+- **Tide-only run T**: the tidal loop withdrew its T1 recipe (a design tide cannot run rain-free: the constant storm
+  has a 5 mm/h floor). T here becomes the dated replay with the observed tide and the rain switched off, if the
+  street-ponding builder can pass a zero-rain setting; otherwise T is dropped and the tide's share is read as C − R.
+- **Score**: the app's own point score, as `benchmarks/pluvial` amendment A1 (highest wet pixel within 3 m not on
+  higher ground, minus ground at the sensor), so all three sensor loops read one number. Builder and scorer are the
+  street-ponding thread's `benchmarks/pluvial/build.mjs` and `score.mjs` (`--sites benchmarks/compound/sites.json`).
+- **Sites**: the tidal loop's triage found 9 of the sensors FloodNet flags as tidal show no link to harbor level. The
+  DEV sites here are re-picked by the same seed from the tide-driven sensors only, once that list
+  (`benchmarks/tidal/triage/onset.csv`) is merged, and before any build. Sensors may be shared with the tidal loop:
+  it reads them on dry days, this loop on rain days. The tidal thread read tidal-sensor peaks on 26 Sep 2026 in a
+  data-only dry run before it knew that day was TEST here (no model compared); logged as a disclosure, role unchanged.
+- **Hurricane tier counts** (surge thread, counts only, `benchmarks/surge/data/stn-events.json`): coastal STN marks
+  Matthew 565, Harvey (Texas) 331, Ian (Florida) 286, Irma 208, Florence 83. Florence stays the exam; 83 marks is
+  enough for 8 boxes but not for a second look, so nothing at Florence is read before the exam.
+- **Blocker for every new box**: THE-COW cannot build new areas at the moment (the OpenStreetMap Overpass server has
+  blocked its address and the mirrors are down; the tidal thread has asked Kyle). No compound build until that clears
+  or builds move to AWS.
