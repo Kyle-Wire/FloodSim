@@ -94,7 +94,7 @@ Beach 84 St (5 m 0 to 14.41, observed 21.65; point 0 to 11.77). Beach 84 St on 1
 What the fixes did: every off-site outlet is gated and reaches the tide (19 of 19, 12 of 12). Off-site outflow at Hamilton,
 15 Nov, 140,731 to 3,314 m3. All 4 Hamilton return cells are wet tidal water; at Beach 84 3 of 5 are, O25X and O73X still
 return to dry ground. Beach 84 St still has no outfall at its end: the nearest, O49X, is 160 m from the sensor, and J91
-reaches it through five pipes. Backflow at Beach 84 is 1,302 m3, the same as the first TSH shape; 814 m3 of it is at J91.
+reaches it through six pipes (the outlet pipe included). Backflow at Beach 84 is 1,302 m3, the same as the first TSH shape; 814 m3 of it is at J91.
 
 Not explained yet: the balance error and the overshoot. Both boxes have the error with few non-converging steps (0.08 % and
 0.01 %), and Hamilton's overshoots peak at 786 to 900 s, at the end of the 900 s stage ramp. Sandbox T3 checks both on a
