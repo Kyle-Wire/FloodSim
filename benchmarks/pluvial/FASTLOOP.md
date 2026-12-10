@@ -180,3 +180,30 @@ lower than the assumed grate): variant CB = New York baseline (`downspout 100`) 
 Rule, fixed now: KEEP if the median |miss| over the step-2 sensors falls by 1 in or more against the RS column and
 Bell holds. A forecast from the compressor thread goes on record before the runs. Linden is expected NOT to move
 (its real basin is 20.7 m off, farther than the assumed grate): if it moves more than 1 in the reading above is wrong.
+
+### A6.1 (10 Dec 2026, 8:05 PM ET, after step 1, before any run): the heights, and what changes
+
+Step 1 (CPU, THE-COW `diag/a6-grates.json`; ground rebuilt from the cached lidar, every assumed grate where the run had
+it). Height above the dip's low point, in, assumed grate to real basin, using the cells the engine gives each basin:
+W 125th 8.3 to 0.0, Wallabout 1.2 to -4.0, Linden 11.0 to 6.8, Bell 7.4 to 3.3, Utica 1.6 to 0.0, 51st 36.6 to 31.7,
+Ocean 0.0 to 1.6, 133rd 0.0 to 3.0; Gun Hill and E 108th have no assumed grate in the dip and a real one 36-44 m off.
+Two A6 lines are withdrawn before any run:
+1. "Linden is expected not to move" is wrong. Its assumed grate sits 11.0 in above the low point, level with the
+   ground at the sensor (10.9 in), so it cannot drain the sensor's spot; the real basin at 6.8 in can. Linden is now
+   the cleanest test of the lead and is expected to FALL.
+2. Bell is not a control: its real basin is 4.1 in lower too, and it already reads shallow (6.9 against 11.1 in).
+Second ground source (the city's 2017 lidar, NOAA Digital Coast 9307, small windows): the dip's depth agrees within
+about 1 in at Wallabout, Utica, 133rd, E 108th and Gun Hill, and disagrees at W 125th (15.0 against 0.7 in), 51st (44.8
+against 3.6), Ocean (13.6 against 4.0), Linden (20.5 against 11.9) and Bell (17.6 against 11.8). That is an input lead
+of its own (the model's ground holds more), kept separate from CB. 51st is left out (its low point is a pit 57 m away
+that 2017 does not show).
+
+Step 2 set, fixed now: CB at Linden, W 125th, Wallabout, Bell (real basin 2 in or more lower, in the dip) and Utica
+(gap 1.6 in: expected to move less than 2 in). Wallabout and W 125th have no RS run, so 2 RS runs go first: 7 runs,
+storm 2025-10-30, projects prefixed PLUVCB, built with `?utilities=all` through an untracked copy of the batch tool.
+Rule: KEEP if the median |miss| over the 5 falls 1 in or more against RS. Read beside it, not in the rule: Linden and
+W 125th (too deep now) should fall; Wallabout and Bell (too shallow now) are expected to get shallower, which would
+say their miss is not drains. A run is void if its summary does not show real inlets (the city's service failed twice
+tonight and the app then falls back to assumed grates without a message).
+Confound, stated: the real-basin build also changes manhole spacing (100 m, not 60), pipe sizes, and adds real outfalls
+at W 125th (4) and Linden (3). Wallabout, Bell and Utica get none and are the cleaner position test.

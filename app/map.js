@@ -1743,7 +1743,7 @@ function drainLabel() {
     `${net.stats.grates} ${net.stats.realInlets ? 'catch basins' : 'assumed inlets, one per manhole'}${run?.storage?.length ? `; ${run.storage.length} storage units` : ''}<span class="pill good">tier 1</span>`;
   if (net.tier === 1) return `${net.stats.realPipes} linked pipes (${model.linked.names.pipes.join(', ')}), inverts ${net.stats.inverts}, ${net.stats.filledSizes} sizes filled from neighbours; ` +
     `${net.stats.grates} ${net.stats.realInlets ? 'linked' : 'assumed'} inlets<span class="pill good">tier 1</span>`;
-  const u = model.util, realTxt = net.stats.realInlets ? `${net.stats.grates} real ${u.utility.name} inlets (${u.combined ? 'combined sewer' : 'storm sewer'}) on synthetic pipes` : `synthetic network: ${net.stats.inlets} inlets`;
+  const u = model.util, realTxt = net.stats.realInlets ? `${net.stats.grates} real ${u?.utility.name ?? 'drawn or linked'} inlets (${(u?.combined ?? $('csoOn').checked) ? 'combined sewer' : 'storm sewer'}) on synthetic pipes` : `synthetic network: ${net.stats.inlets} inlets`;
   return `${realTxt}, ${(net.stats.pipeLength / 1000).toFixed(1)} km of pipe (${net.stats.minD ?? 0.3}–${net.stats.maxD} m), ${net.stats.outfalls} outfalls; ` +
     `sized for the ${net.opts.designARI}-yr storm (${net.designIntensity10.toFixed(0)} mm/hr at 10 min) by the rational method<span class="pill ${net.stats.realInlets ? 'good' : 'warn'}">${net.stats.realInlets ? 'tier 2+' : 'tier 2'}</span>` +
     (swmmEngine ? '' : ' — SWMM engine not built, network not simulated');
@@ -1767,9 +1767,9 @@ function updateDrainUI() {
           `inverts ${s.inverts}${s.filledSizes ? `, ${s.filledSizes} missing sizes taken from neighbouring pipes` : ''}. ${s.grates} ${s.realInlets ? 'linked inlets' : 'inlets assumed, one per manhole'}` +
           `${s.unconnectedGrates ? ` (${s.unconnectedGrates} more than 30 m from any pipe, left out)` : ''}; ${s.tees} side connections joined; ${s.offsiteOutlets} pipes continue past the area, ${s.interiorEnds} end inside it${s.restoredPipes ? `, ${s.restoredPipes} pipes kept the direction drawn because their depths would have stopped a main dead` : ''}${s.culvertEntrances ? `, ${s.culvertEntrances} culvert entrances take surface water` : ''}.`
         : s.realInlets
-        ? `Data tier 2+: <b>${s.grates} real inlets</b> from ${u.utility.name} (${u.utility.license})${s.unconnectedGrates ? `, ${s.unconnectedGrates} too far from a street to connect` : ''}; ` +
-          `pipes are synthetic because ${u.utility.name} does not publish its mains. ${s.junctions} manholes, ${(s.pipeLength / 1000).toFixed(1)} km of pipe from ${Math.round(s.minD * 1000)} to ${Math.round(s.maxD * 1000)} mm, ` +
-          `${s.outfalls} outfalls${s.realOutfalls ? ` (${s.realOutfalls} real)` : ''}${u.combined ? ' where pipes leave the area (combined sewer: they continue to the interceptor)' : ''}. Sized for`
+        ? `Data tier 2+: <b>${s.grates} real inlets</b> from ${u ? `${u.utility.name} (${u.utility.license})` : 'the infrastructure layer or linked data'}${s.unconnectedGrates ? `, ${s.unconnectedGrates} too far from a street to connect` : ''}; ` +
+          `pipes are synthetic because ${u ? `${u.utility.name} does not publish its mains` : 'no pipes were drawn or linked'}. ${s.junctions} manholes, ${(s.pipeLength / 1000).toFixed(1)} km of pipe from ${Math.round(s.minD * 1000)} to ${Math.round(s.maxD * 1000)} mm, ` +
+          `${s.outfalls} outfalls${s.realOutfalls ? ` (${s.realOutfalls} real)` : ''}${u?.combined ? ' where pipes leave the area (combined sewer: they continue to the interceptor)' : ''}. Sized for`
         : `Data tier 2 (synthetic): ${s.junctions} manholes with inlets every ~${net.opts.spacing} m, ${(s.pipeLength / 1000).toFixed(1)} km of pipe from ${Math.round(s.minD * 1000)} to ${Math.round(s.maxD * 1000)} mm, ` +
           `${s.outfalls} outfalls (streams and where streets leave the area). Sized for`;
       $('netSummary').innerHTML = net.tier === 1 ? head + (swmmEngine ? ` EPA SWMM ${swmmEngine.version} engine ready.` : '') : head + ` the ${net.opts.designARI}-yr storm, ${net.designIntensity10.toFixed(0)} mm/hr at a 10-min time of concentration.` +
