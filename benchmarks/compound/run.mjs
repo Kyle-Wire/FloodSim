@@ -70,7 +70,7 @@ export const CASES = {
   K9: { scene: 'B', rain: true, tide: () => 0.5, river: QRIVER, gated: true, hours: 3 },
   K10: { scene: 'B', rain: true, tide: () => 0.5, river: QRIVER, gated: false, hours: 3 },
   K11: { scene: 'B', rain: false, tide: null, river: QRIVER, gated: false, hours: 3 },
-  K12: { scene: 'A', rain: false, tide: () => 1.5, gated: false, hours: 3 }, // K3 with the start-up head watched
+  K12: { scene: 'A', rain: false, tide: () => 1.5, gated: false, hours: 3, ramp: 900 }, // K3 with the start-up head watched; stageRamp on (A3)
 };
 
 /** One case under one outfall rule → the measurements (no scoring). */
@@ -87,7 +87,7 @@ export async function runCase(id, tailwater, { every = 300, log = () => {} } = {
   sim.setDepth((x, y, z) => (tide0 != null && y < CH * DX ? Math.max(0, tide0 - z) : 0));
   if (tide0 != null) sim.setStage(tide0);
   const swmm = await loadSWMM(); swmm.open(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: true }));
-  const cp = new Coupler(sim, net, swmm, S.z, { interval: 2, twoWay: true, returns, tailwater });
+  const cp = new Coupler(sim, net, swmm, S.z, { interval: 2, twoWay: true, returns, tailwater, stageRamp: process.env.COMPOUND_NORAMP ? 0 : tailwater === 'local' ? 900 : K.ramp ?? 0 }); // the app sets 900 s with localTail (A3)
   if (tide0 != null) cp.stage = tide0;
   const members = [cp];
   let inflow = null;
@@ -108,7 +108,7 @@ export async function runCase(id, tailwater, { every = 300, log = () => {} } = {
       if (sim.t >= hub.tNext - 1e-6) {
         if (K.tide) { const z = K.tide(sim.t); sim.setStage(z); cp.stage = z; }
         await hub.exchange();
-        const head = -0.30 + cp.state.depth[0]; if (head > peakHead) { peakHead = head; peakHeadT = sim.t; }
+        const head = cp.state.head[0]; if (head > peakHead) { peakHead = head; peakHeadT = sim.t; }
       }
     }
     s = await sample(); if (series.length % 12 === 1) log(`  ${id} ${tailwater} t ${(T / 3600).toFixed(1)} h`);

@@ -2019,7 +2019,7 @@ function ensureSolver() {
     if (run.twoWay && routing.surcharge === 'EXTRAN') { routing.surcharge = 'SLOT'; log('EXTRAN cannot be used with two-way exchange (manhole heads swing by metres): this run uses SLOT', 'warn'); }
     run.inp = toINP(run.net, model.fine, { durationS: Math.ceil(tStop() / 60) * 60 + 3600, title: 'FloodSim synthetic network (data tier 2)', pressurise: run.twoWay, routing });
     run.swmm.open(run.inp);
-    run.coupler = new Coupler(run.solver, run.net, run.swmm, c.z, { interval: 2, roofArea: run.roofStages ? run.roofStages[0].roofArea ?? run.roof?.roofArea : run.roofEarly?.roofArea ?? run.roof?.roofArea, twoWay: run.twoWay, returns: run.netReturns, nodeArea: routing.minSurfArea, tailwater: run.localTail ? 'local' : 'stage' });
+    run.coupler = new Coupler(run.solver, run.net, run.swmm, c.z, { interval: 2, roofArea: run.roofStages ? run.roofStages[0].roofArea ?? run.roof?.roofArea : run.roofEarly?.roofArea ?? run.roof?.roofArea, twoWay: run.twoWay, returns: run.netReturns, nodeArea: routing.minSurfArea, tailwater: run.localTail ? 'local' : 'stage', stageRamp: run.localTail ? 900 : 0 }); // ramp: benchmarks/compound K12
     if (run.localTail) log(`Outfalls feel local water: ${run.netReturns?.length ?? 0} outfall cell${run.netReturns?.length === 1 ? '' : 's'} inside the area set their pipes' tailwater and give up what runs back up them`, 'ok');
     $('netReadouts').hidden = false;
   }

@@ -60,3 +60,21 @@ fast loop (FASTLOOP.md, variant CL); no default changes.
 
 One made-up scene, one pipe, 2 m cells, the CPU solver. The GPU path has the same exchange rule but has not run
 these cases (`localTail` is wired in the app; `test:gpu` not run from the cloud). Nothing here is a real-storm test.
+
+## 10 Dec 2026, second run: K12 and the start-up ramp (results/2026-12-10T14-45-00Z.json)
+
+K12's answer was committed before it ran (CASES.md). First run, no ramp: FAIL under both rules, manhole head 1.917 m
+('stage') and 1.932 m ('local') at 8 s against a 1.50 m tide.
+
+**Amendment A3 (after seeing that):** `stageRamp` 900 s is on in every 'local' run, as the app now sets it with
+`localTail`, and in K12 under 'stage'. Gated outfalls are not ramped. The first form ramped them too and K5 failed
+(7.7 % of the rain left past the gate in the first 15 minutes); that form is dropped.
+
+| rule | cases passing | still failing |
+|---|---|---|
+| 'stage' (main) | 3 of 12 | as before, plus K12 (backflow water from nowhere) |
+| 'local' + ramp | 10 of 12 | K7 SWMM continuity −1.17 % (limit 1 %); K8 sill reference (F32) |
+
+K1 and K7's earlier pipe-book fails were the start-up shock (K1 now passes; K7 is gated, so it keeps its 1.17 %).
+Gated cases K4, K5, K7, K9 under 'local' were rerun after the gated rule; the other runs just before it, where the rule
+changes nothing. The keep rule (every case passes under 'local') is still NOT met: `localTail` stays a candidate.

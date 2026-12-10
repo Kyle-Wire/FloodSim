@@ -852,3 +852,13 @@ over a 12 m wide, two-cell sill 1.18 m above the bed: critical-flow energy gives
 1.6–1.65 m). So about 0.25 m of head comes from the abrupt bed step itself at 2 m cells. Worth a case in the river
 work: lidar road decks and embankments across channels are steps of this kind, and the cycle 2 bridge sites read high.
 One made-up geometry on the CPU solver; not yet checked on the GPU or against a measured weir.
+
+**F33. Empty pipes behind a submerged outfall overshoot at start-up (10 Dec 2026, case K12).** A run starts with dry
+pipes. If an outfall's tailwater is already 2 m above its invert at t = 0, the pipe fills in seconds and the manhole
+head swings to 1.92 m against a 1.50 m tide (0.42 m over) at 8 s, under both outfall rules. The same shock was the
+cause of the K1 and K7 pipe-book fails. Fix: Coupler option `stageRamp` (s), the level an outfall sees rises from its
+invert over the ramp; 900 s when `localTail` (or the tidal thread's `shoreOutfalls`) is on, 0 otherwise. A gated
+outfall is not ramped: it takes no backflow, and a ramp let 7.7 % of the rain out past a shut gate (K5). With it the
+manhole peaks at 1.52 m. Sandbox with 'local': 10 of 12 (was 8 of 11). Still failing: K7 SWMM book −1.17 % on the
+falling-tide gated drain, K8 sill reference (F32). The ramp is a start-up patch; a hot start (pipes pre-filled to the
+initial tailwater) is the cleaner answer and is not built.
