@@ -96,6 +96,23 @@ What the fixes did: every off-site outlet is gated and reaches the tide (19 of 1
 return to dry ground. Beach 84 St still has no outfall at its end: the nearest, O49X, is 160 m from the sensor, and J91
 reaches it through six pipes (the outlet pipe included). Backflow at Beach 84 is 1,302 m3, the same as the first TSH shape; 814 m3 of it is at J91.
 
-Not explained yet: the balance error and the overshoot. Both boxes have the error with few non-converging steps (0.08 % and
-0.01 %), and Hamilton's overshoots peak at 786 to 900 s, at the end of the 900 s stage ramp. Sandbox T3 checks both on a
-small dead-end network and passes, so it does not reproduce what these networks do.
+### The two faults, from the saved files (`sh3faults.py`, `sh3faults.json`)
+
+**Balance error: phantom storage in the gated outlet pipes.** A shut outlet holds the tide stage at its end, and SWMM books
+the pipe as partly full (length x mean end area) though no water entered. Estimate with a dry upstream end, at the end of the run:
+
+| run | gap m3 | all gated outlets | only outlets whose upstream node was never wet |
+|---|---|---|---|
+| Hamilton 15 Nov | -543 | 591 | 414, 14 of 19 |
+| Hamilton 1 Mar | -497 | 533 | 374, 15 of 19 |
+| Beach 84 15 Nov | -223 | 222 | 222, 12 of 12 |
+| Beach 84 1 Mar | -218 | 216 | 216, 12 of 12 |
+
+At Beach 84 no gated outlet's upstream node was ever wet, so that water is not real and it accounts for the whole gap. At
+Hamilton some upstream nodes took water; final node heads are not saved, so the share there is bounded by the last two columns.
+
+**Early over-rim nodes: an overshoot, not the previous high tide.** On 15 Nov the tide is 1.15 to 1.18 m in the first 15 min
+and all 12 rims are above it (1.24 to 1.71 m). The 12 heads stand 0.37 to 0.96 m over the tide of the moment; on 1 Mar the 10
+nodes stand 0.60 to 1.21 m over a 0.75 m tide. SWMM's own node table gives the same times (13 to 14 min). Only each node's max
+is saved, so heads at 30 and 60 min are not known. The network starts empty and fills under the 900 s stage ramp; that is
+the likely cause, not shown yet.
