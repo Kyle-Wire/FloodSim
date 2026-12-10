@@ -1,0 +1,118 @@
+# Compound flooding fast loop: rain, tide or surge, and river together
+
+*Written 10 Dec 2026, before any model run at these sites and before any measured depth was compared with a model.
+Two-speed rule: small probes first, widen only on a signal, the exam once.*
+
+Why: FloodSim can put rain, a tide or surge level, a river flow and the drains in one run (INTERFACE.md), and the
+one-system sandbox shows the pieces act on each other correctly in a made-up scene (CASES.md, RESULTS.md). Nothing yet
+says a real street that floods from rain on a high tide comes out right. Compound is where each single-source model
+is weakest: the tide holds the drains shut while the rain falls.
+
+## What is scored: the interaction, not only the total
+
+Every site-episode is run three ways on the same build:
+
+| Key | Run | What it is |
+|---|---|---|
+| **R** | rain only (`tCoast` off: no tide on the edges or outfalls) | the street-ponding answer |
+| **T** | tide only (the day's level, no rain: `dtMode predicted`, `dtDate`, `dtSurge custom` = observed − predicted at high water, as tidal variant T1) | the tidal answer |
+| **C** | both, as the app replays a historic storm (`hist` rain + `tCoast` observed level) | the compound answer |
+
+Scores, as the pluvial and tidal loops: peak depth at the lowest cell within 5 m of the sensor against the sensor's
+peak; wet means 2 in; median |miss| and wet/dry agreement.
+
+Two extra lines only compound can give:
+- **Does compound earn its keep?** C's median |miss| against the better of R and T at each site. If C is no closer
+  than max(R, T), the interaction is not what these streets are missing.
+- **Timing**: the hour of the model's peak against the sensor's (rain peak or high water?), within 1 h.
+
+## Tier 1 (fast loop): NYC street sensors on rain-on-high-tide days
+
+Data: FloodNet NYC (NYC Open Data `kb2e-tjy3`, `aq7i-eu5q`, the 9 Dec 2026 download; licence note as in
+`benchmarks/pluvial/FASTLOOP.md`), NOAA CO-OPS 8518750 The Battery hourly heights (public domain,
+`battery-8518750.json`), MRMS rain through FloodSim's historic replay.
+
+By rule (`select.py`): a compound day has at least 8 tidally-influenced sensors and at least 10 inland sensors
+flooding. The tidal loop takes days with at most 2 inland sensors wet; the pluvial loop scores inland sensors; this
+loop scores tidal sensors on rain days. No sensor-day is scored by two loops. A date the pluvial loop gave a role
+keeps it.
+
+| Episode | Role | Tidal sensors wet / active | Inland sensors wet | Battery high water above MHHW |
+|---|---|---|---|---|
+| 29 Sep 2023 | DEV | 11 / 25 | 12 | +0.60 m |
+| 14 Jul 2025 | TEST | 10 / 40 | 10 | +0.21 m |
+| 31 Jul 2025 | SEALED | 9 / 40 | 22 | +0.07 m |
+| 30 Oct 2025 | DEV (pluvial's) | 24 / 41 | 102 | +0.79 m |
+| 20 May 2026 | TEST (pluvial's) | 14 / 53 | 80 | −0.02 m |
+| 5–6 Jul 2026 | DEV | 15 / 58 | 24 | +0.19 m |
+| 18 Jul 2026 | SEALED (pluvial's) | 13 / 58 | 64 | +0.18 m |
+| 3 Aug 2026 | TEST | 15 / 58 | 19 | +0.13 m |
+| 7 Aug 2026 | SEALED | 12 / 58 | 16 | +0.14 m |
+| 20 Aug 2026 | DEV (pluvial's) | 19 / 58 | 77 | −0.01 m |
+| 23 Aug 2026 | TEST (pluvial's) | 10 / 58 | 54 | +0.04 m |
+| 27 Aug 2026 | DEV | 10 / 58 | 10 | +0.16 m |
+| 26–27 Sep 2026 | TEST | 31 / 58 | 22 | +0.97 m |
+| 12 Nov 2026 | SEALED | 17 / 57 | 42 | +0.39 m |
+
+Disclosure: the counts above (all roles), the DEV episodes' median peaks, and the DEV sites' peaks on the two DEV
+episodes used (`sites.json`) were seen when this was written. No TEST or SEALED depth has been read. The Battery level
+is the day's highest; whether high water and the rain coincided hour by hour is checked per episode before its run
+(an episode whose rain fell at low water is still scored, and labelled).
+
+**DEV set**: 7 tidal sensors (seed 31; none a tidal-loop DEV site, none within 600 m of another) on the first two
+DEV episodes that are not the pluvial loop's: 29 Sep 2023 and 5–6 Jul 2026. 14 site-episodes; 4 are wet by the 2 in rule (6 with any water).
+Three in Queens (Jamaica Bay side), three on Staten Island, one in the Bronx. Boxes of about 600 m at 1 m (2 m solver),
+widened to the shore where the box does not touch tidal water. The two pluvial-shared DEV days and 27 Aug 2026 are
+kept for widening.
+
+### Pass rule (one line)
+
+A variant is KEPT if the median |miss| of **C** over the 14 site-episodes falls by at least 1 in against the current
+model and wet/dry agreement does not fall; ready for its TEST exam at median |miss| of 6 in or less and wet/dry right
+at 75 % or more.
+
+### Variants to try first (existing switches unless marked)
+
+| Key | Switch | Why |
+|---|---|---|
+| C | as above | the app today |
+| CL | C + `localTail` (new, this branch) | outfalls feel the water where they discharge; backflow taken from there (sandbox K8–K11) |
+| CN | C with drainage none | the no-drain ceiling: if C is already near CN the drains are tide-locked in the model |
+| CG | C + `csoGates` on / off (whichever the site is not) | tide gates decide whether the bay comes up the pipes |
+| CE | C with the box drawn to the shore so pipes end in the bay, not off-site | pipes that leave the box never feel the tide (INTERFACE.md, gap 7) |
+| + the street-ponding thread's kept pipe-capacity variant (`designAri`), and the tidal thread's kept variant, as they land | | one system: a kept fix from a sibling is rerun here before it is called kept |
+
+**Order**: a 3-site probe on 29 Sep 2023 first (the 3 wet DEV sites; R, T, C, CL: 12 short runs), widen only on a
+signal. Builds need THE-COW or AWS (3DEP and MRMS are not reachable from the cloud sessions). GPU through
+`wait_for_gpu.sh`, behind the flood queue.
+
+## Tier 2 (widening, then the exam): hurricanes with surveyed high-water marks
+
+NYC is one city with one kind of coast, so a kept variant is next scored where surge and extreme rain met, on USGS
+STN high-water marks (US government work), NOAA CO-OPS levels and MRMS or gauge rain.
+
+| Role | Event | Why it is compound | Status |
+|---|---|---|---|
+| DEV | Matthew 2016, Georgia and South Carolina coast | record tide at Fort Pulaski with heavy rain on the same night | to confirm from STN counts |
+| DEV | Irma 2017, northeast Florida (St Johns River) | surge, rain and river together in Jacksonville | to confirm |
+| DEV | Harvey 2017, Galveston Bay shore | extreme rain against a raised bay | to confirm |
+| **TEST (the exam)** | **Florence 2018, New Bern and Wilmington NC** | surge up the Neuse, then record rain and river flooding | Kyle's plan P6 |
+| SEALED | Ian 2022, northeast and central Florida | rain and surge on the Atlantic side | to confirm |
+
+Sandy 2012 and Ida 2021 in Louisiana belong to the storm-surge loop (`benchmarks/surge`) and are not used here.
+Boxes are picked by rule once the STN counts by event are in (`benchmarks/surge/data/stn-events.json`, counts only):
+clusters of at least 3 marks with a height above ground, where the nearest CO-OPS gauge peaked at least 0.5 m over
+MHHW **and** the storm's rain was at least 100 mm; 8 boxes per event, seed 31, half with ground below the peak tide
+level and half above it. No mark elevation is read to pick a box.
+
+Pass rule (one line, as the audit's P4): median |miss| 1 ft or less, bias within ±8 in, wet/dry right at 75 %; and
+C closer than the better of R and T at sites the tide could reach.
+
+A river gauge inside a box is a bonus check, not a gate: the river block is the river thread's, and its level error
+(about 1.5 ft at DEV gauges today) carries straight into any box on a floodplain.
+
+## What this loop does not test
+
+Wind setup and waves inside the box (none in FloodSim), levee or dune breaches, groundwater coming up, and joint
+probability (the copula in `src/compound.js` gives design pairs; it is a statistics question with its own check
+against the station records, after the hydraulics pass).

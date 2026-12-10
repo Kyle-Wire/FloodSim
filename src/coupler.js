@@ -152,10 +152,13 @@ export class Coupler {
     swmm.stepTo(tNext, (dt) => {
       for (const i of junc) { const q = swmm.node('OVERFLOW', this.swIdx[i]); if (q > 0) flood[i] += q * dt; }
       for (const i of this.outNodes) { const v = swmm.node('INFLOW', this.swIdx[i]) * dt; this.outVol[i] += v; into[i] += v; }
-      // SWMM books flow up a pipe from its outfall as the outfall's outflow (its INFLOW stays 0), so read the pipes
-      if (drawn) for (let k = 0; k < drawn.length; k++) for (const s of this.retPipes[k]) { const q = Math.sign(s) * swmm.link('FLOW', this.lkIdx[Math.abs(s) - 1]); if (q < 0) drawn[k] -= q * dt; }
+      // SWMM reports an outfall's INFLOW as a positive rate whichever way its pipe runs (seen in benchmarks/compound K3:
+      // pipe −0.30 m³/s, outfall INFLOW +0.30), so 'local' reads the pipes at each returning outfall, signed
+      if (drawn) for (let k = 0; k < drawn.length; k++) for (const s of this.retPipes[k]) drawn[k] -= Math.sign(s) * swmm.link('FLOW', this.lkIdx[Math.abs(s) - 1]) * dt;
     });
-    this.returns.forEach((r, k) => { let v = 0; for (const i of r.nodes) v += Math.max(0, into[i]); this.retQ[k] = (v - (drawn ? drawn[k] : 0)) / interval; });
+    // 'stage': what SWMM calls each outfall's inflow goes back on its cell (so water running up a pipe from its outfall
+    // is also put on the cell: FINDINGS F27). 'local': the pipes' net volume, negative when the cell gives water up
+    this.returns.forEach((r, k) => { let v = 0; for (const i of r.nodes) v += Math.max(0, into[i]); this.retQ[k] = (drawn ? -drawn[k] : v) / interval; });
     // network state → next interval's exchange: flooded volume goes back on the street over the next interval
     let surcharged = 0, flooding = 0;
     const overflow = flood.map(v => v / interval);
