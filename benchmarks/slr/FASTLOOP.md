@@ -90,3 +90,9 @@ the first W usable years served, **late** = the last W usable years ending 2025.
     DEV) median ≤ 0.03 m and worst ≤ 0.08 m; **S1c at the pinned window** passes S1's rule and has a lower median than S1.
     **Pin decision: `slrMeasured` is recommended to CHI for reports only if S1c passes on TEST.** H at the pin on TEST is
     reported beside it (raw Intermediate curve as the baseline), not a pass rule.
+- **A4 (10 Dec 2026, after tuning round 1, before round 2).** The compressor step is gridzip-lab **Protocol 43** (37 was
+  taken). Round 1: BO best N = 4, c = 1.13 gains 0.0024 m on H, under the 0.003 m rule: no change. The compressor's
+  lead (the anchor years standing high fall back toward the gauge's long trend; did not transfer across gauges) becomes
+  knob **s** for round 2: anchor pulled a share s toward the gauge's 30-year trend line. Adopt only if the
+  leave-one-gauge-out H beats the built setting by ≥ 0.003 m (Protocol 43 A1). TEST rules unchanged; "the pinned
+  window" in A3 means the pinned (N, s).

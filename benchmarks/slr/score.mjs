@@ -11,6 +11,7 @@ import * as CPD from '../../src/compound.js';
 const HERE = dirname(fileURLToPath(import.meta.url)), CACHE = join(HERE, '.cache');
 const set = process.argv[2] === 'test' ? 'test' : 'dev';
 const outArg = process.argv.indexOf('--out');
+const yrsArg = process.argv.indexOf('--years'), PIN_YEARS = yrsArg > 0 ? Number(process.argv[yrsArg + 1]) : 5; // S1c's averaging window (FASTLOOP A3)
 const END = 2025, API = `${CPD.COOPS}/api/prod/datagetter`;
 mkdirSync(CACHE, { recursive: true });
 
@@ -74,9 +75,21 @@ async function station({ id, name }) {
       scenarios: Object.fromEntries(CPD.SLR_SCENARIOS.map(s => [s, CPD.slrAt(info.slr, s, 2023)])), y2050: CPD.slrAt(info.slr, 'Intermediate', 2050), y2100: CPD.slrAt(info.slr, 'Intermediate', 2100), y2100High: CPD.slrAt(info.slr, 'High', 2100) };
     // S1c (candidate, FASTLOOP amendment A2): start from the sea measured 2016-2020 with FloodSim's own measuredRise /
     // slrAnchored, then let the scenario carry it to 2023. A hindcast: the 2021-2025 measurement is not used.
-    const rows5 = []; for (const [y, e] of yr) if (y >= 2014 && y <= 2020) for (let k = 0; k < e.n; k++) rows5.push({ year: y, MSL: e.msl });
-    const anchor = CPD.measuredRise({ data: rows5 }, mslStnd, { end: 2020 });
+    const rows5 = []; for (const [y, e] of yr) if (y <= 2020) for (let k = 0; k < e.n; k++) rows5.push({ year: y, MSL: e.msl });
+    const anchor = CPD.measuredRise({ data: rows5 }, mslStnd, { years: PIN_YEARS, end: 2020 });
     if (anchor) { const m = CPD.slrAnchored(info.slr, 'Intermediate', 2023, anchor); out.s1.anchored = { anchor, model: m, miss: m - measured }; }
+    // Rolling hindcast H (FASTLOOP A3): anchors for every window N and origin E, the truth after each origin, and the
+    // Intermediate curve at half-year steps, so the tuning (gridzip-lab Protocol 37) can score any N and carry c.
+    const all = []; for (const [y, e] of yr) for (let k = 0; k < e.n; k++) all.push({ year: y, MSL: e.msl });
+    const hind = { truth: {}, anchor: {}, curve: {}, trend30: {}, trend10: {} };
+    const slope = (a, b) => { const ys = []; for (let y = a; y <= b; y++) if (yr.has(y)) ys.push(y); if (ys.length < 0.7 * (b - a + 1)) return null; const mx = mean(ys), my = mean(ys.map(y => yr.get(y).msl)); return ys.reduce((q, y) => q + (y - mx) * (yr.get(y).msl - my), 0) / ys.reduce((q, y) => q + (y - mx) ** 2, 0); };
+    for (let E = 2005; E <= 2020; E++) {
+      const t = [1, 2, 3, 4, 5].map(k => E + k).filter(y => yr.has(y)); if (t.length >= 4) hind.truth[E] = mean(t.map(y => yr.get(y).msl)) - mslStnd;
+      hind.trend30[E] = slope(E - 29, E); hind.trend10[E] = slope(E - 9, E);
+      for (let N = 1; N <= 15; N++) { const a = CPD.measuredRise({ data: all }, mslStnd, { years: N, end: E }); if (a) (hind.anchor[N] ??= {})[E] = [a.m, a.year]; }
+    }
+    for (let y = 1995; y <= 2026; y += 0.5) hind.curve[y] = CPD.slrAt(info.slr, 'Intermediate', y);
+    out.hind = hind;
   } else out.s1 = { notScored: !info.slr ? 'no NOAA scenario at this station' : 'fewer than 4 of 2021-2025 with monthly means' };
 
   // S2: high water rises with the mean.
@@ -123,7 +136,7 @@ const verdict = {
   s2: s2.length < 7 ? null : { n: s2.length, within: s2.filter(r => Math.abs(r.s2.dRange) <= 0.03).length, need: need(s2.length) },
   s3: s3.length < 7 ? null : { n: s3.length, close: s3.filter(r => r.s3.pass).length, beatNoRise: s3.filter(r => r.s3.beatsNoRise).length, need: need(s3.length) },
 };
-if (verdict.s1) { const a = s1.filter(r => r.s1.anchored).map(r => Math.abs(r.s1.anchored.miss)); if (a.length >= 7) verdict.s1c = { n: a.length, medianAbsMiss: median(a), maxAbsMiss: Math.max(...a), pass: median(a) <= 0.03 && Math.max(...a) <= 0.08 }; }
+if (verdict.s1) { const a = s1.filter(r => r.s1.anchored).map(r => Math.abs(r.s1.anchored.miss)); if (a.length >= 7) verdict.s1c = { years: PIN_YEARS, n: a.length, medianAbsMiss: median(a), maxAbsMiss: Math.max(...a), pass: median(a) <= 0.03 && Math.max(...a) <= 0.08 }; }
 if (verdict.s1) verdict.s1.pass = verdict.s1.medianAbsMiss <= 0.03 && verdict.s1.maxAbsMiss <= 0.08;
 if (verdict.s2) verdict.s2.pass = verdict.s2.within >= verdict.s2.need;
 if (verdict.s3) verdict.s3.pass = verdict.s3.close >= verdict.s3.need && verdict.s3.beatNoRise >= verdict.s3.need;
