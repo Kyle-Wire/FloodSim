@@ -225,3 +225,7 @@ or the regional flow duration on the 3DEP collection date); on DEV, USGS daily f
   GPU only if the high readers (NY, NH, MN, TN) have clearly higher Q_L/Q2 than AL, PA, CA, and ρ ≥ 0.5.
 - Probe: the 8 G13 sites overnight. **Pass line:** median |error| falls ≥ 0.10 m vs G3, no site grows > 0.30 m.
 - Then the BO loop: `bo_loop suggest` on FLIGHT_K with the scored runs, and compress_at_best on the best residual.
+
+### P7 step 0 result (10 Dec 2026, ~02:30Z): NO-GO, GPU not used
+Lidar flight-day flow over Q2 (fast/flight.py, FLIGHT-P7.md) does not track the bed deficit: Spearman −0.38 over 9 sites (wrong sign). CA, a control that overshoots low, has the highest ratio (0.318); NH 0.145; WV, TN, MN, AL ~0.02; PA 0.003; NY has no daily flow record. All flights were at low flow (≤ 15 % of Q2 except CA 32 %), so flight-day water depth cannot be what separates the high sites. Under the P7 rule G13F was not run and no BO step was taken.
+Next lead: real bed geometry at the gauge (USGS channel measurements / HYDRoSWOT cross-sections near each site) as a CPU check against the lidar lowest point, before any new carve rule. Side leads: abrupt-step excess head at WV (F32 sandbox), BO on G3 channelNValue (CA/AL overshoot), weir/flume controls at CO/SD/CA.
