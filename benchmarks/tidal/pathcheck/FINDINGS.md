@@ -116,3 +116,44 @@ and all 12 rims are above it (1.24 to 1.71 m). The 12 heads stand 0.37 to 0.96 m
 nodes stand 0.60 to 1.21 m over a 0.75 m tide. SWMM's own node table gives the same times (13 to 14 min). Only each node's max
 is saved, so heads at 30 and 60 min are not known. The network starts empty and fills under the 900 s stage ramp; that is
 the likely cause, not shown yet.
+
+### Why Beach 84 St stays shallow (`shoredist.mjs`, `shoredist.json`)
+
+CPU only: the network is rebuilt from the saved layers and cached OSM and Atlas 14, no solver. At 30 m it matches the SH3
+runs' networks exactly in name, place and invert (127 of 127 nodes at Beach 84, 238 of 238 at Hamilton).
+
+**J91 gets no outfall because the water mask is 42 m away and `shoreDist` is 30 m.** No mask cell lies within 30 m of it, and
+no building is involved. Ground below 0 m starts 28 m away; the mask starts later. The line to the water crosses a 1.86 m
+crest 11 m out. J87 is 58 m from the mask (59 m to mask below 0 m, crest 2.22 m).
+
+| shoreDist, m | Beach 84 shore outfalls | return ground over 0 m | J91 own outfall (pipe) | J87 own | Hamilton shore outfalls | return ground over 0 m |
+|---|---|---|---|---|---|---|
+| 30 | 5 | 2 | no | no | 4 | 0 |
+| 45 | 8 | 2 | yes (43 m) | no | 15 | 3 |
+| 60 | 10 | 1 | yes (43 m) | yes (59 m) | 20 | 1 |
+| 90 | 20 | 1 | yes (43 m) | yes (87 m) | 28 | 4 |
+| 120 | 26 | 1 | yes (43 m) | yes (87 m) | 34 | 6 |
+
+At Hamilton no setting puts a shore outfall within 100 m of Davenport Ct 1 (nearest 179 m) or 1st St/104th St (397 m).
+
+**The grate limits the inflow at J91 more than the pipes.** J91 is the only inlet in the pocket, with one grate; its path is
+6 pipes, 409 m, 0.9 m or wider. With both losses going with flow squared, the grate takes 82 % of the head, the pipes 18 %.
+The pipe head at J91 reaches 1.444 m against a 1.463 m tide. No grate rate over time is saved: the orifice law gives
+0.19 m3/s at the model's peak street level and 0.26 m3/s onto a dry street. Pocket: 829 m3 at the model's peak (4,143 m2; 814 m3
+came up J91), 1,497 m3 at the tide, 2,085 m3 at the observed depth (5,579 m2).
+
+Hand fill of the pocket by the orifice law (no outflow, so on the high side; the run itself gave 11.8 in at the sensor):
+
+| grates at J91 | run's path, in at sensor | direct 45 m outlet, in |
+|---|---|---|
+| 1 | 14.1 | 14.5 |
+| 2 | 16.0 | 16.7 |
+| 4 | 16.6 | 17.2 |
+
+**No drain change can reach the observed depth.** Observed 21.65 in is a level of 1.573 m, 0.11 m over the Battery peak used as
+the tide; on 1 Mar it is 1.172 m, 0.06 m over a 1.112 m peak that is also below J91's 1.21 m rim. So the most drains can give is
+17.3 in on 15 Nov, and nothing on 1 Mar. All 7 wet B1 point misses are low, which fits local water higher than at the
+Battery; sensor ground height (lidar) could also be part of it. Not settled here.
+
+At Hamilton the nearest inlets of 102nd St, 161st Ave, 1st St and Russell St drain to gated off-site outlets, so no tide can
+come up their own path. Only the two Davenport Ct sensors' inlet (144 m away) drains to a shore outfall.
