@@ -23,7 +23,7 @@ NOAA Sea Level Rise Viewer comparison, `VIEWER.md`; neither is scored here.)
 ## Data (NOAA CO-OPS, US government work, public domain)
 `monthly_mean` (MSL, MHHW; datum STND), `hourly_height` (verified, STND, GMT days), station `datums.json` and
 `floodlevels.json` (`nos_minor`, else `nws_minor`), `slr_projections` + `slr_projectionOffsets` through FloodSim's own
-`slrCurves` / `slrAt`. Fetched by `fetch.mjs` into `.cache/` (git-ignored); scored by `score.mjs`.
+`slrCurves` / `slrAt`. Fetched, cached in `.cache/` (git-ignored) and scored by `score.mjs`.
 
 ## Sets (`stations.json`)
 - **DEV (10, scored here, then spent):** Philadelphia 8545240 (both Philadelphia report places), Grand Isle 8761724
