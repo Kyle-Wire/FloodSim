@@ -196,7 +196,9 @@ this session's runs and the project's saved runs.
     freeboard (under the setting, default 1 ft), surcharged (above the crown of the pipe leaving it);
   - a pipe table with max flow, max depth / D and max velocity;
   - from new per-run books: the coupler keeps each node's max head and time, time surcharged and flooded volume, and
-    each pipe's peaks, at every 2 s exchange.
+    each pipe's peaks, at every 2 s exchange. Each inlet's books also carry `backVol` (water pushed back out of that
+    grate by pipe head above the street; the per-grate parts of the run's backflow total) and `retVol` (its share of
+    its manhole's overflow), so a street that floods through its drain can be told from one that only fails to drain.
 - **Water surface profiles:** along each profile line (Site design → *Profile*):
   - the ground (before and after), max water surface and depth every 1 m;
   - marks for the finished floors of buildings within 5 m (existing ones estimated);
@@ -1546,6 +1548,17 @@ own terrain (.hdf) and mesh from these; no RAS project, plan, geometry or unstea
   totals (lon/lat GeoTIFF), listed in `index.csv`.
 - `README_HEC-RAS.txt`: the RAS Mapper steps, and `hecras_package.json`, which has the same as data.
 - Not exported: the storm sewer (the 3D package has it as SWMM), culverts, ponds and GI, and starting water levels.
+
+**OpenStreetMap from a local extract (10 Dec 2026).** With `FLOODSIM_OSM_DIR` set to a folder of `.osm.pbf` extracts
+(Geofabrik state files, ODbL), the server answers the app's one Overpass query from disk (`tools/osm_local.py`, needs
+`pip install osmium`; `FLOODSIM_PYTHON` names the interpreter) before any public server is tried, and caches the answer
+under the request's own key, so the app sees an ordinary Overpass answer. A box no extract covers falls through to the
+public servers as before; with the variable unset nothing changes. Ways come back whole when a node is in the box or a
+segment crosses it, building multipolygons with their members' geometry. `--compare <overpass answer.json>` prints
+how an extract's answer differs from a saved Overpass one. The data is as old as the extract: its replication
+timestamp rides in the answer (`osm3s.timestamp_osm_base`). Why: overpass-api.de banned the build machine's address
+and the mirrors fail for hours; it also keeps the boxes being built off other people's servers. Test:
+`tests/run-osmlocal-tests.mjs`.
 
 **Caching.** `server/server.mjs` proxies an allowlist of open-data hosts and caches responses in `.cache/`, so rebuilding
 an area is instant and works offline. Overpass is the least reliable source (public servers return 429/504 under load). A

@@ -50,6 +50,25 @@ const fc = (features) => ({ type: 'FeatureCollection', features });
   check('estimated inverts survive the round trip', near(Math.min(...synth.nodes.filter(n => !n.offsite).map(n => n.invert)), invNet, 1e-3), `lowest on-site invert ${invNet.toFixed(3)} m (synthetic ${invSynth.toFixed(3)})`);
 }
 
+// ---- shore outfalls (benchmarks/tidal): a street end by open water becomes an outfall that feels the tide; off = unchanged
+{
+  const roads = [{ line: [ll(-5, 100), ll(100, 100), ll(180, 100)], kind: 'residential', width: 8 }]; // dead end at x = 180, 10 m from the "bay"
+  const water = new Uint8Array(N); for (let j = 0; j < 200; j++) for (let i = 190; i < 200; i++) water[j * 200 + i] = 1;
+  const off = synthNetwork(g, f, { roads, waterways: [] }, null, sim, {}), off2 = synthNetwork(g, f, { roads, waterways: [] }, null, sim, { shoreWater: null });
+  const on = synthNetwork(g, f, { roads, waterways: [] }, null, sim, { shoreWater: water });
+  const far = synthNetwork(g, f, { roads, waterways: [] }, null, sim, { shoreWater: water, shoreDist: 5 });
+  const tidal = (n) => n.nodes.filter(x => x.outfall && x.toStream);
+  check('shore outfalls off: no outfall feels the tide, network unchanged', tidal(off).length === 0 && JSON.stringify(off.nodes) === JSON.stringify(off2.nodes) && JSON.stringify(off.pipes) === JSON.stringify(off2.pipes));
+  const end = on.nodes.find(x => !x.outfall && Math.abs(x.p[0] - 180) < 1.5);
+  check('shore outfalls on: the outfall sits on the water, the street end keeps its inlet', tidal(on).length === 1 && tidal(on).every(x => x.p[0] >= 190 && x.shoreOutfall) && tidal(on).every(returnsHere) && end?.inletFine.length === 1 && on.inlets.some(g => g.node === on.nodes.indexOf(end)), `${tidal(on).length} outfall(s) at x ${tidal(on).map(x => x.p[0].toFixed(0)).join()}`);
+  check('shore distance is respected', tidal(far).length === 0);
+  { // the mask overlaps a dry bank (30 m land-cover pixels): the outfall goes to the lowest masked cell, not the nearest
+    const z2 = Float32Array.from(z), w2 = new Uint8Array(N); for (let j = 0; j < 200; j++) for (let i = 184; i < 200; i++) { w2[j * 200 + i] = 1; if (i >= 195) z2[j * 200 + i] = 5; }
+    const low = synthNetwork(g, { ...f, z: z2 }, { roads, waterways: [] }, null, sim, { shoreWater: w2 });
+    check('shore outfall lands on the lowest water-mask cell', tidal(low).length === 1 && tidal(low)[0].p[0] >= 195, `x ${tidal(low).map(x => x.p[0].toFixed(0)).join()}`);
+  }
+}
+
 // ---- direction: a rising placeholder invert must not cut a main; a culvert head at an endwall takes water
 {
   const P = (x0, x1, upInv, dnInv, D = 0.9) => ({ line: [ll(x0, 100), ll(x1, 100)], h: D, upInv, dnInv });

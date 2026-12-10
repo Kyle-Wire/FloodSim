@@ -178,3 +178,21 @@ This replaces the seed-31 sites for the probe (they were inland of any tide path
 build: R (rain only), T (tide only), C (both), CL (C + `localTail`), and CS (C + `shoreOutfalls` + `localTail`) once
 the tidal thread keeps `shoreOutfalls`. 15 runs at about 8 minutes plus three builds: about 3 hours of GPU.
 Order before this runs: research and terms (gridzip-lab Protocol 42, done), sandbox (K1-K12, done), then this probe.
+
+## Amendment A5 (10 Dec 2026, before the probe): baseline only, and how the three variants are made
+
+The tidal thread's `shoreOutfalls` rerun (TSH3) was not kept (SWMM books −4 to −13 %, nodes over the rim as the ramp
+ends). Without it a coastal New York box has no outfall inside the area, so `localTail` changes nothing there: CL and
+CS are dropped from this probe. It runs R, T and C only: 9 runs, as a baseline of today's model on a rain-plus-tide
+day and the first real compound residuals.
+
+- Tools: `probe.sh` (build, wait for the GPU, run, verify, score), `probe-run.mjs`, `probe_score.py`. Projects come
+  from the tidal builder (`benchmarks/tidal/build.mjs`, this branch now includes branch fu9288): C = the dated replay
+  as it is; R = `tCoast` off; T = new input `histDry` (rain off, off by default).
+- A3 says one build per site. The replay date and these inputs cannot be batch variants, so each variant is its own
+  project, built minutes apart from the same cached open data. The scorer stores each run's inputs; if the three
+  networks differ (node count, outfall cells), the box is rerun before it is read.
+- Pass rule (one line, before scoring): C's median |miss| at the sensors is at least 1 in lower than the better of R
+  and T, with wet/dry no worse. Read at the point and within 5 m (the tidal thread's A2 read rule); the point read
+  decides.
+- Reading: the highest FloodNet peak among floods starting on the local date; 0 for an installed sensor with none.
