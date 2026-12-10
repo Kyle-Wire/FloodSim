@@ -19,16 +19,31 @@ export function scoreProject(p) {
   const sm = run.summary, pts = sm.validation?.hwm?.points ?? [], ids = new Set(site.mark_ids), rows = [];
   for (const q of pts) {
     const id = Number(/^HWM (\d+)$/.exec(q.name)?.[1]); if (!ids.has(id)) continue; const b = BASE.get(id);
-    rows.push({ id, observed: q.observed, model: q.model, error: q.error, call: q.call, wet: q.call === 'right', baseApp: b.err_app, baseGuard: b.err, type: b.type, water: b.water });
+    // every Sandy mark is an observed-wet point (build.mjs: flooded true), so call 'right' = the model wet there and 'missed' =
+    // dry. At a dry mark src/calibrate.js scoreRun reports the model level as wse ?? ground with depth <= 0.05 m: that is
+    // (within 5 cm) the lidar ground, not a water level, so a dry mark is not a miss of the level; it is kept apart with how far
+    // the observed level sits above that ground (negative: the mark is below the lidar ground there, water never reached it).
+    const wet = q.call === 'right', dry = q.call === 'missed';
+    rows.push({ id, observed: q.observed, model: q.model, error: q.error, call: q.call, wet, ...(dry && q.model != null ? { groundApprox: q.model, aboveGround: q.observed - q.model } : {}),
+      baseApp: b.err_app, baseGuard: b.err, type: b.type, water: b.water });
   }
   const sc = rows.filter(r => r.error != null), tide = sm.tide ?? sm.forcing?.tide ?? null;
   const out = { project: p, site: site.id, variant: m[2], run: run.dir, commit: sm.commit ?? null, role: site.role, water: site.water, expected: site.marks, scored: sc.length,
     notScored: rows.filter(r => r.error == null).map(r => ({ id: r.id, why: r.call })), missing: [...ids].filter(id => !rows.some(r => r.id === id)),
-    tide: tide ? { station: tide.station, edges: tide.edges ?? null, peak: tide.v?.length ? Math.max(...tide.v) : null, guard: tide.guard ?? null } : null,
+    // summary.json's tide (app/map.js tideRec) carries peak, pts [[s, m]] and edgeCells, not v/edges/guard: read both shapes.
+    // The guard's swap is not in tideRec, so a station other than the site's gauge is recorded as the swap.
+    tide: tide ? { station: tide.station, name: tide.name ?? null, edgeCells: tide.edgeCells ?? null, edges: tide.edges ?? (tide.edgeCells != null ? tide.edgeCells > 0 : null),
+      peak: tide.peak ?? (tide.v?.length ? Math.max(...tide.v) : tide.pts?.length ? Math.max(...tide.pts.map(q => q[1])) : null),
+      blend: tide.blend ?? null,
+      guard: tide.guard ?? sm.storm?.wl?.guard ?? (site.gauge && String(tide.station) !== String(site.gauge) ? { from: String(site.gauge), to: String(tide.station), why: 'run used another station than the site gauge' } : null) } : null,
     // faults that make a run no test of the model (each printed): no tide on the edge, a mark outside the grid
-    faults: [!tide ? 'no water level in the run' : tide.edges === false ? 'the tide was not on the edges' : null].filter(Boolean),
-    model: stats(sc.map(r => r.error)), wet: sc.length ? sc.filter(r => r.wet).length / sc.length : null,
-    baselineApp: stats(sc.map(r => r.baseApp)), baselineGuard: stats(sc.map(r => r.baseGuard)), marks: rows };
+    faults: [!tide ? 'no water level in the run' : (tide.edges === false || tide.edgeCells === 0) ? 'the tide was not on the edges' : null].filter(Boolean),
+    // model: wet marks only (the level comparison); modelAll keeps every scored mark as before, ground at dry ones included
+    model: stats(sc.filter(r => r.wet).map(r => r.error)), modelAll: stats(sc.map(r => r.error)), wet: sc.length ? sc.filter(r => r.wet).length / sc.length : null,
+    dry: sc.filter(r => !r.wet).map(r => ({ id: r.id, observed: r.observed, groundApprox: r.groundApprox ?? null, aboveGround: r.aboveGround ?? null })),
+    // baselines: err_app = peak of the nearest gauge whatever its record (what the app uses); err = nearest complete gauge
+    baselineApp: stats(sc.map(r => r.baseApp)), baselineGuard: stats(sc.map(r => r.baseGuard)),
+    baselineAppWet: stats(sc.filter(r => r.wet).map(r => r.baseApp)), baselineGuardWet: stats(sc.filter(r => r.wet).map(r => r.baseGuard)), marks: rows };
   fs.writeFileSync(path.join(projectsDir, p, 'runs', run.dir, 'surge-score.json'), JSON.stringify(out, null, 1));
   return out;
 }
@@ -38,10 +53,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (argv[0] === '--table') {
     const want = argv.slice(1), all = [];
     for (const d of fs.readdirSync(projectsDir).filter(d => /^Surge \S+ \S+$/.test(d) && (!want.length || want.includes(d.split(' ')[2])))) { try { all.push(scoreProject(d)); } catch (e) { console.log(`${d}: ${e.message}`); } }
-    console.log('| Site | Water | Variant | Marks | Model median miss | Model bias | Wet | Gauge-peak baseline | Tide gauge | Faults |\n|---|---|---|---|---|---|---|---|---|---|');
-    for (const s of all) console.log(`| ${s.site} | ${s.water} | ${s.variant} | ${s.scored} of ${s.expected} | ${u(s.model.medianAbs)} | ${f(s.model.bias)} | ${s.wet == null ? '–' : (100 * s.wet).toFixed(0) + ' %'} | ${u(s.baselineApp.medianAbs)} | ${s.tide?.station ?? '–'}${s.tide?.guard ? ' (guard)' : ''} ${s.tide?.peak?.toFixed(2) ?? ''} | ${s.faults.join('; ') || '–'} |`);
-    for (const v of [...new Set(all.map(s => s.variant))]) { const e = all.filter(s => s.variant === v && !s.faults.length).flatMap(s => s.marks.filter(r => r.error != null)); const st = stats(e.map(r => r.error)), b = stats(e.map(r => r.baseApp));
-      console.log(`\n${v}: ${st.n} marks at ${all.filter(s => s.variant === v).length} sites: median miss ${u(st.medianAbs)}, bias ${f(st.bias)} m, within 1 ft ${(100 * st.within1ft).toFixed(0)} %, wet ${(100 * e.filter(r => r.wet).length / e.length).toFixed(0)} %; gauge-peak baseline ${u(b.medianAbs)}`); }
+    console.log('| Site | Water | Variant | Marks | Wet | Wet-mark median miss | Wet-mark bias | Baseline app gauge (wet marks) | Baseline complete gauge (wet marks) | Dry marks: observed vs ground | Tide gauge | Faults |\n|---|---|---|---|---|---|---|---|---|---|---|---|');
+    for (const s of all) console.log(`| ${s.site} | ${s.water} | ${s.variant} | ${s.scored} of ${s.expected} | ${s.wet == null ? '–' : (100 * s.wet).toFixed(0) + ' %'} | ${u(s.model.medianAbs)} | ${f(s.model.bias)} | ${u(s.baselineAppWet?.medianAbs)} | ${u(s.baselineGuardWet?.medianAbs)} | ${(s.dry ?? []).map(d => `${d.id} ${f(d.aboveGround)} m`).join(', ') || '–'} | ${s.tide?.station ?? '–'}${s.tide?.guard ? ' (guard)' : ''}${s.tide?.blend ? ' (blend)' : ''} ${s.tide?.peak?.toFixed(2) ?? ''} | ${s.faults.join('; ') || '–'} |`);
+    console.log('\n| Project | Mark | Observed | Model | Error | Call | Baseline app gauge | Baseline complete gauge |\n|---|---|---|---|---|---|---|---|');
+    for (const s of all) for (const r of s.marks) console.log(`| ${s.project} | ${r.id} | ${r.observed?.toFixed(3) ?? '–'} | ${r.model?.toFixed(3) ?? '–'} | ${r.wet ? f(r.error, 3) : r.error == null ? 'not scored' : `dry (obs ${f(r.aboveGround)} m vs ground)`} | ${String(r.call).slice(0, 40)} | ${f(r.baseApp, 3)} | ${f(r.baseGuard, 3)} |`);
+    for (const v of [...new Set(all.map(s => s.variant))]) { const e = all.filter(s => s.variant === v && !s.faults.length).flatMap(s => s.marks.filter(r => r.error != null)), w = e.filter(r => r.wet);
+      const st = stats(w.map(r => r.error)), b = stats(w.map(r => r.baseApp)), g = stats(w.map(r => r.baseGuard));
+      console.log(`\n${v}: ${e.length} scored marks at ${all.filter(s => s.variant === v).length} sites, wet ${e.length ? (100 * w.length / e.length).toFixed(0) : '–'} %; wet marks: median miss ${u(st.medianAbs)}, bias ${f(st.bias)} m, within 1 ft ${st.within1ft == null ? '–' : (100 * st.within1ft).toFixed(0)} %; baseline app gauge ${u(b.medianAbs)}, complete gauge ${u(g.medianAbs)}; dry marks ${e.length - w.length}`); }
     const dir = path.join(here, 'results'); fs.mkdirSync(dir, { recursive: true }); const file = path.join(dir, new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.json'); fs.writeFileSync(file, JSON.stringify(all, null, 1)); console.log(`\nwrote ${file}`);
-  } else { const s = scoreProject(argv[0]); console.log(`  ${s.project}: ${s.scored} of ${s.expected} marks, median miss ${u(s.model.medianAbs)}, bias ${f(s.model.bias)} m, wet ${s.wet == null ? '–' : (100 * s.wet).toFixed(0) + ' %'}; gauge-peak baseline ${u(s.baselineApp.medianAbs)}; tide ${s.tide?.station ?? 'none'} peak ${s.tide?.peak?.toFixed(2) ?? '–'} m${s.faults.length ? '; FAULT: ' + s.faults.join('; ') : ''}`); }
+  } else { const s = scoreProject(argv[0]); console.log(`  ${s.project}: ${s.scored} of ${s.expected} marks, median miss ${u(s.model.medianAbs)}, bias ${f(s.model.bias)} m, wet ${s.wet == null ? '–' : (100 * s.wet).toFixed(0) + ' %'}; wet-mark baselines app gauge ${u(s.baselineAppWet.medianAbs)} / complete gauge ${u(s.baselineGuardWet.medianAbs)}; dry ${(s.dry ?? []).map(d => d.id + ' obs ' + f(d.aboveGround) + ' m vs ground').join(', ') || 'none'}; tide ${s.tide?.station ?? 'none'} peak ${s.tide?.peak?.toFixed(2) ?? '–'} m${s.faults.length ? '; FAULT: ' + s.faults.join('; ') : ''}`); }
 }
