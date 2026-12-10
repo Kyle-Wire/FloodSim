@@ -11,7 +11,7 @@ TITLE = {"K1": "K1 still tide", "K2": "K2 rain, low tide", "K3": "K3 tide comes 
 BLUE, ORANGE, INK, GREY = "#257de0", "#f47230", "#191919", "#666666"
 FT = 3.28084
 FLOOR = 0.82 * FT
-WHY = {"no water": "water appears from nowhere", "SWMM": "pipe books off over 1 %", "sill": "river 16 in over the hand formula", "sag level = river": "drain ignores the river", "bowl": "drains into higher water", "channel flat": "channel not flat"}
+WHY = {"manhole head": "pipe surges at start-up", "no water": "water appears from nowhere", "SWMM": "pipe books off over 1 %", "sill": "river 16 in over the hand formula", "sag level = river": "drain ignores the river", "bowl": "drains into higher water", "channel flat": "channel not flat"}
 why = lambda r: "; ".join(dict.fromkeys(next((v for k, v in WHY.items() if k in s["check"]), s["check"]) for s in r.get("score", []) if not s["pass"]))
 fig, axs = plt.subplots(3, 4, figsize=(15, 10.6), dpi=150); fig.patch.set_facecolor("white")
 for ax, cid in zip(axs.flat, TITLE):
@@ -44,8 +44,8 @@ for x, y, s in ((6, 1.7, "channel\n(tide, river)"), (15, 3.2, "berm"), (56, 1.75
     ax.text(x, y, s, ha="center", fontsize=8, color=INK)
 ax.set_xlim(-2, 82); ax.set_ylim(-1.7, 4.2); ax.set_title("The scene (cross-section, not to scale)", fontsize=10.5, loc="left", color=INK)
 h, l = axs.flat[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper right", ncol=2, frameon=False, fontsize=10, bbox_to_anchor=(0.99, 0.995))
-n = lambda rule: sum(1 for (c, t_), r in runs.items() if t_ == rule and r.get("pass"))
-fig.suptitle(f"One-system sandbox: do rain, drains, tide and river act on each other?   FloodSim today passes {n('stage')} of 11, with the outfall fix {n('local')} of 11",
+N = len({c for c, _ in runs}); n = lambda rule: sum(1 for (c, t_), r in runs.items() if t_ == rule and r.get("pass"))
+fig.suptitle(f"One-system sandbox: do rain, drains, tide and river act on each other?   FloodSim today passes {n('stage')} of {N}, with the outfall fix {n('local')} of {N}",
              fontsize=13, x=0.01, ha="left", color=INK, y=0.995)
-fig.text(0.01, 0.005, "Made-up scene with known answers (benchmarks/compound/CASES.md, written before the runs). CPU reference solver + SWMM. Not a real place and not a real-storm test.", fontsize=8, color=GREY)
+fig.text(0.01, 0.005, ("K12 (not drawn) is K3 with the first minutes checked for a surge in the pipe: both pass that check with the 15-minute ramp.\n" if N > 11 else "") + "Made-up scene with known answers (benchmarks/compound/CASES.md, written before the runs). CPU reference solver + SWMM. Not a real place and not a real-storm test.", fontsize=8, color=GREY)
 fig.subplots_adjust(left=0.05, right=0.985, top=0.9, bottom=0.11, hspace=0.72, wspace=0.2); fig.savefig(sys.argv[2], facecolor="white")

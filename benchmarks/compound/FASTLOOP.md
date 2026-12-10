@@ -161,3 +161,20 @@ The sea-level thread compared two South Street runs built on different days: a r
 inverts by up to 0.4 m and depths by a mean 0.016 m (both signs) with no physics change. So R, T, C and CL at a site
 are run from ONE built project (batch variants), never from separate builds. Their check also confirms the open gap in
 `INTERFACE.md`: a design tide never reaches off-site outfalls (written NORMAL, no stage), with or without `localTail`.
+
+## Amendment A4 (10 Dec 2026, before any real run): probe sites picked for the problem
+
+Kyle (10 Dec 9:06 AM ET): test in places specific to the issue being fixed. The issue is drains meeting tide water
+while it rains. So the first probe uses the tidal thread's three boxes (`benchmarks/tidal/boxes.json`), which reach
+open tidal water and hold tide-driven sensors, on DEV day 2023-09-29 (only DEV-day peaks were read to choose):
+
+| box | why it fits | sensors wet that day (peak, in) |
+|---|---|---|
+| hamilton | five tide-driven sensors on streets at the tide's level | 161st Ave 6.7, 102nd St 2.7, 1st St 8.5, Davenport Ct 15.4, Russell St 8.1 |
+| beach84 | pocket behind a crest that floods only up a drain | Beach 84 St 16.7 |
+| cityisland | island shore, rain sensor beside a tide-driven one | Ditmars St (1) 9.9 |
+
+This replaces the seed-31 sites for the probe (they were inland of any tide path). Variants per box, all from ONE
+build: R (rain only), T (tide only), C (both), CL (C + `localTail`), and CS (C + `shoreOutfalls` + `localTail`) once
+the tidal thread keeps `shoreOutfalls`. 15 runs at about 8 minutes plus three builds: about 3 hours of GPU.
+Order before this runs: research and terms (gridzip-lab Protocol 38, done), sandbox (K1-K12, done), then this probe.
