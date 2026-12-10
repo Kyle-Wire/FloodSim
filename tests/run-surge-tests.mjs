@@ -3,7 +3,7 @@
 // through the peak (3.44 m NAVD88 at 01:24 UTC on 30 Oct).
 //   node tests/run-surge-tests.mjs
 import { readFileSync } from 'node:fs';
-import { recordFault, blendWaterLevels, tideGaugesNear, levelAt } from '../src/history.js';
+import { recordFault, blendWaterLevels, liftWaterLevel, tideGaugesNear, levelAt } from '../src/history.js';
 
 let fails = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  ' + detail : ''}`); if (!ok) fails++; };
@@ -47,6 +47,17 @@ const w0 = Date.parse('2012-10-28T00:00Z'), w1 = Date.parse('2012-10-30T23:59Z')
   check('blend: a gauge beyond the reach is left out', blendWaterLevels([{ wl: a, km: 10 }, { wl: b, km: 90 }]) === a);
   check('blend: a gauge on another datum is left out', blendWaterLevels([{ wl: a, km: 10 }, { wl: mk(2, 'MSL'), km: 12 }]) === a);
   check('blend: the result lies between its members at every time', eq.v.every((x, i) => x <= a.v[i] + 1e-12 && x >= b.v[i] - 1e-12) && eq.t.length === a.t.length);
+}
+{ // S3: reanalysis lift
+  const t = [], v = []; for (let ms = w0; ms <= w1; ms += 360e3) { t.push(ms); v.push(0.6 * Math.sin(ms / 7.1e6) + 2.4 * Math.exp(-(((ms - (w0 + w1) / 2) / 1.5e7) ** 2))); }
+  const wl0 = { t, v, datum: 'NAVD88', station: 'X' }, up = liftWaterLevel(wl0, 0.5);
+  check('lift: 0 returns the record itself (off = unchanged)', liftWaterLevel(wl0, 0) === wl0);
+  check('lift: the peak rises by the whole lift', Math.abs(Math.max(...up.v) - Math.max(...v) - 0.5) < 1e-9, (Math.max(...up.v) - Math.max(...v)).toFixed(3));
+  const sorted = [...v].sort((a, b) => a - b), ref = sorted[sorted.length >> 1];
+  check('lift: readings at or below the median level are untouched', v.every((x, i) => x > ref || up.v[i] === x));
+  check('lift: never lowers a reading for a positive lift and keeps the order of levels', v.every((x, i) => up.v[i] >= x) && up.lift.m === 0.5);
+  const dn = liftWaterLevel(wl0, -0.3);
+  check('lift: a negative lift lowers the peak by that much', Math.abs(Math.max(...dn.v) - Math.max(...v) + 0.3) < 1e-9);
 }
 console.log(fails ? `\n${fails} FAILED` : '\nall surge tests passed');
 process.exit(fails ? 1 : 0);

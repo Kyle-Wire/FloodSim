@@ -281,6 +281,21 @@ export function blendWaterLevels(records, { power = 2.1, reachKm = 85, max = 4 }
 }
 
 /**
+ * Lift an observed water-level record toward a higher (or lower) storm peak at the site (surge fast loop S3,
+ * benchmarks/surge/FASTLOOP.md): `liftM` is how far the storm's peak at the site's shore stood above the gauge's, taken
+ * from a regional reanalysis (NOAA CORA at the site minus CORA at the gauge). The whole lift applies at the record's
+ * peak and fades linearly to nothing at the record's median level, so ordinary tides are left as observed.
+ * liftM = 0 returns the record itself.
+ */
+export function liftWaterLevel(wl, liftM) {
+  if (!liftM || !wl?.v?.length) return wl;
+  const sorted = [...wl.v].sort((a, b) => a - b), ref = sorted[sorted.length >> 1], pk = sorted[sorted.length - 1];
+  if (!(pk > ref)) return wl;
+  const v = wl.v.map(x => x + liftM * Math.min(1, Math.max(0, (x - ref) / (pk - ref))));
+  return { ...wl, v, lift: { m: liftM, ref: +ref.toFixed(3), peakBefore: +pk.toFixed(3), source: 'NOAA CORA (site minus gauge)' } };
+}
+
+/**
  * Observed 6-minute water level for a UTC window (split into ≤ 30-day requests), in NAVD88 where the station has it,
  * else mean sea level (Hawaii and the Pacific islands, where 3DEP elevations are on local MSL datums too).
  */
