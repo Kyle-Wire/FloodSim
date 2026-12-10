@@ -177,4 +177,4 @@ open tidal water and hold tide-driven sensors, on DEV day 2023-09-29 (only DEV-d
 This replaces the seed-31 sites for the probe (they were inland of any tide path). Variants per box, all from ONE
 build: R (rain only), T (tide only), C (both), CL (C + `localTail`), and CS (C + `shoreOutfalls` + `localTail`) once
 the tidal thread keeps `shoreOutfalls`. 15 runs at about 8 minutes plus three builds: about 3 hours of GPU.
-Order before this runs: research and terms (gridzip-lab Protocol 38, done), sandbox (K1-K12, done), then this probe.
+Order before this runs: research and terms (gridzip-lab Protocol 42, done), sandbox (K1-K12, done), then this probe.
