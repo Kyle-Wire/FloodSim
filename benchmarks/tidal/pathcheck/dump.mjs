@@ -12,12 +12,19 @@ const root = fileURLToPath(new URL('../../..', import.meta.url));
 const port = await freePort();
 const server = spawn(process.execPath, [join(root, 'server', 'server.mjs')], { cwd: root, env: { ...process.env, PORT: String(port) }, stdio: ['ignore', 'pipe', 'pipe'] });
 await waitForOutput(server, b => b.includes('FloodSim at'), 15e3, 'server/server.mjs');
+// the browser and the server are always closed, also when a step throws (an orphan headless browser named
+// floodsim-batch-* holds wait_for_gpu.sh's queue: 10 Dec 2026, a socket error left one for 80 min)
+let page = null;
+const quit = (code) => { Promise.resolve(page?.close()).catch(() => {}).finally(() => { killTree(server); process.exit(code); }); };
+process.on('uncaughtException', (e) => { console.error(e); quit(1); });
+process.on('unhandledRejection', (e) => { console.error(e); quit(1); });
 for (const folder of process.argv.slice(2)) {
-  const page = await openBrowser({ onConsole: (l, t) => { if (t === 'error' || t === 'exception') console.log('  page:', l.slice(0, 200)); } });
+  try {
+  page = await openBrowser({ onConsole: (l, t) => { if (t === 'error' || t === 'exception') console.log('  page:', l.slice(0, 200)); } });
   await page.navigate(`http://localhost:${port}/app/map.html?project=${encodeURIComponent(folder)}`);
   const t0 = Date.now(); let ok = false;
   while (Date.now() - t0 < 20 * 60e3) { await sleep(3000); ok = await page.evaluate('!!(window.__floodsim?.model?.f?.z && window.__batchDone)').catch(() => false); if (ok) break; }
-  if (!ok) { console.log(`${folder}: model not built in 20 min`); await page.close(); continue; }
+  if (!ok) { console.log(`${folder}: model not built in 20 min`); continue; }
   // big layers go over the DevTools socket in 2 MB base64 slices (one 10 MB answer closes the socket)
   const pull = async (expr) => {
     const n = await page.evaluate(`(() => { const a = ${expr}; if (!a) return 0; const u = a instanceof Uint8Array ? a : new Uint8Array(a.buffer, a.byteOffset, a.byteLength); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); window.__pc = btoa(s); return window.__pc.length; })()`);
@@ -33,6 +40,7 @@ for (const folder of process.argv.slice(2)) {
   if (nl) writeFileSync(join(out, 'nlcd.u8'), nl);
   writeFileSync(join(out, 'meta.json'), JSON.stringify(meta, null, 1));
   console.log(`${folder}: ${meta.grid.nx} x ${meta.grid.ny} at ${meta.grid.dx} m written to ${out} (${Math.round((Date.now() - t0) / 1000)} s)`);
-  await page.close();
+  } catch (e) { console.log(`${folder}: FAILED ${e.message}`); }
+  finally { await page?.close().catch(() => {}); page = null; }
 }
-killTree(server); process.exit(0);
+quit(0);
