@@ -50,6 +50,7 @@ Two-way exchange is on (water can come back up through the grates) as in the app
 | K9 rain, river-locked | B | yes | +0.50 m | 30 m³/s | yes | as K5: the river holds the gate shut | sag level inside the band ± 0.02 m |
 | K10 all three | B | yes | +0.50 m | 30 m³/s | no | sag settles at the river level at the outfall | sag level within 0.05 m of the model's river level at the outfall |
 | K11 river, no tide edge | B, east edge a free outflow, no tide | none | none | 30 m³/s | no | as K8 | sag level within 0.05 m of the model's river level at the outfall |
+| K12 shore outfall start-up (added 10 Dec, answer written before the run) | A | none | +1.50 m from t = 0, pipes start empty | none | no | as K3, and the empty pipe must not overshoot: the manhole head never rises above the level that drives it | sag level 1.50 ± 0.03 m at the end; manhole head at every 2 s exchange ≤ tide + 0.05 m; sag level at every sample ≤ 1.53 m |
 
 Checks on every case:
 - **Books**: the surface solver's own balance within 1e-6 (relative); SWMM's continuity error within 1 %.
@@ -73,3 +74,11 @@ fail (the outfall never sees the river). With `local`, all pass.
 
 `tailwater: 'local'` is kept as a candidate if it passes every case that `stage` passes and at least K8–K10; it then
 goes to the real-event fast loop (FASTLOOP.md) before any default changes.
+
+
+## K12 (10 Dec 2026)
+
+The tidal thread's `shoreOutfalls` switch puts drain outfalls on open tidal water, and its first real run showed a
+start-up shock: empty pipes take the full tide head at t = 0. They ramp the edge stage (`stageRamp`), which does nothing
+under `tailwater: 'local'`. K12 is K3 with the manhole head read at every exchange, so both outfall rules are checked
+for an overshoot. If 'local' fails it needs its own start-up treatment before the two switches run together.

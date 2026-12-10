@@ -70,6 +70,7 @@ export const CASES = {
   K9: { scene: 'B', rain: true, tide: () => 0.5, river: QRIVER, gated: true, hours: 3 },
   K10: { scene: 'B', rain: true, tide: () => 0.5, river: QRIVER, gated: false, hours: 3 },
   K11: { scene: 'B', rain: false, tide: null, river: QRIVER, gated: false, hours: 3 },
+  K12: { scene: 'A', rain: false, tide: () => 1.5, gated: false, hours: 3 }, // K3 with the start-up head watched
 };
 
 /** One case under one outfall rule → the measurements (no scoring). */
@@ -99,7 +100,7 @@ export async function runCase(id, tailwater, { every = 300, log = () => {} } = {
     series.push({ t: Math.round(sim.t), sag: s.h[sag], sagLevel: s.h[sag] > 0.01 ? S.z[sag] + s.h[sag] : null, outLevel: s.h[out] > 0.01 ? S.z[out] + s.h[out] : null, tide: K.tide ? K.tide(sim.t) : null, hoodV, outVol: cp.outVol[1], drawn: cp.totals.outfallDrawn ?? null });
     return s;
   };
-  let s = await sample();
+  let s = await sample(), peakHead = -Infinity, peakHeadT = 0; // highest manhole head at any exchange (K12)
   for (let T = every; T <= tEnd + 1e-6; T += every) {
     while (sim.t < T - 1e-4) {
       sim.rainRate = K.rain && sim.t < RAIN_S - 1e-6 ? rate : 0;
@@ -107,6 +108,7 @@ export async function runCase(id, tailwater, { every = 300, log = () => {} } = {
       if (sim.t >= hub.tNext - 1e-6) {
         if (K.tide) { const z = K.tide(sim.t); sim.setStage(z); cp.stage = z; }
         await hub.exchange();
+        const head = -0.30 + cp.state.depth[0]; if (head > peakHead) { peakHead = head; peakHeadT = sim.t; }
       }
     }
     s = await sample(); if (series.length % 12 === 1) log(`  ${id} ${tailwater} t ${(T / 3600).toFixed(1)} h`);
@@ -114,7 +116,7 @@ export async function runCase(id, tailwater, { every = 300, log = () => {} } = {
   let chMin = Infinity, chMax = -Infinity; // channel levels at the end (K1)
   for (let j = 0; j < CH; j++) for (let i = 0; i < NX; i++) { const c = k(i, j); if (s.h[c] > 0.01) { const L = S.z[c] + s.h[c]; chMin = Math.min(chMin, L); chMax = Math.max(chMax, L); } }
   const pipeDepth = cp.state.depth[0], rpt = swmm.finish(), cont = SWMM.continuity(rpt); swmm.dispose?.();
-  return { case: id, tailwater, hours: K.hours, wallSeconds: (Date.now() - t0) / 1000, series, channel: { min: chMin, max: chMax }, surfaceRel: s.mass.rel,
+  return { case: id, tailwater, hours: K.hours, wallSeconds: (Date.now() - t0) / 1000, series, peakHead, peakHeadT, channel: { min: chMin, max: chMax }, surfaceRel: s.mass.rel,
     swmm: cont, totals: { ...cp.totals }, outVol: cp.outVol[1], riverIn: inflow?.totals.volume ?? 0, pipeDepthEnd: pipeDepth, rainV: K.rain ? RAIN_MM / 1000 * S.hood.length * A : 0 };
 }
 
@@ -130,6 +132,7 @@ export function score(r, peers = {}) {
     case 'K1': add('channel flat at the tide (± 5 mm)', Math.abs(r.channel.min - 0.5) <= 0.005 && Math.abs(r.channel.max - 0.5) <= 0.005, `${r.channel.min.toFixed(4)}…${r.channel.max.toFixed(4)}`, '0.500'); add('sag dry', dry(end), f(end.sagLevel), 'dry'); break;
     case 'K2': add('sag dry', dry(end), f(end.sagLevel), 'dry'); add('≥ 95 % of the rain left through the outfall', r.outVol >= 0.95 * r.rainV, `${(100 * r.outVol / r.rainV).toFixed(1)} %`, '≥ 95 %'); break;
     case 'K3': add('sag level = tide (1.50 ± 0.03 m)', end.sagLevel != null && Math.abs(end.sagLevel - 1.5) <= 0.03, f(end.sagLevel), '1.500'); break;
+    case 'K12': add('sag level = tide (1.50 ± 0.03 m)', end.sagLevel != null && Math.abs(end.sagLevel - 1.5) <= 0.03, f(end.sagLevel), '1.500'); add('manhole head never above tide + 0.05 m', r.peakHead <= 1.55, `${r.peakHead.toFixed(3)} at ${Math.round(r.peakHeadT)} s`, '≤ 1.550'); add('sag never above 1.53 m', peak <= 1.53, peak.toFixed(3), '≤ 1.530'); break;
     case 'K4': add('sag dry (gate holds)', dry(end), f(end.sagLevel), 'dry'); break;
     case 'K5': add('sag level = bowl level for the rain', inBand(end.sagLevel), f(end.sagLevel), bandTxt); add('< 2 % of the rain through the outfall', r.outVol < 0.02 * r.rainV, `${(100 * r.outVol / r.rainV).toFixed(1)} %`, '< 2 %'); break;
     case 'K6': add('sag level = tide (1.50 ± 0.03 m)', end.sagLevel != null && Math.abs(end.sagLevel - 1.5) <= 0.03, f(end.sagLevel), '1.500'); add('peak ≥ 1.47 m', peak >= 1.47, peak.toFixed(3), '≥ 1.470'); break;
@@ -142,7 +145,7 @@ export function score(r, peers = {}) {
   // amendment A1: SWMM's percentage means nothing when almost no water went through the pipe (K1: −26 % of a few litres)
   const routed = 1000 * Math.max(r.swmm.externalInflow ?? 0, r.swmm.externalOutflow ?? 0);
   if (routed >= 10) add('SWMM continuity (≤ 1 %)', Math.abs(r.swmm.errorPct) <= 1, `${r.swmm.errorPct} %`, '≤ 1 %');
-  if (['K3', 'K6', 'K8', 'K10', 'K11'].includes(r.case)) {
+  if (['K3', 'K6', 'K8', 'K10', 'K11', 'K12'].includes(r.case)) {
     // amendment A2: net of the rain the neighborhood kept and of what the outfall gave back (the first form took SWMM's
     // outfall volume off the rain, and SWMM counts backflow in that volume)
     const pipeV = Math.min(1, r.pipeDepthEnd / 0.6) * 44 * Math.PI * 0.09 + 1.2 * 1.5, gained = end.hoodV + pipeV - r.rainV, drawn = (r.totals.outfallDrawn ?? 0) - (r.totals.outfallDrawn != null ? r.totals.outfallReturned : 0);
