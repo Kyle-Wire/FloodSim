@@ -150,10 +150,56 @@ Hand fill of the pocket by the orifice law (no outflow, so on the high side; the
 | 2 | 16.0 | 16.7 |
 | 4 | 16.6 | 17.2 |
 
-**No drain change can reach the observed depth.** Observed 21.65 in is a level of 1.573 m, 0.11 m over the Battery peak used as
+**With the Battery tide, no drain change can reach the observed depth** (with the bay level it can: see the next section). Observed 21.65 in is a level of 1.573 m, 0.11 m over the Battery peak used as
 the tide; on 1 Mar it is 1.172 m, 0.06 m over a 1.112 m peak that is also below J91's 1.21 m rim. So the most drains can give is
 17.3 in on 15 Nov, and nothing on 1 Mar. All 7 wet B1 point misses are low, which fits local water higher than at the
 Battery; sensor ground height (lidar) could also be part of it. Not settled here.
 
 At Hamilton the nearest inlets of 102nd St, 161st Ave, 1st St and Russell St drain to gated off-site outlets, so no tide can
 come up their own path. Only the two Davenport Ct sensors' inlet (144 m away) drains to a shore outfall.
+
+### The tide input: Jamaica Bay stands higher than the Battery (`baygauge.py`, `baygauge.json`)
+
+DEV dates only; no sensor reading beyond those already scored; nothing from 26 Sep 2026 on was fetched. NOAA levels are
+6-min NAVD88. The USGS gauges are 6-min, parameter 62620 (estuary elevation over NAVD88, ft): 01311850 Inwood, 01311875
+Rockaway Inlet, 01311145 Atlantic Beach, 01311143 Hog Island Channel (the last two are outside Jamaica Bay). No other
+active USGS tidal gauge with this parameter turned up in the search box (-74.05 to -73.60, 40.50 to 40.75).
+
+Peak, m NAVD88, with (difference from the Battery, m; lag, min):
+
+| DEV date (peak UTC at the Battery) | Battery | Sandy Hook | Inwood | Rockaway Inlet | Atlantic Beach |
+|---|---|---|---|---|---|
+| 15 Nov 2024 (12:36) | 1.463 | 1.485 (+0.02, -30) | 1.561 (+0.10, -24) | 1.585 (+0.12, -30) | 1.359 (-0.10, -36) |
+| 1 Mar 2025 (14:06) | 1.112 | 1.162 (+0.05, -36) | 1.292 (+0.18, -18) | 1.262 (+0.15, -30) | 1.018 (-0.09, -18) |
+| 19 Aug 2024 (20 Aug 00:54) | 1.280 | 1.375 (+0.10, -42) | 1.487 (+0.21, -24) | 1.457 (+0.18, -18) | 1.204 (-0.08, -18) |
+| 18 Apr 2026 (19 Apr 02:06) | 1.323 | 1.420 (+0.10, -30) | 1.542 (+0.22, -12) | 1.509 (+0.19, -42) | 1.237 (-0.09, -42) |
+| 24 Sep 2026 (25 Sep 12:06) | 1.166 | 1.270 (+0.10, -12) | 1.274 (+0.11, -18) | 1.317 (+0.15, -24) | 1.146 (-0.02, -24) |
+
+**The offset is steady.** Over the 30 days around each date (the 30 days before, for Sep 2026) the daily higher high water
+is above the Battery by 0.12 to 0.17 m at Inwood (daily sd 0.05 to 0.07) and 0.12 to 0.16 m at Rockaway Inlet (sd 0.02 to
+0.04). So it is the bay, not one day's wind, though single days run from +0.01 to +0.31 m at Inwood.
+
+**B1 with the nearest bay gauge (Inwood for both boxes, fixed before scoring) is not better overall.** City Island keeps its own
+gauge.
+
+| set, read | gauge | wet median miss, in | wet misses over 6 in | bias, in | wet/dry right |
+|---|---|---|---|---|---|
+| 13 probe, point | as run / Inwood | 2.34 / 2.17 | 1 / 1 | -1.46 / +1.76 | 12 / 11 |
+| 13 probe, 5 m | as run / Inwood | 2.74 / 6.82 | 1 / 5 | +2.52 / +7.38 | 11 / 8 |
+| 12 TSH3, point | Battery / Inwood | 2.37 / 2.80 | 1 / 1 | -1.53 / +1.96 | 11 / 10 |
+| 12 TSH3, 5 m | Battery / Inwood | 2.44 / 7.36 | 1 / 5 | +2.48 / +7.74 | 10 / 7 |
+
+On 15 Nov five of the six observed water levels (sensor ground + reading) are 1.465 to 1.573 m, between the Battery (1.463)
+and Inwood (1.561) or within 0.02 m of them; 1st St/104th St is 1.724 m, over every gauge, so its ground height or reading
+is suspect. On 1 Mar the bay level floods three Hamilton sensors in B1 that read dry. B1 lets water go anywhere below the
+level at once, so a true, higher tide makes it overshoot; the Battery's low tide was hiding part of that. The tide should
+be chosen on the gauges, not on B1's score.
+
+**Beach 84 St ceiling with the bay level** (this replaces "no drain change can reach the observed depth" above, which holds only
+for the Battery): 15 Nov 21.2 in (Battery 17.3, observed 21.65); 1 Mar 10.6 in (Battery 3.5, observed 5.87). On 1 Mar Inwood
+is 0.08 m over J91's 1.21 m rim for 1.5 h; the Battery never reaches it.
+
+**App.** `nearestTideGauge` (src/history.js) takes the nearest CO-OPS station within 60 km; `histLoad` (app/map.js) puts its
+`fetchWaterLevel` series on the edges. A USGS gauge needs a saved project input with the site number and a branch there that
+calls the existing `levelGauge` + `levelSeries` (src/waterlevels.js, already reads 62620 in NAVD88) and returns { t, v, name,
+station, datum }; compound design tides and the nowcast would stay on CO-OPS. Not built.
