@@ -59,7 +59,8 @@ const fc = (features) => ({ type: 'FeatureCollection', features });
   const far = synthNetwork(g, f, { roads, waterways: [] }, null, sim, { shoreWater: water, shoreDist: 5 });
   const tidal = (n) => n.nodes.filter(x => x.outfall && x.toStream);
   check('shore outfalls off: no outfall feels the tide, network unchanged', tidal(off).length === 0 && JSON.stringify(off.nodes) === JSON.stringify(off2.nodes) && JSON.stringify(off.pipes) === JSON.stringify(off2.pipes));
-  check('shore outfalls on: the street end by the water is a tide outfall', tidal(on).length >= 1 && tidal(on).every(x => x.p[0] > 150) && tidal(on).every(returnsHere), `${tidal(on).length} outfall(s) at x ${tidal(on).map(x => x.p[0].toFixed(0)).join()}`);
+  const end = on.nodes.find(x => !x.outfall && Math.abs(x.p[0] - 180) < 1.5);
+  check('shore outfalls on: the outfall sits on the water, the street end keeps its inlet', tidal(on).length === 1 && tidal(on).every(x => x.p[0] >= 190 && x.shoreOutfall) && tidal(on).every(returnsHere) && end?.inletFine.length === 1 && on.inlets.some(g => g.node === on.nodes.indexOf(end)), `${tidal(on).length} outfall(s) at x ${tidal(on).map(x => x.p[0].toFixed(0)).join()}`);
   check('shore distance is respected', tidal(far).length === 0);
 }
 

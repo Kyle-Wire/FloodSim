@@ -196,16 +196,18 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
   // feels the tide. Without it a coastal network drains only to the edges of the area and never sees the sea
   // (benchmarks/tidal, probe of 10 Dec 2026).
   const shoreR = o.shoreWater ? Math.ceil((o.shoreDist ?? 30) / dx) : 0;
-  const nearShore = (p) => {
-    if (!shoreR) return false;
-    const ci = Math.floor(p[0]), cj = Math.floor(p[1]);
-    for (let j = Math.max(0, cj - shoreR); j <= Math.min(H - 1, cj + shoreR); j++) for (let i = Math.max(0, ci - shoreR); i <= Math.min(W - 1, ci + shoreR); i++)
-      if (o.shoreWater[j * W + i] && Math.hypot(i - ci, j - cj) <= shoreR) return true;
-    return false;
+  const nearShore = (p) => { // the nearest open-water cell centre within shoreDist, or null
+    if (!shoreR) return null;
+    const ci = Math.floor(p[0]), cj = Math.floor(p[1]); let best = null, bd = Infinity;
+    for (let j = Math.max(0, cj - shoreR); j <= Math.min(H - 1, cj + shoreR); j++) for (let i = Math.max(0, ci - shoreR); i <= Math.min(W - 1, ci + shoreR); i++) {
+      if (!o.shoreWater[j * W + i]) continue;
+      const d = Math.hypot(i - ci, j - cj); if (d <= shoreR && d < bd) { bd = d; best = [i + 0.5, j + 0.5]; }
+    }
+    return best;
   };
   for (const n of nodes) {
     n.shore = nearShore(n.p);
-    n.stream = nearStream(n.p) || n.shore; n.realOutfall = realOut.some(q => Math.hypot(q[0] - n.p[0], q[1] - n.p[1]) * dx < 50);
+    n.stream = nearStream(n.p) || !!n.shore; n.realOutfall = realOut.some(q => Math.hypot(q[0] - n.p[0], q[1] - n.p[1]) * dx < 50);
     n.outfall = n.edge || n.stream || n.realOutfall;
   }
 
@@ -252,8 +254,9 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
   const outNodes = keep.map((i) => {
     const n = nodes[i], isOut = parent[i] < 0;
     return { name: (isOut ? 'O' : 'J') + i, p: n.p, ground: n.ground, invert: n.invert, depth: Math.max(0.5, n.ground - n.invert), outfall: isOut, toStream: isOut && n.stream,
-      realOutfall: isOut && n.realOutfall, inletFine: isOut ? [] : n.inletFine, grateOpen: isOut ? [] : n.grateOpen, grateCrest: isOut ? [] : n.grateCrest,
-      grateHyd: isOut ? [] : n.grateHyd, gutter: n.gutter, fineCell: n.fineCell, area: area[i], CA: CA[i] };
+      // a shore outfall (shoreWater) keeps its street-end inlet: addOutlets gives it a pipe to the water and the outfall sits there
+      ...(isOut && n.shore ? { shore: n.shore } : {}), realOutfall: isOut && n.realOutfall, inletFine: isOut && !n.shore ? [] : n.inletFine, grateOpen: isOut && !n.shore ? [] : n.grateOpen, grateCrest: isOut && !n.shore ? [] : n.grateCrest,
+      grateHyd: isOut && !n.shore ? [] : n.grateHyd, gutter: n.gutter, fineCell: n.fineCell, area: area[i], CA: CA[i] };
   });
   const outPipes = pipes.map((q, k) => ({ name: 'C' + k, from: remap.get(q.from), to: remap.get(q.to), L: Math.max(1, q.L), D: q.D, Q: q.Q, S: q.S,
     inOffset: q.invUp - nodes[q.from].invert, outOffset: q.invDown - nodes[q.to].invert, area: q.area }));
@@ -286,17 +289,21 @@ export function addOutlets(outNodes, outPipes, o, dx) {
   for (const [k, cnt] of [...nIn]) {
     const node = outNodes[k]; if (!node.outfall) continue;
     const boundary = !node.toStream && !node.realOutfall;
-    if (!boundary && cnt < 2) continue;
+    const shore = node.shore ?? null; // shoreWater: the outfall sits on the open-water cell, so it discharges into (and backs up from) the sea
+    if (!boundary && cnt < 2 && !shore) continue;
     const ins = outPipes.filter(q => q.to === k), Q = ins.reduce((s, q) => s + q.Q, 0);
-    const L = boundary ? o.continuation : 10;
+    const L = boundary ? o.continuation : shore ? Math.max(10, Math.hypot(shore[0] - node.p[0], shore[1] - node.p[1]) * dx) : 10;
     const S = boundary ? Math.max(o.minSlope, ins.reduce((s, q) => s + q.S, 0) / ins.length) : o.minSlope;
     let D = Math.pow(Q * o.n / (0.3117 * Math.sqrt(S)), 3 / 8);
     D = Math.max(Math.max(...ins.map(q => q.D)), boundary ? 0 : SIZES.find(s => s >= D) ?? SIZES[SIZES.length - 1]);
     let ux = 0, uy = 0; for (const q of ins) { const a = outNodes[q.from].p; ux += node.p[0] - a[0]; uy += node.p[1] - a[1]; }
     const ul = Math.hypot(ux, uy) || 1, reach = boundary ? L / dx : 0;
-    const out = { ...node, name: node.name + 'X', p: [node.p[0] + ux / ul * reach, node.p[1] + uy / ul * reach], invert: node.invert - S * L,
-      depth: Math.max(0.5, node.ground - node.invert + S * L), outfallType: boundary ? 'NORMAL' : 'FREE', offsite: boundary };
-    Object.assign(node, { name: 'J' + node.name.slice(1), outfall: false, toStream: false, realOutfall: false, inletFine: [] });
+    const out = { ...node, name: node.name + 'X', p: shore ?? [node.p[0] + ux / ul * reach, node.p[1] + uy / ul * reach], invert: node.invert - S * L,
+      depth: Math.max(0.5, node.ground - node.invert + S * L), outfallType: boundary ? 'NORMAL' : 'FREE', offsite: boundary,
+      ...(shore ? { inletFine: [], grateOpen: [], grateCrest: [], grateHyd: [] } : {}) };
+    delete out.shore; if (shore) out.shoreOutfall = true;
+    Object.assign(node, { name: 'J' + node.name.slice(1), outfall: false, toStream: false, realOutfall: false, ...(shore ? {} : { inletFine: [] }) });
+    delete node.shore;
     outNodes.push(out);
     outPipes.push({ name: 'C' + outPipes.length, from: k, to: outNodes.length - 1, L, D, Q, S, inOffset: 0, outOffset: 0, offsite: boundary,
       area: ins.reduce((s, q) => s + q.area, 0) });
