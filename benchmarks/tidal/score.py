@@ -38,16 +38,22 @@ for b in BJ['boxes']:
         for d in sorted(glob.glob(os.path.join(pj, 'runs', '*')), reverse=True):
             f = os.path.join(d, 'summary.json')
             if os.path.basename(d).startswith('_') or not os.path.exists(f): continue
-            j = json.load(open(f))
+            j = json.load(open(f, encoding='utf-8'))
             if j.get('finished'): sm = j; rd = os.path.basename(d); break
         if not sm: notes.append(f"{os.path.basename(pj)}: no finished run"); continue
         wl = (sm.get('storm') or {}).get('waterLevel')
         if not wl: notes.append(f"{os.path.basename(pj)}: run has NO water level on its edges (tide not applied): not scored"); continue
         k = max(range(len(wl['m'])), key=lambda i: wl['m'][i]); hw = wl['m'][k]; thw = dt.datetime.fromisoformat(wl['tUTC'][k].replace('Z', '')).replace(tzinfo=None)
         if (thw - dt.timedelta(hours=5)).date() in held: notes.append(f"{os.path.basename(pj)}: its high water falls on a held-out day, not scored"); continue
-        rain = (sm.get('storm') or {}).get('total'); edge = (sm.get('storm') or {}).get('label', '')
+        rain = (sm.get('storm') or {}).get('totalMM', (sm.get('storm') or {}).get('total')); edge = (sm.get('storm') or {}).get('label', '')
         if rain is not None and rain > 2.5: notes.append(f"{os.path.basename(pj)}: {rain:.1f} mm of rain in the replay: not a sunny-day tide, not scored"); continue
         pts = ((sm.get('validation') or {}).get('hwm') or {}).get('points') or []
+        # summary.json's points carry no ground or model depth (the app writes those only to the run's calibration.csv): join them by name
+        cal = os.path.join(pj, 'runs', rd, 'calibration.csv')
+        if os.path.exists(cal):
+            CAL = {c['name']: c for c in csv.DictReader(open(cal, encoding='utf-8'))}
+            pts = [{**p, 'ground': p.get('ground') if p.get('ground') is not None else (float(CAL[p['name']]['ground_m']) if CAL.get(p['name'], {}).get('ground_m') else None),
+                    'modelDepth': p.get('modelDepth') if p.get('modelDepth') is not None else (float(CAL[p['name']]['model_depth_m']) if CAL.get(p['name'], {}).get('model_depth_m') else None)} for p in pts]
         for p in pts:
             sid = p['name']; r = S.get(sid)
             if not r: continue
