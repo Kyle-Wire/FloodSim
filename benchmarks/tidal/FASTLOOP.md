@@ -210,3 +210,26 @@ O49X through six pipes, 160 m away; dry on 1 Mar); (2) Hamilton fills too slowly
 Rule for the next real run (TSH4), unchanged from A3.1, with one clarification made before any run: SWMM
 continuity is also reported as m3 (in - out - flooding - change in stored), because a per cent of a near-zero
 throughflow is not a stable number; the 1 % line stays the rule.
+
+## Amendment A4 (10 Dec 2026, 23:55Z, before any run): the tide input, a local bay gauge (variant TI)
+
+CPU finding (pathcheck/baygauge.json, DEV dates only): every run so far put The Battery's level on the edges of the
+Jamaica Bay boxes. USGS gauges inside the bay (Inwood 01311850, Rockaway Inlet 01311875; water-surface elevation in
+NAVD88, 6 min) peak 0.10 to 0.22 m higher on all five DEV dates, and over 30 days the daily high stands 0.12 to
+0.17 m higher (sd about 0.05 m): steady, not one day's wind. With the Battery the most Beach 84 St can reach on
+15 Nov 2024 is 17.3 in (observed 21.7); with Inwood 21.2 in. On 1 Mar 2025 the Battery peak (1.112 m) is below the
+street drain's rim (1.21 m), Inwood (1.292 m) is above it.
+New input `tideSite` (a USGS site number; empty = the nearest NOAA station, identical to before; unit-tested in
+run-validate-tests). Gauge fixed before any score: Inwood 01311850 for hamilton and beach84 (nearest bay gauge to
+both). City Island keeps Kings Point.
+
+**TI** = base model, drains as in TO, `SET=tideSite=01311850`, the same 4 runs as TSH3 (hamilton, beach84 ×
+2024-11-15, 2025-03-01; 12 scored site-tides, 7 wet, 5 m read; TO on the same 12: wet median 5.87 in, 3 wet misses
+over 6 in, wet/dry 11 of 12).
+- KEPT (the bay gauge becomes the edge level for these boxes) if the wet median |miss| falls at least 1 in against TO
+  AND wet/dry right does not fall by more than one reading. Known risk, stated now: at the bay's level the bathtub
+  already wets three Hamilton sensors that stayed dry on 1 Mar; if the model does too, that counts against it here.
+- B1 is shown with both gauges. The model still has to beat the better B1 before any TEST look.
+- If TI is kept, the drain switch is retested on top of it (TSH4 = TI + shoreOutfalls with the A3.2 fixes, same 4
+  runs, A3.1 rule against TI). If TI is not kept, no drain run: back to the CPU.
+- 1st St/104th St on 15 Nov implies street water at 1.72 m, above every gauge: scored as it is, flagged, not dropped.

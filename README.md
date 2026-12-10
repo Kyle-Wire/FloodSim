@@ -1296,6 +1296,12 @@ extreme water levels load with the model:
   - the 100-yr rain with its conditional median water;
   - the 100-yr high water with its conditional median rain.
 
+**Tide gauge for replays (Storm → Historic; `tideSite`, empty by default).** A dated replay puts the nearest NOAA
+station's observed level on the open-water edges. A bay can stand higher than that station: at high water Jamaica Bay
+is about 0.14 m above The Battery, steadily (`benchmarks/tidal/pathcheck/baygauge.json`). Naming a USGS tidal gauge in
+the same water (it must report water-surface elevation in NAVD88; `siteWaterLevel` in `src/waterlevels.js`) uses its
+record instead. Design tides and the nowcast stay on the NOAA station. Empty is identical to before.
+
 **Shore outfalls (experimental, off by default; Drainage → *Shore outfalls feel the tide*).** A synthetic network has
 outfalls only at mapped streams and at the edge of the area, so in a shoreline block no pipe feels the tide and the
 pipes carry tide water out of the model. With the switch on (`synthNetwork` option `shoreWater`): a street node within

@@ -56,7 +56,7 @@ import { markBands, mapBands } from '../src/uncertainty.js';
 import { gaugeScore, hydrographScore, matchEvent } from '../src/validate.js';
 import { findGauges, gaugeFlows, annualPeaks, lp3, designHydrograph, recordedHydrograph, riverEntries, entryCells, entryEdge, InflowLinks, CFS, basinAreaKm2, areaRatioScale } from '../src/inflow.js';
 import { STANDARDS, HazardTracker, WET, VCUT } from '../src/hazard.js';
-import { findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, steadyGaugeCells, sectionGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, levelGauge } from '../src/waterlevels.js';
+import { siteWaterLevel, findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, steadyGaugeCells, sectionGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, levelGauge } from '../src/waterlevels.js';
 import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection, edgeBC, MAP_SIDE } from '../src/outlet.js';
 import * as FEMA from '../src/fema.js';
 import * as WIN from '../src/window.js';
@@ -1089,9 +1089,11 @@ $('histLoad').onclick = async () => {
     }
     let st = src.startsWith('radar') ? await radarStorm(e, hourly, { gauge: src === 'radar', fit: src === 'radarFit' }) : H.seriesStorm(series, { blockMin, name: e.name ?? `Storm of ${e.peakDate}` });
     if (!st) st = { blockMin: 60, depth: [0], intensity: [0], total: 0, peakIntensity: 0, durationMin: 60, pattern: 'historic', name: e.name, source: series.source, t0: Date.parse(e.peakDate + 'T00:00Z') };
-    if ($('tCoast').checked && hist.gauge) {
-      const wl = await H.fetchWaterLevel(hist.gauge.id, Date.parse(d0 + 'T00:00Z'), Date.parse(d1 + 'T23:59Z'), fetcher);
-      wl.name = hist.gauge.name;
+    const tideSite = ($('tideSite')?.value ?? '').trim(); // a USGS tidal gauge named for this water body, instead of the nearest NOAA station
+    if ($('tCoast').checked && (hist.gauge || tideSite)) {
+      const wl = tideSite ? await siteWaterLevel(tideSite, Date.parse(d0 + 'T00:00Z'), Date.parse(d1 + 'T23:59Z'), fetcher)
+        : await H.fetchWaterLevel(hist.gauge.id, Date.parse(d0 + 'T00:00Z'), Date.parse(d1 + 'T23:59Z'), fetcher);
+      wl.name = tideSite ? `USGS ${tideSite}` : hist.gauge.name;
       st = padForSurge(st, wl); st.wl = wl;
     }
     st.rp = stormRP(st);
@@ -3644,7 +3646,7 @@ async function rasFiles() {
     const { mask } = edgeEntries(c, entries, new Set()), cells = stageEdgeCells(c, F, mask, st) ?? [];
     cells.forEach(k => taken.add(k));
     RAS.edgeRuns(cells, c.nx, c.ny).forEach((r, i, all) => bcs.push({ name: `Tide ${st.wl.name ?? st.wl.station ?? ''}${all.length > 1 ? ' ' + (i + 1) : ''}`.trim(), kind: 'stage', line: lineXY(r),
-      series: sample(t => stageAt(st, t), 360), note: `observed water level${st.wl.station ? ` (NOAA CO-OPS ${st.wl.station})` : ''}, m NAVD88` }));
+      series: sample(t => stageAt(st, t), 360), note: `observed water level${st.wl.station ? ` (${/^USGS/.test(st.wl.station) ? '' : 'NOAA CO-OPS '}${st.wl.station})` : ''}, m NAVD88` }));
   } else if (run?.outlet) { // a river outlet: the run's edge level (the downstream gauge carried up the reach)
     const o = run.outlet; o.cells.forEach(k => taken.add(k));
     RAS.edgeRuns(o.cells, c.nx, c.ny).forEach((r, i, all) => bcs.push({ name: `Outlet ${o.g.site}${all.length > 1 ? ' ' + (i + 1) : ''}`, kind: 'stage', line: lineXY(r),

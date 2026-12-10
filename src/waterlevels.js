@@ -110,6 +110,22 @@ export async function levelSeries(g, fetcher, t0, t1) {
 }
 
 /**
+ * A USGS tidal gauge's water level over [startMs, endMs] as the water-level record a replay puts on its open-water
+ * edges, in the shape history.js fetchWaterLevel returns. Only a NAVD88 elevation series is taken (no gage heights).
+ * For water bodies whose tide differs from the nearest NOAA station (Jamaica Bay stands ~0.14 m above The Battery at
+ * high water: benchmarks/tidal/pathcheck/baygauge.json). → { t, v, station, datum, source }
+ */
+export async function siteWaterLevel(site, startMs, endMs, fetcher) {
+  if (!/^\d{8,15}$/.test(String(site))) throw new Error(`"${site}" is not a USGS site number`);
+  const lv = await levelSeries({ site: String(site) }, fetcher, startMs, endMs);
+  if (!lv.series?.length) throw new Error(`USGS ${site}: ${lv.why}`);
+  if (!/elevation, NAVD88/.test(lv.how)) throw new Error(`USGS ${site} reports no NAVD88 water-surface elevation (${lv.how})`);
+  const pts = lv.series.filter(([t]) => t >= startMs && t <= endMs).sort((p, q) => p[0] - q[0]);
+  if (pts.length < 2) throw new Error(`USGS ${site}: no water-level data for this window`);
+  return { t: pts.map(p => p[0]), v: pts.map(p => p[1]), station: `USGS ${site}`, datum: 'NAVD88', source: 'USGS NWIS instantaneous values' };
+}
+
+/**
  * The lidar water surface near a gauge: a 1 m 3DEP patch r metres around it, the 5th-percentile height (the river is
  * the lowest ground near its gauge; gauges sit on banks and bridges).
  */
