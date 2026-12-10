@@ -69,3 +69,24 @@ the first W usable years served, **late** = the last W usable years ending 2025.
   Scored as a hindcast, **S1c**: anchor on 2016-2020, let the Intermediate curve carry it to 2023, compare with the
   2021-2025 measurement (not used by the anchor). **Keep rule: S1c passes S1's own rule (median ≤ 0.03 m, worst
   ≤ 0.08 m) and its median |miss| is lower than S1's.** Compressor (gridzip-lab Protocol 36) named nothing on S2/S3.
+- **A3 (10 Dec 2026, ~17:00 UTC, written and pushed before any of it was computed; Kyle: "go for it").** Tune the
+  candidate, then the one TEST look. Seen so far: the DEV scores above only (S1c at a five-year window, one origin).
+  - **Rolling hindcast H (DEV only, the tuning score).** Per gauge and origin year E = 2005 … 2020: anchor =
+    `measuredRise(years = N, end = E)`; prediction for the five years after it = anchor + c · (Intermediate(E + 3) −
+    Intermediate(anchor year)); truth = mean MSL of E+1 … E+5 (≥ 4 years) above the datum. Score = the median over gauges
+    of each gauge's median |miss| (every gauge weighs the same). Origins overlap, so the 160 misses are not independent;
+    the compressor's null test shuffles whole gauges.
+  - **Knobs, by Bayesian optimization (gridzip-lab `physlib.bo_loop`, 12 runs, the current setting N = 5, c = 1 given as
+    the first run):** N, the averaging window, 1 … 15 years (rounded); c, how much of the scenario's rise is carried
+    from the anchor to the target, 0 … 2 (c = 1 is the code as it stands, c = 0 is "the sea stays where it was").
+  - **Adopt rules (one line each):** the window changes from 5 only if H falls by ≥ 0.003 m against (5, 1) and N is not
+    on a bound; c ≠ 1 becomes a switch only if it lowers H by a further ≥ 0.005 m. Otherwise the pin is N = 5, c = 1.
+  - **Compressor at the best setting** (gridzip-lab Protocol 37): the misses against sea-level forecast terms (nodal
+    cycle, the anchor years standing high or low, the gauge's own trend against the scenario's, recent acceleration,
+    lead), gauges as folds and null blocks. A named term that transfers = a new off-by-default switch for the next round.
+  - **TEST, one look, after the pin is committed** (`node score.mjs test`, the 12 gauges, never fetched before). The
+    numbers quoted from here on are these. Rules: **S2** |Δrange| ≤ 0.03 m at ≥ 80 % of scored gauges; **S3** within the
+    factor-1.5 / 2-day rule and better than no rise, each at ≥ 80 % of scored gauges; **S1** (expected to fail as on
+    DEV) median ≤ 0.03 m and worst ≤ 0.08 m; **S1c at the pinned window** passes S1's rule and has a lower median than S1.
+    **Pin decision: `slrMeasured` is recommended to CHI for reports only if S1c passes on TEST.** H at the pin on TEST is
+    reported beside it (raw Intermediate curve as the baseline), not a pass rule.
