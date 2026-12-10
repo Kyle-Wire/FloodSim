@@ -66,3 +66,9 @@ misses before any hand tuning.
   100 m off-site at a normal-depth outlet with nothing full downstream, which may be why the synthetic network drains
   better than real sewers. Tried only after A, S and P5 are read.
 - Kept drain variants are rerun by the compound thread with the tide on before they are called kept (`localTail`).
+
+**A2 (9 Dec 2026, evening; still no model run).** Kyle's rule for every fast loop: tune one or two knobs with Bayesian
+optimization (`benchmarks/cycles/bo/bo.py suggest`, FloodSim PR 56) rather than a grid, run the misses at the best
+setting through the compressor (gridzip-lab `physlib/pluvial_terms.py`), and make each term it names a new switch for
+the next round. Here the first knob is the drain capacity factor, after the A, S and P5 probe shows the bracket holds
+the measured depths. Tuning uses DEV site-storms only; the KEEP rule above is unchanged.
