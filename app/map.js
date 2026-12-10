@@ -681,7 +681,7 @@ $('buildBtn').onclick = async () => {
     $('a14Btn').textContent = atlas14 ? 'Atlas 14 design' : 'Site-record design';
     for (const id of ['a14dur', 'pattern', 'which']) $(id).closest('.field').hidden = !atlas14; // site-record storms: 24 h, recorded shape
     if (!atlas14) setStormSource('const'); // until the record has loaded
-    loadHistory().catch((e) => { $('histEvent').innerHTML = '<option value="">Unavailable</option>'; $('histNote').textContent = 'Historic record unavailable: ' + e.message; });
+    hist.loading = loadHistory().catch((e) => { $('histEvent').innerHTML = '<option value="">Unavailable</option>'; $('histNote').textContent = 'Historic record unavailable: ' + e.message; });
     updateStorm();
     await mapReady; await gpuReady;
     drawStatic();
@@ -837,8 +837,11 @@ function withCoast(st) {
 }
 /** Before a run: the station data and a prediction loaded; an error when a design tide is set but cannot be made. */
 async function coastReady() {
+  const mode = $('dtMode').value; if (stormSrc === 'hist' || stormSrc === 'radar' || mode === 'off') { if (cmpd.loading) await cmpd.loading; return; }
+  // the tide gauge is found by the record search a project starts when it opens (loadHistory, not awaited there): a
+  // batch job arriving seconds later saw no gauge yet and was refused with "no tide gauge within 60 km"
+  if (hist.loading) await hist.loading;
   if (cmpd.loading) await cmpd.loading;
-  const mode = $('dtMode').value; if (stormSrc === 'hist' || stormSrc === 'radar' || mode === 'off') return;
   if (!cmpd.info) throw new Error(`Design tide: ${cmpd.gauge ? `NOAA CO-OPS datums for ${cmpd.gauge.id} did not load (${cmpd.error ?? 'unknown error'})` : 'no tide gauge within 60 km'}. Set Design tide to None to run without one.`);
   if (!surgeM()) throw new Error('Design tide: NOAA has no extreme water levels for this station. Pick another surge.');
   if (mode === 'predicted') { await cmpdPred(); if (!cmpd.pred) throw new Error(`Design tide: no NOAA tide prediction for ${$('dtDate').value} (${cmpd.predError ?? 'no data'}).`); }
