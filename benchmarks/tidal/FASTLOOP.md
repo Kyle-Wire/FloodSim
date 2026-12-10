@@ -60,3 +60,57 @@ wet/dry agreement does not fall; ready for its TEST exam at median |miss| of 6 i
 | TG | T1 with `gwShare` on | shallow groundwater under barrier-island streets |
 
 Order: a 3-site probe of T0 and T1 on 19 Aug 2024 first (6 short runs), widen only on a signal.
+
+---
+
+## Amendment A1 (10 Dec 2026, 00:20Z; tidal thread; written before any model run)
+
+**What had been seen:** no model output. A data-only triage (T-0, `triage/`): every FloodNet flood at a tidal sensor
+outside the TEST and SEALED episodes (those days and one day either side were dropped before any per-sensor read)
+against NOAA CO-OPS 6-minute levels at Sandy Hook, The Battery and Kings Point, 2021 to 2026. The DEV dates' sensor
+peaks were read. Charts: project files `flood-tidal/01-which-sensors-are-tidal.png`, `02-beach-84-tide-vs-depth.png`.
+
+**Findings that change the test**
+1. *The first pass rule could be passed by a model that predicts nothing.* With 9 of 16 site-episodes dry, "always dry"
+   has a median miss of 0 in. The rule is replaced below.
+2. *FloodNet's "tidally influenced" flag over-includes.* Of 23 flagged sensors with 8 or more dry-weather floods, 14
+   flood when the harbor passes one fixed level (one threshold separates flood from no-flood high tides, CSI 0.48 to
+   0.78). The other 9 (the Staten Island Midland Beach group, Snake Rd 2 and 3, two more) flood in dry weather with no
+   relation to the gauge level: not a test of a tide edge. Two of the eight seed-31 sites were of that kind.
+3. *At the 14, street depth is close to still water.* With the onset level right, "depth = harbor level minus onset"
+   misses by a median of about 1 in at 10 of them (Theil-Sen slopes 0.7 to 1.06 in per in). So the test is mostly a
+   test of the onset level: lidar ground, the gauge-to-site transfer, and the path the water takes.
+4. *9 Jan 2024 is a storm, not a sunny day* (non-tidal residual 0.8 to 0.9 m on 10 Jan). It leaves the fast loop.
+5. *The design tide cannot run rain-free.* `dtMode predicted` rides on a design or constant storm and the constant
+   storm's floor is 5 mm/h for 5 min. T0 and T1 above are withdrawn. The dated replay (`stormSrc hist`, event `date`)
+   handles a dry day: zero rain, NOAA's observed level on the open-water edges, 12 h before to 6 h after the highest
+   water of the day before to the day after.
+6. *FloodNet publishes floods, not uptime.* A zero on a tide 0.15 m or more above a sensor's own fitted onset is
+   treated as an outage and left out (`score.py` prints each).
+
+**DEV set (replaces the seed-31 sites for the fast loop):** seven boxes holding the 14 tide-driven sensors
+(`boxes.json`), drawn to reach open tidal water. DEV dates: 15 Nov 2024, 25 Sep 2026, 19 Aug 2024, 18 Apr 2026 (the
+DEV episodes) and 1 Mar 2025, an ordinary spring tide picked by rule (first 2025 day with Sandy Hook high water 1.10 to
+1.18 m NAVD88, the highest of its three days, no non-tidal sensor wet) as the dry control. Events outside the 14
+episodes are DEV. TEST and SEALED episodes are untouched; their per-sensor depths are still unread.
+
+**Scored:** per site-tide, the model's depth at the sensor against the sensor's peak from 2 h before to 5 h after the
+high water the run simulated. Baselines on the same rows: B0 always dry; B1 lidar bathtub (gauge high water minus the
+model's ground at the sensor); B2 the sensor's own fitted still-water line (a ceiling, not a model; 3.8 in median on
+the four big DEV tides).
+
+**Pass rule (one line):** ready for its TEST exam when, over the scored site-tides, the median |miss| on wet readings is
+6 in or less, wet/dry is right at 80 % or more with the control date in, and it beats B0 and B1 on median |miss|; a
+variant is KEPT when it gains 1 in or more of median |miss| without wet/dry falling.
+
+**Variants**
+| Key | What | Why |
+|---|---|---|
+| TO | dated replay, drains as built (base) | what the app does today |
+| TO-S | TO with `drainSrc none` | whether the pipe path matters (outfalls back up; the near-house thread owns drain settings) |
+| TG | TO with `gwShare` on | shallow groundwater under barrier-island streets |
+| TA | TO with the edge level scaled for back-bay amplification (to build, off by default) | only if the onset errors lean one way by bay |
+
+**Order:** one smoke run (Hamilton Beach, 15 Nov 2024) to prove the tooling, then the 6-run probe: Hamilton Beach,
+Beach 84 St and City Island on 15 Nov 2024 and 1 Mar 2025. Widen only on a signal. `run.sh` queues behind
+`wait_for_gpu.sh`.
