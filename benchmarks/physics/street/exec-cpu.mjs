@@ -18,7 +18,7 @@ import { runCase } from './harness.mjs';
 export class CpuSim {
   constructor(o) {
     if (o.subgrid) throw new Error('the subgrid speed mode runs on the GPU only');
-    const s = this.s = new CPUSolver({ nx: o.nx, ny: o.ny, dx: o.dx, z: o.z, manning: o.manning, mask: o.mask, bc: o.bc, hdry: o.hdry, hfront: o.hfront, dtDry: o.dtDry, gi: o.gi });
+    const s = this.s = new CPUSolver({ nx: o.nx, ny: o.ny, dx: o.dx, z: o.z, manning: o.manning, mask: o.mask, bc: o.bc, hdry: o.hdry, hfront: o.hfront, dtDry: o.dtDry, gi: o.gi, stageCells: o.stageCells });
     this.nx = o.nx; this.ny = o.ny; this.dx = o.dx;
     for (let j = 0; j < o.ny; j++) for (let i = 0; i < o.nx; i++) { const k = j * o.nx + i, c = s.idx(i, j); if (o.infil) s.infil[c] = typeof o.infil === 'number' ? o.infil : o.infil[k]; }
     if (o.rainField) { s.rainField = new Float64Array(s.NX * s.NY).fill(1); for (let j = 0; j < o.ny; j++) for (let i = 0; i < o.nx; i++) s.rainField[s.idx(i, j)] = o.rainField[j * o.nx + i]; }
@@ -29,6 +29,7 @@ export class CpuSim {
   get t() { return this.s.t; } get steps() { return this.s.steps; }
   get rainRate() { return this.s.rainRate; } set rainRate(v) { this.s.rainRate = v; }
   setDepth(fn) { this.s.setDepth(fn); }
+  setStage(z) { this.s.setStage(z); }
   setInletRates(q) { for (let m = 0; m < this.inQ.length; m++) this.inQ[m] = q[m]; }
   async readInlets() {
     const vol = Float64Array.from(this.inV), h = Float32Array.from(this.inC, c => this.s.h[c]); this.inV.fill(0);
