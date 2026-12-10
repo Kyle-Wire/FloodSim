@@ -103,7 +103,7 @@ def stats(key):
     v = [r for r in rows if r['scored'] and r.get(key) is not None]
     if not v: return None
     miss = [abs(r[key] - r['obs_in']) for r in v]; wetmiss = [abs(r[key] - r['obs_in']) for r in v if r['obs_in'] >= 2]
-    return dict(n=len(v), median_abs_miss_in=round(st.median(miss), 2), median_abs_miss_wet_in=round(st.median(wetmiss), 2) if wetmiss else None, n_wet=len(wetmiss),
+    return dict(n=len(v), median_abs_miss_in=round(st.median(miss), 2), median_abs_miss_wet_in=round(st.median(wetmiss), 2) if wetmiss else None, n_wet=len(wetmiss), n_wet_missed_over_6in=sum(m > 6 for m in wetmiss),
                 bias_in=round(sum(r[key] - r['obs_in'] for r in v) / len(v), 2), wet_dry_right=round(sum((r[key] >= 2) == (r['obs_in'] >= 2) for r in v) / len(v), 3))
 for r in rows: r['b0_in'] = 0.0
 out = dict(scored=dt.datetime.now(dt.timezone.utc).isoformat(), tag=A.tag, read_rule='point = at the sensor point (A1); 5m = deepest open cell within 5 m (A2)', model=stats('model_in'), model_5m=stats('model5_in'), B0_always_dry=stats('b0_in'), B1_lidar_bathtub=stats('b1_in'), B1_lidar_bathtub_5m=stats('b1_5_in'), B2_sensor_fit=stats('b2_in'), notes=notes, rows=rows)
