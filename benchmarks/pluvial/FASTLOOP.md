@@ -72,3 +72,11 @@ optimization (`benchmarks/cycles/bo/bo.py suggest`, FloodSim PR 56) rather than 
 setting through the compressor (gridzip-lab `physlib/pluvial_terms.py`), and make each term it names a new switch for
 the next round. Here the first knob is the drain capacity factor, after the A, S and P5 probe shows the bracket holds
 the measured depths. Tuning uses DEV site-storms only; the KEEP rule above is unchanged.
+
+## A3 (10 Dec 2026, written before the runs): baseline at all 10 DEV sensors, both DEV storms
+
+Probe 1 scored 3 of 20 site-storms. Round 2 runs today's model only (drains "network") at the other 7 sensors on
+2025-10-30, then all 10 on 2026-08-20 (17 runs). No variant is judged here, so there is no keep/drop: the result is
+the baseline every later variant is scored against, read against the exam-ready line (median |miss| <= 6 in and
+wet/dry >= 75 %). Engine = probe 1's plus 171d41c (per-grate backflow books; exchange untouched), so the three
+probe-1 base runs stay comparable. Alongside, a CPU look at why Utica Ave reads about 10 in too deep.
