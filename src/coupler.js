@@ -132,7 +132,12 @@ export class Coupler {
     for (let i = 0; i < lat.length; i++) if (this.perNode[i] || this.roofArea?.[i] || this.extraNodes?.has(i)) swmm.setLatFlow(this.swIdx[i], lat[i]);
     if (this.stage != null) {
       const w = this.stageRamp > 0 ? Math.min(1, tNext / this.stageRamp) : 1;
-      for (const i of this.streamOutfalls) { const inv = net.nodes[i].invert; swmm.setOutfallStage(this.swIdx[i], Math.max(w < 1 && !net.nodes[i].gated ? inv + w * (this.stage - inv) : this.stage, inv)); } // a gated outfall is never ramped: a low stage would let water out past a shut gate (compound K5)
+      // a tide-gated off-site outlet (shoreOutfalls) is given the tide only while the node upstream of it holds water:
+      // SWMM books a held stage above a shut gate as water stored in the outlet pipe that never came in (about half the
+      // pipe per outlet; tidal sandbox T9). With a dry node upstream there is nothing to hold back, so no flow changes
+      const up = this.gateUp ??= new Map(this.streamOutfalls.filter(i => net.nodes[i].tideGate).map(i => [i, net.pipes.find(q => q.to === i)?.from ?? -1]));
+      for (const i of this.streamOutfalls) { const inv = net.nodes[i].invert, u = up.get(i) ?? -1, z = u >= 0 && this.exchanged && this.state.head[u] - net.nodes[u].invert < 0.01 ? inv : this.stage; swmm.setOutfallStage(this.swIdx[i], Math.max(w < 1 && !net.nodes[i].gated ? inv + w * (this.stage - inv) : z, inv)); } // a gated outfall is never ramped: a low stage would let water out past a shut gate (compound K5)
+      this.exchanged = true;
     }
     // advance SWMM step by step, integrating each node's overflow (flooding) volume exactly as SWMM books it
     const flood = new Float64Array(net.nodes.length), junc = this.junctions ??= net.nodes.map((n, i) => (n.outfall ? -1 : i)).filter(i => i >= 0);

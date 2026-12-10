@@ -2017,9 +2017,9 @@ function ensureSolver() {
     if (run.cso) csoBeforeRun(run);
     const routing = swmmRouting();
     if (run.twoWay && routing.surcharge === 'EXTRAN') { routing.surcharge = 'SLOT'; log('EXTRAN cannot be used with two-way exchange (manhole heads swing by metres): this run uses SLOT', 'warn'); }
-    run.inp = toINP(run.net, model.fine, { durationS: Math.ceil(tStop() / 60) * 60 + 3600, title: 'FloodSim synthetic network (data tier 2)', pressurise: run.twoWay, routing });
+    run.inp = toINP(run.net, model.fine, { durationS: Math.ceil(tStop() / 60) * 60 + 3600, title: 'FloodSim synthetic network (data tier 2)', pressurise: run.twoWay, routing, hotStage: $('shoreOutfalls')?.checked ? stageAt(run.storm, 0) : null }); // shore outfalls: pipes start at the starting tide (tidal sandbox S2)
     run.swmm.open(run.inp);
-    run.coupler = new Coupler(run.solver, run.net, run.swmm, c.z, { interval: 2, roofArea: run.roofStages ? run.roofStages[0].roofArea ?? run.roof?.roofArea : run.roofEarly?.roofArea ?? run.roof?.roofArea, twoWay: run.twoWay, returns: run.netReturns, nodeArea: routing.minSurfArea, stageRamp: $('shoreOutfalls')?.checked ? 900 : 0 });
+    run.coupler = new Coupler(run.solver, run.net, run.swmm, c.z, { interval: 2, roofArea: run.roofStages ? run.roofStages[0].roofArea ?? run.roof?.roofArea : run.roofEarly?.roofArea ?? run.roof?.roofArea, twoWay: run.twoWay, returns: run.netReturns, nodeArea: routing.minSurfArea, stageRamp: 0 }); // no ramp: with shore outfalls the pipes start full (hotStage), a ramp only moved the surge to its end
     $('netReadouts').hidden = false;
   }
   if (run.coupler && run.window?.mode === 'record') run.coupler.recordInlets = true;

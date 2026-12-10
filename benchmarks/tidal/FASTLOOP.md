@@ -184,3 +184,29 @@ Rule (A3, restated for these 10 scored site-tides, 7 wet, 5 m reading): KEPT if 
 1 in against TO on the same readings OR the count of wet readings missed by more than 6 in falls by at least 2 with
 the median no worse; AND every sensor dry on 1 Mar 2025 stays dry; AND no node over its rim in the first 15 min; AND
 SWMM continuity within 1 %. It must still beat B1 before any TEST look.
+
+## Amendment A3.2 (10 Dec 2026, 23:00Z): TSH3 result, its two faults explained, and no rerun yet
+
+**TSH3 result (results/20261210T2210Z-SH3.json): NOT KEPT.** 12 scored site-tides, 7 wet. Wet median |miss| at 5 m
+5.87 to 5.87 in (point 8.55 to 5.87); wet misses over 6 in 3 to 2 (Davenport Ct 6.03 to 5.95, a threshold crossing);
+dry control 5 of 5 dry; 12 and 10 Hamilton nodes over their rims in the first 15 min; SWMM continuity -4.1 to -12.9 %.
+B1 2.44 in. Real changes: Beach 84 St 0 to 14.4 in (21.7 measured), 102nd St 4.8 to 13.6 in (9.2 measured); Hamilton
+off-site outflow 140,731 to 3,314 m3.
+
+**The two guard failures, both reproduced in the sandbox and fixed on the CPU (sandbox CASES.md, T9 and S cases):**
+- Continuity: not real water. SWMM books a stage held above a shut flap gate as water stored in the outlet pipe.
+  The estimate from pipe sizes matches the gap to within 2 m3 at Beach 84 (pathcheck/sh3faults.json). Fix: a
+  tide-gated outlet is given the tide only while its upstream node holds water. T8 -7.06 to +1.92 % (still over the
+  1 % line on an 83 m3 flow: logged as a fail of that check).
+- Start-up surge: real. Pipes start empty under a standing tide (1.15 m at the start of 15 Nov), fill in a rush and
+  overshoot at the far ends by 0.37 to 0.96 m. A 720 m dead-end chain on SWMM alone gives 0.385 m; the 900 s ramp
+  only moves it. Fix: `toINP` `hotStage` (open tidal networks start filled to the starting tide), no ramp: 0.042 m.
+
+**No GPU rerun on these fixes alone.** Neither fault touched the peak depths (the surge is over 11 h before the peak
+and the phantom water never leaves the pipe), so a TSH4 would score the same depths and fail the same depth rule.
+The depth problem is the thing to work on, on the CPU first: (1) Beach 84 St has no outfall at its end (J91 reaches
+O49X through six pipes, 160 m away; dry on 1 Mar); (2) Hamilton fills too slowly (Davenport Ct 13 of 19 in, 1st St
+6.6 of 12.9 in) while the bathtub is close: water does not arrive in the 1 to 2 h the tide stands above the street.
+Rule for the next real run (TSH4), unchanged from A3.1, with one clarification made before any run: SWMM
+continuity is also reported as m3 (in - out - flooding - change in stored), because a per cent of a near-zero
+throughflow is not a stable number; the 1 % line stays the rule.
