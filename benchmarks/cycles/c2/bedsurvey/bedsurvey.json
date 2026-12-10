@@ -1,0 +1,272 @@
+{
+ "made": "2026-12-10T13:53:47.604022+00:00",
+ "K_maxOverMean": 1.446,
+ "rule": "GO only if Spearman(true deficit, G3 error) >= 0.6 AND median(true deficit - G13 carve) at NY, NH, WV, MN >= 0.3 m",
+ "spearman": {
+  "all": {
+   "rho": 0.84,
+   "n": 10
+  },
+  "maxDepthOnly": {
+   "rho": 0.83,
+   "n": 6
+  }
+ },
+ "median4": {
+  "trueDeficit": 1.14,
+  "deficitMinusCarve": 0.58
+ },
+ "verdict": "GO",
+ "sites": [
+  {
+   "site": "09143000",
+   "state": "CO",
+   "errorG3": -0.29,
+   "datumM": 2511.866,
+   "nRows": 95,
+   "nHydroswot": 1,
+   "nMaxDepth": 1,
+   "q25": 0.306,
+   "bedSurveyed": 2512.13,
+   "bedHow": "max depth (HYDRoSWOT)",
+   "bedN": 1,
+   "bedSpread": [
+    2512.13,
+    2512.13
+   ],
+   "lowFlowW": 6.2,
+   "lowFlowA": 1.41,
+   "lidarLow": 2510.9,
+   "trueDeficit": -1.23,
+   "carveDepth": 0.29,
+   "carveFrom": "G1",
+   "deficitMinusCarve": -1.52,
+   "oldDeficit": -1.61
+  },
+  {
+   "site": "06402430",
+   "state": "SD",
+   "errorG3": -0.336,
+   "datumM": 1252.527,
+   "nRows": 79,
+   "nHydroswot": 0,
+   "nMaxDepth": 0,
+   "q25": 0.045,
+   "bedSurveyed": 1254.82,
+   "bedHow": "est: stage \u2212 1.45 \u00d7 mean depth",
+   "bedN": 20,
+   "bedSpread": [
+    1254.57,
+    1254.9
+   ],
+   "lowFlowW": 1.5,
+   "lowFlowA": 0.11,
+   "lidarLow": 1253.56,
+   "trueDeficit": -1.26,
+   "carveDepth": 0.41,
+   "carveFrom": "G1",
+   "deficitMinusCarve": -1.67,
+   "oldDeficit": -1.22
+  },
+  {
+   "site": "0242354750",
+   "state": "AL",
+   "errorG3": -0.123,
+   "datumM": 130.653,
+   "nRows": 144,
+   "nHydroswot": 32,
+   "nMaxDepth": 0,
+   "q25": 0.323,
+   "bedSurveyed": 130.87,
+   "bedHow": "est: stage \u2212 1.45 \u00d7 mean depth",
+   "bedN": 36,
+   "bedSpread": [
+    130.79,
+    131.09
+   ],
+   "lowFlowW": 7.4,
+   "lowFlowA": 2.53,
+   "lidarLow": 131.33,
+   "trueDeficit": 0.46,
+   "carveDepth": 0.4,
+   "carveFrom": "G13",
+   "deficitMinusCarve": 0.06,
+   "oldDeficit": 0.03
+  },
+  {
+   "site": "05063398",
+   "state": "MN",
+   "errorG3": 0.477,
+   "datumM": 291.343,
+   "nRows": 95,
+   "nHydroswot": 18,
+   "nMaxDepth": 11,
+   "q25": 0.391,
+   "bedSurveyed": 292.03,
+   "bedHow": "max depth (HYDRoSWOT)",
+   "bedN": 11,
+   "bedSpread": [
+    291.64,
+    292.26
+   ],
+   "lowFlowW": 7.5,
+   "lowFlowA": 1.29,
+   "lidarLow": 293.21,
+   "trueDeficit": 1.18,
+   "carveDepth": 0.35,
+   "carveFrom": "G13",
+   "deficitMinusCarve": 0.83,
+   "oldDeficit": 0.54
+  },
+  {
+   "site": "03202750",
+   "state": "WV",
+   "errorG3": 0.605,
+   "datumM": 345.247,
+   "nRows": 100,
+   "nHydroswot": 3,
+   "nMaxDepth": 1,
+   "q25": 1.294,
+   "bedSurveyed": 344.98,
+   "bedHow": "max depth (HYDRoSWOT)",
+   "bedN": 1,
+   "bedSpread": [
+    344.98,
+    344.98
+   ],
+   "lowFlowW": 13.3,
+   "lowFlowA": 3.67,
+   "lidarLow": 345.67,
+   "trueDeficit": 0.69,
+   "carveDepth": 1.31,
+   "carveFrom": "G13",
+   "deficitMinusCarve": -0.62,
+   "oldDeficit": -0.03
+  },
+  {
+   "site": "01452000",
+   "state": "PA",
+   "errorG3": -0.042,
+   "datumM": 78.395,
+   "nRows": 145,
+   "nHydroswot": 3,
+   "nMaxDepth": 1,
+   "q25": 1.138,
+   "bedSurveyed": 78.45,
+   "bedHow": "max depth (HYDRoSWOT)",
+   "bedN": 1,
+   "bedSpread": [
+    78.45,
+    78.45
+   ],
+   "lowFlowW": 21.3,
+   "lowFlowA": 6.4,
+   "lidarLow": 78.65,
+   "trueDeficit": 0.2,
+   "carveDepth": 0.13,
+   "carveFrom": "G13",
+   "deficitMinusCarve": 0.07,
+   "oldDeficit": -0.12
+  },
+  {
+   "site": "04276842",
+   "state": "NY",
+   "errorG3": 1.121,
+   "datumM": 64.426,
+   "nRows": 72,
+   "nHydroswot": 32,
+   "nMaxDepth": 16,
+   "q25": 1.009,
+   "bedSurveyed": 64.56,
+   "bedHow": "max depth (HYDRoSWOT)",
+   "bedN": 4,
+   "bedSpread": [
+    64.35,
+    64.73
+   ],
+   "lowFlowW": 11.4,
+   "lowFlowA": 2.96,
+   "lidarLow": 67.22,
+   "trueDeficit": 2.66,
+   "carveDepth": 0.84,
+   "carveFrom": "G13",
+   "deficitMinusCarve": 1.82,
+   "oldDeficit": 1.72
+  },
+  {
+   "site": "010965852",
+   "state": "NH",
+   "errorG3": 0.738,
+   "datumM": 45.278,
+   "nRows": 154,
+   "nHydroswot": 30,
+   "nMaxDepth": 5,
+   "q25": 0.595,
+   "bedSurveyed": 46.51,
+   "bedHow": "max depth (HYDRoSWOT)",
+   "bedN": 5,
+   "bedSpread": [
+    46.16,
+    46.63
+   ],
+   "lowFlowW": 6.7,
+   "lowFlowA": 1.42,
+   "lidarLow": 47.6,
+   "trueDeficit": 1.09,
+   "carveDepth": 0.76,
+   "carveFrom": "G13",
+   "deficitMinusCarve": 0.33,
+   "oldDeficit": 0.67
+  },
+  {
+   "site": "03431060",
+   "state": "TN",
+   "errorG3": 0.538,
+   "datumM": 131.85,
+   "nRows": 129,
+   "nHydroswot": 2,
+   "nMaxDepth": 0,
+   "q25": 0.682,
+   "bedSurveyed": 132.27,
+   "bedHow": "est: stage \u2212 1.45 \u00d7 mean depth",
+   "bedN": 33,
+   "bedSpread": [
+    132.12,
+    132.49
+   ],
+   "lowFlowW": 11.9,
+   "lowFlowA": 2.51,
+   "lidarLow": 132.71,
+   "trueDeficit": 0.44,
+   "carveDepth": 0.48,
+   "carveFrom": "G13",
+   "deficitMinusCarve": -0.04,
+   "oldDeficit": 0.23
+  },
+  {
+   "site": "10265150",
+   "state": "CA",
+   "errorG3": -0.464,
+   "datumM": 2119.253,
+   "nRows": 75,
+   "nHydroswot": 1,
+   "nMaxDepth": 0,
+   "q25": 1.022,
+   "bedSurveyed": 2119.08,
+   "bedHow": "est: stage \u2212 1.45 \u00d7 mean depth",
+   "bedN": 20,
+   "bedSpread": [
+    2118.86,
+    2119.13
+   ],
+   "lowFlowW": 4.8,
+   "lowFlowA": 1.53,
+   "lidarLow": 2119.05,
+   "trueDeficit": -0.03,
+   "carveDepth": 0.42,
+   "carveFrom": "G13",
+   "deficitMinusCarve": -0.45,
+   "oldDeficit": -0.43
+  }
+ ]
+}

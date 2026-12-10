@@ -1,251 +1,41 @@
 {
- "made": "2026-12-09T16:56:29.106Z",
+ "made": "2026-12-10T13:52:56.775Z",
  "variant": "G1",
  "spearman": {
   "A_model/A_meas (at measured level)": {
-   "rho": -1,
-   "n": 4
+   "rho": null,
+   "n": 2
   },
   "A_model/A_meas (at model level)": {
-   "rho": -1,
-   "n": 4
+   "rho": null,
+   "n": 2
   },
   "W_model/W_meas": {
-   "rho": -0.8,
-   "n": 4
+   "rho": null,
+   "n": 2
   },
   "V_model/V_meas": {
-   "rho": 1,
-   "n": 4
+   "rho": null,
+   "n": 2
   },
   "bed deficit, model ground (m)": {
-   "rho": 0.8,
-   "n": 4
+   "rho": null,
+   "n": 2
   },
   "bed deficit, lidar (m)": {
-   "rho": 0.8,
-   "n": 4
+   "rho": null,
+   "n": 2
   },
   "gauge→outlet (m)": {
-   "rho": -0.4,
-   "n": 4
+   "rho": null,
+   "n": 2
   },
   "WSE/ground slope ratio": {
-   "rho": 0.6,
-   "n": 4
+   "rho": null,
+   "n": 2
   }
  },
  "sites": [
-  {
-   "site": "03202750",
-   "state": "WV",
-   "high": true,
-   "run": "2026-12-08_160455",
-   "errorG3": 0.605,
-   "scorerHighBias": 0.946,
-   "nHigh": 4,
-   "nHighWithChannel": 4,
-   "measuredHigh": [
-    {
-     "time": "2022-07-28T19:07:00+00:00",
-     "q": 68.24,
-     "obs": 347.356,
-     "model": 348.465,
-     "Wmeas": 31.7,
-     "Ameas": 48.2,
-     "Vmeas": 1.41,
-     "AmodelAtObs": 82.9,
-     "WmodelAtObs": 43.5,
-     "AmodelAtModel": 134.6,
-     "WmodelAtModel": 51
-    },
-    {
-     "time": "2018-04-16T18:11:45+00:00",
-     "q": 87.5,
-     "obs": 347.493,
-     "model": 348.853,
-     "Wmeas": 31.7,
-     "Ameas": 57.1,
-     "Vmeas": 1.53,
-     "AmodelAtObs": 88.9,
-     "WmodelAtObs": 43.5,
-     "AmodelAtModel": 155.6,
-     "WmodelAtModel": 58.5
-    },
-    {
-     "time": "2015-03-04T21:32:38+00:00",
-     "q": 181.79,
-     "obs": 349.017,
-     "model": 349.905,
-     "Wmeas": 34.1,
-     "Ameas": 103.1,
-     "Vmeas": 1.76,
-     "AmodelAtObs": 166.9,
-     "WmodelAtObs": 87.5,
-     "AmodelAtModel": 299.1,
-     "WmodelAtModel": 184.5
-    },
-    {
-     "time": "2021-03-01T21:50:53+00:00",
-     "q": 185.47,
-     "obs": 348.883,
-     "model": 349.933,
-     "Wmeas": 33.5,
-     "Ameas": 95.7,
-     "Vmeas": 1.93,
-     "AmodelAtObs": 157.4,
-     "WmodelAtObs": 58.5,
-     "AmodelAtModel": 304.3,
-     "WmodelAtModel": 185.5
-    }
-   ],
-   "section": {
-    "lengthM": 342,
-    "qTop": 185.47,
-    "zTopModel": 349.933,
-    "wetWidthTop": 166,
-    "areaTop": 257,
-    "meanVTop": 0.72,
-    "maxSpeedInSection": 1.03
-   },
-   "ratios": {
-    "AmodelBelowMeasuredLevel_over_Ameas": 1.63,
-    "AmodelBelowModelLevel_over_Ameas": 2.85,
-    "WmodelAtModelLevel_over_Wmeas": 3.63,
-    "VmodelAtModelLevel_over_Vmeas": 0.35
-   },
-   "datum": {
-    "alt_ft": 1132.7,
-    "alt_datum_cd": "NAVD88",
-    "alt_meth_cd": "X",
-    "alt_acy_ft": 0.12,
-    "scorerDatumM": 345.247,
-    "note": "scorer: gage height + alt_va × 0.3048, no datum conversion (all ten are NAVD88)"
-   },
-   "bed": {
-    "lowestMeasuredStage": 345.7,
-    "minGroundModelSection": 344.36,
-    "minLidarSection": 345.67,
-    "lidarNearGauge60m": 345.67,
-    "deficitModel": -1.34,
-    "deficitLidar": -0.03,
-    "lidarFlatRunM": 2,
-    "lidarFlatLevel": 349.62
-   },
-   "downstream": {
-    "gaugeToOutletM": 2082,
-    "outlet": "free outfall (normal depth on the edge ground slope, 0.05-5 %)",
-    "wseSlope200": 0.00199,
-    "groundSlope200": 0.00038,
-    "slopeRatio": 5.29,
-    "rt1Slope": 0.003114356204147801
-   }
-  },
-  {
-   "site": "04276842",
-   "state": "NY",
-   "high": true,
-   "run": "2026-12-08_152738",
-   "errorG3": 1.121,
-   "scorerHighBias": 1.171,
-   "nHigh": 4,
-   "nHighWithChannel": 4,
-   "measuredHigh": [
-    {
-     "time": "2014-04-09T13:41:39+00:00",
-     "q": 18.6,
-     "obs": 66.352,
-     "model": null,
-     "Wmeas": 15,
-     "Ameas": 15.9,
-     "Vmeas": 1.16,
-     "AmodelAtObs": 0,
-     "WmodelAtObs": 0,
-     "AmodelAtModel": 0,
-     "WmodelAtModel": 0
-    },
-    {
-     "time": "2010-03-24T22:13:00+00:00",
-     "q": 21.46,
-     "obs": 66.364,
-     "model": 67.413,
-     "Wmeas": 15.2,
-     "Ameas": 15.1,
-     "Vmeas": 1.41,
-     "AmodelAtObs": 0,
-     "WmodelAtObs": 0,
-     "AmodelAtModel": 13.9,
-     "WmodelAtModel": 26.5
-    },
-    {
-     "time": "2014-04-15T21:39:00+00:00",
-     "q": 30.86,
-     "obs": 66.495,
-     "model": 67.659,
-     "Wmeas": 10.8,
-     "Ameas": 19,
-     "Vmeas": 1.62,
-     "AmodelAtObs": 0.5,
-     "WmodelAtObs": 6,
-     "AmodelAtModel": 20.7,
-     "WmodelAtModel": 30
-    },
-    {
-     "time": "2010-03-23T19:13:30+00:00",
-     "q": 48.99,
-     "obs": 66.678,
-     "model": 68.046,
-     "Wmeas": 16.2,
-     "Ameas": 21,
-     "Vmeas": 2.33,
-     "AmodelAtObs": 2,
-     "WmodelAtObs": 9.5,
-     "AmodelAtModel": 33.6,
-     "WmodelAtModel": 38.5
-    }
-   ],
-   "section": {
-    "lengthM": 120,
-    "qTop": 48.99,
-    "zTopModel": 68.041,
-    "wetWidthTop": 44.5,
-    "areaTop": 45.3,
-    "meanVTop": 1.08,
-    "maxSpeedInSection": 1.84
-   },
-   "ratios": {
-    "AmodelBelowMeasuredLevel_over_Ameas": 0.06,
-    "AmodelBelowModelLevel_over_Ameas": 1.09,
-    "WmodelAtModelLevel_over_Wmeas": 2.38,
-    "VmodelAtModelLevel_over_Vmeas": 0.92
-   },
-   "datum": {
-    "alt_ft": 211.37,
-    "alt_datum_cd": "NAVD88",
-    "alt_meth_cd": "Z",
-    "alt_acy_ft": 0.01,
-    "scorerDatumM": 64.426,
-    "note": "scorer: gage height + alt_va × 0.3048, no datum conversion (all ten are NAVD88)"
-   },
-   "bed": {
-    "lowestMeasuredStage": 65.49,
-    "minGroundModelSection": 66.38,
-    "minLidarSection": 67.22,
-    "lidarNearGauge60m": 65.71,
-    "deficitModel": 0.89,
-    "deficitLidar": 1.72,
-    "lidarFlatRunM": 2,
-    "lidarFlatLevel": 69.42
-   },
-   "downstream": {
-    "gaugeToOutletM": 2026,
-    "outlet": "free outfall (normal depth on the edge ground slope, 0.05-5 %)",
-    "wseSlope200": 0.01642,
-    "groundSlope200": 0.01316,
-    "slopeRatio": 1.25,
-    "rt1Slope": 0.013468354670551302
-   }
-  },
   {
    "site": "09143000",
    "state": "CO",
