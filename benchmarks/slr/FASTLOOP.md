@@ -121,3 +121,20 @@ the first W usable years served, **late** = the last W usable years ending 2025.
   Isle 0.08 m on DEV; Honolulu 0.06 m on TEST), not at a typical gauge. The DEV-tuned 11-year window did not hold up
   (gridzip-lab Protocol 43): a 4 mm gain found by tuning on 10 gauges was noise. `SLR_ANCHOR_YEARS` is back to 5.
   TEST is now spent. SEALED: none drawn yet; a final exam would need new gauges.
+
+## Amendment A7 (10 Dec 2026, 2:45 PM ET): first tide-on-land runs, Louisiana tract box. Written before any run.
+
+What has been seen: still-water fills only (in-box 1 m, regional 10 m and 1 m lidar, NOAA's viewer). On 1 m lidar the lake
+reaches the box at 1.76 m NAVD88 and the site at 1.85 m. One-system check on `claude/project-thread-9b8l11` merged with this
+branch: unchanged (stage 3 of 12, local 10 of 12). No FloodSim run with a tide edge has been made at this place.
+
+Runs (project `POC-Tract-LA-0703-box`, one build, FloodSim 5a8a0d6, `coastFallback` on, `slrMeasured` on, `coastSpill` 1.76,
+no rain, Buildings scenario): L1 peak edge level 1.91 m (the gauge record, Isaac 2012); L2 100-year high water in 2050,
+Intermediate (2.69 m). Daily-tide levels are not run: they hold no edge cells, so they would show nothing.
+
+This is a known-answer check of the tide edge on real ground, not a test against a measured flood. Rule, per run:
+(a) `tide.edgeCells` > 0 and the edge peak within 0.02 m of the level asked; (b) peak water level at the site point is not
+above the edge peak + 0.05 m; (c) share of open cells wet at peak is not above the still-water share for that level + 5
+points (63 % at 1.91 m, 100 % at 2.69 m); (d) surface books close to 1e-6. Reported, not judged: how far below still water
+the run stays (a tide cycle may be too short to fill the block), time for water to reach the site, and what the 16 outlets do
+(they are free outlets below the tide, a known gap). Pass = (a) to (d) on both runs. Nothing is kept or pinned from this.
