@@ -155,3 +155,28 @@ groups), not as a test of a fix: storm 2026-08-20, all 10 DEV sensors, New York 
 answers, fixed now: does each sensor's miss keep its sign and rough size across the two storms (a site cause: terrain,
 drains, sensor position) or not (a storm cause: rain depth, timing)? Counted as "repeats" when the sign matches and
 both |miss| are 2 in or more.
+
+## A6 (10 Dec 2026, 7:10 PM ET, before any run): real catch basins, by position
+
+Research (CPU, `flood-pluvial/basins-real-vs-model.csv` in project files): New York's catch basin map (NYC Open Data
+2w2g-fk3i, read 10 Dec 2026) has a median 1.8 times the model's assumed grates within 100 m of the 10 DEV sensors
+(more at 9 of 10), and the nearest real basin is closer than the nearest assumed grate at 7 of 10 (Utica 1.9 m against
+8.5 m, 51st Ave 7.0 against 16.3, Gun Hill 19.2 against 38.8). The count does not rank the 30 Oct misses (rho -0.17).
+The builder lays one grate per manhole at street vertices; the engine already takes real inlets on its synthetic
+pipes (`src/utilities.js` `nycdep`), but only with `?utilities=all`, because the registry holds New York's terms as
+not yet read for commercial use. Test runs may use it; a report may not until that line is settled by Kyle.
+
+Sandbox (CPU, `benchmarks/physics/street/diagnostics/`, expectation written in each file first):
+- `two-grates.mjs`: a second grate on the same manhole lowers a grate-limited sag's peak 2.26 to 1.59 in, a
+  pipe-limited sag's 4.79 to 4.64 in, and takes 6 % more on a kerbed grade. Count alone is a small lever.
+- `grate-offset.mjs`: the same sag with its one grate moved up the street: peak 2.3 in at the low point, 5.0 in at
+  5 m, 10.9 in at 10 m, 20.4 in at 20 m (no drain: 22.0 in). Position is a large lever, and it only makes water deeper.
+
+So the test is of position, at the sensors where it is the issue. Step 1 (CPU, device): for each DEV sensor, the height
+of the lowest assumed grate and of the lowest real basin above the dip's low point (`grate_above_low_in`, model and
+real), and the compressor thread's `dip_alt_in`. Step 2 (GPU, only where step 1 shows the real basin at least 2 in
+lower than the assumed grate): variant CB = New York baseline (`downspout 100`) built with real basins, storm
+2025-10-30, at most 5 sensors plus Bell as the control that must not get more than 1 in shallower.
+Rule, fixed now: KEEP if the median |miss| over the step-2 sensors falls by 1 in or more against the RS column and
+Bell holds. A forecast from the compressor thread goes on record before the runs. Linden is expected NOT to move
+(its real basin is 20.7 m off, farther than the assumed grate): if it moves more than 1 in the reading above is wrong.
