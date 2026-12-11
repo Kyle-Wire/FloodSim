@@ -227,3 +227,10 @@ Pass rule, one line: CS's median miss at the sensor is at least 1 in below C's 4
 AND TS loses under 5 % of T's 303,567 m³ through the drains. Also read: is CS deeper than both single runs R and T (do rain
 and tide add), SWMM continuity, and the free off-site outlets left below the tide (`coupling.offsite`).
 `probe.sh` takes the variants in `VARIANTS`; `probe_score.py --tags R,T,C,CS,TS`.
+
+**Forecast for A7, written before the runs (11 Dec, from the tidal thread's 15 Nov 2024 Hamilton run with the switch):**
+CS does not move the sensor depths by 1 in, so the first half of the rule fails (no street node near Davenport Ct or
+1st St lies within 30 m of the water mask; the pipe paths end at gated off-site outlets); TS cuts the drain-away by
+over 95 % (theirs went from 140,731 to 3,314 m³). If that holds, the missing compounding at the sensors is not the
+drains, and the next lead is the tide's own path over the ground (edge level 0.1 to 0.2 m low at The Battery; the
+tidal thread's bay gauge). Scored with the point read and the tidal thread's A5 read side by side.
