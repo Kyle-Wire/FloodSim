@@ -219,11 +219,23 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
     }
     return best;
   };
-  for (const n of nodes) {
+  // A mapped (utility) outfall is not a node of its own: the street node within 50 m of it becomes the outfall, and that
+  // node can stand well inland of the water. So with shoreWater on, the mapped point itself is also tested: if open water
+  // lies within shoreDist of it, the node's outfall goes to that water like any shore outfall and feels the tide. Without
+  // this a real outfall drained freely with its pipe below bay level (Linden Pl, 11 Dec 2026: 2,535 m3 through one
+  // outfall). With shoreWater off, or no water near the mapped point, nothing changes.
+  const realShore = shoreR ? realOut.map(q => nearShore(q)) : [];
+  // one mapped outfall on the water is one outfall: only the street node nearest to it (within 50 m) discharges there.
+  // (Otherwise every node within 50 m would be an outfall, and the ones left free would drain the tide straight out.)
+  const shoreTaker = realShore.map((w, i) => { if (!w) return -1; let bi = -1, bd = 50; nodes.forEach((n, m) => { const d = Math.hypot(realOut[i][0] - n.p[0], realOut[i][1] - n.p[1]) * dx; if (d < bd) { bd = d; bi = m; } }); return bi; });
+  nodes.forEach((n, m) => {
     n.shore = nearShore(n.p);
-    n.stream = nearStream(n.p) || !!n.shore; n.realOutfall = realOut.some(q => Math.hypot(q[0] - n.p[0], q[1] - n.p[1]) * dx < 50);
+    let ri = -1, rd = 50; realOut.forEach((q, i) => { if (realShore[i] && shoreTaker[i] !== m) return; const d = Math.hypot(q[0] - n.p[0], q[1] - n.p[1]) * dx; if (d < rd) { rd = d; ri = i; } });
+    n.realOutfall = ri >= 0;
+    if (!n.shore && ri >= 0 && realShore[ri]) n.shore = realShore[ri];
+    n.stream = nearStream(n.p) || !!n.shore;
     n.outfall = n.edge || n.stream || n.realOutfall;
-  }
+  });
 
   // ---- 4. drainage tree (Dijkstra from all outfalls; uphill runs cost extra)
   const dist = new Float64Array(nodes.length).fill(Infinity), parent = new Int32Array(nodes.length).fill(-1), plen = new Float64Array(nodes.length);

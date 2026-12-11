@@ -37,6 +37,9 @@ const CASES = {
   D1: { edge: true, on: true, gate: false, tide: () => TIDE, hours: Number(process.env.D1H ?? 8) },
   T7: { edge: true, on: true, tide: () => TIDE, hours: 8 },
   T8: { edge: true, on: true, tide: () => 0.70, hours: 3, wet: 0.05 },
+  M0: { edge: false, on: false, mapped: true, shoreDist: 4, tide: () => TIDE, hours: 3 },
+  M1: { edge: false, on: true, mapped: true, shoreDist: 4, tide: () => TIDE, hours: 3 },
+  M2: { edge: false, on: true, shoreDist: 4, tide: () => TIDE, hours: 3 },
 };
 
 async function runCase(id, log = () => {}) {
@@ -50,7 +53,8 @@ async function runCase(id, log = () => {}) {
   const roads = K.edge ? [{ line: [ll(END[0], south(END[1])), X], kind: 'residential', width: 8 },
     { line: [ll(-3, south(24)), ll(12, south(24)), X, ll(48, south(24)), ll(63, south(24))], kind: 'residential', width: 8 }]
     : [{ line: [ll(END[0], south(END[1])), ll(END[0], south(24)), ll(END[0], 8)], kind: 'residential', width: 8 }];
-  const net = synthNetwork(g, f, { roads, waterways: [] }, null, simRef, { shoreWater: K.on ? S.water : null, shoreGate: K.gate !== false, spacing: 30 });
+  const net = synthNetwork(g, f, { roads, waterways: [] }, null, simRef, { shoreWater: K.on ? S.water : null, shoreGate: K.gate !== false, spacing: 30,
+    ...(K.shoreDist ? { shoreDist: K.shoreDist } : {}), ...(K.mapped ? { realOutfalls: [(([lon, lat]) => ({ lon, lat }))(ll(END[0], south(5)))] } : {}) });
   const sensor = k(END[0], south(END[1]));
   const stageCells = Array.from({ length: NX }, (_, i) => k(i, south(0)));
   const tide0 = K.tide(0);
@@ -100,6 +104,12 @@ function score(r) {
       add('T3 SWMM continuity within 1 %', Math.abs(r.swmm.errorPct) <= 1, `${r.swmm.errorPct} %`, '≤ 1 %');
       add('T6 one tide outfall, in the bay (ground < 0), street end keeps an inlet', r.network.tideOutfalls.length === 1 && r.network.tideOutfalls[0].ground < 0 && r.network.endInlet, JSON.stringify(r.network.tideOutfalls) + ` endInlet ${r.network.endInlet}`, 'ground < 0');
       break;
+    case 'M0': add('M0 mapped outfall, switch off: free outfall, bowl dry', r.maxDepth < 0.01 && r.network && r.network.tideOutfalls.length === 0, `${r.maxDepth.toFixed(4)} m, ${r.network?.tideOutfalls.length} tide outfalls`, '< 0.01, 0'); break;
+    case 'M1':
+      add('M1 bowl at the tide (1.46 ± 0.03 m) at 3 h through the mapped outfall', r.end.level != null && Math.abs(r.end.level - TIDE) <= 0.03, f(r.end.level), '1.460');
+      add('M1 one tide outfall, in the bay (ground < 0)', r.network.tideOutfalls.length === 1 && r.network.tideOutfalls[0].ground < 0, JSON.stringify(r.network.tideOutfalls), 'ground < 0');
+      add('M1 SWMM continuity within 1 %', contPct <= 1, `${contPct.toFixed(2)} %`, '≤ 1 %'); break;
+    case 'M2': add('M2 no mapped outfall, 4 m shore distance: no network, dry', !r.network && r.maxDepth < 0.01, `${r.maxDepth.toFixed(4)} m, network ${!!r.network}`, 'none, dry'); break;
     case 'T4': add('T4 dry when the tide is below the street', r.maxDepth < 0.01, `${r.maxDepth.toFixed(4)} m`, '< 0.01'); break;
     case 'T5': add('T5 bowl drains back after the tide falls (< 0.03 m at 7 h)', r.end.depth < 0.03, `${r.end.depth.toFixed(3)} m (peak ${r.maxDepth.toFixed(3)})`, '< 0.03'); break;
     case 'D1': add('D1 (no rule) off-site outlets left free: level at 8 h', true, `${f(r.end.level)} vs tide 1.460; ${r.offsiteOut.toFixed(0)} m³ left through the off-site outlets`, 'reported'); break;
