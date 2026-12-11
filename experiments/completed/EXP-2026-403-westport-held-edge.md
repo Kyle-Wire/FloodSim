@@ -73,8 +73,43 @@ and GPU parity EXP-2026-402.
   any pin. A fail is reported as a finding; the switch stays off.
 
 ## 11. Results
+11 Dec 2026, THE-COW, FloodSim-surge 2c5ad67 (= e13503f + launcher scripts only), Edge/Blackwell GPU. Log
+`Flood--surge-exp403.log`. S6 21:56-22:19 UTC (1414 s), stopped by its plumbing rule (A1); S7 22:29-22:51 UTC (1347 s),
+ALL_DONE rc=0. 0.77 GPU h of the 1.4 approved. Rain matches S4 in both (6.604 mm, IEM reanalysis).
+
+| Mark | observed | S4 (design river, 95 cells) | S6 (river off) | S7 (river off + stageHead) |
+|---|---|---|---|---|
+| 5966 (wet) | 3.109 | +0.151 | +0.161 | **+0.013** |
+| 5968 (wet) | 3.109 | +0.152 | +0.163 | **+0.012** |
+| 5967 (cannot be wet) | 3.139 | dry | dry, not scored | dry, not scored |
+
+Edge peak 3.118 m on 119 held cells in S6 and S7 (same gaps: 7, 206 m). Mass books close to -0.0031 % (S6) and
+-0.0028 % (S7). Speed on the box's outer ring 3.16 -> 2.62 m/s.
+- S7 forecast (wet marks within ±0.03 m of zero error): **HELD** (+0.013, +0.012).
+- H2b forecast (removing the design river moves marks < 0.05 m): **HELD** (+0.010, +0.011), but S4 -> S6 also changed
+  commit and held cells (95 -> 119), so this is a combined effect and a bound, not a clean river-only test.
+- Not met / not checked: the S6 plumbing forecasts (recorded flows named, single-digit peaks): `replayInflow:'recorded'`
+  silently fell back to no inflow; the "edge total head within 0.02 m" forecast was not measured.
+
+**Independent verifier (subagent, read code + raw extracts, not the owner's summary), 11 Dec:** PASS WITH CAVEATS.
+S6/S7 are like-for-like except stageHead; A1 did not move the goalposts; arithmetic and mass closure recomputed and met.
+Code: Bernoulli drop and the hs/3 (critical depth) cap correct; inward normals correct on every side; no artefact (held
+stage stays 3.118, marks sit 3-4 mm above it, water is not blocked). Caveats: (1) on a "free" side with inward flow the
+GPU's outer ghost takes velocity from the second interior cell while the CPU uses the edge cell (pre-existing; small in
+EXP-402); (2) here "zero error" means "marks equal the held level", since the marks are only 0.009 m below the sensor
+edge, so this confirms the mechanism, not transfer skill; (3) EXP-402's channel shows stagnation 0.16 m below the sea,
+so stageHead can read low at marks in fast inflow and at tidal river mouths with real currents (P6 limit);
+(4) one site, two correlated marks, DEV only, one storm, no Keyport check, rain-match result not in the bundle.
+
 ## 12. Decision
+Mechanism criterion met. `stageHead` stays OFF by default, kept as a candidate switch. Before any pin: the Keyport
+no-change check (< 0.03 m at both sites, written in P6) and a note or fix for the outer-ghost CPU/GPU difference.
+Separate fix: `replayInflow:'recorded'` must fall back to daily flows or stop the run when the 15-minute service fails.
+
 ## 13. Findings
+- The held-edge velocity head was the cause of Westport's +0.15 m (mechanism shown at one site).
+- The design river inflow in replays was not a material cause at Westport.
+- `replayInflow:'recorded'` fails silently to "no inflow" when waterservices.usgs.gov/nwis/iv times out (THE-COW, 11 Dec).
 
 ### Amendment A1 (11 Dec 2026 ~22:25 UTC, after S6, before S7)
 S6 ran 21:56-22:19 UTC (1414 s GPU) and tripped the launcher's stop rule: `replayInflow: 'recorded'` ran with **no river

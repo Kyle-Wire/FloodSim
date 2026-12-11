@@ -88,7 +88,7 @@ and inlet tiers, no PR), `claude/project-thread-qi310y` (+13, surge probe 5b), p
 2. River: no-survey bed range as product fallback; BO on channel and floodplain n on CPU strips; weir controls at CO/SD/CA.
 3. Tidal: one probe (TD) with drains to shore outfalls, already specified with a forecast.
 4. Compound: components first (tide-only passes dry tides, rain-only inland) before any coupled verdict.
-5. Surge: Westport S7 (stageHead passed GPU parity, EXP-2026-402), then pin, then Michael marks split.
+5. Surge: Keyport no-change check for stageHead, replayInflow fallback, then pin and the Michael marks split.
 6. Sea-level rise: rerun L1/L2 only after off-site outlets can hold the edge level (FLD-E1).
 
 ## 11. Agent Instructions
@@ -147,9 +147,11 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
   transfer is not mark noise. Forecast (3-5 in) missed.
 - Built behind switches (PR 65): `replayInflow`, `stageHead`, `edgeGaps` report, frozen scorer classes; wlGuard/wlBlend/wlLiftM test-only.
 - EXP-2026-402 (done, PASS 11 Dec): stageHead gives the same answer on GPU and CPU (to the mm; off path bit-identical).
-- Next: EXP-2026-403 Westport S6 then S7 (T4, ~1.4 GPU h, proposed, full template,
-  verifier); then pin, Michael location-only split, CPU data check. The GPU suite's BR-4 still-water failure does not
-  touch stageHead code (T0 review) and is Core's.
+- EXP-2026-403 (done 11 Dec, verifier PASS WITH CAVEATS): at Westport the held-edge fix takes the wet marks from +0.16 to
+  +0.01 m (forecast held); the design river inflow was not a material cause. `stageHead` stays off by default (candidate).
+- Found: `replayInflow:'recorded'` silently runs with no river when the USGS 15-minute service times out.
+- Next: Keyport no-change check for stageHead (2 runs), replayInflow fallback fix (CPU), then pin, Michael location-only
+  split, CPU data check. The GPU suite's BR-4 still-water failure is Core's (stageHead code not involved).
 
 ## Compound (rain + tide + river) and the one-run interface
 Owner: the compound thread (last: "Build and test compound flooding"). Record: `benchmarks/compound/FASTLOOP.md` (A1-A10), `INTERFACE.md`, open PR 64.
