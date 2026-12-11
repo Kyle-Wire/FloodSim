@@ -1,0 +1,4 @@
+import fs from 'fs'; import { monoStem } from './src/bathymetry.js';
+for (const st of ['MN','NH','PA']) { const m=JSON.parse(fs.readFileSync(st+'.json')), b=fs.readFileSync(st+'.f32'), z=new Float32Array(b.buffer.slice(b.byteOffset,b.byteOffset+b.length)), z0=z.slice(); const cum=[0]; for(let i=1;i<m.pts.length;i++)cum.push(cum[i-1]+Math.hypot(m.pts[i][0]-m.pts[i-1][0],m.pts[i][1]-m.pts[i-1][1]));
+ const gi=m.g[0]-m.x0,gj=m.y1-m.g[1]; let ib=0,db=1e9; m.pts.forEach(([x,y],i)=>{const d=Math.hypot(x-gi,y-gj);if(d<db){db=d;ib=i}});
+ for (const R of [200,600]) { z.set(z0); const o=monoStem(z,m.nx,m.ny,1,m.pts,cum,m.pts.map(()=>m.W),cum[ib]-2*R,cum[ib]+2*R); let mx=0; for(let k=0;k<z.length;k++)mx=Math.max(mx,z0[k]-z[k]); console.log(st,'reach',R,o,'deepest cut',mx.toFixed(2)); fs.writeFileSync(`${st}-${R}.out`,Buffer.from(z.buffer)); } }
