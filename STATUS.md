@@ -56,7 +56,7 @@ whether thin-sheet advance over flat streets is too slow (compound path check, s
 
 | ID | Hypothesis | Stage | Owner | Status |
 |---|---|---|---|---|
-| (none) | River: EXP-101 to 105 done (CPU); next proposal pending | | River | |
+| EXP-2026-107 | River level range holds on 8 fresh TEST gauges (>= 6 of 8 inside) | proposed, T5, ~3-4 GPU h | River | awaiting Kyle (GPU > 2 h) |
 
 ## 6. Approved Experiment Queue
 
