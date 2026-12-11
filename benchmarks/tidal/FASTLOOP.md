@@ -346,3 +346,16 @@ not stated on the record; only 2 of 23 usable by the builder): estimated drains 
 - Hamilton TO vs TI on this tide is shown beside it, not part of the TID verdict; it is the first clean (unused
   tide, fixed read) look at the bay gauge. The 14 Nov 2024 tide is held back for a second look only if this one
   gives a signal. Also printed: level against time at each sensor (onset time, lag after high water).
+
+## Amendment A6.2 (11 Dec 2026, 20:25Z; written before any TD run has started, no TD score read)
+
+From the compound thread's 29 Sep 2023 runs (FloodSim PR 64; a different storm, their data, not read by us):
+
+- 1st St/104th St sits in a closed hollow that spills at 1.41 m, has no inlet and filled with rain on that storm.
+  It has been flagged here since 10 Dec (it implies 1.72 m water, above every gauge). In TD the Hamilton numbers
+  are printed twice: all sensors (the verdict, as written in A6.1) and without 1st St/104th St (shown beside it).
+- Russell St 2's mapped point looks about 15 m off. It is not in our Hamilton scoring set; it stays out.
+- 102nd St: no sill on its land route, but the last 130 m is a 2-10 cm sheet that had not arrived when the tide
+  turned. For 102nd St the level-against-time print (A6.1) is read for this: does the model's water arrive later
+  than the sensor's onset? No change to the verdict rule.
+- calibration.csv reads the 2 m cell. The A5 read (score.py) already uses the lidar ground at the point; no change.
