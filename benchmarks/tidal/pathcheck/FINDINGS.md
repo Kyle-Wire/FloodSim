@@ -311,5 +311,5 @@ water fills every low cell joined to the sea. So TI's 1.560 m there is not a tes
 0.09 m excess may come from that. The Battery run started at 1.181 m, under the rim. TI2 is clear of this: both gauges stand
 at or below 0.32 m when its replays start. No scored number changes.
 
-**Not settled:** the last 0.11 m. A thin wall, curb or fence that bare-earth lidar misses, or the time a 1 m wide gap takes to fill
+**Not settled:** the last 0.11 m. A thin wall, curb or fence that bare-earth lidar misses, or the time a low gap takes to fill
 the bowl, would each do it. A street photo or a survey of the shore edge would tell.
