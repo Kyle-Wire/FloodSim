@@ -23,6 +23,23 @@ has no sensors in the database. Florence, Matthew, Irma, Harvey and Ian belong t
 Michael is a different coast from Sandy: open Gulf shore, a shallow shelf, big bays (St. Andrew, Apalachicola, St.
 Joseph), few NOAA gauges. CORA covers 2018.
 
+## Coverage, from locations and counts only (`data/storm2-coverage.json`, 10 Dec evening)
+- All 480 Florida coastal marks are on NAVD88. 192 have a sensor with a data file within 5 km; 187 have none within
+  10 km. 353 are within 60 km of one of four NOAA gauges (Cedar Key, Apalachicola, Panama City, Panama City Beach);
+  whether those records are complete through the storm is not known until their levels are fetched.
+- 353 of the 480 are on the open Gulf shore, where waves (not modelled) add to the mark. 125 are on bays, sounds,
+  rivers and creeks.
+- Boxes by the Sandy rule with 3 or more marks: 41 (227 marks). With a sensor within 5 km: **13 boxes, 91 marks**
+  (Franklin 4, Wakulla 4, Bay 3, Gulf 2; open coast 6, bay 3, sound 3, river 1). Of those, 8 also have a NOAA gauge
+  within 60 km.
+- What that means: 13 boxes is an intermediate exam, not a final one. Only **7 boxes** (bay, sound, river) count
+  toward the physics pass line, because open-coast marks carry waves. Distances are straight lines, so a sensor can
+  sit on different water from the marks; that is checked per box from the map before any level is read, and a box is
+  dropped (and logged) if its sensor is on other water.
+- Set now, before any level is read: the sensor-edge run takes its base record from the nearest complete NOAA gauge
+  within 100 km (the sensors set the peak, the gauge only the timing), so all 13 boxes can run it. The gauge-edge
+  run keeps the product's 60 km limit, so 8 boxes get both edges and 5 get the sensor edge only.
+
 ## Before the exam: fix what Sandy exposed (practice storm only, CPU first)
 1. Replay inflow: the surge builder leaves the app's automatic river inflow on (a 10-year flood on the Saugatuck in a
    storm with 7 mm of rain). Set observed or zero inflow for dated replays.
@@ -41,8 +58,8 @@ Then pin: one FloodSim commit, one builder, one scorer. No change after the firs
 - Step 1, data check on the TEST half (CPU, minutes): gauge peak, gauge plus CORA shape, nearest unflagged sensor,
   each against the marks. Same formulas as Sandy, nothing tuned. Read once.
 - Step 2, model on TEST boxes (GPU): boxes chosen by rule from locations and counts only (3 or more TEST marks,
-  a sensor within 5 km, 3 km2 or less, spread over open coast, bay and river). Start with 4, widen to 8 to 10 only
-  if step 1 and the first 4 are clean. Each box runs twice: gauge edge (what a report could do) and sensor edge
+  a sensor within 5 km, 3 km2 or less, spread over open coast, bay and river). Start with 4 (two bay or sound, one river,
+  one open coast), widen to all 13 only if step 1 and the first 4 are clean. Each box runs twice: gauge edge (what a report could do) and sensor edge
   (tests the physics). About 30 min a run.
 
 ## Pass lines (written now)
@@ -55,7 +72,7 @@ Then pin: one FloodSim commit, one builder, one scorer. No change after the firs
 - Waves are not modelled. Open-coast marks are scored and shown apart, and do not count toward the pass line.
 
 ## What it costs
-CPU for step 1. GPU: 8 runs (4 boxes x 2 edges), about 4 hours, queued. One storm's TEST half is spent.
+CPU for step 1. GPU: 8 runs first (4 boxes x 2 edges, about 4 hours, queued); all 13 boxes would be 21 runs, about 10 hours. One storm's TEST half is spent.
 
 ## Disclosure (10 Dec 2026)
 While testing which STN routes work for the counts, two calls ignored the storm filter and returned the whole
