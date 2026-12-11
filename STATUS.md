@@ -41,9 +41,15 @@ Classifications follow Section 14 of the standard; evidence is the climate-home-
 ## 3. Known Errors (cross-type)
 
 - **FLD-E1 Free off-site outlets drain tide boxes.** LaPlace runs lost 0.84-1.12 million m3 in 12 h through 16 outlets
-  below the tide; Hamilton tide-only lost 0.30 million m3. Fix exists behind `shoreOutfalls` (tidal); not default.
+  below the tide; Hamilton tide-only lost 0.30 million m3. Fix exists behind `shoreOutfalls` (tidal); not default. It holds an overland tide at still water but leaks at
+  start-up (FLD-E5; EXP-2026-600).
   Owner: Compound (interface), with Tidal and Sea-level rise.
-- **FLD-E2 Tide-edge surface books** 2e-6 to 2e-4. Cause unknown. Owner: Core.
+- **FLD-E2 Tide-edge surface books** 2e-6 to 2e-4 on GPU. Cause unknown; the CPU reference closes to ≤ 3e-12 on 40 tide-edge
+  sandbox runs, so suspect the GPU path. Owner: Core.
+- **FLD-E5 Gated outfall leaks and SWMM books miss.** A tide-gated off-site outlet shut from t=0 passed 77 m³ (3.4 % of inflow)
+  in the first 30 min of an overland-tide sandbox, SWMM continuity -15.8 % (83 in, 19 stored, 77 out; EXP-2026-600,
+  `node benchmarks/slr/sandbox/run.mjs --cases gated`). Likely the same family as TSH3 (-4 to -13 %) and K7/K14 (-1.2 %).
+  Owner: Core (coupler / SWMM gated outfalls), with Tidal and Compound.
 - **FLD-E3 Synthetic drains.** Assumed grate positions recall 0.31 of real NYC basins (corner rule 0.63). Owner: Street ponding.
 - **FLD-E4 Unsurveyed river beds.** No gauge-free predictor of bed depth found (P10). Product fallback: a stated ± range. Owner: River.
 
@@ -161,11 +167,11 @@ Owner: thread "Improve sea-level rise flooding under the new standard" (from 11 
 - LaPlace box A7 FAIL: free outlets drained the box (FLD-E1), books 1.3e-4 / 2.0e-4, start-up wave 6 mm over.
 - Stage 1-4 (11 Dec): H1 free off-site outlets are the sink (strong); H2 slow overland advance (weak); H3 spill level / culverts into the ring (input, untested); H4 start-up wave (minor). Since A7, main's `shoreOutfalls` gates off-site outlets at the tide, but it was never scored for tide arriving overland.
 - Books: tide-edge books close on the CPU reference (40 sandbox runs, ≤ 3e-12) and miss only on GPU (35 runs, 2e-6 to 2e-4): handed to Core.
-- EXP-2026-600 (T2 CPU, 11 Dec) FAIL on its leak line: the `shoreOutfalls` gate holds an overland tide at still water and cuts the outlet sink ~140x, but leaks 3.4 % through the shut gate at start-up (SWMM books -15.8 %). Free outlet settles 0.114 m low (the sandbox sees FLD-E1). Decision: the L1/L2 rerun uses a drains-off twin (next: T4 full proposal, rule "settled site depth within 0.05 m of still water").
+- EXP-2026-600 (T2 CPU, 11 Dec) FAIL on its leak line: the `shoreOutfalls` gate holds an overland tide at still water and cuts the outlet sink ~140x, but leaks 3.4 % through the shut gate at start-up (SWMM books -15.8 %). Free outlet settles 0.114 m low (the sandbox sees FLD-E1). Decision: the L1/L2 rerun uses a drains-off twin: EXP-2026-601 (T4, ~1.5 GPU h) written and HELD by the coordinator until ponding and river free the GPU.
 ## Core (shared solver, ingest, GPU)
 Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` (F1-F34), `benchmarks/physics/`.
 
-- Open: FLD-E2 tide-edge books; coarse 2 m runs lose gutters and kerbs (F22); stage-ghost "stale water" claim checked and not real.
+- Open: FLD-E2 tide-edge books (GPU only?); FLD-E5 gated-outfall leak and SWMM books (EXP-2026-600); coarse 2 m runs lose gutters and kerbs (F22); stage-ghost "stale water" claim checked and not real.
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads
