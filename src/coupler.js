@@ -93,6 +93,11 @@ export class Coupler {
     this.returns = returns.map(r => ({ cell: r.cell, nodes: net.nodes.map((n, i) => (returnsHere(n) && r.at.includes(posKey(n)) ? i : -1)).filter(i => i >= 0) }));
     this.retQ = new Float64Array(this.returns.length); // m³/s each return puts back over the coming interval
     this.retZ = returns.map(r => zs[r.cell]);          // bed (m) of each return cell: its water level is retZ + depth
+    // 'local': an outfall whose return cell's ground stands above its pipe crown is buried under that cell and cannot feel
+    // the water on top of it. Given that level, SWMM fills the pipe below it with water nobody supplied, and where the
+    // discharge ponds it goes round and grows (benchmarks/compound K13, FINDINGS F34; a real run handled 11,230 m³
+    // against 374 m³). Such outfalls, when they are not on mapped water, keep the 'stage' rule
+    this.buried = new Set(); this.returns.forEach((r, k) => { for (const i of r.nodes) { const D = Math.max(0, ...net.pipes.filter(q => q.to === i).map(q => q.D ?? 0)); if (!net.nodes[i].toStream && this.retZ[k] > net.nodes[i].invert + D) this.buried.add(i); } }); // not outfalls on mapped water: there the lidar "ground" is the water surface and a pipe below it is simply submerged
     this.retPipes = this.returns.map(r => net.pipes.map((p, k) => (r.nodes.includes(p.to) ? k + 1 : r.nodes.includes(p.from) ? -(k + 1) : 0)).filter(Boolean)); // ±(pipe + 1): the pipes at its outfalls, + flowing in
     this.q = new Float32Array(this.inletNodes.length + this.returns.length);
     this.ret = new Float64Array(this.inletNodes.length); // overflow (m³/s) netted out of each inlet's rate this interval
@@ -156,7 +161,7 @@ export class Coupler {
     const held = (i, L, inv) => { const u = up.get(i) ?? -1; return u >= 0 && this.exchanged && this.state.head[u] - net.nodes[u].invert < 0.01 ? inv : L; };
     if (this.stage != null) for (const i of this.streamOutfalls) { const inv = net.nodes[i].invert; swmm.setOutfallStage(this.swIdx[i], Math.max(ramp(held(i, this.stage, inv), inv, net.nodes[i].gated), inv)); }
     // 'local': an outfall with a return cell sees that cell's water instead (a dry cell: its own invert, a free fall)
-    if (this.tailwater === 'local') this.returns.forEach((r, k) => { const L = h[M + k] > LOCAL_WET ? this.retZ[k] + h[M + k] : -Infinity; for (const i of r.nodes) { const inv = net.nodes[i].invert; swmm.setOutfallStage(this.swIdx[i], Math.max(ramp(held(i, L, inv), inv, net.nodes[i].gated), inv)); } });
+    if (this.tailwater === 'local') this.returns.forEach((r, k) => { const L = h[M + k] > LOCAL_WET ? this.retZ[k] + h[M + k] : -Infinity; for (const i of r.nodes) { if (this.buried.has(i)) continue; const inv = net.nodes[i].invert; swmm.setOutfallStage(this.swIdx[i], Math.max(ramp(held(i, L, inv), inv, net.nodes[i].gated), inv)); } });
     this.exchanged = true;
     // advance SWMM step by step, integrating each node's overflow (flooding) volume exactly as SWMM books it
     const flood = new Float64Array(net.nodes.length), junc = this.junctions ??= net.nodes.map((n, i) => (n.outfall ? -1 : i)).filter(i => i >= 0);

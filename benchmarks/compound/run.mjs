@@ -39,7 +39,8 @@ export function scene(sill) {
 function network(z, gated, deep = 0) { // deep (m): the pipe buried that far below the usual inverts (K13)
   const node = (name, [i, j], o) => ({ name, p: [i + 0.5, j + 0.5], ground: z[k(i, j)], inletFine: [], grateOpen: [], grateCrest: [], ...o });
   const nodes = [node('J0', SAG, { invert: -0.30 - deep, depth: z[k(...SAG)] + 0.30 + deep, outfall: false }),
-    node('O1', OUT, { invert: -0.60 - deep, depth: 0.6, outfall: true, toStream: true, outfallType: 'FREE', gated })];
+    node('O1', OUT, { invert: -0.60 - deep, depth: 0.6, outfall: true, ...(deep ? { placed: true } : { toStream: true }), // K13: an outfall drawn on dry ground, not on mapped water
+      outfallType: 'FREE', gated })];
   const pipes = [{ name: 'C0', from: 0, to: 1, L: 44, D: 0.6, inOffset: 0, outOffset: 0 }];
   return { nodes, pipes, inlets: [{ node: 0, cell: k(...SAG), grates: 6 }], opts: { ...DESIGN_DEFAULTS, capture: null } };
 }

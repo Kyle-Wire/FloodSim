@@ -875,6 +875,9 @@ outfall on dry ground at 2.56 m handled 11,230 m³ against 374 m³ without the s
 discharged water ponds on the cell instead of running off, the made-up water comes out, ponds, raises the level the
 outfall feels, and goes round again. K13's channel drains away, so it shows the made-up water but not the loop.
 It is the open-outfall twin of the tidal thread's shut-gate finding (a held stage above a pipe is booked as stored
-water). Not fixed. Lead: a held level may only fill a pipe with water the cell can give (draw the fill volume from the
-cell, or offer the level only once the cell holds that much), or end such a pipe at its cell's ground when the network
-is built. `localTail` stays a candidate, off by default.
+water). **Fix (same day):** under 'local', an outfall that is not on mapped water (`toStream`) and whose return cell's ground
+stands above its pipe crown is treated as buried: it does not feel that cell's water and keeps the 'stage' rule
+(`Coupler.buried`; the run summary counts them in `coupling.buriedOutfalls`). K13 then closes: 223.2 m³ out, SWMM
+−0.018 %. Outfalls on mapped water are left alone, because there the lidar ground is the water surface and a pipe
+below it is simply submerged; the same made-up fill can still happen there, bounded by the pipe's volume (not fixed).
+Not yet rerun on the Linden project. `localTail` stays a candidate, off by default.

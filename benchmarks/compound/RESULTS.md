@@ -105,3 +105,9 @@ Answer in CASES.md before the run. 'stage' passes all five rules. 'local' passes
 the rain out, nothing taken back) but **fails SWMM continuity, −3.17 %**: 12 m³ stands in the pipe below the bed at the
 end and about 7 m³ of it was never supplied (FINDINGS F34). The loop seen in the Linden run is not reproduced, because
 this channel drains the discharge away. Count is now 'stage' 4 of 13, 'local' 10 of 13 (K7, K8, K13).
+
+**K13 amended and fixed, same day (results/2026-12-11T13-20-00Z-k13-fix.json).** Amendment A5, after the first K13
+run: the K13 outfall is now marked as placed on dry ground, not on mapped water, as in the real run it stands for
+(its numbers under 'local' without the fix are unchanged: −3.172 %). With the buried-outfall rule (FINDINGS F34) K13
+passes under 'local': 223 m³ out, nothing taken back, SWMM −0.018 %. The other twelve cases use an outfall on mapped
+water, which the rule does not touch: 'local' is 11 of 13 (K7, K8 still fail), 'stage' 4 of 13.
