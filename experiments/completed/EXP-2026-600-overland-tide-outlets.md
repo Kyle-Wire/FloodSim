@@ -1,6 +1,6 @@
 # EXP-2026-600: Does a tide-gated off-site outlet hold an overland tide at still water, where a free one drains it?  (short proposal, T2)
 
-Model / component: FloodSim, tide edge + SWMM off-site outlets   Owner (thread): "Improve sea-level rise flooding under the new standard"   Date: 11 Dec 2026   Status: Proposed (see Result: done, FAIL)
+Model / component: FloodSim, tide edge + SWMM off-site outlets   Owner (thread): "Improve sea-level rise flooding under the new standard"   Date: 11 Dec 2026   Status: Proposed
 Champion commit: `main` c605000 (all switches default)   Candidate: champion + existing `shoreOutfalls` tide gate on off-site outlets (no new engine code)   Flood type: sea-level rise
 
 Background (Stages 1-4, short): A7 on the LaPlace box failed because the 16 free off-site outlets, sitting below the tide,
