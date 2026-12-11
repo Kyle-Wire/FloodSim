@@ -570,3 +570,4 @@ State at pause:
 - **Tier 3 step 0** (Mapillary coverage): stopped partway, and the partial result is marked as such.
 - **FloodSim PR 67** (NYC real basins on by default, plus `?utilities=none`) is open and its check is green.
 - No ponding job is running on THE-COW.
+- **Correction:** tier 3 step 0 had already finished all 2,000 basins before the pause (3:44 PM ET). Result: **FAIL**. Covered (a photo within 15 m facing the basin, or a panorama): Manhattan 68 %, Brooklyn 39 %, Queens 36 %, Bronx 24 %, Staten Island 22 %; citywide 38 %, against a pass needing 50 % and >= 40 % in every borough. Seen by 2+ images 31 %, from 2+ capture sequences 22 %. Most images are from 2018-21; about a third of covered basins have a 2022+ image. A street-photo detector is not worth training citywide on Mapillary coverage; Manhattan alone might support one. THE-COW diag/a10/tier3-coverage.csv/.png.
