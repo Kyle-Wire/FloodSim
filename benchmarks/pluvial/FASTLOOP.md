@@ -308,3 +308,22 @@ The lowest real grate (37 m from the sensor) took the most, 609 m3 at 132 L/s.
 Finding to follow up, not used in any number above: in S2 the box-edge outfall 317 m away (O59 in CB) handled
 11,230 m3 against 374 m3 in CB and drew 1,750 m3 back up its pipe. With `localTail` an outfall drawn onto dry ground
 (2.56 m here) appears to feel its own discharge ponding on its cell. S2's whole-box outfall totals are not to be used.
+
+### A6.6 (11 Dec 2026, ~7:40 AM ET, before any run): real basin positions at the other sensors, by class
+
+Lever: real basins on the RS run's own pipes and outfalls (the S1 build), storm 2025-10-30. Forecasts on record from
+the compressor thread (gridzip PR 59, 52d3f1b), RS -> real basins, in: Gun Hill 5.1 -> 3.0 (1 to 4.8), E 108th
+2.5 -> 1.5 (0.3 to 2.5), 51st 4.0 -> 3.2 (2 to 4), Utica 11.2 -> 10.5 (9 to 11.5), Bell 6.9 -> 6.0 (4 to 7.2),
+Ocean 1.1 -> 0.5 (0 to 1.1); 7-sensor median |miss| 4.1 -> 3.9, 15 % chance of a 1 in gain. Its rule: sites where the
+grate is full and pipes are not surcharged (intake-limited) move, pipe-limited sites barely.
+
+Rules, by class, written first:
+- **Dry-sensor sites (Linden done, Gun Hill, E 108th):** step 1 is Gun Hill and E 108th only (2 runs). Real basins
+  count as the right INPUT for dry-sensor sites if both fall by 1 in or more and neither rises. If Gun Hill falls
+  under 0.5 in, the Linden result does not generalise and the lever stops here.
+- **Only if step 1 passes:** 51st, Utica, Bell, Ocean (4 runs). As a FIX it is kept only if the 7-sensor median |miss|
+  falls 1 in or more from 4.13. As a SETUP it is adopted if the mean |miss| does not rise and wet/dry does not fall
+  below 2 of 7 (the RS precedent, A4.1).
+- **Wet-sensor shortfall (Bell, Ocean, Wallabout: model too shallow) is its own lead**, not judged here: rain total
+  against the gauge, inflow cut by the box edge, pipes draining too freely; Wallabout's sensor datum and rain first.
+Void a run if its rain differs from the RS run's or basins are missing from the summary. NYC basin data: tests only.
