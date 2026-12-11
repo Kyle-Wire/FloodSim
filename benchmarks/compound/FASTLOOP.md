@@ -298,3 +298,31 @@ From here a compound site is read in this order:
    where a drain is tide-blocked or one low spot takes both (sandbox cases K5, K6, K9 against K2 show the size), zero elsewhere.
    A nonzero I where zero is expected, or the reverse, is a finding.
 4. **Held-out.** No verdict from one site; TEST days only after at least three boxes read clean through 1 to 3.
+
+## Result, CI (11 Dec 2026): pass under A9
+
+FloodSim main at the device's checkout, project `TIDE-hamilton-2023-09-29-CI`, C's settings (downspout 100 kept) and
+C's pipe network file unchanged except the end time; edge gauge USGS 01311875, peak 1.40 m at 12:24 UTC 29 Sep.
+37 minutes on the GPU. `verify.mjs --want rain,coast,drains,noRiver` ok. Numbers as reported by the device session
+(`sparc-scratch\compound-probe\ci-report.json`, `probe3-score-20261211T2007Z.json`), not re-read by me.
+
+| Sensor | Measured, in | C | CI | Forecast |
+|---|---|---|---|---|
+| 161st Ave/99th St | 6.7 | 0.2 | 3.2 | 2.8 |
+| Russell St 1 | 8.1 | 3.7 | 7.7 | 7.5 |
+| 1st St/104th St | 8.5 | 3.5 | 3.5 | 3.5 |
+| Davenport Ct 1 | 15.4 | 17.3 | 17.3 | 17.3 |
+| 102nd St/160th Ave | 3.1 | 1.3 | 1.3 | 5.5 |
+
+- **Median miss 4.33 → 1.89 in** (forecast 2.4, range 2.0 to 3.5); **wet/dry 3 → 4 of 5** (forecast 5); bias −3.2 → −1.8 in.
+  Same with 102nd St at 2.7 in. Russell St 2 (not scored) 5.9 → 9.9 in.
+- **Forecast miss:** 102nd St (ground 1.26 m) did not gain although the edge stood at 1.40 m: the still-water cap
+  assumed a connection the model does not have. Lead, CPU first: the path between the edge and that street.
+- 161st Ave's measured level (1.50 m) matches Inwood, not Rockaway Inlet (CI level there 1.41 m): the gauge choice
+  between the two is open; the tidal thread reads Inwood as the bay level.
+- SWMM continuity −0.021 %, surface −0.0015 %. All 19 off-site outlets free, lowest invert −7.49 m: 312,554 m³ out,
+  none back (`outletsAboveTide` would fail; not wanted in this run).
+- CI covers 30 model hours against C's 51 (the replay end follows the edge gauge's highest point), so drain totals
+  do not compare, and 102nd St's 30 Sep tide is outside CI's window.
+- Kept as an input finding, not a switch default: `tideSite` stays off by default; which gauge serves which water
+  body is the tidal thread's call.
