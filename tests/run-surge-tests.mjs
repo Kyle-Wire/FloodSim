@@ -4,6 +4,7 @@
 //   node tests/run-surge-tests.mjs
 import { readFileSync } from 'node:fs';
 import { replayInflow } from '../src/inflow.js';
+import { throughFlow, closedBasin } from '../benchmarks/surge/stage-head-sandbox.mjs';
 import { recordFault, blendWaterLevels, liftWaterLevel, tideGaugesNear, levelAt } from '../src/history.js';
 
 let fails = 0;
@@ -65,6 +66,14 @@ const w0 = Date.parse('2012-10-28T00:00Z'), w1 = Date.parse('2012-10-30T23:59Z')
   check('replay inflow: recorded and none apply to a historic storm', replayInflow('recorded', true) === 'recorded' && replayInflow('none', true) === 'none');
   check('replay inflow: a design storm keeps its settings', replayInflow('recorded', false) === '' && replayInflow('none', false) === '');
   check('replay inflow: an unknown value is off', replayInflow('zero', true) === '');
+}
+{ // P6: a held water level is still water outside (benchmarks/surge/stage-head-sandbox.mjs; answers fixed there)
+  const off = throughFlow(1, false), on = throughFlow(1, true);
+  check('stage head: off (default) keeps the old edge: level held, head above the sea (the fault, for the record)', Math.abs(off.edgeLevel - 1) < 0.005 && off.edgeHead > 1.2, `head ${off.edgeHead.toFixed(3)} m, stagnation ${off.stagnation.toFixed(3)} m at stage 1`);
+  check('stage head: on, total head just inside the edge equals the still level outside (within 1 cm)', Math.abs(on.edgeHead - 1) < 0.01, on.edgeHead.toFixed(3));
+  check('stage head: on, no stagnation point stands above the sea', on.stagnation <= 1.005, on.stagnation.toFixed(3));
+  const b = closedBasin(true);
+  check('stage head: on, a closed basin still follows a slow tide to its peak (within 1 cm)', Math.abs(b.basinPeak - b.edgePeak) < 0.01, `${b.basinPeak.toFixed(3)} vs ${b.edgePeak}`);
 }
 console.log(fails ? `\n${fails} FAILED` : '\nall surge tests passed');
 process.exit(fails ? 1 : 0);

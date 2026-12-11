@@ -48,6 +48,8 @@ Joseph), few NOAA gauges. CORA covers 2018.
    BUILT 11 Dec: input `replayInflow` (FASTLOOP Amendment P5), not yet run in the app.
 2. Held edge: at Westport the water inside stood 0.14 m above the edge level with a steeper edge record; edge speed
    reached 3 m/s. Reproduce on the CPU solver, fix or bound it, add a sandbox case with a known answer.
+   BUILT 11 Dec: reproduced in a made-up channel and fixed behind `stageHead` (FASTLOOP Amendment P6); CPU tests
+   pass, GPU test and one Westport run still owed.
 3. Edge gaps: a low gap in a box edge drained freely instead of holding the tide. Check every box for this at build.
 4. Scorer: wet, dry and "cannot be wet" (surveyed at or below lidar ground) are three classes; marks under decks are
    out. Settled now; frozen before the exam.

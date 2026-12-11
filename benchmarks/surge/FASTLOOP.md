@@ -205,3 +205,28 @@ acts on a historic storm. Builder variants `A6` (= S1 + recorded) and `S6` (= S5
 - Forecast, written now: at Westport the marks sit on tidal water, so removing the design flood changes the two
   surge-testing marks (5966, 5968) by less than 0.05 m. If they move more, the river was part of the +0.15 m overshoot.
 - Every second-storm (Michael) build uses `recorded`.
+
+### Amendment P6 (11 Dec 2026): a held water level is still water outside (`stageHead`)
+Probe 3 left Westport's water 0.14 m above its edge level, with 3 m/s at the held edge. Cause reproduced on the CPU
+solver in a made-up channel (`stage-head-sandbox.mjs`, answer fixed first: with still sea outside, no point inside can
+stand above the held level). The held edge sets the ghost surface to the level and copies the inside velocity, so a
+fast inflow carries the level PLUS its velocity head:
+
+| Held level | Edge speed | Total head just inside (old / new) | Stagnation at the pier (old / new) |
+|---|---|---|---|
+| 0.5 m | 2.4 m/s | 0.78 / 0.50 m | 0.63 / 0.35 m |
+| 1.0 m | 2.6 m/s | 1.35 / 1.00 m | 1.18 / 0.84 m |
+| 2.0 m | 3.1 m/s | 2.49 / 2.00 m | 2.29 / 1.81 m |
+
+Fix, off by default (run unchanged): solver option and hidden project input `stageHead`. Water entering across a held
+edge at normal speed un has its ghost surface lowered by un²/2g (Bernoulli from rest), capped at a third of the depth.
+In `src/solver-cpu.js` and `src/kernels.wgsl.js` (flags bit 4). A closed basin on a slow tide still reaches the edge
+peak within 1 cm either way (3.008 off, 3.003 on, edge 3.000). CPU tests in `tests/run-surge-tests.mjs`.
+- NOT yet run on the GPU: `npm run test:gpu` must pass on THE-COW first (the kernel edit is untested there).
+- Builder variants `S7` (= S6 + stageHead) and `A7` (= A6 + stageHead).
+- Forecast for a Westport S7 run, written now: the water at marks 5966 and 5968 stands within 0.03 m of the edge
+  peak (3.118 m), down from 3.26 m, so their errors go from +0.15 to about 0.00 m (range -0.03 to +0.03). If the rise
+  stays above 0.08 m, the velocity head is not the main cause. Keep rule: forecast holds at Westport and neither
+  Keyport site's surge marks move by more than 0.03 m (their edges were slow, so nothing should change there).
+- Limit: this treats the sea outside as still. Where a real current crosses the edge (a tidal river mouth in flood)
+  the still-water level understates the head; note it per box.
