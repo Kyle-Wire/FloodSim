@@ -13,18 +13,27 @@ const BASE = new Map(JSON.parse(fs.readFileSync(path.join(here, 'data', 'baselin
 const med = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
 export const stats = (e) => ({ n: e.length, medianAbs: med(e.map(Math.abs)), bias: med(e), within1ft: e.length ? e.filter(x => Math.abs(x) <= 0.3048).length / e.length : null });
 
+/** name → lidar ground (m) from a run's calibration.csv (name,lon,lat,kind,observed_m,model_m,error_m,ground_m,…). */
+function groundOf(file) {
+  if (!fs.existsSync(file)) return new Map();
+  const [head, ...rows] = fs.readFileSync(file, 'utf8').trim().split(/\r?\n/), k = head.split(',').indexOf('ground_m'), out = new Map();
+  for (const r of rows) { const m = /^"([^"]*)",(.*)$/.exec(r), g = m ? parseFloat(m[2].split(',')[k - 1]) : NaN; if (Number.isFinite(g)) out.set(m[1], g); }
+  return out;
+}
+
 export function scoreProject(p) {
   const m = /^Surge (\S+) (\S+)$/.exec(p); if (!m) throw new Error(`"${p}" is not a surge project`);
   const site = SITES.find(s => s.id === m[1]), run = latestRun(p, undefined, true); if (!site || !run) throw new Error(`${p}: ${site ? 'no finished run' : 'site not in sites.json'}`);
-  const sm = run.summary, pts = sm.validation?.hwm?.points ?? [], ids = new Set(site.mark_ids), rows = [];
+  const sm = run.summary, pts = sm.validation?.hwm?.points ?? [], ids = new Set(site.mark_ids), rows = [], ground = groundOf(path.join(projectsDir, p, 'runs', run.dir, 'calibration.csv'));
   for (const q of pts) {
     const id = Number(/^HWM (\d+)$/.exec(q.name)?.[1]); if (!ids.has(id)) continue; const b = BASE.get(id);
-    // every Sandy mark is an observed-wet point (build.mjs: flooded true), so call 'right' = the model wet there and 'missed' =
-    // dry. At a dry mark src/calibrate.js scoreRun reports the model level as wse ?? ground with depth <= 0.05 m: that is
-    // (within 5 cm) the lidar ground, not a water level, so a dry mark is not a miss of the level; it is kept apart with how far
-    // the observed level sits above that ground (negative: the mark is below the lidar ground there, water never reached it).
+    // every Sandy mark is an observed-wet point (build.mjs: flooded true), so call 'right' = the model wet there (over 5 cm) and
+    // 'missed' = dry. At a dry mark src/calibrate.js scoreRun reports wse ?? ground, where wse is the highest water within 3 m: that
+    // can be water beside the mark, not its ground. The lidar ground comes from the run's calibration.csv instead (until 10 Dec 2026
+    // this used the model value as the ground, wrong at dry marks with water beside them). A dry mark is kept apart with how far the
+    // observed level sits above that ground (negative: the mark cannot be wet at its observed level).
     const wet = q.call === 'right', dry = q.call === 'missed';
-    rows.push({ id, observed: q.observed, model: q.model, error: q.error, call: q.call, wet, ...(dry && q.model != null ? { groundApprox: q.model, aboveGround: q.observed - q.model } : {}),
+    rows.push({ id, observed: q.observed, model: q.model, error: q.error, call: q.call, wet, ground: ground.get(q.name) ?? null, ...(dry && ground.get(q.name) != null ? { aboveGround: q.observed - ground.get(q.name) } : {}),
       baseApp: b.err_app, baseGuard: b.err, type: b.type, water: b.water });
   }
   const sc = rows.filter(r => r.error != null), tide = sm.tide ?? sm.forcing?.tide ?? null;
@@ -38,9 +47,9 @@ export function scoreProject(p) {
       guard: tide.guard ?? sm.storm?.wl?.guard ?? (site.gauge && String(tide.station) !== String(site.gauge) ? { from: String(site.gauge), to: String(tide.station), why: 'run used another station than the site gauge' } : null) } : null,
     // faults that make a run no test of the model (each printed): no tide on the edge, a mark outside the grid
     faults: [!tide ? 'no water level in the run' : (tide.edges === false || tide.edgeCells === 0) ? 'the tide was not on the edges' : null].filter(Boolean),
-    // model: wet marks only (the level comparison); modelAll keeps every scored mark as before, ground at dry ones included
+    // model: wet marks only (the level comparison); modelAll keeps every scored mark as before, water beside the mark, or its ground, at dry ones
     model: stats(sc.filter(r => r.wet).map(r => r.error)), modelAll: stats(sc.map(r => r.error)), wet: sc.length ? sc.filter(r => r.wet).length / sc.length : null,
-    dry: sc.filter(r => !r.wet).map(r => ({ id: r.id, observed: r.observed, groundApprox: r.groundApprox ?? null, aboveGround: r.aboveGround ?? null })),
+    dry: sc.filter(r => !r.wet).map(r => ({ id: r.id, observed: r.observed, ground: r.ground ?? null, aboveGround: r.aboveGround ?? null })),
     // baselines: err_app = peak of the nearest gauge whatever its record (what the app uses); err = nearest complete gauge
     baselineApp: stats(sc.map(r => r.baseApp)), baselineGuard: stats(sc.map(r => r.baseGuard)),
     baselineAppWet: stats(sc.filter(r => r.wet).map(r => r.baseApp)), baselineGuardWet: stats(sc.filter(r => r.wet).map(r => r.baseGuard)), marks: rows };
