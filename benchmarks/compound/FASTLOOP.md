@@ -208,3 +208,9 @@ day and the first real compound residuals.
   storm filter and returned the whole table (39,811 rows) into a script's memory on THE-COW, including Florence,
   Matthew, Irma, Harvey and Ian. Only the row count and field names were printed; no elevation was printed, saved or
   read. This thread treats the five storms as still unread: roles unchanged.
+
+## Result, probe 1 (11 Dec 2026): Hamilton Beach only, pass rule not met
+
+See PROBE-1-RESULT.md. C median miss 4.62 in against R 3.78 and T 6.30; C equals max(R, T) at every sensor; the
+tide-only run lost 303,567 m³ through free off-site outlets below the tide. Runs take 27 to 68 min, so later probes are
+one box at a time. Next variant, sandbox first: off-site outlets below the edge level take that level.
