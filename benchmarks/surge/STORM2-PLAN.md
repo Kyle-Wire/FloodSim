@@ -57,6 +57,14 @@ Joseph), few NOAA gauges. CORA covers 2018.
 6. Box size: 3 km2 or less.
 Then pin: one FloodSim commit, one builder, one scorer. No change after the first Michael elevation is read.
 
+## Wave flag (11 Dec 2026, from an outside review; written before any Michael level is read)
+With the edge-level offset taken out (mark minus the nearest USGS storm sensor, `chart_residual_map.py`, chart
+`09-surge-residual-map.png`), Sandy's bay, sound and tidal-river marks center on zero (medians 0, 0 and -1 in, typical
+miss 6 to 7 in). Open-ocean marks sit 9 in above the still sea with a typical miss of 19 in: waves and run-up.
+Rule for Michael, fixed now from the mark's named water body only: a mark whose water body matches
+`atlantic|ocean|gulf` is flagged **wave-affected**. Flagged marks are scored and charted apart and never count toward
+a pass line. No mark is moved between classes after its elevation is read.
+
 ## Design
 - Split first, by location only: each Michael mark goes to TEST or SEALED by a hash of its rounded coordinates
   (seed 31), half each, before any elevation is read. SEALED stays unread for a final exam.
