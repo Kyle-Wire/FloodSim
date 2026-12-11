@@ -176,3 +176,18 @@ water). Of the six marks dry in probe 2 only 5966 and 6113 can be wet at their s
   23:03 UTC) reads 0.5 m under its neighbours and may have stopped early, pulling both Keyport lifts down; settle from
   its own record, not from the marks; (3) is the 4.02 m crest at 6160 and 6159 real or a missing opening.
 - The lift's source label no longer says "NOAA CORA" for every lift (`src/history.js`, `app/map.js`).
+
+### Amendment P4 (written before any run): S5 = S4 without sensors flagged "peak suspect"
+Follow-up (`P3-FOLLOWUP.md`): sensor SSS-NJ-MID-001WL peaked 96 min before its five timed neighbours and 0.46 m below
+them; the USGS report has no remark on it. A rule (peak more than 60 min before every timed sensor within 15 km and
+more than 0.3 m below their median) flags 3 of 250 sensors; its limits were set after this sensor already looked
+wrong, so it is not independent. `data/sensor-lift-v2.json` skips flagged sensors: only the two Keyport lifts change
+(+0.67 m, edge 4.108 m; +0.695 m, edge 4.133 m). Builder variant S5.
+Runs (2, about 1.2 h): NJ-1348--1857 S5, NJ-1348--1856 S5. Westport stays out until its edge problem is understood.
+Forecast (ranges this time): NJ-1348--1857 all three marks wet, model 4.08 to 4.14 m, errors -0.07 to +0.20 m, site
+median |miss| 0.05 to 0.20 m. NJ-1348--1856: 6162 reads 4.10 to 4.16 m (+0.14 to +0.20); the surge tops the 4.02 m
+seawall by 0.11 m through a gap one or two cells wide, so 6160 and 6159 rise above their rain-pool levels (2.30 and
+2.72 m) but stay at least 0.5 m under the surveyed 4.42 m.
+Rule: S5 is the better sensor rule if the median |miss| over the 8 scorable Keyport marks is at least 1 in below S4's
+at the same marks and both site forecasts hold. Either way this is one bay on the practice storm: the test that
+counts is a second storm.

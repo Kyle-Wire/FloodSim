@@ -12,10 +12,11 @@ const projectsDir = process.env.FLOODSIM_PROJECTS || path.join(homedir(), 'Docum
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 export const EVENT = { date: '2012-10-29', label: 'Storm of 2012-10-29', stn: 'USGS STN, 2012 Sandy' };
 /** A: the app as it is (drains off: the surge alone). S1: A + the gauge record guard. P: A with the synthetic sewer (outfalls under the surge). */
-export const VARIANTS = { A: {}, S1: { wlGuard: true }, S2: { wlGuard: true, wlBlend: true }, S3: { wlGuard: true, wlLift: 'cora' }, S4: { wlGuard: true, wlLift: 'sensor' }, P: { drainSrc: 'network' } };
+export const VARIANTS = { A: {}, S1: { wlGuard: true }, S2: { wlGuard: true, wlBlend: true }, S3: { wlGuard: true, wlLift: 'cora' }, S4: { wlGuard: true, wlLift: 'sensor' }, S5: { wlGuard: true, wlLift: 'sensor2' }, P: { drainSrc: 'network' } };
 export const SITES = JSON.parse(fs.readFileSync(path.join(here, 'sites.json'), 'utf8')).sites;
 const liftFile = k => JSON.parse(fs.readFileSync(path.join(here, 'data', `${k}-lift.json`), 'utf8')).sites;
-const LIFT = { cora: liftFile('cora'), sensor: liftFile('sensor') }; // S4: USGS Sandy storm-tide sensors near the box minus the gauge (OFR 2013-1043)
+const LIFT = { cora: liftFile('cora'), sensor: liftFile('sensor'), sensor2: JSON.parse(fs.readFileSync(path.join(here, 'data', 'sensor-lift-v2.json'), 'utf8')).sites }; // S5: as S4 without sensors flagged 'peak suspect'
+// // S4: USGS Sandy storm-tide sensors near the box minus the gauge (OFR 2013-1043)
 // // S3: NOAA CORA, site minus gauge (cora_check.py)
 const MARKS = JSON.parse(fs.readFileSync(path.join(here, 'data', 'sandy-hwms.json'), 'utf8')).marks;
 
