@@ -219,3 +219,17 @@ CB at Linden, Utica and Bell, 3 runs. Rule unchanged in form: KEEP if the median
 more from 6.2 in (RS: Linden 11.5, Utica 6.2, Bell 4.1). If Linden falls more than 9 in, read it as the outfall and
 manhole change, not the basins. The ground question (A6.1, dips deeper in the model's lidar than the city's at 5
 sensors) is checked on CPU first and is the larger lead.
+
+### A6.3 (10 Dec 2026, 9:00 PM ET, before any run): ground check result, and a weaker case for Linden
+
+Ground check (CPU, THE-COW `diag/ground-check.json`, `ground-grates.json`): the ground lead of A6.1 is DROPPED.
+Averaged over each dip the model's ground (3DEP NY_CMPG_2013 at 9 sensors, NJ_NE6County_B23 at W 125th) and the
+city's 2017 lidar agree within 0.5 in at 4 of 5 sites; the large "dip depth" gaps were one to three stray low cells
+at the kerb, a 2017 construction pit at W 125th, and at 51st two different starting points (a measuring error).
+On the solver's 2 m ground Linden's dip holds 11.8 in at the sensor in both surveys and the model peaked at 11.4 in:
+the model fills a real dip to the brim where the sensor read dry.
+The drain heights of A6.1 were read on 1 m cells; the solver drains on the 2 m cell's mean. Real basin lower than the
+assumed grate, in, 1 m / 2 m: Linden 4.2 / 2.0 (none on the 2017 ground), Bell 4.1 / 4.7, Utica 1.6 / 1.9, Wallabout
+5.2 / 3.0. So the forecast for Linden (11.5 to 5 in) rests on a height gap half the size, and a large fall there
+would point at the 3 real outfalls and changed manholes, not basin height. Probe 5 and its rule stand unchanged
+(3 short runs); the compressor thread is asked whether it restates the forecast before they run.
