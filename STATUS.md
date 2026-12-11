@@ -159,7 +159,9 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
   spill height); 102nd St = drains (H1/H3 above); Davenport 1.9 in over, open. Russell St 2 out (ground in doubt).
 - Hypotheses kept open: H1 synthetic inlets sink the tide sheet; H3 real drains bring the tide up (needs real network);
   H4 Inwood vs Rockaway edge gauge (tidal's call). Small-volume SWMM books through submerged ends fail 1 % (K7, K14,
-  S3 −3.4 %, sea-level EXP-600 −15.8 %): cause open, shared with Core.
+  S3 −3.4 %, sea-level EXP-600 −15.8 %). EXP-501/502 (11 Dec): cause found on CPU = the outfall half of the last pipe fills
+  by the stage imposed at its end with no flow booked (scales with that pipe's length); a 2 m stub pipe at the outfall
+  takes S3 from −3.44 % to +0.06 %. Fix candidate: a toINP stub option, off by default (not built).
 - Next: T0 real-vs-synthetic drain count on the Hamilton box (cloud, NYC open data), then one proposal for C with real
   drains + mapped outfalls on water, agreed with tidal and ponding. No GPU before it.
 

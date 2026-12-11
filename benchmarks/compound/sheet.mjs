@@ -43,7 +43,7 @@ function network(z, kind) { // kind: 'offsite' (S2) or 'canal' (S3)
   for (let m = INLETS.length - 1; m >= 1; m--) pipes.push({ name: 'C' + m, from: m, to: m - 1, L: INLETS[m] - INLETS[m - 1], D: 0.45, inOffset: 0, outOffset: 0 });
   const L0 = +(process.env.SHEET_C0L ?? (INLETS[0] - out.p[0])), stub = +(process.env.SHEET_STUB ?? 0); // EXP-2026-502 knobs
   if (stub > 0) { // a short last pipe at the outfall: J0 -> JS (stub length from the outfall) -> O1
-    const js = node('JS', [Math.round(out.p[0] - 0.5 + stub), ROW], { invert: out.invert + 0.001, depth: z[k(Math.round(out.p[0] - 0.5 + stub), ROW)] - out.invert, outfall: false });
+    const js = node('JS', [Math.round(out.p[0] - 0.5 + stub), ROW], { invert: out.invert + 0.001, depth: 3.0, outfall: false });
     nodes.splice(nodes.length - 1, 0, js); const o = nodes.length - 1, s = nodes.length - 2;
     pipes.push({ name: 'C0', from: 0, to: s, L: L0 - stub, D: 0.6, inOffset: 0, outOffset: 0 }, { name: 'CS', from: s, to: o, L: stub, D: 0.6, inOffset: 0, outOffset: 0 });
   } else pipes.push({ name: 'C0', from: 0, to: nodes.length - 1, L: L0, D: 0.6, inOffset: 0, outOffset: 0 });
