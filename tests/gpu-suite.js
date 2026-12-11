@@ -115,6 +115,32 @@ export async function runGpuSuite(device, log = console.log, { only } = {}) {
   }
   if (only === 'walls') { await wallFriction(); return results; }
 
+  // Held water level as still water outside (surge fast loop P6, stageHead; benchmarks/surge/stage-head-sandbox.mjs):
+  // a level held on the j = 0 edge of a channel that drains freely at the far end, a pier in mid-channel. With the
+  // switch on, the GPU matches the CPU (edge level and the stagnation level at the pier within 2 cm), the total head
+  // just inside the edge is the held level within 1 cm and no stagnation point stands above it; off is identical on
+  // the GPU whether the option is absent or false, and still holds the level itself on the edge (the old behaviour).
+  async function stageHead() {
+    const dx = 4, nx = 24, ny = 60, T = 900, L = 1, i0 = 6, i1 = 18, g9 = 9.81, z = new Float64Array(nx * ny).fill(8), stageCells = [];
+    for (let j = 0; j < ny; j++) for (let i = i0; i < i1; i++) z[j * nx + i] = -2;
+    for (let j = 30; j < 33; j++) for (let i = 11; i < 13; i++) z[j * nx + i] = 8;
+    for (let i = i0; i < i1; i++) stageCells.push(i);
+    const opts = (on) => ({ nx, ny, dx, z, manning: 0.02, bc: { west: 'wall', east: 'wall', south: 'outflow', north: 'outflow' }, stageCells, hdry: 1e-5, hfront: 1e-3, ...(on === undefined ? {} : { stageHead: on }) });
+    const read = (h, hu, hv) => { let e = 0, v = 0; for (let i = i0; i < i1; i++) { e += (h[i] + z[i]) / (i1 - i0); v += Math.hypot(hu[i], hv[i]) / h[i] / (i1 - i0); }
+      return { edge: e, speed: v, head: e + v * v / (2 * g9), stag: Math.max(h[29 * nx + 11] + z[29 * nx + 11], h[29 * nx + 12] + z[29 * nx + 12]) }; };
+    async function gpu(on, t = T) { const g = new GPUSolver(device, opts(on)); g.setStage(L); g.setDepth((x, y, zz) => Math.max(0, 0 - zz)); await g.advance(t); const st = await g.readState(); g.destroy(); return st; }
+    function cpu(on) { const c = new CPUSolver(opts(on)); c.setStage(L); c.setDepth((x, y, zz) => Math.max(0, 0 - zz)); while (c.t < T - 1e-9) c.step(T - c.t); return read(c.field('h'), c.field('hu'), c.field('hv')); }
+    const sOn = await gpu(true), gOn = read(sOn.h, sOn.hu, sOn.hv), cOn = cpu(true), sOff = await gpu(false), gOff = read(sOff.h, sOff.hu, sOff.hv), a = await gpu(undefined, 300), b = await gpu(false, 300);
+    const same = ['h', 'hu', 'hv'].every(k => a[k].every((v, q) => Object.is(v, b[k][q])));
+    const r = results.stageHead = { gpuOn: gOn, cpuOn: cOn, gpuOff: gOff, offIdentical: same };
+    log(`stage head (surge P6): on, GPU edge ${gOn.edge.toFixed(3)} m head ${gOn.head.toFixed(3)} m stagnation ${gOn.stag.toFixed(3)} m; CPU edge ${cOn.edge.toFixed(3)} head ${cOn.head.toFixed(3)} stagnation ${cOn.stag.toFixed(3)}; off, GPU edge ${gOff.edge.toFixed(3)} head ${gOff.head.toFixed(3)}; off identical ${same} (held level ${L} m)`);
+    const bad = []; if (Math.abs(gOn.edge - cOn.edge) > 0.02 || Math.abs(gOn.stag - cOn.stag) > 0.02) bad.push('GPU vs CPU'); if (Math.abs(gOn.head - L) > 0.01) bad.push('head at the edge is not the held level');
+    if (gOn.stag > L + 0.005) bad.push('stagnation above the held level'); if (!same) bad.push('off not identical'); if (Math.abs(gOff.edge - L) > 0.005 || !(gOff.head > L + 0.2)) bad.push('off no longer the old edge');
+    if (bad.length) throw new Error(`stage head: ${bad.join(', ')}`);
+    return r;
+  }
+  if (only === 'stagehead') { await stageHead(); return results; }
+
 
   // Dam breaks
   for (const [name, hR] of [['stoker', 0.5], ['ritter', 0]]) {
@@ -130,6 +156,7 @@ export async function runGpuSuite(device, log = console.log, { only } = {}) {
   await sheetFlowF26();
   await bridgeLoss();
   await wallFriction();
+  await stageHead();
 
   // Lake at rest
   for (const [name, bump] of [['lakeSubmerged', 0.8], ['lakeIsland', 1.2]]) {
