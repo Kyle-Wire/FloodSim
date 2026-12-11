@@ -98,3 +98,10 @@ by default) clear K7's pipe books? Both switched on with `COMPOUND_HOT=1 COMPOUN
 - **Shut-gate rule: not K7's fault.** K7's manhole holds rain water behind the gate, so the rule never applies, and the
   books move by 0.015 points. K7's −1.2 % is still unexplained. `gateHold` stays off and unused by the app.
 - Normal setting rechecked after the merge (K5, K7, K12 under 'local'): unchanged. `npm test`: all 60 suites pass.
+
+## 11 Dec 2026, K13: a pipe buried under its outfall cell (results/2026-12-11T12-45-00Z-k13.json)
+
+Answer in CASES.md before the run. 'stage' passes all five rules. 'local' passes the drain and loop rules (97.6 % of
+the rain out, nothing taken back) but **fails SWMM continuity, −3.17 %**: 12 m³ stands in the pipe below the bed at the
+end and about 7 m³ of it was never supplied (FINDINGS F34). The loop seen in the Linden run is not reproduced, because
+this channel drains the discharge away. Count is now 'stage' 4 of 13, 'local' 10 of 13 (K7, K8, K13).
