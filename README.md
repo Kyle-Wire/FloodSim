@@ -1416,6 +1416,9 @@ water (bay, tidal creek, pond) lies within the shore distance (30 m) of it, the 
 water through a pipe laid to it and feels its level; other manholes near the same mapped point stay manholes. Off, or
 with no water near the mapped point, nothing changes (Linden Pl, 11 Dec 2026: a mapped outfall drained freely with its
 pipe below the water it empties into; `tests/run-infra-tests.mjs`, cases M0 to M2 in `benchmarks/tidal/sandbox`).
+Which level it feels follows the tailwater setting, as for every shore outfall: the tide record by default, the water
+standing at the outfall with `localTail`. A mapped outfall on a pond or lake therefore needs `localTail`, or it is given
+the bay's level (Linden Pl: pond 0.22 m at most, bay up to 1.64 m).
 New York City (NYC DEP) comes from NYC Open Data (Socrata): catch basins (2w2g-fk3i) and outfalls (8rjn-kpsh). Its
 combined-sewer test is the share of the area outside DEP's separate-storm-sewer (MS4) drainage areas, bundled as
 `src/nyc-ms4.js` (438 polygons, simplified to 30 m), since that layer is a download only: under half separate counts as
