@@ -22,3 +22,15 @@ Champion commit: main c605000   Candidate branch/commit: none (data only)   Floo
 5. **Cost.** CPU, under a minute, cloud container. No GPU. Cheaper test: none (this is already data only).
 
 ## Result (append only, never edit the lines above)
+11 Dec 2026, branch claude/project-thread-f9f6rh, `benchmarks/surge/mark_noise.py`, `results/mark-noise.json`,
+chart `results/12-surge-mark-noise.png`. 902 coastal NAVD88 Sandy marks (DEV, already read).
+- Bay/sound/river pairs within 100 m: 135 pairs at 65 places; one mark's noise **1.3 in** (90 % over places 0.8-1.7).
+  Excellent/Good pairs 0.8 in; Fair/Poor 1.3 in (pair median 2.4 in). Open-ocean pairs: only 3 (17 in), not usable.
+- Caveat found while running: 118 of the 136 pairs are on the same STN site (the same house), so their errors are not
+  independent and 1.3 in is a low bound. Pairs on the same water within 1 km (314, mostly different sites) give a pair
+  median of 2.4 in (single-mark ~1.7 in, includes real gradients). The tail is heavy: 1 pair in 10 disagrees by 12 in
+  or more (example 6080/6081, Hudson, 72 m apart, both "Good", 9.4 vs 12.0 ft).
+- **Forecast missed** (said 3-5 in; got 1.3, at most ~1.7-2.4 in). **Pass line: under 3 in, so transfer signal is left:**
+  the 5.6 in sensor-edge miss is not explained by mark noise. Next step as written: the Westport held-edge (stageHead)
+  GPU check (EXP-2026-402). Also learned: score with medians (the tail is marks, not physics) and flag pairs of marks
+  that disagree by more than a foot before an exam reads them.

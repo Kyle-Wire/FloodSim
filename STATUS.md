@@ -88,7 +88,7 @@ and inlet tiers, no PR), `claude/project-thread-qi310y` (+13, surge probe 5b), p
 2. River: no-survey bed range as product fallback; BO on channel and floodplain n on CPU strips; weir controls at CO/SD/CA.
 3. Tidal: one probe (TD) with drains to shore outfalls, already specified with a forecast.
 4. Compound: components first (tide-only passes dry tides, rain-only inland) before any coupled verdict.
-5. Surge: GPU test suite for `stageHead`, then Westport S7, then Michael marks split.
+5. Surge: EXP-2026-402 (`stageHead` GPU parity, ~3 min), then Westport S7, then Michael marks split.
 6. Sea-level rise: rerun L1/L2 only after off-site outlets can hold the edge level (FLD-E1).
 
 ## 11. Agent Instructions
@@ -137,13 +137,18 @@ Owner: the tidal thread (last: "Build and test tidal flooding"). Record: `benchm
 - Marsh streets (Snake Rd, Church Rd) lose height across marsh: keep out of drain verdicts.
 
 ## Storm surge
-Owner: the surge thread (last: "Build and test storm surge flooding"). Record: `benchmarks/surge/FASTLOOP.md`, `STORM2-PLAN.md`, open PR 65.
+Owner: "Improve storm surge flooding under the new standard" (11 Dec; before: "Build and test storm surge flooding").
+Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; experiments FloodSim/EXP-2026-401 on.
 
-- Sandy marks: gauge level on the model edge 0.34 to 0.15 m median miss on 3 practice sites (partial). Keyport rerun failed
-  its rule (bay marks 1.7 m low behind a wall, waves untested).
-- Built behind switches: `replayInflow`, `stageHead`, `edgeGaps` report, frozen scorer classes; wlGuard/wlBlend/wlLiftM test-only.
-- Owed: `npm run test:gpu` for stageHead on THE-COW (probe 5 failed rc=1 in GPU tests), one Westport S7 run, then pin, split Michael
-  2018 marks TEST/SEALED by location, CPU data check.
+- Sandy (DEV): split of each miss (chart `benchmarks/surge/results/11-surge-error-split.png`): gauge edge, edge error
+  9.7 in vs FloodSim's own transfer 0.8 in (19 marks, 6 boxes); sensor edge 5.6 vs 2.9 in (8 marks, 3 boxes). The edge
+  sea level sets the product number.
+- EXP-2026-401 (done): one Sandy mark's noise ~1.3 in (low bound; ~1.7-2.4 in across sites), heavy tail. The 2.9 in
+  transfer is not mark noise. Forecast (3-5 in) missed.
+- Built behind switches (PR 65): `replayInflow`, `stageHead`, `edgeGaps` report, frozen scorer classes; wlGuard/wlBlend/wlLiftM test-only.
+- Next: EXP-2026-402 stageHead GPU-vs-CPU parity (T3, ~3 min GPU, needs approval); then Westport S7 (T4, full proposal,
+  verifier); then pin, Michael location-only split, CPU data check. The GPU suite's BR-4 still-water failure does not
+  touch stageHead code (T0 review) and is Core's.
 
 ## Compound (rain + tide + river) and the one-run interface
 Owner: the compound thread (last: "Build and test compound flooding"). Record: `benchmarks/compound/FASTLOOP.md` (A1-A10), `INTERFACE.md`, open PR 64.
