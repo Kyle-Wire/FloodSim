@@ -17,7 +17,7 @@ import { toINP, outfallCells, DESIGN_DEFAULTS } from '../../src/drainage.js';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const NX = 200, NY = 6, DX = 1, A = DX * DX;
 const CANAL = 20, SENSOR = 150, INLETS = [50, 80, 110, 140, 170], ROW = 3;
-const PEAK = 1.40, MEAN = 0.20, AMP = PEAK - MEAN, TPEAK = 4 * 3600, PERIOD = 12.42 * 3600, HOURS = +(process.env.SHEET_HOURS ?? 7);
+const PEAK = +(process.env.SHEET_PEAK ?? 1.40), MEAN = +(process.env.SHEET_MEAN ?? 0.20), AMP = PEAK - MEAN, TPEAK = 4 * 3600, PERIOD = 12.42 * 3600, HOURS = +(process.env.SHEET_HOURS ?? 7);
 const k = (i, j) => j * NX + i;
 export const tide = (t) => MEAN + AMP * Math.cos(2 * Math.PI * (t - TPEAK) / PERIOD);
 
@@ -58,7 +58,7 @@ export async function runSheet(id, n, { every = 60, log = () => {} } = {}) {
   let swmm = null, cp = null, hub = null;
   if (net) {
     swmm = await loadSWMM();
-    swmm.open(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: true }));
+    swmm.open(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: !process.env.SHEET_NOSLOT, hotStage: process.env.SHEET_HOT ? z0 : null }));
     cp = new Coupler(sim, net, swmm, S.z, { interval: 2, twoWay: true, returns, tailwater: 'stage', stageRamp: 0 });
     cp.stage = z0; hub = new LinkHub(sim, [cp], 2);
   }
