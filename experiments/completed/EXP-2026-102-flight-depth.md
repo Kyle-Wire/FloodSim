@@ -19,3 +19,15 @@ Champion commit: main c605000   Candidate branch/commit: none (input diagnosis) 
 5. **Cost.** Seconds of CPU in the cloud, no GPU, no downloads.
 
 ## Result (append only, never edit the lines above)
+11 Dec 2026 ~23:30Z, `benchmarks/cycles/c3/flightdepth/` (flightdepth.py, flightdepth.json). n 16, flight-day depth mean 0.88 m,
+plain-mean LOO RMSE 0.508 m.
+- (a) 1.45 × BED-3 depth at Q_F: Spearman 0.61, LOO 0.392 (−23 %), bias −0.004 → **PASS**.
+- (b) Manning depth at Q_F: Spearman 0.70, LOO 0.346 (−32 %), bias −0.28 → **PASS** (bias just inside 0.3).
+- Side check, D vs reach slope: Spearman −0.05 (lidar water-surface slope −0.20) → **not met**: the "section minimum lands
+  downstream on a slope" reading of the negative D is not supported.
+- Post hoc only (not a test): D vs NWM Q_F/Q2 Spearman −0.43. The most negative D sit where NWM says the flight was at a high
+  flow (CA 1.22 × Q2, SD 0.76, WI 0.61), which is unlikely for a lidar flight. Lead: NWM overstates the flight-day flow there, so
+  the fitted flight-day stage is too high; USGS daily flow on the flight day (THE-COW) tests it.
+**Learned.** Scored on the clean target, gauge-free depth has skill (both forms), unlike P7/P10 on the mixed deficit. Upper
+bound caveat stands for (a) (BED-3 may have seen these surveys); (b) uses BED-3's width. So the open problem narrows to the
+DEM-position part D: where the DEM's channel sits against the flight-day water. Next: EXP-2026-103 on THE-COW (CPU).

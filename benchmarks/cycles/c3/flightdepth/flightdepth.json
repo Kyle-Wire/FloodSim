@@ -1,0 +1,199 @@
+{
+ "sites": [
+  {
+   "site": "010965852",
+   "state": "New Hampshire",
+   "depth": 1.086,
+   "D": 0.004,
+   "bed3": 1.091,
+   "manning": 0.814,
+   "slope": 0.002672020730395089,
+   "ws_slope": 0.00093,
+   "qratio": 0.266
+  },
+  {
+   "site": "01115276",
+   "state": "Rhode Island",
+   "depth": 0.327,
+   "D": -1.277,
+   "bed3": 0.464,
+   "manning": 0.219,
+   "slope": 0.004023655602817828,
+   "ws_slope": 0.03107,
+   "qratio": 0.128
+  },
+  {
+   "site": "01672500",
+   "state": "Virginia",
+   "depth": 1.28,
+   "D": 0.8,
+   "bed3": 1.565,
+   "manning": 0.841,
+   "slope": 0.0010018670014034226,
+   "ws_slope": 0.00045,
+   "qratio": 0.093
+  },
+  {
+   "site": "03202750",
+   "state": "West Virginia",
+   "depth": 0.939,
+   "D": -0.249,
+   "bed3": 0.174,
+   "manning": 0.239,
+   "slope": 0.003114356204147801,
+   "ws_slope": 0.00214,
+   "qratio": 0.014
+  },
+  {
+   "site": "03431060",
+   "state": "Tennessee",
+   "depth": 0.506,
+   "D": -0.066,
+   "bed3": 0.643,
+   "manning": 0.357,
+   "slope": 0.0012303624071295237,
+   "ws_slope": 0.00065,
+   "qratio": 0.009
+  },
+  {
+   "site": "03565500",
+   "state": "Tennessee",
+   "depth": 1.304,
+   "D": -0.334,
+   "bed3": 1.275,
+   "manning": 1.298,
+   "slope": 0.0010770289585626974,
+   "ws_slope": 0.00307,
+   "qratio": 0.246
+  },
+  {
+   "site": "04276842",
+   "state": "New York",
+   "depth": 1.417,
+   "D": 1.233,
+   "bed3": 0.961,
+   "manning": 0.381,
+   "slope": 0.013468354670551302,
+   "ws_slope": 0.01699,
+   "qratio": 0.121
+  },
+  {
+   "site": "05382325",
+   "state": "Wisconsin",
+   "depth": 1.779,
+   "D": -1.269,
+   "bed3": 1.841,
+   "manning": 1.754,
+   "slope": 0.0009075949982304668,
+   "ws_slope": 0.00076,
+   "qratio": 0.612
+  },
+  {
+   "site": "05454000",
+   "state": "Iowa",
+   "depth": 0.963,
+   "D": -0.593,
+   "bed3": 0.607,
+   "manning": 0.293,
+   "slope": 0.0011337549335372911,
+   "ws_slope": 0.00203,
+   "qratio": 0.017
+  },
+  {
+   "site": "06402430",
+   "state": "South Dakota",
+   "depth": 0.218,
+   "D": -1.488,
+   "bed3": 0.851,
+   "manning": 0.143,
+   "slope": 0.01753904372875644,
+   "ws_slope": 0.01185,
+   "qratio": 0.761
+  },
+  {
+   "site": "06923250",
+   "state": "Missouri",
+   "depth": 0.642,
+   "D": -0.422,
+   "bed3": 0.476,
+   "manning": 0.291,
+   "slope": 0.0007233437087585394,
+   "ws_slope": 0.00092,
+   "qratio": 0.004
+  },
+  {
+   "site": "07326000",
+   "state": "Oklahoma",
+   "depth": 0.203,
+   "D": 0.087,
+   "bed3": 0.753,
+   "manning": 0.537,
+   "slope": 0.0011115466826868792,
+   "ws_slope": 0.0029,
+   "qratio": 0.117
+  },
+  {
+   "site": "09258050",
+   "state": "Wyoming",
+   "depth": 0.218,
+   "D": -0.408,
+   "bed3": 0.382,
+   "manning": 0.088,
+   "slope": 0.0022396858856283883,
+   "ws_slope": 0.00104,
+   "qratio": 0.021
+  },
+  {
+   "site": "10140700",
+   "state": "Utah",
+   "depth": 1.428,
+   "D": -1.068,
+   "bed3": 0.964,
+   "manning": 0.863,
+   "slope": 0.002188822262978487,
+   "ws_slope": 0.00261,
+   "qratio": 0.287
+  },
+  {
+   "site": "10265150",
+   "state": "California",
+   "depth": 0.911,
+   "D": -0.941,
+   "bed3": 0.982,
+   "manning": 0.894,
+   "slope": 0.0062375183932503395,
+   "ws_slope": 0.00594,
+   "qratio": 1.217
+  },
+  {
+   "site": "13047600",
+   "state": "Idaho",
+   "depth": 0.902,
+   "D": 0.098,
+   "bed3": 1.027,
+   "manning": 0.602,
+   "slope": 0.0047536460097673885,
+   "ws_slope": 0.00557,
+   "qratio": 0.114
+  }
+ ],
+ "summary": {
+  "n": 16,
+  "loo_mean": 0.508,
+  "mean_depth": 0.883,
+  "bed3": {
+   "rho": 0.61,
+   "loo": 0.392,
+   "bias": -0.004,
+   "passes": true
+  },
+  "manning": {
+   "rho": 0.7,
+   "loo": 0.346,
+   "bias": -0.282,
+   "passes": true
+  },
+  "side_D_vs_reach_slope": -0.05,
+  "side_D_vs_lidar_ws_slope": -0.2
+ }
+}
