@@ -29,3 +29,10 @@ Champion commit: main c605000.   Candidate branch/commit: none (no code change; 
    path levels (done; they show the path opens but cannot say how fast water crosses it).
 
 ## Result (append only, never edit the lines above)
+**Amendment before any run (11 Dec 2026, 21:50Z).** Compound's EXP-2026-500 (FloodSim PR 73, an invented flat 1 m
+street) already shows the solver holds the tide level with no drains, and draws it down 2.4 in when synthetic inlets
+drain off-site. What 300 still adds is the real Hamilton ground at the production 2 m grid (coarsening, real crests and
+gutters). So 300 is cut to ONE run: 2 m, n x1, no drains. The 1 m and n x0.5 runs are made only if that run leaves
+102nd St 2 in or more short of the edge peak. Pass line 4 is read on the one run: within 1 in at all four streets drops
+H4 for the real geometry too. Harness `benchmarks/tidal/sandbox/sheet.mjs` (self-test passes: lake at rest 0.000 mm,
+books 0.0000 %); tide from `fetch_tide.mjs`.
