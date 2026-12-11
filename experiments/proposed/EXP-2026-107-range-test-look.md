@@ -47,3 +47,13 @@ look. Fewer than 6 scorable P3 sites: no verdict. Band50 and the high/low share 
 
 ## 11. Results / 12. Decision / 13. Findings
 (append only, after the look)
+
+## Amendment A1 (11 Dec 2026 ~22:40Z, before any P2/P3 run and before any level was read)
+Seen: RT-3's P1 file (`rt3/p1.json`, 5 Dec, tool fields only) passes 9 of 22 reserves; 2 are batch-4 sites (excluded above),
+leaving 7 (03080000, 01408000, 04072076, 01607500, 06102500, 03173000, 06625000). The other 13 fail on plan size or inflow
+cut, not tool faults. So the reserves alone cannot give 8.
+Change: (1) continue RT-3's draw (`draw.mjs`, same seed and rules, rows after 134) and take the next sites in draw order
+through P1/P2 until 8 pass P2, as section 8 already foresaw ("continued draw"). (2) If the continued draw cannot be run
+(tool or data failure, one retry), judge on 7 with **at least 5 of 7 inside band80** (P = 0.85 under true 80 % coverage, the
+closest to the 8-site rule's 0.80; 6 of 7 would be 0.58). Fewer than 6 scorable: no verdict, unchanged. Everything else stands.
+Note: the approval must be recorded by Kyle or the coordinator; the owner thread cannot record it (`exp.py approve` refused).
