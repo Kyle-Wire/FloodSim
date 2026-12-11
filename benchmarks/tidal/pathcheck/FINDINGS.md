@@ -313,3 +313,108 @@ at or below 0.32 m when its replays start. No scored number changes.
 
 **Not settled:** the last 0.11 m. A thin wall, curb or fence that bare-earth lidar misses, or the time a low gap takes to fill
 the bowl, would each do it. A street photo or a survey of the shore edge would tell.
+
+### Are the inputs right? Second lidar, gauge offset, onset from the map (`inputs.py`, `inputs_png.py`, `inputs.json`, `inputs.png`), 11 Dec 2026
+
+CPU only. No model run, score or event depth was read: observed onsets are the T-0 fits in `triage/onset.csv` (held-out days were dropped
+before fitting), on the Inwood scale for Jamaica Bay and Kings Point for City Island. Second ground: NYC's 2017 topobathymetric lidar
+(NOAA Digital Coast 9307, NOAA's public S3 bucket, already used by the ponding thread).
+
+**a. Ground at the sensors.** The model's ground is 3DEP `NY_CMPG_2013` at every sensor but four: the three on Snake Rd and Deerfield Rd use
+`NY_LongIsland_A24` (2024). The A24 and 2014 Long Island tiles overlap the other boxes but hold no data at their sensors.
+14 of 30 sensors differ by more than 2 in, 3 of them scored (102nd St, Ditmars St 2, Church Rd).
+
+| Box | Sensor | Model ground, m | City 2017, m | City minus model, in | Over 2 in |
+|---|---|---|---|---|---|
+| hamilton | Q - 161st Ave/99th St | 1.329 | 1.370 | +1.6 |  |
+| hamilton | Q - 102nd St/160th Ave | 1.256 | 1.319 | +2.5 | **yes** |
+| hamilton | Q - 1st St/104th St | 1.397 | 1.356 | -1.6 |  |
+| hamilton | Q - Davenport Ct 1 | 0.982 | 1.026 | +1.7 |  |
+| hamilton | Q - Davenport Ct 2 | 0.982 | 1.026 | +1.7 |  |
+| hamilton | Q - Russell St 1 | 1.214 | 1.229 | +0.6 |  |
+| hamilton | Q - Russell St 2 (info) | 1.158 | 1.228 | +2.8 | **yes** |
+| hamilton | Q - 164th Dr/104th St (info) | 1.498 | 1.313 | -7.3 | **yes** |
+| beach84 | Q - Beach 84 St | 1.023 | 1.041 | +0.7 |  |
+| beach84 | Q - Beach 84 St (2) | 0.955 | 0.935 | -0.8 |  |
+| beach84 | Q - Beach 90th St/ Rockaway Fwy (info) | 1.294 | 1.328 | +1.3 |  |
+| cityisland | BX - Ditmars St/Hunter Ave 2 | 1.377 | 1.431 | +2.1 | **yes** |
+| cityisland | BX - Ditmars St/Hunter Ave 1 (info) | 1.535 | 1.673 | +5.4 | **yes** |
+| cityisland | BX - Tier St/William Ave (info) | 3.083 | 3.286 | +8.0 | **yes** |
+| cityisland | BX - Cross St/Minnieford Ave (info) | 3.844 | 3.921 | +3.0 | **yes** |
+| cityisland | BX - Centre St/City Island Ave (info) | 3.840 | 3.936 | +3.8 | **yes** |
+| edgemere | Q - Beach 35 St/Beach Channel Dr | 1.212 | 1.234 | +0.9 |  |
+| edgemere | Q - Beach Channel Dr/Beach 38th St | 1.411 | 1.438 | +1.1 |  |
+| edgemere | Q - Beach 42nd St/Beach Channel Dr (info) | 1.454 | 1.539 | +3.3 | **yes** |
+| edgemere | Q - Beach 43rd St (info) | 1.498 | 1.327 | -6.7 | **yes** |
+| edgemere | Q - Deerfield Rd/Beach 28th St (info) | 1.823 | 1.894 | +2.8 | **yes** |
+| broadchannel | Q - Church Rd/E 6th Rd | 0.859 | 1.009 | +5.9 | **yes** |
+| broadchannel | Q - Church Rd/E 7th Rd (info) | 1.204 | 1.375 | +6.7 | **yes** |
+| broadchannel | Q - W 16th Rd/Cross Bay Blvd (info) | 1.842 | 1.880 | +1.5 |  |
+| broadchannel | Q - W16th Rd/Cross Bay Blvd (info) | 1.458 | 1.502 | +1.7 |  |
+| snakerd | Q - Brookville Blvd/ Snake Rd 1 | 0.902 | 0.913 | +0.4 |  |
+| snakerd | Q - Brookville Blvd/ Snake Rd 2 (info) | 0.939 | 0.991 | +2.0 |  |
+| snakerd | Q - Brookville Blvd/ Snake Rd 3 (info) | 1.000 | 0.913 | -3.4 | **yes** |
+| arverne | Q - Beach Chn Dr/ Beach 59th St | 1.193 | 1.206 | +0.5 |  |
+| arverne | Q - Beach 66th St/Thursby Ave (info) | 1.294 | 1.329 | +1.4 |  |
+
+The difference is mostly area-wide, not single points: on the streets the city's survey is higher in all 7 boxes.
+
+| Box | City 2017 minus model on the streets, median (middle half), in |
+|---|---|
+| broadchannel | +3.4 (+2.1 to +4.7) |
+| cityisland | +2.9 (+1.6 to +4.2) |
+| snakerd | +2.1 (+1.1 to +2.9) |
+| edgemere | +1.7 (+0.4 to +3.0) |
+| hamilton | +1.3 (+0.2 to +2.4) |
+| beach84 | +0.7 (-0.5 to +1.8) |
+| arverne | +0.6 (-0.7 to +1.8) |
+
+This does not say which survey is right. Street rebuilding between 2013 and 2017 would also show up here.
+
+**b. One offset per gauge: not supported.** Inwood has 12 usable sensors (Davenport Ct 2 left out: same point as Ct 1). Kings Point has 1, so
+nothing can be tested there. With seed 31 the held-out half gets worse. Over all 924 ways to halve the sensors an offset on the ground helps
+in 70 % (model lidar) or 50 % (city lidar), a coin toss on the better-fitting ground. Twelve sensors is few, but the
+misses are not one shared shift: they run from -1 to +19 in, and the large ones have local causes (rims, part c).
+
+| Inwood offset fitted on | Offset, in | Held-out miss before, in | After, in | Splits it helps, of 924 |
+|---|---|---|---|---|
+| Ground at the sensor, model lidar | +7.2 | 1.5 | 5.7 | 70% |
+| Ground at the sensor, city 2017 | +6.6 | 1.2 | 5.7 | 50% |
+| Map onset, model lidar | -2.8 | 7.0 | 7.0 | 7% |
+
+**c. Onset from the map.** The lowest tide at which the sea reaches the sensor over lidar ground, buildings as walls, nothing fitted.
+
+| Sensor | Onset seen, m | Model ground, m | Map onset, m | Seen minus map, in | Same, city 2017, in |
+|---|---|---|---|---|---|
+| Q - 161st Ave/99th St | 1.368 | 1.329 | 1.329 | +1.5 | -0.1 |
+| Q - 102nd St/160th Ave | 1.342 | 1.256 | 1.256 | +3.4 | +0.9 |
+| Q - 1st St/104th St | 1.390 | 1.397 | 1.397 | -0.3 | +0.8 |
+| Q - Davenport Ct 1 | 1.427 | 0.982 | 1.314 | +4.4 | +3.1 |
+| Q - Davenport Ct 2 | 1.411 | 0.982 | 1.314 | +3.8 | +2.5 |
+| Q - Russell St 1 | 1.286 | 1.214 | 1.214 | +2.8 | +1.2 |
+| Q - Beach 84 St | 1.121 | 1.023 | 1.700 | -22.8 | -15.0 |
+| Q - Beach 84 St (2) | 1.077 | 0.955 | 1.700 | -24.5 | -16.7 |
+| BX - Ditmars St/Hunter Ave 2 | 1.336 | 1.377 | 1.377 | -1.6 | -6.2 |
+| Q - Beach 35 St/Beach Channel Dr | 1.297 | 1.212 | 1.651 | -13.9 | -11.7 |
+| Q - Beach Channel Dr/Beach 38th St | 1.379 | 1.411 | 1.651 | -10.7 | -8.5 |
+| Q - Church Rd/E 6th Rd | 1.332 | 0.859 | 1.545 | -8.4 | -14.5 |
+| Q - Brookville Blvd/ Snake Rd 1 | 1.169 | 0.902 | 0.951 | +8.6 | +9.3 |
+| Q - Beach Chn Dr/ Beach 59th St | 1.231 | 1.193 | 1.701 | -18.5 | -17.4 |
+
+- **6 of 13 sensors flood 8 to 25 in before any land path opens** (Ct 2 not counted): both at Beach 84, Beach 35, Beach 38, Beach 59 and
+  Church Rd. Both surveys agree. So water gets there some other way. Storm drains are the likely one, not shown here; a gap or culvert
+  that lidar misses would do it too.
+- At the five Rockaway ones the onset is close to the street itself: -1 to +5 in from the sensor's ground. That is what backing up through
+  a drain at the sensor would look like.
+- The other 7 flood when the land path opens or later (-2 to +9 in). Snake Rd 1 is the outlier at +9 in, unexplained.
+- On the four open Hamilton streets (161st, 102nd, 1st, Russell 1) the median miss is 2.2 in on the model's lidar and 0.9 in on the city's.
+  These four were picked after seeing the result, so it is a lead, not a test.
+- City Island goes the other way: Ditmars St 2 is 2 in off on the model's lidar and 6 in off on the city's.
+
+Overall the map's median miss is 8.39 in, worse than simply using the sensor's ground (3.35 in), because of those six.
+
+**Window check.** Counting every window edge as open water at its own ground level changed only Church Rd (and Snake Rd 1 by 2 in). Broad Channel
+was rerun on a window reaching 1 to 2 km further and its land path stayed at 1.545 m.
+
+**What it means for TI2.** No datum shift is justified. Two input fixes are worth testing before it restarts: the city's 2017 ground at Hamilton, and a drain path
+at Beach 84, where a better tide alone cannot flood the street at the right time.
