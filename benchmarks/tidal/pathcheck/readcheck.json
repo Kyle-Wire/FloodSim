@@ -1,0 +1,914 @@
+{
+ "inwood_minus_sandyhook_m": 0.085,
+ "sensors": {
+  "Q - 102nd St/160th Ave": {
+   "box": "hamilton",
+   "lon": -73.831185,
+   "lat": 40.658779,
+   "street": "102nd Street",
+   "installed": "03/17/2023",
+   "removed": "04/03/2026",
+   "coord_decimals": 6,
+   "height_above_local_low_m": 0.299,
+   "ground_model_m": 1.256,
+   "ground_raw_lidar_m": 1.256,
+   "cell": "off street, open",
+   "m_to_street": 2.165,
+   "m_to_building": 8.982,
+   "nlcd": 24,
+   "model": {
+    "2m": {
+     "n": 14,
+     "min": 1.122,
+     "median": 1.283,
+     "max": 1.347
+    },
+    "5m": {
+     "n": 79,
+     "min": 1.122,
+     "median": 1.276,
+     "max": 1.746
+    },
+    "10m": {
+     "n": 308,
+     "min": 1.074,
+     "median": 1.289,
+     "max": 1.877
+    }
+   },
+   "raw": {
+    "2m": {
+     "n": 14,
+     "min": 1.122,
+     "median": 1.283,
+     "max": 1.347
+    },
+    "5m": {
+     "n": 79,
+     "min": 1.122,
+     "median": 1.276,
+     "max": 1.746
+    },
+    "10m": {
+     "n": 314,
+     "min": 1.074,
+     "median": 1.291,
+     "max": 1.877
+    }
+   },
+   "street_10m": {
+    "n": 159,
+    "min": 1.074,
+    "median": 1.249,
+    "max": 1.373
+   },
+   "point_above_low_m": {
+    "5m": 0.135,
+    "10m": 0.182,
+    "20m": 0.259
+   },
+   "onset_sandyhook_m": 1.257,
+   "onset_inwood_scale_m": 1.342,
+   "onset_minus_ground_m": 0.085,
+   "onset_csi": 0.72
+  },
+  "Q - 161st Ave/99th St": {
+   "box": "hamilton",
+   "lon": -73.833553,
+   "lat": 40.656567,
+   "street": "161st Avenue, Grimm Avenue",
+   "installed": "03/17/2023",
+   "removed": null,
+   "coord_decimals": 6,
+   "height_above_local_low_m": 0.583,
+   "ground_model_m": 1.329,
+   "ground_raw_lidar_m": 1.329,
+   "cell": "off street, open",
+   "m_to_street": 1.604,
+   "m_to_building": 7.457,
+   "nlcd": 24,
+   "model": {
+    "2m": {
+     "n": 13,
+     "min": 1.19,
+     "median": 1.329,
+     "max": 1.409
+    },
+    "5m": {
+     "n": 79,
+     "min": 1.148,
+     "median": 1.326,
+     "max": 1.912
+    },
+    "10m": {
+     "n": 302,
+     "min": 1.117,
+     "median": 1.319,
+     "max": 2.216
+    }
+   },
+   "raw": {
+    "2m": {
+     "n": 13,
+     "min": 1.19,
+     "median": 1.329,
+     "max": 1.409
+    },
+    "5m": {
+     "n": 79,
+     "min": 1.148,
+     "median": 1.326,
+     "max": 1.912
+    },
+    "10m": {
+     "n": 313,
+     "min": 1.117,
+     "median": 1.325,
+     "max": 2.216
+    }
+   },
+   "street_10m": {
+    "n": 156,
+    "min": 1.117,
+    "median": 1.254,
+    "max": 1.443
+   },
+   "point_above_low_m": {
+    "5m": 0.181,
+    "10m": 0.213,
+    "20m": 0.213
+   },
+   "onset_sandyhook_m": 1.283,
+   "onset_inwood_scale_m": 1.368,
+   "onset_minus_ground_m": 0.038,
+   "onset_csi": 0.78
+  },
+  "Q - Russell St 1": {
+   "box": "hamilton",
+   "lon": -73.831566,
+   "lat": 40.654312,
+   "street": "Russell Street",
+   "installed": "03/05/2021",
+   "removed": null,
+   "coord_decimals": 6,
+   "height_above_local_low_m": 0.155,
+   "ground_model_m": 1.214,
+   "ground_raw_lidar_m": 1.214,
+   "cell": "street",
+   "m_to_street": 0.398,
+   "m_to_building": 4.924,
+   "nlcd": 24,
+   "model": {
+    "2m": {
+     "n": 13,
+     "min": 1.167,
+     "median": 1.222,
+     "max": 1.446
+    },
+    "5m": {
+     "n": 78,
+     "min": 1.13,
+     "median": 1.223,
+     "max": 1.66
+    },
+    "10m": {
+     "n": 249,
+     "min": 1.046,
+     "median": 1.239,
+     "max": 1.66
+    }
+   },
+   "raw": {
+    "2m": {
+     "n": 13,
+     "min": 1.167,
+     "median": 1.222,
+     "max": 1.446
+    },
+    "5m": {
+     "n": 79,
+     "min": 1.13,
+     "median": 1.225,
+     "max": 1.66
+    },
+    "10m": {
+     "n": 316,
+     "min": 1.046,
+     "median": 1.342,
+     "max": 1.721
+    }
+   },
+   "street_10m": {
+    "n": 154,
+    "min": 1.046,
+    "median": 1.187,
+    "max": 1.621
+   },
+   "point_above_low_m": {
+    "5m": 0.084,
+    "10m": 0.168,
+    "20m": 1.148
+   },
+   "onset_sandyhook_m": 1.201,
+   "onset_inwood_scale_m": 1.286,
+   "onset_minus_ground_m": 0.072,
+   "onset_csi": 0.55
+  },
+  "Q - 1st St/104th St": {
+   "box": "hamilton",
+   "lon": -73.828642,
+   "lat": 40.655908,
+   "street": "1st Street",
+   "installed": "03/17/2023",
+   "removed": null,
+   "coord_decimals": 6,
+   "height_above_local_low_m": 0.302,
+   "ground_model_m": 1.397,
+   "ground_raw_lidar_m": 1.397,
+   "cell": "off street, open",
+   "m_to_street": 3.064,
+   "m_to_building": 9.293,
+   "nlcd": 24,
+   "model": {
+    "2m": {
+     "n": 12,
+     "min": 1.235,
+     "median": 1.383,
+     "max": 1.452
+    },
+    "5m": {
+     "n": 78,
+     "min": 0.974,
+     "median": 1.365,
+     "max": 1.684
+    },
+    "10m": {
+     "n": 310,
+     "min": 0.889,
+     "median": 1.309,
+     "max": 1.837
+    }
+   },
+   "raw": {
+    "2m": {
+     "n": 12,
+     "min": 1.235,
+     "median": 1.383,
+     "max": 1.452
+    },
+    "5m": {
+     "n": 78,
+     "min": 0.974,
+     "median": 1.365,
+     "max": 1.684
+    },
+    "10m": {
+     "n": 312,
+     "min": 0.889,
+     "median": 1.312,
+     "max": 1.837
+    }
+   },
+   "street_10m": {
+    "n": 184,
+    "min": 0.889,
+    "median": 1.133,
+    "max": 1.43
+   },
+   "point_above_low_m": {
+    "5m": 0.423,
+    "10m": 0.508,
+    "20m": 0.508
+   },
+   "onset_sandyhook_m": 1.305,
+   "onset_inwood_scale_m": 1.39,
+   "onset_minus_ground_m": -0.007,
+   "onset_csi": 0.63
+  },
+  "Q - Davenport Ct 1": {
+   "box": "hamilton",
+   "lon": -73.830559,
+   "lat": 40.653387,
+   "street": "Davenport Court",
+   "installed": "03/05/2021",
+   "removed": null,
+   "coord_decimals": 6,
+   "height_above_local_low_m": 0.177,
+   "ground_model_m": 0.982,
+   "ground_raw_lidar_m": 0.982,
+   "cell": "off street, open",
+   "m_to_street": 0.798,
+   "m_to_building": 10.984,
+   "nlcd": 23,
+   "model": {
+    "2m": {
+     "n": 13,
+     "min": 0.918,
+     "median": 0.953,
+     "max": 1.142
+    },
+    "5m": {
+     "n": 79,
+     "min": 0.918,
+     "median": 1.019,
+     "max": 1.398
+    },
+    "10m": {
+     "n": 316,
+     "min": 0.896,
+     "median": 1.104,
+     "max": 1.572
+    }
+   },
+   "raw": {
+    "2m": {
+     "n": 13,
+     "min": 0.918,
+     "median": 0.953,
+     "max": 1.142
+    },
+    "5m": {
+     "n": 79,
+     "min": 0.918,
+     "median": 1.019,
+     "max": 1.398
+    },
+    "10m": {
+     "n": 316,
+     "min": 0.896,
+     "median": 1.105,
+     "max": 1.572
+    }
+   },
+   "street_10m": {
+    "n": 135,
+    "min": 0.899,
+    "median": 1.003,
+    "max": 1.309
+   },
+   "point_above_low_m": {
+    "5m": 0.065,
+    "10m": 0.086,
+    "20m": 0.217
+   },
+   "onset_sandyhook_m": 1.342,
+   "onset_inwood_scale_m": 1.427,
+   "onset_minus_ground_m": 0.444,
+   "onset_csi": 0.51
+  },
+  "Q - Beach 84 St": {
+   "box": "beach84",
+   "lon": -73.80996,
+   "lat": 40.59136,
+   "street": "Beach 84th Street",
+   "installed": "12/10/2021",
+   "removed": null,
+   "coord_decimals": 5,
+   "height_above_local_low_m": 0.21,
+   "ground_model_m": 1.023,
+   "ground_raw_lidar_m": 1.023,
+   "cell": "street",
+   "m_to_street": 0.452,
+   "m_to_building": 9.58,
+   "nlcd": 24,
+   "model": {
+    "2m": {
+     "n": 13,
+     "min": 0.978,
+     "median": 1.023,
+     "max": 1.047
+    },
+    "5m": {
+     "n": 80,
+     "min": 0.956,
+     "median": 1.019,
+     "max": 1.086
+    },
+    "10m": {
+     "n": 314,
+     "min": 0.879,
+     "median": 1.017,
+     "max": 1.79
+    }
+   },
+   "raw": {
+    "2m": {
+     "n": 13,
+     "min": 0.978,
+     "median": 1.023,
+     "max": 1.047
+    },
+    "5m": {
+     "n": 80,
+     "min": 0.956,
+     "median": 1.019,
+     "max": 1.086
+    },
+    "10m": {
+     "n": 315,
+     "min": 0.879,
+     "median": 1.017,
+     "max": 1.79
+    }
+   },
+   "street_10m": {
+    "n": 136,
+    "min": 0.879,
+    "median": 0.987,
+    "max": 1.061
+   },
+   "point_above_low_m": {
+    "5m": 0.067,
+    "10m": 0.143,
+    "20m": 0.182
+   },
+   "onset_sandyhook_m": 1.036,
+   "onset_inwood_scale_m": 1.121,
+   "onset_minus_ground_m": 0.098,
+   "onset_csi": 0.67
+  }
+ },
+ "rows": [
+  {
+   "name": "Q - 102nd St/160th Ave",
+   "date": "2024-11-15",
+   "inwood_m": 1.561,
+   "rockaway_inlet_m": 1.585,
+   "ground_point": 1.256,
+   "ground_5m_low": 1.122,
+   "ground_2m_median": 1.283,
+   "obs_in": 9.21,
+   "TO": {
+    "wse_point": null,
+    "wse_5m_median": 1.243,
+    "wse_5m_range": [
+     1.243,
+     1.243
+    ],
+    "wet_share_5m": 0.16,
+    "point": 0.0,
+    "low5": 4.76,
+    "med2": 0.0,
+    "level5": 0.0
+   },
+   "TI": {
+    "wse_point": 1.502,
+    "wse_5m_median": 1.501,
+    "wse_5m_range": [
+     1.499,
+     1.503
+    ],
+    "wet_share_5m": 0.86,
+    "point": 9.68,
+    "low5": 14.95,
+    "med2": 8.64,
+    "level5": 9.63
+   },
+   "level_point": 1.49,
+   "level_5m_low": 1.356
+  },
+  {
+   "name": "Q - 102nd St/160th Ave",
+   "date": "2025-03-01",
+   "inwood_m": 1.292,
+   "rockaway_inlet_m": 1.262,
+   "ground_point": 1.256,
+   "ground_5m_low": 1.122,
+   "ground_2m_median": 1.283,
+   "obs_in": 0.0,
+   "TO": {
+    "wse_point": null,
+    "wse_5m_median": null,
+    "wse_5m_range": null,
+    "wet_share_5m": 0.0,
+    "point": 0.0,
+    "low5": 0.0,
+    "med2": 0.0,
+    "level5": 0.0
+   },
+   "TI": {
+    "wse_point": null,
+    "wse_5m_median": null,
+    "wse_5m_range": null,
+    "wet_share_5m": 0.0,
+    "point": 0.0,
+    "low5": 0.0,
+    "med2": 0.0,
+    "level5": 0.0
+   }
+  },
+  {
+   "name": "Q - 161st Ave/99th St",
+   "date": "2024-11-15",
+   "inwood_m": 1.561,
+   "rockaway_inlet_m": 1.585,
+   "ground_point": 1.329,
+   "ground_5m_low": 1.148,
+   "ground_2m_median": 1.329,
+   "obs_in": 7.6,
+   "TO": {
+    "wse_point": 1.461,
+    "wse_5m_median": 1.461,
+    "wse_5m_range": [
+     1.461,
+     1.462
+    ],
+    "wet_share_5m": 0.8,
+    "point": 5.2,
+    "low5": 12.32,
+    "med2": 5.2,
+    "level5": 5.2
+   },
+   "TI": {
+    "wse_point": 1.559,
+    "wse_5m_median": 1.559,
+    "wse_5m_range": [
+     1.559,
+     1.559
+    ],
+    "wet_share_5m": 0.84,
+    "point": 9.04,
+    "low5": 16.16,
+    "med2": 9.04,
+    "level5": 9.04
+   },
+   "level_point": 1.522,
+   "level_5m_low": 1.341
+  },
+  {
+   "name": "Q - 161st Ave/99th St",
+   "date": "2025-03-01",
+   "inwood_m": 1.292,
+   "rockaway_inlet_m": 1.262,
+   "ground_point": 1.329,
+   "ground_5m_low": 1.148,
+   "ground_2m_median": 1.329,
+   "obs_in": 0.0,
+   "TO": {
+    "wse_point": null,
+    "wse_5m_median": null,
+    "wse_5m_range": null,
+    "wet_share_5m": 0.0,
+    "point": 0.0,
+    "low5": 0.0,
+    "med2": 0.0,
+    "level5": 0.0
+   },
+   "TI": {
+    "wse_point": null,
+    "wse_5m_median": null,
+    "wse_5m_range": null,
+    "wet_share_5m": 0.0,
+    "point": 0.0,
+    "low5": 0.0,
+    "med2": 0.0,
+    "level5": 0.0
+   }
+  },
+  {
+   "name": "Q - Russell St 1",
+   "date": "2024-11-15",
+   "inwood_m": 1.561,
+   "rockaway_inlet_m": 1.585,
+   "ground_point": 1.214,
+   "ground_5m_low": 1.13,
+   "ground_2m_median": 1.222,
+   "obs_in": 12.83,
+   "TO": {
+    "wse_point": 1.464,
+    "wse_5m_median": 1.464,
+    "wse_5m_range": [
+     1.464,
+     1.464
+    ],
+    "wet_share_5m": 0.71,
+    "point": 9.83,
+    "low5": 13.15,
+    "med2": 9.53,
+    "level5": 9.83
+   },
+   "TI": {
+    "wse_point": 1.561,
+    "wse_5m_median": 1.561,
+    "wse_5m_range": [
+     1.561,
+     1.562
+    ],
+    "wet_share_5m": 0.91,
+    "point": 13.67,
+    "low5": 17.0,
+    "med2": 13.37,
+    "level5": 13.67
+   },
+   "level_point": 1.54,
+   "level_5m_low": 1.456
+  },
+  {
+   "name": "Q - Russell St 1",
+   "date": "2025-03-01",
+   "inwood_m": 1.292,
+   "rockaway_inlet_m": 1.262,
+   "ground_point": 1.214,
+   "ground_5m_low": 1.13,
+   "ground_2m_median": 1.222,
+   "obs_in": 0.0,
+   "TO": {
+    "wse_point": null,
+    "wse_5m_median": null,
+    "wse_5m_range": null,
+    "wet_share_5m": 0.0,
+    "point": 0.0,
+    "low5": 0.0,
+    "med2": 0.0,
+    "level5": 0.0
+   },
+   "TI": {
+    "wse_point": 1.296,
+    "wse_5m_median": 1.296,
+    "wse_5m_range": [
+     1.296,
+     1.296
+    ],
+    "wet_share_5m": 0.58,
+    "point": 3.22,
+    "low5": 6.54,
+    "med2": 2.91,
+    "level5": 3.22
+   }
+  },
+  {
+   "name": "Q - 1st St/104th St",
+   "date": "2024-11-15",
+   "inwood_m": 1.561,
+   "rockaway_inlet_m": 1.585,
+   "ground_point": 1.397,
+   "ground_5m_low": 0.974,
+   "ground_2m_median": 1.383,
+   "obs_in": 12.87,
+   "TO": {
+    "wse_point": null,
+    "wse_5m_median": 1.124,
+    "wse_5m_range": [
+     1.124,
+     1.124
+    ],
+    "wet_share_5m": 0.17,
+    "point": 0.0,
+    "low5": 5.91,
+    "med2": 0.0,
+    "level5": 0.0
+   },
+   "TI": {
+    "wse_point": 1.559,
+    "wse_5m_median": 1.559,
+    "wse_5m_range": [
+     1.559,
+     1.559
+    ],
+    "wet_share_5m": 0.87,
+    "point": 6.38,
+    "low5": 23.03,
+    "med2": 6.93,
+    "level5": 6.38
+   },
+   "level_point": 1.724,
+   "level_5m_low": 1.301
+  },
+  {
+   "name": "Q - 1st St/104th St",
+   "date": "2025-03-01",
+   "inwood_m": 1.292,
+   "rockaway_inlet_m": 1.262,
+   "ground_point": 1.397,
+   "ground_5m_low": 0.974,
+   "ground_2m_median": 1.383,
+   "obs_in": 0.0,
+   "TO": {
+    "wse_point": null,
+    "wse_5m_median": null,
+    "wse_5m_range": null,
+    "wet_share_5m": 0.0,
+    "point": 0.0,
+    "low5": 0.0,
+    "med2": 0.0,
+    "level5": 0.0
+   },
+   "TI": {
+    "wse_point": null,
+    "wse_5m_median": null,
+    "wse_5m_range": null,
+    "wet_share_5m": 0.0,
+    "point": 0.0,
+    "low5": 0.0,
+    "med2": 0.0,
+    "level5": 0.0
+   }
+  },
+  {
+   "name": "Q - Davenport Ct 1",
+   "date": "2024-11-15",
+   "inwood_m": 1.561,
+   "rockaway_inlet_m": 1.585,
+   "ground_point": 0.982,
+   "ground_5m_low": 0.918,
+   "ground_2m_median": 0.953,
+   "obs_in": 19.02,
+   "TO": {
+    "wse_point": 1.248,
+    "wse_5m_median": 1.248,
+    "wse_5m_range": [
+     1.248,
+     1.248
+    ],
+    "wet_share_5m": 0.8,
+    "point": 10.45,
+    "low5": 12.99,
+    "med2": 11.63,
+    "level5": 10.45
+   },
+   "TI": {
+    "wse_point": 1.56,
+    "wse_5m_median": 1.56,
+    "wse_5m_range": [
+     1.56,
+     1.56
+    ],
+    "wet_share_5m": 1.0,
+    "point": 22.74,
+    "low5": 25.28,
+    "med2": 23.91,
+    "level5": 22.74
+   },
+   "level_point": 1.466,
+   "level_5m_low": 1.401
+  },
+  {
+   "name": "Q - Davenport Ct 1",
+   "date": "2025-03-01",
+   "inwood_m": 1.292,
+   "rockaway_inlet_m": 1.262,
+   "ground_point": 0.982,
+   "ground_5m_low": 0.918,
+   "ground_2m_median": 0.953,
+   "obs_in": 0.0,
+   "TO": {
+    "wse_point": null,
+    "wse_5m_median": null,
+    "wse_5m_range": null,
+    "wet_share_5m": 0.0,
+    "point": 0.0,
+    "low5": 0.0,
+    "med2": 0.0,
+    "level5": 0.0
+   },
+   "TI": {
+    "wse_point": null,
+    "wse_5m_median": null,
+    "wse_5m_range": null,
+    "wet_share_5m": 0.0,
+    "point": 0.0,
+    "low5": 0.0,
+    "med2": 0.0,
+    "level5": 0.0
+   }
+  },
+  {
+   "name": "Q - Beach 84 St",
+   "date": "2024-11-15",
+   "inwood_m": 1.561,
+   "rockaway_inlet_m": 1.585,
+   "ground_point": 1.023,
+   "ground_5m_low": 0.956,
+   "ground_2m_median": 1.023,
+   "obs_in": 21.65,
+   "TO": {
+    "wse_point": null,
+    "wse_5m_median": null,
+    "wse_5m_range": null,
+    "wet_share_5m": 0.0,
+    "point": 0.0,
+    "low5": 0.0,
+    "med2": 0.0,
+    "level5": 0.0
+   },
+   "TI": {
+    "wse_point": null,
+    "wse_5m_median": null,
+    "wse_5m_range": null,
+    "wet_share_5m": 0.0,
+    "point": 0.0,
+    "low5": 0.0,
+    "med2": 0.0,
+    "level5": 0.0
+   },
+   "level_point": 1.573,
+   "level_5m_low": 1.506
+  },
+  {
+   "name": "Q - Beach 84 St",
+   "date": "2025-03-01",
+   "inwood_m": 1.292,
+   "rockaway_inlet_m": 1.262,
+   "ground_point": 1.023,
+   "ground_5m_low": 0.956,
+   "ground_2m_median": 1.023,
+   "obs_in": 5.87,
+   "TO": {
+    "wse_point": null,
+    "wse_5m_median": null,
+    "wse_5m_range": null,
+    "wet_share_5m": 0.0,
+    "point": 0.0,
+    "low5": 0.0,
+    "med2": 0.0,
+    "level5": 0.0
+   },
+   "TI": {
+    "wse_point": null,
+    "wse_5m_median": null,
+    "wse_5m_range": null,
+    "wet_share_5m": 0.0,
+    "point": 0.0,
+    "low5": 0.0,
+    "med2": 0.0,
+    "level5": 0.0
+   },
+   "level_point": 1.172,
+   "level_5m_low": 1.105
+  }
+ ],
+ "reads": {
+  "point": {
+   "TO": {
+    "wet_median_abs_miss_in": 8.57,
+    "over_6in": 4,
+    "bias_in": -5.3,
+    "wet_dry_right": 8
+   },
+   "TI": {
+    "wet_median_abs_miss_in": 3.72,
+    "over_6in": 2,
+    "bias_in": -2.03,
+    "wet_dry_right": 9
+   }
+  },
+  "low5": {
+   "TO": {
+    "wet_median_abs_miss_in": 5.87,
+    "over_6in": 3,
+    "bias_in": -3.33,
+    "wet_dry_right": 10
+   },
+   "TI": {
+    "wet_median_abs_miss_in": 6.26,
+    "over_6in": 4,
+    "bias_in": 1.16,
+    "wet_dry_right": 9
+   }
+  },
+  "med2": {
+   "TO": {
+    "wet_median_abs_miss_in": 7.39,
+    "over_6in": 4,
+    "bias_in": -5.22,
+    "wet_dry_right": 8
+   },
+   "TI": {
+    "wet_median_abs_miss_in": 4.89,
+    "over_6in": 1,
+    "bias_in": -2.02,
+    "wet_dry_right": 9
+   }
+  },
+  "level5": {
+   "TO": {
+    "wet_median_abs_miss_in": 8.57,
+    "over_6in": 4,
+    "bias_in": -5.3,
+    "wet_dry_right": 8
+   },
+   "TI": {
+    "wet_median_abs_miss_in": 3.72,
+    "over_6in": 2,
+    "bias_in": -2.03,
+    "wet_dry_right": 9
+   }
+  }
+ },
+ "russell_outage": {
+  "last_before": "2025-02-27 12:29:43",
+  "first_after": "2025-03-06 06:03:40",
+  "floods_per_month": {
+   "2024-11": 4,
+   "2024-12": 0,
+   "2025-01": 0,
+   "2025-02": 2,
+   "2025-03": 3,
+   "2025-04": 2,
+   "2025-05": 1
+  },
+  "inwood_minus_ground_m": 0.078,
+  "inwood_minus_onset_m": 0.006,
+  "sandyhook_peak_m": 1.162
+ }
+}

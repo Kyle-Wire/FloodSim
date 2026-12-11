@@ -228,3 +228,60 @@ Post hoc, for the next read rule, not for this verdict: the two reads disagree a
 plus ground at the point gives a water level of 1.465 to 1.573 m at 5 of 6 sensors (Inwood 1.561); with the lowest ground
 within 5 m it gives 1.301 to 1.506 m at all 6, below Inwood by 0.06 to 0.26 m. So the 5 m read looks biased toward too much
 water (its ground is 0.06 to 0.42 m lower), and the Battery's low tide was partly cancelling that. Six sensors, one tide.
+
+### Sensor read check (`readcheck.py`, `readcheck_dem.mjs`, `readcheck.json`, `readcheck.png`), 11 Dec 2026
+
+CPU only, no run, scoring rule unchanged. Post hoc: every candidate read below was computed on rows already scored. Levels in
+m NAVD88. Depth source: the DEV rows already in the results files. `onset.csv` drops TEST, SEALED and 26-27 Sep 2026 days.
+The FloodNet table gives a position and "sensor ground height above local low point"; no mount or pole-offset field.
+
+**Ground.** The model's ground equals the raw 3DEP lidar at all six points (Hamilton: NY_CMPG_2013). The model has no curbs
+(curb = 0). "Onset" = the tide at which the sensor starts to flood (Sandy Hook fit, moved to the Inwood scale by +0.085 m,
+the mean 30-day difference): a check on the ground that does not use lidar.
+
+| sensor | cell (m to street / building) | ground at point | within 2 m, min / med / max | within 5 m | within 10 m | onset | onset - ground |
+|---|---|---|---|---|---|---|---|
+| 102nd St/160th Ave | off street (2.2 / 9.0) | 1.256 | 1.12 / 1.28 / 1.35 | 1.12 / 1.28 / 1.75 | 1.07 / 1.29 / 1.88 | 1.342 | +0.09 |
+| 161st Ave/99th St | off street (1.6 / 7.5) | 1.329 | 1.19 / 1.33 / 1.41 | 1.15 / 1.33 / 1.91 | 1.12 / 1.32 / 2.22 | 1.368 | +0.04 |
+| Russell St 1 | street (0 / 4.9) | 1.214 | 1.17 / 1.22 / 1.45 | 1.13 / 1.22 / 1.66 | 1.05 / 1.24 / 1.66 | 1.286 | +0.07 |
+| 1st St/104th St | off street (3.1 / 9.3) | 1.397 | 1.24 / 1.38 / 1.45 | 0.97 / 1.37 / 1.68 | 0.89 / 1.31 / 1.84 | 1.390 | -0.01 |
+| Davenport Ct 1 | off street (0.8 / 11.0) | 0.982 | 0.92 / 0.95 / 1.14 | 0.92 / 1.02 / 1.40 | 0.90 / 1.10 / 1.57 | 1.427 | +0.44 |
+| Beach 84 St | street (0 / 9.6) | 1.023 | 0.98 / 1.02 / 1.05 | 0.96 / 1.02 / 1.09 | 0.88 / 1.02 / 1.79 | 1.121 | +0.10 |
+
+At five of six the onset is -0.01 to +0.10 m from the point's ground, so the point's ground is right to about 0.1 m. Against the
+lowest ground within 5 m it would be 0.16 to 0.42 m off. No point sits in a building.
+
+**Level miss or ground miss? 15 Nov 2024** (Inwood 1.561, Rockaway Inlet 1.585). The model's surface is flat within 5 m (range
+0.004 m or less), so a point read and a level read are the same thing.
+
+| sensor | observed level, point ground | same reading, lowest ground in 5 m | TO level | TI level | TI - observed | reading |
+|---|---|---|---|---|---|---|
+| 102nd St/160th Ave | 1.490 | 1.356 | 1.243 (below the sensor's ground) | 1.501 | +0.01 | right |
+| 161st Ave/99th St | 1.522 | 1.341 | 1.461 | 1.559 | +0.04 | right |
+| Russell St 1 | 1.540 | 1.456 | 1.464 | 1.561 | +0.02 | right |
+| 1st St/104th St | 1.724 | 1.301 | 1.124 (below the sensor's ground) | 1.559 | -0.17 | the observed level is over every gauge |
+| Davenport Ct 1 | 1.466 | 1.401 | 1.248 | 1.560 | +0.09 | level miss: the model fills it to the tide, the street did not |
+| Beach 84 St | 1.573 | 1.506 | dry | dry | no water | level miss: no path |
+
+So the 5 m read hid TO's misses: it credited TO with 4.8 and 5.9 in at 102nd St and 1st St from water standing lower than the
+sensor's own ground (16 to 17 % of the cells within 5 m wet), and it charges TI 3 to 17 in extra at levels that are right.
+
+**Russell St 1, 1 Mar 2025: an outage is unlikely.** It recorded floods starting 27 Feb and 6 Mar (dates only). Inwood peaked
+0.078 m over its ground but 0.006 m over its onset: a coin-flip tide, so a true dry reading is plausible. TI's 3.2 in is the tide
+(1.296) minus the ground.
+**1st St/104th St: the ground is plausible, the reading is not settled.** Its onset (1.390) agrees with 1.397. But ground falls to
+1.235 within 2 m, and at that height the reading would be 1.562, the Inwood peak. A position error of 2 m or a bad reading
+would both do it; this data cannot tell. Keep it flagged.
+**Davenport Ct 1** floods only from a tide of about 1.43, 0.44 m over its ground. Something holds water out that the lidar ground
+does not show the model (a low wall, a berm or a drain flap: not checked). TO's lower level came from the lower tide.
+
+| read | TO: wet median miss / over 6 in / wet-dry right | TI |
+|---|---|---|
+| point | 8.57 in / 4 / 8 | 3.72 in / 2 / 9 |
+| water level within 5 m, against the sensor's own ground | 8.57 / 4 / 8 | 3.72 / 2 / 9 |
+| median within 2 m | 7.39 / 4 / 8 | 4.89 / 1 / 9 |
+| deepest within 5 m (the rule now) | 5.87 / 3 / 10 | 6.26 / 4 / 9 |
+
+**Recommended, for future scores only:** compare water levels. Model level = median max water surface of the open wet cells within
+5 m; model depth = that level minus the ground at the sensor point, never below 0; wet = 2 in or more. It is the point read,
+but still works if the sensor's own cell is a bump. B1 is read at the point. The TI verdict under A4 stands.
