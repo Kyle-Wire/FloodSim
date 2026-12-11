@@ -8,6 +8,9 @@ sensor (no connection path, no dynamics); B2 sensor-fit still water (triage/onse
 The read for every verdict (A5, 11 Dec 2026): model level = median water surface of the open wet cells within 5 m; depth =
 that level minus the ground at the sensor point, never below 0. The plain point read (A1) and the deepest open cell within
 5 m (A2) are still printed beside it, not for a verdict. B0 and B1 are read at the point.
+Rain screen (A5.2): a replay with more than 2.5 mm of rain from 12 h before to 6 h after its high water is refused. Guard: where more
+than 2.5 mm fell earlier in the replay, the model's water about 6 h before high water (--before, from pathcheck/before.mjs) is
+printed, and 0.5 in or more is flagged as possibly rain water: shown, not dropped.
 Only DEV dates are scored: a date inside a TEST or SEALED episode is refused.
 """
 import argparse, csv, json, os, glob, datetime as dt, statistics as st
@@ -15,7 +18,7 @@ import numpy as np
 csv.field_size_limit(10**9)
 ap = argparse.ArgumentParser(); ap.add_argument('--events', required=True); ap.add_argument('--sensors', required=True)
 ap.add_argument('--projects', default=os.environ.get('FLOODSIM_PROJECTS', os.path.join(os.path.expanduser('~'), 'Documents', 'FloodSim Projects')))
-ap.add_argument('--tag', default=''); ap.add_argument('--out', default=None); A = ap.parse_args()
+ap.add_argument('--tag', default=''); ap.add_argument('--out', default=None); ap.add_argument('--before', default=None); A = ap.parse_args()
 here = os.path.dirname(os.path.abspath(__file__))
 SJ = json.load(open(os.path.join(here, 'sites.json'))); BJ = json.load(open(os.path.join(here, 'boxes.json')))
 held = set()
@@ -67,6 +70,29 @@ def level5(L, lon, lat, R=5.0, wet=0.02):
     jj, ii = np.mgrid[j0:j1, i0:i1]; w = L['ws'][j0:j1, i0:i1]; d = np.nan_to_num(L['md'][j0:j1, i0:i1], nan=0.0)
     k = (np.hypot(ii + .5 - ci, jj + .5 - cj) * L['dx'] <= R) & ~L['bld'][j0:j1, i0:i1] & (d > wet) & np.isfinite(w) & (w > -50)
     return True, (float(np.median(w[k])) if k.any() else None)
+def rain_mm(st, thw):
+    """(rain in mm from 12 h before to 6 h after high water, rain earlier in the replay, start). Blocks that straddle a limit count whole."""
+    v = st.get('intensityMMHR'); total = st.get('totalMM', st.get('total'))
+    if not v or not st.get('startUTC'): return total, 0.0, None
+    t0 = dt.datetime.fromisoformat(st['startUTC'].replace('Z', '')).replace(tzinfo=None); b = dt.timedelta(minutes=st['blockMin']); near = early = 0.0
+    for i, x in enumerate(v):
+        a = t0 + i * b; mm = x * st['blockMin'] / 60
+        if a + b > thw - dt.timedelta(hours=12) and a < thw + dt.timedelta(hours=6): near += mm
+        elif a + b <= thw - dt.timedelta(hours=12): early += mm
+    return near, early, t0
+def before(name, t0, thw):
+    """The checkpoint of this run nearest 6 h before high water (A5.2 guard), or None."""
+    C = [json.load(open(f)) | {'f': f[:-5] + '.f32'} for f in glob.glob(os.path.join(A.before, name + '-*.eta.json'))] if A.before and t0 else []
+    for c in C: c['h'] = (thw - t0).total_seconds() / 3600 - c['t'] / 3600
+    C = [c for c in C if c['h'] >= 3]                              # nearer high water than 3 h it is the tide, not the rain
+    if not C: return None
+    c = min(C, key=lambda c: abs(c['h'] - 6)); c['eta'] = np.fromfile(c['f'], '<f4').reshape(c['ny'], c['nx']); return c
+def before_in(c, L, lon, lat, ground, R=5.0):
+    """Inches over the sensor's ground at that moment, read as A5 reads the peak."""
+    if c is None or ground is None: return None
+    x, y = _TR['tr'].transform(lon, lat); jj, ii = np.mgrid[0:c['ny'], 0:c['nx']]
+    k = (np.hypot((ii + .5) * c['dx'] - (x - L['x0']), (jj + .5) * c['dx'] - (L['y1'] - y)) <= R) & np.isfinite(c['eta'])
+    return round(max(0.0, float(np.median(c['eta'][k])) - ground) / IN, 2) if k.any() else 0.0
 IN = 0.0254; rows = []; notes = []
 for b in BJ['boxes']:
     for pj in sorted(glob.glob(os.path.join(A.projects, f"TIDE-{b['key']}-????-??-??" + (f"-{A.tag}" if A.tag else '')))):
@@ -83,8 +109,10 @@ for b in BJ['boxes']:
         if not wl: notes.append(f"{os.path.basename(pj)}: run has NO water level on its edges (tide not applied): not scored"); continue
         k = max(range(len(wl['m'])), key=lambda i: wl['m'][i]); hw = wl['m'][k]; thw = dt.datetime.fromisoformat(wl['tUTC'][k].replace('Z', '')).replace(tzinfo=None)
         if (thw - dt.timedelta(hours=5)).date() in held: notes.append(f"{os.path.basename(pj)}: its high water falls on a held-out day, not scored"); continue
-        rain = (sm.get('storm') or {}).get('totalMM', (sm.get('storm') or {}).get('total')); edge = (sm.get('storm') or {}).get('label', '')
-        if rain is not None and rain > 2.5: notes.append(f"{os.path.basename(pj)}: {rain:.1f} mm of rain in the replay: not a sunny-day tide, not scored"); continue
+        edge = (sm.get('storm') or {}).get('label', ''); rain, early, t0 = rain_mm(sm.get('storm') or {}, thw)
+        if rain is not None and rain > 2.5: notes.append(f"{os.path.basename(pj)}: {rain:.1f} mm of rain from 12 h before to 6 h after high water: not a sunny-day tide, not scored"); continue
+        bef = before(os.path.basename(pj), t0, thw) if early > 2.5 else None
+        if early > 2.5: notes.append(f"{os.path.basename(pj)}: {early:.1f} mm of rain fell earlier in the replay; " + (f"water before the tide read {bef['h']:.1f} h before high water" if bef else 'NO reading of the water before the tide (--before)'))
         pts = ((sm.get('validation') or {}).get('hwm') or {}).get('points') or []
         # summary.json's points carry no ground or model depth (the app writes those only to the run's calibration.csv): join them by name
         cal = os.path.join(pj, 'runs', rd, 'calibration.csv')
@@ -108,7 +136,7 @@ for b in BJ['boxes']:
             if obs == 0 and z0 is not None and o['gauge'] in GNAME.get(str(wl.get('station')), ()) and hw - z0 >= 0.15: notes.append(f"{os.path.basename(pj)} {r['Sensor Name']}: no reading on a tide {hw - z0:.2f} m over its onset: outage assumed, left out"); continue
             m5, g5, b15 = read5(L5, p['lon'], p['lat'], hw); ok5, lev = level5(L5, p['lon'], p['lat'])
             rows.append(dict(project=os.path.basename(pj), run=rd, box=b['key'], date=str(date), sensor=sid, name=r['Sensor Name'], scored=r['Sensor Name'] in b['scored_names'],
-                             gauge=wl.get('station'), hw_m=round(hw, 3), hw_utc=str(thw), ground_m=p.get('ground'), obs_in=obs, model_level_m=round(lev, 3) if lev is not None else None,
+                             gauge=wl.get('station'), hw_m=round(hw, 3), hw_utc=str(thw), ground_m=p.get('ground'), obs_in=obs, before_in=before_in(bef, L5, p['lon'], p['lat'], p.get('ground')), before_h=round(bef['h'], 1) if bef else None, model_level_m=round(lev, 3) if lev is not None else None,
                              model_a5_in=None if not ok5 or p.get('ground') is None else round(max(0.0, lev - p['ground']) / IN, 2) if lev is not None else 0.0, model_in=round((p.get('modelDepth') or 0) / IN, 2),
                              b1_in=round(max(0.0, hw - p['ground']) / IN, 2) if p.get('ground') is not None else None,
                              model5_in=round(m5 / IN, 2) if m5 is not None else None, ground5_m=round(g5, 3) if g5 is not None else None, b1_5_in=round(b15 / IN, 2) if b15 is not None else None,
@@ -123,7 +151,7 @@ for r in rows: r['b0_in'] = 0.0
 out = dict(scored=dt.datetime.now(dt.timezone.utc).isoformat(), tag=A.tag, read_rule='VERDICT: model_a5 = median water surface of open wet cells within 5 m minus the ground at the sensor point (A5). Not for a verdict: model = at the sensor point (A1); 5m = deepest open cell within 5 m (A2)', model_a5=stats('model_a5_in'), model=stats('model_in'), model_5m=stats('model5_in'), B0_always_dry=stats('b0_in'), B1_lidar_bathtub=stats('b1_in'), B1_lidar_bathtub_5m=stats('b1_5_in'), B2_sensor_fit=stats('b2_in'), notes=notes, rows=rows)
 f = lambda v, w=6: f"{v:{w}.1f}" if isinstance(v, (int, float)) else f"{str(v):>{w}s}"
 print(f"{'site-tide':44s} {'HW m':>5s} {'ground':>6s} {'gr5m':>6s} {'obs in':>6s} {'A5':>6s} | {'model':>6s} {'mod5m':>6s} {'B1':>6s} {'B1_5m':>6s} {'B2':>6s}")
-for r in rows: print(f"{(r['box'] + ' ' + r['date'] + ' ' + r['name'])[:44]:44s} {r['hw_m']:5.2f} {f(r['ground_m'] and round(r['ground_m'], 2))} {f(r.get('ground5_m'))} {f(r['obs_in'])} {f(r['model_a5_in'])} | {f(r['model_in'])} {f(r.get('model5_in'))} {f(r['b1_in'])} {f(r.get('b1_5_in'))} {f(r['b2_in'])}{'' if r['scored'] else '  (info)'}")
+for r in rows: print(f"{(r['box'] + ' ' + r['date'] + ' ' + r['name'])[:44]:44s} {r['hw_m']:5.2f} {f(r['ground_m'] and round(r['ground_m'], 2))} {f(r.get('ground5_m'))} {f(r['obs_in'])} {f(r['model_a5_in'])} | {f(r['model_in'])} {f(r.get('model5_in'))} {f(r['b1_in'])} {f(r.get('b1_5_in'))} {f(r['b2_in'])}{'' if r['scored'] else '  (info)'}" + (f"  before the tide {r['before_in']:.1f} in" + ('  POSSIBLY RAIN WATER' if r['before_in'] >= 0.5 else '') if r['before_in'] is not None else ''))
 for k in ('model_a5', 'B0_always_dry', 'B1_lidar_bathtub', 'B2_sensor_fit'): print(k, out[k])
 for k in ('model', 'model_5m', 'B1_lidar_bathtub_5m'): print('(old read, not for a verdict)', k, out[k])
 for n in notes: print('NOTE', n)
