@@ -1,0 +1,117 @@
+{
+ "source": "NOAA CORA GEC 500 m daily max, 28-31 Oct 2012 (cora_check.py): CORA at the site marks minus CORA at the nearest complete gauge; DEV sites only",
+ "sites": {
+  "NJ-1343--1850": {
+   "lift_m": -0.387,
+   "gauge": "8518750",
+   "marks": 3,
+   "spread_m": 0.721,
+   "base_med": 0.512,
+   "s3_med": 0.595
+  },
+  "NJ-1348--1857": {
+   "lift_m": 0.141,
+   "gauge": "8518750",
+   "marks": 3,
+   "spread_m": 0.026,
+   "base_med": 0.555,
+   "s3_med": 0.414
+  },
+  "NJ-1348--1856": {
+   "lift_m": 0.086,
+   "gauge": "8518750",
+   "marks": 6,
+   "spread_m": 0.027,
+   "base_med": 0.585,
+   "s3_med": 0.499
+  },
+  "NY-1355--1851": {
+   "lift_m": 0.003,
+   "gauge": "8518750",
+   "marks": 4,
+   "spread_m": 0.007,
+   "base_med": 0.045,
+   "s3_med": 0.048
+  },
+  "NY-1356--1850": {
+   "lift_m": -0.055,
+   "gauge": "8518750",
+   "marks": 4,
+   "spread_m": 0.012,
+   "base_med": 0.054,
+   "s3_med": 0.045
+  },
+  "NY-1358--1851": {
+   "lift_m": -0.146,
+   "gauge": "8518750",
+   "marks": 7,
+   "spread_m": 0.085,
+   "base_med": 0.268,
+   "s3_med": 0.153
+  },
+  "NY-1363--1839": {
+   "lift_m": -0.125,
+   "gauge": "8516945",
+   "marks": 4,
+   "spread_m": 0.022,
+   "base_med": 0.198,
+   "s3_med": 0.253
+  },
+  "CT-1367--1841": {
+   "lift_m": -0.069,
+   "gauge": "8516945",
+   "marks": 3,
+   "spread_m": 0.0,
+   "base_med": 0.094,
+   "s3_med": 0.025
+  },
+  "CT-1370--1832": {
+   "lift_m": 0.041,
+   "gauge": "8467150",
+   "marks": 3,
+   "spread_m": 0.019,
+   "base_med": 0.121,
+   "s3_med": 0.08
+  },
+  "CT-1372--1828": {
+   "lift_m": -0.054,
+   "gauge": "8467150",
+   "marks": 4,
+   "spread_m": 0.011,
+   "base_med": 0.215,
+   "s3_med": 0.157
+  },
+  "CT-1374--1823": {
+   "lift_m": -0.208,
+   "gauge": "8467150",
+   "marks": 3,
+   "spread_m": 0.021,
+   "base_med": 0.123,
+   "s3_med": 0.196
+  },
+  "CT-1375--1821": {
+   "lift_m": -0.269,
+   "gauge": "8467150",
+   "marks": 4,
+   "spread_m": 0.004,
+   "base_med": 0.122,
+   "s3_med": 0.227
+  },
+  "CT-1378--1800": {
+   "lift_m": -0.026,
+   "gauge": "8461490",
+   "marks": 6,
+   "spread_m": 0.01,
+   "base_med": 0.138,
+   "s3_med": 0.113
+  },
+  "CT-1378--1799": {
+   "lift_m": -0.031,
+   "gauge": "8461490",
+   "marks": 4,
+   "spread_m": 0.024,
+   "base_med": 0.123,
+   "s3_med": 0.08
+  }
+ }
+}

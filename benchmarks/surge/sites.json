@@ -1,0 +1,1082 @@
+{
+ "rule": {
+  "cell_deg": [
+   0.03,
+   0.04
+  ],
+  "min_marks": 3,
+  "max_gauge_km": 60.0,
+  "seed": 31,
+  "marks": "outdoors, quality Fair or better"
+ },
+ "sites": [
+  {
+   "id": "NJ-1312--1861",
+   "state": "NJ",
+   "box": [
+    -74.42246,
+    39.3695,
+    -74.40335,
+    39.38042
+   ],
+   "marks": 3,
+   "mark_ids": [
+    6047,
+    6048,
+    6050
+   ],
+   "water": "bay or harbor",
+   "gauge": "8534720",
+   "gauge_ok": true,
+   "gauge2": "8534720",
+   "gauge2_km": 1.7,
+   "debris": 1,
+   "role": "SEALED",
+   "fast": false
+  },
+  {
+   "id": "NJ-1343--1850",
+   "state": "NJ",
+   "box": [
+    -74.00305,
+    40.30417,
+    -73.9749,
+    40.31882
+   ],
+   "marks": 3,
+   "mark_ids": [
+    6117,
+    6118,
+    6164
+   ],
+   "water": "open ocean",
+   "gauge": "8531680",
+   "gauge_ok": false,
+   "gauge2": "8518750",
+   "gauge2_km": 42.8,
+   "debris": 2,
+   "role": "DEV",
+   "fast": true
+  },
+  {
+   "id": "NJ-1348--1857",
+   "state": "NJ",
+   "box": [
+    -74.26049,
+    40.44999,
+    -74.23851,
+    40.4643
+   ],
+   "marks": 3,
+   "mark_ids": [
+    6098,
+    6113,
+    6114
+   ],
+   "water": "tidal river or creek",
+   "gauge": "8531680",
+   "gauge_ok": false,
+   "gauge2": "8518750",
+   "gauge2_km": 33.6,
+   "debris": 2,
+   "role": "DEV",
+   "fast": false
+  },
+  {
+   "id": "NJ-1348--1856",
+   "state": "NJ",
+   "box": [
+    -74.23469,
+    40.43903,
+    -74.20585,
+    40.44989
+   ],
+   "marks": 6,
+   "mark_ids": [
+    6116,
+    6159,
+    6160,
+    6161,
+    6162,
+    6173
+   ],
+   "water": "bay or harbor",
+   "gauge": "8531680",
+   "gauge_ok": false,
+   "gauge2": "8518750",
+   "gauge2_km": 32.8,
+   "debris": 2,
+   "role": "DEV",
+   "fast": true
+  },
+  {
+   "id": "NJ-1348--1854",
+   "state": "NJ",
+   "box": [
+    -74.15013,
+    40.43977,
+    -74.13269,
+    40.45088
+   ],
+   "marks": 3,
+   "mark_ids": [
+    6133,
+    6155,
+    6156
+   ],
+   "water": "tidal river or creek",
+   "gauge": "8531680",
+   "gauge_ok": false,
+   "gauge2": "8518750",
+   "gauge2_km": 30.1,
+   "debris": 0,
+   "role": "SEALED",
+   "fast": false
+  },
+  {
+   "id": "NY-1350--1857",
+   "state": "NY",
+   "box": [
+    -74.2801,
+    40.49832,
+    -74.25034,
+    40.51199
+   ],
+   "marks": 3,
+   "mark_ids": [
+    6103,
+    6111,
+    6406
+   ],
+   "water": "bay or harbor",
+   "gauge": "8531680",
+   "gauge_ok": false,
+   "gauge2": "8518750",
+   "gauge2_km": 29.8,
+   "debris": 1,
+   "role": "TEST",
+   "fast": false
+  },
+  {
+   "id": "NY-1353--1844",
+   "state": "NY",
+   "box": [
+    -73.7602,
+    40.59242,
+    -73.72842,
+    40.61979
+   ],
+   "marks": 3,
+   "mark_ids": [
+    6301,
+    6302,
+    6401
+   ],
+   "water": "bay or harbor",
+   "gauge": "8516945",
+   "gauge_ok": true,
+   "gauge2": "8516945",
+   "gauge2_km": 21.5,
+   "debris": 0,
+   "role": "SEALED",
+   "fast": false
+  },
+  {
+   "id": "NY-1354--1842",
+   "state": "NY",
+   "box": [
+    -73.67319,
+    40.61954,
+    -73.64377,
+    40.64421
+   ],
+   "marks": 3,
+   "mark_ids": [
+    6304,
+    6305,
+    6306
+   ],
+   "water": "open ocean",
+   "gauge": "8516945",
+   "gauge_ok": true,
+   "gauge2": "8516945",
+   "gauge2_km": 20.8,
+   "debris": 0,
+   "role": "TEST",
+   "fast": false
+  },
+  {
+   "id": "NY-1355--1851",
+   "state": "NY",
+   "box": [
+    -74.01974,
+    40.65313,
+    -73.99646,
+    40.66995
+   ],
+   "marks": 4,
+   "mark_ids": [
+    6254,
+    6256,
+    6257,
+    6258
+   ],
+   "water": "bay or harbor",
+   "gauge": "8518750",
+   "gauge_ok": true,
+   "gauge2": "8518750",
+   "gauge2_km": 3.9,
+   "debris": 1,
+   "role": "DEV",
+   "fast": true
+  },
+  {
+   "id": "NY-1355--1837",
+   "state": "NY",
+   "box": [
+    -73.47491,
+    40.65111,
+    -73.45525,
+    40.66747
+   ],
+   "marks": 3,
+   "mark_ids": [
+    6274,
+    6293,
+    6294
+   ],
+   "water": "tidal river or creek",
+   "gauge": "8516945",
+   "gauge_ok": true,
+   "gauge2": "8516945",
+   "gauge2_km": 29.6,
+   "debris": 0,
+   "role": "SEALED",
+   "fast": false
+  },
+  {
+   "id": "NY-1355--1836",
+   "state": "NY",
+   "box": [
+    -73.43035,
+    40.65636,
+    -73.40945,
+    40.6675
+   ],
+   "marks": 3,
+   "mark_ids": [
+    6291,
+    6455,
+    6532
+   ],
+   "water": "tidal river or creek",
+   "gauge": "8516945",
+   "gauge_ok": true,
+   "gauge2": "8516945",
+   "gauge2_km": 33.0,
+   "debris": 0,
+   "role": "TEST",
+   "fast": false
+  },
+  {
+   "id": "NY-1356--1851",
+   "state": "NY",
+   "box": [
+    -74.02025,
+    40.69841,
+    -73.99755,
+    40.71049
+   ],
+   "marks": 9,
+   "mark_ids": [
+    6344,
+    6345,
+    6347,
+    6349,
+    6350,
+    6352,
+    6353,
+    6354,
+    6355
+   ],
+   "water": "tidal river or creek",
+   "gauge": "8518750",
+   "gauge_ok": true,
+   "gauge2": "8518750",
+   "gauge2_km": 0.1,
+   "debris": 0,
+   "role": "TEST",
+   "fast": false
+  },
+  {
+   "id": "NY-1356--1850",
+   "state": "NY",
+   "box": [
+    -73.99948,
+    40.70127,
+    -73.98526,
+    40.71239
+   ],
+   "marks": 4,
+   "mark_ids": [
+    6248,
+    6251,
+    6252,
+    6356
+   ],
+   "water": "tidal river or creek",
+   "gauge": "8518750",
+   "gauge_ok": true,
+   "gauge2": "8518750",
+   "gauge2_km": 1.9,
+   "debris": 0,
+   "role": "DEV",
+   "fast": true
+  },
+  {
+   "id": "NY-1357--1851",
+   "state": "NY",
+   "box": [
+    -74.03712,
+    40.71041,
+    -74.00784,
+    40.72349
+   ],
+   "marks": 6,
+   "mark_ids": [
+    6090,
+    6367,
+    6368,
+    6369,
+    6370,
+    6371
+   ],
+   "water": "tidal river or creek",
+   "gauge": "8518750",
+   "gauge_ok": true,
+   "gauge2": "8518750",
+   "gauge2_km": 1.4,
+   "debris": 0,
+   "role": "SEALED",
+   "fast": false
+  },
+  {
+   "id": "NY-1358--1851",
+   "state": "NY",
+   "box": [
+    -74.03325,
+    40.73886,
+    -73.99691,
+    40.76581
+   ],
+   "marks": 7,
+   "mark_ids": [
+    6080,
+    6081,
+    6083,
+    6084,
+    6085,
+    6092,
+    6336
+   ],
+   "water": "tidal river or creek",
+   "gauge": "8518750",
+   "gauge_ok": true,
+   "gauge2": "8518750",
+   "gauge2_km": 4.7,
+   "debris": 3,
+   "role": "DEV",
+   "fast": false
+  },
+  {
+   "id": "NY-1360--1842",
+   "state": "NY",
+   "box": [
+    -73.66032,
+    40.80202,
+    -73.64302,
+    40.83044
+   ],
+   "marks": 3,
+   "mark_ids": [
+    6283,
+    6327,
+    6328
+   ],
+   "water": "bay or harbor",
+   "gauge": "8516945",
+   "gauge_ok": true,
+   "gauge2": "8516945",
+   "gauge2_km": 9.3,
+   "debris": 0,
+   "role": "TEST",
+   "fast": false
+  },
+  {
+   "id": "NY-1362--1838",
+   "state": "NY",
+   "box": [
+    -73.52025,
+    40.8693,
+    -73.48411,
+    40.89164
+   ],
+   "marks": 4,
+   "mark_ids": [
+    6313,
+    6314,
+    6315,
+    6316
+   ],
+   "water": "bay or harbor",
+   "gauge": "8516945",
+   "gauge_ok": true,
+   "gauge2": "8516945",
+   "gauge2_km": 22.0,
+   "debris": 1,
+   "role": "SEALED",
+   "fast": false
+  },
+  {
+   "id": "NY-1363--1839",
+   "state": "NY",
+   "box": [
+    -73.56168,
+    40.90246,
+    -73.52245,
+    40.91682
+   ],
+   "marks": 4,
+   "mark_ids": [
+    6318,
+    6319,
+    6322,
+    6323
+   ],
+   "water": "bay or harbor",
+   "gauge": "8516945",
+   "gauge_ok": true,
+   "gauge2": "8516945",
+   "gauge2_km": 20.7,
+   "debris": 2,
+   "role": "DEV",
+   "fast": false
+  },
+  {
+   "id": "NY-1364--1848",
+   "state": "NY",
+   "box": [
+    -73.91013,
+    40.93184,
+    -73.89587,
+    40.94261
+   ],
+   "marks": 3,
+   "mark_ids": [
+    6550,
+    6551,
+    6552
+   ],
+   "water": "tidal river or creek",
+   "gauge": "8516945",
+   "gauge_ok": true,
+   "gauge2": "8516945",
+   "gauge2_km": 18.3,
+   "debris": 2,
+   "role": "TEST",
+   "fast": false
+  },
+  {
+   "id": "CT-1367--1841",
+   "state": "CT",
+   "box": [
+    -73.63189,
+    41.01384,
+    -73.61161,
+    41.02462
+   ],
+   "marks": 3,
+   "mark_ids": [
+    5974,
+    5975,
+    18232
+   ],
+   "water": "bay or harbor",
+   "gauge": "8516945",
+   "gauge_ok": true,
+   "gauge2": "8516945",
+   "gauge2_km": 25.7,
+   "debris": 2,
+   "role": "DEV",
+   "fast": true
+  },
+  {
+   "id": "CT-1370--1832",
+   "state": "CT",
+   "box": [
+    -73.27193,
+    41.11686,
+    -73.25492,
+    41.12764
+   ],
+   "marks": 3,
+   "mark_ids": [
+    18249,
+    18250,
+    18254
+   ],
+   "water": "sound",
+   "gauge": "8467150",
+   "gauge_ok": true,
+   "gauge2": "8467150",
+   "gauge2_km": 8.5,
+   "debris": 1,
+   "role": "DEV",
+   "fast": true
+  },
+  {
+   "id": "CT-1371--1835",
+   "state": "CT",
+   "box": [
+    -73.37171,
+    41.14174,
+    -73.35739,
+    41.15252
+   ],
+   "marks": 3,
+   "mark_ids": [
+    5966,
+    5967,
+    5968
+   ],
+   "water": "tidal river or creek",
+   "gauge": "8467150",
+   "gauge_ok": true,
+   "gauge2": "8467150",
+   "gauge2_km": 15.4,
+   "debris": 0,
+   "role": "DEV",
+   "fast": true
+  },
+  {
+   "id": "CT-1371--1832",
+   "state": "CT",
+   "box": [
+    -73.25595,
+    41.128,
+    -73.24163,
+    41.14313
+   ],
+   "marks": 3,
+   "mark_ids": [
+    18247,
+    18248,
+    18253
+   ],
+   "water": "sound",
+   "gauge": "8467150",
+   "gauge_ok": true,
+   "gauge2": "8467150",
+   "gauge2_km": 6.6,
+   "debris": 0,
+   "role": "SEALED",
+   "fast": false
+  },
+  {
+   "id": "CT-1371--1831",
+   "state": "CT",
+   "box": [
+    -73.24297,
+    41.13644,
+    -73.2024,
+    41.16083
+   ],
+   "marks": 6,
+   "mark_ids": [
+    18244,
+    18245,
+    18246,
+    18259,
+    18260,
+    18261
+   ],
+   "water": "sound",
+   "gauge": "8467150",
+   "gauge_ok": true,
+   "gauge2": "8467150",
+   "gauge2_km": 2.7,
+   "debris": 2,
+   "role": "TEST",
+   "fast": false
+  },
+  {
+   "id": "CT-1372--1830",
+   "state": "CT",
+   "box": [
+    -73.19341,
+    41.16466,
+    -73.16339,
+    41.19114
+   ],
+   "marks": 5,
+   "mark_ids": [
+    18255,
+    18256,
+    18257,
+    18258,
+    18264
+   ],
+   "water": "bay or harbor",
+   "gauge": "8467150",
+   "gauge_ok": true,
+   "gauge2": "8467150",
+   "gauge2_km": 0.9,
+   "debris": 2,
+   "role": "TEST",
+   "fast": false
+  },
+  {
+   "id": "CT-1372--1828",
+   "state": "CT",
+   "box": [
+    -73.12111,
+    41.15991,
+    -73.10679,
+    41.17353
+   ],
+   "marks": 4,
+   "mark_ids": [
+    5969,
+    5970,
+    5971,
+    18265
+   ],
+   "water": "sound",
+   "gauge": "8467150",
+   "gauge_ok": true,
+   "gauge2": "8467150",
+   "gauge2_km": 5.8,
+   "debris": 1,
+   "role": "DEV",
+   "fast": true
+  },
+  {
+   "id": "CT-1373--1827",
+   "state": "CT",
+   "box": [
+    -73.06608,
+    41.20287,
+    -73.04702,
+    41.21576
+   ],
+   "marks": 4,
+   "mark_ids": [
+    5984,
+    5985,
+    18285,
+    18307
+   ],
+   "water": "bay or harbor",
+   "gauge": "8467150",
+   "gauge_ok": true,
+   "gauge2": "8467150",
+   "gauge2_km": 10.7,
+   "debris": 3,
+   "role": "SEALED",
+   "fast": false
+  },
+  {
+   "id": "CT-1373--1826",
+   "state": "CT",
+   "box": [
+    -73.03414,
+    41.20342,
+    -73.01503,
+    41.21463
+   ],
+   "marks": 3,
+   "mark_ids": [
+    18278,
+    18279,
+    18280
+   ],
+   "water": "sound",
+   "gauge": "8467150",
+   "gauge_ok": true,
+   "gauge2": "8467150",
+   "gauge2_km": 13.4,
+   "debris": 3,
+   "role": "TEST",
+   "fast": false
+  },
+  {
+   "id": "CT-1374--1823",
+   "state": "CT",
+   "box": [
+    -72.90587,
+    41.24261,
+    -72.87993,
+    41.25338
+   ],
+   "marks": 3,
+   "mark_ids": [
+    18293,
+    18301,
+    18303
+   ],
+   "water": "bay or harbor",
+   "gauge": "8467150",
+   "gauge_ok": true,
+   "gauge2": "8467150",
+   "gauge2_km": 24.9,
+   "debris": 2,
+   "role": "DEV",
+   "fast": false
+  },
+  {
+   "id": "CT-1375--1824",
+   "state": "CT",
+   "box": [
+    -72.96147,
+    41.2517,
+    -72.92868,
+    41.27014
+   ],
+   "marks": 4,
+   "mark_ids": [
+    18287,
+    18288,
+    18289,
+    18291
+   ],
+   "water": "bay or harbor",
+   "gauge": "8467150",
+   "gauge_ok": true,
+   "gauge2": "8467150",
+   "gauge2_km": 20.8,
+   "debris": 1,
+   "role": "SEALED",
+   "fast": false
+  },
+  {
+   "id": "CT-1375--1821",
+   "state": "CT",
+   "box": [
+    -72.82582,
+    41.2583,
+    -72.80155,
+    41.27679
+   ],
+   "marks": 4,
+   "mark_ids": [
+    5986,
+    5987,
+    5988,
+    18217
+   ],
+   "water": "tidal river or creek",
+   "gauge": "8467150",
+   "gauge_ok": true,
+   "gauge2": "8467150",
+   "gauge2_km": 31.7,
+   "debris": 3,
+   "role": "DEV",
+   "fast": false
+  },
+  {
+   "id": "CT-1375--1820",
+   "state": "CT",
+   "box": [
+    -72.80076,
+    41.25926,
+    -72.76855,
+    41.27005
+   ],
+   "marks": 3,
+   "mark_ids": [
+    18219,
+    18220,
+    18221
+   ],
+   "water": "tidal river or creek",
+   "gauge": "8467150",
+   "gauge_ok": true,
+   "gauge2": "8467150",
+   "gauge2_km": 33.7,
+   "debris": 0,
+   "role": "SEALED",
+   "fast": false
+  },
+  {
+   "id": "CT-1375--1817",
+   "state": "CT",
+   "box": [
+    -72.67447,
+    41.2652,
+    -72.66013,
+    41.27598
+   ],
+   "marks": 3,
+   "mark_ids": [
+    5989,
+    18223,
+    18224
+   ],
+   "water": "bay or harbor",
+   "gauge": "8467150",
+   "gauge_ok": true,
+   "gauge2": "8467150",
+   "gauge2_km": 44.2,
+   "debris": 2,
+   "role": "TEST",
+   "fast": false
+  },
+  {
+   "id": "CT-1375--1814",
+   "state": "CT",
+   "box": [
+    -72.56019,
+    41.26645,
+    -72.52071,
+    41.2796
+   ],
+   "marks": 5,
+   "mark_ids": [
+    5977,
+    5978,
+    5979,
+    18226,
+    18268
+   ],
+   "water": "tidal river or creek",
+   "gauge": "8461490",
+   "gauge_ok": true,
+   "gauge2": "8461490",
+   "gauge2_km": 37.3,
+   "debris": 2,
+   "role": "TEST",
+   "fast": false
+  },
+  {
+   "id": "CT-1376--1809",
+   "state": "CT",
+   "box": [
+    -72.3552,
+    41.27916,
+    -72.32048,
+    41.29027
+   ],
+   "marks": 4,
+   "mark_ids": [
+    5980,
+    5981,
+    5982,
+    18094
+   ],
+   "water": "tidal river or creek",
+   "gauge": "8461490",
+   "gauge_ok": true,
+   "gauge2": "8461490",
+   "gauge2_km": 21.2,
+   "debris": 3,
+   "role": "TEST",
+   "fast": false
+  },
+  {
+   "id": "CT-1377--1797",
+   "state": "CT",
+   "box": [
+    -71.86238,
+    41.30738,
+    -71.84116,
+    41.33617
+   ],
+   "marks": 3,
+   "mark_ids": [
+    6570,
+    18123,
+    18124
+   ],
+   "water": "tidal river or creek",
+   "gauge": "8461490",
+   "gauge_ok": true,
+   "gauge2": "8461490",
+   "gauge2_km": 20.9,
+   "debris": 1,
+   "role": "SEALED",
+   "fast": false
+  },
+  {
+   "id": "CT-1378--1800",
+   "state": "CT",
+   "box": [
+    -71.98037,
+    41.34169,
+    -71.9593,
+    41.36256
+   ],
+   "marks": 6,
+   "mark_ids": [
+    5994,
+    18097,
+    18101,
+    18214,
+    18215,
+    18216
+   ],
+   "water": "tidal river or creek",
+   "gauge": "8461490",
+   "gauge_ok": true,
+   "gauge2": "8461490",
+   "gauge2_km": 10.4,
+   "debris": 0,
+   "role": "DEV",
+   "fast": false
+  },
+  {
+   "id": "CT-1378--1799",
+   "state": "CT",
+   "box": [
+    -71.9609,
+    41.33819,
+    -71.92021,
+    41.35406
+   ],
+   "marks": 4,
+   "mark_ids": [
+    18147,
+    18169,
+    18170,
+    18171
+   ],
+   "water": "bay or harbor",
+   "gauge": "8461490",
+   "gauge_ok": true,
+   "gauge2": "8461490",
+   "gauge2_km": 11.8,
+   "debris": 1,
+   "role": "DEV",
+   "fast": false
+  },
+  {
+   "id": "RI-1378--1791",
+   "state": "RI",
+   "box": [
+    -71.64156,
+    41.35575,
+    -71.60176,
+    41.36801
+   ],
+   "marks": 3,
+   "mark_ids": [
+    6573,
+    18045,
+    18046
+   ],
+   "water": "sound",
+   "gauge": "8452660",
+   "gauge_ok": true,
+   "gauge2": "8452660",
+   "gauge2_km": 27.9,
+   "debris": 3,
+   "role": "SEALED",
+   "fast": false
+  },
+  {
+   "id": "RI-1381--1787",
+   "state": "RI",
+   "box": [
+    -71.46309,
+    41.43142,
+    -71.44624,
+    41.46076
+   ],
+   "marks": 3,
+   "mark_ids": [
+    17987,
+    17989,
+    25777
+   ],
+   "water": "bay or harbor",
+   "gauge": "8452660",
+   "gauge_ok": true,
+   "gauge2": "8452660",
+   "gauge2_km": 11.5,
+   "debris": 3,
+   "role": "TEST",
+   "fast": false
+  },
+  {
+   "id": "MA-1391--1754",
+   "state": "MA",
+   "box": [
+    -70.15986,
+    41.74766,
+    -70.14541,
+    41.75844
+   ],
+   "marks": 3,
+   "mark_ids": [
+    17590,
+    17591,
+    17602
+   ],
+   "water": "bay or harbor",
+   "gauge": "8447435",
+   "gauge_ok": true,
+   "gauge2": "8447435",
+   "gauge2_km": 18.1,
+   "debris": 1,
+   "role": "TEST",
+   "fast": false
+  },
+  {
+   "id": "RI-1393--1785",
+   "state": "RI",
+   "box": [
+    -71.39379,
+    41.79798,
+    -71.37329,
+    41.81944
+   ],
+   "marks": 3,
+   "mark_ids": [
+    17969,
+    17978,
+    17979
+   ],
+   "water": "bay or harbor",
+   "gauge": "8454000",
+   "gauge_ok": true,
+   "gauge2": "8454000",
+   "gauge2_km": 1.4,
+   "debris": 2,
+   "role": "SEALED",
+   "fast": false
+  },
+  {
+   "id": "MA-1427--1771",
+   "state": "MA",
+   "box": [
+    -70.83072,
+    42.81397,
+    -70.81603,
+    42.82567
+   ],
+   "marks": 3,
+   "mark_ids": [
+    6016,
+    6017,
+    6019
+   ],
+   "water": "tidal river or creek",
+   "gauge": "8443970",
+   "gauge_ok": true,
+   "gauge2": "8443970",
+   "gauge2_km": 54.8,
+   "debris": 3,
+   "role": "TEST",
+   "fast": false
+  }
+ ]
+}
