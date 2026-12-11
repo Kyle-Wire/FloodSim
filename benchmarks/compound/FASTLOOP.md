@@ -274,6 +274,10 @@ Rain is not changed in this run (one input at a time).
   (3.1). Median miss 2.4 in (range 2.0 to 3.5), wet/dry 5 of 5. The cap is the still-water level: 1st St cannot gain
   from the tide (its ground is the tide level), so its 5 in shortfall is left for the rain input.
 - If it passes, the next single change is the rain (JFK total against the 157 mm used), with its own forecast.
+- Added 11 Dec, before CI ran: gauge-corrected radar for the box arrived and gives 165 mm (189 mm at JFK against
+  JFK's own 226 mm; 174 mm at the Howard Beach gauge against at most 200 mm). So the 157 mm used is close or modestly
+  low, not 44 % low. A rain change would use the corrected radar (165 mm; about 197 mm if it is as low here as at
+  JFK), with JFK's total only as an upper case. The earlier bullet "Rain" above is corrected by this.
 
 ## Amendment A10 (11 Dec 2026, before CI is scored): the "both must beat the better single run" rule is withdrawn
 
