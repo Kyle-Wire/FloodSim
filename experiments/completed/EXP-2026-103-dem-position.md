@@ -18,3 +18,17 @@ Champion commit: main c605000   Candidate branch/commit: none (input diagnosis) 
 5. **Cost.** ~30-60 CPU min on THE-COW, no GPU. SPARC Live log Flood--river-exp103.log.
 
 ## Result (append only, never edit the lines above)
+12 Dec 2026 ~00:00Z. Data: THE-COW commit 2b0e5ab (`benchmarks/cycles/c3/dempos/`, 94 s CPU, SPARC Live Flood--river-exp103.log
+rc=0, only the 23 DEV rt1 files opened). Scoring: `dempos/score_post.py` → `dempos/score.json` (river thread).
+- **R1:** with USGS flight-day flow and stage, |D| under 0.30 m at 0 of CA (−0.56), SD (−1.43, window), WI (−0.97), UT (−0.77).
+  Needed ≥ 3 of 4 → **R1 FAILS; R2 stands**: the negative D are not NWM flow error. Treated as real terrain (cause still open).
+- **Detector:** NY −0.02 (min −0.17), VA +0.13 (bank-corrected; EPT heights are ellipsoidal there) → it does **not** name NY or VA.
+  Quiet (|median| ≤ 0.15) at 10 of 12 others. **Detector dropped.** The DEM matches the lowest lidar returns everywhere checked:
+  no bridged-channel artefact.
+- Surprise: VA's +0.80 in EXP-101 came from the NWM flow (8.98 m³/s vs USGS 41.6 on the flight day). With USGS flow VA reads
+  −0.33 and its flight-day water was 2.4 m deep. NY cannot be scored (USGS has no daily values for its flight day).
+- Diagnostic (gauge data, so not product): with USGS flow the flight-day depth is 0.16-2.41 m at 21 gauges and the Manning depth
+  tracks it at ρ 0.79 (NWM flow: 0.68). Flow error is the main noise in the depth part.
+**Learned.** H2 (DEM bridging) is dead, and H3 (NWM flow) explains VA only. The hidden part of the bed is the flight-day water
+depth, which is predictable, and better flow helps. The negative D at 10 gauges is real and still unexplained; it is where a
+carve would over-dig (AL/PA/CA in G13). Next: EXP-2026-104, score a gauge-free carve on the bed itself before any solver run.
