@@ -336,3 +336,23 @@ The A4 score stays the official one and no rule changes. A second number is repo
 both storms: the **street score** = median model peak depth over the street (road) cells within 10 m of the sensor's
 listed position. Where the two differ by 2 in or more the row is flagged "position-sensitive" and is not used to
 argue for or against a physics lead. 133rd St's street score counts as seen-before-rule.
+
+### A5.2 (11 Dec 2026, ~8:10 AM ET): scoring lead, what surface the sensor measures. Rule before the numbers
+
+The street score (A5.1) flagged 6 of 10 October rows as position-sensitive (7-site median miss 4.1 in official, 1.3 in
+street; wet/dry 2 of 7 against 6 of 7; nine of ten listed positions are 1 to 7 m off the model's street). So where
+the sensor measures is a bigger term than any drain lever tested so far. Research (opened 11 Dec 2026): the FloodNet
+design report (NYU, USDOT ROSAP dot/59897) says sensors are ultrasonic units on street sign posts, 7 to 11 ft up,
+ranging to "the road/sidewalk surface", and describes the reflecting surface at its example post as the sidewalk. A
+sign post stands on the sidewalk, usually a curb height above the gutter. If so, the sensor reads water above the
+sidewalk at the post, and a street holding less than a curb of water reads 0.
+
+**Level score** (third column, nothing replaced): the model's highest water LEVEL over the street cells within 10 m
+of the listed position, minus the 1 m lidar ground at the listed position, floored at 0. No fitted number.
+Test, fixed now, before it is computed for any row: on the 10 October rows it is a lead if wet/dry is right at 7 or
+more of 10 and the median miss is under 3.0 in. It is then CHECKED on the 10 August rows (none scored this way yet;
+133rd St's other scores are seen): it becomes the official score only if wet/dry is right at 7 or more of 10 there
+too and its median miss is not above A4's on those rows. Otherwise A4 stays and position stays a flagged caveat.
+Consequence for A6.6: the Gun Hill and E 108th runs stay queued and are reported under all three scores, with no
+verdict until this is settled. Known weakness: the 1 m lidar may not resolve the curb at every post, and one sensor
+(Wallabout, 18.1 in measured) may sit in the roadway or have a datum issue.
