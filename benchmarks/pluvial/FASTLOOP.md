@@ -402,3 +402,17 @@ Inputs-first checks, CPU, no keep or drop, expected answers written now:
   where the street flow goes instead. Expectation: the flow path bypasses the sensor's corner on the 2 m grid.
 - **R3, 133rd St:** check the sensor's own record (0 in October, 13.0 in August, first-wet time, shape of the rise)
   before treating it as model error. Expectation: none written; this is a data check.
+
+### A5.4 (11 Dec 2026, ~10:20 AM ET): which zeros are measured. Written after learning which sites lack records
+
+FloodNet's open data (NYC Open Data aq7i-eu5q) lists flood EVENTS only; a sensor with no event in a storm reads 0
+here whether it was dry or not working. 133rd St logged nothing from 13 Aug 2025 to 12 Mar 2026 (the whole October
+storm); E 108th has logged no flood since installed (May 2024), W 125th none since Feb 2025, Linden's first was May
+2026 (installed Sept 2025), Gun Hill none Aug 2025 to July 2026. Neither open dataset gives uptime (kb2e-tjy3 has
+install and removal dates only), so nothing new is fetched.
+
+Rule, applied the same way to every row of both storms, and decided on data availability only (not on the model):
+a sensor "0" is **confirmed** only if that sensor logged at least one flood event within 90 days before AND within
+90 days after the storm. Rows with an unconfirmed 0 stay in the official tables but every summary is also given
+over confirmed rows only. Wet readings are always kept. No earlier verdict is changed by this; it is a disclosed
+sensitivity. This is written after the device listed which sites lack events, so it is labelled as such.
