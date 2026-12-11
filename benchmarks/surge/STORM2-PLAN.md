@@ -1,6 +1,8 @@
-# Storm surge: second-storm test plan (draft, 10 Dec 2026)
+# Storm surge: second-storm test plan (10 Dec 2026; approved 11 Dec)
 
-Status: DRAFT for Kyle. Nothing here has been run and no water level from a second storm has been read.
+Status: APPROVED by Kyle 11 Dec 2026, 9:38 AM ET ("ok on hurricane michael"). Nothing here has been run and no water
+level from the second storm has been read. Order stays as written: the fixes below and the pin come first, then the
+location-only split, then the first read.
 
 ## Why a second storm
 Every surge number so far comes from Hurricane Sandy, and every Sandy mark elevation has been read. Sandy is practice.
@@ -43,6 +45,7 @@ Joseph), few NOAA gauges. CORA covers 2018.
 ## Before the exam: fix what Sandy exposed (practice storm only, CPU first)
 1. Replay inflow: the surge builder leaves the app's automatic river inflow on (a 10-year flood on the Saugatuck in a
    storm with 7 mm of rain). Set observed or zero inflow for dated replays.
+   BUILT 11 Dec: input `replayInflow` (FASTLOOP Amendment P5), not yet run in the app.
 2. Held edge: at Westport the water inside stood 0.14 m above the edge level with a steeper edge record; edge speed
    reached 3 m/s. Reproduce on the CPU solver, fix or bound it, add a sandbox case with a known answer.
 3. Edge gaps: a low gap in a box edge drained freely instead of holding the tide. Check every box for this at build.

@@ -201,3 +201,15 @@ export function areaRatioScale(aKm2, gaugeKm2, b = 0.8) {
   const ratio = aKm2 / gaugeKm2; if (!(ratio > 0) || !Number.isFinite(ratio)) return { k: 1, ratio: NaN, ok: false };
   return { k: ratio ** b, ratio, ok: ratio >= 0.5 && ratio <= 1.5 };
 }
+
+/**
+ * Surge fast loop (benchmarks/surge/FASTLOOP.md, P5): what a dated replay does with the river entries.
+ * The app starts a matched gauge on its 10-year design peak whatever the storm, so a replay of a dry surge (Sandy at
+ * Westport: 7 mm of rain) carried a 10-year flood. `setting` is the project input: '' keeps every entry as set (off,
+ * the run unchanged), 'recorded' puts each gauged entry on the gauge's recorded flows and leaves an entry without a
+ * record dry, 'none' leaves every entry dry. Only a historic storm (one with a start time) is a replay: a design storm
+ * keeps its settings. → '' | 'recorded' | 'none'
+ */
+export function replayInflow(setting, historic) {
+  return historic && (setting === 'recorded' || setting === 'none') ? setting : '';
+}

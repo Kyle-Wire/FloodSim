@@ -54,7 +54,7 @@ import { parseObservations, scoreRun, sweepPlan, PARAMS, fromSTN } from '../src/
 import { fromGeoJSONMap, scoreFloodMap, DEP_CLASSES } from '../src/floodmaps.js';
 import { markBands, mapBands } from '../src/uncertainty.js';
 import { gaugeScore, hydrographScore, matchEvent } from '../src/validate.js';
-import { findGauges, gaugeFlows, annualPeaks, lp3, designHydrograph, recordedHydrograph, riverEntries, entryCells, entryEdge, InflowLinks, CFS, basinAreaKm2, areaRatioScale } from '../src/inflow.js';
+import { findGauges, gaugeFlows, annualPeaks, lp3, designHydrograph, recordedHydrograph, replayInflow, riverEntries, entryCells, entryEdge, InflowLinks, CFS, basinAreaKm2, areaRatioScale } from '../src/inflow.js';
 import { STANDARDS, HazardTracker, WET, VCUT } from '../src/hazard.js';
 import { siteWaterLevel, findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, steadyGaugeCells, sectionGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, overlandSeeds, levelGauge } from '../src/waterlevels.js';
 import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection, edgeBC, MAP_SIDE } from '../src/outlet.js';
@@ -4130,14 +4130,18 @@ function inflowNoteUpdate() {
 async function prepareInflow() {
   { const sd = steady(); if (sd) return steadyInflow(sd); }
   const out = [], st = currentStorm();
+  // surge fast loop (benchmarks/surge/FASTLOOP.md, P5): what a dated replay does with river entries. '' = as set (off)
+  const replay = replayInflow($('replayInflow')?.value, !!st?.t0);
+  if (replay === 'none') { if (inflow.entries.length) log(`River inflow: none (test input replayInflow; ${inflow.entries.length} river ${inflow.entries.length > 1 ? 'entries' : 'entry'} left dry)`, 'ok'); return out; }
   for (let i = 0; i < inflow.entries.length; i++) {
     const site = $('inGauge' + i)?.value; if (!site) continue;
-    if (site in UNGAUGED) { out.push(await ungaugedEntry(i, st)); continue; } // ungauged inflows block
-    const en = inflow.entries[i], g = en.ranked.find(x => x.site === site), mode = $('inFlow' + i).value, lag = Number($('inLag' + i).value) * 3600;
+    if (site in UNGAUGED) { if (replay === 'recorded') { log(`River inflow: ${inflow.entries[i].name || 'an ungauged river'} has no recorded flows for this storm: no inflow (test input replayInflow)`, 'warn'); continue; } out.push(await ungaugedEntry(i, st)); continue; } // ungauged inflows block
+    const en = inflow.entries[i], g = en.ranked.find(x => x.site === site), mode = replay === 'recorded' ? 'event' : $('inFlow' + i).value, lag = Number($('inLag' + i).value) * 3600;
     let flow, label;
     if (mode === 'event') {
       if (!st?.t0) throw new Error(`recorded flows need a historic storm (pick one under Storm, or a design peak for ${g.name})`);
       const series = await gaugeFlows(site, st.t0 - 3600e3, st.t0 + (tStop() + 3600) * 1000, fetcher);
+      if (!series.length && replay === 'recorded') { log(`River inflow: ${g.name} has no 15-minute flows for this storm: no inflow (test input replayInflow)`, 'warn'); continue; }
       if (!series.length) throw new Error(`${g.name} has no 15-minute flows for this storm`);
       flow = recordedHydrograph(series, st.t0); label = `${g.name}, recorded (peak ${(Math.max(...series.map(p => p.q)) / CFS).toLocaleString(undefined, { maximumFractionDigits: 0 })} cfs)`;
     } else {

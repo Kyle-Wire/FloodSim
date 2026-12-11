@@ -3,6 +3,7 @@
 // through the peak (3.44 m NAVD88 at 01:24 UTC on 30 Oct).
 //   node tests/run-surge-tests.mjs
 import { readFileSync } from 'node:fs';
+import { replayInflow } from '../src/inflow.js';
 import { recordFault, blendWaterLevels, liftWaterLevel, tideGaugesNear, levelAt } from '../src/history.js';
 
 let fails = 0;
@@ -58,6 +59,12 @@ const w0 = Date.parse('2012-10-28T00:00Z'), w1 = Date.parse('2012-10-30T23:59Z')
   check('lift: never lowers a reading for a positive lift and keeps the order of levels', v.every((x, i) => up.v[i] >= x) && up.lift.m === 0.5);
   const dn = liftWaterLevel(wl0, -0.3);
   check('lift: a negative lift lowers the peak by that much', Math.abs(Math.max(...dn.v) - Math.max(...v) + 0.3) < 1e-9);
+}
+{ // P5: river inflow in a dated replay
+  check('replay inflow: off by default (as set)', replayInflow('', true) === '' && replayInflow(undefined, true) === '');
+  check('replay inflow: recorded and none apply to a historic storm', replayInflow('recorded', true) === 'recorded' && replayInflow('none', true) === 'none');
+  check('replay inflow: a design storm keeps its settings', replayInflow('recorded', false) === '' && replayInflow('none', false) === '');
+  check('replay inflow: an unknown value is off', replayInflow('zero', true) === '');
 }
 console.log(fails ? `\n${fails} FAILED` : '\nall surge tests passed');
 process.exit(fails ? 1 : 0);

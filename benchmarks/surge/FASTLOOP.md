@@ -191,3 +191,17 @@ seawall by 0.11 m through a gap one or two cells wide, so 6160 and 6159 rise abo
 Rule: S5 is the better sensor rule if the median |miss| over the 8 scorable Keyport marks is at least 1 in below S4's
 at the same marks and both site forecasts hold. Either way this is one bay on the practice storm: the test that
 counts is a second storm.
+
+### Amendment P5 (11 Dec 2026, written before any run): river entries in a dated replay (`replayInflow`)
+Fault found in probe 3 follow-up: the app starts a matched stream gauge on its 10-year design peak whatever the storm,
+and the surge builder never set it, so every Sandy replay with a river entry carried a design flood (Saugatuck at
+Westport: 141 m3/s in a storm with 7 mm of rain). New project input `replayInflow` (hidden select, off by default =
+run unchanged; `src/inflow.js replayInflow`, `tests/run-surge-tests.mjs`): `recorded` puts each gauged entry on the
+gauge's recorded 15-minute flows for the storm and leaves an entry with no record dry; `none` leaves all dry. It only
+acts on a historic storm. Builder variants `A6` (= S1 + recorded) and `S6` (= S5 + recorded).
+- Not yet run in the app. First check (one run, Westport S6, with the Keyport results in hand): the log line names
+  recorded flows, `summary.json` inflow peaks are the gauge's (single-digit m3/s expected, not 141), and
+  `benchmarks/compound/verify.mjs --want coast,surge` passes.
+- Forecast, written now: at Westport the marks sit on tidal water, so removing the design flood changes the two
+  surge-testing marks (5966, 5968) by less than 0.05 m. If they move more, the river was part of the +0.15 m overshoot.
+- Every second-storm (Michael) build uses `recorded`.
