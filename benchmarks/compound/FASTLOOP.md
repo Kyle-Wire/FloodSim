@@ -234,3 +234,12 @@ CS does not move the sensor depths by 1 in, so the first half of the rule fails 
 over 95 % (theirs went from 140,731 to 3,314 m³). If that holds, the missing compounding at the sensors is not the
 drains, and the next lead is the tide's own path over the ground (edge level 0.1 to 0.2 m low at The Battery; the
 tidal thread's bay gauge). Scored with the point read and the tidal thread's A5 read side by side.
+
+## Amendment A8 (11 Dec 2026): A7's two runs held before any run; inputs first
+
+Kyle asked the tidal thread to fix inputs before more runs on these sensors, and the repo's residual rule says inputs
+before physics. CS and TS were taken out of the GPU queue before either ran: the tidal thread's own run with the
+switch already answers them (drain-away 140,731 to 3,314 m³, sensor depths unchanged). A7's rule and forecast stand
+for a later run. Next is a CPU inputs check for Hamilton Beach on 29 Sep 2023: rain total and timing by source (the
+runs used 157 mm from the site hourly record), the edge tide against the bay gauges, and the observed water level
+(ground + depth) at each sensor against both.
