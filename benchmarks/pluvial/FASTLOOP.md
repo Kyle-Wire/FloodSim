@@ -489,3 +489,9 @@ are the October storm). C adds city grates within 60 m at every sensor (B -> C: 
 Rain QA, model side (no gauges yet): fallback shapes are at most 11 % of wet pixel-hours in October and almost none in
 August; no missing frames except Ocean's known one. Timing: wherever model and sensor both pass 2 in, the model is
 wet first (3 to 57 minutes early; Linden and Gun Hill about 50 minutes early in August).
+
+### A5.3 result (11 Dec 2026, 2:05 PM ET, after the Ocean Pkwy rerun)
+
+Ocean Pkwy, 20 Aug 2026 (clean, 764 s, MRMS Pass 2, 44.4 mm; only the one known missing frame, 03:24Z 21 Aug, timing only): sensor 0 (not confirmed), A4 2.96 in, street 0.00, low-point 2.03 in (deepest road cell within 15 m 8.01 in minus H 5.98). The low-point score needed less than 8.0 in there; it missed by 0.01 in. The rule is applied as written.
+
+Verdict over the 10 August rows: **not official**. Wet/dry 6 of 10 (needs 7): fail. Median miss 2.23 in vs A4's 3.34: pass. Earlier verdicts are not rescored. Low-point stays a reported second score: August hit rate 0.60 / false-alarm rate 0.40 / CSI 0.43 / bias +0.24 in, against A4 at 0.60 / 1.00 / 0.30 / +1.45 in; both storms, CSI 0.43 vs 0.32.
