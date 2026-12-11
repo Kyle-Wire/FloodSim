@@ -34,7 +34,7 @@ for (const s of fast) {
       clamped: sta.measurements.filter(m => m.clampedTo).map(m => `${m.q}->${m.clampedTo}`) };
     r.filedProjectLabel = projLabel; r.station20Error = E(s20).error; r.station20Reads = s20.levels.map(l => l.read === 'station' ? 'S' : 'W').join('');
     r.stationReadsShort = sta.levels.map(l => l.read === 'station' ? 'S' : 'W').join('');
-    r.change = rd(r.stationError - r.defaultError); out.push(r);
+    r.change = r.stationError == null || r.defaultError == null ? null : rd(r.stationError - r.defaultError); out.push(r);
     say(`  ${s.id} ${v} ${run}: default ${r.defaultError} (filed ${r.filedError}, ${same ? 'reproduced exactly' : 'DIFFERS'}), inclusive ${r.inclusiveError} (n ${r.inclusiveKept.length}), station ${r.stationError} (n ${r.stationKept.length}), station20 ${r.station20Error} [${r.station20Reads}] reads ${r.stationReads.join(' ')}`);
   }
   say(`[${k}/10] ${s.id} ${s.state} done in ${((Date.now() - t0) / 1000).toFixed(0)} s`);

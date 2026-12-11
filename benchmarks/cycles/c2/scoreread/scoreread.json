@@ -713,7 +713,7 @@
   "station20Error": -1.116,
   "station20Reads": "SSS",
   "stationReadsShort": "SSW",
-  "change": 0.505
+  "change": null
  },
  {
   "site": "010965852",
