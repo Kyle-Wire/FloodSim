@@ -32,3 +32,28 @@ Champion commit: main c605000 (all switches default)   Candidate branch/commit: 
    with real basins and mapped outfalls on water (PR 67 + `shoreOutfalls`), shared with the tidal and ponding owners.
 
 ## Result (append only, never edit the lines above)
+**11 Dec 2026, branch claude/project-thread-eyuo30 (commit with this text), CPU, 4 runs × ~6.5 min in the cloud.**
+`node benchmarks/compound/sheet.mjs --cases <S> --n <n>`; results `benchmarks/compound/results/sheet-run-*.json`;
+chart project files `flood-compound/07-exp500-sheet.png`.
+
+| Case | Sensor peak level, m | First wet at sensor, h (HW 4.00) | Level at high water, x = 20 / 80 / 130 m | Out of the outlet, m³ | Books |
+|---|---|---|---|---|---|
+| S1, n 0.016 | 1.400 | 3.18 | 1.400 / 1.400 / 1.400 | 0 | surface 3e-14 |
+| S1, n 0.035 | 1.400 | 3.27 | 1.400 / 1.400 / 1.400 | 0 | surface 6e-14 |
+| S2, n 0.016 | 1.338 | 3.30 | 1.360 / 1.236 (inlet cell) / 1.338 | 2,107 (street held 181 in S1) | SWMM −0.38 % |
+| S3, n 0.016 | 1.400 | 3.13 | 1.400 / 1.400 / 1.400 | 191 (both ways) | SWMM **−3.44 %** |
+
+- **H2 (solver) dropped:** S1 within 0.0001 m of the tide peak at both roughness values (line: 0.02). A thin sheet
+  over a flat 1 m street reaches the far end level with the tide; arrival 10-16 min after the street first wets.
+- **H1 (drain sink) stands:** S2 is 0.062 m below S1 (line: 0.05), canal unchanged (1.4000), and the outlet took 11.6×
+  the water the street held. The profile shows the shape seen at Hamilton (level falling toward the sensor, dips at
+  inlets). Five grates gave 6 cm here; the Hamilton box's synthetic network gave 17 cm over 130 m.
+- **S3 passes its level line** (1.400) and wets 3 min earlier than S1; this scene's land path is open, so it cannot
+  show a drain-only arrival. Its SWMM book (−3.44 % on ~190 m³) fails the 1 % rule: same family as K7/K14 and the
+  sea-level thread's gated sandbox (−15.8 %, EXP-2026-600). Small volumes through a submerged end; cause open.
+- **Learned:** the 102nd St shortfall is most likely the synthetic drains taking the tide sheet off the map (FLD-E1
+  at street scale), not the solver. The real street has an 18 in city outfall (JAM-656) 84 m away and 4 catch basins
+  within 50 m (NYC open data 8rjn-kpsh, 2w2g-fk3i), so with real drains the same pipes would bring the tide in.
+- **Next most informative step:** T0 in the cloud: build the real NYC network for the Hamilton box (PR 67 basins +
+  mapped outfalls on water, `shoreOutfalls`) and count inlets and outlets on the 102nd St path against the synthetic
+  one; then one proposal for C at Hamilton with real drains (shared with the tidal and ponding owners), no GPU before it.
