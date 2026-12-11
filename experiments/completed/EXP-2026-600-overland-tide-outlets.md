@@ -1,6 +1,6 @@
 # EXP-2026-600: Does a tide-gated off-site outlet hold an overland tide at still water, where a free one drains it?  (short proposal, T2)
 
-Model / component: FloodSim, tide edge + SWMM off-site outlets   Owner (thread): "Improve sea-level rise flooding under the new standard"   Date: 11 Dec 2026   Status: Proposed
+Model / component: FloodSim, tide edge + SWMM off-site outlets   Owner (thread): "Improve sea-level rise flooding under the new standard"   Date: 11 Dec 2026   Status: Proposed (see Result: done, FAIL)
 Champion commit: `main` c605000 (all switches default)   Candidate: champion + existing `shoreOutfalls` tide gate on off-site outlets (no new engine code)   Flood type: sea-level rise
 
 Background (Stages 1-4, short): A7 on the LaPlace box failed because the 16 free off-site outlets, sitting below the tide,
@@ -31,3 +31,25 @@ so it points at the GPU path, not the stage-edge method; that is a Core question
    crosses land (berm at 3.0 m above a 1.5 m tide), so it cannot answer this.
 
 ## Result (append only, never edit the lines above)
+11 Dec 2026, ~4:40 PM ET. Approved by the coordinator (21:34Z) as written. Sandbox `benchmarks/slr/sandbox/run.mjs`
+committed (commit dcba59d) before the run; CPUSolver fp64 + SWMM, node 22, ~2 min per case.
+Results `benchmarks/slr/sandbox/results/2026-12-11T21-35-31-22{7,8,9}Z.json`; chart `benchmarks/slr/sandbox/chart.py`.
+Reference (terrain only): the sag is connected below 1.50 m, still water 1.50 m, 1,200 cells, 2,171 m³.
+
+| case | sag level at 3 h | out through the outlet | surface books | SWMM continuity |
+|---|---|---|---|---|
+| free (A7 setup) | 1.386 m, 0.114 low: (a) sink visible, PASS | 10,682 m³ and rising | -4.6e-13 | -0.07 % |
+| gated (`shoreOutfalls` form) | 1.500 m: level PASS | 77 m³ = 3.43 % of inflow: FAIL (< 1 %) | 3.6e-14 | -15.8 % (watched) |
+| off (control) | 1.500 m: PASS | none | -8.4e-15 | n/a |
+
+**Verdict against line 4: FAIL** on (b)'s leak line. The gate holds the site at still water and cuts the outlet
+sink about 140-fold, but 77 m³ leaves through the shut gate in the first 30 minutes (all of it by ~1 h, then none),
+while SWMM books -15.8 %: SWMM takes 83 m³ in at the grate, stores 19 and reports 77 out, so ~13 m³ more leaves than
+came in. That looks like the pipe water-balance fault the tidal and compound threads already carry (TSH3 -4 to -13 %,
+K7/K14 -1.2 %), seen here on first fill of a pipe whose gate is shut from the start. Cause not proven.
+
+Decision, as fixed in line 4: the L1/L2 rerun uses a **drains-off twin**, and the gate is reported to the tidal and
+compound owners as not yet fit for overland tide (the start-up leak and its SWMM books). Learned: the sandbox does see
+FLD-E1 (a free outlet below the tide settles the site low), so it is a cheap regression case for any outlet fix.
+Next most informative step: the L1/L2 rerun on THE-COW with drains off, `stageRamp`-free, rule "settled site depth
+within 0.05 m of still water" (T4, ~1.5 GPU h, full proposal and an independent verifier first).

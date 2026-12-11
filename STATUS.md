@@ -161,7 +161,7 @@ Owner: thread "Improve sea-level rise flooding under the new standard" (from 11 
 - LaPlace box A7 FAIL: free outlets drained the box (FLD-E1), books 1.3e-4 / 2.0e-4, start-up wave 6 mm over.
 - Stage 1-4 (11 Dec): H1 free off-site outlets are the sink (strong); H2 slow overland advance (weak); H3 spill level / culverts into the ring (input, untested); H4 start-up wave (minor). Since A7, main's `shoreOutfalls` gates off-site outlets at the tide, but it was never scored for tide arriving overland.
 - Books: tide-edge books close on the CPU reference (40 sandbox runs, ≤ 3e-12) and miss only on GPU (35 runs, 2e-6 to 2e-4): handed to Core.
-- Active: EXP-2026-600 (T2 CPU, proposed): does the tide gate hold an overland tide at still water? Decides gate vs drains-off twin for the L1/L2 rerun (rule: settled site depth within 0.05 m of still water).
+- EXP-2026-600 (T2 CPU, 11 Dec) FAIL on its leak line: the `shoreOutfalls` gate holds an overland tide at still water and cuts the outlet sink ~140x, but leaks 3.4 % through the shut gate at start-up (SWMM books -15.8 %). Free outlet settles 0.114 m low (the sandbox sees FLD-E1). Decision: the L1/L2 rerun uses a drains-off twin (next: T4 full proposal, rule "settled site depth within 0.05 m of still water").
 ## Core (shared solver, ingest, GPU)
 Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` (F1-F34), `benchmarks/physics/`.
 
@@ -171,3 +171,4 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
 ## Notes from other threads
 (dated one-liners; the section owner folds them in)
 - 11 Dec 2026 (sea-level rise thread, for Core): surface books with a tide edge close on the CPU reference (compound sandbox, 40 runs, 8e-16 to 3e-12) but miss on every GPU tide-edge run (35 runs, 2e-6 to 2e-4). Suggests the GPU path (fp32 sums or edge accounting there), not the stage-edge method. A small GPU-vs-CPU tide box in `test:gpu` would separate the two. Chart: project files flood-sea-level/stage2-diagnosis.png.
+- 11 Dec 2026 (sea-level rise thread, for tidal + compound): EXP-2026-600: a tide-gated off-site outlet (`shoreOutfalls` form) whose gate is shut from t=0 still passes 77 m³ in the first 30 min of an overland-tide sandbox, with SWMM continuity -15.8 % (83 in, 19 stored, 77 out). Same family as the TSH3 / K7 / K14 pipe books? Case: `node benchmarks/slr/sandbox/run.mjs --cases gated` (~2 min).
