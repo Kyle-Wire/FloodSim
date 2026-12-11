@@ -233,3 +233,32 @@ over 6 in, wet/dry 11 of 12).
 - If TI is kept, the drain switch is retested on top of it (TSH4 = TI + shoreOutfalls with the A3.2 fixes, same 4
   runs, A3.1 rule against TI). If TI is not kept, no drain run: back to the CPU.
 - 1st St/104th St on 15 Nov implies street water at 1.72 m, above every gauge: scored as it is, flagged, not dropped.
+
+## Amendment A5 (11 Dec 2026, about 10:50Z, before any new run): TI result, the sensor read is replaced, one retest
+
+**TI result (results/20261211T1016Z-I.json, pathcheck/ticompare.json): NOT KEPT under A4.** 5 m read: wet median
+|miss| 5.87 to 6.26 in, wet/dry right 10 to 9 of 12 (A4 quoted TO as 11 of 12; the committed TO rows give 10; the
+verdict is the same). At the sensor point: 8.55 to 3.74 in, wet misses over 6 in 4 to 2. Russell St 1 wets on the
+1 Mar control (3.2 in). Beach 84 St is dry on both tides. That verdict stands and is not rescored.
+
+**Why the read changes (pathcheck/readcheck.json, CPU, DEV dates only; post hoc, said so).** The A2 read (deepest
+open cell within 5 m) was chosen after the first probe, when the model under-filled. The read check shows it adds
+water: the model surface is flat within 5 m, so "deepest cell" is just "lowest ground nearby", 0.07 to 0.42 m below
+the sensor's own ground. The sensor's ground can be trusted at 5 of 6 sensors (each sensor's flood-onset tide on the
+Inwood scale agrees with lidar at the point within 0.10 m; Davenport Ct 1 floods only 0.44 m above its ground, not
+explained). So the A2 read flattered the under-filled Battery runs and penalised a run with the right level.
+
+**Read from now on (fixed before any new score; applies to new tests only):** model water level = median water
+surface on open wet cells within 5 m of the sensor; depth = that level minus lidar ground at the sensor point, never
+below 0; wet = 2 in or more. B0 and B1 are read at the point. The A2 5 m read and the plain point read are still
+printed beside it, never used for a verdict. 1st St/104th St stays flagged, scored as it is.
+
+**Retest TI2 (one look).** TO against TI (`tideSite=01311850`) at hamilton and beach84 on DEV tides not yet used for
+any TI or drain score: 2024-08-19 and 2026-04-18. Existing TO runs for those box-dates are reused; missing ones are
+run. Up to 8 short runs. Sandbox `--check` first.
+- KEPT (Inwood becomes the edge level for the Jamaica Bay boxes) if, on the A5 read, the wet median |miss| falls at
+  least 1 in against TO AND wet/dry right does not fall by more than one reading.
+- If fewer than 4 wet scored readings come out of the two tides, add 2026-09-24 before reading any score.
+- If kept: TSH4 = TI + shoreOutfalls (A3.2 fixes) on the four A4 runs, A3.1 rule against TI, A5 read. If not kept:
+  back to the CPU; no further tide-gauge runs.
+- Still owed before any TEST look: beat the better B1 on the A5 read.
