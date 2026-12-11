@@ -322,3 +322,27 @@ the 8 built projects are kept on THE-COW. A5, A5.1 and A5.2 stay as written for 
    wet/dry right does not fall by more than one, SWMM continuity within 1 %, no node over its rim in the first
    15 min. Also printed: water level against time at each sensor (onset time and lag after high water), and a GPU
    run of the `risefall` case against the CPU answer.
+
+### A6.1 (11 Dec 2026, about 16:45Z, before any run): the retest is cut to a 5-run probe on one tide
+
+CPU results first (pathcheck/drainpath.json, FINDINGS.md): with the app's estimated (synthetic) drains and
+`shoreOutfalls`, the drain path opens within 6 in of the observed onset tide at 4 of 5 Rockaway drain-flooded
+sensors (Beach 84 St x2, Beach 35th, Beach 38th; Beach 59th's path ends at a gated off-site outlet and stays shut).
+Church Rd is the warning: its modelled drain opens 19 in too low. The held-back ground test fails its rule (2.2 in
+with either ground, gain 0.1 in against 1 in; 7 sensors): ground stays as it is, and no ground switch is built.
+Sandbox on 5c8d835: run.mjs (M0 to M2 included) and surge.mjs pass. The city's mapped outfalls stay OFF (licence
+not stated on the record; only 2 of 23 usable by the builder): estimated drains only.
+
+**Probe TD (5 runs, one tide: 19 Apr 2026, replay date 2026-04-18; A5 read; rain screen A5.2):**
+- beach84: TI, TID. edgemere: TI, TID. hamilton: TI (its TO exists: TI2 run 1).
+  TI = `tideSite=01311850`. TID = TI + `shoreOutfalls=true` (estimated drains, hot start, tide gate).
+- Check before comparing any pair: both runs peak on the same tide (the window follows the gauge's highest point).
+- Forecast, written now: TID wets Beach 84 St, Beach 84 St (2) and Beach 35th within 6 in of observed and Beach 38th
+  within 4 in (its ceiling is about 5 in); under TI all four stay dry. Hamilton TI beats Hamilton TO by 1 in or more
+  on the wet median.
+- TID KEPT against TI if, pooled over the beach84 and edgemere readings: wet median |miss| falls at least 1 in,
+  wet/dry right does not fall by more than one reading (a street that stayed dry in life must stay dry), SWMM
+  continuity within 1 %, no node over its rim in the first 15 min.
+- Hamilton TO vs TI on this tide is shown beside it, not part of the TID verdict; it is the first clean (unused
+  tide, fixed read) look at the bay gauge. The 14 Nov 2024 tide is held back for a second look only if this one
+  gives a signal. Also printed: level against time at each sensor (onset time, lag after high water).
