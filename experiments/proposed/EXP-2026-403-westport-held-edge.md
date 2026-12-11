@@ -75,3 +75,18 @@ and GPU parity EXP-2026-402.
 ## 11. Results
 ## 12. Decision
 ## 13. Findings
+
+### Amendment A1 (11 Dec 2026 ~22:25 UTC, after S6, before S7)
+S6 ran 21:56-22:19 UTC (1414 s GPU) and tripped the launcher's stop rule: `replayInflow: 'recorded'` ran with **no river
+entry at all** (summary.json `inflow: []`, books.inflow 0). The 15-minute USGS service (waterservices.usgs.gov/nwis/iv)
+timed out from THE-COW and the app drops an entry with no 15-minute flows (warning not printed headless). USGS daily
+values for the Saugatuck (01209500), 28-31 Oct 2012: 1.5-1.9 m3/s. So S6 is "river off", not "recorded flows".
+S6 scores: 5966 +0.161, 5968 +0.163 (wet), 5967 dry +0.131 at ground; edge peak 3.118 m on 119 held cells (S4: 95).
+- H2b as posed (does the 141 m3/s design inflow cause the rise?) is answered by S6 as it is: removing it moved the wet
+  marks by +0.01 m (forecast: < 0.05 m). HELD. A real 1.7 m3/s would not change that.
+- Decision before S7, within the same approval: run S7 on the same no-inflow basis (its project also has
+  `replayInflow: 'recorded'` and meets the same empty fetch), so S6 vs S7 differs only by `stageHead`. The S7 forecast
+  stands as written (5966/5968 within ±0.03 m of zero error, from +0.16). Stop S7 if its summary shows any inflow entry
+  (then the two runs are not like-for-like).
+- Finding for the replay code: `replayInflow: 'recorded'` silently becomes "none" when the 15-minute service fails.
+  It should fall back to daily values or stop the run; fix proposed separately, not in this experiment.
