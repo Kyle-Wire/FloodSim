@@ -449,3 +449,11 @@ A5.4 result (disclosed sensitivity, no score changed): only 1 of the 10 zeros is
 cannot confirm any October zero, because none of the 10 sensors logged a flood in the 90 days after that storm,
 including the five that were clearly working during it; so for October it says nothing about broken sensors. The
 low-point score beats A4 on the confirmed rows too, on 5 and 6 rows only.
+
+A8 amendment (11 Dec 2026, ~11:00 AM ET, before W0 to W2 run): the app's clogging input stops at 0.70 and silently turns
+0.75 into 0.70 (checked in a browser on THE-COW). W2 therefore runs clog 0.5 with the street grate halved (opening
+0.1 m2, weir 1 m, from 0.2 and 2): a quarter of nominal capacity, equal to clog 0.75 in the model's grate formula at
+every depth checked (three dip grates together, pipe not full: 13 / 37 / 75 / 195 L/s at 1.0 / 2.0 / 3.1 / 9.4 in of
+water, against 53 / 149 / 301 / 781 nominal; August's peak intake was 154 L/s). W2's summary shows clog 0.5 and the
+halved grate. Forecast and reading rule unchanged. Separate note: a silent clamp on an input is worth a visible
+warning in the app (not changed here).
