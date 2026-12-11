@@ -1425,8 +1425,10 @@ modelled street get a lateral (≤ 60 m) or are reported unconnected. PWD does n
 synthetic and the tier is labelled 2+. Add a city by appending its ArcGIS layer URLs to `UTILITIES`.
 Each entry says whether its publisher allows commercial use (`commercial`). Build uses only those marked `true`; open
 the page with `?utilities=all` to include the rest for research. The City of Philadelphia's terms prohibit commercial
-use without its written permission, and NYC's have not been read, so both are skipped by default and those areas get
-FloodSim's own inlet placement like everywhere else (23 Nov 2026).
+use without its written permission, so it is skipped by default and gets FloodSim's own inlet placement like everywhere
+else (23 Nov 2026). NYC DEP's catch basins and outfalls are used by default since 11 Dec 2026 (Kyle's decision: the NYC
+Open Data FAQ says there are "no restrictions on the use of Open Data"; credit NYC DEP / NYC Open Data). DEP publishes no
+mains, so NYC pipes stay synthetic. Projects built before that date keep their assumed grates until rebuilt.
 A mapped outfall is not a node of its own: the street manhole within 50 m of it becomes a free outfall, which can stand
 well inland. With **shore outfalls** on (`shoreOutfalls`, off by default) the mapped point itself is tested: if open
 water (bay, tidal creek, pond) lies within the shore distance (30 m) of it, the nearest street manhole discharges on that

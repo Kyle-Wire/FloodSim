@@ -21,7 +21,7 @@ export const UTILITIES = [
   {
     id: 'nycdep', name: 'NYC Department of Environmental Protection', city: 'New York, NY',
     bbox: [-74.2591, 40.4774, -73.7004, 40.9176],
-    license: 'NYC Open Data (NYC Terms of Use)', commercial: null, // terms not yet read for commercial use
+    license: 'NYC Open Data (NYC Terms of Use)', commercial: true, // Kyle, 11 Dec 2026: the NYC Open Data FAQ says "no restrictions on the use of Open Data"; nyc.gov/html/data/terms.html names no limit. Credit: NYC DEP / NYC Open Data
     inlets: { socrata: 'https://data.cityofnewyork.us/resource/2w2g-fk3i.json', geom: 'the_geom', system: null, type: null }, // catch basins
     outfalls: { socrata: 'https://data.cityofnewyork.us/resource/8rjn-kpsh.json', geom: 'the_geom', system: 'outfall_ty', type: 'receiving_' },
     // no combined-area layer: DEP maps only the separate (MS4) drainage areas, so the area is combined where most of it
