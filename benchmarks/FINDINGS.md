@@ -863,9 +863,7 @@ manhole peaks at 1.52 m. Sandbox with 'local': 10 of 12 (was 8 of 11). Still fai
 falling-tide gated drain, K8 sill reference (F32). The ramp is a start-up patch; a hot start (pipes pre-filled to the
 initial tailwater) is the cleaner answer and is not built.
 
-## F34 (11 Dec 2026): under tailwater 'local', a pipe buried below its outfall cell fills with water nobody supplied
-
-Compound sandbox K13 (benchmarks/compound, answer written first): K2's rain-only drain with the pipe 1 m deeper, so the
+**F34. Under tailwater 'local', a pipe buried below its outfall cell fills with water nobody supplied (11 Dec 2026, case K13).** Compound sandbox K13 (benchmarks/compound, answer written first): K2's rain-only drain with the pipe 1 m deeper, so the
 outfall invert (−1.60 m) lies under the channel bed (−0.88 m). Under 'stage' (no level to feel) the books close: 223.1 m³
 in, 223.2 m³ out, SWMM continuity −0.018 %. Under 'local' the outfall feels a film of water on its cell at the bed
 level, 0.7 m above its invert; SWMM fills the pipe up to that level (12 m³ stored at the end) while the coupler took
