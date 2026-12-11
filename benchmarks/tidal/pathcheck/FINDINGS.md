@@ -285,3 +285,31 @@ does not show the model (a low wall, a berm or a drain flap: not checked). TO's 
 **Recommended, for future scores only:** compare water levels. Model level = median max water surface of the open wet cells within
 5 m; model depth = that level minus the ground at the sensor point, never below 0; wet = 2 in or more. It is the point read,
 but still works if the sensor's own cell is a bump. B1 is read at the point. The TI verdict under A4 stands.
+
+### Davenport Ct 1: why it floods so late (`davenport.py`, `davenport_fetch.mjs`, `davenport.json`, `davenport.png`)
+
+*11 Dec 2026, CPU only, no score, no code change. Sensor timing read for 15 Nov 2024 only; the TI2 dates were not read.*
+
+**It is a bowl behind a low shore rim.** The sensor's ground (0.982 m) is inside a pocket of 8,014 m2 (lowest 0.77 m). In raw 1 m lidar
+the lowest overland way from Hawtree Basin crosses the shore edge 49 m west of the sensor at **1.314 m** (-73.83114, 40.65333; not road,
+no building). With that gap closed the next ways in are 1.37, 1.41 and 1.43 m. So the number to compare with the onset tide (1.427 m)
+is the rim, not the sensor's ground: the gap falls from 0.44 to **0.11 m**.
+
+**The sensor saw it happen.** On 15 Nov it started to flood at 11:14 UTC with Inwood at **1.442 m**, 26 min after the tide passed 1.31 m.
+The street peaked at 1.466 m, 42 min after the tide's 1.561 m, as a bowl filled over a rim would.
+
+**The street drains do not let the tide in.** NYC DEP lists 3 catch basins within 26 m (ground 0.82 to 0.99 m) and a 24 in MS4 outfall
+(JAM-657) 139 m west, in Hawtree Basin. The tide stood over those grates for more than an hour before the sensor flooded. So a
+check valve or tide gate probably holds, or these basins drain elsewhere: inferred. The DEP data has no tide-gate field and no
+pipes, and OSM maps no gate, wall or flood barrier here (its nearest fences and gates are at the boat club, over 150 m away).
+
+**The model has the rim.** Model ground 1.314 m, solver grid 1.288 m (2 m averaging lowers it 0.03 m). On 1 Mar (1.292 m) TI kept it dry, as
+observed. The Battery run first put 5 cm on the sensor when its tide was at 1.425 m.
+
+**But TI on 15 Nov started with the bowl already full.** The replay began at 00:00 with Inwood at 1.369 m, over the rim, and the start
+water fills every low cell joined to the sea. So TI's 1.560 m there is not a test of how the bowl fills, and some of its
+0.09 m excess may come from that. The Battery run started at 1.181 m, under the rim. TI2 is clear of this: both gauges stand
+at or below 0.32 m when its replays start. No scored number changes.
+
+**Not settled:** the last 0.11 m. A thin wall, curb or fence that bare-earth lidar misses, or the time a 1 m wide gap takes to fill
+the bowl, would each do it. A street photo or a survey of the shore edge would tell.
