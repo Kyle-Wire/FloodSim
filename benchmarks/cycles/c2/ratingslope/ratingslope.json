@@ -1,0 +1,1636 @@
+[
+ {
+  "site": "09143000",
+  "state": "Colorado",
+  "g3_error_m": -0.29,
+  "steps_m3s": [
+   3.14,
+   5.04,
+   8.1
+  ],
+  "step_span_x": 2.58,
+  "model_m_per_doubling": 0.25,
+  "meas_m_per_doubling": 0.121,
+  "meas_n": 21,
+  "meas_q_range": [
+   1.58,
+   8.1
+  ],
+  "meas_window": "x2",
+  "meas_fit_rmse_m": 0.011,
+  "slope_ratio": 2.07,
+  "step_errors_m": [
+   -0.343,
+   -0.273,
+   -0.167
+  ],
+  "err_per_doubling": 0.129,
+  "err_shape": "rising with flow",
+  "scored_err_per_doubling": 0.101,
+  "scored_n": 9,
+  "datum_m": 2511.866,
+  "datum_source": "USGS Water Data API monitoring-location altitude (build.mjs)",
+  "datum_acy_m": 0.037,
+  "nwis_alt_ft": "8241.03",
+  "nwis_alt_datum": "NAVD88",
+  "nwis_drain_mi2": "27.4",
+  "datum_diff_m": 0.0,
+  "gauge_off_stem_m": 25.6,
+  "gauge_off_nhd_line_m": 67.7,
+  "g3_level_gauge_cells_m": 2512.843,
+  "gauge_cells_n": 57,
+  "gauge_cells_stem_s_m": [
+   -50,
+   -5,
+   45
+  ],
+  "gauge_cells_dist_m": [
+   27.4,
+   59.9
+  ],
+  "level_cells_station15_m": 2512.785,
+  "level_cells_point20_m": null,
+  "wet_cells_at_top": 53,
+  "wet_cells_min_dist_m": 27.4,
+  "ground_nearest5_cells_m": 2511.96,
+  "scored_top_spread_m": [
+   2511.8,
+   2514.923
+  ],
+  "scored_top_wet_cells": 40,
+  "station15_minus_scored_m": -0.058,
+  "g3_wse_up60_m": 2514.854,
+  "g3_wse_stem0_m": 2512.856,
+  "g3_wse_dn60_m": 2510.913,
+  "g3_wse_fall_120m": 3.941,
+  "gauge_cells_vs_stem0_m": -0.013,
+  "meas_level_at_top_step_m": 2513.01,
+  "area_usgs_km2": 71.0,
+  "comid_gauge": 3233449,
+  "area_nhd_gauge_km2": 72.0,
+  "comid_inflow": 3233449,
+  "area_nhd_inflow_km2": 72.0,
+  "inflow_to_gauge_m": null,
+  "inflow_area_share": 1.0,
+  "tributary_flag": 0,
+  "bankfull_W_m": 12.1,
+  "n_channel_landcover_median": 0.12,
+  "n_channel_g3_median": 0.035,
+  "n_floodplain_g3_median": 0.12,
+  "floodplain_cells_sampled": 1942,
+  "level_curve": {
+   "model": [
+    [
+     3.14,
+     2512.502
+    ],
+    [
+     5.04,
+     2512.655
+    ],
+    [
+     8.1,
+     2512.843
+    ]
+   ],
+   "measured_fit": [
+    2512.645,
+    0.1207
+   ],
+   "measured_pts": [
+    [
+     1.58,
+     2512.735
+    ],
+    [
+     1.676,
+     2512.747
+    ],
+    [
+     1.71,
+     2512.756
+    ],
+    [
+     1.897,
+     2512.759
+    ],
+    [
+     1.965,
+     2512.765
+    ],
+    [
+     2.155,
+     2512.771
+    ],
+    [
+     2.248,
+     2512.777
+    ],
+    [
+     2.274,
+     2512.789
+    ],
+    [
+     2.43,
+     2512.793
+    ],
+    [
+     2.523,
+     2512.814
+    ],
+    [
+     2.546,
+     2512.808
+    ],
+    [
+     2.582,
+     2512.805
+    ],
+    [
+     3.143,
+     2512.844
+    ],
+    [
+     3.143,
+     2512.829
+    ],
+    [
+     3.568,
+     2512.844
+    ],
+    [
+     3.738,
+     2512.878
+    ],
+    [
+     3.823,
+     2512.86
+    ],
+    [
+     4.814,
+     2512.927
+    ],
+    [
+     4.899,
+     2512.927
+    ],
+    [
+     5.097,
+     2512.93
+    ],
+    [
+     8.099,
+     2513.03
+    ]
+   ]
+  }
+ },
+ {
+  "site": "06402430",
+  "state": "South Dakota",
+  "g3_error_m": -0.336,
+  "steps_m3s": [
+   0.19,
+   0.52,
+   1.4
+  ],
+  "step_span_x": 7.23,
+  "model_m_per_doubling": 0.05,
+  "meas_m_per_doubling": 0.057,
+  "meas_n": 24,
+  "meas_q_range": [
+   0.1,
+   1.4
+  ],
+  "meas_window": "x2",
+  "meas_fit_rmse_m": 0.056,
+  "slope_ratio": 0.87,
+  "step_errors_m": [
+   -0.299,
+   -0.369,
+   -0.32
+  ],
+  "err_per_doubling": -0.007,
+  "err_shape": "flat",
+  "scored_err_per_doubling": 0.007,
+  "scored_n": 16,
+  "datum_m": 1252.527,
+  "datum_source": "USGS Water Data API monitoring-location altitude (build.mjs)",
+  "datum_acy_m": 0.058,
+  "nwis_alt_ft": "4109.34",
+  "nwis_alt_datum": "NAVD88",
+  "nwis_drain_mi2": "45.6",
+  "datum_diff_m": 0.0,
+  "gauge_off_stem_m": 72.2,
+  "gauge_off_nhd_line_m": 79.9,
+  "g3_level_gauge_cells_m": 1254.871,
+  "gauge_cells_n": 63,
+  "gauge_cells_stem_s_m": [
+   4,
+   8,
+   11
+  ],
+  "gauge_cells_dist_m": [
+   20.2,
+   60.4
+  ],
+  "level_cells_station15_m": 1254.861,
+  "level_cells_point20_m": null,
+  "wet_cells_at_top": 62,
+  "wet_cells_min_dist_m": 20.2,
+  "ground_nearest5_cells_m": 1254.45,
+  "scored_top_spread_m": [
+   1254.256,
+   1255.353
+  ],
+  "scored_top_wet_cells": 53,
+  "station15_minus_scored_m": -0.01,
+  "g3_wse_up60_m": null,
+  "g3_wse_stem0_m": null,
+  "g3_wse_dn60_m": 1253.694,
+  "g3_wse_fall_120m": null,
+  "gauge_cells_vs_stem0_m": null,
+  "meas_level_at_top_step_m": 1255.191,
+  "area_usgs_km2": 118.1,
+  "comid_gauge": 14396988,
+  "area_nhd_gauge_km2": 118.9,
+  "comid_inflow": 14396988,
+  "area_nhd_inflow_km2": 118.9,
+  "inflow_to_gauge_m": null,
+  "inflow_area_share": 1.0,
+  "tributary_flag": 0,
+  "bankfull_W_m": 14.5,
+  "n_channel_landcover_median": 0.07,
+  "n_channel_g3_median": 0.035,
+  "n_floodplain_g3_median": 0.07,
+  "floodplain_cells_sampled": 1191,
+  "level_curve": {
+   "model": [
+    [
+     0.19,
+     1254.729
+    ],
+    [
+     0.52,
+     1254.74
+    ],
+    [
+     1.4,
+     1254.871
+    ]
+   ],
+   "measured_fit": [
+    1255.163,
+    0.057
+   ],
+   "measured_pts": [
+    [
+     0.098,
+     1255.044
+    ],
+    [
+     0.099,
+     1254.874
+    ],
+    [
+     0.102,
+     1255.032
+    ],
+    [
+     0.112,
+     1254.95
+    ],
+    [
+     0.127,
+     1254.971
+    ],
+    [
+     0.132,
+     1254.868
+    ],
+    [
+     0.157,
+     1255.06
+    ],
+    [
+     0.193,
+     1254.98
+    ],
+    [
+     0.202,
+     1255.066
+    ],
+    [
+     0.212,
+     1255.008
+    ],
+    [
+     0.214,
+     1255.078
+    ],
+    [
+     0.216,
+     1255.078
+    ],
+    [
+     0.216,
+     1255.112
+    ],
+    [
+     0.217,
+     1255.072
+    ],
+    [
+     0.262,
+     1255.069
+    ],
+    [
+     0.294,
+     1255.035
+    ],
+    [
+     0.306,
+     1255.112
+    ],
+    [
+     0.326,
+     1255.121
+    ],
+    [
+     0.348,
+     1255.127
+    ],
+    [
+     0.394,
+     1255.038
+    ],
+    [
+     0.447,
+     1255.06
+    ],
+    [
+     0.464,
+     1255.011
+    ],
+    [
+     0.85,
+     1255.118
+    ],
+    [
+     1.396,
+     1255.218
+    ]
+   ]
+  }
+ },
+ {
+  "site": "0242354750",
+  "state": "Alabama",
+  "g3_error_m": -0.123,
+  "steps_m3s": [
+   33.43,
+   37.53,
+   42.21
+  ],
+  "step_span_x": 1.26,
+  "model_m_per_doubling": 0.648,
+  "meas_m_per_doubling": 1.711,
+  "meas_n": 4,
+  "meas_q_range": [
+   33.41,
+   42.19
+  ],
+  "meas_window": "x2",
+  "meas_fit_rmse_m": 0.019,
+  "slope_ratio": 0.38,
+  "step_errors_m": [
+   0.228,
+   0.049,
+   -0.13
+  ],
+  "err_per_doubling": -1.063,
+  "err_shape": "falling with flow",
+  "scored_n": 3,
+  "datum_m": 130.653,
+  "datum_source": "USGS Water Data API monitoring-location altitude (build.mjs)",
+  "datum_acy_m": 0.024,
+  "nwis_alt_ft": "428.65",
+  "nwis_alt_datum": "NAVD88",
+  "nwis_drain_mi2": "25.6",
+  "datum_diff_m": 0.0,
+  "gauge_off_stem_m": 9.9,
+  "gauge_off_nhd_line_m": 34.9,
+  "g3_level_gauge_cells_m": 133.677,
+  "gauge_cells_n": 71,
+  "gauge_cells_stem_s_m": [
+   -60,
+   -2,
+   63
+  ],
+  "gauge_cells_dist_m": [
+   10.1,
+   59.8
+  ],
+  "level_cells_station15_m": 133.674,
+  "level_cells_point20_m": 133.676,
+  "wet_cells_at_top": 71,
+  "wet_cells_min_dist_m": 10.1,
+  "ground_nearest5_cells_m": 131.37,
+  "scored_top_spread_m": [
+   133.539,
+   133.833
+  ],
+  "scored_top_wet_cells": 58,
+  "station15_minus_scored_m": -0.003,
+  "g3_wse_up60_m": 133.842,
+  "g3_wse_stem0_m": 133.662,
+  "g3_wse_dn60_m": 133.552,
+  "g3_wse_fall_120m": 0.29,
+  "gauge_cells_vs_stem0_m": 0.015,
+  "meas_level_at_top_step_m": 133.807,
+  "area_usgs_km2": 66.3,
+  "comid_gauge": 21655846,
+  "area_nhd_gauge_km2": 70.8,
+  "comid_inflow": 21655846,
+  "area_nhd_inflow_km2": 70.8,
+  "inflow_to_gauge_m": null,
+  "inflow_area_share": 1.0,
+  "tributary_flag": 0,
+  "bankfull_W_m": 11.8,
+  "n_channel_landcover_median": 0.045,
+  "n_channel_g3_median": 0.035,
+  "n_floodplain_g3_median": 0.045,
+  "floodplain_cells_sampled": 19808,
+  "level_curve": {
+   "model": [
+    [
+     33.43,
+     133.459
+    ],
+    [
+     37.53,
+     133.566
+    ],
+    [
+     42.21,
+     133.677
+    ]
+   ],
+   "measured_fit": [
+    124.568,
+    1.7111
+   ],
+   "measured_pts": [
+    [
+     33.414,
+     133.228
+    ],
+    [
+     41.626,
+     133.801
+    ],
+    [
+     42.192,
+     133.801
+    ],
+    [
+     42.192,
+     133.783
+    ]
+   ]
+  }
+ },
+ {
+  "site": "05063398",
+  "state": "Minnesota",
+  "g3_error_m": 0.477,
+  "steps_m3s": [
+   21.9,
+   29.39,
+   39.06
+  ],
+  "step_span_x": 1.78,
+  "model_m_per_doubling": 0.306,
+  "meas_m_per_doubling": 0.16,
+  "meas_n": 6,
+  "meas_q_range": [
+   12.46,
+   41.06
+  ],
+  "meas_window": "x2",
+  "meas_fit_rmse_m": 0.095,
+  "slope_ratio": 1.92,
+  "step_errors_m": [
+   0.442,
+   0.488,
+   0.564
+  ],
+  "err_per_doubling": 0.146,
+  "err_shape": "rising with flow",
+  "scored_err_per_doubling": 0.174,
+  "scored_n": 4,
+  "datum_m": 291.343,
+  "datum_source": "USGS Water Data API monitoring-location altitude (build.mjs)",
+  "datum_acy_m": 0.009,
+  "nwis_alt_ft": "955.85",
+  "nwis_alt_datum": "NAVD88",
+  "nwis_drain_mi2": "190",
+  "datum_diff_m": 0.0,
+  "gauge_off_stem_m": 1.1,
+  "gauge_off_nhd_line_m": 48.4,
+  "g3_level_gauge_cells_m": 294.318,
+  "gauge_cells_n": 63,
+  "gauge_cells_stem_s_m": [
+   -59,
+   -3,
+   55
+  ],
+  "gauge_cells_dist_m": [
+   5.7,
+   58.8
+  ],
+  "level_cells_station15_m": 294.29,
+  "level_cells_point20_m": 294.296,
+  "wet_cells_at_top": 63,
+  "wet_cells_min_dist_m": 5.7,
+  "ground_nearest5_cells_m": 293.22,
+  "scored_top_spread_m": [
+   294.007,
+   295.005
+  ],
+  "scored_top_wet_cells": 52,
+  "station15_minus_scored_m": -0.028,
+  "g3_wse_up60_m": 295.006,
+  "g3_wse_stem0_m": 294.187,
+  "g3_wse_dn60_m": 294.297,
+  "g3_wse_fall_120m": 0.709,
+  "gauge_cells_vs_stem0_m": 0.131,
+  "meas_level_at_top_step_m": 293.754,
+  "area_usgs_km2": 492.1,
+  "comid_gauge": 7027349,
+  "area_nhd_gauge_km2": 499.4,
+  "comid_inflow": 7027349,
+  "area_nhd_inflow_km2": 499.4,
+  "inflow_to_gauge_m": null,
+  "inflow_area_share": 1.0,
+  "tributary_flag": 0,
+  "bankfull_W_m": 23.9,
+  "n_channel_landcover_median": 0.04,
+  "n_channel_g3_median": 0.035,
+  "n_floodplain_g3_median": 0.04,
+  "floodplain_cells_sampled": 17320,
+  "level_curve": {
+   "model": [
+    [
+     21.9,
+     294.062
+    ],
+    [
+     29.39,
+     294.177
+    ],
+    [
+     39.06,
+     294.318
+    ]
+   ],
+   "measured_fit": [
+    292.909,
+    0.1597
+   ],
+   "measured_pts": [
+    [
+     12.459,
+     293.44
+    ],
+    [
+     12.714,
+     293.535
+    ],
+    [
+     21.974,
+     293.739
+    ],
+    [
+     22.257,
+     293.452
+    ],
+    [
+     23.645,
+     293.721
+    ],
+    [
+     41.059,
+     293.748
+    ]
+   ]
+  }
+ },
+ {
+  "site": "03202750",
+  "state": "West Virginia",
+  "g3_error_m": 0.605,
+  "steps_m3s": [
+   68.24,
+   112.55,
+   185.48
+  ],
+  "step_span_x": 2.72,
+  "model_m_per_doubling": 0.897,
+  "meas_m_per_doubling": 0.982,
+  "meas_n": 6,
+  "meas_q_range": [
+   40.49,
+   185.48
+  ],
+  "meas_window": "x2",
+  "meas_fit_rmse_m": 0.124,
+  "slope_ratio": 0.91,
+  "step_errors_m": [
+   0.636,
+   0.495,
+   0.514
+  ],
+  "err_per_doubling": -0.085,
+  "err_shape": "falling with flow",
+  "scored_err_per_doubling": -0.426,
+  "scored_n": 3,
+  "datum_m": 345.247,
+  "datum_source": "USGS Water Data API monitoring-location altitude (build.mjs)",
+  "datum_acy_m": 0.037,
+  "nwis_alt_ft": " 1132.7",
+  "nwis_alt_datum": "NAVD88",
+  "nwis_drain_mi2": "126",
+  "datum_diff_m": 0.0,
+  "gauge_off_stem_m": 30.3,
+  "gauge_off_nhd_line_m": 68.9,
+  "g3_level_gauge_cells_m": 349.417,
+  "gauge_cells_n": 56,
+  "gauge_cells_stem_s_m": [
+   -46,
+   3,
+   52
+  ],
+  "gauge_cells_dist_m": [
+   32.3,
+   59.5
+  ],
+  "level_cells_station15_m": 349.413,
+  "level_cells_point20_m": null,
+  "wet_cells_at_top": 56,
+  "wet_cells_min_dist_m": 32.3,
+  "ground_nearest5_cells_m": 345.98,
+  "scored_top_spread_m": [
+   349.394,
+   349.433
+  ],
+  "scored_top_wet_cells": 43,
+  "station15_minus_scored_m": -0.004,
+  "g3_wse_up60_m": 349.418,
+  "g3_wse_stem0_m": 349.417,
+  "g3_wse_dn60_m": 349.419,
+  "g3_wse_fall_120m": -0.001,
+  "gauge_cells_vs_stem0_m": 0.0,
+  "meas_level_at_top_step_m": 348.903,
+  "area_usgs_km2": 326.3,
+  "comid_gauge": 6934710,
+  "area_nhd_gauge_km2": 333.6,
+  "comid_inflow": 6934600,
+  "area_nhd_inflow_km2": 324.1,
+  "inflow_to_gauge_m": null,
+  "stem_comids_between": 2,
+  "nhd_tributary_lines_3km": 0,
+  "inflow_area_share": 0.972,
+  "tributary_flag": 0,
+  "bankfull_W_m": 20.7,
+  "n_channel_landcover_median": 0.12,
+  "n_channel_g3_median": 0.035,
+  "n_floodplain_g3_median": 0.12,
+  "floodplain_cells_sampled": 17226,
+  "level_curve": {
+   "model": [
+    [
+     68.24,
+     348.123
+    ],
+    [
+     112.55,
+     348.69
+    ],
+    [
+     185.48,
+     349.417
+    ]
+   ],
+   "measured_fit": [
+    341.505,
+    0.9818
+   ],
+   "measured_pts": [
+    [
+     40.493,
+     346.905
+    ],
+    [
+     44.174,
+     346.89
+    ],
+    [
+     68.244,
+     347.356
+    ],
+    [
+     81.269,
+     347.563
+    ],
+    [
+     181.794,
+     349.017
+    ],
+    [
+     185.475,
+     348.883
+    ]
+   ]
+  }
+ },
+ {
+  "site": "01452000",
+  "state": "Pennsylvania",
+  "g3_error_m": -0.042,
+  "steps_m3s": [
+   63.41,
+   71.97,
+   81.54
+  ],
+  "step_span_x": 1.29,
+  "model_m_per_doubling": 0.513,
+  "meas_m_per_doubling": 0.519,
+  "meas_n": 5,
+  "meas_q_range": [
+   34.26,
+   81.55
+  ],
+  "meas_window": "x2",
+  "meas_fit_rmse_m": 0.051,
+  "slope_ratio": 0.99,
+  "step_errors_m": [
+   -0.032,
+   -0.036,
+   -0.034
+  ],
+  "err_per_doubling": -0.006,
+  "err_shape": "flat",
+  "scored_err_per_doubling": 0.235,
+  "scored_n": 3,
+  "datum_m": 78.395,
+  "datum_source": "USGS Water Data API monitoring-location altitude (build.mjs)",
+  "datum_acy_m": 0.003,
+  "nwis_alt_ft": "257.20",
+  "nwis_alt_datum": "NAVD88",
+  "nwis_drain_mi2": "75.8",
+  "datum_diff_m": 0.0,
+  "gauge_off_stem_m": 16.7,
+  "gauge_off_nhd_line_m": 79.2,
+  "g3_level_gauge_cells_m": 80.248,
+  "gauge_cells_n": 58,
+  "gauge_cells_stem_s_m": [
+   -56,
+   -1,
+   57
+  ],
+  "gauge_cells_dist_m": [
+   18.4,
+   60.1
+  ],
+  "level_cells_station15_m": 80.248,
+  "level_cells_point20_m": 80.237,
+  "wet_cells_at_top": 58,
+  "wet_cells_min_dist_m": 18.4,
+  "ground_nearest5_cells_m": 78.7,
+  "scored_top_spread_m": [
+   80.044,
+   80.418
+  ],
+  "scored_top_wet_cells": 47,
+  "station15_minus_scored_m": 0.0,
+  "g3_wse_up60_m": 80.439,
+  "g3_wse_stem0_m": 80.248,
+  "g3_wse_dn60_m": 80.062,
+  "g3_wse_fall_120m": 0.377,
+  "gauge_cells_vs_stem0_m": 0.0,
+  "meas_level_at_top_step_m": 80.282,
+  "area_usgs_km2": 196.3,
+  "comid_gauge": 4188007,
+  "area_nhd_gauge_km2": 213.1,
+  "comid_inflow": 4188007,
+  "area_nhd_inflow_km2": 213.1,
+  "inflow_to_gauge_m": null,
+  "inflow_area_share": 1.0,
+  "tributary_flag": 0,
+  "bankfull_W_m": 17.3,
+  "n_channel_landcover_median": 0.045,
+  "n_channel_g3_median": 0.035,
+  "n_floodplain_g3_median": 0.045,
+  "floodplain_cells_sampled": 14719,
+  "level_curve": {
+   "model": [
+    [
+     63.41,
+     80.062
+    ],
+    [
+     71.97,
+     80.153
+    ],
+    [
+     81.54,
+     80.248
+    ]
+   ],
+   "measured_fit": [
+    76.985,
+    0.5193
+   ],
+   "measured_pts": [
+    [
+     34.263,
+     79.629
+    ],
+    [
+     42.758,
+     79.775
+    ],
+    [
+     63.43,
+     80.074
+    ],
+    [
+     63.996,
+     80.199
+    ],
+    [
+     81.553,
+     80.233
+    ]
+   ]
+  }
+ },
+ {
+  "site": "04276842",
+  "state": "New York",
+  "g3_error_m": 1.121,
+  "steps_m3s": [
+   18.6,
+   30.18,
+   48.94
+  ],
+  "step_span_x": 2.63,
+  "model_m_per_doubling": 0.343,
+  "meas_m_per_doubling": 0.234,
+  "meas_n": 6,
+  "meas_q_range": [
+   9.43,
+   48.99
+  ],
+  "meas_window": "x2",
+  "meas_fit_rmse_m": 0.013,
+  "slope_ratio": 1.47,
+  "step_errors_m": [
+   1.065,
+   1.11,
+   1.218
+  ],
+  "err_per_doubling": 0.109,
+  "err_shape": "rising with flow",
+  "scored_err_per_doubling": 0.101,
+  "scored_n": 4,
+  "datum_m": 64.426,
+  "datum_source": "USGS Water Data API monitoring-location altitude (build.mjs)",
+  "datum_acy_m": 0.003,
+  "nwis_alt_ft": " 211.37",
+  "nwis_alt_datum": "NAVD88",
+  "nwis_drain_mi2": "51.6",
+  "datum_diff_m": 0.0,
+  "gauge_off_stem_m": 14.4,
+  "gauge_off_nhd_line_m": 6.9,
+  "g3_level_gauge_cells_m": 67.882,
+  "gauge_cells_n": 58,
+  "gauge_cells_stem_s_m": [
+   -60,
+   -6,
+   51
+  ],
+  "gauge_cells_dist_m": [
+   17.3,
+   59.1
+  ],
+  "level_cells_station15_m": 67.652,
+  "level_cells_point20_m": 67.658,
+  "wet_cells_at_top": 58,
+  "wet_cells_min_dist_m": 17.3,
+  "ground_nearest5_cells_m": 66.73,
+  "scored_top_spread_m": [
+   66.818,
+   68.986
+  ],
+  "scored_top_wet_cells": 48,
+  "station15_minus_scored_m": -0.23,
+  "g3_wse_up60_m": 69.291,
+  "g3_wse_stem0_m": 67.725,
+  "g3_wse_dn60_m": 66.597,
+  "g3_wse_fall_120m": 2.694,
+  "gauge_cells_vs_stem0_m": 0.157,
+  "meas_level_at_top_step_m": 66.664,
+  "area_usgs_km2": 133.6,
+  "comid_gauge": 10312264,
+  "area_nhd_gauge_km2": 145.2,
+  "comid_inflow": 10312600,
+  "area_nhd_inflow_km2": 118.6,
+  "inflow_to_gauge_m": null,
+  "stem_comids_between": 2,
+  "nhd_tributary_lines_3km": 0,
+  "inflow_area_share": 0.817,
+  "tributary_flag": 1,
+  "bankfull_W_m": 15.1,
+  "n_channel_landcover_median": 0.12,
+  "n_channel_g3_median": 0.035,
+  "n_floodplain_g3_median": 0.12,
+  "floodplain_cells_sampled": 15898,
+  "level_curve": {
+   "model": [
+    [
+     18.6,
+     67.403
+    ],
+    [
+     30.18,
+     67.611
+    ],
+    [
+     48.94,
+     67.882
+    ]
+   ],
+   "measured_fit": [
+    65.351,
+    0.2339
+   ],
+   "measured_pts": [
+    [
+     9.43,
+     66.111
+    ],
+    [
+     12.658,
+     66.212
+    ],
+    [
+     18.604,
+     66.352
+    ],
+    [
+     21.464,
+     66.364
+    ],
+    [
+     30.865,
+     66.495
+    ],
+    [
+     48.988,
+     66.678
+    ]
+   ]
+  }
+ },
+ {
+  "site": "010965852",
+  "state": "New Hampshire",
+  "g3_error_m": 0.738,
+  "steps_m3s": [
+   14.74,
+   24.02,
+   39.07
+  ],
+  "step_span_x": 2.65,
+  "model_m_per_doubling": 0.52,
+  "meas_m_per_doubling": 0.524,
+  "meas_n": 9,
+  "meas_q_range": [
+   7.42,
+   39.08
+  ],
+  "meas_window": "x2",
+  "meas_fit_rmse_m": 0.09,
+  "slope_ratio": 0.99,
+  "step_errors_m": [
+   0.74,
+   0.723,
+   0.735
+  ],
+  "err_per_doubling": -0.003,
+  "err_shape": "flat",
+  "scored_err_per_doubling": -0.196,
+  "scored_n": 5,
+  "datum_m": 45.278,
+  "datum_source": "USGS Water Data API monitoring-location altitude (build.mjs)",
+  "datum_acy_m": 0.003,
+  "nwis_alt_ft": " 148.55",
+  "nwis_alt_datum": "NAVD88",
+  "nwis_drain_mi2": "47.8",
+  "datum_diff_m": 0.0,
+  "gauge_off_stem_m": 49.9,
+  "gauge_off_nhd_line_m": 62.3,
+  "g3_level_gauge_cells_m": 49.62,
+  "gauge_cells_n": 57,
+  "gauge_cells_stem_s_m": [
+   -22,
+   22,
+   133
+  ],
+  "gauge_cells_dist_m": [
+   46.2,
+   59.4
+  ],
+  "level_cells_station15_m": 49.629,
+  "level_cells_point20_m": null,
+  "wet_cells_at_top": 57,
+  "wet_cells_min_dist_m": 46.2,
+  "ground_nearest5_cells_m": 47.76,
+  "scored_top_spread_m": [
+   49.458,
+   50.03
+  ],
+  "scored_top_wet_cells": 16,
+  "station15_minus_scored_m": 0.008,
+  "g3_wse_up60_m": 50.104,
+  "g3_wse_stem0_m": 49.475,
+  "g3_wse_dn60_m": 49.593,
+  "g3_wse_fall_120m": 0.511,
+  "gauge_cells_vs_stem0_m": 0.145,
+  "meas_level_at_top_step_m": 48.885,
+  "area_usgs_km2": 123.8,
+  "comid_gauge": 6744642,
+  "area_nhd_gauge_km2": 124.8,
+  "comid_inflow": 6744642,
+  "area_nhd_inflow_km2": 124.8,
+  "inflow_to_gauge_m": null,
+  "inflow_area_share": 1.0,
+  "tributary_flag": 0,
+  "bankfull_W_m": 14.7,
+  "n_channel_landcover_median": 0.1,
+  "n_channel_g3_median": 0.035,
+  "n_floodplain_g3_median": 0.1,
+  "floodplain_cells_sampled": 30678,
+  "level_curve": {
+   "model": [
+    [
+     14.74,
+     48.889
+    ],
+    [
+     24.02,
+     49.24
+    ],
+    [
+     39.07,
+     49.62
+    ]
+   ],
+   "measured_fit": [
+    46.116,
+    0.5236
+   ],
+   "measured_pts": [
+    [
+     7.419,
+     47.677
+    ],
+    [
+     7.504,
+     47.756
+    ],
+    [
+     9.005,
+     47.768
+    ],
+    [
+     14.696,
+     48.027
+    ],
+    [
+     18.094,
+     48.198
+    ],
+    [
+     23.163,
+     48.424
+    ],
+    [
+     26.221,
+     48.515
+    ],
+    [
+     38.794,
+     48.96
+    ],
+    [
+     39.077,
+     49.009
+    ]
+   ]
+  }
+ },
+ {
+  "site": "03431060",
+  "state": "Tennessee",
+  "g3_error_m": 0.538,
+  "steps_m3s": [
+   154.17,
+   190.55,
+   236.17
+  ],
+  "step_span_x": 1.53,
+  "model_m_per_doubling": 0.879,
+  "meas_m_per_doubling": 1.405,
+  "meas_n": 5,
+  "meas_q_range": [
+   96.84,
+   236.16
+  ],
+  "meas_window": "x2",
+  "meas_fit_rmse_m": 0.125,
+  "slope_ratio": 0.63,
+  "step_errors_m": [
+   0.839,
+   0.685,
+   0.515
+  ],
+  "err_per_doubling": -0.526,
+  "err_shape": "falling with flow",
+  "scored_n": 2,
+  "datum_m": 131.85,
+  "datum_source": "USGS Water Data API monitoring-location altitude (build.mjs)",
+  "datum_acy_m": 0.003,
+  "nwis_alt_ft": "432.58",
+  "nwis_alt_datum": "NAVD88",
+  "nwis_drain_mi2": "93.4",
+  "datum_diff_m": 0.0,
+  "gauge_off_stem_m": 23.2,
+  "gauge_off_nhd_line_m": 204.1,
+  "g3_level_gauge_cells_m": 136.845,
+  "gauge_cells_n": 200,
+  "gauge_cells_stem_s_m": [
+   8,
+   31,
+   53
+  ],
+  "gauge_cells_dist_m": [
+   12.2,
+   50.2
+  ],
+  "level_cells_station15_m": 136.872,
+  "level_cells_point20_m": 136.875,
+  "wet_cells_at_top": 200,
+  "wet_cells_min_dist_m": 12.2,
+  "ground_nearest5_cells_m": 132.7,
+  "scored_top_spread_m": [
+   136.828,
+   136.884
+  ],
+  "scored_top_wet_cells": 199,
+  "station15_minus_scored_m": 0.027,
+  "g3_wse_up60_m": 136.949,
+  "g3_wse_stem0_m": 136.878,
+  "g3_wse_dn60_m": 136.825,
+  "g3_wse_fall_120m": 0.124,
+  "gauge_cells_vs_stem0_m": -0.033,
+  "meas_level_at_top_step_m": 136.33,
+  "area_usgs_km2": 241.9,
+  "comid_gauge": 18408240,
+  "area_nhd_gauge_km2": 244.5,
+  "comid_inflow": 18408240,
+  "area_nhd_inflow_km2": 244.5,
+  "inflow_to_gauge_m": null,
+  "inflow_area_share": 1.0,
+  "tributary_flag": 0,
+  "bankfull_W_m": 18.6,
+  "n_channel_landcover_median": 0.04,
+  "n_channel_g3_median": 0.035,
+  "n_floodplain_g3_median": 0.1,
+  "floodplain_cells_sampled": 54686,
+  "level_curve": {
+   "model": [
+    [
+     154.17,
+     136.304
+    ],
+    [
+     190.55,
+     136.58
+    ],
+    [
+     236.17,
+     136.845
+    ]
+   ],
+   "measured_fit": [
+    125.251,
+    1.4053
+   ],
+   "measured_pts": [
+    [
+     96.844,
+     134.609
+    ],
+    [
+     113.834,
+     134.776
+    ],
+    [
+     154.044,
+     135.295
+    ],
+    [
+     181.794,
+     135.99
+    ],
+    [
+     236.163,
+     136.297
+    ]
+   ]
+  }
+ },
+ {
+  "site": "10265150",
+  "state": "California",
+  "g3_error_m": -0.464,
+  "steps_m3s": [
+   1.66,
+   3.64,
+   7.99
+  ],
+  "step_span_x": 4.81,
+  "model_m_per_doubling": 0.154,
+  "meas_m_per_doubling": 0.226,
+  "meas_n": 67,
+  "meas_q_range": [
+   0.84,
+   7.99
+  ],
+  "meas_window": "x2",
+  "meas_fit_rmse_m": 0.042,
+  "slope_ratio": 0.68,
+  "step_errors_m": [
+   -0.416,
+   -0.529,
+   -0.577
+  ],
+  "err_per_doubling": -0.071,
+  "err_shape": "falling with flow",
+  "scored_err_per_doubling": -0.154,
+  "scored_n": 18,
+  "datum_m": 2119.253,
+  "datum_source": "USGS Water Data API monitoring-location altitude (build.mjs)",
+  "datum_acy_m": 0.049,
+  "nwis_alt_ft": "6952.93",
+  "nwis_alt_datum": "NAVD88",
+  "nwis_drain_mi2": "68.3",
+  "datum_diff_m": 0.0,
+  "gauge_off_stem_m": 22.7,
+  "gauge_off_nhd_line_m": 42.0,
+  "g3_level_gauge_cells_m": 2119.612,
+  "gauge_cells_n": 75,
+  "gauge_cells_stem_s_m": [
+   -60,
+   10,
+   78
+  ],
+  "gauge_cells_dist_m": [
+   6.2,
+   60.0
+  ],
+  "level_cells_station15_m": null,
+  "level_cells_point20_m": null,
+  "wet_cells_at_top": 21,
+  "wet_cells_min_dist_m": 37.8,
+  "ground_nearest5_cells_m": 2120.53,
+  "scored_top_spread_m": [
+   2119.566,
+   2119.67
+  ],
+  "scored_top_wet_cells": 13,
+  "station15_minus_scored_m": null,
+  "g3_wse_up60_m": 2120.747,
+  "g3_wse_stem0_m": 2119.948,
+  "g3_wse_dn60_m": 2119.573,
+  "g3_wse_fall_120m": 1.174,
+  "gauge_cells_vs_stem0_m": -0.336,
+  "meas_level_at_top_step_m": 2120.189,
+  "area_usgs_km2": 176.9,
+  "comid_gauge": 20273931,
+  "area_nhd_gauge_km2": 187.6,
+  "comid_inflow": 20273931,
+  "area_nhd_inflow_km2": 187.6,
+  "inflow_to_gauge_m": null,
+  "inflow_area_share": 1.0,
+  "tributary_flag": 0,
+  "bankfull_W_m": 16.7,
+  "n_channel_landcover_median": 0.07,
+  "n_channel_g3_median": 0.035,
+  "n_floodplain_g3_median": 0.1,
+  "floodplain_cells_sampled": 9342,
+  "level_curve": {
+   "model": [
+    [
+     1.66,
+     2119.262
+    ],
+    [
+     3.64,
+     2119.404
+    ],
+    [
+     7.99,
+     2119.612
+    ]
+   ],
+   "measured_fit": [
+    2119.512,
+    0.2257
+   ],
+   "measured_pts": [
+    [
+     0.838,
+     2119.5
+    ],
+    [
+     0.844,
+     2119.524
+    ],
+    [
+     0.861,
+     2119.512
+    ],
+    [
+     0.875,
+     2119.521
+    ],
+    [
+     0.966,
+     2119.533
+    ],
+    [
+     0.977,
+     2119.537
+    ],
+    [
+     0.983,
+     2119.549
+    ],
+    [
+     0.988,
+     2119.527
+    ],
+    [
+     0.994,
+     2119.533
+    ],
+    [
+     1.014,
+     2119.543
+    ],
+    [
+     1.019,
+     2119.552
+    ],
+    [
+     1.019,
+     2119.537
+    ],
+    [
+     1.022,
+     2119.558
+    ],
+    [
+     1.034,
+     2119.537
+    ],
+    [
+     1.036,
+     2119.564
+    ],
+    [
+     1.048,
+     2119.537
+    ],
+    [
+     1.056,
+     2119.549
+    ],
+    [
+     1.056,
+     2119.549
+    ],
+    [
+     1.082,
+     2119.552
+    ],
+    [
+     1.09,
+     2119.558
+    ],
+    [
+     1.102,
+     2119.567
+    ],
+    [
+     1.113,
+     2119.567
+    ],
+    [
+     1.147,
+     2119.564
+    ],
+    [
+     1.147,
+     2119.561
+    ],
+    [
+     1.15,
+     2119.549
+    ],
+    [
+     1.152,
+     2119.561
+    ],
+    [
+     1.155,
+     2119.576
+    ],
+    [
+     1.169,
+     2119.558
+    ],
+    [
+     1.184,
+     2119.567
+    ],
+    [
+     1.195,
+     2119.564
+    ],
+    [
+     1.215,
+     2119.582
+    ],
+    [
+     1.269,
+     2119.567
+    ],
+    [
+     1.291,
+     2119.567
+    ],
+    [
+     1.32,
+     2119.582
+    ],
+    [
+     1.331,
+     2119.607
+    ],
+    [
+     1.337,
+     2119.61
+    ],
+    [
+     1.339,
+     2119.594
+    ],
+    [
+     1.348,
+     2119.588
+    ],
+    [
+     1.359,
+     2119.591
+    ],
+    [
+     1.362,
+     2119.591
+    ],
+    [
+     1.379,
+     2119.607
+    ],
+    [
+     1.388,
+     2119.613
+    ],
+    [
+     1.393,
+     2119.613
+    ],
+    [
+     1.416,
+     2119.601
+    ],
+    [
+     1.453,
+     2119.61
+    ],
+    [
+     1.58,
+     2119.628
+    ],
+    [
+     1.589,
+     2119.628
+    ],
+    [
+     1.611,
+     2119.619
+    ],
+    [
+     1.617,
+     2119.625
+    ],
+    [
+     1.662,
+     2119.622
+    ],
+    [
+     1.716,
+     2119.658
+    ],
+    [
+     1.775,
+     2119.661
+    ],
+    [
+     1.795,
+     2119.677
+    ],
+    [
+     1.824,
+     2119.652
+    ],
+    [
+     1.897,
+     2119.689
+    ],
+    [
+     2.166,
+     2119.719
+    ],
+    [
+     2.186,
+     2119.738
+    ],
+    [
+     2.254,
+     2119.707
+    ],
+    [
+     2.364,
+     2119.726
+    ],
+    [
+     2.806,
+     2119.79
+    ],
+    [
+     2.86,
+     2119.808
+    ],
+    [
+     3.002,
+     2119.814
+    ],
+    [
+     3.483,
+     2119.887
+    ],
+    [
+     5.239,
+     2120.116
+    ],
+    [
+     5.295,
+     2120.1
+    ],
+    [
+     6.088,
+     2120.146
+    ],
+    [
+     7.985,
+     2120.39
+    ]
+   ]
+  }
+ }
+]
