@@ -31,7 +31,7 @@ records in `downstream.json`, chart `downstream.png`, Spearman ranks against the
   where "the gauge's low" is read, not a sill.
 - **Width is stream size, not a constriction.** The three low readers (CO, SD, CA) are the narrowest streams overall
   (3-11 m at the highest step), but the ratio to the width at the gauge carries no signal (rho 0.18). The narrowest
-  point is 0.40-0.60 of the gauge width at CO, AL, WV and NY; WV (0.46, at 225 m) and NY (0.59, at 150 m) read
+  point is 0.40-0.60 of the gauge width at CO, AL, WV and NY; WV (0.46, at 225 m) and NY (0.59, at 705 m) read
   high, but CO (0.40) reads low.
 - **g3_wse_excess_300m is mostly flow depth at the highest step.** It grows with river size (TN 3.95 m, WV 2.70 m; CO 0.57
   m, SD 0.46 m), which is why it ranks with the error the way min_width does.
@@ -61,7 +61,7 @@ records in `downstream.json`, chart `downstream.png`, Spearman ranks against the
   SD, blank there; 9-35 at CO, MN, WV, NY, CA), so it is a lower bound. `screen_crossings_1km` gives the earlier OSM
   screen (`rating/nbi/dev-sites.json`, s along the unsnapped NHD stem) for comparison. That screen puts MN's 200th Street
   bridge at s = +22, but on the snapped stem it falls just above the gauge.
-- **outlet_dist_m**: stem distance to the G3 project's "outlet section" line (all 10 hit it). TN's model ends 581 m
+- **outlet_dist_m**: stem distance to the G3 project's "outlet section" line (7 of 10; CO, TN and CA reach the domain edge first). TN's model ends 581 m
   below the gauge, so its 1 km measures stop there.
 - **slope_break**: fall per m of the stem bed fitted over 0..300 m below, divided by -300..0 m (`slope_spans` gives the
   span used: CO, WV and NY have under 300 m above the gauge in the grid; SD only 17 m, so blank). NH's upstream fit is
