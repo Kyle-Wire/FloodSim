@@ -237,3 +237,9 @@ Sites: MN 05063398, NH 010965852, NY 04276842 + PA 01452000 control (WV skipped:
 **Pass rule (one line, before scoring): KEEP as a diagnosis if median |error| vs G3 over the 4 sites falls ≥ 0.10 m and no site grows > 0.30 m.** A KEEP says the bed is the missing piece at the high rivers; it is not a product switch (surveys exist only at gauges) until a no-gauge proxy reproduces X.
 BO: if KEEP, SURVEY_K is the knob (bo_loop suggest from k 1), then the compressor on the residual at the best k.
 Caveats: NY's 2.66 m includes the gauge-position offset (gauge-reach finding 4); PA rests on one survey.
+
+### P8 G36 K 1 result (11 Dec 2026, 01:36Z): KEEP as a diagnosis (results fast/results/20261211_013615 on THE-COW)
+Median |error| vs G3 over MN, NH, NY, PA: 0.607 → 0.413 m (gain 0.194, needs ≥ 0.10); worst growth PA +0.122 m (limit 0.30).
+Signed G3 → G36 K1: MN +0.48 → +0.32, NH +0.74 → +0.56 (= G13), NY +1.12 → −0.51 (overshoot), PA −0.04 → −0.16. Level drop per m of carve: MN 0.13, NH 0.16, NY 0.61, PA 0.61.
+Reading: the surveyed bed is part of the high bias but not all of it. With the surveyed bed in place MN and NH still read 0.3-0.6 m high (control further downstream than ±200 m, untested). NY passes on an overshoot; its 2.66 m includes the gauge-position offset. Not a product switch (surveys only at gauges).
+delta_screen (n 4): nothing significant (family p 0.36). K 0.4 forecast on record before running (RC linear scaling): MN +0.41, NH +0.67, NY +0.47, PA −0.09, median ≈ 0.44; compressor thread forecast best near K 0.4 at ~0.52.
