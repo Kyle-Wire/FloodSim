@@ -262,3 +262,18 @@ run. Up to 8 short runs. Sandbox `--check` first.
 - If kept: TSH4 = TI + shoreOutfalls (A3.2 fixes) on the four A4 runs, A3.1 rule against TI, A5 read. If not kept:
   back to the CPU; no further tide-gauge runs.
 - Still owed before any TEST look: beat the better B1 on the A5 read.
+
+### A5.1 (11 Dec 2026, about 11:00Z, before any TI2 run): dates changed, nothing else
+
+Only tide gauges and rain were read to decide this, no sensor depths. 2024-08-19 is dropped (4.6 to 5.6 mm of rain
+in the hour before high water; the scorer refuses replays over 2.5 mm). The 2026-09-24 fallback is dropped (the
+replay window's highest level is a rising tide running into the held-out 26 Sep). TI2 is now TO against TI at
+hamilton and beach84 on two tides, 8 runs:
+- 19 Apr 2026, about 02:00 UTC (replay date 2026-04-18; Battery 1.323 m, Inwood 1.542 m). 102nd St was removed on
+  3 Apr 2026, so up to 5 readings.
+- 14 Nov 2024, about 11:20 UTC (replay date 2024-11-13 so the window does not pick the 15th again; Battery 1.390 m,
+  Inwood 1.530 m). Same DEV episode and sensors as 15 Nov, the tide that shaped the A5 read: not independent of it,
+  said now.
+Verdict: the A5 rule on the pooled readings, AND the April tide alone must not get worse (its wet median |miss| on
+the A5 read must not rise against TO). Each tide is also shown on its own. If fewer than 4 wet scored readings in
+the pool, add the 16 Nov 2024 tide (replay date 2024-11-17) before reading any score.
