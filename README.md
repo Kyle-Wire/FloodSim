@@ -1265,6 +1265,18 @@ the channel (land cover marks only its middle as water), plus 138 cells where th
 inflow edge above the dam and a corner 12 m up. The baseflow warm-up holds the tide at its level at the storm's start.
 The rest of the edge stays a free outfall.
 
+**One flood system** (`benchmarks/compound/`). Rain, drains, river and coast are forcing in one run, never separate
+models added afterwards; `INTERFACE.md` lists the five blocks, their app inputs and owners, and where the blocks do
+not yet meet. `node benchmarks/compound/run.mjs` runs the one-system sandbox (11 made-up cases with answers fixed
+first: a tide or a river holding a storm drain shut, water coming up a drain, rain that cannot leave; CPU, about 6 min
+on 4 cores; `--check` exits 1 unless the kept rule passes). `node benchmarks/compound/verify.mjs <run folder> --want
+rain,coast,drains,river` says whether a saved run carried every block it was asked for. Drainage → *Outfalls feel
+local water* (`localTail`, off by default, experimental): each outfall that discharges inside the area sees the water
+standing on its own cell and gives up what runs back up its pipe (`Coupler` option `tailwater: 'local'`; FINDINGS
+F30–F31). `summary.json` now records river entries (`inflow`) and the outfall rule (`coupling`).
+`benchmarks/compound/FASTLOOP.md` registers the real-event loop (rain on a high tide at NYC street sensors; hurricanes
+with Florence 2018 as the exam). No real event has been scored. With it on, the level each open outfall sees is ramped up from its invert over the first 15 minutes (`stageRamp`), so pipes that start empty fill without a surge (`benchmarks/FINDINGS.md` F33); gated outfalls are not ramped.
+
 **Compound flooding and sea-level rise** (Storm → under the design storm; `src/compound.js`, report section
 `app/report-compound.js`). Where a tide gauge was found, its NOAA CO-OPS station datums, sea-level rise projections and
 extreme water levels load with the model:
@@ -1565,6 +1577,17 @@ own terrain (.hdf) and mesh from these; no RAS project, plan, geometry or unstea
   totals (lon/lat GeoTIFF), listed in `index.csv`.
 - `README_HEC-RAS.txt`: the RAS Mapper steps, and `hecras_package.json`, which has the same as data.
 - Not exported: the storm sewer (the 3D package has it as SWMM), culverts, ponds and GI, and starting water levels.
+
+**OpenStreetMap from a local extract (10 Dec 2026).** With `FLOODSIM_OSM_DIR` set to a folder of `.osm.pbf` extracts
+(Geofabrik state files, ODbL), the server answers the app's one Overpass query from disk (`tools/osm_local.py`, needs
+`pip install osmium`; `FLOODSIM_PYTHON` names the interpreter) before any public server is tried, and caches the answer
+under the request's own key, so the app sees an ordinary Overpass answer. A box no extract covers falls through to the
+public servers as before; with the variable unset nothing changes. Ways come back whole when a node is in the box or a
+segment crosses it, building multipolygons with their members' geometry. `--compare <overpass answer.json>` prints
+how an extract's answer differs from a saved Overpass one. The data is as old as the extract: its replication
+timestamp rides in the answer (`osm3s.timestamp_osm_base`). Why: overpass-api.de banned the build machine's address
+and the mirrors fail for hours; it also keeps the boxes being built off other people's servers. Test:
+`tests/run-osmlocal-tests.mjs`.
 
 **Caching.** `server/server.mjs` proxies an allowlist of open-data hosts and caches responses in `.cache/`, so rebuilding
 an area is instant and works offline. Overpass is the least reliable source (public servers return 429/504 under load). A

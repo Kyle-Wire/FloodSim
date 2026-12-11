@@ -1,0 +1,135 @@
+{
+ "run": "2026-12-10T14:44:40.909Z",
+ "cases": [
+  {
+   "case": "D1",
+   "offsiteIn": 0,
+   "offsiteOut": 0,
+   "wallSeconds": 50.41,
+   "series": [
+    {
+     "t": 300,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 600,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 900,
+     "depth": 0.08283513487707356,
+     "level": 0.9828351110352156,
+     "tide": 1.46
+    },
+    {
+     "t": 1200,
+     "depth": 0.10852085916586338,
+     "level": 1.0085208353240054,
+     "tide": 1.46
+    },
+    {
+     "t": 1500,
+     "depth": 0.14315957639721436,
+     "level": 1.0431595525553565,
+     "tide": 1.46
+    },
+    {
+     "t": 1800,
+     "depth": 0.1728209311061417,
+     "level": 1.0728209072642838,
+     "tide": 1.46
+    },
+    {
+     "t": 2100,
+     "depth": 0.19921603246660363,
+     "level": 1.0992160086247458,
+     "tide": 1.46
+    },
+    {
+     "t": 2400,
+     "depth": 0.22167907298507755,
+     "level": 1.1216790491432196,
+     "tide": 1.46
+    },
+    {
+     "t": 2700,
+     "depth": 0.24311557594638905,
+     "level": 1.143115552104531,
+     "tide": 1.46
+    },
+    {
+     "t": 3000,
+     "depth": 0.2616280918031786,
+     "level": 1.1616280679613207,
+     "tide": 1.46
+    },
+    {
+     "t": 3300,
+     "depth": 0.27972513682073674,
+     "level": 1.1797251129788788,
+     "tide": 1.46
+    },
+    {
+     "t": 3600,
+     "depth": 0.29557485420341917,
+     "level": 1.1955748303615612,
+     "tide": 1.46
+    }
+   ],
+   "maxDepth": 0.29557485420341917,
+   "end": {
+    "t": 3600,
+    "depth": 0.29557485420341917,
+    "level": 1.1955748303615612,
+    "tide": 1.46
+   },
+   "earlyHead": 1.098434459204765,
+   "earlyNode": "J1",
+   "swmm": {
+    "externalInflow": 0.417,
+    "dryWeatherInflow": 0,
+    "externalOutflow": 0.412,
+    "flooding": 0,
+    "initialStored": 0,
+    "finalStored": 0.003,
+    "errorPct": 0.594
+   },
+   "totals": {
+    "toNetwork": 0,
+    "toSurface": 411.6681111836766,
+    "overflowReturned": 0,
+    "overflowLost": 0,
+    "roofToSewer": 0,
+    "backflow": 411.9174394231315,
+    "latOut": 411.6681111836766,
+    "extra": 0,
+    "outfallReturned": 416.831609631198
+   },
+   "network": {
+    "nodes": 3,
+    "pipes": 2,
+    "inlets": 2,
+    "tideOutfalls": [
+     {
+      "name": "O1X",
+      "ground": -1
+     }
+    ],
+    "offsite": 0,
+    "endInlet": false
+   },
+   "rows": [
+    {
+     "check": "D1 (no rule) off-site outlets left free: level at 8 h",
+     "pass": true,
+     "got": "1.196 vs tide 1.460; 0 m³ left through the off-site outlets",
+     "want": "reported"
+    }
+   ]
+  }
+ ]
+}
