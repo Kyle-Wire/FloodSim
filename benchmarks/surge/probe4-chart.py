@@ -24,5 +24,5 @@ h = [plt.Line2D([], [], color=INK, lw=3, label='Surveyed flood mark'), plt.Line2
 ax.legend(handles=h, loc='upper center', bbox_to_anchor=(0.5, -0.1), ncol=4, frameon=False, fontsize=9.5, handletextpad=0.5, columnspacing=1.4)
 ax.set_yticks([t[0] for t in T]); ax.set_yticklabels([t[1] for t in T]); ax.set_ylim(y - 0.2, -0.6); ax.set_xlim(1.9, 5.45); ax.set_xticks([2, 2.5, 3, 3.5, 4, 4.5]); ax.set_xlabel('Peak water level, m NAVD88', color=MUTE)
 ax.xaxis.grid(True, color=GRID); ax.set_axisbelow(True); ax.tick_params(length=0, colors=MUTE); [ax.spines[s].set_visible(False) for s in ax.spines]
-fig.suptitle('Keyport, Sandy: the corrected level overshoots the shore marks a little\nand leaves the marks behind the seawall 1.7 m short', x=0.02, ha='left', fontsize=13, fontweight='bold')
+fig.suptitle('Keyport, Sandy: the corrected level overshoots three of the four shore marks\nand leaves the marks behind the seawall 1.7 m short', x=0.02, ha='left', fontsize=13, fontweight='bold')
 fig.tight_layout(rect=(0, 0, 1, 0.98)); fig.savefig(os.path.join(here, 'results', 'probe4-keyport.png'), facecolor='white')
