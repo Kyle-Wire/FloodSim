@@ -233,3 +233,14 @@ assumed grate, in, 1 m / 2 m: Linden 4.2 / 2.0 (none on the 2017 ground), Bell 4
 5.2 / 3.0. So the forecast for Linden (11.5 to 5 in) rests on a height gap half the size, and a large fall there
 would point at the 3 real outfalls and changed manholes, not basin height. Probe 5 and its rule stand unchanged
 (3 short runs); the compressor thread is asked whether it restates the forecast before they run.
+
+### A6.4 (10 Dec 2026, 7:10 PM ET, before any run): forecast restated, probe 5 cut to Linden
+
+Restated forecast (compressor thread, gridzip-lab 38ac36b; the first stays on its page, this one is scored): Linden
+11.5 to 9.5 in (6 to 11.5), Utica 11.2 to 10.5, Bell 6.9 to 5.0 (worse); median gain over the 3 is 0.1 in, chance of
+clearing 1 in 10 %. At 10 % the 3-run fix test is not worth the GPU: CB as a fix is PARKED without a run, not
+dropped. Probe 5 is cut to ONE diagnostic run, CB at Linden, read as: real basins matter there if the sensor depth
+falls 2 in or more from 11.5; a fall over 6 in points at the 3 real outfalls instead. No keep or drop comes from it.
+The Linden question is now inflow and capture (a real dip filled to the brim, pipe with room, sensor dry, wet 6 h
+before the burst). CPU first: where the water in the dip comes from before the burst (roofs, street upstream, rain on
+the dip) against its 20,486 m2 contributing area, and what the grate takes at shallow depth.
