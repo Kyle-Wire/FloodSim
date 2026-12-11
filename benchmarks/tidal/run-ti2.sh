@@ -12,7 +12,7 @@ GATE=/c/Users/kylew/Desktop/CHI-runner/tools/gate2/wait_for_gpu.sh; STOP=/c/User
 L="${SPARC_LIVE_LOGS:-/c/Users/kylew/sparc-live/logs}/Flood--tidal-probe.log"; P="$HOME/Documents/FloodSim Projects"
 say() { echo "$(date -u +%FT%TZ)  $*" >> "$L"; }
 # another thread's job at the gate (Git Bash wait_for_gpu) or running: ours is never up at the moments this is asked
-others() { ps -ef | grep -c '[w]ait_for_gpu\.sh'; }
+others() { ps -ef | awk '{ c = ($5 ~ /^[A-Z]/) ? 7 : 6 } $c ~ /(^|\/)bash$/ && $(c+1) ~ /wait_for_gpu\.sh$/ { n++ } END { print n + 0 }'; }
 busy() { powershell.exe -NoProfile -Command "@(Get-CimInstance Win32_Process | Where-Object { (\$_.Name -match 'chrome|msedge' -and \$_.CommandLine -match 'floodsim-batch') -or (\$_.Name -eq 'node.exe' -and \$_.CommandLine -match 'run-queue\.mjs|tools[\\/]batch\.mjs|suite\.mjs|validate\.mjs|calibrate\.mjs') }).Count" | tr -d '\r '; }
 Q=(); for d in 2026-04-18 2024-11-13; do for b in hamilton beach84; do for t in O2 I2; do Q+=("TIDE-$b-$d-$t"); done; done; done
 say "TI2 (A5.1): FloodSim $(git rev-parse --short HEAD), pid $$, 8 runs, April first"
