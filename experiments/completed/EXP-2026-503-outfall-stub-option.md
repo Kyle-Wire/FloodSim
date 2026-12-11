@@ -17,3 +17,19 @@ Champion commit: main c605000   Candidate: claude/project-thread-eyuo30 (this co
 5. **Cost.** CPU, ~30 min in the cloud. App wiring (an input) and GPU parity come later, after the owners are told.
 
 ## Result (append only, never edit the lines above)
+**11 Dec 2026, CPU, commit with this text.** Results `results/exp503b.json` (stub 2 m, 14 cases × 2 rules),
+`results/exp503-base-K5K9.json` (stub off control), `results/sheet-exp503-*.json`. (A first full run's file was overwritten
+by an empty merge of mine; it was rerun in full, same numbers on every case it printed.)
+
+- T0: `run-phase1-tests` all pass; stub off writes the same `.inp`.
+- Sheet scene: S3 **+0.027 %** (was −3.44 %), street level 1.400 m unchanged ✓; V5 −2.30 % (was −19.9 %; predicted ≈ −1.6).
+- One-system sandbox, rule 'local': K7 −1.16 → **−0.11 %** and K14 → **−0.10 %**, both now pass ✓. But **K1 (+3.8 %),
+  K5 (+13.3 %) and K9 (+13.3 %) now fail their SWMM books**; with the stub off they pass (control: K5, K9 local pass).
+  Local 10 of 14 (was 11). Rule 'stage': 5 of 14 (was 4), K5 newly fails (+13.3 %).
+- **Verdict under line 4: DROPPED as built** (passing cases broke). The stub fixes the cases where the tide moves water
+  through the outfall pipe (S3, K7, K14, sea-level EXP-600) and breaks the cases where almost nothing moves (K1 still tide,
+  K5/K9 gate held shut; inflow 15 m³, miss ≈ 2 m³). Lead: the stub junction always sits under the stage, surcharged; its
+  slot / minimum-surface-area storage (1.2 m²) is booked differently. Untested.
+- Not wired into the app. The option stays in toINP (off by default, byte-identical) for the next test; it must not be used
+  in any run until a variant passes every case.
+- Next: EXP-2026-504, the stub junction's storage (minimum surface area, rim) and lengthening on K1/K5/K9 with a ledger.

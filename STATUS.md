@@ -161,7 +161,9 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
   H4 Inwood vs Rockaway edge gauge (tidal's call). Small-volume SWMM books through submerged ends fail 1 % (K7, K14,
   S3 −3.4 %, sea-level EXP-600 −15.8 %). EXP-501/502 (11 Dec): cause found on CPU = the outfall half of the last pipe fills
   by the stage imposed at its end with no flow booked (scales with that pipe's length); a 2 m stub pipe at the outfall
-  takes S3 from −3.44 % to +0.06 %. Fix candidate: a toINP stub option, off by default (not built).
+  takes S3 from −3.44 % to +0.06 %. EXP-503: built as toINP `outfallStub` (off by default, .inp unchanged when off); fixes
+  S3/K7/K14 but breaks K1/K5/K9 books (+3.8 to +13 %): dropped as built, not for use in runs. FLD-E5 (sea level): shut
+  gate passes ~77 m³ forward at start-up, separate.
 - Next: T0 real-vs-synthetic drain count on the Hamilton box (cloud, NYC open data), then one proposal for C with real
   drains + mapped outfalls on water, agreed with tidal and ponding. No GPU before it.
 
