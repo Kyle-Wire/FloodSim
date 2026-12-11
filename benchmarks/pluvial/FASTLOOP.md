@@ -553,3 +553,10 @@ USGS 3DEP returned 502 (an outage) on box 23. One retry per remaining box at 20:
 | boxes beating assumed on recall | | 26 of 30 | 30 of 30 |
 
 **Corner: PASS** (recall >= 0.6, precision >= 0.4, >= 20 of 30), by thin margins (0.03, 0.02), so it is called a pass, not a big win. All three numbers sit inside the expectation written first. **Kerbline: FAIL** on precision (0.15); its expectation of 0.25-0.45 did not hold here. Corner becomes the candidate inlet source for cities with no inlet map. Its first model test (GPU at Linden, W 125th, E 108th, Gun Hill, forecast first) is held under Kyle's 11 Dec "lighter testing" call. In NYC, real DEP basins are the default (FloodSim PR 67).
+
+### A11: CPU sandbox, three inlet sets on the dip-catchment replay (11 Dec 2026, ~3:40 PM ET, written before running)
+
+Kyle's semi-restart (11 Dec 3:34 PM ET): light tests first, GPU only after a CPU signal, at 2-3 sites picked for the problem. A9 is held after its first job (Linden drains-off).
+Sandbox: the CPU dip-catchment replay used for R1 (October storm, open rim). Three sites: Linden (too deep), Wallabout and Bell (too dry). Three inlet sets on the same synthetic pipes: assumed (today's), corner (A10.1's rule), real (NYC DEP basins). Outputs: sensor-cell peak, deepest street cell within 15 m (M15), grate intake totals, the nearest grate's fullness.
+Expected first (sensor peak, in; sensor reading in brackets): Linden assumed 12.2 (0), real about 6 (S1 on GPU gave 5.2, and the replay ran about 0.6 in high), corner 7-10. Wallabout assumed about 4 (18.1), real 2-4, corner 2-5: no inlet set makes it wet enough, because its fault is capacity (A8), not position. Bell assumed about 7 (11.1), real 6-7, corner 5-8.
+Pass line (one line): corner earns the small GPU set (Linden, Wallabout, Bell) if at Linden it removes >= 50 % of the assumed-to-real fall AND at neither too-dry site does it move the model more than 1 in further from the sensor than assumed. If real moves Linden >= 3 in on the CPU but corner doesn't, the GPU set runs real only, and the corner rule goes back to the drawing board for dips.
