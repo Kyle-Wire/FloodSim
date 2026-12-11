@@ -1,0 +1,157 @@
+{
+ "made": "2026-12-11T18:41:19.621Z",
+ "rule": "FASTLOOP.md",
+ "sites": [
+  {
+   "id": "05063398",
+   "state": "Minnesota",
+   "bridge": true,
+   "A": 0.637,
+   "G1": null,
+   "G12": null,
+   "G3": 0.477,
+   "G3why": null,
+   "G3run": "2026-12-08_203915",
+   "G32": 0.477,
+   "G32why": null,
+   "G32run": "2026-12-09_002850",
+   "G34": null,
+   "G13": 0.418,
+   "G13why": null,
+   "G13run": "2026-12-09_142543",
+   "G135": null,
+   "G13F": null,
+   "G36": 0.381,
+   "G36why": null,
+   "G36run": "2026-12-10_212439",
+   "G36S": -0.21,
+   "G36Swhy": null,
+   "G36Srun": "2026-12-11_121140",
+   "main": null
+  },
+  {
+   "id": "01452000",
+   "state": "Pennsylvania",
+   "bridge": false,
+   "A": 0.182,
+   "G1": null,
+   "G12": null,
+   "G3": -0.042,
+   "G3why": null,
+   "G3run": "2026-12-08_210214",
+   "G32": null,
+   "G34": null,
+   "G13": -0.493,
+   "G13why": null,
+   "G13run": "2026-12-09_174515",
+   "G135": null,
+   "G13F": null,
+   "G36": -0.094,
+   "G36why": null,
+   "G36run": "2026-12-10_224541",
+   "G36S": -0.199,
+   "G36Swhy": null,
+   "G36Srun": "2026-12-11_134041",
+   "main": null
+  },
+  {
+   "id": "010965852",
+   "state": "New Hampshire",
+   "bridge": true,
+   "A": 1.228,
+   "G1": null,
+   "G12": null,
+   "G3": 0.738,
+   "G3why": null,
+   "G3run": "2026-12-08_213030",
+   "G32": 0.756,
+   "G32why": null,
+   "G32run": "2026-12-09_102859",
+   "G34": null,
+   "G13": 0.558,
+   "G13why": null,
+   "G13run": "2026-12-09_132304",
+   "G135": null,
+   "G13F": null,
+   "G36": 0.639,
+   "G36why": null,
+   "G36run": "2026-12-10_215329",
+   "G36S": 0.079,
+   "G36Swhy": null,
+   "G36Srun": "2026-12-11_131450",
+   "main": null
+  }
+ ],
+ "repro": {
+  "verdict": "not run"
+ },
+ "G1": {
+  "verdict": "incomplete",
+  "n": 0
+ },
+ "G2": {
+  "verdict": "incomplete",
+  "n": 0
+ },
+ "G3": {
+  "n": 3,
+  "medianBase": 0.637,
+  "medianCand": 0.477,
+  "gain": 0.16,
+  "worstGrowth": -0.14,
+  "verdict": "KEEP"
+ },
+ "G32": {
+  "n": 2,
+  "medianBase": 0.607,
+  "medianCand": 0.617,
+  "gain": -0.009,
+  "worstGrowth": 0.018,
+  "verdict": "DROP"
+ },
+ "G13": {
+  "n": 3,
+  "medianBase": 0.477,
+  "medianCand": 0.493,
+  "gain": -0.016,
+  "worstGrowth": 0.451,
+  "verdict": "DROP"
+ },
+ "G135": {
+  "n": 0,
+  "medianBase": null,
+  "medianCand": null,
+  "gain": null,
+  "worstGrowth": null,
+  "verdict": "DROP"
+ },
+ "G13F": {
+  "n": 0,
+  "medianBase": null,
+  "medianCand": null,
+  "gain": null,
+  "worstGrowth": null,
+  "verdict": "DROP"
+ },
+ "G36": {
+  "n": 3,
+  "medianBase": 0.477,
+  "medianCand": 0.381,
+  "gain": 0.096,
+  "worstGrowth": 0.052,
+  "verdict": "DROP"
+ },
+ "G36S": {
+  "n": 3,
+  "medianBase": 0.477,
+  "medianCand": 0.199,
+  "gain": 0.278,
+  "worstGrowth": 0.157,
+  "verdict": "KEEP"
+ },
+ "bias": {
+  "A": 0.637,
+  "G1": null,
+  "G3": 0.477
+ }
+}
