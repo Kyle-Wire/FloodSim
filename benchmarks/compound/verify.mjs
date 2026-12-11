@@ -1,5 +1,5 @@
 // Did a finished run carry every block it was asked for? (INTERFACE.md) Reads a saved run's summary.json.
-//   node benchmarks/compound/verify.mjs <run folder or summary.json> --want rain,coast,drains,river,localTail,slr,surge
+//   node benchmarks/compound/verify.mjs <run folder or summary.json> --want rain,coast,drains,river,noRiver,outletsAboveTide,localTail,slr,surge
 // Exit 1 and one line per missing block. Runs saved before 10 Dec 2026 have no `inflow` or `coupling` and say so.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,6 +15,9 @@ export function verify(sm, want) {
     case 'surge': add(w, (tide?.design?.surgeM ?? 0) > 0 || tide?.kind === 'observed', `surge: ${tide?.design ? `${tide.design.surge ?? ''} ${tide.design.surgeM ?? 0} m` : tide?.kind === 'observed' ? 'in the observed level' : 'none'}`); break;
     case 'slr': add(w, (tide?.design?.slr?.m ?? tide?.slr?.m ?? 0) > 0, `sea-level rise: ${tide?.design?.slr?.m ?? tide?.slr?.m ?? 0} m`); break;
     case 'river': add(w, sm.inflow === undefined ? false : sm.inflow.some(e => e.peakM3s > 0 && e.cells > 0), sm.inflow === undefined ? 'summary has no inflow record (saved before 10 Dec 2026)' : `${sm.inflow.length} river entries, peaks ${sm.inflow.map(e => e.peakM3s).join(', ') || 'none'} m³/s`); break;
+    case 'noRiver': add(w, sm.inflow !== undefined && !sm.inflow.some(e => e.peakM3s > 0), sm.inflow === undefined ? 'summary has no inflow record' : sm.inflow.length ? `river entries with peaks ${sm.inflow.map(e => e.peakM3s).join(', ')} m³/s (the app adds a design-flood inflow on its own where a stream enters: surge thread, Saugatuck, 10 Dec)` : 'no river inflow'); break;
+    case 'outletsAboveTide': { const peak = Array.isArray(tide?.v) && tide.v.length ? Math.max(...tide.v) : null, o = sm.coupling?.offsite, low = o && peak != null ? o.inverts.filter(z => z < peak).length : null;
+      add(w, low === 0, !o ? 'summary has no off-site outlet record (saved before 11 Dec 2026)' : peak == null ? 'no edge level in the summary' : `${low} of ${o.n} free off-site outlets lie below the edge peak ${peak.toFixed(2)} m (lowest ${o.inverts[0] ?? 'none'} m); they took ${o.outM3} m³ out of the model and let none in`); break; }
     case 'drains': add(w, sm.coupling === undefined ? !/none|no drain/i.test(JSON.stringify(sm.drainage ?? 'none')) : !!sm.coupling, `drainage: ${JSON.stringify(sm.drainage ?? null).slice(0, 80)}`); break;
     case 'localTail': add(w, sm.coupling?.tailwater === 'local' && sm.coupling.outfallCells > 0, `tailwater ${sm.coupling?.tailwater ?? 'not recorded'}, ${sm.coupling?.outfallCells ?? 0} outfall cells inside the area`); break;
     default: add(w, false, 'unknown block');

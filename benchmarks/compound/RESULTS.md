@@ -78,3 +78,44 @@ K12's answer was committed before it ran (CASES.md). First run, no ramp: FAIL un
 K1 and K7's earlier pipe-book fails were the start-up shock (K1 now passes; K7 is gated, so it keeps its 1.17 %).
 Gated cases K4, K5, K7, K9 under 'local' were rerun after the gated rule; the other runs just before it, where the rule
 changes nothing. The keep rule (every case passes under 'local') is still NOT met: `localTail` stays a candidate.
+
+## 11 Dec 2026, third run (diagnostic): hot start and the shut-gate rule (results/2026-12-11T02-20-00Z-hot-hold.json)
+
+The tidal thread fixed two pipe faults on its own sandbox (branch fu9288, 9d3e31a): pipes behind an open tidal outfall
+start full (`toINP` option `hotStage`), and a tide-gated outlet is given the tide only while the node above it holds
+water (SWMM books a stage held above a shut gate as stored water). Question written before the run: under 'local', does
+a hot start do the ramp's job, and does the shut-gate rule on every gated outfall (new Coupler option `gateHold`, off
+by default) clear K7's pipe books? Both switched on with `COMPOUND_HOT=1 COMPOUND_GATEHOLD=1`, ramp off.
+
+| setting ('local') | cases passing | failing |
+|---|---|---|
+| ramp 900 s (kept, A3) | 10 of 12 | K7 SWMM continuity −1.172 %; K8 sill reference |
+| hot start + gateHold, no ramp | 9 of 12 | K7 −1.157 %; K8; K12 manhole head 1.554 m at 4,936 s (limit 1.550) |
+
+- **Hot start: no gain here.** The start-up surge is gone (no early peak), but a slow swing later in the run tops the
+  line by 4 mm. The ramp stays the setting with `localTail`. With `shoreOutfalls` on, the app follows the tidal thread
+  (hot start, no ramp); expect the same few-millimetre swing there.
+- **Shut-gate rule: not K7's fault.** K7's manhole holds rain water behind the gate, so the rule never applies, and the
+  books move by 0.015 points. K7's −1.2 % is still unexplained. `gateHold` stays off and unused by the app.
+- Normal setting rechecked after the merge (K5, K7, K12 under 'local'): unchanged. `npm test`: all 60 suites pass.
+
+## 11 Dec 2026, K13: a pipe buried under its outfall cell (results/2026-12-11T12-45-00Z-k13.json)
+
+Answer in CASES.md before the run. 'stage' passes all five rules. 'local' passes the drain and loop rules (97.6 % of
+the rain out, nothing taken back) but **fails SWMM continuity, −3.17 %**: 12 m³ stands in the pipe below the bed at the
+end and about 7 m³ of it was never supplied (FINDINGS F34). The loop seen in the Linden run is not reproduced, because
+this channel drains the discharge away. Count is now 'stage' 4 of 13, 'local' 10 of 13 (K7, K8, K13).
+
+**K13 amended and fixed, same day (results/2026-12-11T13-20-00Z-k13-fix.json).** Amendment A5, after the first K13
+run: the K13 outfall is now marked as placed on dry ground, not on mapped water, as in the real run it stands for
+(its numbers under 'local' without the fix are unchanged: −3.172 %). With the buried-outfall rule (FINDINGS F34) K13
+passes under 'local': 223 m³ out, nothing taken back, SWMM −0.018 %. The other twelve cases use an outfall on mapped
+water, which the rule does not touch: 'local' is 11 of 13 (K7, K8 still fail), 'stage' 4 of 13.
+
+## 11 Dec 2026, K14: off-site tide-gated outlet (results/2026-12-11T13-50-00Z-k14.json)
+
+Answer in CASES.md before the run. Levels are right under both rules (locked at the bowl level 1.203 m at 2 h, dry at
+5 h, surface books closed), but **SWMM continuity is −1.157 % under both, against the 1 % limit**: the same miss as K7,
+about 2.6 m³ on 223 m³. So K7's pipe-book miss is not special to an outfall inside the area or to 'local'; it belongs
+to a gate held shut by a stage while its manhole is full. The limit is not moved. Count: 'stage' 4 of 14, 'local' 11 of
+14 (K7, K8, K14). The gate itself works, which is what the real-storm variant below relies on.

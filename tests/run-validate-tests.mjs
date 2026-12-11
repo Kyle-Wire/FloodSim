@@ -1,7 +1,7 @@
 // Validation scorecard tests: peaks and their timing, gauge scores, matching a storm to its STN event, the scorecard's
 // statuses and verdict, and a gauge's level series in NAVD88 from NWIS (a fake fetcher). Usage: node tests/run-validate-tests.mjs
 import { TARGETS, peakOf, gaugeScore, hydrographScore, valueAt, matchEvent, scorecard } from '../src/validate.js';
-import { levelSeries } from '../src/waterlevels.js';
+import { levelSeries, siteWaterLevel } from '../src/waterlevels.js';
 
 let fails = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  ' + detail : ''}`); if (!ok) fails++; };
@@ -109,6 +109,14 @@ const MIN = 60e3, T0 = Date.parse('2021-09-01T18:00Z');
   check('levels: a local gauge datum gives a reason, no series', c.series === null && /datum/.test(c.why));
   const d = await levelSeries(g, async () => iv([]), T0, T0 + 3600e3);
   check('levels: no readings', d.series === null && /no level/.test(d.why));
+  // a USGS tidal gauge as a replay's edge level (the tideSite input)
+  const tidal = async (u) => iv([['62620', [[T0 + 30 * MIN, 5.2], [T0, 4], [T0 + 15 * MIN, 5], [T0 + 2 * 3600e3, 9]]]]);
+  const w = await siteWaterLevel('01311850', T0, T0 + 3600e3, tidal);
+  check('tide site: NAVD88 series in metres, in time order, inside the window, labelled', w.t.length === 3 && w.t[0] === T0 && near(w.v[1], 5 * FT, 1e-9) && w.datum === 'NAVD88' && w.station === 'USGS 01311850', JSON.stringify(w));
+  let why = ''; try { await siteWaterLevel('01311850', T0, T0 + 3600e3, gageOnly); } catch (e) { why = e.message; }
+  check('tide site: a gauge with only gage heights is refused', /datum|NAVD88/.test(why), why);
+  why = ''; try { await siteWaterLevel('Inwood', T0, T0 + 3600e3, tidal); } catch (e) { why = e.message; }
+  check('tide site: not a site number is refused', /site number/.test(why), why);
 }
 
 // ---- flood maps: an observed map counts in the verdict; another model's map is a comparison only

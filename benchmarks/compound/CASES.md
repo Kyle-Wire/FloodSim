@@ -82,3 +82,33 @@ The tidal thread's `shoreOutfalls` switch puts drain outfalls on open tidal wate
 start-up shock: empty pipes take the full tide head at t = 0. They ramp the edge stage (`stageRamp`), which does nothing
 under `tailwater: 'local'`. K12 is K3 with the manhole head read at every exchange, so both outfall rules are checked
 for an overshoot. If 'local' fails it needs its own start-up treatment before the two switches run together.
+
+## K13 (11 Dec 2026, answer written before the run)
+
+From a real run (street ponding thread, project PLUVCB Linden S2, main c7a9722): with `localTail` a box-edge outfall
+drawn on dry ground handled 11,230 m³ against 374 m³ without the switch and drew 1,750 m³ back up its pipe. Suspected
+cause: the outfall's cell stands above its pipe invert. While the cell is dry the pipe falls free at its invert, so its
+water is lifted onto higher ground for nothing; once that water ponds, the outfall feels it and takes it back: a loop.
+
+K13 is K2 (rain only, low water, no tide edge, channel free to drain east) with the pipe buried: manhole invert
+−1.30 m, outfall invert −1.60 m, under a channel bed at −0.88 m. Expected, from the terrain and volumes only:
+
+- the sag is dry at the end (the manhole can still stand above the bed, so the drain works);
+- at least 90 % of the rain (223 m³) leaves through the outfall (the pipe below the bed keeps about 14 m³);
+- **no loop:** water taken back up the pipe from the outfall cell is under 2 % of the rain, and the gross volume
+  through the outfall is under 1.1 × the rain;
+- surface books and SWMM continuity as in every case.
+
+Under 'stage' there is no level to feel (no tide), so the loop checks pass trivially; the case is aimed at 'local'.
+
+## K14 (11 Dec 2026, answer written before the run)
+
+From the Hamilton Beach probe and the sea-level thread's LaPlace runs: free off-site outlets below the tide carry tide
+and rain out of the model. The tidal thread's `shoreOutfalls` switch ends such a pipe in the same water behind a flap
+gate (`tideGate`, with its shut-gate stage rule). K14 is K7 (rain on a tide that holds at +1.50 m for 2 h, then falls
+to −0.80 m by 3 h; 5 h run) with the outfall made that kind of outlet: off-site (no outfall cell inside the area),
+gated, `tideGate`. Expected, under both outfall rules, as K7:
+
+- at 2 h the sag is locked at the bowl level for the rain (the gate holds, nothing leaves);
+- at 5 h the sag is dry (the rain left once the tide fell);
+- SWMM continuity within 1 %, surface books closed.

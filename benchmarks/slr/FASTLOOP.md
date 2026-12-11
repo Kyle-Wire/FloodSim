@@ -138,3 +138,35 @@ above the edge peak + 0.05 m; (c) share of open cells wet at peak is not above t
 points (63 % at 1.91 m, 100 % at 2.69 m); (d) surface books close to 1e-6. Reported, not judged: how far below still water
 the run stays (a tide cycle may be too short to fill the block), time for water to reach the site, and what the 16 outlets do
 (they are free outlets below the tide, a known gap). Pass = (a) to (d) on both runs. Nothing is kept or pinned from this.
+
+## A7 result (11 Dec 2026, 12:13 AM ET): FAIL
+
+Two runs on THE-COW's GPU at the back of the flood queue, FloodSim 5a8a0d6, project `POC-Tract-LA-0703-box`. No rain is not
+possible in a batch, so each run had the smallest storm (5 mm/h for 5 min, 0.4 mm) and then 12 h.
+
+| check | L1, edge 1.91 m | L2, edge 2.69 m |
+|---|---|---|
+| (a) edge level as asked | 1.910 m on 3,101 cells: pass | 2.688 m on 3,180 cells: pass |
+| (b) site peak <= edge + 0.05 m | site dry: pass, weak | 2.744 m against 2.738 m: fail by 6 mm |
+| (c) wet share <= still water + 5 points | 67 % against 68 %: pass | 99.8 %: pass (the limit could not fail) |
+| (d) surface books within 1e-6 | 1.3e-4: fail | 2.0e-4: fail |
+
+Reported, not judged: site depth 0 (L1) and 1.14 m peak, 1.09 m settled, level with the lake (L2); water reached the site in
+about 4 min in L2; the 16 outlets carried off 842,000 m3 (L1) and 1,122,000 m3 (L2), 19 and 26 m3/s, and let no water in;
+SWMM continuity -0.025 % and -0.016 %; run time 32 and 50 min. `benchmarks/compound/verify.mjs --want coast` OK on both.
+
+Findings.
+1. **Free outlets below the tide are a sink.** The box's 16 off-site outlets sit 0.85 to 2.87 m below datum and are modelled
+   as free outlets, so with a lake on the edge they drain it at 19 to 26 m3/s for the whole run. In L1 the water nearest the
+   site stood at 0.56 m, 1.35 m under the lake, and the site stayed dry where still water would stand 0.31 m deep. L1's dry
+   site is an artefact of this, not a flood result. A tide-on-land run needs the outlets held at the edge level (the tidal
+   thread's tide-gated off-site outlets) or a drains-off twin.
+2. **Surface books with a tide edge.** Neither run meets 1e-6, and none of 34 other saved tide-edge runs on THE-COW does
+   (2e-6 to 2e-4). The cause is not found. The mark is not changed; it is a finding for the stage-edge accounting.
+3. **Start-up wave.** The edge stands at full height against dry ground from the first second. L2's 6 mm overshoot at the
+   site is probably that wave (the site settles to the lake level to 0.1 mm), but the run saves no time of peak, so this is
+   not proven. `stageRamp` exists on the compound branch; a tide-on-land run should use it.
+4. Rule (c) could not fail at L2 (limit above 100 %), and rule (b) is empty when the site stays dry. A rerun needs a rule
+   with teeth: settled depth at the site within 0.05 m of still water, with outlets held.
+
+Nothing is kept or pinned. Scores and maps are on THE-COW (`sparc-scratch\slr-la\box\runs\`).

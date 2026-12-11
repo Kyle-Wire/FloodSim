@@ -197,3 +197,49 @@ day and the first real compound residuals.
   and T, with wet/dry no worse. Read at the point and within 5 m (the tidal thread's A2 read rule); the point read
   decides.
 - Reading: the highest FloodNet peak among floods starting on the local date; 0 for an installed sensor with none.
+
+## Amendment A6 (11 Dec 2026, before the probe ran): river inflow check, and a disclosure
+
+- **No river in the probe boxes.** The surge thread found that the app adds a design-flood river inflow on its own where
+  a mapped stream enters a box (the Saugatuck got a 10-year flood in a storm with 7 mm of rain). Every probe run is now
+  also checked with `verify.mjs --want noRiver` when it is scored (the summary records `inflow`); a run with a river
+  entry is reported and not scored as a compound baseline.
+- **Disclosure (surge thread, 11 Dec 01:48Z).** Two of its test calls to the USGS high-water-mark service ignored the
+  storm filter and returned the whole table (39,811 rows) into a script's memory on THE-COW, including Florence,
+  Matthew, Irma, Harvey and Ian. Only the row count and field names were printed; no elevation was printed, saved or
+  read. This thread treats the five storms as still unread: roles unchanged.
+
+## Result, probe 1 (11 Dec 2026): Hamilton Beach only, pass rule not met
+
+See PROBE-1-RESULT.md. C median miss 4.62 in against R 3.78 and T 6.30; C equals max(R, T) at every sensor; the
+tide-only run lost 303,567 m³ through free off-site outlets below the tide. Runs take 27 to 68 min, so later probes are
+one box at a time. Next variant, sandbox first: off-site outlets below the edge level take that level.
+
+## Amendment A7 (11 Dec 2026, before the runs): shore outlets at Hamilton Beach (variants CS, TS)
+
+Probe 1 showed the tide and the rain leaving through free off-site outlets below the tide. The tidal thread's
+`shoreOutfalls` input (on main since PR 57, with its hot start and shut-gate rule from PR 61) ends those pipes in the
+same water behind a flap gate. Sandbox K14 shows the gate holding. Two runs at Hamilton Beach, 29 Sep 2023, same
+settings as C and T plus `shoreOutfalls`: **CS** (rain and tide) and **TS** (tide only). New builds from the same
+cached data (the switch changes the drainage tree, so the one-build rule cannot hold; expect about 0.02 m of noise).
+
+Pass rule, one line: CS's median miss at the sensor is at least 1 in below C's 4.62 in with wet/dry no worse than 67 %,
+AND TS loses under 5 % of T's 303,567 m³ through the drains. Also read: is CS deeper than both single runs R and T (do rain
+and tide add), SWMM continuity, and the free off-site outlets left below the tide (`coupling.offsite`).
+`probe.sh` takes the variants in `VARIANTS`; `probe_score.py --tags R,T,C,CS,TS`.
+
+**Forecast for A7, written before the runs (11 Dec, from the tidal thread's 15 Nov 2024 Hamilton run with the switch):**
+CS does not move the sensor depths by 1 in, so the first half of the rule fails (no street node near Davenport Ct or
+1st St lies within 30 m of the water mask; the pipe paths end at gated off-site outlets); TS cuts the drain-away by
+over 95 % (theirs went from 140,731 to 3,314 m³). If that holds, the missing compounding at the sensors is not the
+drains, and the next lead is the tide's own path over the ground (edge level 0.1 to 0.2 m low at The Battery; the
+tidal thread's bay gauge). Scored with the point read and the tidal thread's A5 read side by side.
+
+## Amendment A8 (11 Dec 2026): A7's two runs held before any run; inputs first
+
+Kyle asked the tidal thread to fix inputs before more runs on these sensors, and the repo's residual rule says inputs
+before physics. CS and TS were taken out of the GPU queue before either ran: the tidal thread's own run with the
+switch already answers them (drain-away 140,731 to 3,314 m³, sensor depths unchanged). A7's rule and forecast stand
+for a later run. Next is a CPU inputs check for Hamilton Beach on 29 Sep 2023: rain total and timing by source (the
+runs used 157 mm from the site hourly record), the edge tide against the bay gauges, and the observed water level
+(ground + depth) at each sensor against both.
