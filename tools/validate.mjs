@@ -16,13 +16,14 @@
 //   --url    a FloodSim server already running (for --run)
 //   --note   kept with this round's entries in the history
 // Exit code 0 when every case scored, 1 when any run or score failed.
-import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'node:fs';
 import { codeState } from './codestate.mjs';
 import { root, here, projectsDir, loadCases, installCase, runStudy, latestRun, runSummary } from './suite.mjs';
 import { join } from 'node:path';
 import { scorecard } from '../src/validate.js';
 import { expandJobs, VARIANTS } from '../src/batch.js';
 import { markBands, mapBands } from '../src/uncertainty.js';
+import { residualTable } from '../src/residuals.js';
 
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && i + 1 < argv.length ? argv[i + 1] : d; };
 const cases = loadCases(), only = opt('case')?.split(',');
@@ -73,7 +74,7 @@ function rerun(c) {
   runStudy(c.project, expandJobs({ storms: [{ label: 'Validation', stormSrc: 'current', inputs: {} }], variants }), { url: opt('url') });
 }
 
-let failed = 0;
+let failed = 0; const scoredPoints = []; // each case's scored marks, for the residual table (src/residuals.js)
 for (const c of cases.filter(c => !only || only.includes(c.id))) {
   console.log(`${c.id}: ${c.title}`);
   try {
@@ -82,6 +83,7 @@ for (const c of cases.filter(c => !only || only.includes(c.id))) {
     const i = history.findIndex(x => x.case === c.id && x.run === last.dir), e = entryOf(c, last.dir, last.summary, history[i]);
     const band = bandOf(last, variantsOf(c.project, last)); if (band) e.band = band;
     if (i >= 0) history[i] = { ...history[i], ...e }; else history.push(e);
+    if (last.summary.validation?.hwm?.points?.length) scoredPoints.push({ case: c.id, run: last.dir, commit: last.summary.commit ?? null, points: last.summary.validation.hwm.points });
     if (e.band?.marks?.n) console.log(`  band of ${e.band.members.length} runs: ${e.band.marks.inside} of ${e.band.marks.n} marks inside, ${e.band.marks.meanWidth.toFixed(2)} m wide on average`);
     console.log(`  run ${e.run}: ${e.marks ? `marks RMSE ${e.marks.rmse.toFixed(2)} m, bias ${e.marks.bias.toFixed(2)} m (${e.marks.n}); ` : ''}${e.gauges.map(g => `gauge ${g.site} ${g.error.toFixed(2)} m`).join(', ')}${e.maps.map(m => `; ${m.name.split(',')[0]} CSI ${m.csi?.toFixed(2)}`).join('')}`);
   } catch (err) { failed++; console.error(`  FAILED: ${err.message}`); }
@@ -89,6 +91,15 @@ for (const c of cases.filter(c => !only || only.includes(c.id))) {
 history.sort((a, b) => (a.case === b.case ? a.saved.localeCompare(b.saved) : cases.findIndex(c => c.id === a.case) - cases.findIndex(c => c.id === b.case)));
 writeFileSync(histPath, JSON.stringify(history, null, 1) + '\n');
 writeFileSync(join(here, 'README.md'), summary(cases, history));
+// the residual table of this round's marks, for the physics compressor (gridzip-lab physlib/residuals.py reads it as is)
+{
+  const t = residualTable(scoredPoints, { bucket: 'DEV', engineCommit: commit || null });
+  if (t.n) {
+    mkdirSync(join(here, 'residuals'), { recursive: true });
+    writeFileSync(join(here, 'residuals', 'marks.csv'), t.csv); writeFileSync(join(here, 'residuals', 'marks.meta.json'), JSON.stringify(t.meta, null, 1) + '\n');
+    console.log(`residual table: ${t.n} marks over ${scoredPoints.length} cases in benchmarks/validation/residuals/marks.csv`);
+  }
+}
 console.log(`\nhistory: ${history.length} entries; summary in benchmarks/validation/README.md`);
 process.exit(failed ? 1 : 0);
 

@@ -1,0 +1,1480 @@
+{
+ "made": "2026-12-09T16:58:19.012Z",
+ "variant": "G3",
+ "spearman": {
+  "A_model/A_meas (at measured level)": {
+   "rho": -0.58,
+   "n": 9
+  },
+  "A_model/A_meas (at model level)": {
+   "rho": -0.28,
+   "n": 10
+  },
+  "W_model/W_meas": {
+   "rho": 0.07,
+   "n": 10
+  },
+  "V_model/V_meas": {
+   "rho": 0.3,
+   "n": 10
+  },
+  "bed deficit, model ground (m)": {
+   "rho": 0.84,
+   "n": 10
+  },
+  "bed deficit, lidar (m)": {
+   "rho": 0.84,
+   "n": 10
+  },
+  "gauge→outlet (m)": {
+   "rho": -0.15,
+   "n": 10
+  },
+  "WSE/ground slope ratio": {
+   "rho": 0.45,
+   "n": 8
+  }
+ },
+ "sites": [
+  {
+   "site": "05063398",
+   "state": "MN",
+   "high": true,
+   "run": "2026-12-08_203915",
+   "errorG3": 0.477,
+   "scorerHighBias": 0.452,
+   "nHigh": 4,
+   "nHighWithChannel": 4,
+   "measuredHigh": [
+    {
+     "time": "2022-03-22T19:07:07+00:00",
+     "q": 21.97,
+     "obs": 293.739,
+     "model": 294.064,
+     "Wmeas": 16.7,
+     "Ameas": 24.3,
+     "Vmeas": 0.9,
+     "AmodelAtObs": 8.2,
+     "WmodelAtObs": 20,
+     "AmodelAtModel": 15.2,
+     "WmodelAtModel": 23
+    },
+    {
+     "time": "2010-03-16T23:53:00+00:00",
+     "q": 22.26,
+     "obs": 293.452,
+     "model": 294.069,
+     "Wmeas": 18.1,
+     "Ameas": 19.4,
+     "Vmeas": 1.15,
+     "AmodelAtObs": 3,
+     "WmodelAtObs": 17,
+     "AmodelAtModel": 15.3,
+     "WmodelAtModel": 23
+    },
+    {
+     "time": "2019-04-02T16:43:50+00:00",
+     "q": 23.64,
+     "obs": 293.721,
+     "model": 294.092,
+     "Wmeas": 16.9,
+     "Ameas": 24.1,
+     "Vmeas": 0.98,
+     "AmodelAtObs": 7.9,
+     "WmodelAtObs": 20,
+     "AmodelAtModel": 15.9,
+     "WmodelAtModel": 23
+    },
+    {
+     "time": "2011-04-06T20:03:30+00:00",
+     "q": 41.06,
+     "obs": 293.748,
+     "model": 294.343,
+     "Wmeas": 17.7,
+     "Ameas": 27.4,
+     "Vmeas": 1.5,
+     "AmodelAtObs": 8.4,
+     "WmodelAtObs": 20,
+     "AmodelAtModel": 21.9,
+     "WmodelAtModel": 26
+    }
+   ],
+   "section": {
+    "lengthM": 144,
+    "qTop": 41.06,
+    "zTopModel": 294.318,
+    "wetWidthTop": 30,
+    "areaTop": 40.3,
+    "meanVTop": 1.02,
+    "maxSpeedInSection": 1.16
+   },
+   "ratios": {
+    "AmodelBelowMeasuredLevel_over_Ameas": 0.32,
+    "AmodelBelowModelLevel_over_Ameas": 0.72,
+    "WmodelAtModelLevel_over_Wmeas": 1.37,
+    "VmodelAtModelLevel_over_Vmeas": 1.39
+   },
+   "datum": {
+    "alt_ft": 955.85,
+    "alt_datum_cd": "NAVD88",
+    "alt_meth_cd": "X",
+    "alt_acy_ft": 0.03,
+    "scorerDatumM": 291.343,
+    "note": "scorer: gage height + alt_va × 0.3048, no datum conversion (all ten are NAVD88)"
+   },
+   "bed": {
+    "lowestMeasuredStage": 292.67,
+    "minGroundModelSection": 293.21,
+    "minLidarSection": 293.21,
+    "lidarNearGauge60m": 292.79,
+    "deficitModel": 0.54,
+    "deficitLidar": 0.54,
+    "lidarFlatRunM": 1.5,
+    "lidarFlatLevel": 296.77
+   },
+   "downstream": {
+    "gaugeToOutletM": 2505,
+    "outlet": "free outfall (normal depth on the edge ground slope, 0.05-5 %)",
+    "wseSlope200": 0.00046,
+    "groundSlope200": 0.01071,
+    "slopeRatio": 0.04,
+    "rt1Slope": 0.002073762316911699
+   }
+  },
+  {
+   "site": "03202750",
+   "state": "WV",
+   "high": true,
+   "run": "2026-12-08_171218",
+   "errorG3": 0.605,
+   "scorerHighBias": 0.425,
+   "nHigh": 4,
+   "nHighWithChannel": 4,
+   "measuredHigh": [
+    {
+     "time": "2022-07-28T19:07:00+00:00",
+     "q": 68.24,
+     "obs": 347.356,
+     "model": null,
+     "Wmeas": 31.7,
+     "Ameas": 48.2,
+     "Vmeas": 1.41,
+     "AmodelAtObs": 61.9,
+     "WmodelAtObs": 43.5,
+     "AmodelAtModel": 0,
+     "WmodelAtModel": 0
+    },
+    {
+     "time": "2018-04-16T18:11:45+00:00",
+     "q": 87.5,
+     "obs": 347.493,
+     "model": 348.405,
+     "Wmeas": 31.7,
+     "Ameas": 57.1,
+     "Vmeas": 1.53,
+     "AmodelAtObs": 67.8,
+     "WmodelAtObs": 43.5,
+     "AmodelAtModel": 110.4,
+     "WmodelAtModel": 50.5
+    },
+    {
+     "time": "2015-03-04T21:32:38+00:00",
+     "q": 181.79,
+     "obs": 349.017,
+     "model": 349.388,
+     "Wmeas": 34.1,
+     "Ameas": 103.1,
+     "Vmeas": 1.76,
+     "AmodelAtObs": 145.8,
+     "WmodelAtObs": 87.5,
+     "AmodelAtModel": 190.4,
+     "WmodelAtModel": 146.5
+    },
+    {
+     "time": "2021-03-01T21:50:53+00:00",
+     "q": 185.47,
+     "obs": 348.883,
+     "model": 349.417,
+     "Wmeas": 33.5,
+     "Ameas": 95.7,
+     "Vmeas": 1.93,
+     "AmodelAtObs": 136.3,
+     "WmodelAtObs": 58.5,
+     "AmodelAtModel": 194.7,
+     "WmodelAtModel": 152.5
+    }
+   ],
+   "section": {
+    "lengthM": 342,
+    "qTop": 185.47,
+    "zTopModel": 349.417,
+    "wetWidthTop": 76,
+    "areaTop": 170.7,
+    "meanVTop": 1.09,
+    "maxSpeedInSection": 1.55
+   },
+   "ratios": {
+    "AmodelBelowMeasuredLevel_over_Ameas": 1.35,
+    "AmodelBelowModelLevel_over_Ameas": 1.93,
+    "WmodelAtModelLevel_over_Wmeas": 4.3,
+    "VmodelAtModelLevel_over_Vmeas": 0.52
+   },
+   "datum": {
+    "alt_ft": 1132.7,
+    "alt_datum_cd": "NAVD88",
+    "alt_meth_cd": "X",
+    "alt_acy_ft": 0.12,
+    "scorerDatumM": 345.247,
+    "note": "scorer: gage height + alt_va × 0.3048, no datum conversion (all ten are NAVD88)"
+   },
+   "bed": {
+    "lowestMeasuredStage": 345.7,
+    "minGroundModelSection": 345.67,
+    "minLidarSection": 345.67,
+    "lidarNearGauge60m": 345.67,
+    "deficitModel": -0.03,
+    "deficitLidar": -0.03,
+    "lidarFlatRunM": 2,
+    "lidarFlatLevel": 349.62
+   },
+   "downstream": {
+    "gaugeToOutletM": 2082,
+    "outlet": "free outfall (normal depth on the edge ground slope, 0.05-5 %)",
+    "wseSlope200": 0.00173,
+    "groundSlope200": 0.00038,
+    "slopeRatio": 4.61,
+    "rt1Slope": 0.003114356204147801
+   }
+  },
+  {
+   "site": "010965852",
+   "state": "NH",
+   "high": true,
+   "run": "2026-12-08_213030",
+   "errorG3": 0.738,
+   "scorerHighBias": 0.663,
+   "nHigh": 6,
+   "nHighWithChannel": 5,
+   "measuredHigh": [
+    {
+     "time": "2024-03-29T14:09:29+00:00",
+     "q": 14.7,
+     "obs": 48.027,
+     "model": null,
+     "Wmeas": 9.7,
+     "Ameas": 11.5,
+     "Vmeas": 1.28,
+     "AmodelAtObs": 4.9,
+     "WmodelAtObs": 14.5,
+     "AmodelAtModel": 0,
+     "WmodelAtModel": 0
+    },
+    {
+     "time": "2017-04-07T15:05:35+00:00",
+     "q": 18.09,
+     "obs": 48.198,
+     "model": 49.037,
+     "Wmeas": 9,
+     "Ameas": 14.3,
+     "Vmeas": 1.26,
+     "AmodelAtObs": 7.5,
+     "WmodelAtObs": 15.5,
+     "AmodelAtModel": 41,
+     "WmodelAtModel": 71
+    },
+    {
+     "time": "2018-04-17T13:58:31+00:00",
+     "q": 23.16,
+     "obs": 48.424,
+     "model": 49.214,
+     "Wmeas": 13.3,
+     "Ameas": 17.3,
+     "Vmeas": 1.34,
+     "AmodelAtObs": 12.8,
+     "WmodelAtObs": 26,
+     "AmodelAtModel": 54.2,
+     "WmodelAtModel": 76.5
+    },
+    {
+     "time": "2011-03-08T18:00:00+00:00",
+     "q": 26.22,
+     "obs": 48.515,
+     "model": 49.309,
+     "Wmeas": 12.2,
+     "Ameas": 16.4,
+     "Vmeas": 1.6,
+     "AmodelAtObs": 15.3,
+     "WmodelAtObs": 28,
+     "AmodelAtModel": 61.7,
+     "WmodelAtModel": 82.5
+    },
+    {
+     "time": "2010-02-26T13:05:00+00:00",
+     "q": 39.08,
+     "obs": 49.009,
+     "model": 49.621,
+     "Wmeas": 9.1,
+     "Ameas": 20.3,
+     "Vmeas": 1.92,
+     "AmodelAtObs": 39.1,
+     "WmodelAtObs": 70.5,
+     "AmodelAtModel": 90.5,
+     "WmodelAtModel": 109
+    }
+   ],
+   "section": {
+    "lengthM": 282,
+    "qTop": 39.08,
+    "zTopModel": 49.62,
+    "wetWidthTop": 118.5,
+    "areaTop": 110.2,
+    "meanVTop": 0.35,
+    "maxSpeedInSection": 1.37
+   },
+   "ratios": {
+    "AmodelBelowMeasuredLevel_over_Ameas": 0.74,
+    "AmodelBelowModelLevel_over_Ameas": 3.45,
+    "WmodelAtModelLevel_over_Wmeas": 7.33,
+    "VmodelAtModelLevel_over_Vmeas": 0.29
+   },
+   "datum": {
+    "alt_ft": 148.55,
+    "alt_datum_cd": "NAVD88",
+    "alt_meth_cd": "L",
+    "alt_acy_ft": 0.01,
+    "scorerDatumM": 45.278,
+    "note": "scorer: gage height + alt_va × 0.3048, no datum conversion (all ten are NAVD88)"
+   },
+   "bed": {
+    "lowestMeasuredStage": 46.93,
+    "minGroundModelSection": 47.6,
+    "minLidarSection": 47.6,
+    "lidarNearGauge60m": 47.49,
+    "deficitModel": 0.67,
+    "deficitLidar": 0.67,
+    "lidarFlatRunM": 5.5,
+    "lidarFlatLevel": 50
+   },
+   "downstream": {
+    "gaugeToOutletM": 2033,
+    "outlet": "free outfall (normal depth on the edge ground slope, 0.05-5 %)",
+    "wseSlope200": 0.00117,
+    "groundSlope200": -0.00254,
+    "slopeRatio": null,
+    "rt1Slope": 0.002672020730395089
+   }
+  },
+  {
+   "site": "03431060",
+   "state": "TN",
+   "high": true,
+   "run": "2026-12-08_222933",
+   "errorG3": 0.538,
+   "scorerHighBias": null,
+   "nHigh": 3,
+   "nHighWithChannel": 3,
+   "measuredHigh": [
+    {
+     "time": "2021-03-31T14:09:54+00:00",
+     "q": 154.04,
+     "obs": 135.295,
+     "model": null,
+     "Wmeas": 34.4,
+     "Ameas": 92.5,
+     "Vmeas": 1.66,
+     "AmodelAtObs": 65.3,
+     "WmodelAtObs": 30.5,
+     "AmodelAtModel": 0,
+     "WmodelAtModel": 0
+    },
+    {
+     "time": "2017-04-22T20:21:10+00:00",
+     "q": 181.79,
+     "obs": 135.99,
+     "model": 136.519,
+     "Wmeas": 44.8,
+     "Ameas": 145.9,
+     "Vmeas": 1.24,
+     "AmodelAtObs": 91.3,
+     "WmodelAtObs": 51.5,
+     "AmodelAtModel": 120,
+     "WmodelAtModel": 57
+    },
+    {
+     "time": "2022-02-24T19:46:40+00:00",
+     "q": 236.16,
+     "obs": 136.297,
+     "model": 136.845,
+     "Wmeas": 40.5,
+     "Ameas": 131.9,
+     "Vmeas": 1.8,
+     "AmodelAtObs": 107.6,
+     "WmodelAtObs": 54.5,
+     "AmodelAtModel": 139,
+     "WmodelAtModel": 60
+    }
+   ],
+   "section": {
+    "lengthM": 180,
+    "qTop": 236.16,
+    "zTopModel": 136.845,
+    "wetWidthTop": 62,
+    "areaTop": 158.4,
+    "meanVTop": 1.49,
+    "maxSpeedInSection": 2.28
+   },
+   "ratios": {
+    "AmodelBelowMeasuredLevel_over_Ameas": 0.71,
+    "AmodelBelowModelLevel_over_Ameas": 0.94,
+    "WmodelAtModelLevel_over_Wmeas": 1.38,
+    "VmodelAtModelLevel_over_Vmeas": 1.08
+   },
+   "datum": {
+    "alt_ft": 432.58,
+    "alt_datum_cd": "NAVD88",
+    "alt_meth_cd": "D",
+    "alt_acy_ft": 0.01,
+    "scorerDatumM": 131.85,
+    "note": "scorer: gage height + alt_va × 0.3048, no datum conversion (all ten are NAVD88)"
+   },
+   "bed": {
+    "lowestMeasuredStage": 132.48,
+    "minGroundModelSection": 132.71,
+    "minLidarSection": 132.71,
+    "lidarNearGauge60m": 132.67,
+    "deficitModel": 0.23,
+    "deficitLidar": 0.23,
+    "lidarFlatRunM": 15.5,
+    "lidarFlatLevel": 138.45
+   },
+   "downstream": {
+    "gaugeToOutletM": 3726,
+    "outlet": "free outfall (normal depth on the edge ground slope, 0.05-5 %)",
+    "wseSlope200": 0.00079,
+    "groundSlope200": 0.00057,
+    "slopeRatio": 1.37,
+    "rt1Slope": 0.0012303624071295237
+   }
+  },
+  {
+   "site": "04276842",
+   "state": "NY",
+   "high": true,
+   "run": "2026-12-08_181602",
+   "errorG3": 1.121,
+   "scorerHighBias": 1.097,
+   "nHigh": 4,
+   "nHighWithChannel": 4,
+   "measuredHigh": [
+    {
+     "time": "2014-04-09T13:41:39+00:00",
+     "q": 18.6,
+     "obs": 66.352,
+     "model": 67.403,
+     "Wmeas": 15,
+     "Ameas": 15.9,
+     "Vmeas": 1.16,
+     "AmodelAtObs": 0,
+     "WmodelAtObs": 0,
+     "AmodelAtModel": 3.4,
+     "WmodelAtModel": 26.5
+    },
+    {
+     "time": "2010-03-24T22:13:00+00:00",
+     "q": 21.46,
+     "obs": 66.364,
+     "model": 67.464,
+     "Wmeas": 15.2,
+     "Ameas": 15.1,
+     "Vmeas": 1.41,
+     "AmodelAtObs": 0,
+     "WmodelAtObs": 0,
+     "AmodelAtModel": 5,
+     "WmodelAtModel": 26.5
+    },
+    {
+     "time": "2014-04-15T21:39:00+00:00",
+     "q": 30.86,
+     "obs": 66.495,
+     "model": 67.623,
+     "Wmeas": 10.8,
+     "Ameas": 19,
+     "Vmeas": 1.62,
+     "AmodelAtObs": 0,
+     "WmodelAtObs": 0,
+     "AmodelAtModel": 9.5,
+     "WmodelAtModel": 29.5
+    },
+    {
+     "time": "2010-03-23T19:13:30+00:00",
+     "q": 48.99,
+     "obs": 66.678,
+     "model": 67.882,
+     "Wmeas": 16.2,
+     "Ameas": 21,
+     "Vmeas": 2.33,
+     "AmodelAtObs": 0,
+     "WmodelAtObs": 0,
+     "AmodelAtModel": 17.5,
+     "WmodelAtModel": 33
+    }
+   ],
+   "section": {
+    "lengthM": 120,
+    "qTop": 48.99,
+    "zTopModel": 67.882,
+    "wetWidthTop": 42.5,
+    "areaTop": 29,
+    "meanVTop": 1.69,
+    "maxSpeedInSection": 3.29
+   },
+   "ratios": {
+    "AmodelBelowMeasuredLevel_over_Ameas": null,
+    "AmodelBelowModelLevel_over_Ameas": 0.42,
+    "WmodelAtModelLevel_over_Wmeas": 1.9,
+    "VmodelAtModelLevel_over_Vmeas": 2.52
+   },
+   "datum": {
+    "alt_ft": 211.37,
+    "alt_datum_cd": "NAVD88",
+    "alt_meth_cd": "Z",
+    "alt_acy_ft": 0.01,
+    "scorerDatumM": 64.426,
+    "note": "scorer: gage height + alt_va × 0.3048, no datum conversion (all ten are NAVD88)"
+   },
+   "bed": {
+    "lowestMeasuredStage": 65.49,
+    "minGroundModelSection": 67.22,
+    "minLidarSection": 67.22,
+    "lidarNearGauge60m": 65.71,
+    "deficitModel": 1.72,
+    "deficitLidar": 1.72,
+    "lidarFlatRunM": 2,
+    "lidarFlatLevel": 69.42
+   },
+   "downstream": {
+    "gaugeToOutletM": 2026,
+    "outlet": "free outfall (normal depth on the edge ground slope, 0.05-5 %)",
+    "wseSlope200": 0.01737,
+    "groundSlope200": 0.01316,
+    "slopeRatio": 1.32,
+    "rt1Slope": 0.013468354670551302
+   }
+  },
+  {
+   "site": "09143000",
+   "state": "CO",
+   "high": false,
+   "run": "2026-12-08_164257",
+   "errorG3": -0.29,
+   "scorerHighBias": -0.251,
+   "nHigh": 9,
+   "nHighWithChannel": 9,
+   "measuredHigh": [
+    {
+     "time": "2022-05-19T17:25:30+00:00",
+     "q": 3.14,
+     "obs": 2512.844,
+     "model": 2512.502,
+     "Wmeas": 7.5,
+     "Ameas": 3.4,
+     "Vmeas": 0.94,
+     "AmodelAtObs": 50.4,
+     "WmodelAtObs": 46,
+     "AmodelAtModel": 35.2,
+     "WmodelAtModel": 43
+    },
+    {
+     "time": "2011-07-06T17:37:00+00:00",
+     "q": 3.14,
+     "obs": 2512.829,
+     "model": 2512.502,
+     "Wmeas": 19.2,
+     "Ameas": 4.4,
+     "Vmeas": 0.72,
+     "AmodelAtObs": 49.7,
+     "WmodelAtObs": 46,
+     "AmodelAtModel": 35.2,
+     "WmodelAtModel": 43
+    },
+    {
+     "time": "2010-04-28T22:20:00+00:00",
+     "q": 3.57,
+     "obs": 2512.844,
+     "model": 2512.543,
+     "Wmeas": 7.2,
+     "Ameas": 4,
+     "Vmeas": 0.89,
+     "AmodelAtObs": 50.4,
+     "WmodelAtObs": 46,
+     "AmodelAtModel": 37,
+     "WmodelAtModel": 44
+    },
+    {
+     "time": "2017-05-17T19:27:00+00:00",
+     "q": 3.74,
+     "obs": 2512.878,
+     "model": 2512.558,
+     "Wmeas": 7,
+     "Ameas": 3.1,
+     "Vmeas": 1.22,
+     "AmodelAtObs": 52,
+     "WmodelAtObs": 46,
+     "AmodelAtModel": 37.6,
+     "WmodelAtModel": 44
+    },
+    {
+     "time": "2014-05-28T22:19:00+00:00",
+     "q": 3.82,
+     "obs": 2512.86,
+     "model": 2512.565,
+     "Wmeas": 17.6,
+     "Ameas": 4.2,
+     "Vmeas": 0.91,
+     "AmodelAtObs": 51.1,
+     "WmodelAtObs": 46,
+     "AmodelAtModel": 37.9,
+     "WmodelAtModel": 44
+    },
+    {
+     "time": "2016-06-03T17:00:30+00:00",
+     "q": 4.81,
+     "obs": 2512.927,
+     "model": 2512.639,
+     "Wmeas": 16.9,
+     "Ameas": 4.8,
+     "Vmeas": 0.99,
+     "AmodelAtObs": 54.2,
+     "WmodelAtObs": 47,
+     "AmodelAtModel": 41.2,
+     "WmodelAtModel": 44
+    },
+    {
+     "time": "2015-06-11T17:25:30+00:00",
+     "q": 4.9,
+     "obs": 2512.927,
+     "model": 2512.645,
+     "Wmeas": 17.2,
+     "Ameas": 4.3,
+     "Vmeas": 1.15,
+     "AmodelAtObs": 54.2,
+     "WmodelAtObs": 47,
+     "AmodelAtModel": 41.5,
+     "WmodelAtModel": 44
+    },
+    {
+     "time": "2011-06-06T17:59:00+00:00",
+     "q": 5.1,
+     "obs": 2512.93,
+     "model": 2512.659,
+     "Wmeas": 18,
+     "Ameas": 4.6,
+     "Vmeas": 1.11,
+     "AmodelAtObs": 54.4,
+     "WmodelAtObs": 47,
+     "AmodelAtModel": 42.1,
+     "WmodelAtModel": 44
+    },
+    {
+     "time": "2019-06-20T18:29:30+00:00",
+     "q": 8.1,
+     "obs": 2513.03,
+     "model": 2512.843,
+     "Wmeas": 18,
+     "Ameas": 6.5,
+     "Vmeas": 1.18,
+     "AmodelAtObs": 59.1,
+     "WmodelAtObs": 47,
+     "AmodelAtModel": 50.3,
+     "WmodelAtModel": 46
+    }
+   ],
+   "section": {
+    "lengthM": 171,
+    "qTop": 8.1,
+    "zTopModel": 2512.843,
+    "wetWidthTop": 12,
+    "areaTop": 7,
+    "meanVTop": 1.16,
+    "maxSpeedInSection": 1.64
+   },
+   "ratios": {
+    "AmodelBelowMeasuredLevel_over_Ameas": 12.17,
+    "AmodelBelowModelLevel_over_Ameas": 9.15,
+    "WmodelAtModelLevel_over_Wmeas": 2.56,
+    "VmodelAtModelLevel_over_Vmeas": 0.11
+   },
+   "datum": {
+    "alt_ft": 8241.03,
+    "alt_datum_cd": "NAVD88",
+    "alt_meth_cd": "X",
+    "alt_acy_ft": 0.12,
+    "scorerDatumM": 2511.866,
+    "note": "scorer: gage height + alt_va × 0.3048, no datum conversion (all ten are NAVD88)"
+   },
+   "bed": {
+    "lowestMeasuredStage": 2512.51,
+    "minGroundModelSection": 2510.9,
+    "minLidarSection": 2510.9,
+    "lidarNearGauge60m": 2510.78,
+    "deficitModel": -1.61,
+    "deficitLidar": -1.61,
+    "lidarFlatRunM": 1,
+    "lidarFlatLevel": 2514.54
+   },
+   "downstream": {
+    "gaugeToOutletM": 2040,
+    "outlet": "free outfall (normal depth on the edge ground slope, 0.05-5 %)",
+    "wseSlope200": 0.03755,
+    "groundSlope200": 0.05369,
+    "slopeRatio": 0.7,
+    "rt1Slope": 0.06581851961732306
+   }
+  },
+  {
+   "site": "06402430",
+   "state": "SD",
+   "high": false,
+   "run": "2026-12-08_165211",
+   "errorG3": -0.336,
+   "scorerHighBias": -0.235,
+   "nHigh": 17,
+   "nHighWithChannel": 17,
+   "measuredHigh": [
+    {
+     "time": "2015-09-02T15:51:35+00:00",
+     "q": 0.19,
+     "obs": 1254.98,
+     "model": null,
+     "Wmeas": 1.8,
+     "Ameas": 0.5,
+     "Vmeas": 0.39,
+     "AmodelAtObs": 14.9,
+     "WmodelAtObs": 17.5,
+     "AmodelAtModel": 0,
+     "WmodelAtModel": 0
+    },
+    {
+     "time": "2011-03-15T18:25:00+00:00",
+     "q": 0.2,
+     "obs": 1255.066,
+     "model": 1254.73,
+     "Wmeas": 2.2,
+     "Ameas": 0.6,
+     "Vmeas": 0.32,
+     "AmodelAtObs": 16.4,
+     "WmodelAtObs": 17.5,
+     "AmodelAtModel": 10.9,
+     "WmodelAtModel": 14.5
+    },
+    {
+     "time": "2018-06-25T16:20:00+00:00",
+     "q": 0.21,
+     "obs": 1255.008,
+     "model": 1254.73,
+     "Wmeas": 3.1,
+     "Ameas": 0.6,
+     "Vmeas": 0.38,
+     "AmodelAtObs": 15.3,
+     "WmodelAtObs": 17.5,
+     "AmodelAtModel": 10.9,
+     "WmodelAtModel": 14.5
+    },
+    {
+     "time": "2010-06-28T20:22:30+00:00",
+     "q": 0.21,
+     "obs": 1255.078,
+     "model": 1254.73,
+     "Wmeas": 2.2,
+     "Ameas": 0.6,
+     "Vmeas": 0.38,
+     "AmodelAtObs": 16.6,
+     "WmodelAtObs": 18.5,
+     "AmodelAtModel": 10.9,
+     "WmodelAtModel": 14.5
+    },
+    {
+     "time": "2019-11-13T18:05:30+00:00",
+     "q": 0.22,
+     "obs": 1255.078,
+     "model": 1254.73,
+     "Wmeas": 3.2,
+     "Ameas": 0.6,
+     "Vmeas": 0.37,
+     "AmodelAtObs": 16.6,
+     "WmodelAtObs": 18.5,
+     "AmodelAtModel": 10.9,
+     "WmodelAtModel": 14.5
+    },
+    {
+     "time": "2010-07-23T14:20:00+00:00",
+     "q": 0.22,
+     "obs": 1255.112,
+     "model": 1254.73,
+     "Wmeas": 2.6,
+     "Ameas": 0.7,
+     "Vmeas": 0.29,
+     "AmodelAtObs": 17.2,
+     "WmodelAtObs": 20.5,
+     "AmodelAtModel": 10.9,
+     "WmodelAtModel": 14.5
+    },
+    {
+     "time": "2010-05-28T18:44:00+00:00",
+     "q": 0.22,
+     "obs": 1255.072,
+     "model": 1254.73,
+     "Wmeas": 3.7,
+     "Ameas": 0.5,
+     "Vmeas": 0.41,
+     "AmodelAtObs": 16.5,
+     "WmodelAtObs": 18.5,
+     "AmodelAtModel": 10.9,
+     "WmodelAtModel": 14.5
+    },
+    {
+     "time": "2019-09-05T16:33:30+00:00",
+     "q": 0.26,
+     "obs": 1255.069,
+     "model": 1254.733,
+     "Wmeas": 3.7,
+     "Ameas": 0.7,
+     "Vmeas": 0.36,
+     "AmodelAtObs": 16.4,
+     "WmodelAtObs": 18.5,
+     "AmodelAtModel": 11,
+     "WmodelAtModel": 14.5
+    },
+    {
+     "time": "2020-03-27T17:14:00+00:00",
+     "q": 0.29,
+     "obs": 1255.035,
+     "model": 1254.734,
+     "Wmeas": 3.9,
+     "Ameas": 0.7,
+     "Vmeas": 0.43,
+     "AmodelAtObs": 15.8,
+     "WmodelAtObs": 17.5,
+     "AmodelAtModel": 11,
+     "WmodelAtModel": 14.5
+    },
+    {
+     "time": "2011-06-01T14:48:30+00:00",
+     "q": 0.31,
+     "obs": 1255.112,
+     "model": 1254.734,
+     "Wmeas": 2.6,
+     "Ameas": 0.9,
+     "Vmeas": 0.34,
+     "AmodelAtObs": 17.2,
+     "WmodelAtObs": 20.5,
+     "AmodelAtModel": 11,
+     "WmodelAtModel": 14.5
+    },
+    {
+     "time": "2010-06-24T19:12:30+00:00",
+     "q": 0.33,
+     "obs": 1255.121,
+     "model": 1254.735,
+     "Wmeas": 2.2,
+     "Ameas": 0.7,
+     "Vmeas": 0.5,
+     "AmodelAtObs": 17.4,
+     "WmodelAtObs": 20.5,
+     "AmodelAtModel": 11,
+     "WmodelAtModel": 14.5
+    },
+    {
+     "time": "2010-06-22T15:45:00+00:00",
+     "q": 0.35,
+     "obs": 1255.127,
+     "model": 1254.736,
+     "Wmeas": 2.5,
+     "Ameas": 0.7,
+     "Vmeas": 0.47,
+     "AmodelAtObs": 17.5,
+     "WmodelAtObs": 21.5,
+     "AmodelAtModel": 11,
+     "WmodelAtModel": 14.5
+    },
+    {
+     "time": "2019-03-25T17:08:30+00:00",
+     "q": 0.39,
+     "obs": 1255.038,
+     "model": 1254.737,
+     "Wmeas": 3.4,
+     "Ameas": 0.8,
+     "Vmeas": 0.47,
+     "AmodelAtObs": 15.9,
+     "WmodelAtObs": 17.5,
+     "AmodelAtModel": 11,
+     "WmodelAtModel": 14.5
+    },
+    {
+     "time": "2019-06-25T21:11:30+00:00",
+     "q": 0.45,
+     "obs": 1255.06,
+     "model": 1254.739,
+     "Wmeas": 4,
+     "Ameas": 0.9,
+     "Vmeas": 0.5,
+     "AmodelAtObs": 16.3,
+     "WmodelAtObs": 17.5,
+     "AmodelAtModel": 11.1,
+     "WmodelAtModel": 14.5
+    },
+    {
+     "time": "2015-06-01T16:23:28+00:00",
+     "q": 0.46,
+     "obs": 1255.011,
+     "model": 1254.739,
+     "Wmeas": 2.8,
+     "Ameas": 0.8,
+     "Vmeas": 0.61,
+     "AmodelAtObs": 15.4,
+     "WmodelAtObs": 17.5,
+     "AmodelAtModel": 11.1,
+     "WmodelAtModel": 14.5
+    },
+    {
+     "time": "2015-07-09T16:36:26+00:00",
+     "q": 0.85,
+     "obs": 1255.118,
+     "model": 1254.806,
+     "Wmeas": 8.4,
+     "Ameas": 1.9,
+     "Vmeas": 0.44,
+     "AmodelAtObs": 17.4,
+     "WmodelAtObs": 20.5,
+     "AmodelAtModel": 12.1,
+     "WmodelAtModel": 15.5
+    },
+    {
+     "time": "2019-05-29T16:22:30+00:00",
+     "q": 1.4,
+     "obs": 1255.218,
+     "model": 1254.871,
+     "Wmeas": 4.2,
+     "Ameas": 1.6,
+     "Vmeas": 0.85,
+     "AmodelAtObs": 19.6,
+     "WmodelAtObs": 23.5,
+     "AmodelAtModel": 13.1,
+     "WmodelAtModel": 15.5
+    }
+   ],
+   "section": {
+    "lengthM": 93,
+    "qTop": 1.4,
+    "zTopModel": 1254.871,
+    "wetWidthTop": 8.5,
+    "areaTop": 2.7,
+    "meanVTop": 0.52,
+    "maxSpeedInSection": 0.82
+   },
+   "ratios": {
+    "AmodelBelowMeasuredLevel_over_Ameas": 24.57,
+    "AmodelBelowModelLevel_over_Ameas": 15.71,
+    "WmodelAtModelLevel_over_Wmeas": 4.6,
+    "VmodelAtModelLevel_over_Vmeas": 0.07
+   },
+   "datum": {
+    "alt_ft": 4109.34,
+    "alt_datum_cd": "NAVD88",
+    "alt_meth_cd": "X",
+    "alt_acy_ft": 0.19,
+    "scorerDatumM": 1252.527,
+    "note": "scorer: gage height + alt_va × 0.3048, no datum conversion (all ten are NAVD88)"
+   },
+   "bed": {
+    "lowestMeasuredStage": 1254.78,
+    "minGroundModelSection": 1253.56,
+    "minLidarSection": 1253.56,
+    "lidarNearGauge60m": 1253.84,
+    "deficitModel": -1.22,
+    "deficitLidar": -1.22,
+    "lidarFlatRunM": 1.5,
+    "lidarFlatLevel": 1256.95
+   },
+   "downstream": {
+    "gaugeToOutletM": 2075,
+    "outlet": "free outfall (normal depth on the edge ground slope, 0.05-5 %)",
+    "wseSlope200": null,
+    "groundSlope200": 0.01496,
+    "slopeRatio": null,
+    "rt1Slope": 0.01753904372875644
+   }
+  },
+  {
+   "site": "0242354750",
+   "state": "AL",
+   "high": false,
+   "run": "2026-12-08_195642",
+   "errorG3": -0.123,
+   "scorerHighBias": 0,
+   "nHigh": 4,
+   "nHighWithChannel": 4,
+   "measuredHigh": [
+    {
+     "time": "2016-02-03T22:13:57+00:00",
+     "q": 33.41,
+     "obs": 133.228,
+     "model": null,
+     "Wmeas": 18,
+     "Ameas": 27.9,
+     "Vmeas": 1.2,
+     "AmodelAtObs": 21.1,
+     "WmodelAtObs": 26,
+     "AmodelAtModel": 0,
+     "WmodelAtModel": 0
+    },
+    {
+     "time": "2011-03-09T21:16:30+00:00",
+     "q": 41.63,
+     "obs": 133.801,
+     "model": 133.664,
+     "Wmeas": 36.6,
+     "Ameas": 39.1,
+     "Vmeas": 1.07,
+     "AmodelAtObs": 42.5,
+     "WmodelAtObs": 49.5,
+     "AmodelAtModel": 35.9,
+     "WmodelAtModel": 46.5
+    },
+    {
+     "time": "2011-03-09T21:33:30+00:00",
+     "q": 42.19,
+     "obs": 133.801,
+     "model": 133.677,
+     "Wmeas": 40.2,
+     "Ameas": 39.7,
+     "Vmeas": 1.07,
+     "AmodelAtObs": 42.5,
+     "WmodelAtObs": 49.5,
+     "AmodelAtModel": 36.5,
+     "WmodelAtModel": 46.5
+    },
+    {
+     "time": "2011-03-09T23:03:00+00:00",
+     "q": 42.19,
+     "obs": 133.783,
+     "model": 133.677,
+     "Wmeas": 44.5,
+     "Ameas": 40.5,
+     "Vmeas": 1.04,
+     "AmodelAtObs": 41.6,
+     "WmodelAtObs": 48.5,
+     "AmodelAtModel": 36.5,
+     "WmodelAtModel": 46.5
+    }
+   ],
+   "section": {
+    "lengthM": 450,
+    "qTop": 42.19,
+    "zTopModel": 133.677,
+    "wetWidthTop": 49.5,
+    "areaTop": 42.5,
+    "meanVTop": 0.99,
+    "maxSpeedInSection": 1.45
+   },
+   "ratios": {
+    "AmodelBelowMeasuredLevel_over_Ameas": 1.05,
+    "AmodelBelowModelLevel_over_Ameas": 0.92,
+    "WmodelAtModelLevel_over_Wmeas": 1.16,
+    "VmodelAtModelLevel_over_Vmeas": 1.08
+   },
+   "datum": {
+    "alt_ft": 428.65,
+    "alt_datum_cd": "NAVD88",
+    "alt_meth_cd": "X",
+    "alt_acy_ft": 0.08,
+    "scorerDatumM": 130.653,
+    "note": "scorer: gage height + alt_va × 0.3048, no datum conversion (all ten are NAVD88)"
+   },
+   "bed": {
+    "lowestMeasuredStage": 131.3,
+    "minGroundModelSection": 131.33,
+    "minLidarSection": 131.33,
+    "lidarNearGauge60m": 131.24,
+    "deficitModel": 0.03,
+    "deficitLidar": 0.03,
+    "lidarFlatRunM": 14,
+    "lidarFlatLevel": 135.8
+   },
+   "downstream": {
+    "gaugeToOutletM": 2342,
+    "outlet": "free outfall (normal depth on the edge ground slope, 0.05-5 %)",
+    "wseSlope200": 0.00277,
+    "groundSlope200": 0.00631,
+    "slopeRatio": 0.44,
+    "rt1Slope": 0.0015052630416746062
+   }
+  },
+  {
+   "site": "01452000",
+   "state": "PA",
+   "high": false,
+   "run": "2026-12-08_210214",
+   "errorG3": -0.042,
+   "scorerHighBias": -0.02,
+   "nHigh": 3,
+   "nHighWithChannel": 3,
+   "measuredHigh": [
+    {
+     "time": "2021-08-23T17:36:33+00:00",
+     "q": 63.43,
+     "obs": 80.074,
+     "model": 80.062,
+     "Wmeas": 50.3,
+     "Ameas": 46.5,
+     "Vmeas": 1.37,
+     "AmodelAtObs": 29.9,
+     "WmodelAtObs": 26,
+     "AmodelAtModel": 29.6,
+     "WmodelAtModel": 26
+    },
+    {
+     "time": "2020-08-05T15:57:50+00:00",
+     "q": 64,
+     "obs": 80.199,
+     "model": 80.069,
+     "Wmeas": 46.9,
+     "Ameas": 44.7,
+     "Vmeas": 1.44,
+     "AmodelAtObs": 33.1,
+     "WmodelAtObs": 26,
+     "AmodelAtModel": 29.8,
+     "WmodelAtModel": 26
+    },
+    {
+     "time": "2014-05-01T14:24:14+00:00",
+     "q": 81.55,
+     "obs": 80.233,
+     "model": 80.248,
+     "Wmeas": 48.8,
+     "Ameas": 62.2,
+     "Vmeas": 1.31,
+     "AmodelAtObs": 34,
+     "WmodelAtObs": 26,
+     "AmodelAtModel": 34.4,
+     "WmodelAtModel": 26.5
+    }
+   ],
+   "section": {
+    "lengthM": 150,
+    "qTop": 81.55,
+    "zTopModel": 80.248,
+    "wetWidthTop": 28,
+    "areaTop": 40.3,
+    "meanVTop": 2.02,
+    "maxSpeedInSection": 2.24
+   },
+   "ratios": {
+    "AmodelBelowMeasuredLevel_over_Ameas": 0.64,
+    "AmodelBelowModelLevel_over_Ameas": 0.64,
+    "WmodelAtModelLevel_over_Wmeas": 0.54,
+    "VmodelAtModelLevel_over_Vmeas": 1.56
+   },
+   "datum": {
+    "alt_ft": 257.2,
+    "alt_datum_cd": "NAVD88",
+    "alt_meth_cd": "L",
+    "alt_acy_ft": 0.01,
+    "scorerDatumM": 78.395,
+    "note": "scorer: gage height + alt_va × 0.3048, no datum conversion (all ten are NAVD88)"
+   },
+   "bed": {
+    "lowestMeasuredStage": 78.77,
+    "minGroundModelSection": 78.65,
+    "minLidarSection": 78.65,
+    "lidarNearGauge60m": 78.59,
+    "deficitModel": -0.12,
+    "deficitLidar": -0.12,
+    "lidarFlatRunM": 2.5,
+    "lidarFlatLevel": 81.62
+   },
+   "downstream": {
+    "gaugeToOutletM": 2849,
+    "outlet": "free outfall (normal depth on the edge ground slope, 0.05-5 %)",
+    "wseSlope200": 0.00143,
+    "groundSlope200": 0.00805,
+    "slopeRatio": 0.18,
+    "rt1Slope": 0.001594228477138228
+   }
+  },
+  {
+   "site": "10265150",
+   "state": "CA",
+   "high": false,
+   "run": "2026-12-08_225219",
+   "errorG3": -0.464,
+   "scorerHighBias": -0.405,
+   "nHigh": 18,
+   "nHighWithChannel": 17,
+   "measuredHigh": [
+    {
+     "time": "2012-05-02T00:08:30+00:00",
+     "q": 1.66,
+     "obs": 2119.622,
+     "model": 2119.262,
+     "Wmeas": 4.8,
+     "Ameas": 2,
+     "Vmeas": 0.84,
+     "AmodelAtObs": 5.7,
+     "WmodelAtObs": 11,
+     "AmodelAtModel": 1.8,
+     "WmodelAtModel": 10
+    },
+    {
+     "time": "2012-04-24T22:12:30+00:00",
+     "q": 1.72,
+     "obs": 2119.658,
+     "model": 2119.268,
+     "Wmeas": 5.1,
+     "Ameas": 2.6,
+     "Vmeas": 0.65,
+     "AmodelAtObs": 6.1,
+     "WmodelAtObs": 12,
+     "AmodelAtModel": 1.9,
+     "WmodelAtModel": 10
+    },
+    {
+     "time": "2017-10-17T22:05:00+00:00",
+     "q": 1.77,
+     "obs": 2119.661,
+     "model": 2119.274,
+     "Wmeas": 5.4,
+     "Ameas": 3,
+     "Vmeas": 0.59,
+     "AmodelAtObs": 6.1,
+     "WmodelAtObs": 12,
+     "AmodelAtModel": 2,
+     "WmodelAtModel": 10
+    },
+    {
+     "time": "2023-10-19T01:31:29+00:00",
+     "q": 1.79,
+     "obs": 2119.677,
+     "model": 2119.276,
+     "Wmeas": 5.4,
+     "Ameas": 3,
+     "Vmeas": 0.59,
+     "AmodelAtObs": 6.3,
+     "WmodelAtObs": 12,
+     "AmodelAtModel": 2,
+     "WmodelAtModel": 10
+    },
+    {
+     "time": "2024-07-16T19:38:38+00:00",
+     "q": 1.82,
+     "obs": 2119.652,
+     "model": 2119.279,
+     "Wmeas": 4.8,
+     "Ameas": 2.2,
+     "Vmeas": 0.84,
+     "AmodelAtObs": 6,
+     "WmodelAtObs": 12,
+     "AmodelAtModel": 2,
+     "WmodelAtModel": 10
+    },
+    {
+     "time": "2019-05-01T17:46:00+00:00",
+     "q": 1.9,
+     "obs": 2119.689,
+     "model": 2119.286,
+     "Wmeas": 5,
+     "Ameas": 2.6,
+     "Vmeas": 0.73,
+     "AmodelAtObs": 6.4,
+     "WmodelAtObs": 12,
+     "AmodelAtModel": 2.1,
+     "WmodelAtModel": 10
+    },
+    {
+     "time": "2017-09-06T20:52:30+00:00",
+     "q": 2.17,
+     "obs": 2119.719,
+     "model": 2119.31,
+     "Wmeas": 4.9,
+     "Ameas": 2.7,
+     "Vmeas": 0.8,
+     "AmodelAtObs": 6.8,
+     "WmodelAtObs": 12,
+     "AmodelAtModel": 2.3,
+     "WmodelAtModel": 10
+    },
+    {
+     "time": "2010-07-21T22:01:00+00:00",
+     "q": 2.19,
+     "obs": 2119.738,
+     "model": 2119.312,
+     "Wmeas": 6.4,
+     "Ameas": 4.7,
+     "Vmeas": 0.47,
+     "AmodelAtObs": 7,
+     "WmodelAtObs": 12,
+     "AmodelAtModel": 2.3,
+     "WmodelAtModel": 10
+    },
+    {
+     "time": "2011-08-23T22:26:00+00:00",
+     "q": 2.25,
+     "obs": 2119.707,
+     "model": 2119.317,
+     "Wmeas": 4.8,
+     "Ameas": 2.5,
+     "Vmeas": 0.91,
+     "AmodelAtObs": 6.7,
+     "WmodelAtObs": 12,
+     "AmodelAtModel": 2.4,
+     "WmodelAtModel": 10
+    },
+    {
+     "time": "2017-05-03T22:33:30+00:00",
+     "q": 2.36,
+     "obs": 2119.726,
+     "model": 2119.326,
+     "Wmeas": 5.1,
+     "Ameas": 3,
+     "Vmeas": 0.79,
+     "AmodelAtObs": 6.9,
+     "WmodelAtObs": 12,
+     "AmodelAtModel": 2.5,
+     "WmodelAtModel": 10
+    },
+    {
+     "time": "2023-05-16T17:07:55+00:00",
+     "q": 2.86,
+     "obs": 2119.808,
+     "model": 2119.36,
+     "Wmeas": 6.1,
+     "Ameas": 4.7,
+     "Vmeas": 0.61,
+     "AmodelAtObs": 7.9,
+     "WmodelAtObs": 12,
+     "AmodelAtModel": 2.8,
+     "WmodelAtModel": 10
+    },
+    {
+     "time": "2019-07-24T23:28:14+00:00",
+     "q": 3,
+     "obs": 2119.814,
+     "model": 2119.369,
+     "Wmeas": 5.9,
+     "Ameas": 4.4,
+     "Vmeas": 0.68,
+     "AmodelAtObs": 7.9,
+     "WmodelAtObs": 12,
+     "AmodelAtModel": 2.9,
+     "WmodelAtModel": 10
+    },
+    {
+     "time": "2017-05-23T23:37:16+00:00",
+     "q": 3.48,
+     "obs": 2119.887,
+     "model": 2119.396,
+     "Wmeas": 4.9,
+     "Ameas": 3.5,
+     "Vmeas": 1,
+     "AmodelAtObs": 8.8,
+     "WmodelAtObs": 13,
+     "AmodelAtModel": 3.2,
+     "WmodelAtModel": 10
+    },
+    {
+     "time": "2011-07-07T21:57:00+00:00",
+     "q": 5.24,
+     "obs": 2120.116,
+     "model": 2119.5,
+     "Wmeas": 5,
+     "Ameas": 5.1,
+     "Vmeas": 1.02,
+     "AmodelAtObs": 11.8,
+     "WmodelAtObs": 13,
+     "AmodelAtModel": 4.3,
+     "WmodelAtModel": 11
+    },
+    {
+     "time": "2023-07-15T19:56:52+00:00",
+     "q": 5.29,
+     "obs": 2120.1,
+     "model": 2119.503,
+     "Wmeas": 5.2,
+     "Ameas": 4.5,
+     "Vmeas": 1.19,
+     "AmodelAtObs": 11.6,
+     "WmodelAtObs": 13,
+     "AmodelAtModel": 4.3,
+     "WmodelAtModel": 11
+    },
+    {
+     "time": "2017-06-13T00:55:38+00:00",
+     "q": 6.09,
+     "obs": 2120.146,
+     "model": 2119.54,
+     "Wmeas": 4.6,
+     "Ameas": 4.6,
+     "Vmeas": 1.32,
+     "AmodelAtObs": 12.2,
+     "WmodelAtObs": 14,
+     "AmodelAtModel": 4.8,
+     "WmodelAtModel": 11
+    },
+    {
+     "time": "2017-06-21T15:13:00+00:00",
+     "q": 7.99,
+     "obs": 2120.39,
+     "model": 2119.612,
+     "Wmeas": 4.6,
+     "Ameas": 6.1,
+     "Vmeas": 1.34,
+     "AmodelAtObs": 19.7,
+     "WmodelAtObs": 41,
+     "AmodelAtModel": 5.5,
+     "WmodelAtModel": 11
+    }
+   ],
+   "section": {
+    "lengthM": 165,
+    "qTop": 7.99,
+    "zTopModel": 2119.612,
+    "wetWidthTop": 12,
+    "areaTop": 6.5,
+    "meanVTop": 1.23,
+    "maxSpeedInSection": 1.59
+   },
+   "ratios": {
+    "AmodelBelowMeasuredLevel_over_Ameas": 2.46,
+    "AmodelBelowModelLevel_over_Ameas": 0.84,
+    "WmodelAtModelLevel_over_Wmeas": 2.04,
+    "VmodelAtModelLevel_over_Vmeas": 1.19
+   },
+   "datum": {
+    "alt_ft": 6952.93,
+    "alt_datum_cd": "NAVD88",
+    "alt_meth_cd": "X",
+    "alt_acy_ft": 0.16,
+    "scorerDatumM": 2119.253,
+    "note": "scorer: gage height + alt_va × 0.3048, no datum conversion (all ten are NAVD88)"
+   },
+   "bed": {
+    "lowestMeasuredStage": 2119.48,
+    "minGroundModelSection": 2119.05,
+    "minLidarSection": 2119.05,
+    "lidarNearGauge60m": 2118.88,
+    "deficitModel": -0.43,
+    "deficitLidar": -0.43,
+    "lidarFlatRunM": 3,
+    "lidarFlatLevel": 2121.3
+   },
+   "downstream": {
+    "gaugeToOutletM": 2057,
+    "outlet": "free outfall (normal depth on the edge ground slope, 0.05-5 %)",
+    "wseSlope200": 0.00575,
+    "groundSlope200": 0.00459,
+    "slopeRatio": 1.25,
+    "rt1Slope": 0.0062375183932503395
+   }
+  }
+ ]
+}

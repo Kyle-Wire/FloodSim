@@ -19,7 +19,7 @@ const projectsDir = process.env.FLOODSIM_PROJECTS || path.join(homedir(), 'Docum
 const BJ = JSON.parse(fs.readFileSync(path.join(here, 'boxes.json'), 'utf8'));
 const dates = (opt('dates') ?? BJ.dev_dates[0]).split(','), only = opt('box')?.split(',');
 const drain = opt('drain', 'network'), dx = opt('dx', '2'), tag = opt('tag', drain === 'none' ? 'S' : '');
-const extra = Object.fromEntries((opt('set') ?? '').split(',').filter(Boolean).map(kv => kv.split('=')));
+const extra = Object.fromEntries((opt('set') ?? '').split(',').filter(Boolean).map(kv => kv.split('=')).map(([k, v]) => [k, v === 'true' ? true : v === 'false' ? false : v])); // true/false as booleans: the app ticks a checkbox on any non-empty string
 const tpl = JSON.parse(fs.readFileSync(path.join(here, '..', 'validation', 'edwards-branch-clt', 'project.json'), 'utf8'));
 
 /** A quoted CSV line → fields. */

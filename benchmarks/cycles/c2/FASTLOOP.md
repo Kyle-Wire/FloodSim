@@ -164,3 +164,82 @@ NY error +1.12 → +1.12 m; gauge levels identical to 0.1 mm. 3 decks opened (51
 Fish Hatchery Rd fell 0.38 → 0.14 m and the water above Middle Road dropped up to 1.9 m, but the creek is steep (1.35 %)
 and the gauge sits ~1.2 m above that backwater. Bridges are ruled out at all five high sites (bridge-geom/FINDINGS.md P4).
 Next: the channel shape and bed in the reach at each gauge (CPU look first).
+
+## Amendment P5 (9 Dec ~17:30 UTC, Kyle: "you can use the GPU"; written before scoring): G13
+gauge-reach/FINDINGS.md: after G3 the error tracks the bed deficit at the gauge (ρ 0.84, n 10; P29 had 0.74 before G3).
+NY's +1.12 is likely the gauge's mapped position on a 1.35 % creek (the model matches the top stage 60 m downstream).
+WV holds water up to a 1.5 m drop 200 m below the gauge (cause unknown); CO/SD/CA read low with model channels far
+bigger than measured (weir/flume control missing; CA is a flume).
+- **G13** = G3 + G1 (bedFlight 0.1). G1 was only tested without G3. Order NY, NH, MN, WV, TN, then AL, PA, CA (~5 h).
+- **Pass line:** median |error| falls ≥ 0.10 m vs G3 over the sites run and no site grows > 0.30 m.
+
+## Probe P5 result (9 Dec 23:09 UTC): G13 DROP
+| Site | G3 | G13 |
+|---|---|---|
+| NY | +1.12 | +0.72 |
+| NH | +0.74 | +0.56 |
+| MN | +0.48 | +0.42 |
+| WV | +0.60 | +0.58 |
+| TN | +0.54 | +0.52 |
+| AL | −0.12 | −0.26 |
+| PA | −0.04 | −0.49 |
+| CA | −0.46 | −0.60 |
+Median |error| 0.51 → 0.54; PA grows 0.45 (> 0.30). DROP. Flight-day deepening helps where the lidar bed sits above
+measured water (NY, NH) and over-digs where lidar already reaches low water (AL, PA, CA). Next candidate (not built):
+deepen only where the lidar shows no channel below the flattened water surface, by a rule needing no gauge data.
+Cycle 2 keeps G3 only. Results fast/results/20261209_230946.
+
+## Amendment P6 (9 Dec ~23:30 UTC, before any run): G135, deepen only where the lidar hides the bed
+G13 helped where the lidar bed sits above measured water (NY, NH) and over-dug where the lidar already reaches low
+water (AL, PA, CA). A gauge-free stand-in for "lidar hides the bed": the station is hydro-flattened.
+- **G5** (`steadyTest.flatOnly: tol` m, off by default): sectionCarve carves a station only if ≥ 60 % of the central half
+  of its bankfull span lies within tol of the lowest lidar (a flat water surface). Elsewhere the flight-day carve is 0.
+  **G135** = G3 + G1 (bedFlight 0.1) + flatOnly 0.05.
+- Step 0 (CPU, before GPU): per site, the share of stem stations within 300 m of the gauge that G5 calls flattened.
+  Expect high at NY/NH, low at AL/PA/CA. If the split goes the wrong way, stop: the gate does not see what we need.
+- Probe: the same 8 sites as G13 (NY, NH, MN, WV, TN, AL, PA, CA), overnight.
+- **Pass line:** median |error| over the 8 falls ≥ 0.10 m vs G3 and no site grows > 0.30 m.
+
+## P6 step 0 result (9 Dec ~23:50 UTC): STOP, G135 not run
+Share of stem stations within 300 m of the gauge that G5 calls hydro-flattened (tol 0.05): NY 0.42, NH 0.76, MN 0.34,
+WV 0.61, TN 0.84 vs AL 0.36, PA 0.61, CA 0.94. The controls are as flat or flatter (CA flattest at every tolerance), so
+the gate cannot target the high readers; GPU not used. Flatness is not the signal: lidar bed height vs measured water is,
+and that needs a gauge-free stand-in (idea: lowest lidar per station vs a regional low-flow depth, CPU check first).
+gauge-reach/flatgate.mjs, flatgate-*.json, FINDINGS.md item 9. G5 code stays, off by default.
+
+## Lead from the compound thread (10 Dec 00:57 UTC; not yet tested here)
+FloodSim PR 57, FINDINGS F32: a vertical-faced sill (1.18 m, 12 m channel, 30 m³/s, 2 m cells, CPU) holds 1.94 m
+upstream vs 1.54 m from critical flow over the crest; 1:5 faces give 1.69 m. So ~0.25 m of excess head comes from an abrupt
+bed step. That fits WV (model water held up to a 1.5 m drop ~200 m below the gauge, gauge-reach/FINDINGS.md). Next cheap
+step: sandbox a vertical sill vs the broad-crested weir formula at 1, 2 and 4 m cells, then check WV's drop for a step.
+
+## Amendment P7 (10 Dec ~02:40 UTC; Kyle: work the compressor-sweep leads overnight; before any run): carve at the lidar-day flow
+Protocol 37 (gridzip PR 53): after G3 the bed deficit still leads (ρ +0.76) and the bed effect is curved or gated, not
+linear. G1/G13 carved the same flight-day channel (0.1 × Q2) everywhere, which over-dug where the lidar was flown at low
+water. Gauge-free physics: hydro-flattened lidar hides exactly the channel that was under water *on its collection day*, so
+the depth to restore is BED-3's depth at that day's flow, Q_L. That flow is gauge-free in the product (NWM retrospective
+or the regional flow duration on the 3DEP collection date); on DEV, USGS daily flow at the gauge stands in for it.
+- **G13F** = G3 + bedFlight = FLIGHT_K × Q_L / Q2 per site (benchmarks/cycles/c2/fast/flight.json), capped at 1.
+  FLIGHT_K is the Bayesian-optimization knob (physlib.bo_loop), first try 1.
+- **Step 0 (CPU):** per DEV site the 3DEP collection date, Q_L, Q_L/Q2, and Spearman of Q_L/Q2 with the bed deficit. Go to the
+  GPU only if the high readers (NY, NH, MN, TN) have clearly higher Q_L/Q2 than AL, PA, CA, and ρ ≥ 0.5.
+- Probe: the 8 G13 sites overnight. **Pass line:** median |error| falls ≥ 0.10 m vs G3, no site grows > 0.30 m.
+- Then the BO loop: `bo_loop suggest` on FLIGHT_K with the scored runs, and compress_at_best on the best residual.
+
+### P7 step 0 result (10 Dec 2026, ~02:30Z): NO-GO, GPU not used
+Lidar flight-day flow over Q2 (fast/flight.py, FLIGHT-P7.md) does not track the bed deficit: Spearman −0.38 over 9 sites (wrong sign). CA, a control that overshoots low, has the highest ratio (0.318); NH 0.145; WV, TN, MN, AL ~0.02; PA 0.003; NY has no daily flow record. All flights were at low flow (≤ 15 % of Q2 except CA 32 %), so flight-day water depth cannot be what separates the high sites. Under the P7 rule G13F was not run and no BO step was taken.
+Next lead: real bed geometry at the gauge (USGS channel measurements / HYDRoSWOT cross-sections near each site) as a CPU check against the lidar lowest point, before any new carve rule. Side leads: abrupt-step excess head at WV (F32 sandbox), BO on G3 channelNValue (CA/AL overshoot), weir/flume controls at CO/SD/CA.
+
+## Amendment P8 (10 Dec 2026, ~14:40Z): G36, the surveyed bed at the gauge (diagnosis probe)
+Step 0 (CPU, bedsurvey/FINDINGS.md, 9b6fa8f): GO. Surveyed bed (HYDRoSWOT max depth or 1.45 × mean depth) below the lidar's low point tracks the G3 error, ρ 0.84 (n 10; 0.83 on the 6 max-depth sites); 0.58 m median still missing after G13's carve at NY, NH, WV, MN.
+G36 = G3 + `steadyTest.bedSurvey { X, reach }`: the NHD stem lowered X = max(0, true deficit) × SURVEY_K (1) within ±200 m of the gauge, tapering to 0 at 400 m, bankfull footprint, parabolic across. Off = G3 bit-identical (sites with X 0 get G3 exactly). X: NY 2.66, MN 1.18, NH 1.09, PA 0.20.
+Sites: MN 05063398, NH 010965852, NY 04276842 + PA 01452000 control (WV skipped: G13 already carved deeper than its survey and it stays high; that is the downstream hold-up).
+**Pass rule (one line, before scoring): KEEP as a diagnosis if median |error| vs G3 over the 4 sites falls ≥ 0.10 m and no site grows > 0.30 m.** A KEEP says the bed is the missing piece at the high rivers; it is not a product switch (surveys exist only at gauges) until a no-gauge proxy reproduces X.
+BO: if KEEP, SURVEY_K is the knob (bo_loop suggest from k 1), then the compressor on the residual at the best k.
+Caveats: NY's 2.66 m includes the gauge-position offset (gauge-reach finding 4); PA rests on one survey.
+
+### P8 G36 K 1 result (11 Dec 2026, 01:36Z): KEEP as a diagnosis (results fast/results/20261211_013615 on THE-COW)
+Median |error| vs G3 over MN, NH, NY, PA: 0.607 → 0.413 m (gain 0.194, needs ≥ 0.10); worst growth PA +0.122 m (limit 0.30).
+Signed G3 → G36 K1: MN +0.48 → +0.32, NH +0.74 → +0.56 (= G13), NY +1.12 → −0.51 (overshoot), PA −0.04 → −0.16. Level drop per m of carve: MN 0.13, NH 0.16, NY 0.61, PA 0.61.
+Reading: the surveyed bed is part of the high bias but not all of it. With the surveyed bed in place MN and NH still read 0.3-0.6 m high (control further downstream than ±200 m, untested). NY passes on an overshoot; its 2.66 m includes the gauge-position offset. Not a product switch (surveys only at gauges).
+delta_screen (n 4): nothing significant (family p 0.36). K 0.4 forecast on record before running (RC linear scaling): MN +0.41, NH +0.67, NY +0.47, PA −0.09, median ≈ 0.44; compressor thread forecast best near K 0.4 at ~0.52.
