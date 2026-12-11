@@ -457,3 +457,26 @@ every depth checked (three dip grates together, pipe not full: 13 / 37 / 75 / 19
 water, against 53 / 149 / 301 / 781 nominal; August's peak intake was 154 L/s). W2's summary shows clog 0.5 and the
 halved grate. Forecast and reading rule unchanged. Separate note: a silent clamp on an input is worth a visible
 warning in the app (not changed here).
+
+### A9 (11 Dec 2026, ~11:30 AM ET): reorder after an outside review. Separate input, structure and calibration error
+
+An outside review (Kyle, 11 Dec) said the misses mix three kinds of error and that tuning one hides another. Checked
+against the code: the synthetic network is an unknown (NYC publishes basins and outfalls, not pipes); `coarsen` sets a
+2 m cell to the mean of its open 1 m cells, so gutters, kerbs and crowns are averaged away (F22 already found street
+detail survives only at 1 m); the rain area-shape fallback in `shapeHour` applies only to radar pixels with bad frames,
+but a ~1 km pixel against a point sensor still smooths bursts. So, before any calibration knob:
+- **A8 (Wallabout clogging) is HELD**; W0 to W2 are not run until the steps below are read.
+- **Step 1, rain QA (CPU):** peak 5/10/15/30-minute rain from the model's cells at each sensor against NOAA 1-minute
+  airport gauges (LGA, JFK, Central Park) for both storms, plus each run's count of pixel-hours on the fallback shape.
+  Reading: if the model's peak 15-minute rain at the sensors is under 0.7 of the nearest 1-minute gauge's in most
+  rows, rain input is a named error and is fixed before anything else.
+- **Step 2, drains A/B/C (GPU, storm 2026-08-20, all 10 sensors):** A = drains off, B = synthetic (probe 4, done),
+  C = city basin positions on the synthetic pipes. Reading: the spread A to B bounds what any drain model can do at a
+  sensor; C against B is what basin position alone does. Sensors where A, B and C differ by under 1 in are
+  terrain-and-rain controlled and are not used to judge drain changes.
+- **Step 3, resolution (GPU):** B at 1 m solver (the app's existing option) at Linden, Utica, E 108th, August. Reading:
+  a change of 2 in or more at the sensor means 2 m is a structural error at that site and street hydraulics come
+  before drains there.
+- **Scoring for every run from now on:** hit rate, false alarm rate, critical success index, depth bias, timing of
+  first wet (model vs sensor), plus A4 and low-point depths; zeros flagged as confirmed or not (A5.4).
+Forecasts for steps 2 and 3 come from the compressor thread before the runs.
