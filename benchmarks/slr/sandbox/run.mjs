@@ -38,8 +38,13 @@ function network(z, kind) {
   const node = (name, [i, j], o) => ({ name, p: [i + 0.5, j + 0.5], ground: z[k(i, j)], inletFine: [], grateOpen: [], grateCrest: [], ...o });
   const gated = kind === 'gated';
   const nodes = [node('J0', SAG, { invert: -0.30, depth: z[k(...SAG)] + 0.30, outfall: false }),
-    node('O1', OUT, { invert: -1.00, depth: 0.6, outfall: true, offsite: true, outfallType: 'FREE', gated, ...(gated ? { tideGate: true } : {}) })];
-  const pipes = [{ name: 'C0', from: 0, to: 1, L: (SAG[0] - OUT[0]) * DX, D: 0.6, inOffset: 0, outOffset: 0 }];
+    node('O1', OUT, { invert: -1.00, depth: +(process.env.SLR_OUTDEPTH ?? 0.6), // diagnostic SLR_OUTDEPTH: outfall node depth (SWMM may cap the stage at it)
+    outfall: true, offsite: true, outfallType: 'FREE', gated, ...(gated ? { tideGate: true } : {}) })];
+  const L = (SAG[0] - OUT[0]) * DX, stub = +(process.env.SLR_STUB ?? 0); // diagnostic (not a case): SLR_STUB=<m> splits the last pipe into a long part + a stub at the outfall (compound thread's SWMM books lead, FloodSim PR 73)
+  if (!stub) return { nodes, pipes: [{ name: 'C0', from: 0, to: 1, L, D: 0.6, inOffset: 0, outOffset: 0 }], inlets: [{ node: 0, cell: k(...SAG), grates: 6 }], opts: { ...DESIGN_DEFAULTS, capture: null } };
+  const invAt = (x) => -0.30 + (-1.00 + 0.30) * x / L; // same slope as the single pipe
+  nodes.push(node('J1', [OUT[0] + 1, OUT[1]], { invert: invAt(L - stub), depth: z[k(OUT[0] + 1, OUT[1])] - invAt(L - stub), outfall: false }));
+  const pipes = [{ name: 'C0', from: 0, to: 2, L: L - stub, D: 0.6, inOffset: 0, outOffset: 0 }, { name: 'C1', from: 2, to: 1, L: stub, D: 0.6, inOffset: 0, outOffset: 0 }];
   return { nodes, pipes, inlets: [{ node: 0, cell: k(...SAG), grates: 6 }], opts: { ...DESIGN_DEFAULTS, capture: null } };
 }
 
@@ -62,7 +67,10 @@ export async function runCase(kind, hours = 3, every = 300) {
   let cp = null, swmm = null, hub = null;
   if (kind !== 'off') {
     const net = network(S.z, kind); swmm = await loadSWMM();
-    swmm.open(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: true }));
+    let inp = toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: true });
+    if (process.env.SLR_FIXED) inp = inp.replace(/^(O1\s+\S+\s+)FREE(\s+)(\s{0,6})/m, (m, a, b) => `${a}FIXED      ${TIDE.toFixed(2)}`.padEnd(m.length)); // diagnostic SLR_FIXED: the outfall written as FIXED at the tide in the .inp
+    if (process.env.SLR_FIXED) console.log(inp.split('\n').filter(l => /^O1 /.test(l)).join('\n'));
+    swmm.open(inp);
     cp = new Coupler(sim, net, swmm, S.z, { interval: 2, twoWay: true, returns: [], tailwater: 'stage' }); cp.stage = TIDE;
     hub = new LinkHub(sim, [cp], 2);
   }
