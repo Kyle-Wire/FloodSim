@@ -327,3 +327,12 @@ Rules, by class, written first:
 - **Wet-sensor shortfall (Bell, Ocean, Wallabout: model too shallow) is its own lead**, not judged here: rain total
   against the gauge, inflow cut by the box edge, pipes draining too freely; Wallabout's sensor datum and rain first.
 Void a run if its rain differs from the RS run's or basins are missing from the summary. NYC basin data: tests only.
+
+### A5.1 (11 Dec 2026, ~7:55 AM ET): a second score for sensors listed off the street
+
+Written after probe 4's first run (133rd St: A4 score 1.6 in against the sensor's 13.0 in; the listed position is on
+ground that never wets, the street 5 to 10 m east holds up to 13.2 in) and before any other 20 Aug run was scored.
+The A4 score stays the official one and no rule changes. A second number is reported beside it for every sensor and
+both storms: the **street score** = median model peak depth over the street (road) cells within 10 m of the sensor's
+listed position. Where the two differ by 2 in or more the row is flagged "position-sensitive" and is not used to
+argue for or against a physics lead. 133rd St's street score counts as seen-before-rule.
