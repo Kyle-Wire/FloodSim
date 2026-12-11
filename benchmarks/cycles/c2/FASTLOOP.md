@@ -263,3 +263,10 @@ bo_loop (MN, NH, PA only) suggests K 0.9, not run. The depth response is near-li
 ### P9 result (11 Dec 2026, ~19:00Z): G36S KEEP as a diagnosis (g36s-result/RESULT.md, db7860e)
 Signed G3 → G36 K1 → G36S: MN +0.48 → +0.32 → −0.21; NH +0.74 → +0.56 → +0.08; PA −0.04 → −0.16 → −0.20. Median |error| vs G36 K1 0.32 → 0.20 (gain 0.12 ≥ 0.10); worst growth PA +0.03 (vs G3 +0.16). All steady, no dried gauge cells, MN sill 292.83 → 292.22.
 Reading: the high bias at MN and NH is mostly a bed too high along hundreds of metres, not only at the gauge. Margin 0.02 m on 3 tuned rivers; MN now overshoots; carve length, stem line and footprint changed together. Not a product switch: needs a no-survey bed depth estimate (the open problem).
+
+## Amendment P10 (11 Dec 2026, CPU only): a bed depth without a survey
+
+- Step 0 (bedproxy/, THE-COW 2e35173; compressor gridzip-lab PR 61): no gauge-free term predicts the surveyed bed deficit (hydraulic-geometry depth LOO 1.05 vs 1.00 for the mean). Compressor forecast for a constant 0.9 m carve (on file, NOT run): median |err| 0.51 -> 0.37, but AL, PA, CA (and CO, SD) each worse by ~0.56 m, so it fails any worst-site clause.
+- Step 0b (bedproxy/FLAGCHECK.md): steep lidar water surface (> ~0.56 %) as a "do not carve" flag: 21/23, LOO 20/23, null p 0.059. Weak; does not fix PA and AL (flat, already low under G3).
+- Step 1 (bedproxy/estcheck.*, THE-COW a5e2b22): the estimated bed (stage - 1.45 x mean depth, low-flow rows) reads +0.38 m high against measured max depth at 15 gauges (IQR +0.13..+0.50). Cause = row choice (low-flow wading riffles), not the ratio. Corrected deficits in estcheck.json `deficitCorrected`. With them the G3-error vs deficit Spearman over the 10 DEV rivers falls 0.84 -> 0.72; AL and CA sit against the trend.
+- Decision: no GPU run. The bed is a measured-only input (G36/G36S stay diagnoses); for unsurveyed report sites, carry a stated bed range instead of a carve.
