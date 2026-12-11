@@ -96,3 +96,55 @@ The water the model shows at 6160 is a separate 1,920 m² pool at 2.30 m that wa
 The S4 edge (3.851 m) is 0.17 m below the low point, so staying dry of surge is what the model should do with that edge. Both
 marks were observed at 4.42 m, above it. An edge of 4.133 m (question 2) would stand 0.11 m above the low point, but the
 low point is only 1 to 2 m wide above 3.85 m and the run uses 2 m cells, so whether enough water would cross is not known.
+
+## 4. The report's text, a rule for cut-short peaks, and new lifts (11 Dec 2026 UTC)
+
+This replaces question 2's "not checked" line and its by-hand lifts (the values agree within 0.001 m).
+Report PDF: `pubs.usgs.gov/of/2013/1043/pdf/ofr2013-1043.pdf` (2,521,585 bytes; sha256 in SOURCES.txt beside the download).
+
+**The PDF does not say that SSS-NJ-MID-001WL stopped early.** Its only text entry is the Table 3 row (PDF page 18,
+printed page 14): 11.71 ft at 23:02:30 GMT on 29 October, no remark. No deployment, removal or stop times are given.
+
+- General note (printed page 3): "7 water-level sensors were lost or the structure they were attached to was damaged".
+  Five more recorded no storm tide, and two rapid-deployment gauges were destroyed. The text does not list which ones, and
+  says nothing about sensors that were overtopped or stopped before the peak.
+- Survey accuracy (printed page 5): in Union, Middlesex and Monmouth Counties the survey elevations came out 0.2 to 0.4 ft
+  (0.06 to 0.12 m) below the published ones. That covers Keyport. It is too small to explain this sensor's 0.46 m gap and
+  would not change its early peak time. It may also affect the surveyed high-water marks there.
+
+**The rule** (`flag-sensors.py`): a sensor is "peak suspect" when its peak is more than 60 minutes before every timed
+sensor within 15 km and more than 0.3 m below their median. It reads no high-water marks. Its limits were chosen after this
+sensor had already raised doubt, so flagging it is a consistent treatment, not independent proof.
+
+Of 250 rows, 3 are flagged, 186 pass and 61 cannot be tested (37 have a date only, 24 have no timed neighbour).
+
+| Flagged | Peak (m) | Timed neighbours | Earlier by (min) | Below median (m) | Reading |
+|---|---|---|---|---|---|
+| SSS-NJ-MID-001WL (Raritan Bay, NJ) | 3.569 | 5 | 96 | 0.46 | Likely cut short |
+| 01409125 (Ocean County, NJ) | 1.588 | 2 | 156 | 0.51 | Probably real: the crest-stage gauge 4.8 km away reads 1.527 m |
+| 01100693 (Essex County, MA) | 2.310 | 1 | 285 | 1.41 | Unclear: its one neighbour is a river gauge 9.5 km away |
+
+The last two are used by no DEV site.
+
+**Lifts** (`data/sensor-lift-v2.json`; `sensor-lift.json` unchanged, and its numbers were reproduced first):
+
+| DEV site | Old lift (m) | New lift (m) | New edge peak (m) |
+|---|---|---|---|
+| NJ-1343--1850 | -0.390 | -0.390 | 3.048 |
+| **NJ-1348--1857** (Keyport creek) | +0.491 | **+0.670** | **4.108** |
+| **NJ-1348--1856** (Keyport bay) | +0.413 | **+0.695** | **4.133** |
+| NY-1355--1851 | -0.061 | -0.061 | 3.377 |
+| NY-1356--1850 | -0.061 | -0.061 | 3.377 |
+| NY-1363--1839 | +0.019 | +0.019 | 3.100 |
+| CT-1367--1841 | +0.049 | +0.049 | 3.130 |
+| CT-1371--1835 (Westport) | +0.282 | +0.282 | 3.118 |
+| CT-1374--1823 | +0.018 | +0.018 | 2.854 |
+| CT-1375--1821 | -0.163 | -0.163 | 2.673 |
+| CT-1378--1800 | +0.001 | +0.001 | 1.877 |
+| CT-1378--1799 | -0.033 | -0.033 | 1.843 |
+
+The other 31 DEV sites have no USGS sensor within 5 km, so neither file gives them a lift.
+
+Both new Keyport lifts rest on gauges the rule cannot test, because the report gives them a date only: 01407030 (a
+crest-stage gauge) for both, and 01406710 (a real-time gauge) for the creek. Their two peaks agree within 0.05 m.
+The sensor's own 30-second record would settle whether it stopped; the report says those records were on its online mapper.
