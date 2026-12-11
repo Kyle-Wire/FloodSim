@@ -82,3 +82,21 @@ The tidal thread's `shoreOutfalls` switch puts drain outfalls on open tidal wate
 start-up shock: empty pipes take the full tide head at t = 0. They ramp the edge stage (`stageRamp`), which does nothing
 under `tailwater: 'local'`. K12 is K3 with the manhole head read at every exchange, so both outfall rules are checked
 for an overshoot. If 'local' fails it needs its own start-up treatment before the two switches run together.
+
+## K13 (11 Dec 2026, answer written before the run)
+
+From a real run (street ponding thread, project PLUVCB Linden S2, main c7a9722): with `localTail` a box-edge outfall
+drawn on dry ground handled 11,230 m³ against 374 m³ without the switch and drew 1,750 m³ back up its pipe. Suspected
+cause: the outfall's cell stands above its pipe invert. While the cell is dry the pipe falls free at its invert, so its
+water is lifted onto higher ground for nothing; once that water ponds, the outfall feels it and takes it back: a loop.
+
+K13 is K2 (rain only, low water, no tide edge, channel free to drain east) with the pipe buried: manhole invert
+−1.30 m, outfall invert −1.60 m, under a channel bed at −0.88 m. Expected, from the terrain and volumes only:
+
+- the sag is dry at the end (the manhole can still stand above the bed, so the drain works);
+- at least 90 % of the rain (223 m³) leaves through the outfall (the pipe below the bed keeps about 14 m³);
+- **no loop:** water taken back up the pipe from the outfall cell is under 2 % of the rain, and the gross volume
+  through the outfall is under 1.1 × the rain;
+- surface books and SWMM continuity as in every case.
+
+Under 'stage' there is no level to feel (no tide), so the loop checks pass trivially; the case is aimed at 'local'.

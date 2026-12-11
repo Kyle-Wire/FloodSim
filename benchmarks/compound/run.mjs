@@ -36,10 +36,10 @@ export function scene(sill) {
 }
 
 /** One manhole at the sag, one pipe, one outfall in the channel. */
-function network(z, gated) {
+function network(z, gated, deep = 0) { // deep (m): the pipe buried that far below the usual inverts (K13)
   const node = (name, [i, j], o) => ({ name, p: [i + 0.5, j + 0.5], ground: z[k(i, j)], inletFine: [], grateOpen: [], grateCrest: [], ...o });
-  const nodes = [node('J0', SAG, { invert: -0.30, depth: z[k(...SAG)] + 0.30, outfall: false }),
-    node('O1', OUT, { invert: -0.60, depth: 0.6, outfall: true, toStream: true, outfallType: 'FREE', gated })];
+  const nodes = [node('J0', SAG, { invert: -0.30 - deep, depth: z[k(...SAG)] + 0.30 + deep, outfall: false }),
+    node('O1', OUT, { invert: -0.60 - deep, depth: 0.6, outfall: true, toStream: true, outfallType: 'FREE', gated })];
   const pipes = [{ name: 'C0', from: 0, to: 1, L: 44, D: 0.6, inOffset: 0, outOffset: 0 }];
   return { nodes, pipes, inlets: [{ node: 0, cell: k(...SAG), grates: 6 }], opts: { ...DESIGN_DEFAULTS, capture: null } };
 }
@@ -70,13 +70,14 @@ export const CASES = {
   K9: { scene: 'B', rain: true, tide: () => 0.5, river: QRIVER, gated: true, hours: 3 },
   K10: { scene: 'B', rain: true, tide: () => 0.5, river: QRIVER, gated: false, hours: 3 },
   K11: { scene: 'B', rain: false, tide: null, river: QRIVER, gated: false, hours: 3 },
+  K13: { scene: 'A', rain: true, tide: null, gated: false, hours: 3, deep: 1.0 }, // K2 with the pipe buried under the channel bed (answer in CASES.md before the run)
   K12: { scene: 'A', rain: false, tide: () => 1.5, gated: false, hours: 3, ramp: 900 }, // K3 with the start-up head watched; stageRamp on (A3)
 };
 
 /** One case under one outfall rule → the measurements (no scoring). */
 export async function runCase(id, tailwater, { every = 300, log = () => {} } = {}) {
   const K = CASES[id], S = scene(K.scene === 'B'), tEnd = K.hours * 3600, t0 = Date.now();
-  const net = network(S.z, K.gated), simRef = { F: 1, nx: NX, ny: NY, mask: new Uint8Array(NX * NY).fill(1), z: S.z };
+  const net = network(S.z, K.gated, K.deep ?? 0), simRef = { F: 1, nx: NX, ny: NY, mask: new Uint8Array(NX * NY).fill(1), z: S.z };
   const returns = outfallCells(net.nodes, NX, simRef, new Set(net.inlets.map(g => g.cell)));
   const entry = K.river ? Array.from({ length: CH }, (_, j) => k(0, j)) : [];
   const stageCells = K.tide ? Array.from({ length: CH }, (_, j) => k(NX - 1, j)) : undefined;
@@ -134,6 +135,7 @@ export function score(r, peers = {}) {
     case 'K2': add('sag dry', dry(end), f(end.sagLevel), 'dry'); add('≥ 95 % of the rain left through the outfall', r.outVol >= 0.95 * r.rainV, `${(100 * r.outVol / r.rainV).toFixed(1)} %`, '≥ 95 %'); break;
     case 'K3': add('sag level = tide (1.50 ± 0.03 m)', end.sagLevel != null && Math.abs(end.sagLevel - 1.5) <= 0.03, f(end.sagLevel), '1.500'); break;
     case 'K12': add('sag level = tide (1.50 ± 0.03 m)', end.sagLevel != null && Math.abs(end.sagLevel - 1.5) <= 0.03, f(end.sagLevel), '1.500'); add('manhole head never above tide + 0.05 m', r.peakHead <= 1.55, `${r.peakHead.toFixed(3)} at ${Math.round(r.peakHeadT)} s`, '≤ 1.550'); add('sag never above 1.53 m', peak <= 1.53, peak.toFixed(3), '≤ 1.530'); break;
+    case 'K13': add('sag dry', dry(end), f(end.sagLevel), 'dry'); add('≥ 90 % of the rain left through the outfall', r.outVol >= 0.90 * r.rainV, `${(100 * r.outVol / r.rainV).toFixed(1)} %`, '≥ 90 %'); add('no loop: gross outfall volume < 1.1 × rain', r.outVol < 1.1 * r.rainV, `${r.outVol.toFixed(0)} m³`, `< ${(1.1 * r.rainV).toFixed(0)} m³`); add('no loop: taken back up the pipe < 2 % of the rain', (r.totals.outfallDrawn ?? 0) < 0.02 * r.rainV, `${(r.totals.outfallDrawn ?? 0).toFixed(1)} m³`, `< ${(0.02 * r.rainV).toFixed(1)} m³`); break;
     case 'K4': add('sag dry (gate holds)', dry(end), f(end.sagLevel), 'dry'); break;
     case 'K5': add('sag level = bowl level for the rain', inBand(end.sagLevel), f(end.sagLevel), bandTxt); add('< 2 % of the rain through the outfall', r.outVol < 0.02 * r.rainV, `${(100 * r.outVol / r.rainV).toFixed(1)} %`, '< 2 %'); break;
     case 'K6': add('sag level = tide (1.50 ± 0.03 m)', end.sagLevel != null && Math.abs(end.sagLevel - 1.5) <= 0.03, f(end.sagLevel), '1.500'); add('peak ≥ 1.47 m', peak >= 1.47, peak.toFixed(3), '≥ 1.470'); break;
