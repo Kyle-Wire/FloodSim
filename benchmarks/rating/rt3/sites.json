@@ -1,5 +1,5 @@
 {
- "made": "2026-12-05T13:48:29.028Z",
+ "made": "2026-12-11T22:51:07.729Z",
  "rule": "rt3/REGISTRATION.md item 3",
  "sites": [
   {
@@ -6172,6 +6172,444 @@
    "joinM": null,
    "role": "reserve",
    "rt3Order": 59,
+   "from": "RT-3 draw (cap 3)"
+  },
+  {
+   "id": "06803000",
+   "name": "Salt Creek at Roca, Nebr.",
+   "comid": 17405877,
+   "lineKm": [
+    -1.23,
+    9.99
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Hickman Branch",
+     "what": "stream",
+     "s": -1194
+    },
+    {
+     "kind": "joins",
+     "name": "Salt Creek",
+     "what": "river",
+     "s": -1194
+    },
+    {
+     "kind": "bridge",
+     "name": "Homestead Trail",
+     "what": "cycleway",
+     "s": -1009
+    },
+    {
+     "kind": "bridge",
+     "name": "Roca Road",
+     "what": "tertiary",
+     "s": -18
+    },
+    {
+     "kind": "bridge",
+     "name": "Jamaica North Trail",
+     "what": "cycleway",
+     "s": 4631
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 5134
+    },
+    {
+     "kind": "bridge",
+     "name": "Nebraska Highway 2",
+     "what": "motorway",
+     "s": 6182
+    },
+    {
+     "kind": "bridge",
+     "name": "Nebraska Highway 2",
+     "what": "motorway",
+     "s": 6205
+    },
+    {
+     "kind": "bridge",
+     "name": "Jamaica North Trail",
+     "what": "cycleway",
+     "s": 6546
+    },
+    {
+     "kind": "bridge",
+     "name": "Saltillo Road",
+     "what": "secondary",
+     "s": 7623
+    },
+    {
+     "kind": "bridge",
+     "name": "Wilderness Park Trail",
+     "what": "path",
+     "s": 9638
+    }
+   ],
+   "state": "Nebraska",
+   "drawRank": 135,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve",
+   "rt3Order": 60,
+   "from": "RT-3 draw (cap 3)"
+  },
+  {
+   "id": "02172035",
+   "name": "TURKEY CREEK ABOVE HUGER, SC",
+   "comid": 9643251,
+   "lineKm": [
+    -1.02,
+    4.43
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Turkey Creek",
+     "what": "stream",
+     "s": -1019
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -1019
+    },
+    {
+     "kind": "bridge",
+     "name": "Hwy 41",
+     "what": "secondary",
+     "s": -38
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 122
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 774
+    },
+    {
+     "kind": "joins",
+     "name": "Fox Gully Branch",
+     "what": "stream",
+     "s": 1241
+    },
+    {
+     "kind": "bridge",
+     "name": "Yellow Jacket Road",
+     "what": "unclassified",
+     "s": 1651
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1708
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1930
+    },
+    {
+     "kind": "joins",
+     "name": "Nicholson Creek",
+     "what": "stream",
+     "s": 2123
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 2259
+    },
+    {
+     "kind": "joins",
+     "name": "Negro Field Branch",
+     "what": "stream",
+     "s": 2405
+    },
+    {
+     "kind": "bridge",
+     "name": "State Highway 402",
+     "what": "secondary",
+     "s": 2948
+    },
+    {
+     "kind": "bridge",
+     "name": "Charity Church Subdivision",
+     "what": "rail",
+     "s": 3200
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 3460
+    }
+   ],
+   "state": "South Carolina",
+   "drawRank": 136,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve",
+   "rt3Order": 61,
+   "from": "RT-3 draw (cap 3)"
+  },
+  {
+   "id": "01487000",
+   "name": "NANTICOKE RIVER NEAR BRIDGEVILLE, DE",
+   "comid": 8392898,
+   "lineKm": [
+    -1.99,
+    6.23
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "ditch",
+     "s": -1946
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "river",
+     "s": -1946
+    }
+   ],
+   "state": "Delaware",
+   "drawRank": 137,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null,
+   "role": "reserve",
+   "rt3Order": 62,
+   "from": "RT-3 draw (cap 3)"
+  },
+  {
+   "id": "07263555",
+   "name": "Fourche Creek at Univ. Avenue at Little Rock, AR",
+   "comid": 22846795,
+   "lineKm": [
+    -1.9,
+    5.04
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Brodie Creek",
+     "what": "stream",
+     "s": -1895
+    },
+    {
+     "kind": "culvert",
+     "name": "Fourche Creek",
+     "what": "",
+     "s": -1895
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "ditch",
+     "s": -827
+    },
+    {
+     "kind": "bridge",
+     "name": "South University Avenue",
+     "what": "secondary",
+     "s": 97
+    },
+    {
+     "kind": "bridge",
+     "name": "South University Avenue",
+     "what": "secondary",
+     "s": 106
+    },
+    {
+     "kind": "culvert",
+     "name": "Fourche Creek",
+     "what": "",
+     "s": 140
+    },
+    {
+     "kind": "joins",
+     "name": "Fourche Creek",
+     "what": "river",
+     "s": 140
+    },
+    {
+     "kind": "joins",
+     "name": "Rock Creek",
+     "what": "stream",
+     "s": 587
+    },
+    {
+     "kind": "bridge",
+     "name": "Mabelvale Pike",
+     "what": "secondary",
+     "s": 1771
+    }
+   ],
+   "state": "Arkansas",
+   "drawRank": 138,
+   "ok": false,
+   "why": "culvert at 140 m (Fourche Creek)",
+   "up": null,
+   "joinM": null,
+   "role": "excluded",
+   "rt3Order": null,
+   "from": "RT-3 draw (cap 3)"
+  },
+  {
+   "id": "14170000",
+   "name": "LONG TOM RIVER AT MONROE, OR",
+   "comid": 23763075,
+   "lineKm": [
+    -2.37,
+    10.4
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "Shafer Creek",
+     "what": "stream",
+     "s": -76
+    },
+    {
+     "kind": "bridge",
+     "name": "State Highway 99",
+     "what": "trunk",
+     "s": 70
+    },
+    {
+     "kind": "bridge",
+     "name": "",
+     "what": "path",
+     "s": 74
+    },
+    {
+     "kind": "weir",
+     "name": "",
+     "what": "",
+     "s": 304
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "ditch",
+     "s": 544
+    },
+    {
+     "kind": "bridge",
+     "name": "Stow Pit Road",
+     "what": "tertiary",
+     "s": 3656
+    },
+    {
+     "kind": "bridge",
+     "name": "Old River Road",
+     "what": "tertiary",
+     "s": 9288
+    }
+   ],
+   "state": "Oregon",
+   "drawRank": 139,
+   "ok": false,
+   "why": "weir at 304 m",
+   "up": null,
+   "joinM": null,
+   "role": "excluded",
+   "rt3Order": null,
+   "from": "RT-3 draw (cap 3)"
+  },
+  {
+   "id": "07207000",
+   "name": "CIMARRON RIVER NEAR CIMARRON, NM",
+   "comid": 20059116,
+   "lineKm": [
+    -2.31,
+    7.55
+   ],
+   "found": [
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -1252
+    },
+    {
+     "kind": "bridge",
+     "name": "Vaca to Turkey Creek Turnaround Trail",
+     "what": "path",
+     "s": -536
+    },
+    {
+     "kind": "joins",
+     "name": "Turkey Creek",
+     "what": "stream",
+     "s": -360
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": -78
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "ditch",
+     "s": 551
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "stream",
+     "s": 1109
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "ditch",
+     "s": 4248
+    },
+    {
+     "kind": "joins",
+     "name": "Nash Gulch",
+     "what": "stream",
+     "s": 4515
+    },
+    {
+     "kind": "bridge",
+     "name": "South Collinson Avenue",
+     "what": "secondary",
+     "s": 6482
+    }
+   ],
+   "state": "New Mexico",
+   "drawRank": 140,
+   "ok": false,
+   "why": "a waterway joins 78 m above the gauge",
+   "up": null,
+   "joinM": null,
+   "role": "excluded",
+   "rt3Order": null,
    "from": "RT-3 draw (cap 3)"
   }
  ]
