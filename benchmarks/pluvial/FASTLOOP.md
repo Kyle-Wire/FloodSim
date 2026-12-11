@@ -416,3 +416,21 @@ a sensor "0" is **confirmed** only if that sensor logged at least one flood even
 90 days after the storm. Rows with an unconfirmed 0 stay in the official tables but every summary is also given
 over confirmed rows only. Wet readings are always kept. No earlier verdict is changed by this; it is a disclosed
 sensitivity. This is written after the device listed which sites lack events, so it is labelled as such.
+
+### A8 (11 Dec 2026, ~10:30 AM ET, before any run): Wallabout inlet capacity
+
+R2 showed Wallabout's water reaches the sensor's dip and the model's three dip grates take it easily in August (881 m3,
+none full, 154 L/s peak; no surcharge) while the sensor read 9.6 in. Lead: the street's real inlets take far less than
+the model's nominal grates (clogging, debris, a full combined sewer). Existing knob, no source edit: the calibration
+clogging fraction `clog` (share of every grate's opening blocked; app calClog), which applies to all grates in the box.
+
+Runs (Wallabout, RS setup, saved rain, guard on), three GPU runs about 13 min each:
+- **W0: October 2025 with RS** (so the between-storm comparison uses one setup; October so far is the base setup).
+- **W1: August, clog 0.5** (half capacity). Compressor forecast (gridzip-lab 2edec3f): A4 1.4 -> about 1.8 in (1.4 to
+  3.5), 15 % chance of a 1 in gain. A weak test by its own reading: half capacity still exceeds the August peak supply.
+- **W2: August, clog 0.75** (a quarter). Compressor forecast: about 4 in fall in the miss (range 1 to 8).
+Reading, fixed now: if W2 brings the A4 depth within 3 in of the sensor (9.6) and W1 does not, "effective inlet capacity
+is about a quarter of nominal at this site" is a lead, to be tested next on October (W0's storm) at the same clog with
+no refit, and then at one site where the model is already too deep (where clogging must make it worse) before any
+wider use. If W2 moves the depth less than 2 in, inlet capacity is not the lever here. One site: no keep or drop.
+Combined-sewer tailwater (full sewer at the dip's outlet) is the other half of this lead; not run until W1/W2 are read.
