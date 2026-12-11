@@ -385,3 +385,29 @@ export function sectionGaugeCells(g, h, stem, gauge, { halfAlong = 5, wet = 0.1,
   const lv = q.map(k => z[k] + h[k]).sort((a, b) => a - b);
   return { cells: q, level: lv[lv.length >> 1], spread: lv.at(-1) - lv[0], at: [px, py] };
 }
+
+/**
+ * Edge gaps (surge fast loop, STORM2-PLAN.md fix 3): edge cells whose ground is below the run's highest water level
+ * but which do not hold it, so they stay free outfalls and drain the surge out of the box (Westport, Sandy: a 56 m
+ * gap at 1.8 to 2.7 m beside the held channel, 2 m/s outward). A report only: whether such a run of cells is the sea
+ * (hold it: coastSpill) or low land behind higher ground (leave it) is decided per box from the map.
+ * `held`: the cells tidalEdgeCells returned. → [{ cells, lengthM, lowest, side }] longest first (dxM: the cell size)
+ */
+export function edgeGaps(c, mask, held, top, dxM = 1) {
+  const { nx, ny, z } = c, on = new Set(held), ring = [];
+  for (let i = 0; i < nx; i++) ring.push(i);
+  for (let j = 1; j < ny; j++) ring.push(j * nx + nx - 1);
+  for (let i = nx - 2; i >= 0 && ny > 1; i--) ring.push((ny - 1) * nx + i);
+  for (let j = ny - 2; j >= 1 && nx > 1; j--) ring.push(j * nx);
+  const side = (k) => { const i = k % nx, j = (k / nx) | 0; return j === 0 ? 'north' : j === ny - 1 ? 'south' : i === 0 ? 'west' : 'east'; };
+  const gap = (m) => mask[ring[m]] && z[ring[m]] < top && !on.has(ring[m]), n = ring.length, out = [];
+  let start = 0; while (start < n && gap(start)) start++; // begin at a cell that is not a gap, so a run crossing the ring's start stays whole
+  if (start === n) return n ? [{ cells: n, lengthM: n * dxM, lowest: Math.min(...ring.map(k => z[k])), side: 'all' }] : [];
+  for (let q = 0; q < n;) {
+    const m = (start + q) % n; if (!gap(m)) { q++; continue; }
+    let len = 0, lowest = Infinity; const sides = new Set();
+    while (q < n && gap((start + q) % n)) { const k = ring[(start + q) % n]; lowest = Math.min(lowest, z[k]); sides.add(side(k)); len++; q++; }
+    out.push({ cells: len, lengthM: len * dxM, lowest, side: [...sides].join('+') });
+  }
+  return out.sort((a, b) => b.cells - a.cells);
+}

@@ -56,7 +56,7 @@ import { markBands, mapBands } from '../src/uncertainty.js';
 import { gaugeScore, hydrographScore, matchEvent } from '../src/validate.js';
 import { findGauges, gaugeFlows, annualPeaks, lp3, designHydrograph, recordedHydrograph, replayInflow, riverEntries, entryCells, entryEdge, InflowLinks, CFS, basinAreaKm2, areaRatioScale } from '../src/inflow.js';
 import { STANDARDS, HazardTracker, WET, VCUT } from '../src/hazard.js';
-import { siteWaterLevel, findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, steadyGaugeCells, sectionGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, overlandSeeds, levelGauge } from '../src/waterlevels.js';
+import { siteWaterLevel, findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, steadyGaugeCells, sectionGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, overlandSeeds, edgeGaps, levelGauge } from '../src/waterlevels.js';
 import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection, edgeBC, MAP_SIDE } from '../src/outlet.js';
 import * as FEMA from '../src/fema.js';
 import * as WIN from '../src/window.js';
@@ -954,7 +954,7 @@ function tideRec(r) {
   const t0 = st.t0 ?? 0, a = t0 - 36e5, b = t0 + (tStop() + 3600) * 1000, pts = [];
   w.t.forEach((t, i) => { if (t >= a && t <= b) pts.push([(t - t0) / 1000, +w.v[i].toFixed(3)]); });
   return { station: w.station, name: w.name, datum: w.datum, kind: w.design ? 'design' : 'observed', design: w.design ?? null, slr: w.slr ?? null, ...(w.guard ? { guard: w.guard } : {}), ...(w.blend ? { blend: w.blend } : {}), ...(w.lift ? { lift: w.lift } : {}), mhhw: cmpd.info?.datums.mhhw ?? null,
-    peak: pts.length ? Math.max(...pts.map(p => p[1])) : null, pts, edgeCells: r.stageCells ?? 0, rainPeakS: peakTime(st),
+    peak: pts.length ? Math.max(...pts.map(p => p[1])) : null, pts, edgeCells: r.stageCells ?? 0, ...(r.stageGaps ? { gaps: r.stageGaps } : {}), rainPeakS: peakTime(st),
     ...(cmpd.gauge?.insteadOf ? { insteadOf: cmpd.gauge.insteadOf } : {}), ...(cmpd.info?.slr?.source ? { slrSource: cmpd.info.slr.source } : {}) };
 }
 /** For the report (app/report-compound.js). */
@@ -1611,7 +1611,10 @@ function stageEdgeCells(c, F, mask, st) {
   const t0 = st.t0 ?? 0, t1 = t0 + st.durationMin * 60e3 + Number($('tail').value) * 60e3; // a design tide runs from 0
   const top = Math.max(...st.wl.v.filter((_, i) => st.wl.t[i] >= t0 - 36e5 && st.wl.t[i] <= t1 + 36e5), stageAt(st, 0)) + (emu?.tide ?? 0);
   const spill = parseFloat($('coastSpill').value); // blank = off: mapped water only, as before
-  return tidalEdgeCells(c, mask, overlandSeeds(c, water, top, spill), top);
+  const cells = tidalEdgeCells(c, mask, overlandSeeds(c, water, top, spill), top);
+  // edge gaps (report only, surge fast loop): ground below the run's highest level that does not hold it and drains freely
+  if (cells?.length) { const gaps = edgeGaps(c, mask, cells, top, F * fine.dx).filter(g => g.lengthM >= 10); cells.gaps = { n: gaps.length, lengthM: gaps.reduce((a, g) => a + g.lengthM, 0), longest: gaps.slice(0, 3).map(g => ({ lengthM: g.lengthM, lowest: +g.lowest.toFixed(2), side: g.side })) }; }
+  return cells;
 }
 
 /** Water-level chart (single series, m NAVD88) on the hyetograph's time axis. */
@@ -2017,6 +2020,8 @@ function ensureSolver() {
       `${o.series.v[0].toFixed(2)} m NAVD88 at the start, ${o.series.v[pk].toFixed(2)} m at its crest (gauge ${o.series.down[pk].toFixed(2)} m + ${(o.series.v[pk] - o.series.down[pk]).toFixed(2)} m at ${Math.round(o.series.q[pk]).toLocaleString()} m³/s)`, 'ok', 'USGS NWIS');
   } else if (stageCells && run.outletReady) log('River outlet: not used with a tide on the edges (the solver holds one external level)', 'warn');
   run.stageCells = stageCells?.length ?? 0;
+  run.stageGaps = stageCells?.gaps ?? null;
+  if (run.stageGaps?.n) log(`Water level on the edge: ${run.stageGaps.n} ${run.stageGaps.n > 1 ? 'runs' : 'run'} of edge ground below the highest level (${Math.round(run.stageGaps.lengthM)} m in all, the longest ${Math.round(run.stageGaps.longest[0].lengthM)} m on the ${run.stageGaps.longest[0].side} edge down to ${run.stageGaps.longest[0].lowest} m) do not hold it and drain freely. If that ground is open to the sea, set the overland spill level.`, 'warn');
   // stage cells whose inward neighbour is modelled: in a polygon area the cells between the polygon and the box are sinks
   // (solver o.sink), so a tide held on the box edge behind that band never reaches the model (benchmarks/compound INTERFACE.md)
   run.stageOpen = (stageCells ?? []).filter(K => { const i = Math.max(1, Math.min(c.nx - 2, K % c.nx)), j = Math.max(1, Math.min(c.ny - 2, (K / c.nx) | 0)); return !c.inside || c.inside[j * c.nx + i]; }).length;

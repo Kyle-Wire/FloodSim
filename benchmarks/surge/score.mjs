@@ -13,6 +13,22 @@ const BASE = new Map(JSON.parse(fs.readFileSync(path.join(here, 'data', 'baselin
 const med = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
 export const stats = (e) => ({ n: e.length, medianAbs: med(e.map(Math.abs)), bias: med(e), within1ft: e.length ? e.filter(x => Math.abs(x) <= 0.3048).length / e.length : null });
 
+/**
+ * The mark classes and the dry-mark convention, frozen 11 Dec 2026 before the second storm (STORM2-PLAN.md fix 4):
+ *   'deck'           surveyed more than 1 m below the lidar ground (under a deck or bridge, or a bad position): not scored
+ *   'cannot be wet'  surveyed at or below the lidar ground: the grid cannot hold water at that level; listed, not scored
+ *   'wet-able'       surveyed above the lidar ground (or no ground known): scored
+ * A wet-able mark the model leaves dry is scored at the lidar ground (error = ground − surveyed, a lower bound on the
+ * miss, flagged bound), never at water standing beside it. → { cls, error, bound }
+ */
+export function classify({ observed, ground, model, wet }) {
+  const g = Number.isFinite(ground) ? ground : null;
+  if (g != null && observed < g - 1) return { cls: 'deck', error: null, bound: false };
+  if (g != null && observed <= g) return { cls: 'cannot be wet', error: null, bound: false };
+  if (wet) return { cls: 'wet-able', error: model - observed, bound: false };
+  return { cls: 'wet-able', error: g != null ? g - observed : null, bound: g != null };
+}
+
 /** name → lidar ground (m) from a run's calibration.csv (name,lon,lat,kind,observed_m,model_m,error_m,ground_m,…). */
 function groundOf(file) {
   if (!fs.existsSync(file)) return new Map();
@@ -33,7 +49,8 @@ export function scoreProject(p) {
     // this used the model value as the ground, wrong at dry marks with water beside them). A dry mark is kept apart with how far the
     // observed level sits above that ground (negative: the mark cannot be wet at its observed level).
     const wet = q.call === 'right', dry = q.call === 'missed';
-    rows.push({ id, observed: q.observed, model: q.model, error: q.error, call: q.call, wet, ground: ground.get(q.name) ?? null, ...(dry && ground.get(q.name) != null ? { aboveGround: q.observed - ground.get(q.name) } : {}),
+    const k = q.error == null ? { cls: 'not scored', error: null, bound: false } : classify({ observed: q.observed, ground: ground.get(q.name), model: q.model, wet });
+    rows.push({ id, observed: q.observed, model: q.model, error: q.error, call: q.call, wet, cls: k.cls, examError: k.error, ...(k.bound ? { bound: true } : {}), ground: ground.get(q.name) ?? null, ...(dry && ground.get(q.name) != null ? { aboveGround: q.observed - ground.get(q.name) } : {}),
       baseApp: b.err_app, baseGuard: b.err, type: b.type, water: b.water });
   }
   const sc = rows.filter(r => r.error != null), tide = sm.tide ?? sm.forcing?.tide ?? null;
@@ -48,6 +65,8 @@ export function scoreProject(p) {
     // faults that make a run no test of the model (each printed): no tide on the edge, a mark outside the grid
     faults: [!tide ? 'no water level in the run' : (tide.edges === false || tide.edgeCells === 0) ? 'the tide was not on the edges' : null].filter(Boolean),
     // model: wet marks only (the level comparison); modelAll keeps every scored mark as before, water beside the mark, or its ground, at dry ones
+    // exam: the frozen convention (classify above): wet-able marks only, a dry one at the lidar ground
+    exam: { ...stats(rows.filter(r => r.examError != null).map(r => r.examError)), bounds: rows.filter(r => r.bound).length, cannotBeWet: rows.filter(r => r.cls === 'cannot be wet').map(r => r.id), deck: rows.filter(r => r.cls === 'deck').map(r => r.id) },
     model: stats(sc.filter(r => r.wet).map(r => r.error)), modelAll: stats(sc.map(r => r.error)), wet: sc.length ? sc.filter(r => r.wet).length / sc.length : null,
     dry: sc.filter(r => !r.wet).map(r => ({ id: r.id, observed: r.observed, ground: r.ground ?? null, aboveGround: r.aboveGround ?? null })),
     // baselines: err_app = peak of the nearest gauge whatever its record (what the app uses); err = nearest complete gauge

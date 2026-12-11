@@ -51,8 +51,16 @@ Joseph), few NOAA gauges. CORA covers 2018.
    BUILT 11 Dec: reproduced in a made-up channel and fixed behind `stageHead` (FASTLOOP Amendment P6); CPU tests
    pass, GPU test and one Westport run still owed.
 3. Edge gaps: a low gap in a box edge drained freely instead of holding the tide. Check every box for this at build.
+   BUILT 11 Dec: every run with a held level now reports unheld edge ground below its highest level (`edgeGaps`,
+   `src/waterlevels.js`; a warning in the log and `tide.gaps` in summary.json). A report, not a fix: whether a gap is
+   open sea (hold it with the existing `coastSpill` input) or low land behind higher ground is decided per box from
+   the map, from locations only, before any level is read.
 4. Scorer: wet, dry and "cannot be wet" (surveyed at or below lidar ground) are three classes; marks under decks are
    out. Settled now; frozen before the exam.
+   FROZEN 11 Dec (`score.mjs classify`, tests): deck = surveyed more than 1 m below lidar ground, out; cannot be
+   wet = at or below lidar ground, listed and not scored; wet-able = above it, scored. A wet-able mark the model
+   leaves dry is scored at the lidar ground (ground minus surveyed, a lower bound, flagged). Every pass line in this
+   plan uses that convention (`exam` in the score file).
 5. Sensor rule: peaks from sensors flagged "peak suspect" are skipped (rule in `fetch-sensors.py`); frozen as is.
 6. Box size: 3 km2 or less.
 Then pin: one FloodSim commit, one builder, one scorer. No change after the first Michael elevation is read.
