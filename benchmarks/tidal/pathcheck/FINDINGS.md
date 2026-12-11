@@ -264,7 +264,7 @@ lowest ground within 5 m it would be 0.16 to 0.42 m off. No point sits in a buil
 | Beach 84 St | 1.573 | 1.506 | dry | dry | no water | level miss: no path |
 
 So the 5 m read hid TO's misses: it credited TO with 4.8 and 5.9 in at 102nd St and 1st St from water standing lower than the
-sensor's own ground (16 to 17 % of the cells within 5 m wet), and it charges TI 3 to 17 in extra at levels that are right.
+sensor's own ground (16 to 17 % of the cells within 5 m wet), and it charges TI 3.3 to 7.1 in extra at the three sensors whose level is right.
 
 **Russell St 1, 1 Mar 2025: an outage is unlikely.** It recorded floods starting 27 Feb and 6 Mar (dates only). Inwood peaked
 0.078 m over its ground but 0.006 m over its onset: a coin-flip tide, so a true dry reading is plausible. TI's 3.2 in is the tide
