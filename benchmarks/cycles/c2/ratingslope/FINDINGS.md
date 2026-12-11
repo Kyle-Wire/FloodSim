@@ -25,10 +25,10 @@ step range (all 10 sites had at least 4 there with a 1.2x spread). The USGS rati
 
 ("Flat" = the error changes by less than 0.10 m across the step range.)
 
-1. **The model's rating slope is right at 5 sites** (SD, WV, PA, NH within 15 %, and NY within 0.11 m per doubling). At those
+1. **The model's rating slope is right at 4 sites** (SD, WV, PA, NH, within 15 %). At those
    sites the error is a near-constant offset (NH +0.74 at all three steps, PA -0.03): a level or bed offset, not a
    conveyance-shape fault.
-2. **Too steep at CO and MN (about 2x).** MN reads more high as flow rises (+0.44 to +0.56).
+2. **Too steep at CO and MN (about 2x) and NY (1.5x).** MN and NY read more high as flow rises (MN +0.44 to +0.56, NY +1.07 to +1.22).
 3. **Too flat at AL, TN and CA.** The model rises 0.4-0.7 times what the gauge does per doubling.
    - **AL**: the error changes sign inside the step range (+0.23 at 33 m3/s, -0.13 at 42 m3/s). The step span is only 1.26x,
      and the measured slope rests on 4 measurements from 2 visits (2016 at 33 m3/s, 2011 at 42 m3/s), so a rating
