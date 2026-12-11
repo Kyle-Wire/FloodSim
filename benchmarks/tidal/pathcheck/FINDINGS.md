@@ -203,3 +203,28 @@ is 0.08 m over J91's 1.21 m rim for 1.5 h; the Battery never reaches it.
 `fetchWaterLevel` series on the edges. A USGS gauge needs a saved project input with the site number and a branch there that
 calls the existing `levelGauge` + `levelSeries` (src/waterlevels.js, already reads 62620 in NAVD88) and returns { t, v, name,
 station, datum }; compound design tides and the nowcast would stay on CO-OPS. Not built.
+
+### Variant TI: the Inwood tide on the edges (`ticompare.py`, `ticompare.json`, `ticompare.png`): NOT KEPT
+
+FASTLOOP A4, 11 Dec 2026. Code 83c64b6, 4 runs, drains as in TO. All 4 summaries name the edge station USGS 01311850 (peak
+1.561 m on 15 Nov 2024, 1.292 m on 1 Mar 2025; the Battery: 1.463 and 1.112). Same 12 site-tides, 7 wet. "Over" = wet
+misses over 6 in.
+
+| | 5 m read (the rule): wet median miss / over / bias / wet-dry right | at the point: the same |
+|---|---|---|
+| TO (Battery) | 5.87 in / 3 / -3.33 / 10 of 12 | 8.55 in / 4 / -5.29 / 8 of 12 |
+| **TI (Inwood)** | **6.26 in / 4 / +1.16 / 9 of 12** | 3.74 in / 2 / -2.02 / 9 of 12 |
+| B1, Battery | 2.44 in / 1 / +2.48 / 10 of 12 | 2.37 in / 1 / -1.53 / 11 of 12 |
+| B1, Inwood | 7.37 in / 5 / +7.74 / 7 of 12 | 2.78 in / 1 / +1.95 / 10 of 12 |
+
+- The rule needs the 5 m wet median to fall by 1 in; it rose by 0.39. Not kept, and the rule is not changed after the fact.
+  (A4 quotes TO as 11 of 12 wet/dry; the committed TO rows give 10 of 12, 11 is TSH3's. The verdict is the same.)
+- Dry control, 1 Mar: 4 of the 5 dry sensors stayed dry. Russell St 1 got wet: 3.2 in at the point, 6.5 in within 5 m.
+- Beach 84 St stayed dry on both dates (observed 21.7 and 5.9 in): a higher tide alone does not reach it.
+- SWMM continuity 0 to -0.022 % (gaps 0 to 28 m3). Wall 813 to 1,248 s a run.
+- The model still does not beat the better B1 at either read.
+
+Post hoc, for the next read rule, not for this verdict: the two reads disagree about the same runs. On 15 Nov observed depth
+plus ground at the point gives a water level of 1.465 to 1.573 m at 5 of 6 sensors (Inwood 1.561); with the lowest ground
+within 5 m it gives 1.301 to 1.506 m at all 6, below Inwood by 0.06 to 0.26 m. So the 5 m read looks biased toward too much
+water (its ground is 0.06 to 0.42 m lower), and the Battery's low tide was partly cancelling that. Six sensors, one tide.
