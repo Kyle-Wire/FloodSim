@@ -1,0 +1,825 @@
+{
+ "experiment": "EXP-2026-105",
+ "made": "2026-12-11T22:04:44Z",
+ "window_stem_m": [
+  -50,
+  200
+ ],
+ "sites": [
+  {
+   "site": "010965852",
+   "state": "New Hampshire",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 876 nodes, 24 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "osm",
+     "kind": "bridge",
+     "tag_or_word": "highway=secondary;bridge=yes;layer=1",
+     "stem_m": -8,
+     "off_stem_m": 0.0,
+     "id": "way/69340879",
+     "name": "Mammoth Road"
+    },
+    {
+     "source": "nbi",
+     "kind": "bridge",
+     "tag_or_word": "NBI 020500670016000 type 43B=07 over BEAVER BROOK carrying NH128, max span 9.1 m",
+     "stem_m": -4,
+     "off_stem_m": 7.9
+    }
+   ],
+   "gauge_off_stem_m": 50.0,
+   "stem_covers_m": [
+    -906,
+    917
+   ],
+   "usgs_name": "BEAVER BROOK AT NORTH PELHAM, NH",
+   "secs": 1
+  },
+  {
+   "site": "01115276",
+   "state": "Rhode Island",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 4224 nodes, 15 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "osm",
+     "kind": "road crossing, no bridge tag",
+     "tag_or_word": "highway=primary",
+     "stem_m": 9,
+     "off_stem_m": 0.0,
+     "id": "way/19367103",
+     "name": "Plainfield Pike"
+    }
+   ],
+   "gauge_off_stem_m": 12.6,
+   "stem_covers_m": [
+    -1202,
+    768
+   ],
+   "usgs_name": "WESTCONNAUG STREAM AT PLAINFIELD PIKE, RI",
+   "secs": 1
+  },
+  {
+   "site": "01452000",
+   "state": "Pennsylvania",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 1402 nodes, 81 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "osm",
+     "kind": "bridge",
+     "tag_or_word": "highway=footway;bridge=yes;layer=3",
+     "stem_m": 52,
+     "off_stem_m": 0.0,
+     "id": "way/1483315671",
+     "name": null
+    },
+    {
+     "source": "osm",
+     "kind": "bridge",
+     "tag_or_word": "highway=primary;bridge=yes;layer=3",
+     "stem_m": 58,
+     "off_stem_m": 0.0,
+     "id": "way/826064449",
+     "name": "MacArthur Road"
+    },
+    {
+     "source": "nbi",
+     "kind": "bridge",
+     "tag_or_word": "NBI 000000000023112 type 43B=04 over JORDAN CREEK carrying PA 145(LR 555), max span 14 m",
+     "stem_m": 61,
+     "off_stem_m": 2.1
+    },
+    {
+     "source": "osm",
+     "kind": "bridge",
+     "tag_or_word": "highway=primary;bridge=yes;layer=3",
+     "stem_m": 69,
+     "off_stem_m": 0.0,
+     "id": "way/30996012",
+     "name": "MacArthur Road"
+    },
+    {
+     "source": "osm",
+     "kind": "bridge",
+     "tag_or_word": "highway=footway;bridge=yes;layer=3",
+     "stem_m": 74,
+     "off_stem_m": 0.0,
+     "id": "way/907364664",
+     "name": null
+    }
+   ],
+   "gauge_off_stem_m": 16.7,
+   "stem_covers_m": [
+    -1100,
+    960
+   ],
+   "usgs_name": "Jordan Creek at Allentown, PA",
+   "secs": 1
+  },
+  {
+   "site": "01672500",
+   "state": "Virginia",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 877 nodes, 14 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "osm",
+     "kind": "bridge",
+     "tag_or_word": "highway=primary;bridge=yes;layer=1",
+     "stem_m": -19,
+     "off_stem_m": 0.0,
+     "id": "way/160416439",
+     "name": "West Patrick Henry Road"
+    }
+   ],
+   "gauge_off_stem_m": 25.9,
+   "stem_covers_m": [
+    -777,
+    564
+   ],
+   "usgs_name": "SOUTH ANNA RIVER NEAR ASHLAND, VA",
+   "secs": 1
+  },
+  {
+   "site": "0242354750",
+   "state": "Alabama",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 1215 nodes, 40 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "osm",
+     "kind": "bridge",
+     "tag_or_word": "highway=tertiary;bridge=yes;layer=1",
+     "stem_m": 8,
+     "off_stem_m": 0.0,
+     "id": "way/39219044",
+     "name": "Crosscreek Trail"
+    },
+    {
+     "source": "nbi",
+     "kind": "bridge",
+     "tag_or_word": "NBI 017681 type 43B=02 over BISHOP CREEK carrying CROSSCREEK TRAIL, max span 24.4 m",
+     "stem_m": 8,
+     "off_stem_m": 0.4
+    },
+    {
+     "source": "osm",
+     "kind": "bridge",
+     "tag_or_word": "highway=footway;bridge=yes;layer=1",
+     "stem_m": 14,
+     "off_stem_m": 0.0,
+     "id": "way/874055916",
+     "name": null
+    }
+   ],
+   "gauge_off_stem_m": 9.9,
+   "stem_covers_m": [
+    -1015,
+    1296
+   ],
+   "usgs_name": "CAHABA VALLEY CREEK AT CROSS CR RD AT PELHAM, AL.",
+   "secs": 1
+  },
+  {
+   "site": "03202750",
+   "state": "West Virginia",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 2403 nodes, 12 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [],
+   "gauge_off_stem_m": 30.3,
+   "stem_covers_m": [
+    -184,
+    896
+   ],
+   "usgs_name": "CLEAR FORK AT CLEAR FORK, WV",
+   "secs": 1
+  },
+  {
+   "site": "03307000",
+   "state": "Kentucky",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 393 nodes, 5 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "nbi",
+     "kind": "bridge",
+     "tag_or_word": "NBI 001B00047N type 43B=02 over RUSSELL CREEK carrying KY-768, max span 30.5 m",
+     "stem_m": -19,
+     "off_stem_m": 3.8
+    },
+    {
+     "source": "osm",
+     "kind": "bridge",
+     "tag_or_word": "highway=tertiary;bridge=yes;layer=1",
+     "stem_m": -15,
+     "off_stem_m": 0.0,
+     "id": "way/1156211390",
+     "name": "Milltown Road"
+    }
+   ],
+   "gauge_off_stem_m": 21.6,
+   "stem_covers_m": [
+    -38,
+    794
+   ],
+   "usgs_name": "RUSSELL CREEK NEAR COLUMBIA, KY",
+   "secs": 1
+  },
+  {
+   "site": "03431060",
+   "state": "Tennessee",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 1073 nodes, 43 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "nbi",
+     "kind": "bridge",
+     "tag_or_word": "NBI 190A8080001 type 43B=05 over MILL CREEK carrying FAU 4946, max span 13.7 m",
+     "stem_m": -8,
+     "off_stem_m": 24.0
+    },
+    {
+     "source": "osm",
+     "kind": "bridge",
+     "tag_or_word": "highway=tertiary;bridge=yes",
+     "stem_m": 0,
+     "off_stem_m": 0.0,
+     "id": "way/681048855",
+     "name": "East Thompson Lane"
+    }
+   ],
+   "gauge_off_stem_m": 23.2,
+   "stem_covers_m": [
+    -835,
+    581
+   ],
+   "usgs_name": "MILL CREEK AT THOMPSON LANE, NEAR WOODBINE, TN",
+   "secs": 1
+  },
+  {
+   "site": "03565500",
+   "state": "Tennessee",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 1220 nodes, 10 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "osm",
+     "kind": "bridge",
+     "tag_or_word": "highway=residential;bridge=yes;layer=1",
+     "stem_m": -25,
+     "off_stem_m": 0.0,
+     "id": "way/1153078323",
+     "name": "County Road 730"
+    }
+   ],
+   "gauge_off_stem_m": 8.5,
+   "stem_covers_m": [
+    -1247,
+    821
+   ],
+   "usgs_name": "OOSTANAULA CREEK NEAR SANFORD, TN",
+   "secs": 1
+  },
+  {
+   "site": "04276842",
+   "state": "New York",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: Geofabrik extract new-york-latest.osm.pbf (150 nodes, 30 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "osm",
+     "kind": "bridge",
+     "tag_or_word": "highway=residential;bridge=yes;layer=1",
+     "stem_m": 77,
+     "off_stem_m": 0.0,
+     "id": "way/1415222434",
+     "name": "Fish Hatchery Road"
+    }
+   ],
+   "gauge_off_stem_m": 14.4,
+   "stem_covers_m": [
+    -118,
+    796
+   ],
+   "usgs_name": "PUTNAM CREEK EAST OF CROWN POINT CENTER NY",
+   "secs": 348
+  },
+  {
+   "site": "05063398",
+   "state": "Minnesota",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 177 nodes, 4 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "nbi",
+     "kind": "bridge",
+     "tag_or_word": "NBI 14527 type 43B=04 over S BR WILD RICE RIVER carrying CSAH 27, max span 12.2 m",
+     "stem_m": -23,
+     "off_stem_m": 7.3
+    },
+    {
+     "source": "osm",
+     "kind": "bridge",
+     "tag_or_word": "highway=tertiary;bridge=yes;layer=1",
+     "stem_m": -20,
+     "off_stem_m": 0.0,
+     "id": "way/1259166107",
+     "name": "200th Street North"
+    }
+   ],
+   "gauge_off_stem_m": 1.1,
+   "stem_covers_m": [
+    -826,
+    984
+   ],
+   "usgs_name": "S. BR. WILD RICE RIVER AT CO. RD. 27 NR FELTON, MN",
+   "secs": 1
+  },
+  {
+   "site": "05382325",
+   "state": "Wisconsin",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 907 nodes, 20 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "osm",
+     "kind": "bridge",
+     "tag_or_word": "highway=residential;bridge=yes;layer=1",
+     "stem_m": 100,
+     "off_stem_m": 0.0,
+     "id": "way/491836447",
+     "name": "South Court Street"
+    },
+    {
+     "source": "nbi",
+     "kind": "bridge",
+     "tag_or_word": "NBI B41020200000000 type 43B=01 over LA CROSSE RIVER carrying LRD COURT ST, max span 14.6 m",
+     "stem_m": 111,
+     "off_stem_m": 1.4
+    }
+   ],
+   "gauge_off_stem_m": 16.6,
+   "stem_covers_m": [
+    -573,
+    1077
+   ],
+   "usgs_name": "LA CROSSE RIVER AT SPARTA, WI",
+   "secs": 1
+  },
+  {
+   "site": "05454000",
+   "state": "Iowa",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 416 nodes, 5 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "osm",
+     "kind": "bridge",
+     "tag_or_word": "highway=primary;bridge=yes;layer=1",
+     "stem_m": 33,
+     "off_stem_m": 0.0,
+     "id": "way/225993209",
+     "name": "Highway 1 Northeast"
+    },
+    {
+     "source": "nbi",
+     "kind": "bridge",
+     "tag_or_word": "NBI 000000000031790 type 43B=01 over RAPID CREEK carrying IA 1, max span 14.9 m",
+     "stem_m": 35,
+     "off_stem_m": 18.3
+    }
+   ],
+   "gauge_off_stem_m": 8.4,
+   "stem_covers_m": [
+    -680,
+    1488
+   ],
+   "usgs_name": "Rapid Creek near Iowa City, IA",
+   "secs": 1
+  },
+  {
+   "site": "06342260",
+   "state": "North Dakota",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 802 nodes, 3 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [],
+   "gauge_off_stem_m": 5.3,
+   "stem_covers_m": [
+    -517,
+    1170
+   ],
+   "usgs_name": "SQUARE BUTTE CREEK BELOW CENTER, ND",
+   "secs": 1
+  },
+  {
+   "site": "06402430",
+   "state": "South Dakota",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 488 nodes, 2 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [],
+   "gauge_off_stem_m": 22.2,
+   "stem_covers_m": [
+    -1005,
+    995
+   ],
+   "usgs_name": "BEAVER CREEK NEAR PRINGLE, SD",
+   "secs": 1
+  },
+  {
+   "site": "06836500",
+   "state": "Nebraska",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 585 nodes, 9 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "nbi",
+     "kind": "bridge",
+     "tag_or_word": "NBI C007303005 type 43B=01 over DRIFTWOOD CREEK carrying COLL 7276, max span 12.2 m",
+     "stem_m": -21,
+     "off_stem_m": 4.8
+    },
+    {
+     "source": "osm",
+     "kind": "bridge",
+     "tag_or_word": "highway=tertiary;bridge=yes;layer=1",
+     "stem_m": -20,
+     "off_stem_m": 0.0,
+     "id": "way/486385350",
+     "name": "Road 712"
+    }
+   ],
+   "gauge_off_stem_m": 16.3,
+   "stem_covers_m": [
+    -1454,
+    1040
+   ],
+   "usgs_name": "Driftwood Creek near McCook, Nebr.",
+   "secs": 1
+  },
+  {
+   "site": "06923250",
+   "state": "Missouri",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 934 nodes, 6 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "osm",
+     "kind": "road crossing, no bridge tag",
+     "tag_or_word": "highway=tertiary",
+     "stem_m": 2,
+     "off_stem_m": 0.0,
+     "id": "way/18441018",
+     "name": null
+    },
+    {
+     "source": "nbi",
+     "kind": "bridge",
+     "tag_or_word": "NBI 33653 type 43B=05 over NIANGUA RVR carrying RT K S, max span 32 m",
+     "stem_m": 4,
+     "off_stem_m": 9.2
+    }
+   ],
+   "gauge_off_stem_m": 14.3,
+   "stem_covers_m": [
+    -800,
+    829
+   ],
+   "usgs_name": "Niangua River at Windyville, MO",
+   "secs": 1
+  },
+  {
+   "site": "07326000",
+   "state": "Oklahoma",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 50 nodes, 1 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "osm",
+     "kind": "road crossing, no bridge tag",
+     "tag_or_word": "highway=unclassified",
+     "stem_m": 18,
+     "off_stem_m": 0.0,
+     "id": "way/14701641",
+     "name": "County Street 2550"
+    },
+    {
+     "source": "nbi",
+     "kind": "bridge",
+     "tag_or_word": "NBI 150820000000000 type 43B=02 over COBB CREEK carrying 0870C, max span 18.3 m",
+     "stem_m": 19,
+     "off_stem_m": 4.7
+    }
+   ],
+   "gauge_off_stem_m": 24.8,
+   "stem_covers_m": [
+    -1403,
+    693
+   ],
+   "usgs_name": "Cobb Creek near Fort Cobb, OK",
+   "secs": 1
+  },
+  {
+   "site": "09143000",
+   "state": "Colorado",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 1212 nodes, 9 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "osm",
+     "kind": "bridge",
+     "tag_or_word": "highway=track;bridge=yes;layer=1",
+     "stem_m": -28,
+     "off_stem_m": 0.0,
+     "id": "way/1418236645",
+     "name": null
+    }
+   ],
+   "gauge_off_stem_m": 25.6,
+   "stem_covers_m": [
+    -1070,
+    784
+   ],
+   "usgs_name": "SURFACE CREEK NEAR CEDAREDGE, CO",
+   "secs": 1
+  },
+  {
+   "site": "09258050",
+   "state": "Wyoming",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 1086 nodes, 2 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "osm",
+     "kind": "ford",
+     "tag_or_word": "ford=yes",
+     "stem_m": 62,
+     "off_stem_m": 0.1,
+     "id": "node/12160036367",
+     "name": null
+    },
+    {
+     "source": "osm",
+     "kind": "road crossing, no bridge tag",
+     "tag_or_word": "highway=track",
+     "stem_m": 62,
+     "off_stem_m": 0.0,
+     "id": "way/15692471",
+     "name": null
+    }
+   ],
+   "gauge_off_stem_m": 8.5,
+   "stem_covers_m": [
+    -1707,
+    1740
+   ],
+   "usgs_name": "Muddy Creek above Olson Draw, near Dad, WY",
+   "secs": 1
+  },
+  {
+   "site": "10140700",
+   "state": "Utah",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 851 nodes, 56 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "osm",
+     "kind": "bridge",
+     "tag_or_word": "highway=cycleway;bridge=yes;layer=1",
+     "stem_m": 1,
+     "off_stem_m": 0.0,
+     "id": "way/28258688",
+     "name": "Ogden River Parkway"
+    }
+   ],
+   "gauge_off_stem_m": 16.3,
+   "stem_covers_m": [
+    -769,
+    343
+   ],
+   "usgs_name": "OGDEN RIVER NR GIBSON AVENUE AT OGDEN, UT",
+   "secs": 1
+  },
+  {
+   "site": "10265150",
+   "state": "California",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 261 nodes, 5 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [
+    {
+     "source": "usgs",
+     "kind": "name word",
+     "tag_or_word": "flume (monitoring_location_name: HOT C A FLUME NR MAMMOTH LAKES CA)",
+     "stem_m": 0
+    }
+   ],
+   "gauge_off_stem_m": 22.7,
+   "stem_covers_m": [
+    -856,
+    1111
+   ],
+   "usgs_name": "HOT C A FLUME NR MAMMOTH LAKES CA",
+   "secs": 1
+  },
+  {
+   "site": "13047600",
+   "state": "Idaho",
+   "window_stem_m": [
+    -50,
+    200
+   ],
+   "sources": {
+    "osm": "ok: OSM API map call (api.openstreetmap.org/api/0.6/map, live data; 1922 nodes, 9 ways in the box)",
+    "usgs": "ok: Water Data API monitoring-locations",
+    "nid": "ok",
+    "nbi": "ok"
+   },
+   "items": [],
+   "gauge_off_stem_m": 17.4,
+   "stem_covers_m": [
+    -769,
+    871
+   ],
+   "usgs_name": "FALL RIVER NR ASHTON ID",
+   "secs": 1
+  }
+ ]
+}
