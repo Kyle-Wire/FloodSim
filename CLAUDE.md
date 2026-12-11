@@ -39,6 +39,23 @@ npm run build:swmm                 # rebuild vendor/swmm (EPA SWMM 5.2.4) with E
 - `docs/ACCEPTANCE.md` maps FloodSim against FEMA 44 CFR 65.6; `docs/METHODS.md` and `docs/specs/` hold method and feature specs.
 - Nothing is called validated unless it passed its stated review. Write the expected answer before a new case runs, and report failures as findings.
 
+## Residual leads: the gate (Kyle, 10 Dec 2026)
+
+The standing rule for every SPARC engine is `gridzip-lab/physics/RESIDUAL-GATE.md`. For this repo it means:
+
+- **Keep the residual table, not just the score.** `npm run validate` writes `benchmarks/validation/residuals/marks.csv` and `marks.meta.json` from each case's scored marks (`src/residuals.js`, `tests/run-residuals-tests.mjs`): one row per mark, the residual in metres (model minus observed), the case as the group, coordinates, and the inputs, each flagged if it was built from the measurement. Fast-loop and street-sensor scripts write the same form for their own points (the sidecar format is described at the top of `gridzip-lab/physlib/residuals.py`). Held-out sets carry bucket TEST or SEALED, which the reader refuses to open unasked.
+- **No lead without the gate.** A pattern in the errors counts as a lead only after `physlib.residuals.gate` in gridzip-lab:
+  a group-aware chance check (the event at a place is the independent unit; per-pixel tables are cut into map tiles first), a forecast of
+  what fixing it would buy, capped at its physical limit, and a planted test of whether the table could have seen it.
+  Write the forecast down before building the fix and score it afterwards.
+- **Row-shuffle chance checks are historical only.** They call noise a signal most of the time on grouped data. Old results
+  that used them stay as they are, marked as such; new analyses use the group-aware forms.
+- **Inputs before physics.** For a large residual, first perturb the dominant inputs (lidar ground height, roughness and infiltration tables, roof routing, inlet and pipe sizes, rainfall source) by their stated
+  uncertainty with the engine held fixed (`physlib.inputmc.input_budget` shows the form). Add process code or a learned
+  term only for what the inputs cannot explain.
+- **Ideas travel, code does not.** Findings, formats and term definitions move freely between gridzip-lab and this repo.
+  Source code does not: re-implement any diagnostic here, never copy it.
+
 ## Rules specific to this repo
 
 - `README.md` is long (~1,700 lines) and is the feature-level record: when you change behaviour, update its section and the matching test in the same change.

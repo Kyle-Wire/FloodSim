@@ -1,0 +1,15 @@
+{
+ "n": 23,
+ "alpha": 0.1,
+ "note": "river gauges, cycle-2 errors before G3; spent data; method demo",
+ "plain": {
+  "coverage": 0.913,
+  "median_half_width_m": 2.134,
+  "median_half_width_ft": 7.0
+ },
+ "norm": {
+  "coverage": 0.913,
+  "median_half_width_m": 2.195,
+  "median_half_width_ft": 7.2
+ }
+}

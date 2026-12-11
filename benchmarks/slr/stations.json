@@ -1,0 +1,28 @@
+{
+  "dev": [
+    {"id": "8545240", "name": "Philadelphia, PA"},
+    {"id": "8761724", "name": "Grand Isle, LA"},
+    {"id": "8518750", "name": "The Battery, NY"},
+    {"id": "8534720", "name": "Atlantic City, NJ"},
+    {"id": "8638610", "name": "Sewells Point, VA"},
+    {"id": "8665530", "name": "Charleston, SC"},
+    {"id": "8724580", "name": "Key West, FL"},
+    {"id": "8726520", "name": "St. Petersburg, FL"},
+    {"id": "8771450", "name": "Galveston Pier 21, TX"},
+    {"id": "9414290", "name": "San Francisco, CA"}
+  ],
+  "test": [
+    {"id": "8443970", "name": "Boston, MA"},
+    {"id": "8557380", "name": "Lewes, DE"},
+    {"id": "8574680", "name": "Baltimore, MD"},
+    {"id": "8575512", "name": "Annapolis, MD"},
+    {"id": "8594900", "name": "Washington, DC"},
+    {"id": "8658120", "name": "Wilmington, NC"},
+    {"id": "8670870", "name": "Fort Pulaski, GA"},
+    {"id": "8720218", "name": "Mayport, FL"},
+    {"id": "8729840", "name": "Pensacola, FL"},
+    {"id": "9410170", "name": "San Diego, CA"},
+    {"id": "9447130", "name": "Seattle, WA"},
+    {"id": "1612340", "name": "Honolulu, HI"}
+  ]
+}

@@ -239,6 +239,62 @@ export async function nearestTideGauge(lon, lat, fetcher, km = 60) {
   return best;
 }
 
+/** Every NOAA CO-OPS water-level station within `km`, nearest first (nearestTideGauge is the first of these). */
+export async function tideGaugesNear(lon, lat, fetcher, km = 60) {
+  const st = (await (await fetcher(`${COOPS}/mdapi/prod/webapi/stations.json?type=waterlevels`)).json()).stations;
+  return st.map(s => ({ id: s.id, name: s.name, km: haversineKm(lon, lat, s.lng, s.lat), tidal: s.tidal })).filter(s => s.km <= km).sort((a, b) => a.km - b.km);
+}
+
+/**
+ * Why an observed record cannot stand for a storm's peak, or null when it can. A gauge that fails in a surge stops
+ * reporting on the rising limb: its highest reading is then the last one before the gap (Sandy Hook, 29 Oct 2012,
+ * stopped at 23:36 UTC, two hours before The Battery's peak), and a replay that holds the last reading clips the peak
+ * and never lets the water go down. Faults: the highest reading within `edgeMin` of a gap longer than `gapMin` or of
+ * the record's end when the record stops more than `gapMin` short of `endMs`; or less than `minShare` of the window read.
+ */
+export function recordFault(wl, startMs, endMs, { gapMin = 60, edgeMin = 60, minShare = 0.5, stepMin = 6 } = {}) {
+  const { t, v } = wl; if (!t?.length) return 'no readings';
+  let pk = 0; for (let i = 1; i < v.length; i++) if (v[i] > v[pk]) pk = i;
+  const gap = gapMin * 60e3, edge = edgeMin * 60e3, at = (ms) => new Date(ms).toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+  if (endMs - t[t.length - 1] > gap && t[t.length - 1] - t[pk] <= edge) return `the record stops at ${at(t[t.length - 1])} on its highest reading (${v[pk].toFixed(2)} m): the peak was not recorded`;
+  for (let i = 1; i < t.length; i++) if (t[i] - t[i - 1] > gap && (Math.abs(t[pk] - t[i - 1]) <= edge || Math.abs(t[pk] - t[i]) <= edge))
+    return `a gap from ${at(t[i - 1])} to ${at(t[i])} sits beside the highest reading (${v[pk].toFixed(2)} m): the peak may not have been recorded`;
+  const share = t.length / Math.max(1, (endMs - startMs) / (stepMin * 60e3));
+  if (share < minShare) return `only ${(100 * share).toFixed(0)} % of the window has readings`;
+  return null;
+}
+
+/**
+ * One water level from several gauges, weighted by distance^-power (surge fast loop S2, benchmarks/surge/FASTLOOP.md):
+ * the surge peak differs between neighbouring gauges, so the nearest alone is the wrong edge level for a site that
+ * lies between them. `records` = [{ wl: {t, v, datum}, km }], nearest first; only records on the nearest one's datum
+ * and within `reachKm` join it (at most `max`). The time axis is the nearest record's. One record returns itself.
+ * Defaults are the Bayesian-optimization best on the Sandy 2012 marks (gridzip-lab Protocol 35), a fitted DEV score.
+ */
+export function blendWaterLevels(records, { power = 2.1, reachKm = 85, max = 4 } = {}) {
+  const first = records[0]; if (!first) return null;
+  const use = records.filter((r, i) => i === 0 || (r.km <= reachKm && r.wl.datum === first.wl.datum)).slice(0, max);
+  if (use.length < 2) return first.wl;
+  const w = use.map(r => Math.max(r.km, 0.05) ** -power), sum = w.reduce((a, b) => a + b, 0);
+  const v = first.wl.t.map(ms => use.reduce((a, r, i) => a + w[i] * levelAt(r.wl, ms), 0) / sum);
+  return { ...first.wl, v, blend: { power, reachKm, gauges: use.map((r, i) => ({ id: r.wl.station ?? r.id, name: r.wl.name ?? r.name, km: +r.km.toFixed(1), weight: +(w[i] / sum).toFixed(3) })) } };
+}
+
+/**
+ * Lift an observed water-level record toward a higher (or lower) storm peak at the site (surge fast loop S3,
+ * benchmarks/surge/FASTLOOP.md): `liftM` is how far the storm's peak at the site's shore stood above the gauge's, taken
+ * from a regional reanalysis (NOAA CORA at the site minus CORA at the gauge). The whole lift applies at the record's
+ * peak and fades linearly to nothing at the record's median level, so ordinary tides are left as observed.
+ * liftM = 0 returns the record itself.
+ */
+export function liftWaterLevel(wl, liftM) {
+  if (!liftM || !wl?.v?.length) return wl;
+  const sorted = [...wl.v].sort((a, b) => a - b), ref = sorted[sorted.length >> 1], pk = sorted[sorted.length - 1];
+  if (!(pk > ref)) return wl;
+  const v = wl.v.map(x => x + liftM * Math.min(1, Math.max(0, (x - ref) / (pk - ref))));
+  return { ...wl, v, lift: { m: liftM, ref: +ref.toFixed(3), peakBefore: +pk.toFixed(3), source: 'local peak minus gauge peak (reanalysis or storm sensors; the test builder records which)' } };
+}
+
 /**
  * Observed 6-minute water level for a UTC window (split into ≤ 30-day requests), in NAVD88 where the station has it,
  * else mean sea level (Hawaii and the Pacific islands, where 3DEP elevations are on local MSL datums too).

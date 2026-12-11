@@ -1,0 +1,260 @@
+{
+ "fetched": "2026-12-11T01:49:14Z",
+ "storm": "2018 Michael",
+ "state": "Florida",
+ "note": "Counts only; mark elevations were dropped on arrival and no sensor peak or gauge water level was requested. Straight-line distances, so a sensor may lie on other water than the mark. Gauges: dates cover the storm and the station is in the current CO-OPS water-level list; whether each record is complete over the storm is NOT known.",
+ "coastal_marks": 480,
+ "without_coordinates": 0,
+ "sensors": {
+  "water_level_with_data_file": 30,
+  "of_those_with_peak_summary": 21
+ },
+ "marks_by_sensor_distance": {
+  "water_level_with_data_file": {
+   "within_2_km": 109,
+   "within_5_km": 192,
+   "within_10_km": 293,
+   "none_within_10_km": 187
+  },
+  "of_those_with_peak_summary": {
+   "within_2_km": 101,
+   "within_5_km": 184,
+   "within_10_km": 287,
+   "none_within_10_km": 193
+  }
+ },
+ "marks_by_gauge_distance": {
+  "within_10_km": 59,
+  "within_20_km": 129,
+  "within_40_km": 306,
+  "within_60_km": 353,
+  "none_within_60_km": 127
+ },
+ "gauges_within_100_km": [
+  {
+   "id": "8727520",
+   "name": "Cedar Key",
+   "nearest_mark_km": 0.2
+  },
+  {
+   "id": "8728690",
+   "name": "Apalachicola",
+   "nearest_mark_km": 0.2
+  },
+  {
+   "id": "8729108",
+   "name": "Panama City",
+   "nearest_mark_km": 0.8
+  },
+  {
+   "id": "8729210",
+   "name": "Panama City Beach",
+   "nearest_mark_km": 12.5
+  }
+ ],
+ "other_stations_dated_over_the_storm_not_in_current_list": [
+  {
+   "id": "8728229",
+   "name": "SHELL POINT, WALKER CREEK",
+   "nearest_mark_km": 0.1,
+   "removed": null
+  },
+  {
+   "id": "8728237",
+   "name": "BALD POINT,  OCHLOCKONEE BAY",
+   "nearest_mark_km": 0.2,
+   "removed": "2023-09-29"
+  },
+  {
+   "id": "8728360",
+   "name": "TURKEY POINT",
+   "nearest_mark_km": 0.2,
+   "removed": "2025-06-16"
+  },
+  {
+   "id": "8728262",
+   "name": "Ochlockonee Bay",
+   "nearest_mark_km": 0.4,
+   "removed": "2023-05-04"
+  },
+  {
+   "id": "8728486",
+   "name": "NE END, ST. GEORGE ISLAND",
+   "nearest_mark_km": 0.4,
+   "removed": "2023-11-12"
+  },
+  {
+   "id": "8728552",
+   "name": "ST. GEORGE IS.,RATTLESNAKE COVE",
+   "nearest_mark_km": 0.4,
+   "removed": "2023-11-11"
+  },
+  {
+   "id": "8728269",
+   "name": "PANACEA, DICKERSON BAY",
+   "nearest_mark_km": 0.6,
+   "removed": "2024-01-24"
+  },
+  {
+   "id": "8728619",
+   "name": "CAT POINT, APALACHICOLA BAY",
+   "nearest_mark_km": 0.8,
+   "removed": "2021-09-28"
+  },
+  {
+   "id": "8728949",
+   "name": "Richardson Hammock, St. Joseph Bay",
+   "nearest_mark_km": 0.9,
+   "removed": null
+  },
+  {
+   "id": "8728691",
+   "name": "EAST RIVER, SOUTH",
+   "nearest_mark_km": 8.2,
+   "removed": "2024-05-09"
+  },
+  {
+   "id": "8729376",
+   "name": "SANTA ROSA HOGTOWN BAYOU",
+   "nearest_mark_km": 12.1,
+   "removed": "2021-09-13"
+  },
+  {
+   "id": "8729197",
+   "name": "WEST BAY CREEK  WEST BAY",
+   "nearest_mark_km": 12.6,
+   "removed": "2021-08-19"
+  },
+  {
+   "id": "8729333",
+   "name": "LAGRANGE BAYOU",
+   "nearest_mark_km": 16.4,
+   "removed": "2025-09-10"
+  },
+  {
+   "id": "8729435",
+   "name": "BIG HAMMOCK PT, CHOCTAWHATCHEE BAY",
+   "nearest_mark_km": 25.7,
+   "removed": "2024-10-11"
+  },
+  {
+   "id": "8727956",
+   "name": "ECONFINA RIVER, INSIDE",
+   "nearest_mark_km": 26.1,
+   "removed": "2023-11-06"
+  },
+  {
+   "id": "8729479",
+   "name": "ROCKY BAYOU",
+   "nearest_mark_km": 35.8,
+   "removed": "2021-08-14"
+  },
+  {
+   "id": "8729548",
+   "name": "CAMP PINCHOT",
+   "nearest_mark_km": 46.3,
+   "removed": "2024-10-14"
+  },
+  {
+   "id": "8729567",
+   "name": "Cinco Bayou",
+   "nearest_mark_km": 48.6,
+   "removed": null
+  }
+ ],
+ "stations_without_dates": 1,
+ "marks_by_county": {
+  "Franklin County": 194,
+  "Gulf County": 97,
+  "Wakulla County": 88,
+  "Bay County": 76,
+  "Taylor County": 9,
+  "Dixie County": 8,
+  "Levy County": 4,
+  "Walton County": 4
+ },
+ "marks_by_water_type": {
+  "open coast (Gulf)": 353,
+  "bay or harbor": 77,
+  "sound": 33,
+  "river, creek, bayou or lake": 15,
+  "other name": 2
+ },
+ "marks_by_waterbody_as_entered": {
+  "Gulf of America": 317,
+  "St. George sound": 27,
+  "Gulf": 24,
+  "Ochlockonee Bay": 23,
+  "St Andrew Bay": 11,
+  "GULF OF MEXICO": 8,
+  "Stuart Cove": 8,
+  "St. Joseph Bay": 6,
+  "St George sound": 5,
+  "St. Andrews Bay": 5,
+  "Purify Bay": 4,
+  "Oyster Bay": 3,
+  "St Joseph Bay": 3,
+  "Shired Creek": 2,
+  "Dallus Creek": 2,
+  "Apalachicola Bay": 2,
+  "WAKULLA RIVER": 2,
+  "Rocky Creek": 2,
+  "Dickerson Bay": 2,
+  "Ochlockonee": 2,
+  "Gulf of America/ Scipio River": 2,
+  "Gulf of America /Scipio River": 2,
+  "Philips Inlet": 2,
+  "Ochlockonee River": 2,
+  "Wakulla River": 2,
+  "Grand Lagoon": 2,
+  "St Andrews Bay": 2,
+  "Eagle Harbor": 2,
+  "St. Andrew Bay": 1,
+  "George sound": 1,
+  "Pitts Bayou": 1,
+  "Parker Bayou": 1,
+  "Watson Bayou": 1,
+  "Apalachee Bay": 1
+ },
+ "datums": {
+  "NAVD88": 480
+ },
+ "boxes": {
+  "rule": "select.py: 0.03 x 0.04 degree cells, outdoor marks of quality Fair or better, at least 3 marks; box 1.2 to 3.4 km a side around them",
+  "eligible_marks": 294,
+  "all": {
+   "boxes": 41,
+   "marks_in_them": 227
+  },
+  "sensor_within_5_km": {
+   "boxes": 13,
+   "marks_in_them": 91
+  },
+  "sensor_with_peak_summary_within_5_km": {
+   "boxes": 13,
+   "marks_in_them": 91
+  },
+  "sensor_within_5_km_and_gauge_within_60_km": {
+   "boxes": 8,
+   "marks_in_them": 52
+  },
+  "by_water_type_sensor_within_5_km": {
+   "open coast (Gulf)": 6,
+   "bay or harbor": 3,
+   "sound": 3,
+   "river, creek, bayou or lake": 1
+  },
+  "by_county_all": {
+   "Franklin County": 17,
+   "Gulf County": 10,
+   "Wakulla County": 8,
+   "Bay County": 6
+  },
+  "by_county_sensor_within_5_km": {
+   "Franklin County": 4,
+   "Wakulla County": 4,
+   "Bay County": 3,
+   "Gulf County": 2
+  }
+ }
+}

@@ -1,0 +1,506 @@
+{
+ "8419870": {
+  "name": "Seavey Island",
+  "lat": 43.079723,
+  "lon": -70.74111,
+  "navd": false
+ },
+ "8443970": {
+  "name": "Boston",
+  "state": "MA",
+  "lat": 42.35389,
+  "lon": -71.05028,
+  "navd": true,
+  "n": 960,
+  "peak": 2.261,
+  "peak_t": "2012-10-29 15:48",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8447386": {
+  "name": "Fall River",
+  "state": "MA",
+  "lat": 41.7043,
+  "lon": -71.1641,
+  "navd": true,
+  "n": 960,
+  "peak": 1.984,
+  "peak_t": "2012-10-29 23:42",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8447435": {
+  "name": "Chatham",
+  "state": "MA",
+  "lat": 41.6885,
+  "lon": -69.9511,
+  "navd": true,
+  "n": 944,
+  "peak": 1.788,
+  "peak_t": "2012-10-29 16:00",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8447636": {
+  "name": "New Bedford Harbor",
+  "lat": 41.6212,
+  "lon": -70.9137,
+  "navd": false
+ },
+ "8447930": {
+  "name": "Woods Hole",
+  "state": "MA",
+  "lat": 41.523613,
+  "lon": -70.67111,
+  "navd": true,
+  "n": 960,
+  "peak": 1.354,
+  "peak_t": "2012-10-29 22:18",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8449130": {
+  "name": "Nantucket Island",
+  "lat": 41.285,
+  "lon": -70.0967,
+  "navd": false
+ },
+ "8452660": {
+  "name": "Newport",
+  "state": "RI",
+  "lat": 41.504333,
+  "lon": -71.32614,
+  "navd": true,
+  "n": 960,
+  "peak": 1.869,
+  "peak_t": "2012-10-29 23:00",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8452944": {
+  "name": "Conimicut Light",
+  "lat": 41.7167,
+  "lon": -71.3433,
+  "navd": false
+ },
+ "8454000": {
+  "name": "Providence",
+  "state": "RI",
+  "lat": 41.807167,
+  "lon": -71.400665,
+  "navd": true,
+  "n": 960,
+  "peak": 2.1,
+  "peak_t": "2012-10-29 23:30",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8461490": {
+  "name": "New London",
+  "state": "CT",
+  "lat": 41.371666,
+  "lon": -72.09556,
+  "navd": true,
+  "n": 960,
+  "peak": 1.876,
+  "peak_t": "2012-10-30 00:12",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8465705": {
+  "name": "New Haven",
+  "lat": 41.2833,
+  "lon": -72.9083,
+  "navd": false
+ },
+ "8467150": {
+  "name": "Bridgeport",
+  "state": "CT",
+  "lat": 41.17582,
+  "lon": -73.18397,
+  "navd": true,
+  "n": 960,
+  "peak": 2.836,
+  "peak_t": "2012-10-30 02:06",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8510560": {
+  "name": "Montauk",
+  "state": "NY",
+  "lat": 41.048332,
+  "lon": -71.95944,
+  "navd": true,
+  "n": 960,
+  "peak": 1.691,
+  "peak_t": "2012-10-30 00:12",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8516945": {
+  "name": "Kings Point",
+  "state": "NY",
+  "lat": 40.8103,
+  "lon": -73.7649,
+  "navd": true,
+  "n": 960,
+  "peak": 3.081,
+  "peak_t": "2012-10-30 02:06",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8518750": {
+  "name": "The Battery",
+  "state": "NY",
+  "lat": 40.700554,
+  "lon": -74.01417,
+  "navd": true,
+  "n": 960,
+  "peak": 3.438,
+  "peak_t": "2012-10-30 01:24",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8518962": {
+  "name": "Turkey Point Hudson River NERRS",
+  "lat": 42.0139,
+  "lon": -73.9392,
+  "navd": false
+ },
+ "8518979": {
+  "name": "Coxsackie, Hudson River",
+  "lat": 42.35264,
+  "lon": -73.79486,
+  "navd": false
+ },
+ "8531680": {
+  "name": "Sandy Hook",
+  "state": "NJ",
+  "lat": 40.4669,
+  "lon": -74.0094,
+  "navd": true,
+  "n": 477,
+  "peak": 3.175,
+  "peak_t": "2012-10-29 23:36",
+  "last_t": "2012-10-29 23:36",
+  "complete": false
+ },
+ "8534720": {
+  "name": "Atlantic City",
+  "state": "NJ",
+  "lat": 39.356667,
+  "lon": -74.41805,
+  "navd": true,
+  "n": 960,
+  "peak": 1.915,
+  "peak_t": "2012-10-30 00:24",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8536110": {
+  "name": "Cape May",
+  "state": "NJ",
+  "lat": 38.9683,
+  "lon": -74.96,
+  "navd": true,
+  "n": 960,
+  "peak": 1.798,
+  "peak_t": "2012-10-29 13:42",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8537121": {
+  "name": "Ship John Shoal",
+  "lat": 39.30539,
+  "lon": -75.37668,
+  "navd": false
+ },
+ "8539094": {
+  "name": "Burlington, Delaware River",
+  "lat": 40.0817,
+  "lon": -74.8697,
+  "navd": false
+ },
+ "8540433": {
+  "name": "Marcus Hook",
+  "state": "PA",
+  "lat": 39.811806,
+  "lon": -75.4095,
+  "navd": true,
+  "n": 960,
+  "peak": 2.179,
+  "peak_t": "2012-10-30 06:48",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8545240": {
+  "name": "Philadelphia",
+  "state": "PA",
+  "lat": 39.933056,
+  "lon": -75.14198,
+  "navd": true,
+  "n": 960,
+  "peak": 2.292,
+  "peak_t": "2012-10-30 08:06",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8546252": {
+  "name": "Bridesburg",
+  "lat": 39.979683,
+  "lon": -75.079315,
+  "navd": false
+ },
+ "8548989": {
+  "name": "Newbold",
+  "lat": 40.137333,
+  "lon": -74.75183,
+  "navd": false
+ },
+ "8551762": {
+  "name": "Delaware City",
+  "lat": 39.582195,
+  "lon": -75.588974,
+  "navd": false
+ },
+ "8551910": {
+  "name": "Reedy Point",
+  "state": "DE",
+  "lat": 39.558334,
+  "lon": -75.571945,
+  "navd": true,
+  "n": 960,
+  "peak": 1.869,
+  "peak_t": "2012-10-30 05:42",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8555889": {
+  "name": "Brandywine Shoal Light",
+  "lat": 38.986668,
+  "lon": -75.113335,
+  "navd": false
+ },
+ "8557380": {
+  "name": "Lewes",
+  "state": "DE",
+  "lat": 38.782833,
+  "lon": -75.11928,
+  "navd": true,
+  "n": 960,
+  "peak": 1.853,
+  "peak_t": "2012-10-29 13:00",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8570283": {
+  "name": "Ocean City Inlet",
+  "state": "MD",
+  "lat": 38.32833,
+  "lon": -75.09167,
+  "navd": true,
+  "n": 960,
+  "peak": 1.312,
+  "peak_t": "2012-10-29 13:42",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8571421": {
+  "name": "Bishops Head",
+  "state": "MD",
+  "lat": 38.22,
+  "lon": -76.0383,
+  "navd": true,
+  "n": 960,
+  "peak": 0.937,
+  "peak_t": "2012-10-30 18:36",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8571892": {
+  "name": "Cambridge",
+  "state": "MD",
+  "lat": 38.5725,
+  "lon": -76.06167,
+  "navd": true,
+  "n": 960,
+  "peak": 1.049,
+  "peak_t": "2012-10-29 21:30",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8573364": {
+  "name": "Tolchester Beach",
+  "state": "MD",
+  "lat": 39.213444,
+  "lon": -76.24455,
+  "navd": true,
+  "n": 960,
+  "peak": 1.163,
+  "peak_t": "2012-10-30 11:24",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8573927": {
+  "name": "Chesapeake City",
+  "state": "MD",
+  "lat": 39.52667,
+  "lon": -75.81,
+  "navd": true,
+  "n": 960,
+  "peak": 1.317,
+  "peak_t": "2012-10-30 13:54",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8574680": {
+  "name": "Baltimore",
+  "state": "MD",
+  "lat": 39.266693,
+  "lon": -76.57831,
+  "navd": true,
+  "n": 960,
+  "peak": 1.166,
+  "peak_t": "2012-10-30 10:36",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8575512": {
+  "name": "Annapolis",
+  "state": "MD",
+  "lat": 38.983883,
+  "lon": -76.480034,
+  "navd": true,
+  "n": 960,
+  "peak": 0.948,
+  "peak_t": "2012-10-30 13:00",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8577330": {
+  "name": "Solomons Island",
+  "state": "MD",
+  "lat": 38.3167,
+  "lon": -76.4517,
+  "navd": true,
+  "n": 811,
+  "peak": 0.635,
+  "peak_t": "2012-10-30 22:48",
+  "last_t": "2012-10-31 23:54",
+  "complete": false
+ },
+ "8594900": {
+  "name": "Washington",
+  "state": "DC",
+  "lat": 38.873333,
+  "lon": -77.02167,
+  "navd": true,
+  "n": 960,
+  "peak": 1.438,
+  "peak_t": "2012-10-31 00:06",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8631044": {
+  "name": "Wachapreague",
+  "state": "VA",
+  "lat": 37.607777,
+  "lon": -75.68584,
+  "navd": true,
+  "n": 960,
+  "peak": 1.761,
+  "peak_t": "2012-10-29 12:12",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8632200": {
+  "name": "Kiptopeke",
+  "state": "VA",
+  "lat": 37.1652,
+  "lon": -75.9884,
+  "navd": true,
+  "n": 960,
+  "peak": 1.5,
+  "peak_t": "2012-10-29 12:48",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8635027": {
+  "name": "Dahlgren",
+  "lat": 38.31975,
+  "lon": -77.0366,
+  "navd": false
+ },
+ "8635750": {
+  "name": "Lewisetta",
+  "state": "VA",
+  "lat": 37.9961,
+  "lon": -76.4644,
+  "navd": true,
+  "n": 960,
+  "peak": 0.891,
+  "peak_t": "2012-10-28 18:12",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8636580": {
+  "name": "Windmill Point",
+  "state": "VA",
+  "lat": 37.6155,
+  "lon": -76.28978,
+  "navd": true,
+  "n": 960,
+  "peak": 0.992,
+  "peak_t": "2012-10-29 14:30",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8637689": {
+  "name": "Yorktown USCG Training Center",
+  "state": "VA",
+  "lat": 37.2265,
+  "lon": -76.478806,
+  "navd": true,
+  "n": 960,
+  "peak": 1.369,
+  "peak_t": "2012-10-29 13:30",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8638610": {
+  "name": "Sewells Point",
+  "state": "VA",
+  "lat": 36.94278,
+  "lon": -76.32861,
+  "navd": true,
+  "n": 960,
+  "peak": 1.585,
+  "peak_t": "2012-10-29 13:18",
+  "last_t": "2012-10-31 23:54",
+  "complete": true
+ },
+ "8638901": {
+  "name": "CBBT, Chesapeake Channel",
+  "lat": 37.0329,
+  "lon": -76.0833,
+  "navd": false
+ },
+ "8639348": {
+  "name": "Money Point",
+  "lat": 36.778194,
+  "lon": -76.301865,
+  "navd": false
+ },
+ "8651370": {
+  "name": "Duck",
+  "state": "NC",
+  "lat": 36.1833,
+  "lon": -75.7467,
+  "navd": true,
+  "n": 332,
+  "peak": 1.461,
+  "peak_t": "2012-10-28 11:24",
+  "last_t": "2012-10-29 09:06",
+  "complete": false
+ }
+}

@@ -138,12 +138,19 @@ function geoTiff(w, h, tw, th, spp, val, { x0, y0, d, zone = 18, vertical = 'nav
   check('G3: a near-zero-depth section gives the bankfull footprint (about W cells across) and carves nothing', wcol >= 9 && wcol <= 13 && fp.dz.every(v => v < 0.01), `footprint ${wcol} cells across (W 10)`);
   const so = B.sectionCarve(z, nx, ny, 1, [{ ...line, Dp: [1e-6, 1e-6], Xp: [0.4, 0.4] }], { minW: 2 }), As = area(so);
   check('G2 without G1 (P3): a near-zero section plus scour X carves about (2/3)·W·X and no more', Math.abs(As - 2 / 3 * 10 * 0.4) < 0.5, `${As.toFixed(2)} m² (want 2.67)`);
+  { // G5: the same section, flat water (bed unseen) is carved; a lidar V-bed (bed seen) is not
+    const zv = new Float32Array(nx * ny); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const e = Math.abs(j - 30); zv[j * nx + i] = 9 + (e <= 6 ? e * 0.15 : 0.9 + (e - 6) / 4); }
+    const f = area(B.sectionCarve(z, nx, ny, 1, [line], { flatTol: 0.05 })), v = (() => { let t = 0; const r = B.sectionCarve(zv, nx, ny, 1, [line], { flatTol: 0.05 }); for (let j = 0; j < ny; j++) t += r.dz[j * nx + 60]; return t; })();
+    check('G5: flatTol carves the hydro-flattened section as before and leaves a lidar V-bed alone', Math.abs(f - A0) < 1e-6 && v < 0.01, `flat ${f.toFixed(2)} (want ${A0.toFixed(2)}), V-bed ${v.toFixed(3)}`);
+  }
   const sb = B.stemCrossings([[0, 30], [100, 30]], [[[40, 20], [40, 40]], [[70, 0], [80, 10]]], 2);
   check('G2: deck crossings along the stem, in metres', sb.length === 1 && Math.abs(sb[0] - 80) < 1e-9, JSON.stringify(sb));
   const sbt = [B.stemCrossings([[0, 30], [100, 30]], [[[50, 10], [50, 25]]], 2), B.stemCrossings([[0, 30], [100, 30]], [[[50, 10], [50, 25]]], 2, 20)];
   check('G2 deck tolerance: a deck ending 5 cells (10 m) short of the stem crosses only with tol 20 m', sbt[0].length === 0 && sbt[1].length === 1 && Math.abs(sbt[1][0] - 100) < 1e-9, JSON.stringify(sbt));
   const sd = (x) => B.scourDepth(x, [100], 20, 2, 0.5);
   check('G2: scour full under the deck, decaying downstream to 4 W, none upstream beyond W/2', sd(100) === 1 && sd(105) === 1 && sd(150) < 1 && sd(150) > 0.3 && sd(181) === 0 && sd(85) === 0, [sd(100), sd(150), sd(181), sd(85)].map(v => v.toFixed(3)).join(','));
+  const sv = (x) => B.surveyDepth(x, 500, 1.2, 200);
+  check('G6: surveyed-bed depth full within ±reach of the gauge, linear to 0 at 2 × reach, off for X 0', sv(500) === 1.2 && sv(300) === 1.2 && Math.abs(sv(800) - 0.6) < 1e-12 && sv(900) === 0 && sv(50) === 0 && B.surveyDepth(500, 500, 0, 200) === 0, [sv(500), sv(800), sv(900)].join(','));
 }
 
 console.log(fails ? `\n${fails} FAILED` : '\nall bathymetry tests passed');

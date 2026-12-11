@@ -54,3 +54,193 @@ model and wet/dry agreement does not fall; the model is ready for its TEST exam 
 Order: a 3-site probe of A, S and P5 first (about 9 short runs), and widen only on a signal. CPU or AWS while the
 river fast loop holds THE-COW's GPU. Then the compressor (gridzip-lab `physlib/pluvial_terms.py`, Protocol 31) on the
 misses before any hand tuning.
+
+## Amendments
+**A1 (9 Dec 2026, evening; no model run has been made or read).**
+- Scoring uses the app's own point score, so every thread reads the same number from a run's `calibration.csv`: the
+  highest wet 1 m pixel within 3 m of the sensor whose ground is not above the sensor's (+0.3 m), minus the ground at
+  the sensor (`app/map.js scoreNow`). This replaces "the lowest cell within 5 m". `score.mjs` reads it.
+- A batch cannot change the replay date or the drainage source per job, so each site-storm is its own project and S is
+  a second project (`build.mjs`); P5 and P2 are batch variants of the first.
+- New variant **O**: an off-site tailwater or capacity cap. The compound thread found that pipes leaving the box end
+  100 m off-site at a normal-depth outlet with nothing full downstream, which may be why the synthetic network drains
+  better than real sewers. Tried only after A, S and P5 are read.
+- Kept drain variants are rerun by the compound thread with the tide on before they are called kept (`localTail`).
+
+**A2 (9 Dec 2026, evening; still no model run).** Kyle's rule for every fast loop: tune one or two knobs with Bayesian
+optimization (`benchmarks/cycles/bo/bo.py suggest`, FloodSim PR 56) rather than a grid, run the misses at the best
+setting through the compressor (gridzip-lab `physlib/pluvial_terms.py`), and make each term it names a new switch for
+the next round. Here the first knob is the drain capacity factor, after the A, S and P5 probe shows the bracket holds
+the measured depths. Tuning uses DEV site-storms only; the KEEP rule above is unchanged.
+
+## A3 (10 Dec 2026, written before the runs): baseline at all 10 DEV sensors, both DEV storms
+
+Probe 1 scored 3 of 20 site-storms. Round 2 runs today's model only (drains "network") at the other 7 sensors on
+2025-10-30, then all 10 on 2026-08-20 (17 runs). No variant is judged here, so there is no keep/drop: the result is
+the baseline every later variant is scored against, read against the exam-ready line (median |miss| <= 6 in and
+wet/dry >= 75 %). Engine = probe 1's plus 171d41c (per-grate backflow books; exchange untouched), so the three
+probe-1 base runs stay comparable. Alongside, a CPU look at why Utica Ave reads about 10 in too deep.
+
+## A3 result (10 Dec 2026): baseline, 10 DEV sensors, 2025-10-30
+
+Today's model: median |miss| 4.82 in, wet/dry right 4 of 10, bias +2.17 in (exam-ready line: <= 6 in and >= 75 %).
+Three sensors (Wallabout St, W 125th St, 133rd St) fall on a cell the model never wets (a building or structure in
+the model grid), so their scores are artefacts. At the 7 on open cells: median |miss| 3.90 in, wet/dry right 3 of 7,
+bias +4.57 in; the model is wet at 4 sensors that stayed dry or under 2 in. Every nearest grate ran full; pipes
+surcharged at Utica, Bell, Ocean only. Compressor screen (gridzip-lab physics/pluvial_round2, 15-20 inputs, n = 10 and
+n = 7, one storm): nothing named (largest |rho| 0.61, family p 0.55 or worse). Rows: diag/probe2-rows.json.
+
+## A4 (10 Dec 2026, written before any run or rescore): roofs to the sewer (RS), and sensors on blocked cells
+
+Research: the practice projects were built with roof downspouts 0 %, so all roof rain lands on the ground. New York
+City's plumbing code (2022 PC 1101.2, opened) requires roofs to drain to a sewer or an approved place of disposal,
+and about 60 % of the city is combined sewer (DEP sewer system page, opened). The model's own precedent: South
+Street, 100-yr 1-h, roofs to the sewer cut the area over 15 cm from 5,026 to 2,332 m2 (README, Roofs and outlets).
+Sandbox: roof routing is a closed bookkeeping case already in the CPU suites (run-phase1 "ground + piped shares
+conserve roof rain", run-design roof drains to the nearest manhole); no new physics, so no new case.
+Variant RS = `downspout: 100` (batch variant, drains "network"). Probe at the places the problem shows: the 4 sensors
+the model wets that stayed dry (Linden Pl, E Gun Hill Rd, E 108th St, 51st Ave), plus the 3 other open-cell sensors
+as guards, where more roof water in the pipes could make backing-up worse (Utica, Bell) or change a good score (Ocean).
+Pass rule: KEEP RS if median |miss| over those 7 falls by >= 1 in from 3.90 and wet/dry right does not fall below 3
+of 7. Check each run's books show roof water reaching the sewer (roofToSewer > 0), else the run is void.
+Blocked-cell rule (scoring, applies to every variant alike): where the sensor's own cell is never wet in the run's
+grids, score it at the nearest open cell within 5 m, then apply the app's rule from there; if none within 5 m, the
+sensor is unscored. Rescore the three such sensors from the saved grids (CPU, no rerun) and report both ways.
+
+### A4.1 (10 Dec 2026, 1:15 PM ET, before any RS run)
+
+The compressor thread's forecast, on record before the runs (gridzip-lab results/physics/sweep38/calibration.json): RS
+lowers the five over-wet sensors by 0.9 to 4.6 in but deepens the miss at the two the model already under-reads
+(Ocean, Bell), so the median |miss| likely does not fall (3.90 to about 4.0 to 4.7 in), while the mean |miss| falls
+(5.49 to about 4.7 to 5.1 in); 10 to 40 % chance of clearing the 1 in line. Two readings are therefore fixed now:
+1. As a FIX, RS is judged by the A4 rule unchanged (median over the 7, >= 1 in, wet/dry >= 3 of 7): KEEP or DROP.
+2. As a SETUP CORRECTION (roofs on the street is a wrong input for New York, whatever it does to the score), RS becomes
+   the New York baseline setting if roof water reaches the sewer in every run and the mean |miss| over the 7 does not
+   rise; later variants are then scored against the RS baseline. If the mean rises, it stays off and the cause
+   (extra roof water backing pipes up at Ocean, Utica, Bell) is the next thing looked at.
+Both are reported, with the per-sensor table, whichever way they fall.
+
+## A4 result (10 Dec 2026, probe 3, 7 of 7 runs, roof water reached the sewer in every run: 2,198 to 7,656 m3)
+
+| Sensor | Sensor, in | Base, in | RS, in | Miss base to RS, in |
+|---|---|---|---|---|
+| Linden Pl | 0.0 | 12.0 | 11.5 | +12.0 to +11.5 |
+| Utica Ave | 5.0 | 15.2 | 11.2 | +10.2 to +6.2 |
+| E Gun Hill Rd | 0.0 | 5.7 | 5.1 | +5.7 to +5.1 |
+| 51st Ave | 1.1 | 5.0 | 4.0 | +3.9 to +2.9 |
+| E 108th St | 0.0 | 3.3 | 2.5 | +3.3 to +2.5 |
+| Ocean Pkwy | 4.5 | 4.0 | 1.1 | -0.5 to -3.4 (now reads dry) |
+| Bell Blvd | 11.1 | 8.3 | 6.9 | -2.8 to -4.1 |
+
+1. As a FIX: **DROP.** Median |miss| 3.90 to 4.13 in (needed a 1 in fall); wet/dry right 3 to 2 of 7.
+2. As a SETUP CORRECTION: **adopted as the New York baseline** under A4.1: roof water reached the sewer in all 7 and
+   the mean |miss| fell, 5.49 to 5.10 in (bias +4.57 to +2.95 in). Later variants run with `--with downspout=100` and
+   are scored against the RS column above (median 4.13 in, mean 5.10 in, wet/dry 2 of 7).
+The forecast made before the runs held: median 4.0 to 4.7 in (got 4.13), mean 4.7 to 5.1 in (got 5.10). Its untested
+worry did not happen: pipes backed up less, not more (nodes surcharged Bell 6 to 3, Ocean 3 to 1; nearest-manhole
+surcharge time Utica 33 to 21 min, Bell 54 to 39, Ocean 19 to 0; backflow 0 everywhere). Bell's start time moved from
+13 min early to on time. RS shifts every site the same way; what separates the sites is still there, and it is not
+one thing: Linden (grate full, pipe has room, dip holds 9.6 in, wet from light rain 6 h before the burst), Gun Hill
+(nearest grate 39 m away, no dip), 51st Ave (water does not reach the grate), Utica (12 in pipe backs up), and
+Ocean/Bell now too shallow. Next: compressor and one sandbox case per cause before any multi-site run.
+Engines differ between base (428df15 / 199176e) and RS (3466b29) by books and off-by-default options only; base was
+not rerun on the new commit.
+
+## A5 (10 Dec 2026, 6:25 PM ET, before the runs): second DEV storm, New York baseline
+
+The misses on 2025-10-30 look site-specific, and with one storm a site's miss cannot be told from that storm's rain or
+that sensor's position. So the held stage B runs now, as data for the compressor (a second event per sensor makes
+groups), not as a test of a fix: storm 2026-08-20, all 10 DEV sensors, New York baseline (`downspout 100`), base only,
+10 runs overnight behind the river chain. Read against the exam-ready line, with the A4 curb-cell rule. Question it
+answers, fixed now: does each sensor's miss keep its sign and rough size across the two storms (a site cause: terrain,
+drains, sensor position) or not (a storm cause: rain depth, timing)? Counted as "repeats" when the sign matches and
+both |miss| are 2 in or more.
+
+## A6 (10 Dec 2026, 7:10 PM ET, before any run): real catch basins, by position
+
+Research (CPU, `flood-pluvial/basins-real-vs-model.csv` in project files): New York's catch basin map (NYC Open Data
+2w2g-fk3i, read 10 Dec 2026) has a median 1.8 times the model's assumed grates within 100 m of the 10 DEV sensors
+(more at 9 of 10), and the nearest real basin is closer than the nearest assumed grate at 7 of 10 (Utica 1.9 m against
+8.5 m, 51st Ave 7.0 against 16.3, Gun Hill 19.2 against 38.8). The count does not rank the 30 Oct misses (rho -0.17).
+The builder lays one grate per manhole at street vertices; the engine already takes real inlets on its synthetic
+pipes (`src/utilities.js` `nycdep`), but only with `?utilities=all`, because the registry holds New York's terms as
+not yet read for commercial use. Test runs may use it; a report may not until that line is settled by Kyle.
+
+Sandbox (CPU, `benchmarks/physics/street/diagnostics/`, expectation written in each file first):
+- `two-grates.mjs`: a second grate on the same manhole lowers a grate-limited sag's peak 2.26 to 1.59 in, a
+  pipe-limited sag's 4.79 to 4.64 in, and takes 6 % more on a kerbed grade. Count alone is a small lever.
+- `grate-offset.mjs`: the same sag with its one grate moved up the street: peak 2.3 in at the low point, 5.0 in at
+  5 m, 10.9 in at 10 m, 20.4 in at 20 m (no drain: 22.0 in). Position is a large lever, and it only makes water deeper.
+
+So the test is of position, at the sensors where it is the issue. Step 1 (CPU, device): for each DEV sensor, the height
+of the lowest assumed grate and of the lowest real basin above the dip's low point (`grate_above_low_in`, model and
+real), and the compressor thread's `dip_alt_in`. Step 2 (GPU, only where step 1 shows the real basin at least 2 in
+lower than the assumed grate): variant CB = New York baseline (`downspout 100`) built with real basins, storm
+2025-10-30, at most 5 sensors plus Bell as the control that must not get more than 1 in shallower.
+Rule, fixed now: KEEP if the median |miss| over the step-2 sensors falls by 1 in or more against the RS column and
+Bell holds. A forecast from the compressor thread goes on record before the runs. Linden is expected NOT to move
+(its real basin is 20.7 m off, farther than the assumed grate): if it moves more than 1 in the reading above is wrong.
+
+### A6.1 (10 Dec 2026, 8:05 PM ET, after step 1, before any run): the heights, and what changes
+
+Step 1 (CPU, THE-COW `diag/a6-grates.json`; ground rebuilt from the cached lidar, every assumed grate where the run had
+it). Height above the dip's low point, in, assumed grate to real basin, using the cells the engine gives each basin:
+W 125th 8.3 to 0.0, Wallabout 1.2 to -4.0, Linden 11.0 to 6.8, Bell 7.4 to 3.3, Utica 1.6 to 0.0, 51st 36.6 to 31.7,
+Ocean 0.0 to 1.6, 133rd 0.0 to 3.0; Gun Hill and E 108th have no assumed grate in the dip and a real one 36-44 m off.
+Two A6 lines are withdrawn before any run:
+1. "Linden is expected not to move" is wrong. Its assumed grate sits 11.0 in above the low point, level with the
+   ground at the sensor (10.9 in), so it cannot drain the sensor's spot; the real basin at 6.8 in can. Linden is now
+   the cleanest test of the lead and is expected to FALL.
+2. Bell is not a control: its real basin is 4.1 in lower too, and it already reads shallow (6.9 against 11.1 in).
+Second ground source (the city's 2017 lidar, NOAA Digital Coast 9307, small windows): the dip's depth agrees within
+about 1 in at Wallabout, Utica, 133rd, E 108th and Gun Hill, and disagrees at W 125th (15.0 against 0.7 in), 51st (44.8
+against 3.6), Ocean (13.6 against 4.0), Linden (20.5 against 11.9) and Bell (17.6 against 11.8). That is an input lead
+of its own (the model's ground holds more), kept separate from CB. 51st is left out (its low point is a pit 57 m away
+that 2017 does not show).
+
+Step 2 set, fixed now: CB at Linden, W 125th, Wallabout, Bell (real basin 2 in or more lower, in the dip) and Utica
+(gap 1.6 in: expected to move less than 2 in). Wallabout and W 125th have no RS run, so 2 RS runs go first: 7 runs,
+storm 2025-10-30, projects prefixed PLUVCB, built with `?utilities=all` through an untracked copy of the batch tool.
+Rule: KEEP if the median |miss| over the 5 falls 1 in or more against RS. Read beside it, not in the rule: Linden and
+W 125th (too deep now) should fall; Wallabout and Bell (too shallow now) are expected to get shallower, which would
+say their miss is not drains. A run is void if its summary does not show real inlets (the city's service failed twice
+tonight and the app then falls back to assumed grates without a message).
+Confound, stated: the real-basin build also changes manhole spacing (100 m, not 60), pipe sizes, and adds real outfalls
+at W 125th (4) and Linden (3). Wallabout, Bell and Utica get none and are the cleaner position test.
+
+### A6.2 (10 Dec 2026, 8:20 PM ET, before any run): forecast on record, set cut to 3
+
+Forecast (compressor thread, gridzip-lab f911e0a, FINDINGS-38C "Loop cycle 7"): Linden 11.5 to 5 in (0 to 9), Utica
+11.2 to 10.5 (pipe-limited), Bell 6.9 to 5.4 (worse); W 125th and Wallabout unchanged at the sensor (the pool does not
+reach the sensor's ground). Median gain over the 5: 0.7 in (0 to 2.2); chance the keep rule passes 35 %. Every pool
+stands 9 to 14 in above its grate, so capacity, not grate height alone, holds them up.
+So W 125th and Wallabout are dropped (they cannot test the lead, and they needed 2 extra baseline runs): probe 5 is
+CB at Linden, Utica and Bell, 3 runs. Rule unchanged in form: KEEP if the median |miss| over the 3 falls 1 in or
+more from 6.2 in (RS: Linden 11.5, Utica 6.2, Bell 4.1). If Linden falls more than 9 in, read it as the outfall and
+manhole change, not the basins. The ground question (A6.1, dips deeper in the model's lidar than the city's at 5
+sensors) is checked on CPU first and is the larger lead.
+
+### A6.3 (10 Dec 2026, 9:00 PM ET, before any run): ground check result, and a weaker case for Linden
+
+Ground check (CPU, THE-COW `diag/ground-check.json`, `ground-grates.json`): the ground lead of A6.1 is DROPPED.
+Averaged over each dip the model's ground (3DEP NY_CMPG_2013 at 9 sensors, NJ_NE6County_B23 at W 125th) and the
+city's 2017 lidar agree within 0.5 in at 4 of 5 sites; the large "dip depth" gaps were one to three stray low cells
+at the kerb, a 2017 construction pit at W 125th, and at 51st two different starting points (a measuring error).
+On the solver's 2 m ground Linden's dip holds 11.8 in at the sensor in both surveys and the model peaked at 11.4 in:
+the model fills a real dip to the brim where the sensor read dry.
+The drain heights of A6.1 were read on 1 m cells; the solver drains on the 2 m cell's mean. Real basin lower than the
+assumed grate, in, 1 m / 2 m: Linden 4.2 / 2.0 (none on the 2017 ground), Bell 4.1 / 4.7, Utica 1.6 / 1.9, Wallabout
+5.2 / 3.0. So the forecast for Linden (11.5 to 5 in) rests on a height gap half the size, and a large fall there
+would point at the 3 real outfalls and changed manholes, not basin height. Probe 5 and its rule stand unchanged
+(3 short runs); the compressor thread is asked whether it restates the forecast before they run.
+
+### A6.4 (10 Dec 2026, 7:10 PM ET, before any run): forecast restated, probe 5 cut to Linden
+
+Restated forecast (compressor thread, gridzip-lab 38ac36b; the first stays on its page, this one is scored): Linden
+11.5 to 9.5 in (6 to 11.5), Utica 11.2 to 10.5, Bell 6.9 to 5.0 (worse); median gain over the 3 is 0.1 in, chance of
+clearing 1 in 10 %. At 10 % the 3-run fix test is not worth the GPU: CB as a fix is PARKED without a run, not
+dropped. Probe 5 is cut to ONE diagnostic run, CB at Linden, read as: real basins matter there if the sensor depth
+falls 2 in or more from 11.5; a fall over 6 in points at the 3 real outfalls instead. No keep or drop comes from it.
+The Linden question is now inflow and capture (a real dip filled to the brim, pipe with room, sensor dry, wet 6 h
+before the burst). CPU first: where the water in the dip comes from before the burst (roofs, street upstream, rain on
+the dip) against its 20,486 m2 contributing area, and what the grate takes at shallow depth.

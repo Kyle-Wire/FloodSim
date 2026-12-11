@@ -1,0 +1,101 @@
+[
+ {
+  "site": "09143000",
+  "ratio": 0.114,
+  "date": "2024-09-06..2024-10-26",
+  "qL": 0.716,
+  "q2": 6.286,
+  "note": "3DEP work unit CO_CONMGaps_2_D24 (QL 1); collection window 51 days, qL = median daily mean over 51 days (no exact flight date in the index)",
+  "days": 51,
+  "qMin": 0.413,
+  "qMax": 1.082
+ },
+ {
+  "site": "06402430",
+  "ratio": 0.5565,
+  "date": "2018-04-27..2020-06-12",
+  "qL": 0.183,
+  "q2": 0.328,
+  "note": "3DEP work unit SD_Southwest_B5_2018 (QL 2); collection window 778 days, qL = median daily mean over 778 days (no exact flight date in the index)",
+  "days": 778,
+  "qMin": 0.001,
+  "qMax": 1.26
+ },
+ {
+  "site": "0242354750",
+  "ratio": 0.0224,
+  "date": "2025-01-08..2025-07-29",
+  "qL": 0.844,
+  "q2": 37.661,
+  "note": "3DEP work unit AL_19Co_3_B24 (QL 1); collection window 203 days, qL = median daily mean over 203 days (no exact flight date in the index); 2 work units at the point, newest collect_end used",
+  "days": 203,
+  "qMin": 0.248,
+  "qMax": 16.48
+ },
+ {
+  "site": "05063398",
+  "ratio": 0.0168,
+  "date": "2024-03-18..2024-05-06",
+  "qL": 0.739,
+  "q2": 43.891,
+  "note": "3DEP work unit MN_RedRiver_1_D23 (QL 1); collection window 50 days, qL = median daily mean over 50 days (no exact flight date in the index)",
+  "days": 50,
+  "qMin": 0.416,
+  "qMax": 2.818
+ },
+ {
+  "site": "03202750",
+  "ratio": 0.021,
+  "date": "2019-03-11..2019-04-16",
+  "qL": 2.41,
+  "q2": 114.966,
+  "note": "3DEP work unit WV_FEMAR3_Southcentral_B4_2018 (QL 2); collection window 37 days, qL = median daily mean over 37 days (no exact flight date in the index)",
+  "days": 37,
+  "qMin": 1.552,
+  "qMax": 18.179
+ },
+ {
+  "site": "01452000",
+  "ratio": 0.0027,
+  "date": "2024-11-25..2024-12-07",
+  "qL": 0.232,
+  "q2": 87.357,
+  "note": "3DEP work unit PA_AllentownOrthoLidar_1_D24 (QL 1); collection window 13 days, qL = median daily mean over 13 days (no exact flight date in the index); 3 work units at the point, newest collect_end used",
+  "days": 13,
+  "qMin": 0.201,
+  "qMax": 0.748
+ },
+ {
+  "site": "010965852",
+  "ratio": 0.1445,
+  "date": "2019-11-23..2020-04-23",
+  "qL": 3.087,
+  "q2": 21.365,
+  "note": "3DEP work unit NH_Coastal_1_2019 (QL 1); collection window 153 days, qL = median daily mean over 153 days (no exact flight date in the index)",
+  "days": 153,
+  "qMin": 1.371,
+  "qMax": 14.64
+ },
+ {
+  "site": "03431060",
+  "ratio": 0.0195,
+  "date": "2022-03-20..2022-03-21",
+  "qL": 4.545,
+  "q2": 233.614,
+  "note": "3DEP work unit TN_DavidsonCo_1_2022 (QL 1); collection window 2 days, qL = median daily mean over 2 days (no exact flight date in the index); 2 work units at the point, newest collect_end used",
+  "days": 2,
+  "qMin": 4.134,
+  "qMax": 4.955
+ },
+ {
+  "site": "10265150",
+  "ratio": 0.3179,
+  "date": "2022-06-04..2022-09-17",
+  "qL": 1.053,
+  "q2": 3.313,
+  "note": "3DEP work unit CA_SierraNevada_13_B22 (QL 1); collection window 106 days, qL = median daily mean over 106 days (no exact flight date in the index); 2 work units at the point, newest collect_end used",
+  "days": 106,
+  "qMin": 0.847,
+  "qMax": 1.47
+ }
+]
