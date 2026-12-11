@@ -1,0 +1,1058 @@
+[
+ {
+  "site": "09143000",
+  "state": "Colorado",
+  "variant": "G3",
+  "run": "2026-12-08_164257",
+  "filedError": -0.29,
+  "defaultReproduces": true,
+  "defaultError": -0.29,
+  "defaultScored": true,
+  "defaultKept": [
+   3.143,
+   3.143,
+   3.568,
+   3.738,
+   3.823,
+   4.814,
+   4.899,
+   5.097,
+   8.099
+  ],
+  "inclusiveError": -0.29,
+  "inclusiveKept": [
+   3.143,
+   3.143,
+   3.568,
+   3.738,
+   3.823,
+   4.814,
+   4.899,
+   5.097,
+   8.099
+  ],
+  "stationError": -0.254,
+  "stationScored": true,
+  "stationWhy": null,
+  "stationKept": [
+   3.143,
+   3.143,
+   3.568,
+   3.738,
+   3.823,
+   4.814,
+   4.899,
+   5.097,
+   8.099
+  ],
+  "stationReads": [
+   "8.1:station",
+   "5.04:station",
+   "3.14:station"
+  ],
+  "stationCells": 9,
+  "levelsDefault": [
+   2512.843,
+   2512.655,
+   2512.502
+  ],
+  "levelsStation": [
+   2512.878,
+   2512.692,
+   2512.538
+  ],
+  "stationSteady": "all steps steady",
+  "stationSetup": "ok",
+  "clamped": [],
+  "filedProjectLabel": "C2 09143000 G3",
+  "station20Error": -0.228,
+  "station20Reads": "SSS",
+  "stationReadsShort": "SSS",
+  "change": 0.036
+ },
+ {
+  "site": "06402430",
+  "state": "South Dakota",
+  "variant": "G3",
+  "run": "2026-12-08_165211",
+  "filedError": -0.336,
+  "defaultReproduces": true,
+  "defaultError": -0.336,
+  "defaultScored": true,
+  "defaultKept": [
+   0.202,
+   0.212,
+   0.214,
+   0.216,
+   0.216,
+   0.217,
+   0.262,
+   0.294,
+   0.306,
+   0.326,
+   0.348,
+   0.394,
+   0.447,
+   0.464,
+   0.85,
+   1.396
+  ],
+  "inclusiveError": -0.331,
+  "inclusiveKept": [
+   0.193,
+   0.202,
+   0.212,
+   0.214,
+   0.216,
+   0.216,
+   0.217,
+   0.262,
+   0.294,
+   0.306,
+   0.326,
+   0.348,
+   0.394,
+   0.447,
+   0.464,
+   0.85,
+   1.396
+  ],
+  "stationError": -0.331,
+  "stationScored": true,
+  "stationWhy": null,
+  "stationKept": [
+   0.193,
+   0.202,
+   0.212,
+   0.214,
+   0.216,
+   0.216,
+   0.217,
+   0.262,
+   0.294,
+   0.306,
+   0.326,
+   0.348,
+   0.394,
+   0.447,
+   0.464,
+   0.85,
+   1.396
+  ],
+  "stationReads": [
+   "1.4:window50(no wet station cell)",
+   "0.52:window50(no wet station cell)",
+   "0.19:window50(no wet station cell)"
+  ],
+  "stationCells": 0,
+  "levelsDefault": [
+   1254.871,
+   1254.74,
+   1254.729
+  ],
+  "levelsStation": [
+   1254.871,
+   1254.74,
+   1254.729
+  ],
+  "stationSteady": "all steps steady",
+  "stationSetup": "ok",
+  "clamped": [
+   "0.193->lowest step"
+  ],
+  "filedProjectLabel": "C2 06402430 G3",
+  "station20Error": -0.331,
+  "station20Reads": "WWW",
+  "stationReadsShort": "WWW",
+  "change": 0.005
+ },
+ {
+  "site": "0242354750",
+  "state": "Alabama",
+  "variant": "G3",
+  "run": "2026-12-08_195642",
+  "filedError": -0.123,
+  "defaultReproduces": true,
+  "defaultError": -0.123,
+  "defaultScored": true,
+  "defaultKept": [
+   41.626,
+   42.192,
+   42.192
+  ],
+  "inclusiveError": -0.034,
+  "inclusiveKept": [
+   33.414,
+   41.626,
+   42.192,
+   42.192
+  ],
+  "stationError": -0.048,
+  "stationScored": true,
+  "stationWhy": null,
+  "stationKept": [
+   33.414,
+   41.626,
+   42.192,
+   42.192
+  ],
+  "stationReads": [
+   "42.19:station",
+   "37.55:station",
+   "33.41:station"
+  ],
+  "stationCells": 11,
+  "levelsDefault": [
+   133.677,
+   133.566,
+   133.459
+  ],
+  "levelsStation": [
+   133.663,
+   133.554,
+   133.447
+  ],
+  "stationSteady": "all steps steady",
+  "stationSetup": "ok",
+  "clamped": [
+   "33.414->lowest step"
+  ],
+  "filedProjectLabel": "C2 0242354750 G3",
+  "station20Error": -0.035,
+  "station20Reads": "SSS",
+  "stationReadsShort": "SSS",
+  "change": 0.075
+ },
+ {
+  "site": "05063398",
+  "state": "Minnesota",
+  "variant": "G3",
+  "run": "2026-12-08_203915",
+  "filedError": 0.477,
+  "defaultReproduces": true,
+  "defaultError": 0.477,
+  "defaultScored": true,
+  "defaultKept": [
+   21.974,
+   22.257,
+   23.645,
+   41.059
+  ],
+  "inclusiveError": 0.477,
+  "inclusiveKept": [
+   21.974,
+   22.257,
+   23.645,
+   41.059
+  ],
+  "stationError": 0.47,
+  "stationScored": true,
+  "stationWhy": null,
+  "stationKept": [
+   21.974,
+   22.257,
+   23.645,
+   41.059
+  ],
+  "stationReads": [
+   "41.06:station",
+   "30.04:station",
+   "21.97:station"
+  ],
+  "stationCells": 9,
+  "levelsDefault": [
+   294.318,
+   294.177,
+   294.063
+  ],
+  "levelsStation": [
+   294.296,
+   294.172,
+   294.062
+  ],
+  "stationSteady": "all steps steady",
+  "stationSetup": "ok",
+  "clamped": [],
+  "filedProjectLabel": "C2 05063398 G3",
+  "station20Error": 0.465,
+  "station20Reads": "SSS",
+  "stationReadsShort": "SSS",
+  "change": -0.007
+ },
+ {
+  "site": "05063398",
+  "state": "Minnesota",
+  "variant": "G36-K1",
+  "run": "2026-12-10_135744",
+  "filedError": 0.321,
+  "defaultReproduces": true,
+  "defaultError": 0.321,
+  "defaultScored": true,
+  "defaultKept": [
+   21.974,
+   22.257,
+   23.645,
+   41.059
+  ],
+  "inclusiveError": 0.321,
+  "inclusiveKept": [
+   21.974,
+   22.257,
+   23.645,
+   41.059
+  ],
+  "stationError": 0.333,
+  "stationScored": true,
+  "stationWhy": null,
+  "stationKept": [
+   21.974,
+   22.257,
+   23.645,
+   41.059
+  ],
+  "stationReads": [
+   "41.06:station",
+   "30.04:station",
+   "21.97:station"
+  ],
+  "stationCells": 9,
+  "levelsDefault": [
+   294.127,
+   294.012,
+   293.923
+  ],
+  "levelsStation": [
+   294.141,
+   294.028,
+   293.933
+  ],
+  "stationSteady": "all steps steady",
+  "stationSetup": "ok",
+  "clamped": [],
+  "filedProjectLabel": "C2 05063398 G36",
+  "station20Error": 0.316,
+  "station20Reads": "SSS",
+  "stationReadsShort": "SSS",
+  "change": 0.012
+ },
+ {
+  "site": "05063398",
+  "state": "Minnesota",
+  "variant": "G36S",
+  "run": "2026-12-11_121140",
+  "filedError": -0.21,
+  "defaultReproduces": true,
+  "defaultError": -0.21,
+  "defaultScored": true,
+  "defaultKept": [
+   22.257,
+   23.645,
+   41.059
+  ],
+  "inclusiveError": -0.268,
+  "inclusiveKept": [
+   21.974,
+   22.257,
+   23.645,
+   41.059
+  ],
+  "stationError": -0.278,
+  "stationScored": true,
+  "stationWhy": null,
+  "stationKept": [
+   21.974,
+   22.257,
+   23.645,
+   41.059
+  ],
+  "stationReads": [
+   "41.06:station",
+   "30.04:station",
+   "21.97:station"
+  ],
+  "stationCells": 9,
+  "levelsDefault": [
+   293.651,
+   293.466,
+   293.297
+  ],
+  "levelsStation": [
+   293.635,
+   293.448,
+   293.289
+  ],
+  "stationSteady": "all steps steady",
+  "stationSetup": "ok",
+  "clamped": [
+   "21.974->lowest step"
+  ],
+  "filedProjectLabel": "C2 05063398 G36S",
+  "station20Error": -0.278,
+  "station20Reads": "SSS",
+  "stationReadsShort": "SSS",
+  "change": -0.068
+ },
+ {
+  "site": "03202750",
+  "state": "West Virginia",
+  "variant": "G3",
+  "run": "2026-12-08_171218",
+  "filedError": 0.605,
+  "defaultReproduces": true,
+  "defaultError": 0.605,
+  "defaultScored": true,
+  "defaultKept": [
+   87.499,
+   181.794,
+   185.475
+  ],
+  "inclusiveError": 0.645,
+  "inclusiveKept": [
+   68.244,
+   87.499,
+   181.794,
+   185.475
+  ],
+  "stationError": 0.647,
+  "stationScored": true,
+  "stationWhy": null,
+  "stationKept": [
+   68.244,
+   87.499,
+   181.794,
+   185.475
+  ],
+  "stationReads": [
+   "185.47:station",
+   "112.51:station",
+   "68.24:station"
+  ],
+  "stationCells": 11,
+  "levelsDefault": [
+   349.417,
+   348.69,
+   348.123
+  ],
+  "levelsStation": [
+   349.417,
+   348.691,
+   348.125
+  ],
+  "stationSteady": "all steps steady",
+  "stationSetup": "ok",
+  "clamped": [
+   "68.244->lowest step"
+  ],
+  "filedProjectLabel": "C2 03202750 G3",
+  "station20Error": 0.647,
+  "station20Reads": "SSS",
+  "stationReadsShort": "SSS",
+  "change": 0.042
+ },
+ {
+  "site": "01452000",
+  "state": "Pennsylvania",
+  "variant": "G3",
+  "run": "2026-12-08_210214",
+  "filedError": -0.042,
+  "defaultReproduces": true,
+  "defaultError": -0.042,
+  "defaultScored": true,
+  "defaultKept": [
+   63.43,
+   63.996,
+   81.553
+  ],
+  "inclusiveError": -0.042,
+  "inclusiveKept": [
+   63.43,
+   63.996,
+   81.553
+  ],
+  "stationError": -0.042,
+  "stationScored": true,
+  "stationWhy": null,
+  "stationKept": [
+   63.43,
+   63.996,
+   81.553
+  ],
+  "stationReads": [
+   "81.55:station",
+   "71.92:station",
+   "63.43:station"
+  ],
+  "stationCells": 9,
+  "levelsDefault": [
+   80.248,
+   80.153,
+   80.062
+  ],
+  "levelsStation": [
+   80.248,
+   80.153,
+   80.062
+  ],
+  "stationSteady": "all steps steady",
+  "stationSetup": "ok",
+  "clamped": [],
+  "filedProjectLabel": "C2 01452000 G3",
+  "station20Error": -0.041,
+  "station20Reads": "SSS",
+  "stationReadsShort": "SSS",
+  "change": 0
+ },
+ {
+  "site": "01452000",
+  "state": "Pennsylvania",
+  "variant": "G36-K1",
+  "run": "2026-12-10_203543",
+  "filedError": -0.164,
+  "defaultReproduces": true,
+  "defaultError": -0.164,
+  "defaultScored": true,
+  "defaultKept": [
+   63.43,
+   63.996,
+   81.553
+  ],
+  "inclusiveError": -0.164,
+  "inclusiveKept": [
+   63.43,
+   63.996,
+   81.553
+  ],
+  "stationError": -0.164,
+  "stationScored": true,
+  "stationWhy": null,
+  "stationKept": [
+   63.43,
+   63.996,
+   81.553
+  ],
+  "stationReads": [
+   "81.55:station",
+   "71.92:station",
+   "63.43:station"
+  ],
+  "stationCells": 9,
+  "levelsDefault": [
+   80.136,
+   80.032,
+   79.935
+  ],
+  "levelsStation": [
+   80.136,
+   80.032,
+   79.935
+  ],
+  "stationSteady": "all steps steady",
+  "stationSetup": "ok",
+  "clamped": [],
+  "filedProjectLabel": "C2 01452000 G36",
+  "station20Error": -0.163,
+  "station20Reads": "SSS",
+  "stationReadsShort": "SSS",
+  "change": 0
+ },
+ {
+  "site": "01452000",
+  "state": "Pennsylvania",
+  "variant": "G36S",
+  "run": "2026-12-11_134041",
+  "filedError": -0.199,
+  "defaultReproduces": true,
+  "defaultError": -0.199,
+  "defaultScored": true,
+  "defaultKept": [
+   63.43,
+   63.996,
+   81.553
+  ],
+  "inclusiveError": -0.199,
+  "inclusiveKept": [
+   63.43,
+   63.996,
+   81.553
+  ],
+  "stationError": -0.199,
+  "stationScored": true,
+  "stationWhy": null,
+  "stationKept": [
+   63.43,
+   63.996,
+   81.553
+  ],
+  "stationReads": [
+   "81.55:station",
+   "71.92:station",
+   "63.43:station"
+  ],
+  "stationCells": 9,
+  "levelsDefault": [
+   80.096,
+   79.996,
+   79.903
+  ],
+  "levelsStation": [
+   80.096,
+   79.996,
+   79.903
+  ],
+  "stationSteady": "all steps steady",
+  "stationSetup": "ok",
+  "clamped": [],
+  "filedProjectLabel": "C2 01452000 G36S",
+  "station20Error": -0.195,
+  "station20Reads": "SSS",
+  "stationReadsShort": "SSS",
+  "change": 0
+ },
+ {
+  "site": "04276842",
+  "state": "New York",
+  "variant": "G3",
+  "run": "2026-12-08_181602",
+  "filedError": 1.121,
+  "defaultReproduces": true,
+  "defaultError": 1.121,
+  "defaultScored": true,
+  "defaultKept": [
+   18.604,
+   21.464,
+   30.865,
+   48.988
+  ],
+  "inclusiveError": 1.121,
+  "inclusiveKept": [
+   18.604,
+   21.464,
+   30.865,
+   48.988
+  ],
+  "stationError": 0.951,
+  "stationScored": true,
+  "stationWhy": null,
+  "stationKept": [
+   18.604,
+   21.464,
+   30.865,
+   48.988
+  ],
+  "stationReads": [
+   "48.99:station",
+   "30.19:station",
+   "18.6:station"
+  ],
+  "stationCells": 9,
+  "levelsDefault": [
+   67.882,
+   67.611,
+   67.403
+  ],
+  "levelsStation": [
+   67.658,
+   67.426,
+   67.276
+  ],
+  "stationSteady": "all steps steady",
+  "stationSetup": "ok",
+  "clamped": [],
+  "filedProjectLabel": "C2 04276842 G3",
+  "station20Error": 0.951,
+  "station20Reads": "SSS",
+  "stationReadsShort": "SSS",
+  "change": -0.17
+ },
+ {
+  "site": "04276842",
+  "state": "New York",
+  "variant": "G36-K1",
+  "run": "2026-12-10_155418",
+  "filedError": -0.505,
+  "defaultReproduces": true,
+  "defaultError": -0.505,
+  "defaultScored": true,
+  "defaultKept": [
+   18.604,
+   21.464,
+   30.865,
+   48.988
+  ],
+  "inclusiveError": -0.505,
+  "inclusiveKept": [
+   18.604,
+   21.464,
+   30.865,
+   48.988
+  ],
+  "stationError": null,
+  "stationScored": false,
+  "stationWhy": "2 of 3 steps not steady",
+  "stationKept": [],
+  "stationReads": [
+   "48.99:station",
+   "30.19:station",
+   "18.6:window50(no wet station cell)"
+  ],
+  "stationCells": 9,
+  "levelsDefault": [
+   66.462,
+   65.977,
+   65.657
+  ],
+  "levelsStation": [
+   65.157,
+   65.415,
+   65.657
+  ],
+  "stationSteady": "2 of 3 steps not steady",
+  "stationSetup": "ok",
+  "clamped": [],
+  "filedProjectLabel": "C2 04276842 G36",
+  "station20Error": -1.116,
+  "station20Reads": "SSS",
+  "stationReadsShort": "SSW",
+  "change": 0.505
+ },
+ {
+  "site": "010965852",
+  "state": "New Hampshire",
+  "variant": "G3",
+  "run": "2026-12-08_213030",
+  "filedError": 0.738,
+  "defaultReproduces": true,
+  "defaultError": 0.738,
+  "defaultScored": true,
+  "defaultKept": [
+   18.094,
+   23.163,
+   26.221,
+   38.794,
+   39.077
+  ],
+  "inclusiveError": 0.759,
+  "inclusiveKept": [
+   14.696,
+   18.094,
+   23.163,
+   26.221,
+   38.794,
+   39.077
+  ],
+  "stationError": 0.728,
+  "stationScored": true,
+  "stationWhy": null,
+  "stationKept": [
+   14.696,
+   18.094,
+   23.163,
+   26.221,
+   38.794,
+   39.077
+  ],
+  "stationReads": [
+   "39.08:station",
+   "23.96:station",
+   "14.7:station"
+  ],
+  "stationCells": 11,
+  "levelsDefault": [
+   49.62,
+   49.24,
+   48.889
+  ],
+  "levelsStation": [
+   49.592,
+   49.197,
+   48.871
+  ],
+  "stationSteady": "all steps steady",
+  "stationSetup": "ok",
+  "clamped": [
+   "14.696->lowest step"
+  ],
+  "filedProjectLabel": "C2 010965852 G3",
+  "station20Error": 0.769,
+  "station20Reads": "SSS",
+  "stationReadsShort": "SSS",
+  "change": -0.01
+ },
+ {
+  "site": "010965852",
+  "state": "New Hampshire",
+  "variant": "G36-K1",
+  "run": "2026-12-10_150311",
+  "filedError": 0.561,
+  "defaultReproduces": true,
+  "defaultError": 0.561,
+  "defaultScored": true,
+  "defaultKept": [
+   18.094,
+   23.163,
+   26.221,
+   38.794,
+   39.077
+  ],
+  "inclusiveError": 0.578,
+  "inclusiveKept": [
+   14.696,
+   18.094,
+   23.163,
+   26.221,
+   38.794,
+   39.077
+  ],
+  "stationError": 0.572,
+  "stationScored": true,
+  "stationWhy": null,
+  "stationKept": [
+   14.696,
+   18.094,
+   23.163,
+   26.221,
+   38.794,
+   39.077
+  ],
+  "stationReads": [
+   "39.08:station",
+   "23.96:station",
+   "14.7:station"
+  ],
+  "stationCells": 11,
+  "levelsDefault": [
+   49.46,
+   49.053,
+   48.689
+  ],
+  "levelsStation": [
+   49.445,
+   49.051,
+   48.689
+  ],
+  "stationSteady": "all steps steady",
+  "stationSetup": "ok",
+  "clamped": [
+   "14.696->lowest step"
+  ],
+  "filedProjectLabel": "C2 010965852 G36",
+  "station20Error": 0.581,
+  "station20Reads": "SSS",
+  "stationReadsShort": "SSS",
+  "change": 0.011
+ },
+ {
+  "site": "010965852",
+  "state": "New Hampshire",
+  "variant": "G36S",
+  "run": "2026-12-11_131450",
+  "filedError": 0.079,
+  "defaultReproduces": true,
+  "defaultError": 0.079,
+  "defaultScored": true,
+  "defaultKept": [
+   14.696,
+   18.094,
+   23.163,
+   26.221,
+   38.794,
+   39.077
+  ],
+  "inclusiveError": 0.079,
+  "inclusiveKept": [
+   14.696,
+   18.094,
+   23.163,
+   26.221,
+   38.794,
+   39.077
+  ],
+  "stationError": 0.057,
+  "stationScored": true,
+  "stationWhy": null,
+  "stationKept": [
+   14.696,
+   18.094,
+   23.163,
+   26.221,
+   38.794,
+   39.077
+  ],
+  "stationReads": [
+   "39.08:station",
+   "23.96:station",
+   "14.7:station"
+  ],
+  "stationCells": 11,
+  "levelsDefault": [
+   49.035,
+   48.535,
+   48.116
+  ],
+  "levelsStation": [
+   49.011,
+   48.51,
+   48.103
+  ],
+  "stationSteady": "all steps steady",
+  "stationSetup": "ok",
+  "clamped": [],
+  "filedProjectLabel": "C2 010965852 G36S",
+  "station20Error": 0.092,
+  "station20Reads": "SSS",
+  "stationReadsShort": "SSS",
+  "change": -0.022
+ },
+ {
+  "site": "03431060",
+  "state": "Tennessee",
+  "variant": "G3",
+  "run": "2026-12-08_222933",
+  "filedError": 0.538,
+  "defaultReproduces": true,
+  "defaultError": 0.538,
+  "defaultScored": true,
+  "defaultKept": [
+   181.794,
+   236.163
+  ],
+  "inclusiveError": 0.695,
+  "inclusiveKept": [
+   154.044,
+   181.794,
+   236.163
+  ],
+  "stationError": 0.695,
+  "stationScored": true,
+  "stationWhy": null,
+  "stationKept": [
+   154.044,
+   181.794,
+   236.163
+  ],
+  "stationReads": [
+   "236.16:window50(no wet station cell)",
+   "190.73:window50(no wet station cell)",
+   "154.04:window50(no wet station cell)"
+  ],
+  "stationCells": 0,
+  "levelsDefault": [
+   136.845,
+   136.58,
+   136.304
+  ],
+  "levelsStation": [
+   136.845,
+   136.58,
+   136.304
+  ],
+  "stationSteady": "all steps steady",
+  "stationSetup": "ok",
+  "clamped": [
+   "154.044->lowest step"
+  ],
+  "filedProjectLabel": "C2 03431060 G3",
+  "station20Error": 0.718,
+  "station20Reads": "SSS",
+  "stationReadsShort": "WWW",
+  "change": 0.157
+ },
+ {
+  "site": "10265150",
+  "state": "California",
+  "variant": "G3",
+  "run": "2026-12-08_225219",
+  "filedError": -0.464,
+  "defaultReproduces": true,
+  "defaultError": -0.464,
+  "defaultScored": true,
+  "defaultKept": [
+   1.662,
+   1.716,
+   1.775,
+   1.795,
+   1.824,
+   1.897,
+   2.166,
+   2.186,
+   2.254,
+   2.364,
+   2.806,
+   2.86,
+   3.002,
+   3.483,
+   5.239,
+   5.295,
+   6.088,
+   7.985
+  ],
+  "inclusiveError": -0.464,
+  "inclusiveKept": [
+   1.662,
+   1.716,
+   1.775,
+   1.795,
+   1.824,
+   1.897,
+   2.166,
+   2.186,
+   2.254,
+   2.364,
+   2.806,
+   2.86,
+   3.002,
+   3.483,
+   5.239,
+   5.295,
+   6.088,
+   7.985
+  ],
+  "stationError": -0.464,
+  "stationScored": true,
+  "stationWhy": null,
+  "stationKept": [
+   1.662,
+   1.716,
+   1.775,
+   1.795,
+   1.824,
+   1.897,
+   2.166,
+   2.186,
+   2.254,
+   2.364,
+   2.806,
+   2.86,
+   3.002,
+   3.483,
+   5.239,
+   5.295,
+   6.088,
+   7.985
+  ],
+  "stationReads": [
+   "7.99:window50(no wet station cell)",
+   "3.64:window50(no wet station cell)",
+   "1.66:window50(no wet station cell)"
+  ],
+  "stationCells": 0,
+  "levelsDefault": [
+   2119.612,
+   2119.404,
+   2119.262
+  ],
+  "levelsStation": [
+   2119.612,
+   2119.404,
+   2119.262
+  ],
+  "stationSteady": "all steps steady",
+  "stationSetup": "ok",
+  "clamped": [],
+  "filedProjectLabel": "C2 10265150 G3",
+  "station20Error": -0.464,
+  "station20Reads": "WWW",
+  "stationReadsShort": "WWW",
+  "change": 0
+ }
+]

@@ -35,6 +35,10 @@
   "nwis_alt_datum": "NAVD88",
   "nwis_drain_mi2": "27.4",
   "datum_diff_m": 0.0,
+  "station_xy": [
+   252777.44,
+   4318949.0
+  ],
   "gauge_off_stem_m": 25.6,
   "gauge_off_nhd_line_m": 67.7,
   "g3_level_gauge_cells_m": 2512.843,
@@ -221,6 +225,10 @@
   "nwis_alt_datum": "NAVD88",
   "nwis_drain_mi2": "45.6",
   "datum_diff_m": 0.0,
+  "station_xy": [
+   623100.7,
+   4826533.27
+  ],
   "gauge_off_stem_m": 72.2,
   "gauge_off_nhd_line_m": 79.9,
   "g3_level_gauge_cells_m": 1254.871,
@@ -418,6 +426,10 @@
   "nwis_alt_datum": "NAVD88",
   "nwis_drain_mi2": "25.6",
   "datum_diff_m": 0.0,
+  "station_xy": [
+   518013.95,
+   3686056.66
+  ],
   "gauge_off_stem_m": 9.9,
   "gauge_off_nhd_line_m": 34.9,
   "g3_level_gauge_cells_m": 133.677,
@@ -536,6 +548,10 @@
   "nwis_alt_datum": "NAVD88",
   "nwis_drain_mi2": "190",
   "datum_diff_m": 0.0,
+  "station_xy": [
+   698300.36,
+   5221070.36
+  ],
   "gauge_off_stem_m": 1.1,
   "gauge_off_nhd_line_m": 48.4,
   "g3_level_gauge_cells_m": 294.318,
@@ -662,6 +678,10 @@
   "nwis_alt_datum": "NAVD88",
   "nwis_drain_mi2": "126",
   "datum_diff_m": 0.0,
+  "station_xy": [
+   437554.48,
+   4164255.45
+  ],
   "gauge_off_stem_m": 30.3,
   "gauge_off_nhd_line_m": 68.9,
   "g3_level_gauge_cells_m": 349.417,
@@ -790,6 +810,10 @@
   "nwis_alt_datum": "NAVD88",
   "nwis_drain_mi2": "75.8",
   "datum_diff_m": 0.0,
+  "station_xy": [
+   459198.92,
+   4497043.28
+  ],
   "gauge_off_stem_m": 16.7,
   "gauge_off_nhd_line_m": 79.2,
   "g3_level_gauge_cells_m": 80.248,
@@ -912,6 +936,10 @@
   "nwis_alt_datum": "NAVD88",
   "nwis_drain_mi2": "51.6",
   "datum_diff_m": 0.0,
+  "station_xy": [
+   623295.79,
+   4866647.99
+  ],
   "gauge_off_stem_m": 14.4,
   "gauge_off_nhd_line_m": 6.9,
   "g3_level_gauge_cells_m": 67.882,
@@ -1040,6 +1068,10 @@
   "nwis_alt_datum": "NAVD88",
   "nwis_drain_mi2": "47.8",
   "datum_diff_m": 0.0,
+  "station_xy": [
+   307458.03,
+   4739435.59
+  ],
   "gauge_off_stem_m": 49.9,
   "gauge_off_nhd_line_m": 62.3,
   "g3_level_gauge_cells_m": 49.62,
@@ -1177,6 +1209,10 @@
   "nwis_alt_datum": "NAVD88",
   "nwis_drain_mi2": "93.4",
   "datum_diff_m": 0.0,
+  "station_xy": [
+   525293.16,
+   3997047.17
+  ],
   "gauge_off_stem_m": 23.2,
   "gauge_off_nhd_line_m": 204.1,
   "g3_level_gauge_cells_m": 136.845,
@@ -1299,6 +1335,10 @@
   "nwis_alt_datum": "NAVD88",
   "nwis_drain_mi2": "68.3",
   "datum_diff_m": 0.0,
+  "station_xy": [
+   339678.36,
+   4170637.76
+  ],
   "gauge_off_stem_m": 22.7,
   "gauge_off_nhd_line_m": 42.0,
   "g3_level_gauge_cells_m": 2119.612,

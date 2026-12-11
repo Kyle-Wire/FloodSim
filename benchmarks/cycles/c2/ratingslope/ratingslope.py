@@ -70,7 +70,7 @@ def one(s):
     lo = minimum_filter(np.where(np.isfinite(L), L, 1e9), 7); zp = lo[Y.astype(int), X.astype(int)].astype(float); zp[zp > 1e8] = np.nan
     ig = int(np.argmin(np.hypot(X - g[0], Y - g[1]))); ch = np.arange(len(X)) - ig; mm = np.isfinite(zp)
     if np.polyfit(ch[mm], zp[mm], 1)[0] > 0: X, Y, zp = X[::-1], Y[::-1], zp[::-1]; ig = len(X) - 1 - ig; ch = np.arange(len(X)) - ig
-    o['gauge_off_stem_m'] = round(float(np.hypot(X[ig] - g[0], Y[ig] - g[1])), 1); o['gauge_off_nhd_line_m'] = round(float(rt1.get('gaugeOffLineM') or 0), 1)
+    o['station_xy'] = [round(float(x0 + X[ig]), 2), round(float(y1 - Y[ig]), 2)]; o['gauge_off_stem_m'] = round(float(np.hypot(X[ig] - g[0], Y[ig] - g[1])), 1); o['gauge_off_nhd_line_m'] = round(float(rt1.get('gaugeOffLineM') or 0), 1)
     o['g3_level_gauge_cells_m'] = round(max(z), 3)
     # where the scored gauge cells sit on the stem (score.mjs reads the level there)
     gc = json.load(open(os.path.join(run, 'gauge_cells.json'), encoding='utf-8'))['gauges'][0]['cells']; used = [c for c in gc if c.get('used')]
