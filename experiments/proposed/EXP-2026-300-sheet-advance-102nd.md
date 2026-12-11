@@ -36,3 +36,18 @@ gutters). So 300 is cut to ONE run: 2 m, n x1, no drains. The 1 m and n x0.5 run
 102nd St 2 in or more short of the edge peak. Pass line 4 is read on the one run: within 1 in at all four streets drops
 H4 for the real geometry too. Harness `benchmarks/tidal/sandbox/sheet.mjs` (self-test passes: lake at rest 0.000 mm,
 books 0.0000 %); tide from `fetch_tide.mjs`.
+
+## Result (append only, never edit the lines above)
+11 Dec 2026, 23:30Z. **STOPPED, no answer.** Harness `sheet.mjs` (56e1919, de398ea): self-test passes on THE-COW and in
+the cloud (lake at rest 0.000 mm, books 0.0000 % at 1 m and 2 m). The real Hamilton box (716 x 898 m at 2 m) needs about
+285 s of wall time per 5 simulated minutes while the land is still dry, about 2.4 h of CPU for the high-tide window. The
+time step is not set by the deep held water (`--fbed 0.5` changed the step count by 1 %). Three attempts were stopped:
+(1) the full 23:00-04:30Z window was too long for the approval; (2) and (3) the cut window 00:15-02:45Z was paused at
+sim 00:40Z under the coordinator's rule, because pluvial EXP-201 on the same CPU had slowed 37 % on two ticks. All five
+sensors were dry up to an edge level of 1.267 m, as expected: every path crest is at 1.19-1.31 m and the water had not
+yet crossed. No sensor peak was read.
+Learned: compound's EXP-2026-500 S1 already answers the main question (the solver holds the tide level on a flat street
+with no drains). The only thing 300 would add is the real crests after coarsening, and that does not justify 2.5 h of
+shared CPU. Not rerun. The real-geometry check moves into the drains-off control of the joint Hamilton real-drains
+proposal (compound C plus the tidal tide-only twin), which runs on the GPU in minutes. Next most informative step: that
+joint proposal, after compound's outfall-pipe book fix (EXP-2026-501/502) lands.
