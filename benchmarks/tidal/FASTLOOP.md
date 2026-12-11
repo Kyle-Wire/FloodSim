@@ -277,3 +277,15 @@ hamilton and beach84 on two tides, 8 runs:
 Verdict: the A5 rule on the pooled readings, AND the April tide alone must not get worse (its wet median |miss| on
 the A5 read must not rise against TO). Each tide is also shown on its own. If fewer than 4 wet scored readings in
 the pool, add the 16 Nov 2024 tide (replay date 2024-11-17) before reading any score.
+
+### A5.2 (11 Dec 2026, about 11:50Z; after TI2 run 1 of 8 started, before any score or sensor depth was read): the rain screen counts the tide window only
+
+Found while run 1 was going: the app starts a dated replay at the wettest hour of its 3-day window, so the April
+runs carry 3.56 mm (Hamilton) and 2.54 mm (Beach 84) of rain that fell about 31 hours before high water, and the
+scorer's 2.5 mm screen (written for the whole replay) would refuse all four. Rule change, made after launch and said
+so: the screen counts rain from 12 h before to 6 h after high water (the window the dry-day rule was meant for).
+April counts 0 mm there; 19 Aug 2024 (rain 1.5 to 2 h before high water) is still refused. The rain is the same in
+the TO and TI runs and is real weather the sensors also saw. Guard: for each scored sensor the scorer also prints
+the model depth 6 h before high water; a reading with 0.5 in or more there is flagged as possibly rain water and
+shown, not dropped. Nothing else in A5 and A5.1 changes. Run-time note: these replays cover 38 to 41 h, about 45 min
+(Hamilton) and 30 min (Beach 84) a run.
