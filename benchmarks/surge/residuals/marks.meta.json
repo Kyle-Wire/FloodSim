@@ -1,0 +1,41 @@
+{
+ "schema": "physlib-residual-table/1",
+ "engine": "FloodSim",
+ "commit": "673b101764e8",
+ "run": "CT-1371--1835:S4 NJ-1348--1856:S1 NJ-1348--1856:S4 NJ-1348--1856:S5 NJ-1348--1857:S4 NJ-1348--1857:S5 CT-1371--1835:A CT-1371--1835:S2 CT-1372--1828:A CT-1372--1828:S2 NJ-1348--1856:A NJ-1348--1856:S2 NJ-1348--1857:A NJ-1348--1857:S2 NY-1356--1850:A NY-1358--1851:A",
+ "bucket": "DEV",
+ "y": "error_m",
+ "y_def": "model minus observed",
+ "unit": "m",
+ "groups": "case",
+ "coords": [
+  "lon",
+  "lat"
+ ],
+ "inputs": {
+  "model_m": {
+   "unit": "m",
+   "meaning": "the model value at the point (level or depth, as the mark is)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "ground_m": {
+   "unit": "m",
+   "meaning": "lidar ground at the point (NAVD88)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "model_depth_m": {
+   "unit": "m",
+   "meaning": "modelled depth above ground at the point",
+   "uses_obs": false,
+   "cap": null
+  },
+  "observed_m": {
+   "unit": "m",
+   "meaning": "the measured level or depth",
+   "uses_obs": true,
+   "cap": null
+  }
+ }
+}
