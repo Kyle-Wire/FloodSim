@@ -88,7 +88,7 @@ and inlet tiers, no PR), `claude/project-thread-qi310y` (+13, surge probe 5b), p
 2. River: no-survey bed range as product fallback; BO on channel and floodplain n on CPU strips; weir controls at CO/SD/CA.
 3. Tidal: one probe (TD) with drains to shore outfalls, already specified with a forecast.
 4. Compound: components first (tide-only passes dry tides, rain-only inland) before any coupled verdict.
-5. Surge: EXP-2026-402 (`stageHead` GPU parity, ~3 min), then Westport S7, then Michael marks split.
+5. Surge: Westport S7 (stageHead passed GPU parity, EXP-2026-402), then pin, then Michael marks split.
 6. Sea-level rise: rerun L1/L2 only after off-site outlets can hold the edge level (FLD-E1).
 
 ## 11. Agent Instructions
@@ -146,7 +146,8 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
 - EXP-2026-401 (done): one Sandy mark's noise ~1.3 in (low bound; ~1.7-2.4 in across sites), heavy tail. The 2.9 in
   transfer is not mark noise. Forecast (3-5 in) missed.
 - Built behind switches (PR 65): `replayInflow`, `stageHead`, `edgeGaps` report, frozen scorer classes; wlGuard/wlBlend/wlLiftM test-only.
-- Next: EXP-2026-402 stageHead GPU-vs-CPU parity (T3, ~3 min GPU, needs approval); then Westport S7 (T4, full proposal,
+- EXP-2026-402 (done, PASS 11 Dec): stageHead gives the same answer on GPU and CPU (to the mm; off path bit-identical).
+- Next: EXP-2026-403 Westport S6 then S7 (T4, ~1.4 GPU h, proposed, full template,
   verifier); then pin, Michael location-only split, CPU data check. The GPU suite's BR-4 still-water failure does not
   touch stageHead code (T0 review) and is Core's.
 

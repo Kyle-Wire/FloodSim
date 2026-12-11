@@ -25,3 +25,13 @@ full suite on 11 Dec. T0 review: BR-4 sets no stage cells and leaves flags bit 4
 the failure predates this change and belongs to Core.
 
 ## Result (append only, never edit the lines above)
+11 Dec 2026, THE-COW, FloodSim-surge worktree 2c5ad67 (contains e13503f), Edge on the Blackwell GPU, 21:47:11-21:47:37 UTC
+(suite 21 s), log `sparc-live/logs/Flood--surge-exp402.log` ALL_DONE rc=0; exp.py approved by coordinator (21:36Z) and
+Kyle's card tap (21:41Z), finished at 0.01 GPU h.
+- GPU log: `on, GPU edge 0.689 m head 0.999 m stagnation 0.836 m; CPU edge 0.689 head 0.999 stagnation 0.836; off, GPU edge 0.999 head 1.352; off identical true (held level 1 m)`.
+- CPU off path (cloud, same case, `src/solver-cpu.js`): edge 0.999, head 1.352, stagnation 1.180.
+- Pass line: |GPU - CPU| on = 0 mm at the printed mm (<= 2 mm) PASS; off path bit-identical PASS; head overshoot
+  removed 0.353 m on the GPU and 0.353 m on the CPU (within 10 %) PASS. **PASS.**
+- Learned: the held-edge fix is the same on both solvers; with it on, the edge carries the held level as total head
+  (0.999 vs 1.000 m) and the stagnation point sits 0.16 m below the sea instead of 0.18 m above it. Next most
+  informative step: Westport S7 (T4, full proposal, verifier), forecast already written in FASTLOOP P6.
