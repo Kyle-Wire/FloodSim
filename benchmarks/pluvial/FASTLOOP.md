@@ -539,3 +539,17 @@ Note for set C: at E 108th the two nearest city basins (13.5 and 16 m) took 0 an
 Rule "kerbline" follows Bertsch, Glenis and Kilsby (2017, Water 9:925, opened): take the road polygons (OSM highway areas or carriageway buffered by OSM width/lanes), dissolve them, and draw a reference line 0.25 m inside the road edge. Place inlets every 20 m along it (their adapted spacing), and move each to the lowest 2 m street cell within 4.5 m. Add 2 inlets in each filled-dip ponding area deeper than 5 cm that has none within 10 m. Their 50 m-to-pipe filter is dropped (our pipes are synthetic).
 Scored exactly as A10.1 (same 30 boxes, seed 41, same metrics). Pass line: same as A10.1. Expectation: recall 0.6-0.8 (dense), precision 0.25-0.45, count ratio 1.3-2.0. If both rules pass, the one with the higher median CSI (hit / (hit + miss + false), within 8 m) goes forward.
 Reading list check (Kyle's, from an outside AI): opened and real = Bertsch et al. 2017; SWMManywhere (Dobson et al., EMS 186:106358, 2025: manhole locations, outfalls and the street network are the most sensitive parameters); Swiss Territorial Data Lab proj-streetview (manholes on street panoramas, YOLO about 93 % precision / 92 % recall; manholes only, not grates). "SSDGen (JFRM 2026)" was not found by search: unverified, not used.
+
+### A10.1 / A10.2 result (11 Dec 2026, ~3:45 PM ET, all 30 boxes; THE-COW diag/a10/a10_1-scores.csv, a10_1-maps.png, METHOD-a10_1.md written before scoring)
+
+USGS 3DEP returned 502 (an outage) on box 23. One retry per remaining box at 20:30Z was allowed and got all 7 (21 requests, all 200).
+
+| 30 boxes, medians | assumed | corner | kerbline (Bertsch 2017) |
+|---|---|---|---|
+| recall within 8 m | 0.31 | **0.63** | 0.90 |
+| precision within 8 m | 0.30 | **0.42** | 0.15 |
+| placed per real basin | 0.70 | 1.26 | 5.5 |
+| CSI | 0.18 | **0.35** | 0.16 |
+| boxes beating assumed on recall | | 26 of 30 | 30 of 30 |
+
+**Corner: PASS** (recall >= 0.6, precision >= 0.4, >= 20 of 30), by thin margins (0.03, 0.02), so it is called a pass, not a big win. All three numbers sit inside the expectation written first. **Kerbline: FAIL** on precision (0.15); its expectation of 0.25-0.45 did not hold here. Corner becomes the candidate inlet source for cities with no inlet map. Its first model test (GPU at Linden, W 125th, E 108th, Gun Hill, forecast first) is held under Kyle's 11 Dec "lighter testing" call. In NYC, real DEP basins are the default (FloodSim PR 67).
