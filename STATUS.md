@@ -57,6 +57,7 @@ whether thin-sheet advance over flat streets is too slow (compound path check, s
 | ID | Hypothesis | Stage | Owner | Status |
 |---|---|---|---|---|
 | (none) | All flood work paused 11 Dec 3:44 PM ET. New work starts with an EXP id from this repo's block (rules §1). | | | |
+| FloodSim/EXP-2026-201 | Inlet positions explain the too-deep group; drains-off bound says whether inlets can matter at the too-dry sites | T3 (CPU) | Street ponding | proposed, needs exp.py approval (CPU > 1 h) |
 
 ## 6. Approved Experiment Queue
 
@@ -114,7 +115,7 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
 - Held-out: unscored RT-2/RT-3 gauges are TEST; RT-1, walls, E4-E9, the 10 c2 sites are DEV.
 
 ## Street ponding and drains (pluvial)
-Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11).
+Owner: the ponding thread ("Improve street ponding under the new standard" from 11 Dec; before: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11), Stages 1-4 in `benchmarks/pluvial/STAGES-1-4.md`.
 
 - Baseline (10 NYC FloodNet sensors, two storms): typical miss 3.5-4.8 in, wet/dry 3-4 of 10. The model barely changes between
   storms while sensors swing (model too stiff: 0.05 vs 0.19 in per mm/h of 5-min rain, post hoc).
@@ -124,7 +125,12 @@ Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared
 - Drains off at Linden (A9 job 1): 22.5 in vs 12.2 with drains (forecast 13.5 missed by 9 in).
 - Scoring: low-point score (publisher's datum) reported second, not official (6 of 10 wet/dry in August).
 - Paused: A11 CPU sandbox (assumed vs corner vs real inlets at Linden/Wallabout/Bell) not run; A9 held after job 1.
-- Open: PR 67 (NYC basins default on, Kyle approved); branch ponding-stiffness has no PR; CHI decision line + pin move owed.
+- Open: PR 67 (NYC basins default on, Kyle approved); branch ponding-stiffness now rides in the Stages 1-4 PR; CHI decision line + pin move owed.
+- Stage 2 (11 Dec): 12 of 19 rows too deep, 5 too dry; 7 of the 12 too-deep rows rest on unconfirmed sensor zeros. Model
+  wets 8-35 min early at 8 of 10 wet-sensor rows (rain only 2-8 min early). Grate law: deep-pond intake high by every
+  reference; thin-film references disagree (Sheffield lab vs Xia field fit).
+- Hypotheses H1-H7 in STAGES-1-4.md. Next: EXP-2026-201 (CPU replay: assumed vs corner vs real inlets at Linden,
+  Wallabout, Bell, plus drains-off bound at the two too-dry sites). EXP-2026-202 (pond intake law) only if 201's bound allows.
 
 ## Tidal (sunny-day flooding)
 Owner: the tidal thread (last: "Build and test tidal flooding"). Record: `benchmarks/tidal/FASTLOOP.md` (through A6.1), open PR 53.
