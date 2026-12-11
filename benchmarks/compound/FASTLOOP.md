@@ -1,0 +1,199 @@
+# Compound flooding fast loop: rain, tide or surge, and river together
+
+*Written 10 Dec 2026, before any model run at these sites and before any measured depth was compared with a model.
+Two-speed rule: small probes first, widen only on a signal, the exam once.*
+
+Why: FloodSim can put rain, a tide or surge level, a river flow and the drains in one run (INTERFACE.md), and the
+one-system sandbox shows the pieces act on each other correctly in a made-up scene (CASES.md, RESULTS.md). Nothing yet
+says a real street that floods from rain on a high tide comes out right. Compound is where each single-source model
+is weakest: the tide holds the drains shut while the rain falls.
+
+## What is scored: the interaction, not only the total
+
+Every site-episode is run three ways on the same build:
+
+| Key | Run | What it is |
+|---|---|---|
+| **R** | rain only (`tCoast` off: no tide on the edges or outfalls) | the street-ponding answer |
+| **T** | tide only (the day's level, no rain: `dtMode predicted`, `dtDate`, `dtSurge custom` = observed − predicted at high water, as tidal variant T1) | the tidal answer |
+| **C** | both, as the app replays a historic storm (`hist` rain + `tCoast` observed level) | the compound answer |
+
+Scores, as the pluvial and tidal loops: peak depth at the lowest cell within 5 m of the sensor against the sensor's
+peak; wet means 2 in; median |miss| and wet/dry agreement.
+
+Two extra lines only compound can give:
+- **Does compound earn its keep?** C's median |miss| against the better of R and T at each site. If C is no closer
+  than max(R, T), the interaction is not what these streets are missing.
+- **Timing**: the hour of the model's peak against the sensor's (rain peak or high water?), within 1 h.
+
+## Tier 1 (fast loop): NYC street sensors on rain-on-high-tide days
+
+Data: FloodNet NYC (NYC Open Data `kb2e-tjy3`, `aq7i-eu5q`, the 9 Dec 2026 download; licence note as in
+`benchmarks/pluvial/FASTLOOP.md`), NOAA CO-OPS 8518750 The Battery hourly heights (public domain,
+`battery-8518750.json`), MRMS rain through FloodSim's historic replay.
+
+By rule (`select.py`): a compound day has at least 8 tidally-influenced sensors and at least 10 inland sensors
+flooding. The tidal loop takes days with at most 2 inland sensors wet; the pluvial loop scores inland sensors; this
+loop scores tidal sensors on rain days. No sensor-day is scored by two loops. A date the pluvial loop gave a role
+keeps it.
+
+| Episode | Role | Tidal sensors wet / active | Inland sensors wet | Battery high water above MHHW |
+|---|---|---|---|---|
+| 29 Sep 2023 | DEV | 11 / 25 | 12 | +0.60 m |
+| 14 Jul 2025 | TEST | 10 / 40 | 10 | +0.21 m |
+| 31 Jul 2025 | SEALED | 9 / 40 | 22 | +0.07 m |
+| 30 Oct 2025 | DEV (pluvial's) | 24 / 41 | 102 | +0.79 m |
+| 20 May 2026 | TEST (pluvial's) | 14 / 53 | 80 | −0.02 m |
+| 5–6 Jul 2026 | DEV | 15 / 58 | 24 | +0.19 m |
+| 18 Jul 2026 | SEALED (pluvial's) | 13 / 58 | 64 | +0.18 m |
+| 3 Aug 2026 | TEST | 15 / 58 | 19 | +0.13 m |
+| 7 Aug 2026 | SEALED | 12 / 58 | 16 | +0.14 m |
+| 20 Aug 2026 | DEV (pluvial's) | 19 / 58 | 77 | −0.01 m |
+| 23 Aug 2026 | TEST (pluvial's) | 10 / 58 | 54 | +0.04 m |
+| 27 Aug 2026 | DEV | 10 / 58 | 10 | +0.16 m |
+| 26–27 Sep 2026 | TEST | 31 / 58 | 22 | +0.97 m |
+| 12 Nov 2026 | SEALED | 17 / 57 | 42 | +0.39 m |
+
+Disclosure: the counts above (all roles), the DEV episodes' median peaks, and the DEV sites' peaks on the two DEV
+episodes used (`sites.json`) were seen when this was written. No TEST or SEALED depth has been read. The Battery level
+is the day's highest; whether high water and the rain coincided hour by hour is checked per episode before its run
+(an episode whose rain fell at low water is still scored, and labelled).
+
+**DEV set**: 7 tidal sensors (seed 31; none a tidal-loop DEV site, none within 600 m of another) on the first two
+DEV episodes that are not the pluvial loop's: 29 Sep 2023 and 5–6 Jul 2026. 14 site-episodes; 4 are wet by the 2 in rule (6 with any water).
+Three in Queens (Jamaica Bay side), three on Staten Island, one in the Bronx. Boxes of about 600 m at 1 m (2 m solver),
+widened to the shore where the box does not touch tidal water. The two pluvial-shared DEV days and 27 Aug 2026 are
+kept for widening.
+
+### Pass rule (one line)
+
+A variant is KEPT if the median |miss| of **C** over the 14 site-episodes falls by at least 1 in against the current
+model and wet/dry agreement does not fall; ready for its TEST exam at median |miss| of 6 in or less and wet/dry right
+at 75 % or more.
+
+### Variants to try first (existing switches unless marked)
+
+| Key | Switch | Why |
+|---|---|---|
+| C | as above | the app today |
+| CL | C + `localTail` (new, this branch) | outfalls feel the water where they discharge; backflow taken from there (sandbox K8–K11) |
+| CN | C with drainage none | the no-drain ceiling: if C is already near CN the drains are tide-locked in the model |
+| CG | C + `csoGates` on / off (whichever the site is not) | tide gates decide whether the bay comes up the pipes |
+| CE | C with the box drawn to the shore so pipes end in the bay, not off-site | pipes that leave the box never feel the tide (INTERFACE.md, gap 7) |
+| + the street-ponding thread's kept pipe-capacity variant (`designAri`), and the tidal thread's kept variant, as they land | | one system: a kept fix from a sibling is rerun here before it is called kept |
+
+**Order**: a 3-site probe on 29 Sep 2023 first (the 3 wet DEV sites; R, T, C, CL: 12 short runs), widen only on a
+signal. Builds need THE-COW or AWS (3DEP and MRMS are not reachable from the cloud sessions). GPU through
+`wait_for_gpu.sh`, behind the flood queue.
+
+## Tier 2 (widening, then the exam): hurricanes with surveyed high-water marks
+
+NYC is one city with one kind of coast, so a kept variant is next scored where surge and extreme rain met, on USGS
+STN high-water marks (US government work), NOAA CO-OPS levels and MRMS or gauge rain.
+
+| Role | Event | Why it is compound | Status |
+|---|---|---|---|
+| DEV | Matthew 2016, Georgia and South Carolina coast | record tide at Fort Pulaski with heavy rain on the same night | to confirm from STN counts |
+| DEV | Irma 2017, northeast Florida (St Johns River) | surge, rain and river together in Jacksonville | to confirm |
+| DEV | Harvey 2017, Galveston Bay shore | extreme rain against a raised bay | to confirm |
+| **TEST (the exam)** | **Florence 2018, New Bern and Wilmington NC** | surge up the Neuse, then record rain and river flooding | Kyle's plan P6 |
+| SEALED | Ian 2022, northeast and central Florida | rain and surge on the Atlantic side | to confirm |
+
+Sandy 2012 and Ida 2021 in Louisiana belong to the storm-surge loop (`benchmarks/surge`) and are not used here.
+Boxes are picked by rule once the STN counts by event are in (`benchmarks/surge/data/stn-events.json`, counts only):
+clusters of at least 3 marks with a height above ground, where the nearest CO-OPS gauge peaked at least 0.5 m over
+MHHW **and** the storm's rain was at least 100 mm; 8 boxes per event, seed 31, half with ground below the peak tide
+level and half above it. No mark elevation is read to pick a box.
+
+Pass rule (one line, as the audit's P4): median |miss| 1 ft or less, bias within ±8 in, wet/dry right at 75 %; and
+C closer than the better of R and T at sites the tide could reach.
+
+A river gauge inside a box is a bonus check, not a gate: the river block is the river thread's, and its level error
+(about 1.5 ft at DEV gauges today) carries straight into any box on a floodplain.
+
+## What this loop does not test
+
+Wind setup and waves inside the box (none in FloodSim), levee or dune breaches, groundwater coming up, and joint
+probability (the copula in `src/compound.js` gives design pairs; it is a statistics question with its own check
+against the station records, after the hydraulics pass).
+
+## Amendments
+
+**A1, 10 Dec 2026** (before any build or run; nothing scored; from the sibling threads' first replies):
+- **Tide-only run T**: the tidal loop withdrew its T1 recipe (a design tide cannot run rain-free: the constant storm
+  has a 5 mm/h floor). T here becomes the dated replay with the observed tide and the rain switched off, if the
+  street-ponding builder can pass a zero-rain setting; otherwise T is dropped and the tide's share is read as C − R.
+- **Score**: the app's own point score, as `benchmarks/pluvial` amendment A1 (highest wet pixel within 3 m not on
+  higher ground, minus ground at the sensor), so all three sensor loops read one number. Builder and scorer are the
+  street-ponding thread's `benchmarks/pluvial/build.mjs` and `score.mjs` (`--sites benchmarks/compound/sites.json`).
+- **Sites**: the tidal loop's triage found 9 of the sensors FloodNet flags as tidal show no link to harbor level. The
+  DEV sites here are re-picked by the same seed from the tide-driven sensors only, once that list
+  (`benchmarks/tidal/triage/onset.csv`) is merged, and before any build. Sensors may be shared with the tidal loop:
+  it reads them on dry days, this loop on rain days. The tidal thread read tidal-sensor peaks on 26 Sep 2026 in a
+  data-only dry run before it knew that day was TEST here (no model compared); logged as a disclosure, role unchanged.
+- **Hurricane tier counts** (surge thread, counts only, `benchmarks/surge/data/stn-events.json`): coastal STN marks
+  Matthew 565, Harvey (Texas) 331, Ian (Florida) 286, Irma 208, Florence 83. Florence stays the exam; 83 marks is
+  enough for 8 boxes but not for a second look, so nothing at Florence is read before the exam.
+- **Blocker for every new box**: THE-COW cannot build new areas at the moment (the OpenStreetMap Overpass server has
+  blocked its address and the mirrors are down; the tidal thread has asked Kyle). No compound build until that clears
+  or builds move to AWS.
+
+## Amendment A2 (10 Dec 2026, before any real run): Bayesian optimization paired with the compressor
+
+Kyle (9 Dec 7:59 PM ET): "Make sure that our coordinator is aware of the bayesian optimization results and using those
+with the compressor or adding them to it so we can uncover the missing pieces."
+
+Every compound fast loop follows this order. Nothing here changes a pass rule.
+
+1. **Tune 1-2 knobs with `benchmarks/cycles/bo/bo.py suggest`** (FloodSim PR 56), not a grid. Scores are the DEV
+   median |miss|. Budget 8 runs per knob set. On/off switches (`localTail`) are not tuned: run both sides.
+2. **Residuals at the best setting go through the compressor** (gridzip-lab physlib, terms `FLOOD_COMPOUND`, with the
+   null test). Commit the terms and report what it names with a chart.
+3. **Each named term becomes a new off-by-default switch** that the next BO round tunes.
+Helper for steps 1-2: gridzip-lab `physlib/bo_loop.py` (PR 52, `physics/BO-LOOP.md`): `python -m physlib.bo_loop suggest
+tried.json` across GPU runs then `compress_at_best`; `tune_then_compress` for CPU sandbox work.
+
+4. Tuning reads DEV only. TEST and SEALED are scored once, at the pinned setting, and those are the results we quote.
+
+## Amendment A3 (10 Dec 2026, before any real run): variants of a site share one build
+
+The sea-level thread compared two South Street runs built on different days: a rebuild from fresh open data moved SWMM
+inverts by up to 0.4 m and depths by a mean 0.016 m (both signs) with no physics change. So R, T, C and CL at a site
+are run from ONE built project (batch variants), never from separate builds. Their check also confirms the open gap in
+`INTERFACE.md`: a design tide never reaches off-site outfalls (written NORMAL, no stage), with or without `localTail`.
+
+## Amendment A4 (10 Dec 2026, before any real run): probe sites picked for the problem
+
+Kyle (10 Dec 9:06 AM ET): test in places specific to the issue being fixed. The issue is drains meeting tide water
+while it rains. So the first probe uses the tidal thread's three boxes (`benchmarks/tidal/boxes.json`), which reach
+open tidal water and hold tide-driven sensors, on DEV day 2023-09-29 (only DEV-day peaks were read to choose):
+
+| box | why it fits | sensors wet that day (peak, in) |
+|---|---|---|
+| hamilton | five tide-driven sensors on streets at the tide's level | 161st Ave 6.7, 102nd St 2.7, 1st St 8.5, Davenport Ct 15.4, Russell St 8.1 |
+| beach84 | pocket behind a crest that floods only up a drain | Beach 84 St 16.7 |
+| cityisland | island shore, rain sensor beside a tide-driven one | Ditmars St (1) 9.9 |
+
+This replaces the seed-31 sites for the probe (they were inland of any tide path). Variants per box, all from ONE
+build: R (rain only), T (tide only), C (both), CL (C + `localTail`), and CS (C + `shoreOutfalls` + `localTail`) once
+the tidal thread keeps `shoreOutfalls`. 15 runs at about 8 minutes plus three builds: about 3 hours of GPU.
+Order before this runs: research and terms (gridzip-lab Protocol 42, done), sandbox (K1-K12, done), then this probe.
+
+## Amendment A5 (10 Dec 2026, before the probe): baseline only, and how the three variants are made
+
+The tidal thread's `shoreOutfalls` rerun (TSH3) was not kept (SWMM books −4 to −13 %, nodes over the rim as the ramp
+ends). Without it a coastal New York box has no outfall inside the area, so `localTail` changes nothing there: CL and
+CS are dropped from this probe. It runs R, T and C only: 9 runs, as a baseline of today's model on a rain-plus-tide
+day and the first real compound residuals.
+
+- All nine projects are built with `downspout=100` (the shared New York drain baseline, set before any build).
+- Tools: `probe.sh` (build, wait for the GPU, run, verify, score), `probe-run.mjs`, `probe_score.py`. Projects come
+  from the tidal builder (`benchmarks/tidal/build.mjs`, this branch now includes branch fu9288): C = the dated replay
+  as it is; R = `tCoast` off; T = new input `histDry` (rain off, off by default).
+- A3 says one build per site. The replay date and these inputs cannot be batch variants, so each variant is its own
+  project, built minutes apart from the same cached open data. The scorer stores each run's inputs; if the three
+  networks differ (node count, outfall cells), the box is rerun before it is read.
+- Pass rule (one line, before scoring): C's median |miss| at the sensors is at least 1 in lower than the better of R
+  and T, with wet/dry no worse. Read at the point and within 5 m (the tidal thread's A2 read rule); the point read
+  decides.
+- Reading: the highest FloodNet peak among floods starting on the local date; 0 for an installed sensor with none.

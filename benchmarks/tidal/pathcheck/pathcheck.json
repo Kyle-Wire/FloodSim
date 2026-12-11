@@ -1,0 +1,192 @@
+{
+ "rows": [
+  {
+   "project": "TIDE-hamilton-2024-11-15",
+   "sensor": "Q - 102nd St/160th Ave",
+   "sensor_id": "Q-102nd-st-160th-ave-1a5ng0",
+   "cell_ground_m": 1.302,
+   "low5m_ground_m": 1.2,
+   "spill_level_2m": 1.23,
+   "connected_at_peak": true,
+   "spill_level_1m_4conn": 1.222,
+   "spill_level_1m_8conn": 1.222,
+   "barrier_lonlat": [
+    -73.831927,
+    40.65856
+   ],
+   "barrier_crest_m": 1.23,
+   "barrier_is": "road; buildings in/next to it: 0 m2; NLCD 24; 1 m ground 1.23-1.23 m",
+   "path_cells": 205,
+   "path_m": 410,
+   "wet_along_path_cells": 188,
+   "water_stopped_at_m_from_sensor": 34,
+   "t_wet_last_wet_cell_h": 12.09,
+   "run_max_depth_at_sensor_m": 0.121
+  },
+  {
+   "project": "TIDE-hamilton-2024-11-15",
+   "sensor": "Q - 161st Ave/99th St",
+   "sensor_id": "Q-161st-ave-99th-st-1a5q80",
+   "cell_ground_m": 1.373,
+   "low5m_ground_m": 1.161,
+   "spill_level_2m": 1.298,
+   "connected_at_peak": true,
+   "spill_level_1m_4conn": 1.277,
+   "spill_level_1m_8conn": 1.273,
+   "barrier_lonlat": [
+    -73.833474,
+    40.65663
+   ],
+   "barrier_crest_m": 1.298,
+   "barrier_is": "road; buildings in/next to it: 0 m2; NLCD 24; 1 m ground 1.27-1.32 m",
+   "path_cells": 197,
+   "path_m": 394,
+   "wet_along_path_cells": 197,
+   "water_stopped_at_m_from_sensor": 0,
+   "t_wet_last_wet_cell_h": 11.61,
+   "run_max_depth_at_sensor_m": 0.313
+  },
+  {
+   "project": "TIDE-hamilton-2024-11-15",
+   "sensor": "Q - Russell St 1",
+   "sensor_id": "Q-russell-st-1-07zqc0",
+   "cell_ground_m": 1.22,
+   "low5m_ground_m": 1.117,
+   "spill_level_2m": 1.192,
+   "connected_at_peak": true,
+   "spill_level_1m_4conn": 1.205,
+   "spill_level_1m_8conn": 1.194,
+   "barrier_lonlat": [
+    -73.831673,
+    40.654126
+   ],
+   "barrier_crest_m": 1.192,
+   "barrier_is": "not road; buildings in/next to it: 0 m2; NLCD 24; 1 m ground 1.18-1.21 m",
+   "path_cells": 19,
+   "path_m": 38,
+   "wet_along_path_cells": 19,
+   "water_stopped_at_m_from_sensor": 0,
+   "t_wet_last_wet_cell_h": 11.05,
+   "run_max_depth_at_sensor_m": 0.394
+  },
+  {
+   "project": "TIDE-hamilton-2024-11-15",
+   "sensor": "Q - 1st St/104th St",
+   "sensor_id": "Q-1st-st-104th-st-1a5t00",
+   "cell_ground_m": 1.35,
+   "low5m_ground_m": 0.987,
+   "spill_level_2m": 1.412,
+   "connected_at_peak": true,
+   "spill_level_1m_4conn": 1.402,
+   "spill_level_1m_8conn": 1.391,
+   "barrier_lonlat": [
+    -73.829809,
+    40.655206
+   ],
+   "barrier_crest_m": 1.412,
+   "barrier_is": "not road; buildings in/next to it: 14 m2; NLCD 23; 1 m ground 1.40-1.44 m",
+   "path_cells": 107,
+   "path_m": 214,
+   "wet_along_path_cells": 7,
+   "water_stopped_at_m_from_sensor": 200,
+   "t_wet_last_wet_cell_h": 12.15,
+   "run_max_depth_at_sensor_m": 0.235
+  },
+  {
+   "project": "TIDE-hamilton-2024-11-15",
+   "sensor": "Q - Davenport Ct 1",
+   "sensor_id": "Q-davenport-ct-1-07zks0",
+   "cell_ground_m": 1.056,
+   "low5m_ground_m": 0.929,
+   "spill_level_2m": 1.288,
+   "connected_at_peak": true,
+   "spill_level_1m_4conn": 1.326,
+   "spill_level_1m_8conn": 1.314,
+   "barrier_lonlat": [
+    -73.831143,
+    40.653328
+   ],
+   "barrier_crest_m": 1.288,
+   "barrier_is": "not road; buildings in/next to it: 0 m2; NLCD 24; 1 m ground 1.22-1.33 m",
+   "path_cells": 52,
+   "path_m": 104,
+   "wet_along_path_cells": 13,
+   "water_stopped_at_m_from_sensor": 78,
+   "t_wet_last_wet_cell_h": 12.62,
+   "run_max_depth_at_sensor_m": 0.344
+  },
+  {
+   "project": "TIDE-hamilton-2024-11-15",
+   "sensor": "Q - Davenport Ct 2",
+   "sensor_id": "Q-davenport-ct-2-07znk0",
+   "cell_ground_m": 1.056,
+   "low5m_ground_m": 0.929,
+   "spill_level_2m": 1.288,
+   "connected_at_peak": true,
+   "spill_level_1m_4conn": 1.326,
+   "spill_level_1m_8conn": 1.314,
+   "barrier_lonlat": [
+    -73.831143,
+    40.653328
+   ],
+   "barrier_crest_m": 1.288,
+   "barrier_is": "not road; buildings in/next to it: 0 m2; NLCD 24; 1 m ground 1.22-1.33 m",
+   "path_cells": 52,
+   "path_m": 104,
+   "wet_along_path_cells": 13,
+   "water_stopped_at_m_from_sensor": 78,
+   "t_wet_last_wet_cell_h": 12.62,
+   "run_max_depth_at_sensor_m": 0.344
+  },
+  {
+   "project": "TIDE-beach84-2024-11-15",
+   "sensor": "Q - Beach 84 St",
+   "sensor_id": "Q-beach-84-st-0me680",
+   "cell_ground_m": 1.011,
+   "low5m_ground_m": 0.988,
+   "spill_level_2m": 1.719,
+   "connected_at_peak": false,
+   "spill_level_1m_4conn": 1.701,
+   "spill_level_1m_8conn": 1.7,
+   "barrier_lonlat": [
+    -73.809875,
+    40.592104
+   ],
+   "barrier_crest_m": 1.719,
+   "barrier_is": "not road; buildings in/next to it: 0 m2; NLCD 24; 1 m ground 1.63-1.80 m",
+   "path_cells": 54,
+   "path_m": 108,
+   "wet_along_path_cells": 2,
+   "water_stopped_at_m_from_sensor": 104,
+   "t_wet_last_wet_cell_h": 12.28,
+   "run_max_depth_at_sensor_m": 0.0
+  },
+  {
+   "project": "TIDE-beach84-2024-11-15",
+   "sensor": "Q - Beach 84 St (2)",
+   "sensor_id": "Q-beach-84th-st-beach-channel-dr-2nf0xc",
+   "cell_ground_m": 0.955,
+   "low5m_ground_m": 0.921,
+   "spill_level_2m": 1.719,
+   "connected_at_peak": false,
+   "spill_level_1m_4conn": 1.701,
+   "spill_level_1m_8conn": 1.7,
+   "barrier_lonlat": [
+    -73.809875,
+    40.592104
+   ],
+   "barrier_crest_m": 1.719,
+   "barrier_is": "not road; buildings in/next to it: 0 m2; NLCD 24; 1 m ground 1.63-1.80 m",
+   "path_cells": 35,
+   "path_m": 70,
+   "wet_along_path_cells": 2,
+   "water_stopped_at_m_from_sensor": 66,
+   "t_wet_last_wet_cell_h": 12.28,
+   "run_max_depth_at_sensor_m": 0.0
+  }
+ ],
+ "notes": [
+  "TIDE-hamilton-2024-11-15: run 2026-12-09_203225_Tide-replay-Existing-condition, peak tide 1.463 m (The Battery), solver 692x956 at 2 m; sources: 218712 cells wet at start, 1585 open-water edge cells (run: 1668)",
+  "TIDE-beach84-2024-11-15: run 2026-12-09_230220_Tide-replay-Existing-condition, peak tide 1.463 m (The Battery), solver 520x620 at 2 m; sources: 191037 cells wet at start, 1117 open-water edge cells (run: 1238)"
+ ]
+}
