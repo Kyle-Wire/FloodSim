@@ -380,3 +380,25 @@ Test: October has been read three ways and is reported only. The verdict is on t
 way: the low-point score becomes the official score if wet/dry is right at 7 or more of 10 and its median miss is not
 above A4's on the same rows. If it fails, A4 stays and the datum is a documented caveat.
 If it passes, every earlier verdict (RS, CB, real basins) is rescored and restated, whichever way it goes.
+
+### A7 (11 Dec 2026, ~10:00 AM ET): the second storm, and why the model is stiff. Rules before the CPU checks
+
+Probe 4 (storm 2026-08-20, RS setup): 9 of 10 runs valid, Ocean Pkwy pending (rerun from saved rain). Official A4
+score: wet/dry right at 3 of 9, median miss 3.5 in. A5 question (does each miss repeat): the residual keeps its sign
+at 6 of the 6 common sensors in, so site-fixed by the compressor thread's declared test. The larger fact: the MODEL
+barely changes between storms (under 1 in at 7 of 9 sites) while sensors swing (133rd 0 to 13.0, Utica 5.0 to 0).
+Rows: project files flood-pluvial/two-storms-rows.csv; chart 07-two-storms-10-sensors.png.
+Compressor thread's scored tests (gridzip-lab PR 61): dips at spill level in both storms at 5 of 9 (needed 6: not
+met); flooded storm has the higher peak rain at 4 of 6 (needed 6 of 7: not met). Post hoc, family chance about 0.05:
+the change in sensor depth follows the change in peak 5-minute rain (rank correlation +0.74); sensors move about
+0.19 in per mm/h, the model 0.05. The model is too stiff: depth is set by ground shape and barely answers rain.
+
+Inputs-first checks, CPU, no keep or drop, expected answers written now:
+- **R1, Linden, October storm, rain x0.5 and x1.5 on the CPU catchment replay** (it matched the GPU run: 11.6 vs
+  11.4 in). If the sensor-cell depth at x0.5 stays within 1 in of x1.0, the dip is oversupplied at any intensity and
+  the lever is what reaches the dip (upstream interception, roof and yard routing); if it falls 3 in or more, the
+  model does answer rain there and stiffness is a brim effect only above some rain. My expectation: stays within 1 in.
+- **R2, Wallabout, August:** the dip got 5 m3 where the sensor read 9.6 in. Map the catchment to the sensor's dip and
+  where the street flow goes instead. Expectation: the flow path bypasses the sensor's corner on the 2 m grid.
+- **R3, 133rd St:** check the sensor's own record (0 in October, 13.0 in August, first-wet time, shape of the rise)
+  before treating it as model error. Expectation: none written; this is a data check.
