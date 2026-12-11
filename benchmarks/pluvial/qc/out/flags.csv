@@ -1,0 +1,951 @@
+sid,Sensor Name,start,flags,lonely_share,neighbours,others_citywide
+BX-van-cortlandt-extension-park-south-old-putnam-trail-2yxedo,BX - Van Cortlandt Park Dam Path,2026-11-08 13:41:41+00:00,no_storm,1.0,8,0
+BX-van-cortlandt-extension-park-south-old-putnam-trail-2yxedo,BX - Van Cortlandt Park Dam Path,2026-11-08 03:38:42+00:00,no_storm,1.0,8,0
+BK-blake-ave-strauss-st-1dnks0,BK - Blake Ave/Strauss St,2026-11-07 13:03:05+00:00,no_storm,1.0,17,0
+Q-ascan-ave-austin-st-2zatrc,Q - Austin St/Ascan Ave,2026-11-06 22:38:52+00:00,no_storm,1.0,3,0
+BX-riverdale-ave-henry-hudson-parkway-south-368lfc,BX - Henry Hudson Pkwy/ W239th St,2026-11-06 12:58:38+00:00,,1.0,8,1
+BK-loring-ave-autumn-ave-2vshw0,BK - Loring Ave/Autumn Ave,2026-11-06 11:33:23+00:00,,1.0,10,1
+BK-loring-ave-autumn-ave-2vshw0,BK - Loring Ave/Autumn Ave,2026-11-06 10:14:23+00:00,,1.0,10,1
+BX-paulding-ave-duncan-st-2caow0,BX - Duncan St/Paulding Ave,2026-11-06 06:52:42+00:00,,1.0,3,8
+M-10th-ave-w-211th-st-1yhnk0,M - 10th Ave/ W 211th St,2026-11-06 06:51:29+00:00,,0.7142857142857143,7,8
+M-nagle-ave-dyckman-st-1yhf80,M - Nagle Ave/Dyckman St,2026-11-06 06:48:43+00:00,,0.6,5,8
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-11-06 06:46:49+00:00,,0.8571428571428572,7,8
+M-hancock-pl-morningside-ave-1yjfg0,M - Hancock Pl/Morningside Ave,2026-11-06 06:43:31+00:00,,1.0,8,8
+BX-bronx-st-e-tremont-ave-1-2xylz0,BX - Bronx St/E Tremont Ave,2026-11-06 06:43:23+00:00,,1.0,13,8
+M-academy-st-vermilyea-ave-2nidwc,M - Vermilyea Ave/ Academy St,2026-11-06 06:42:30+00:00,,0.6,5,8
+BX-riverdale-ave-henry-hudson-parkway-south-368lfc,BX - Henry Hudson Pkwy/ W239th St,2026-11-06 06:39:33+00:00,,0.875,8,8
+Q-10th-st-vernon-blvd-2ausk0,Q - 10th St/ Vernon Blvd,2026-11-06 06:35:56+00:00,,1.0,6,8
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-10-16 22:59:45+00:00,no_storm,1.0,5,0
+SI-murray-hulbert-ave-bay-st-2upklc,SI - Bay St/Front St,2026-10-12 00:31:57+00:00,,,0,1
+BK-saint-johns-pl-brooklyn-ave-2rrwpc,BK - Brooklyn Ave/St Johns Pl,2026-10-12 00:27:59+00:00,,1.0,15,2
+Q-woodhull-ave-193rd-st-2msf80,Q - Woodhull Ave/ 193rd St,2026-10-11 21:31:45+00:00,,1.0,5,2
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2026-10-11 21:20:42+00:00,,1.0,7,1
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-10-11 15:18:02+00:00,no_storm,1.0,5,0
+Q-160th-ave-101st-st-2vfj80,Q - 101st St/160th Ave,2026-09-29 13:47:21+00:00,no_storm,1.0,3,0
+BK-brighton-6th-st-ocean-view-ave-2ub2dc,BK - Brighton 6th St/Ocean View Ave,2026-09-29 05:45:07+00:00,no_storm,1.0,9,0
+Q-160th-ave-101st-st-2vfj80,Q - 101st St/160th Ave,2026-09-28 12:25:33+00:00,no_storm,1.0,3,0
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-09-28 04:42:08+00:00,no_storm,1.0,5,0
+Q-160th-ave-101st-st-2vfj80,Q - 101st St/160th Ave,2026-09-28 00:54:39+00:00,no_storm,1.0,3,0
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2026-09-27 21:09:26+00:00,,1.0,7,4
+Q-99th-st-165th-ave-2z1iko,Q - 99th st/165th ave,2026-09-27 20:45:16+00:00,,,0,4
+Q-woodhull-ave-193rd-st-2msf80,Q - Woodhull Ave/ 193rd St,2026-09-27 20:30:15+00:00,,1.0,5,4
+BK-marcy-ave-hopkins-st-278inc,BK - Marcy Ave/Hopkins St,2026-09-27 20:03:54+00:00,,1.0,18,4
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-09-27 19:14:09+00:00,,1.0,5,4
+BX-brady-ave-muliner-ave-2917g0,BX - Brady Ave/ Muliner Ave,2026-09-27 15:56:17+00:00,,1.0,8,4
+Q-whitestone-expressway-linden-pl-2kxrqc,Q - Linden Pl/ 28th Ave,2026-09-27 15:31:12+00:00,,,0,6
+BX-brady-ave-muliner-ave-2917g0,BX - Brady Ave/ Muliner Ave,2026-09-27 15:23:17+00:00,,1.0,8,6
+Q-2nd-st-54th-ave-2k9of0,Q - 54th Ave / Second St,2026-09-27 14:11:05+00:00,,0.9285714285714286,14,8
+Q-beach-52nd-st-rockaway-beach-blvd-2vfj80,Q - Rockaway Bch Blvd/Bch 53rd St,2026-09-27 13:05:05+00:00,,0.8,5,8
+BK-w-27th-st-mermaid-ave-1zbc0d,BK - Mermaid Ave/W 27th St (2),2026-09-27 13:01:23+00:00,,0.9,10,8
+BK-w-st-kent-st-31i7yc,BK - Kent St/West St,2026-09-27 12:55:21+00:00,,0.9375,16,8
+BK-neptune-ave-w-29th-st-1xvic0,BK - Neptune Ave W 29th St,2026-09-27 12:44:57+00:00,,0.9,10,8
+Q-beach-72nd-st-gouverneur-ave-1zbc0d,Q - Gouveneur Ave/Beach 72nd St,2026-09-27 12:04:31+00:00,,0.6666666666666667,3,6
+Q-160th-ave-101st-st-2vfj80,Q - 101st St/160th Ave,2026-09-27 11:32:45+00:00,,1.0,3,6
+BX-brady-ave-muliner-ave-2917g0,BX - Brady Ave/ Muliner Ave,2026-09-27 06:44:18+00:00,,1.0,8,2
+BX-brady-ave-muliner-ave-2917g0,BX - Brady Ave/ Muliner Ave,2026-09-27 06:25:18+00:00,,1.0,8,2
+BK-marcy-ave-hopkins-st-278inc,BK - Marcy Ave/Hopkins St,2026-09-27 05:49:00+00:00,,1.0,18,2
+Q-51st-ave-jacobus-st-20q7k0,Q - 51st Ave/Jacobus St,2026-09-27 03:49:40+00:00,,1.0,15,3
+Q-183rd-st-90th-ave-1lmow0,Q - 183rd St/90th Ave,2026-09-27 01:23:00+00:00,,1.0,9,3
+Q-beach-72nd-st-gouverneur-ave-1zbc0d,Q - Gouveneur Ave/Beach 72nd St,2026-09-27 00:23:36+00:00,,1.0,3,2
+Q-160th-ave-101st-st-2vfj80,Q - 101st St/160th Ave,2026-09-26 23:35:51+00:00,,1.0,3,2
+Q-whitestone-expressway-linden-pl-2kxrqc,Q - Linden Pl/ 28th Ave,2026-09-26 15:02:25+00:00,,,0,5
+BK-neptune-ave-w-29th-st-1xvic0,BK - Neptune Ave W 29th St,2026-09-26 14:49:05+00:00,,0.8,10,6
+BK-w-31st-st-neptune-ave-2ub23c,BK - W 31st Ave/Neptune Ave,2026-09-26 14:49:01+00:00,,0.7777777777777778,9,6
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2026-09-26 14:47:24+00:00,,0.7142857142857143,7,6
+BK-w-31st-st-neptune-ave-2ub23c,BK - W 31st Ave/Neptune Ave,2026-09-26 12:25:03+00:00,,0.6666666666666667,9,15
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2026-09-26 12:23:25+00:00,,0.5714285714285714,7,15
+BK-w-st-kent-st-31i7yc,BK - Kent St/West St,2026-09-26 12:13:32+00:00,,0.9375,16,15
+Q-2nd-st-54th-ave-2k9of0,Q - 54th Ave / Second St,2026-09-26 12:03:29+00:00,,0.9285714285714286,14,15
+Q-norton-ave-beach-45th-st-2vfj80,Q - Norton Ave/Beach 45th St,2026-09-26 11:55:03+00:00,,0.8,5,14
+Q-newport-ave-beach-137th-st-2-2wii00,Q - Beach 137th St/Newport Ave,2026-09-26 11:46:59+00:00,,,0,14
+Q-164th-ave-cross-bay-blvd-2z1ie0,Q - Crossbay Blvd/164th Ave,2026-09-26 11:44:47+00:00,,0.33333333333333337,3,14
+BK-w-27th-st-mermaid-ave-1zbc0d,BK - Mermaid Ave/W 27th St (2),2026-09-26 11:39:34+00:00,,0.7,10,14
+Q-beach-52nd-st-rockaway-beach-blvd-2vfj80,Q - Rockaway Bch Blvd/Bch 53rd St,2026-09-26 11:39:16+00:00,,0.6,5,14
+BK-linden-blvd-fountain-ave-2vshw0,BK - Linden Blvd/Fountain Ave,2026-09-26 11:29:54+00:00,,1.0,11,15
+BK-dover-st-shore-blvd-20cdbc,BK - Dover St/Shore Blvd,2026-09-26 11:27:05+00:00,,1.0,6,15
+Q-99th-st-165th-ave-2z1iko,Q - 99th st/165th ave,2026-09-26 11:23:25+00:00,,,0,15
+BK-neptune-ave-w-29th-st-1xvic0,BK - Neptune Ave W 29th St,2026-09-26 11:20:07+00:00,,0.7,10,15
+Q-beach-72nd-st-gouverneur-ave-1zbc0d,Q - Gouveneur Ave/Beach 72nd St,2026-09-26 10:48:38+00:00,,0.6666666666666667,3,15
+Q-160th-ave-101st-st-2vfj80,Q - 101st St/160th Ave,2026-09-26 10:18:58+00:00,,0.33333333333333337,3,15
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-09-26 08:31:14+00:00,,1.0,5,6
+BX-van-cortlandt-extension-park-south-old-putnam-trail-2yxedo,BX - Van Cortlandt Park Dam Path,2026-09-21 01:28:09+00:00,no_storm,1.0,6,0
+BX-brady-ave-muliner-ave-2917g0,BX - Brady Ave/ Muliner Ave,2026-09-18 11:26:53+00:00,"dropout,no_storm",1.0,8,0
+BX-brady-ave-muliner-ave-2917g0,BX - Brady Ave/ Muliner Ave,2026-09-18 05:15:54+00:00,no_storm,1.0,8,0
+Q-160th-ave-101st-st-2vfj80,Q - 101st St/160th Ave,2026-09-13 13:38:31+00:00,,1.0,3,1
+BX-e-240th-st-furman-ave-2n5dw0,BX - Furman Ave/ E240th St,2026-09-13 11:21:51+00:00,,,0,4
+Q-99th-st-165th-ave-2z1iko,Q - 99th st/165th ave,2026-09-13 10:22:48+00:00,,,0,3
+Q-133rd-st-97th-ave-21vxbc,Q - 133rd St/97th Ave,2026-09-13 10:17:21+00:00,,1.0,9,3
+BK-w-st-kent-st-31i7yc,BK - Kent St/West St,2026-09-13 09:43:01+00:00,,1.0,16,3
+M-126th-st-7th-av-0mi140,M - 126th St/7th Av,2026-09-10 11:02:51+00:00,no_storm,1.0,11,0
+BK-humboldt-st-norman-ave-2k9nco,BK - Humboldt St / Norman Ave,2026-09-03 04:59:52+00:00,dropout,1.0,9,1
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-09-03 04:58:15+00:00,,1.0,5,1
+Q-51st-ave-71st-st-20qac0,Q - 51st Ave/71st St,2026-09-02 19:41:11+00:00,,1.0,13,1
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-09-02 19:03:17+00:00,,1.0,5,1
+Q-51st-ave-jacobus-st-20q7k0,Q - 51st Ave/Jacobus St,2026-09-01 23:37:29+00:00,,1.0,15,4
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2026-09-01 22:44:56+00:00,,,0,5
+SI-murray-hulbert-ave-bay-st-2upklc,SI - Bay St/Front St,2026-09-01 22:30:40+00:00,,,0,5
+SI-baltic-st-bay-st-2upkto,SI - Bay St/Baltic St,2026-09-01 22:28:14+00:00,,,0,5
+SI-richmond-ter-lafayette-ave-2upl3o,SI- Richmond Ter/Lafayette Ave,2026-09-01 22:27:28+00:00,,,0,5
+BX-van-cortlandt-extension-park-south-old-putnam-trail-2yxedo,BX - Van Cortlandt Park Dam Path,2026-09-01 19:52:01+00:00,,1.0,6,4
+BX-brady-ave-muliner-ave-2917g0,BX - Brady Ave/ Muliner Ave,2026-09-01 16:42:13+00:00,,1.0,8,3
+BK-brighton-6th-st-ocean-view-ave-2ub2dc,BK - Brighton 6th St/Ocean View Ave,2026-09-01 16:01:39+00:00,odd,1.0,9,3
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-09-01 15:27:20+00:00,,0.8,5,3
+BX-van-cortlandt-extension-park-south-old-putnam-trail-2yxedo,BX - Van Cortlandt Park Dam Path,2026-09-01 15:17:02+00:00,,0.8333333333333334,6,3
+BK-brighton-6th-st-ocean-view-ave-2ub2dc,BK - Brighton 6th St/Ocean View Ave,2026-09-01 13:53:40+00:00,dropout,1.0,9,3
+BK-brighton-6th-st-ocean-view-ave-2ub2dc,BK - Brighton 6th St/Ocean View Ave,2026-09-01 05:31:43+00:00,,1.0,9,1
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-09-01 04:32:22+00:00,,1.0,5,1
+BK-ridgewood-ave-autumn-ave-2vshw0,BK - Ridgewood Ave/Autumn Ave,2026-08-31 10:45:05+00:00,no_storm,1.0,6,0
+BK-linden-blvd-fountain-ave-2vshw0,BK - Linden Blvd/Fountain Ave,2026-08-27 21:04:19+00:00,,1.0,11,5
+SI-murray-hulbert-ave-bay-st-2upklc,SI - Bay St/Front St,2026-08-27 20:34:32+00:00,dropout,,0,7
+SI-baltic-st-bay-st-2upkto,SI - Bay St/Baltic St,2026-08-27 20:32:10+00:00,,,0,7
+SI-cassidy-pl-lafayette-ave-2z1750,SI - Cassidy Pl/Lafayette Ave,2026-08-27 20:24:15+00:00,,0.6666666666666667,3,7
+SI-richmond-ter-lafayette-ave-2upl3o,SI- Richmond Ter/Lafayette Ave,2026-08-27 20:23:27+00:00,,,0,7
+BX-white-plains-rd-wood-ave-2lnn60,BX - White Plains Rd/Wood Ave,2026-08-27 18:39:26+00:00,,1.0,16,9
+Q-51st-ave-71st-st-20qac0,Q - 51st Ave/71st St,2026-08-27 18:04:11+00:00,,1.0,13,8
+BX-white-plains-rd-wood-ave-2lnn60,BX - White Plains Rd/Wood Ave,2026-08-27 18:02:27+00:00,,1.0,16,8
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-08-27 17:34:37+00:00,,1.0,5,8
+SI-boundary-ave-hull-ave-1debg0,SI - Boundary Ave/ Hull Ave,2026-08-27 17:09:18+00:00,,0.6666666666666667,3,4
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2026-08-27 17:02:10+00:00,,,0,4
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-08-27 14:00:38+00:00,no_storm,1.0,5,0
+BX-brady-ave-muliner-ave-2917g0,BX - Brady Ave/ Muliner Ave,2026-08-22 01:30:08+00:00,no_storm,1.0,8,0
+Q-queens-boulevard-broadway-20q4s0,Q - Queens Blvd/Broadway,2026-08-21 03:05:51+00:00,,0.9411764705882353,17,5
+Q-99th-st-165th-ave-2z1iko,Q - 99th st/165th ave,2026-08-21 02:49:27+00:00,,,0,5
+BK-linden-blvd-fountain-ave-2vshw0,BK - Linden Blvd/Fountain Ave,2026-08-21 02:43:47+00:00,,1.0,11,5
+Q-133rd-st-97th-ave-21vxbc,Q - 133rd St/97th Ave,2026-08-21 02:41:45+00:00,,1.0,9,5
+Q-queens-boulevard-broadway-20q4s0,Q - Queens Blvd/Broadway,2026-08-21 02:37:52+00:00,,0.9411764705882353,17,5
+Q-queens-boulevard-broadway-20q4s0,Q - Queens Blvd/Broadway,2026-08-21 02:26:52+00:00,,0.9411764705882353,17,6
+BK-w-st-kent-st-31i7yc,BK - Kent St/West St,2026-08-21 02:11:46+00:00,,1.0,16,6
+Q-lewis-ave-101st-st-21u2nc,Q - Lewis Ave/101st St,2026-08-21 02:01:06+00:00,dropout,0.9285714285714286,14,7
+BK-coney-island-ave-brighton-beach-ave-20cdbc,BK - Coney Island Ave/Brighton Beach Ave,2026-08-20 23:31:10+00:00,,0.875,8,76
+Q-queens-boulevard-broadway-20q4s0,Q - Queens Blvd/Broadway,2026-08-20 23:07:52+00:00,,0.7647058823529411,17,76
+Q-roosevelt-ave-prince-st-2t7spo,Q - Roosevelt Ave/Prince St,2026-08-20 23:06:37+00:00,,0.6666666666666667,3,76
+Q-59th-ave-175th-st-21u2nc,Q - 59th Ave/175th St,2026-08-20 22:59:40+00:00,,0.5,8,75
+Q-hendrickson-pl-166th-st-1x5fg0,Q - Hendrickson Pl/166th St,2026-08-20 22:58:14+00:00,,0.4285714285714286,14,75
+Q-184th-st-91st-ave-1lmro0,Q - 184th St/91st Ave,2026-08-20 22:57:57+00:00,,0.125,8,75
+Q-204th-st-100th-ave-2msf80,Q - 204th St/ 100th Ave,2026-08-20 22:56:44+00:00,,0.16666666666666663,6,75
+Q-kissena-blvd-rose-ave-1mpkw0,Q - Kissena Blvd/ Rose Ave,2026-08-20 22:54:27+00:00,,0.6666666666666667,6,75
+Q-peck-ave-153rd-st-1lmug0,Q - Peck Ave/153rd st,2026-08-20 22:54:06+00:00,,0.7142857142857143,7,75
+Q-205th-st-90th-ave-2msnf0,Q - 205th St/ 90th Ave,2026-08-20 22:53:56+00:00,,0.0,4,75
+Q-jamaica-ave-148th-st-30fcqo,Q - Jamaica Ave/148th St,2026-08-20 22:53:03+00:00,,0.36363636363636365,11,75
+Q-167th-st-gothic-dr-2wrlto,Q - Gothic Dr/167th St,2026-08-20 22:51:58+00:00,,0.33333333333333337,9,75
+Q-liberty-ave-183rd-st-2msf80,Q - Liberty Ave/ 183rd St,2026-08-20 22:51:11+00:00,,0.5,12,75
+Q-utopia-pkwy-67th-ave-1lmjc0,Q - Utopia Pkwy/ 67th Ave,2026-08-20 22:50:02+00:00,,0.6666666666666667,6,75
+Q-150th-st-94th-ave-2wrnb0,Q - 150th St/94th Ave,2026-08-20 22:49:09+00:00,,0.36363636363636365,11,75
+Q-183rd-st-90th-ave-1lmow0,Q - 183rd St/90th Ave,2026-08-20 22:49:00+00:00,,0.11111111111111116,9,75
+BX-mullan-pl-pennyfield-ave-1vpks0,BX - Schurz Ave/Mullan Pl,2026-08-20 22:48:52+00:00,,,0,75
+Q-woodhull-ave-193rd-st-2msf80,Q - Woodhull Ave/ 193rd St,2026-08-20 22:48:42+00:00,,0.0,5,75
+Q-hillside-ave-127th-st-21vxbc,Q - Hillside Ave/127th St,2026-08-20 22:47:41+00:00,,0.0,5,75
+Q-159th-st-109th-ave-1jtvk0,Q - 159th St/109th Ave,2026-08-20 22:47:07+00:00,,0.5,12,75
+Q-raleigh-st-albert-rd-2z1hic,Q - Albert Rd/Raleigh St,2026-08-20 22:46:25+00:00,,0.8,5,75
+Q-69th-ave-195th-ln-21u2nc,Q - 69th Ave/195th Ln,2026-08-20 22:46:14+00:00,,0.5,4,75
+Q-bell-blvd-northern-blvd-2kxsno,Q - Bell Blvd / Northern Blvd,2026-08-20 22:45:56+00:00,,,0,75
+Q-97th-pl-christie-ave-1z9hbc,Q - Christie Ave/97th Pl,2026-08-20 22:45:02+00:00,,0.8571428571428572,14,75
+Q-mowbray-dr-austin-st-21vxbc,Q - Mowbray Dr/Austin St,2026-08-20 22:44:38+00:00,,0.0,3,75
+Q-whitestone-expressway-linden-pl-2kxrqc,Q - Linden Pl/ 28th Ave,2026-08-20 22:43:46+00:00,,,0,75
+BK-church-ave-e10th-st-1lbck0,BK - Church Ave/E10th St,2026-08-20 22:43:43+00:00,,1.0,10,75
+Q-50th-ave-65th-pl-1vemc0,Q - 50th Ave/65th Pl,2026-08-20 22:43:27+00:00,,0.7142857142857143,14,75
+Q-85th-st-91st-ave-1zbc0d,Q - 85th St/91st Ave,2026-08-20 22:43:06+00:00,,1.0,4,75
+Q-hillside-ave-153rd-st-2wrm8o,Q - Hillside Ave/161st St,2026-08-20 22:42:57+00:00,,0.36363636363636365,11,75
+Q-64th-st-laurel-hill-blvd-2yodpc,Q - Laurel Hill/64th St,2026-08-20 22:41:40+00:00,,0.7692307692307692,13,75
+Q-broadway-61st-st-2yoddo,Q - 61st St/Broadway,2026-08-20 22:41:17+00:00,,0.8571428571428572,14,75
+Q-71st-ave-75th-st-1vcro0,Q - 71st Ave/75th St,2026-08-20 22:39:39+00:00,,,0,75
+Q-corona-plaza-national-st-1z9hbc,Q - National St/Roosevelt Ave,2026-08-20 22:39:37+00:00,,0.8461538461538461,13,75
+Q-99th-st-165th-ave-2z1iko,Q - 99th st/165th ave,2026-08-20 22:39:28+00:00,,,0,75
+Q-133rd-st-97th-ave-21vxbc,Q - 133rd St/97th Ave,2026-08-20 22:38:45+00:00,,0.4444444444444444,9,75
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-08-20 22:38:21+00:00,,0.75,8,75
+Q-maurice-ave-queens-midtown-expy-1vejk0,Q - Maurice Ave/Queens Midtown Expressway,2026-08-20 22:36:59+00:00,,0.7142857142857143,7,75
+Q-park-lane-park-lane-south-21u2nc,Q - Park Ln/Park Lane South,2026-08-20 22:36:29+00:00,,0.0,3,75
+Q-10th-st-vernon-blvd-2ausk0,Q - 10th St/ Vernon Blvd,2026-08-20 22:36:16+00:00,,1.0,6,75
+Q-ascan-ave-austin-st-2zatrc,Q - Austin St/Ascan Ave,2026-08-20 22:36:11+00:00,,0.33333333333333337,3,75
+BK-dumont-ave-hendrix-st-215zzc,BK - Dumont Ave/Hendrix St,2026-08-20 22:35:30+00:00,,0.9285714285714286,14,75
+BK-saratoga-ave-bainbridge-st-2tzmxo,BK - Saratoga Ave/Bainbridge St,2026-08-20 22:34:52+00:00,,0.7333333333333334,15,75
+BK-avenue-m-e-104th-st-2nick0,BK - E104th St/ Ave M,2026-08-20 22:34:28+00:00,,1.0,7,75
+Q-roosevelt-ave-prince-st-2t7spo,Q - Roosevelt Ave/Prince St,2026-08-20 22:33:37+00:00,,0.6666666666666667,3,75
+BK-central-ave-weirfield-st-31i56c,BK - Weirfeld St/Central Ave,2026-08-20 22:33:18+00:00,,0.5454545454545454,11,75
+BK-evergreen-ave-eldert-st-1-2xkvhc,BK - Eldert St/Evergreen Ave,2026-08-20 22:31:00+00:00,step,0.5454545454545454,11,75
+BK-central-ave-woodbine-st-3-2xkv7c,BK - Central Ave/Woodbine St,2026-08-20 22:30:55+00:00,,0.5454545454545454,11,75
+BK-wallabout-st-harrison-ave-19qrc0,BK - Wallabout St/Harrison Ave,2026-08-20 22:30:39+00:00,,0.7857142857142857,14,75
+BK-knickerbocker-ave-hart-st-1e48s0,BK - Knickerbocker Ave/ Hart St,2026-08-20 22:30:28+00:00,,0.6,10,75
+BX-edgewater-rd-seneca-ave-214yhc,BX - Edgewater Rd/Seneca Ave,2026-08-20 22:30:10+00:00,,0.9285714285714286,14,75
+BK-marcy-ave-hopkins-st-278inc,BK - Marcy Ave/Hopkins St,2026-08-20 22:30:07+00:00,,0.8333333333333334,18,75
+BK-saint-marks-ave-brooklyn-ave-2tzmc0,BK - Brooklyn Ave/St Marks Ave,2026-08-20 22:29:43+00:00,step,0.875,16,75
+M-avenue-c-loop-avenue-c-2zpcg0,M - Ave C/E 18th St,2026-08-20 22:29:34+00:00,,0.9375,16,75
+BK-kingston-ave-rutland-rd-1dnqc0,BK - Kingston Ave/Rutland Rd,2026-08-20 22:29:32+00:00,,0.6666666666666667,9,75
+BK-winthrop-st-e-94th-st-1dnt40,BK - Winthrop St/ E 94th St,2026-08-20 22:29:06+00:00,,0.9230769230769231,13,75
+BK-walton-st-marcy-ave-19qww0,BK - Walton St/Marcy Ave,2026-08-20 22:29:00+00:00,,0.8125,16,75
+BX-allerton-ave-e-gun-hill-rd-2918u0,BX - E Gun Hill Rd/ Gunther Ave,2026-08-20 22:26:49+00:00,,,0,75
+BK-wilson-ave-palmetto-st-31i79c,BK - Palmetto St/Wilson Ave,2026-08-20 22:26:24+00:00,,0.5,10,75
+Q-queens-boulevard-broadway-20q4s0,Q - Queens Blvd/Broadway,2026-08-20 22:25:53+00:00,,0.8235294117647058,17,75
+BK-saint-johns-pl-brooklyn-ave-2rrwpc,BK - Brooklyn Ave/St Johns Pl,2026-08-20 22:25:43+00:00,,0.8666666666666667,15,75
+BK-wallabout-st-throop-ave-19qu40,BK - Wallabout St/Throop Ave,2026-08-20 22:25:30+00:00,,0.75,12,75
+BK-pioneer-st-conover-st-0pzvo0,BK - Pioneer St/Conover St,2026-08-20 22:25:15+00:00,,0.8571428571428572,7,75
+BK-carroll-st-4th-av-0ery00,BK - Carroll St/4th Av,2026-08-20 22:24:32+00:00,odd,0.875,8,75
+Q-87th-st-astoria-blvd-1pmwk0,Q - 87th St/Astoria Blvd,2026-08-20 22:24:15+00:00,,1.0,4,75
+BK-9th-st-smith-st-0mlfc0,BK - 9th St/Smith St,2026-08-20 22:24:13+00:00,,0.8333333333333334,12,75
+BK-humboldt-st-norman-ave-2k9nco,BK - Humboldt St / Norman Ave,2026-08-20 22:24:04+00:00,,0.8888888888888888,9,75
+BX-1st-st-avenue-a-1zby90,BX - 1st St/Avenue A,2026-08-20 22:21:10+00:00,,0.8888888888888888,9,75
+BK-linden-blvd-fountain-ave-2vshw0,BK - Linden Blvd/Fountain Ave,2026-08-20 22:20:48+00:00,,0.8181818181818181,11,75
+BX-e-140th-st-rider-ave-2kkxk0,BX - Rider Ave / E 140th St,2026-08-20 22:13:48+00:00,,0.8888888888888888,9,75
+BX-rose-feiss-blvd-e-139th-st-2kkyj0,BX - Walnut Ave / E 139th St,2026-08-20 22:10:44+00:00,,0.75,4,75
+SI-baltic-st-bay-st-2upkto,SI - Bay St/Baltic St,2026-08-20 22:05:25+00:00,,,0,75
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2026-08-20 22:05:04+00:00,,,0,75
+SI-murray-hulbert-ave-bay-st-2upklc,SI - Bay St/Front St,2026-08-20 22:04:35+00:00,,,0,75
+BK-w-st-kent-st-31i7yc,BK - Kent St/West St,2026-08-20 22:03:48+00:00,,0.875,16,75
+BK-brighton-6th-st-ocean-view-ave-2ub2dc,BK - Brighton 6th St/Ocean View Ave,2026-08-20 21:55:52+00:00,,0.8888888888888888,9,75
+SI-richmond-ter-lafayette-ave-2upl3o,SI- Richmond Ter/Lafayette Ave,2026-08-20 21:54:34+00:00,,,0,75
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-08-20 21:36:59+00:00,,1.0,5,75
+SI-lenevar-ave--drumgoole-rd-w-1wubg0,SI - Lenevar Ave & Drumgoole Rd W,2026-08-19 10:21:49+00:00,no_storm,,0,0
+SI-lenevar-ave--drumgoole-rd-w-1wubg0,SI - Lenevar Ave & Drumgoole Rd W,2026-08-19 03:16:50+00:00,no_storm,,0,0
+BK-blake-ave-strauss-st-1dnks0,BK - Blake Ave/Strauss St,2026-08-18 13:17:57+00:00,,1.0,17,1
+BK-brighton-6th-st-ocean-view-ave-2ub2dc,BK - Brighton 6th St/Ocean View Ave,2026-08-18 11:44:19+00:00,,1.0,9,2
+Q-51st-ave-71st-st-20qac0,Q - 51st Ave/71st St,2026-08-18 10:15:50+00:00,,1.0,13,2
+BK-blake-ave-strauss-st-1dnks0,BK - Blake Ave/Strauss St,2026-08-18 09:39:58+00:00,,1.0,17,2
+Q-51st-ave-71st-st-20qac0,Q - 51st Ave/71st St,2026-08-18 09:21:50+00:00,,1.0,13,2
+BK-brighton-6th-st-ocean-view-ave-2ub2dc,BK - Brighton 6th St/Ocean View Ave,2026-08-18 08:12:20+00:00,,1.0,9,2
+Q-50th-ave-65th-pl-1vemc0,Q - 50th Ave/65th Pl,2026-08-18 02:34:08+00:00,no_storm,1.0,14,0
+M-3rd-ave-e-25th-st-2mfd4o,M - 3rd Ave/E 25th St,2026-08-17 09:36:49+00:00,,1.0,9,1
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-08-17 09:01:09+00:00,,1.0,5,1
+M-3rd-ave-e-25th-st-2mfd4o,M - 3rd Ave/E 25th St,2026-08-17 08:03:49+00:00,dropout,1.0,9,1
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-08-17 05:54:10+00:00,,1.0,5,1
+Q-160th-ave-101st-st-2vfj80,Q - 101st St/160th Ave,2026-08-14 00:35:10+00:00,no_storm,1.0,3,0
+Q-160th-ave-101st-st-2vfj80,Q - 101st St/160th Ave,2026-08-11 23:08:32+00:00,no_storm,1.0,3,0
+Q-160th-ave-101st-st-2vfj80,Q - 101st St/160th Ave,2026-08-10 22:02:44+00:00,,1.0,3,1
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-08-10 21:57:25+00:00,,1.0,8,1
+BK-kermit-pl-e-8th-st-2yoh6c,BK - E Eighth St/Kermit Pl,2026-08-09 09:05:59+00:00,no_storm,1.0,9,0
+BK-loring-ave-autumn-ave-2vshw0,BK - Loring Ave/Autumn Ave,2026-08-08 05:03:41+00:00,"no_storm,odd",1.0,10,0
+BK-loring-ave-autumn-ave-2vshw0,BK - Loring Ave/Autumn Ave,2026-08-08 00:05:44+00:00,,0.8,10,15
+Q-133rd-st-97th-ave-21vxbc,Q - 133rd St/97th Ave,2026-08-07 22:47:09+00:00,,1.0,9,15
+Q-99th-st-165th-ave-2z1iko,Q - 99th st/165th ave,2026-08-07 22:44:48+00:00,,,0,15
+BK-loring-ave-autumn-ave-2vshw0,BK - Loring Ave/Autumn Ave,2026-08-07 22:43:45+00:00,,0.8,10,15
+BK-troy-ave-farragut-rd-20rv6o,BK - Troy Ave/Farragut Rd,2026-08-07 22:41:01+00:00,,1.0,6,15
+BK-linden-blvd-fountain-ave-2vshw0,BK - Linden Blvd/Fountain Ave,2026-08-07 22:38:02+00:00,,0.8181818181818181,11,15
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-08-07 22:37:25+00:00,,0.75,8,15
+BK-marcy-ave-hopkins-st-278inc,BK - Marcy Ave/Hopkins St,2026-08-07 22:36:20+00:00,,1.0,18,15
+BK-2nd-ave-41st-st-20cdbc,BK - 41st St/2nd Ave,2026-08-07 22:35:26+00:00,,1.0,4,15
+BK-benson-ave-avenue-v-2w1qko,BK - Ave V/ Stillwell Ave,2026-08-07 22:33:13+00:00,,1.0,9,15
+BK-3rd-ave-bergen-st-2jg440,BK - Bergen St / 3rd Ave,2026-08-07 22:32:54+00:00,odd,1.0,10,15
+M-avenue-c-loop-avenue-c-2zpcg0,M - Ave C/E 18th St,2026-08-07 22:27:33+00:00,,0.9375,16,15
+BK-w-st-kent-st-31i7yc,BK - Kent St/West St,2026-08-07 22:27:04+00:00,,0.9375,16,15
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-08-07 22:25:38+00:00,,1.0,5,15
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2026-08-07 22:22:27+00:00,,,0,15
+SI-murray-hulbert-ave-bay-st-2upklc,SI - Bay St/Front St,2026-08-07 22:18:31+00:00,,,0,15
+SI-richmond-ter-lafayette-ave-2upl3o,SI- Richmond Ter/Lafayette Ave,2026-08-07 22:16:04+00:00,,,0,15
+BK-3rd-ave-bergen-st-2jg440,BK - Bergen St / 3rd Ave,2026-08-07 20:54:55+00:00,,1.0,10,15
+M-hancock-pl-morningside-ave-1yjfg0,M - Hancock Pl/Morningside Ave,2026-08-06 19:31:51+00:00,"no_storm,odd",1.0,8,0
+M-hancock-pl-morningside-ave-1yjfg0,M - Hancock Pl/Morningside Ave,2026-08-06 18:34:52+00:00,no_storm,1.0,8,0
+Q-ascan-ave-austin-st-2zatrc,Q - Austin St/Ascan Ave,2026-08-06 01:50:47+00:00,,1.0,3,1
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-08-06 00:08:43+00:00,,1.0,5,1
+BX-boynton-ave-lafayette-ave-1zby7c,BX - Boynton Ave/Lafayette Ave,2026-08-04 10:43:29+00:00,no_storm,1.0,14,0
+M-hancock-pl-morningside-ave-1yjfg0,M - Hancock Pl/Morningside Ave,2026-08-03 18:22:22+00:00,no_storm,1.0,8,0
+BK-linwood-st-wortman-ave-215zzc,BK - Linwood St/Wortman Ave,2026-08-03 15:21:17+00:00,,0.8333333333333334,12,9
+Q-springfield-blvd-144th-ave-1-2whrzc,Q - 144th Ave/Springfield Blvd,2026-08-03 14:53:39+00:00,,1.0,4,9
+BK-linden-blvd-fountain-ave-2vshw0,BK - Linden Blvd/Fountain Ave,2026-08-03 14:15:39+00:00,,0.8181818181818181,11,12
+Q-99th-st-165th-ave-2z1iko,Q - 99th st/165th ave,2026-08-03 14:03:16+00:00,,,0,12
+BK-mermaid-ave-w-32nd-st-24qgfc,BK - Mermaid Ave/W 32nd St,2026-08-03 13:56:17+00:00,,0.5714285714285714,7,12
+BK-neptune-ave-w-29th-st-1xvic0,BK - Neptune Ave W 29th St,2026-08-03 13:52:39+00:00,,0.7,10,12
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-08-03 13:46:25+00:00,,0.75,8,13
+BK-benson-ave-avenue-v-2w1qko,BK - Ave V/ Stillwell Ave,2026-08-03 13:44:52+00:00,,1.0,9,13
+BK-w-31st-st-neptune-ave-2ub23c,BK - W 31st Ave/Neptune Ave,2026-08-03 13:41:41+00:00,,0.6666666666666667,9,13
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2026-08-03 13:41:12+00:00,,0.5714285714285714,7,13
+M-avenue-c-loop-avenue-c-2zpcg0,M - Ave C/E 18th St,2026-08-03 11:27:17+00:00,,0.9375,16,15
+BK-w-st-kent-st-31i7yc,BK - Kent St/West St,2026-08-03 11:23:46+00:00,,0.9375,16,15
+SI-richmond-ter-lafayette-ave-2upl3o,SI- Richmond Ter/Lafayette Ave,2026-08-03 11:18:00+00:00,,,0,15
+BX-e-178th-st-daly-ave-3-2xylqo,BX - E178th St/Daly Ave,2026-08-03 10:48:18+00:00,,1.0,13,12
+SI-richmond-ter-lafayette-ave-2upl3o,SI- Richmond Ter/Lafayette Ave,2026-08-03 10:44:00+00:00,,,0,11
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2026-08-03 10:06:37+00:00,,,0,9
+Q-99th-st-165th-ave-2z1iko,Q - 99th st/165th ave,2026-08-03 10:06:18+00:00,,,0,9
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-08-03 09:19:51+00:00,,1.0,5,9
+BX-rose-feiss-blvd-e-139th-st-2kkyj0,BX - Walnut Ave / E 139th St,2026-08-03 09:19:28+00:00,,1.0,4,9
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-08-03 09:06:25+00:00,,1.0,8,9
+Q-51st-ave-jacobus-st-20q7k0,Q - 51st Ave/Jacobus St,2026-08-03 08:43:41+00:00,,1.0,15,9
+BX-rose-feiss-blvd-e-139th-st-2kkyj0,BX - Walnut Ave / E 139th St,2026-08-03 08:26:28+00:00,,1.0,4,8
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-08-03 07:06:52+00:00,,1.0,5,6
+Q-51st-ave-jacobus-st-20q7k0,Q - 51st Ave/Jacobus St,2026-08-03 06:46:41+00:00,,1.0,15,4
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-08-03 06:42:25+00:00,,1.0,8,4
+M-e-108th-st-park-ave-1kwx40,M - E 108th St/Park Ave,2026-08-03 04:07:23+00:00,,1.0,9,3
+M-e-108th-st-park-ave-1kwx40,M - E 108th St/Park Ave,2026-08-03 03:36:23+00:00,no_storm,1.0,9,0
+M-e-30th-st-franklin-delano-roosevelt-drive-service-road-west-2zpd00,M - E 30th St/FDR Drive S,2026-07-31 11:17:16+00:00,,1.0,9,1
+Q-188th-st-58th-ave-1zbc0d,Q - 188th St/ 58th Ave,2026-07-31 08:49:44+00:00,,1.0,5,1
+BX-e-175th-st-washington-ave-2xykro,BX - Washington Ave/E 175th Ave,2026-07-30 22:36:41+00:00,"dropout,no_storm,odd",1.0,9,0
+M-stanton-st-mangin-st-1vri80,M - Mangin St/Stanton St,2026-07-29 15:03:05+00:00,,1.0,10,1
+M-avenue-of-the-americas-w-18th-st-2mfe0c,M - 6th Ave/W 18th St,2026-07-29 13:14:33+00:00,,1.0,7,1
+Q-188th-st-58th-ave-1zbc0d,Q - 188th St/ 58th Ave,2026-07-29 09:47:07+00:00,,1.0,5,2
+Q-188th-st-58th-ave-1zbc0d,Q - 188th St/ 58th Ave,2026-07-29 09:26:07+00:00,,1.0,5,2
+Q-188th-st-58th-ave-1zbc0d,Q - 188th St/ 58th Ave,2026-07-29 08:02:08+00:00,,1.0,5,3
+M-hancock-pl-morningside-ave-1yjfg0,M - Hancock Pl/Morningside Ave,2026-07-29 07:11:14+00:00,,1.0,8,5
+Q-188th-st-58th-ave-1zbc0d,Q - 188th St/ 58th Ave,2026-07-29 07:08:08+00:00,,1.0,5,5
+Q-51st-ave-jacobus-st-20q7k0,Q - 51st Ave/Jacobus St,2026-07-29 06:59:49+00:00,,1.0,15,5
+Q-188th-st-58th-ave-1zbc0d,Q - 188th St/ 58th Ave,2026-07-29 06:40:08+00:00,,1.0,5,6
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-07-29 05:37:25+00:00,,1.0,8,6
+Q-lewis-ave-101st-st-21u2nc,Q - Lewis Ave/101st St,2026-07-29 04:31:39+00:00,,1.0,14,6
+M-grand-st-thompson-st-2suz00,M - Thompson St/Grand St,2026-07-29 04:17:40+00:00,dropout,1.0,7,7
+BK-16th-ave-80th-st-20cdbc,BK - 16th Ave/80th St,2026-07-29 03:59:08+00:00,,1.0,5,6
+M-hancock-pl-morningside-ave-1yjfg0,M - Hancock Pl/Morningside Ave,2026-07-29 03:28:15+00:00,dropout,1.0,8,5
+M-hancock-pl-morningside-ave-1yjfg0,M - Hancock Pl/Morningside Ave,2026-07-29 02:37:16+00:00,,1.0,8,4
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-07-29 01:22:08+00:00,,1.0,5,3
+BK-4th-av-garfield-pl-0erv80,BK - 4th Av/Garfield Pl,2026-07-28 20:25:21+00:00,no_storm,1.0,8,0
+Q-laurel-hill-blvd-56th-rd-2yod20,Q - Laurel Hill Blvd/96th Rd,2026-07-28 09:42:26+00:00,no_storm,1.0,6,0
+BX-white-plains-rd-wood-ave-2lnn60,BX - White Plains Rd/Wood Ave,2026-07-28 00:02:21+00:00,,1.0,16,2
+M-nagle-ave-dyckman-st-1yhf80,M - Nagle Ave/Dyckman St,2026-07-27 23:47:54+00:00,,1.0,5,2
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-07-27 23:30:11+00:00,,1.0,5,2
+BX-allerton-ave-e-gun-hill-rd-2918u0,BX - E Gun Hill Rd/ Gunther Ave,2026-07-21 20:18:19+00:00,,,0,6
+Q-10th-st-vernon-blvd-2ausk0,Q - 10th St/ Vernon Blvd,2026-07-21 20:09:41+00:00,,1.0,6,6
+BX-e-240th-st-furman-ave-2n5dw0,BX - Furman Ave/ E240th St,2026-07-21 20:05:01+00:00,,,0,6
+M-academy-st-vermilyea-ave-2nidwc,M - Vermilyea Ave/ Academy St,2026-07-21 20:00:03+00:00,,1.0,5,6
+BK-brighton-6th-st-ocean-view-ave-2ub2dc,BK - Brighton 6th St/Ocean View Ave,2026-07-21 19:46:28+00:00,,1.0,9,6
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-07-21 19:02:54+00:00,,1.0,5,6
+Q-188th-st-58th-ave-1zbc0d,Q - 188th St/ 58th Ave,2026-07-21 18:11:57+00:00,,1.0,5,6
+Q-160th-ave-101st-st-2vfj80,Q - 101st St/160th Ave,2026-07-16 01:21:29+00:00,,1.0,3,1
+BK-dewitt-ave-williams-ave-215zzc,BK - DeWitt Ave/Williams Ave,2026-07-16 00:56:07+00:00,,1.0,13,2
+BK-dewitt-ave-williams-ave-215zzc,BK - DeWitt Ave/Williams Ave,2026-07-15 22:39:07+00:00,,1.0,13,6
+Q-craft-ave-huxley-st-3-2wiemc,Q - Huxley St/Craft Ave,2026-07-15 22:00:42+00:00,,,0,5
+Q-51st-ave-97th-st-1z9hbc,Q - 97th St/51st Ave,2026-07-15 21:44:07+00:00,,1.0,15,5
+BK-carroll-st-4th-av-0ery00,BK - Carroll St/4th Av,2026-07-15 21:43:16+00:00,,1.0,8,5
+BK-hancock-st-marcy-ave-2mfkg0,BK - Hancock St/Marcy Ave,2026-07-15 21:30:46+00:00,,1.0,11,5
+BX-1st-st-avenue-a-1zby90,BX - 1st St/Avenue A,2026-07-15 21:13:37+00:00,dropout,1.0,9,5
+Q-160th-ave-101st-st-2vfj80,Q - 101st St/160th Ave,2026-07-11 21:19:14+00:00,no_storm,1.0,3,0
+Q-hendrickson-pl-166th-st-1x5fg0,Q - Hendrickson Pl/166th St,2026-07-08 00:39:21+00:00,no_storm,1.0,13,0
+BK-brighton-6th-st-ocean-view-ave-2ub2dc,BK - Brighton 6th St/Ocean View Ave,2026-07-07 04:26:17+00:00,no_storm,1.0,9,0
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-07-06 19:30:40+00:00,no_storm,1.0,5,0
+BK-neptune-ave-w-29th-st-1xvic0,BK - Neptune Ave W 29th St,2026-07-06 15:59:17+00:00,,0.9,10,6
+BK-benson-ave-avenue-v-2w1qko,BK - Ave V/ Stillwell Ave,2026-07-06 14:49:07+00:00,,1.0,9,9
+BK-neptune-ave-w-29th-st-1xvic0,BK - Neptune Ave W 29th St,2026-07-06 14:45:17+00:00,,0.9,10,9
+BK-mermaid-ave-w-32nd-st-24qgfc,BK - Mermaid Ave/W 32nd St,2026-07-06 14:34:38+00:00,,0.8571428571428572,7,9
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2026-07-06 14:19:19+00:00,,,0,9
+Q-99th-st-165th-ave-2z1iko,Q - 99th st/165th ave,2026-07-06 14:19:11+00:00,,,0,9
+BK-marcy-ave-hopkins-st-278inc,BK - Marcy Ave/Hopkins St,2026-07-06 13:55:26+00:00,,1.0,13,9
+SI-cassidy-pl-lafayette-ave-2z1750,SI - Cassidy Pl/Lafayette Ave,2026-07-06 13:29:54+00:00,,1.0,3,9
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-07-06 12:49:29+00:00,,1.0,8,9
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-07-06 12:34:42+00:00,,1.0,5,9
+BX-white-plains-rd-wood-ave-2lnn60,BX - White Plains Rd/Wood Ave,2026-07-06 12:18:15+00:00,,1.0,16,9
+BK-brighton-6th-st-ocean-view-ave-2ub2dc,BK - Brighton 6th St/Ocean View Ave,2026-07-06 06:29:48+00:00,,0.8888888888888888,9,15
+BX-white-plains-rd-story-ave-1zbxz0,BX - White Plains Rd/Story Ave,2026-07-06 06:27:47+00:00,,1.0,11,15
+BK-marcy-ave-hopkins-st-278inc,BK - Marcy Ave/Hopkins St,2026-07-06 06:21:26+00:00,,1.0,13,18
+BK-linden-blvd-fountain-ave-2vshw0,BK - Linden Blvd/Fountain Ave,2026-07-06 06:20:06+00:00,,1.0,11,18
+BK-avenue-m-e-104th-st-2nick0,BK - E104th St/ Ave M,2026-07-06 06:08:45+00:00,,1.0,7,19
+BK-troy-ave-farragut-rd-20rv6o,BK - Troy Ave/Farragut Rd,2026-07-06 06:05:18+00:00,,1.0,6,19
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-07-06 05:42:43+00:00,,1.0,5,20
+BK-winthrop-st-e-94th-st-1dnt40,BK - Winthrop St/ E 94th St,2026-07-06 05:35:21+00:00,,1.0,13,20
+Q-51st-ave-jacobus-st-20q7k0,Q - 51st Ave/Jacobus St,2026-07-06 05:17:33+00:00,,1.0,15,20
+BK-winthrop-st-e-94th-st-1dnt40,BK - Winthrop St/ E 94th St,2026-07-06 04:21:20+00:00,,1.0,13,21
+Q-51st-ave-jacobus-st-20q7k0,Q - 51st Ave/Jacobus St,2026-07-06 04:13:33+00:00,,1.0,15,22
+BK-ditmas-ave-westminster-rd-1lbfc0,BK - Ditmas Ave/Westminster Rd,2026-07-06 03:56:32+00:00,,1.0,10,22
+Q-99th-st-165th-ave-2z1iko,Q - 99th st/165th ave,2026-07-06 03:53:14+00:00,,,0,22
+BK-avenue-m-e-104th-st-2nick0,BK - E104th St/ Ave M,2026-07-06 03:50:45+00:00,,1.0,7,22
+BK-83rd-st-21st-ave-20rsoo,BK - 83rd St/21st Ave,2026-07-06 03:40:24+00:00,,0.8333333333333334,6,22
+BK-avenue-p-e-9th-st-20rub0,BK - Avenue P/E 9th St,2026-07-06 03:35:38+00:00,,1.0,3,22
+BK-coney-island-ave-brighton-beach-ave-20cdbc,BK - Coney Island Ave/Brighton Beach Ave,2026-07-06 03:32:49+00:00,,0.875,8,22
+BK-bay-pkwy-shore-pkwy-2w1qrc,BK - Bay Pkwy/Shore Pkwy,2026-07-06 03:31:12+00:00,,0.875,8,22
+BK-mermaid-ave-w-32nd-st-24qgfc,BK - Mermaid Ave/W 32nd St,2026-07-06 03:30:40+00:00,,0.8571428571428572,7,22
+BK-neptune-ave-w-29th-st-1xvic0,BK - Neptune Ave W 29th St,2026-07-06 03:26:18+00:00,,0.9,10,20
+Q-188th-st-58th-ave-1zbc0d,Q - 188th St/ 58th Ave,2026-07-06 03:23:41+00:00,,1.0,5,20
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2026-07-06 03:23:21+00:00,,,0,20
+BX-white-plains-rd-wood-ave-2lnn60,BX - White Plains Rd/Wood Ave,2026-07-06 03:13:15+00:00,,1.0,16,18
+BK-sherman-st-terrace-pl-2yoguo,BK - Terrace Pl/Sherman St,2026-07-06 02:57:42+00:00,,1.0,6,17
+BK-winthrop-st-e-94th-st-1dnt40,BK - Winthrop St/ E 94th St,2026-07-06 02:47:21+00:00,"spike,odd",1.0,13,17
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-07-06 01:49:30+00:00,,1.0,8,16
+BK-ditmas-ave-westminster-rd-1lbfc0,BK - Ditmas Ave/Westminster Rd,2026-07-06 01:27:00+00:00,,1.0,10,16
+SI-cassidy-pl-lafayette-ave-2z1750,SI - Cassidy Pl/Lafayette Ave,2026-07-06 01:18:54+00:00,,1.0,3,16
+BK-marcy-ave-hopkins-st-278inc,BK - Marcy Ave/Hopkins St,2026-07-04 04:35:32+00:00,no_storm,1.0,13,0
+BK-marcy-ave-hopkins-st-278inc,BK - Marcy Ave/Hopkins St,2026-07-04 04:05:32+00:00,no_storm,1.0,13,0
+BK-church-ave-e-53rd-st-215zzc,BK - Church Ave/E 53rd St,2026-06-26 09:03:06+00:00,,1.0,12,1
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-06-26 07:57:45+00:00,,1.0,5,1
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-06-23 03:20:55+00:00,,1.0,5,4
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-06-23 03:00:07+00:00,,1.0,8,4
+M-market-slip-s-st-2suyoc,M - Market Slip/South St,2026-06-23 02:57:31+00:00,,1.0,14,4
+SI-murray-hulbert-ave-bay-st-2upklc,SI - Bay St/Front St,2026-06-23 02:30:18+00:00,,,0,4
+BK-brighton-6th-st-ocean-view-ave-2ub2dc,BK - Brighton 6th St/Ocean View Ave,2026-06-23 02:21:19+00:00,,1.0,9,4
+M-market-slip-s-st-2suyoc,M - Market Slip/South St,2026-06-22 20:52:32+00:00,,1.0,14,1
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-06-22 19:39:56+00:00,,1.0,5,1
+BK-loring-ave-autumn-ave-2vshw0,BK - Loring Ave/Autumn Ave,2026-06-15 04:38:08+00:00,"spike,odd",0.9,10,4
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-06-15 04:13:31+00:00,,0.875,8,4
+SI-richmond-ter-lafayette-ave-2upl3o,SI- Richmond Ter/Lafayette Ave,2026-06-15 04:08:11+00:00,,,0,4
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-06-15 04:03:20+00:00,,1.0,5,4
+BK-knickerbocker-ave-hart-st-1e48s0,BK - Knickerbocker Ave/ Hart St,2026-06-15 03:55:52+00:00,,1.0,6,4
+BK-knickerbocker-ave-hart-st-1e48s0,BK - Knickerbocker Ave/ Hart St,2026-06-15 03:16:53+00:00,wet_end,1.0,6,4
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-06-12 23:24:38+00:00,,1.0,8,3
+Q-10th-st-vernon-blvd-2ausk0,Q - 10th St/ Vernon Blvd,2026-06-12 23:00:23+00:00,,1.0,6,3
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-06-12 22:54:26+00:00,,1.0,5,3
+Q-160th-ave-101st-st-2vfj80,Q - 101st St/160th Ave,2026-06-12 21:48:07+00:00,,1.0,3,3
+M-rivington-st-suffolk-st-1zmfzc,M - Rivington St/Suffolk St,2026-06-12 01:59:21+00:00,"step,no_storm,odd",1.0,12,0
+Q-whitestone-expressway-linden-pl-2kxrqc,Q - Linden Pl/ 28th Ave,2026-06-07 17:51:59+00:00,no_storm,,0,0
+M-nagle-ave-dyckman-st-1yhf80,M - Nagle Ave/Dyckman St,2026-06-07 01:47:15+00:00,dropout,1.0,6,3
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-06-07 00:36:45+00:00,,1.0,4,3
+M-nagle-ave-dyckman-st-1yhf80,M - Nagle Ave/Dyckman St,2026-06-07 00:14:15+00:00,,1.0,6,3
+M-126th-st-7th-av-0mi140,M - 126th St/7th Av,2026-06-07 00:07:28+00:00,,1.0,11,3
+Q-whitestone-expressway-linden-pl-2kxrqc,Q - Linden Pl/ 28th Ave,2026-06-06 23:58:59+00:00,,,0,3
+BX-white-plains-rd-wood-ave-2lnn60,BX - White Plains Rd/Wood Ave,2026-05-25 16:21:57+00:00,no_storm,1.0,16,0
+BX-white-plains-rd-wood-ave-2lnn60,BX - White Plains Rd/Wood Ave,2026-05-25 15:49:57+00:00,no_storm,1.0,16,0
+BX-white-plains-rd-wood-ave-2lnn60,BX - White Plains Rd/Wood Ave,2026-05-25 15:13:58+00:00,no_storm,1.0,16,0
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-05-25 11:58:31+00:00,,1.0,7,2
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-05-25 11:19:03+00:00,,1.0,4,2
+BX-white-plains-rd-wood-ave-2lnn60,BX - White Plains Rd/Wood Ave,2026-05-25 11:14:58+00:00,spike,1.0,16,2
+BX-white-plains-rd-wood-ave-2lnn60,BX - White Plains Rd/Wood Ave,2026-05-25 08:35:57+00:00,,1.0,16,4
+Q-queens-boulevard-broadway-20q4s0,Q - Queens Blvd/Broadway,2026-05-25 07:08:31+00:00,,1.0,11,3
+Q-roosevelt-ave-prince-st-2t7spo,Q - Roosevelt Ave/Prince St,2026-05-25 06:07:55+00:00,,1.0,3,3
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-05-25 06:02:32+00:00,,1.0,7,3
+Q-queens-boulevard-broadway-20q4s0,Q - Queens Blvd/Broadway,2026-05-25 00:45:31+00:00,,1.0,11,1
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-05-24 22:09:33+00:00,,1.0,7,1
+Q-roosevelt-ave-prince-st-2t7spo,Q - Roosevelt Ave/Prince St,2026-05-24 15:59:56+00:00,no_storm,1.0,3,0
+Q-queens-boulevard-broadway-20q4s0,Q - Queens Blvd/Broadway,2026-05-24 12:51:33+00:00,,1.0,11,1
+Q-queens-boulevard-broadway-20q4s0,Q - Queens Blvd/Broadway,2026-05-24 12:19:33+00:00,,1.0,11,1
+BK-marcy-ave-hopkins-st-278inc,BK - Marcy Ave/Hopkins St,2026-05-24 10:40:24+00:00,,1.0,13,2
+Q-queens-boulevard-broadway-20q4s0,Q - Queens Blvd/Broadway,2026-05-24 10:25:33+00:00,,1.0,11,2
+Q-queens-boulevard-broadway-20q4s0,Q - Queens Blvd/Broadway,2026-05-24 10:10:33+00:00,,1.0,11,2
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-05-24 08:52:34+00:00,,1.0,7,3
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-05-24 06:59:07+00:00,,1.0,4,1
+BX-white-plains-rd-wood-ave-2lnn60,BX - White Plains Rd/Wood Ave,2026-05-24 02:01:00+00:00,no_storm,1.0,16,0
+BK-marcy-ave-hopkins-st-278inc,BK - Marcy Ave/Hopkins St,2026-05-23 21:45:26+00:00,,1.0,13,2
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-05-23 21:44:35+00:00,,1.0,7,2
+M-lexington-ave-e-104th-st-1yjfg0,M - Lexington Ave/E 104th St,2026-05-23 18:59:21+00:00,,1.0,6,3
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-05-23 18:30:09+00:00,,1.0,4,1
+BK-marion-st-howard-ave-215zzc,BK - Marion St/Howard Ave,2026-05-14 08:26:20+00:00,no_storm,1.0,11,0
+BK-marion-st-howard-ave-215zzc,BK - Marion St/Howard Ave,2026-05-14 07:53:20+00:00,no_storm,1.0,11,0
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-05-09 22:41:17+00:00,no_storm,1.0,7,0
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-05-09 18:30:54+00:00,no_storm,1.0,4,0
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-04-30 03:46:46+00:00,,1.0,7,1
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-04-30 03:22:25+00:00,,1.0,4,1
+BK-church-ave-e-53rd-st-215zzc,BK - Church Ave/E 53rd St,2026-04-27 01:45:06+00:00,no_storm,1.0,12,0
+BK-e-92nd-st-avenue-j-2nick0,BK - E92nd St/ Ave J,2026-04-25 23:11:03+00:00,,1.0,8,1
+BK-2nd-ave-41st-st-20cdbc,BK - 41st St/2nd Ave,2026-04-25 22:52:14+00:00,,1.0,4,1
+BK-2nd-ave-41st-st-20cdbc,BK - 41st St/2nd Ave,2026-04-25 20:40:14+00:00,,1.0,4,2
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-04-25 19:46:58+00:00,,1.0,7,1
+BK-2nd-ave-41st-st-20cdbc,BK - 41st St/2nd Ave,2026-04-25 19:23:14+00:00,,1.0,4,1
+M-3rd-ave-e-25th-st-2mfd4o,M - 3rd Ave/E 25th St,2026-04-23 03:07:48+00:00,"dropout,no_storm",1.0,5,0
+M-3rd-ave-e-25th-st-2mfd4o,M - 3rd Ave/E 25th St,2026-04-23 02:28:48+00:00,no_storm,1.0,5,0
+M-3rd-ave-e-25th-st-2mfd4o,M - 3rd Ave/E 25th St,2026-04-23 01:57:48+00:00,no_storm,1.0,5,0
+M-lafayette-st-white-st-1zmfzc,M - Lafayette St/White St,2026-04-19 19:09:21+00:00,no_storm,1.0,9,0
+M-lafayette-st-white-st-1zmfzc,M - Lafayette St/White St,2026-04-19 18:20:21+00:00,no_storm,1.0,9,0
+Q-160th-ave-101st-st-2vfj80,Q - 101st St/160th Ave,2026-04-18 00:15:08+00:00,no_storm,,0,0
+BK-farragut-rd-rockaway-pkwy-1umj80,BK -  Farragut Rd/ Rockaway Pkwy,2026-04-17 05:02:11+00:00,,1.0,12,1
+BX-balcom-ave-dewey-ave-2n5dw0,BX - Dewey Ave/ Balcom Ave,2026-04-17 04:45:56+00:00,,,0,1
+Q-160th-ave-101st-st-2vfj80,Q - 101st St/160th Ave,2026-04-16 23:32:09+00:00,no_storm,,0,0
+M-3rd-ave-e-25th-st-2mfd4o,M - 3rd Ave/E 25th St,2026-04-16 00:42:03+00:00,no_storm,1.0,5,0
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-04-05 16:46:55+00:00,,1.0,3,1
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-04-05 16:29:45+00:00,,1.0,3,1
+Q-51st-ave-jacobus-st-20q7k0,Q - 51st Ave/Jacobus St,2026-04-02 04:33:39+00:00,no_storm,1.0,10,0
+BK-ocean-ave-oriental-blvd-2ub2lo,BK - Oriental Blvd/Ocean Ave,2026-04-01 23:01:08+00:00,,0.8,5,1
+BK-dover-st-shore-blvd-20cdbc,BK - Dover St/Shore Blvd,2026-04-01 22:56:13+00:00,,0.8333333333333334,6,1
+BK-dover-st-shore-blvd-20cdbc,BK - Dover St/Shore Blvd,2026-04-01 22:12:13+00:00,,0.8333333333333334,6,1
+BK-troy-ave-farragut-rd-20rv6o,BK - Troy Ave/Farragut Rd,2026-04-01 06:58:07+00:00,,1.0,6,1
+BK-dover-st-shore-blvd-20cdbc,BK - Dover St/Shore Blvd,2026-04-01 06:52:13+00:00,,1.0,6,1
+Q-50th-ave-65th-pl-1vemc0,Q - 50th Ave/65th Pl,2026-03-31 23:56:20+00:00,no_storm,1.0,11,0
+BK-logan-st-etna-st-2bkxrc,BK - Logan St/Etna St,2026-03-31 11:24:26+00:00,,,0,3
+BK-flatlands-8th-st-e-108th-st-1umx40,BK - Flatlands 8th St/E 108th St,2026-03-31 11:01:17+00:00,,0.8333333333333334,6,3
+BK-avenue-m-e-104th-st-2nick0,BK - E104th St/ Ave M,2026-03-31 10:53:33+00:00,,0.8333333333333334,6,3
+BK-flatlands-ave-e-80th-st-1umm00,BK - Flatlands Ave/E 80th St,2026-03-31 10:32:37+00:00,,1.0,5,3
+BK-fountain-ave-flatlands-ave-215zzc,BK - Fountain Ave/Flatlands Ave,2026-03-27 06:27:30+00:00,,1.0,6,1
+Q-utopia-pkwy-67th-ave-1lmjc0,Q - Utopia Pkwy/ 67th Ave,2026-03-27 06:23:26+00:00,,1.0,6,1
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-03-23 11:46:55+00:00,no_storm,1.0,3,0
+Q-51st-ave-jacobus-st-20q7k0,Q - 51st Ave/Jacobus St,2026-03-23 03:30:48+00:00,,1.0,10,1
+BK-e-92nd-st-avenue-j-2nick0,BK - E92nd St/ Ave J,2026-03-23 01:04:34+00:00,,1.0,7,1
+BK-e-92nd-st-avenue-j-2nick0,BK - E92nd St/ Ave J,2026-03-22 23:22:54+00:00,no_storm,1.0,7,0
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2026-03-18 18:36:17+00:00,"step,wet_end,no_storm,odd",1.0,10,0
+BK-dwight-st-king-st-0pznc0,BK - Dwight St/King St,2026-03-17 21:49:29+00:00,no_storm,1.0,6,0
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-03-16 23:46:20+00:00,,1.0,3,1
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-03-16 21:23:20+00:00,,1.0,3,1
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-03-16 21:08:48+00:00,,1.0,3,1
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-03-16 06:48:50+00:00,,1.0,3,1
+Q-204th-st-100th-ave-2msf80,Q - 204th St/ 100th Ave,2026-03-16 04:29:46+00:00,,1.0,6,1
+BK-flatlands-8th-st-e-108th-st-1umx40,BK - Flatlands 8th St/E 108th St,2026-03-12 12:02:58+00:00,,0.16666666666666663,6,36
+BK-mermaid-ave-w-32nd-st-24qgfc,BK - Mermaid Ave/W 32nd St,2026-03-12 12:01:38+00:00,,0.8571428571428572,7,36
+BK-winthrop-st-remsen-ave-2nick0,BK - E102nd St/ Ave N,2026-03-12 12:00:43+00:00,,0.25,4,36
+BK-neptune-ave-w-29th-st-1xvic0,BK - Neptune Ave W 29th St,2026-03-12 12:00:18+00:00,,0.875,8,36
+Q-85th-st-91st-ave-1zbc0d,Q - 85th St/91st Ave,2026-03-12 11:55:40+00:00,,,0,36
+BK-e-92nd-st-avenue-j-2nick0,BK - E92nd St/ Ave J,2026-03-12 11:55:30+00:00,,0.1428571428571429,7,36
+BK-farragut-rd-rockaway-pkwy-1umj80,BK -  Farragut Rd/ Rockaway Pkwy,2026-03-12 11:53:46+00:00,,0.16666666666666663,12,36
+Q-126th-st-109th-ave-21vxbc,Q - 126th St/109th Ave,2026-03-12 11:53:41+00:00,,,0,36
+BK-dewitt-ave-williams-ave-215zzc,BK - DeWitt Ave/Williams Ave,2026-03-12 11:53:24+00:00,,0.3846153846153846,13,36
+BK-flatlands-ave-e-80th-st-1umm00,BK - Flatlands Ave/E 80th St,2026-03-12 11:52:46+00:00,,0.0,5,36
+BK-oceanview-ave-ocean-view-ave-24qgzc,BK - Ocean View Ave / Brighton 3rd St,2026-03-12 11:52:37+00:00,,0.8888888888888888,9,36
+Q-78th-st-atlantic-ave-2bkxj0,Q - 78th St/ Atlantic Ave,2026-03-12 11:52:26+00:00,,0.6666666666666667,3,36
+BK-dover-st-shore-blvd-20cdbc,BK - Dover St/Shore Blvd,2026-03-12 11:52:18+00:00,,0.8333333333333334,6,36
+BK-dumont-ave-hendrix-st-215zzc,BK - Dumont Ave/Hendrix St,2026-03-12 11:50:30+00:00,,0.33333333333333337,9,36
+BK-lott-ave-thatford-ave-2tzqlc,BK - Lott Ave/Thatford Ave,2026-03-12 11:49:38+00:00,,0.3846153846153846,13,36
+BK-fountain-ave-flatlands-ave-215zzc,BK - Fountain Ave/Flatlands Ave,2026-03-12 11:49:30+00:00,,0.5,6,36
+BK-clarendon-rd-e-56th-st-20rvvo,BK - Clarendon Rd/E 56th St,2026-03-12 11:48:51+00:00,,0.33333333333333337,12,36
+BK-e-57th-st-snyder-ave-20rw0o,BK - E 57th St/Snyder Ave,2026-03-12 11:48:38+00:00,,0.5,14,36
+BK-farragut-rd-rogers-ave-20rv00,BK - Farragut Rd/Rogers Ave,2026-03-12 11:48:29+00:00,,0.5,4,36
+BK-winthrop-st-e-94th-st-1dnt40,BK - Winthrop St/ E 94th St,2026-03-12 11:47:38+00:00,,0.6923076923076923,13,36
+BK-farragut-rd-brooklyn-ave-20rvdc,BK - Farragut Rd/Brooklyn Ave,2026-03-12 11:47:38+00:00,,0.25,4,36
+BK-troy-ave-farragut-rd-20rv6o,BK - Troy Ave/Farragut Rd,2026-03-12 11:47:38+00:00,,0.16666666666666663,6,36
+BK-vermont-st-stanley-ave-215zzc,BK - Vermont St/Stanley Ave,2026-03-12 11:47:34+00:00,,0.33333333333333337,12,36
+BK-vermont-st-linden-blvd-2tzqx0,BK - Linden Blvd/Vermont St,2026-03-12 11:47:13+00:00,,0.30000000000000004,10,36
+BK-e-46th-st-winthrop-st-2rrxg0,BK - Winthrop St/ E 46th St,2026-03-12 11:46:56+00:00,,0.75,12,36
+BK-livonia-ave-georgia-ave-2tzr8o,BK - Georgia Ave/ Livonia Ave,2026-03-12 11:46:14+00:00,,0.4444444444444444,9,36
+Q-77th-st-62nd-ave-1vcgk0,Q - 77th St/62nd Ave,2026-03-12 11:44:26+00:00,,1.0,5,36
+M-peck-slip-front-st-1zmfzc,M - Peck Slip/Front St,2026-03-12 11:41:04+00:00,,0.5,8,36
+M-e-23rd-st-asser-levy-pl-2mfdvc,M - E 23rd St/FDR Drive,2026-03-12 11:34:03+00:00,,1.0,7,36
+M-grand-st-thompson-st-2suz00,M - Thompson St/Grand St,2026-03-12 11:16:21+00:00,,0.5714285714285714,7,36
+SI-genesee-ave-richmond-ave-20e7zc,SI - Genesee Ave/Richmond Ave,2026-03-12 11:12:16+00:00,,1.0,4,36
+M-delancey-st-fdr-dr-2suzbo,M - Delancey St/FDR Dr,2026-03-12 11:00:00+00:00,,1.0,9,36
+M-s-st-broad-st-1zbc0d,M - Broad St/South St,2026-03-12 10:58:17+00:00,,0.6,5,36
+M-varick-st-canal-st-1zmfzc,M - Varick St/Canal St,2026-03-12 10:57:21+00:00,,0.5714285714285714,7,36
+M-e-79th-st-park-ave-2ausk0,M - E 79th St/ Park Ave,2026-03-12 10:50:17+00:00,,,0,36
+M-12th-ave-w-29th-st-2nvb9o,M - W 29th St/12th Ave,2026-03-12 10:48:17+00:00,,1.0,3,36
+M-barclay-st-w-st-2juumc,M - Barclay St/West St,2026-03-12 10:40:18+00:00,,0.4285714285714286,7,36
+M-e-79th-st-park-ave-2ausk0,M - E 79th St/ Park Ave,2026-03-12 04:39:18+00:00,,,0,73
+BX-lincoln-ave-e-132nd-st-2kkxa0,BX - Lincoln Ave / Bruckner Blvd,2026-03-12 04:37:27+00:00,,1.0,12,73
+Q-77th-st-62nd-ave-1vcgk0,Q - 77th St/62nd Ave,2026-03-12 04:35:25+00:00,,0.8,5,73
+M-stanton-st-mangin-st-1vri80,M - Mangin St/Stanton St,2026-03-12 04:32:01+00:00,,0.7142857142857143,7,73
+M-e-houston-st-baruch-dr-1zmfzc,M - E Houston St/Baruch Dr,2026-03-12 04:29:41+00:00,,0.5714285714285714,7,73
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-03-12 04:23:02+00:00,,1.0,3,73
+Q-133rd-st-97th-ave-21vxbc,Q - 133rd St/97th Ave,2026-03-12 04:22:16+00:00,,0.8,5,73
+Q-utopia-pkwy-67th-ave-1lmjc0,Q - Utopia Pkwy/ 67th Ave,2026-03-12 04:21:10+00:00,,0.6666666666666667,6,73
+Q-59th-ave-175th-st-21u2nc,Q - 59th Ave/175th St,2026-03-12 04:20:48+00:00,,0.75,8,73
+Q-126th-st-109th-ave-21vxbc,Q - 126th St/109th Ave,2026-03-12 04:20:41+00:00,,,0,73
+Q-76th-st-37th-rd-214qm0,Q - 76th St/37th Rd,2026-03-12 04:20:11+00:00,,0.8571428571428572,14,73
+M-e-23rd-st-asser-levy-pl-2mfdvc,M - E 23rd St/FDR Drive,2026-03-12 04:19:36+00:00,,0.8571428571428572,7,73
+Q-175th-st-75th-ave-21u2nc,Q - 175th St/75th Ave,2026-03-12 04:19:24+00:00,,0.6,5,73
+Q-hobart-st-31st-ave-214plc,Q - Hobart St/31st Ave,2026-03-12 04:18:09+00:00,,0.75,8,73
+Q-87th-st-astoria-blvd-1pmwk0,Q - 87th St/Astoria Blvd,2026-03-12 04:17:36+00:00,,1.0,4,73
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-03-12 04:16:20+00:00,,0.33333333333333337,3,73
+BK-fountain-ave-flatlands-ave-215zzc,BK - Fountain Ave/Flatlands Ave,2026-03-12 04:14:30+00:00,,0.16666666666666663,6,73
+Q-48th-st-47th-ave-2k9p90,Q - 48th St / 47th Ave,2026-03-12 04:14:10+00:00,,0.7142857142857143,7,73
+Q-85th-st-91st-ave-1zbc0d,Q - 85th St/91st Ave,2026-03-12 04:13:42+00:00,,,0,73
+Q-30th-pl-47th-ave-1x5co0,Q - 30th Pl/ 47th Ave,2026-03-12 04:13:41+00:00,,0.5714285714285714,7,73
+Q-mowbray-dr-austin-st-21vxbc,Q - Mowbray Dr/Austin St,2026-03-12 04:13:31+00:00,,,0,73
+BK-avenue-m-e-104th-st-2nick0,BK - E104th St/ Ave M,2026-03-12 04:13:30+00:00,,0.0,6,73
+Q-77th-st-62nd-ave-1vcgk0,Q - 77th St/62nd Ave,2026-03-12 04:13:25+00:00,,0.8,5,73
+BK-linwood-st-wortman-ave-215zzc,BK - Linwood St/Wortman Ave,2026-03-12 04:13:19+00:00,,0.125,8,73
+BK-flatlands-8th-st-e-108th-st-1umx40,BK - Flatlands 8th St/E 108th St,2026-03-12 04:12:58+00:00,,0.0,6,73
+Q-51st-ave-jacobus-st-20q7k0,Q - 51st Ave/Jacobus St,2026-03-12 04:12:57+00:00,,0.8,10,73
+Q-78th-st-atlantic-ave-2bkxj0,Q - 78th St/ Atlantic Ave,2026-03-12 04:12:27+00:00,,0.6666666666666667,3,73
+M-e-79th-st-park-ave-2ausk0,M - E 79th St/ Park Ave,2026-03-12 04:12:18+00:00,,,0,73
+BK-vermont-st-stanley-ave-215zzc,BK - Vermont St/Stanley Ave,2026-03-12 04:11:34+00:00,,0.08333333333333337,12,73
+BK-dumont-ave-hendrix-st-215zzc,BK - Dumont Ave/Hendrix St,2026-03-12 04:11:30+00:00,,0.11111111111111116,9,73
+Q-44th-dr-vernon-blvd-2if0k0,Q - 44th Dr/ Vernon Blvd,2026-03-12 04:11:21+00:00,,0.33333333333333337,3,73
+BK-winthrop-st-remsen-ave-2nick0,BK - E102nd St/ Ave N,2026-03-12 04:10:44+00:00,,0.0,4,73
+BK-marcy-ave-hopkins-st-278inc,BK - Marcy Ave/Hopkins St,2026-03-12 04:10:26+00:00,,0.6153846153846154,13,73
+BK-flatlands-ave-e-80th-st-1umm00,BK - Flatlands Ave/E 80th St,2026-03-12 04:09:47+00:00,,0.0,5,73
+BK-morgan-ave-johnson-ave-1e4600,BK - Morgan Ave/Johnson Ave,2026-03-12 04:09:45+00:00,,0.6,5,73
+BK-e-92nd-st-avenue-j-2nick0,BK - E92nd St/ Ave J,2026-03-12 04:09:32+00:00,,0.0,7,73
+BK-utica-ave-rutland-rd-215zzc,BK - Utica Ave/Rutland Rd,2026-03-12 04:09:31+00:00,,0.5,14,73
+BK-dewitt-ave-williams-ave-215zzc,BK - DeWitt Ave/Williams Ave,2026-03-12 04:09:25+00:00,,0.07692307692307687,13,73
+BK-vermont-st-linden-blvd-2tzqx0,BK - Linden Blvd/Vermont St,2026-03-12 04:09:14+00:00,,0.09999999999999998,10,73
+BK-farragut-rd-rockaway-pkwy-1umj80,BK -  Farragut Rd/ Rockaway Pkwy,2026-03-12 04:08:46+00:00,,0.0,12,73
+BK-lott-ave-thatford-ave-2tzqlc,BK - Lott Ave/Thatford Ave,2026-03-12 04:08:40+00:00,,0.15384615384615385,13,73
+BK-blake-ave-strauss-st-1dnks0,BK - Blake Ave/Strauss St,2026-03-12 04:08:29+00:00,,0.47058823529411764,17,73
+BK-jefferson-ave-marcus-garvey-blvd-2mfc90,BK - Jefferson Ave/ Marcus Garvey Blvd,2026-03-12 04:08:23+00:00,,0.8571428571428572,14,73
+BK-livonia-ave-georgia-ave-2tzr8o,BK - Georgia Ave/ Livonia Ave,2026-03-12 04:08:14+00:00,,0.11111111111111116,9,73
+M-stanton-st-mangin-st-1vri80,M - Mangin St/Stanton St,2026-03-12 04:08:02+00:00,,0.7142857142857143,7,73
+M-delancey-st-fdr-dr-2suzbo,M - Delancey St/FDR Dr,2026-03-12 04:08:00+00:00,,0.7777777777777778,9,73
+BK-riverdale-ave-thatford-ave-2nick0,BK - Thatford Ave/ Riverdale Ave,2026-03-12 04:07:57+00:00,,0.1428571428571429,14,73
+BK-e-46th-st-winthrop-st-2rrxg0,BK - Winthrop St/ E 46th St,2026-03-12 04:07:56+00:00,,0.5,12,73
+BK-coney-island-ave-caton-ave-2lavtc,BK - Coney Island Ave/Caton Ave,2026-03-12 04:07:44+00:00,,0.8,5,73
+BK-winthrop-st-e-94th-st-1dnt40,BK - Winthrop St/ E 94th St,2026-03-12 04:07:39+00:00,,0.3846153846153846,13,73
+BK-ocean-pkwy-avenue-w-20rtno,BK - Ocean Pkwy/Avenue W,2026-03-12 04:07:01+00:00,,0.625,8,73
+BK-farragut-rd-brooklyn-ave-20rvdc,BK - Farragut Rd/Brooklyn Ave,2026-03-12 04:06:38+00:00,,0.25,4,73
+BK-church-ave-e-53rd-st-215zzc,BK - Church Ave/E 53rd St,2026-03-12 04:06:37+00:00,,0.25,12,73
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2026-03-12 04:06:18+00:00,,0.8181818181818181,11,73
+BK-halsey-st-throop-ave-2mfhfo,BK - Halsey St/ Throop Ave,2026-03-12 04:06:11+00:00,,0.8571428571428572,14,73
+BK-wallabout-st-harrison-ave-19qrc0,BK - Wallabout St/Harrison Ave,2026-03-12 04:06:09+00:00,,0.7,10,73
+BK-clarendon-rd-e-56th-st-20rvvo,BK - Clarendon Rd/E 56th St,2026-03-12 04:05:52+00:00,,0.16666666666666663,12,73
+BK-e-57th-st-snyder-ave-20rw0o,BK - E 57th St/Snyder Ave,2026-03-12 04:05:40+00:00,,0.2142857142857143,14,73
+BK-troy-ave-farragut-rd-20rv6o,BK - Troy Ave/Farragut Rd,2026-03-12 04:05:38+00:00,,0.0,6,73
+M-grand-st-thompson-st-2suz00,M - Thompson St/Grand St,2026-03-12 04:04:21+00:00,,0.8571428571428572,7,73
+Q-44th-dr-jackson-ave-2k9oqo,Q - 44th Dr / Jackson Ave,2026-03-12 04:04:10+00:00,,0.5,4,73
+BK-mermaid-ave-w-32nd-st-24qgfc,BK - Mermaid Ave/W 32nd St,2026-03-12 04:02:39+00:00,,0.8571428571428572,7,73
+BK-farragut-rd-rogers-ave-20rv00,BK - Farragut Rd/Rogers Ave,2026-03-12 04:02:30+00:00,,0.5,4,73
+BK-neptune-ave-w-29th-st-1xvic0,BK - Neptune Ave W 29th St,2026-03-12 04:02:19+00:00,,0.875,8,73
+BK-avenue-y-e-14th-st-20ru10,BK - Avenue Y/E 14th St,2026-03-12 04:02:16+00:00,,0.5714285714285714,7,73
+BK-16th-ave-80th-st-20cdbc,BK - 16th Ave/80th St,2026-03-12 04:01:59+00:00,,1.0,4,73
+BK-oceanview-ave-ocean-view-ave-24qgzc,BK - Ocean View Ave / Brighton 3rd St,2026-03-12 04:01:38+00:00,,0.6666666666666667,9,73
+BK-dover-st-shore-blvd-20cdbc,BK - Dover St/Shore Blvd,2026-03-12 04:01:18+00:00,,0.5,6,73
+BK-35th-st-3rd-ave-20cdbc,BK - 35th St/3rd Ave,2026-03-12 04:00:54+00:00,,1.0,4,73
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2026-03-12 03:53:23+00:00,,,0,73
+M-12th-ave-w-29th-st-2nvb9o,M - W 29th St/12th Ave,2026-03-12 03:53:19+00:00,,1.0,3,73
+SI-kissel-ave-snug-harbor-rd-2agb9c,SI - Snug Harbor Rd / Kissel Ave,2026-03-12 03:51:21+00:00,,,0,73
+BK-caton-ave-e-8th-st-2lavl0,BK - Caton Ave/E Eighth St,2026-03-12 03:50:59+00:00,,0.8,5,73
+SI-genesee-ave-richmond-ave-20e7zc,SI - Genesee Ave/Richmond Ave,2026-03-12 03:44:16+00:00,,1.0,4,73
+M-barclay-st-w-st-2juumc,M - Barclay St/West St,2026-03-12 03:41:18+00:00,,0.7142857142857143,7,73
+M-s-st-broad-st-1zbc0d,M - Broad St/South St,2026-03-12 03:30:16+00:00,,0.8,5,73
+SI-n-burgher-ave-myrtle-ave-2agbmo,SI - Myrtle Ave / N Burgher Ave,2026-03-12 02:42:12+00:00,,0.75,4,73
+Q-beach-29th-st-seagirt-ave-1w2p00,Q - Beach 29th St/Seagirt Ave,2026-03-09 00:28:37+00:00,no_storm,,0,0
+M-126th-st-7th-av-0mi140,M - 126th St/7th Av,2026-03-06 12:39:02+00:00,,1.0,11,1
+Q-50th-ave-65th-pl-1vemc0,Q - 50th Ave/65th Pl,2026-03-06 10:09:02+00:00,,1.0,11,2
+BK-knickerbocker-ave-palmetto-st-1mpi40,BK - Knickerbocker Ave/Palmetto St,2026-03-06 08:12:58+00:00,,1.0,5,4
+M-126th-st-7th-av-0mi140,M - 126th St/7th Av,2026-03-06 07:17:02+00:00,dropout,1.0,11,6
+Q-31st-rd-14th-st-2ausk0,Q - 14th St/ 31st Rd,2026-03-06 06:45:14+00:00,,1.0,6,5
+BK-knickerbocker-ave-palmetto-st-1mpi40,BK - Knickerbocker Ave/Palmetto St,2026-03-06 05:45:58+00:00,,1.0,5,6
+M-126th-st-7th-av-0mi140,M - 126th St/7th Av,2026-03-06 05:35:03+00:00,,1.0,11,6
+BK-coney-island-ave-brighton-beach-ave-20cdbc,BK - Coney Island Ave/Brighton Beach Ave,2026-03-06 05:15:11+00:00,,1.0,4,6
+BK-winthrop-st-e-94th-st-1dnt40,BK - Winthrop St/ E 94th St,2026-03-06 05:06:50+00:00,,1.0,13,6
+M-126th-st-7th-av-0mi140,M - 126th St/7th Av,2026-03-06 04:59:03+00:00,,1.0,11,6
+BK-coney-island-ave-brighton-beach-ave-20cdbc,BK - Coney Island Ave/Brighton Beach Ave,2026-03-06 04:21:12+00:00,dropout,1.0,4,7
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2026-03-06 04:17:18+00:00,,1.0,5,7
+BK-coney-island-ave-brighton-beach-ave-20cdbc,BK - Coney Island Ave/Brighton Beach Ave,2026-03-06 03:23:12+00:00,,1.0,4,9
+BK-e-92nd-st-avenue-j-2nick0,BK - E92nd St/ Ave J,2026-03-06 03:18:09+00:00,,1.0,7,9
+M-126th-st-7th-av-0mi140,M - 126th St/7th Av,2026-03-06 03:10:03+00:00,dropout,1.0,11,9
+BK-coney-island-ave-brighton-beach-ave-20cdbc,BK - Coney Island Ave/Brighton Beach Ave,2026-03-06 02:46:12+00:00,,1.0,4,10
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-03-06 01:26:04+00:00,,1.0,3,9
+M-126th-st-7th-av-0mi140,M - 126th St/7th Av,2026-03-06 01:14:03+00:00,,1.0,11,8
+M-126th-st-7th-av-0mi140,M - 126th St/7th Av,2026-03-06 01:02:03+00:00,,1.0,11,8
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2026-03-06 01:01:39+00:00,,1.0,10,8
+Q-51st-ave-jacobus-st-20q7k0,Q - 51st Ave/Jacobus St,2026-03-06 01:00:05+00:00,spike,0.9,10,8
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-03-06 00:47:22+00:00,,1.0,3,9
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2026-03-06 00:43:39+00:00,,1.0,10,9
+Q-63rd-st-laurel-hill-blvd-214qc0,Q - 63rd St/Laurel Hill Blvd,2026-03-05 23:47:32+00:00,,0.8888888888888888,9,8
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2026-03-05 23:36:23+00:00,,1.0,3,7
+M-126th-st-7th-av-0mi140,M - 126th St/7th Av,2026-03-05 22:39:03+00:00,wet_end,1.0,11,8
+BK-mermaid-ave-w-32nd-st-24qgfc,BK - Mermaid Ave/W 32nd St,2026-03-05 22:38:58+00:00,,1.0,5,8
+Q-48th-ave-108th-st-20pto0,Q - 48th Ave/108th St,2026-03-05 21:48:13+00:00,,1.0,6,6
+Q-63rd-st-laurel-hill-blvd-214qc0,Q - 63rd St/Laurel Hill Blvd,2026-03-05 21:03:33+00:00,,1.0,9,5
+Q-63rd-st-laurel-hill-blvd-214qc0,Q - 63rd St/Laurel Hill Blvd,2026-03-05 20:30:33+00:00,,1.0,9,4
+BK-2nd-ave-53rd-st-1umuc0,BK - 2nd Ave/53rd St,2026-03-05 20:29:14+00:00,,1.0,4,4
+BK-mermaid-ave-w-32nd-st-24qgfc,BK - Mermaid Ave/W 32nd St,2026-03-05 20:23:58+00:00,,1.0,5,4
+BK-caton-ave-e-8th-st-2lavl0,BK - Caton Ave/E Eighth St,2026-03-05 13:52:40+00:00,,1.0,5,2
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2026-03-05 13:45:04+00:00,,1.0,3,2
+BX-hobart-ave-coddington-ave-291xu0,BX - Hobart Ave/ Coddington Ave,2026-03-05 12:30:25+00:00,,,0,2
+SI-barlow-ave-abingdon-ave-20e7zc,SI - Barlow Ave/Abingdon Ave,2026-02-19 01:45:58+00:00,,1.0,3,1
+BK-farragut-rd-brooklyn-ave-20rvdc,BK - Farragut Rd/Brooklyn Ave,2026-02-18 23:34:30+00:00,,1.0,4,1
+SI-barlow-ave-abingdon-ave-20e7zc,SI - Barlow Ave/Abingdon Ave,2026-02-18 20:24:00+00:00,no_storm,1.0,3,0
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2025-12-19 13:14:00+00:00,,1.0,3,2
+BK-e-92nd-st-avenue-j-2nick0,BK - E92nd St/ Ave J,2025-12-19 13:09:12+00:00,,1.0,7,2
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2025-12-19 12:48:08+00:00,,1.0,5,2
+Q-63rd-st-laurel-hill-blvd-214qc0,Q - 63rd St/Laurel Hill Blvd,2025-12-19 07:49:28+00:00,no_storm,1.0,9,0
+Q-63rd-st-laurel-hill-blvd-214qc0,Q - 63rd St/Laurel Hill Blvd,2025-12-19 06:59:28+00:00,no_storm,1.0,9,0
+Q-63rd-st-laurel-hill-blvd-214qc0,Q - 63rd St/Laurel Hill Blvd,2025-12-19 05:37:28+00:00,no_storm,1.0,9,0
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2025-12-02 15:00:42+00:00,no_storm,1.0,3,0
+BK-church-ave-e-53rd-st-215zzc,BK - Church Ave/E 53rd St,2025-11-30 23:27:21+00:00,no_storm,1.0,10,0
+BK-dewitt-ave-williams-ave-215zzc,BK - DeWitt Ave/Williams Ave,2025-11-10 06:28:29+00:00,no_storm,1.0,10,0
+Q-56th-ave-springfield-blvd-1zbc0d,Q - 56th Ave/ Springfield Blvd,2025-10-31 02:34:22+00:00,,,0,1
+BK-2nd-ave-49th-st-2l8qvc,BK - 2nd Ave/49th St,2025-10-31 01:52:37+00:00,,1.0,4,1
+Q-59th-ave-175th-st-21u2nc,Q - 59th Ave/175th St,2025-10-30 20:07:46+00:00,,0.25,8,101
+Q-hendrickson-pl-166th-st-1x5fg0,Q - Hendrickson Pl/166th St,2025-10-30 20:04:58+00:00,,0.2222222222222222,9,101
+Q-204th-st-100th-ave-2msf80,Q - 204th St/ 100th Ave,2025-10-30 20:04:44+00:00,,0.33333333333333337,6,101
+Q-liberty-ave-183rd-st-2msf80,Q - Liberty Ave/ 183rd St,2025-10-30 19:58:49+00:00,,0.18181818181818177,11,101
+Q-184th-st-91st-ave-1lmro0,Q - 184th St/91st Ave,2025-10-30 19:57:56+00:00,,0.2857142857142857,7,101
+Q-utopia-pkwy-67th-ave-1lmjc0,Q - Utopia Pkwy/ 67th Ave,2025-10-30 19:56:42+00:00,,0.33333333333333337,6,101
+Q-69th-ave-195th-ln-21u2nc,Q - 69th Ave/195th Ln,2025-10-30 19:54:51+00:00,,0.25,4,101
+Q-peck-ave-153rd-st-1lmug0,Q - Peck Ave/153rd st,2025-10-30 19:54:42+00:00,,0.33333333333333337,6,101
+Q-177th-st-129th-ave-20pxgo,Q - 177th St/129th Ave,2025-10-30 19:54:17+00:00,,0.75,4,101
+Q-bell-blvd-northern-blvd-2kxsno,Q - Bell Blvd / Northern Blvd,2025-10-30 19:54:00+00:00,,,0,101
+Q-woodhull-ave-193rd-st-2msf80,Q - Woodhull Ave/ 193rd St,2025-10-30 19:53:39+00:00,step,0.19999999999999996,5,101
+Q-169th-st-sayres-ave-1jtq00,Q - 169th St/Sayres Ave,2025-10-30 19:53:11+00:00,,0.4,10,101
+Q-holly-ave-union-st-1vcow0,Q - Holly Ave/Union St,2025-10-30 19:53:06+00:00,,0.5,4,101
+Q-39th-ave-192nd-st-2kxsh0,Q - 192nd St/ 39th Ave,2025-10-30 19:52:50+00:00,,,0,101
+Q-188th-st-58th-ave-1zbc0d,Q - 188th St/ 58th Ave,2025-10-30 19:52:34+00:00,,0.4,5,101
+Q-159th-st-109th-ave-1jtvk0,Q - 159th St/109th Ave,2025-10-30 19:52:10+00:00,,0.375,8,101
+Q-160th-st-72nd-ave-1lmgk0,Q - 160th St/72nd Ave,2025-10-30 19:51:33+00:00,,0.25,4,101
+BX-colgate-av-westchester-av-0pmzs0,BX - Colgate Av/Westchester Av,2025-10-30 19:51:32+00:00,,0.8333333333333334,12,101
+Q-56th-ave-springfield-blvd-1zbc0d,Q - 56th Ave/ Springfield Blvd,2025-10-30 19:51:23+00:00,,,0,101
+Q-160th-st-110th-ave-2l96m0,Q - 160th St/Brinkerhoff Ave,2025-10-30 19:51:04+00:00,,0.2857142857142857,7,101
+BX-boynton-ave-lafayette-ave-1zby7c,BX - Boynton Ave/Lafayette Ave,2025-10-30 19:49:26+00:00,,0.8181818181818181,11,101
+Q-160th-st-107th-ave-1jtyc0,Q - 160th St/107th Ave,2025-10-30 19:47:51+00:00,,0.375,8,101
+Q-126th-st-109th-ave-21vxbc,Q - 126th St/109th Ave,2025-10-30 19:47:06+00:00,,,0,101
+Q-183rd-st-90th-ave-1lmow0,Q - 183rd St/90th Ave,2025-10-30 19:44:31+00:00,dropout,0.2857142857142857,7,101
+Q-50th-ave-65th-pl-1vemc0,Q - 50th Ave/65th Pl,2025-10-30 19:43:09+00:00,,0.7272727272727273,11,101
+BX-wilson-ave-e-214th-st-2cap4c,BX - Wilson Ave/E 214th St,2025-10-30 19:42:06+00:00,,1.0,3,101
+Q-85th-st-91st-ave-1zbc0d,Q - 85th St/91st Ave,2025-10-30 19:41:52+00:00,,,0,101
+BX-mullan-pl-pennyfield-ave-1vpks0,BX - Schurz Ave/Mullan Pl,2025-10-30 19:40:13+00:00,,,0,101
+BX-gillespie-ave-la-salle-ave-291wwo,BX - Gillespie Ave/ Lasalle Ave,2025-10-30 19:40:04+00:00,,1.0,3,101
+Q-87th-st-astoria-blvd-1pmwk0,Q - 87th St/Astoria Blvd,2025-10-30 19:39:07+00:00,,1.0,4,101
+Q-kissena-blvd-rose-ave-1mpkw0,Q - Kissena Blvd/ Rose Ave,2025-10-30 19:38:35+00:00,,0.4,5,101
+Q-63rd-st-laurel-hill-blvd-214qc0,Q - 63rd St/Laurel Hill Blvd,2025-10-30 19:38:09+00:00,,0.6666666666666667,9,101
+Q-71st-ave-75th-st-1vcro0,Q - 71st Ave/75th St,2025-10-30 19:37:32+00:00,,,0,101
+Q-penelope-ave-83rd-pl-1vcug0,Q - 83rd Pl/Penelope Ave,2025-10-30 19:33:56+00:00,,0.6666666666666667,3,101
+BX-e-240th-st-furman-ave-2n5dw0,BX - Furman Ave/ E240th St,2025-10-30 19:33:31+00:00,,,0,101
+Q-park-lane-park-lane-south-21u2nc,Q - Park Ln/Park Lane South,2025-10-30 19:32:24+00:00,,,0,101
+BK-vermont-st-stanley-ave-215zzc,BK - Vermont St/Stanley Ave,2025-10-30 19:30:04+00:00,,0.8571428571428572,7,101
+BK-dumont-ave-hendrix-st-215zzc,BK - Dumont Ave/Hendrix St,2025-10-30 19:28:26+00:00,,0.8,5,101
+BK-caton-ave-e-8th-st-2lavl0,BK - Caton Ave/E Eighth St,2025-10-30 19:27:00+00:00,,0.0,5,101
+BX-1st-st-avenue-a-1zby90,BX - 1st St/Avenue A,2025-10-30 19:25:04+00:00,,0.7142857142857143,7,101
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2025-10-30 19:25:03+00:00,,1.0,3,101
+Q-hobart-st-31st-ave-214plc,Q - Hobart St/31st Ave,2025-10-30 19:24:54+00:00,,0.625,8,101
+BK-utica-ave-rutland-rd-215zzc,BK - Utica Ave/Rutland Rd,2025-10-30 19:18:24+00:00,,0.8888888888888888,9,101
+Q-25th-ave-43rd-st-2ausk0,Q - 25th Ave/ 43rd St,2025-10-30 19:17:51+00:00,,0.5,8,101
+BX-rose-feiss-blvd-e-139th-st-2kkyj0,BX - Walnut Ave / E 139th St,2025-10-30 19:17:19+00:00,,0.75,4,101
+BX-e-140th-st-rider-ave-2kkxk0,BX - Rider Ave / E 140th St,2025-10-30 19:17:00+00:00,,0.8,10,101
+M-e-108th-st-park-ave-1kwx40,M - E 108th St/Park Ave,2025-10-30 19:16:55+00:00,,0.7777777777777778,9,101
+M-10th-ave-w-211th-st-1yhnk0,M - 10th Ave/ W 211th St,2025-10-30 19:16:00+00:00,,0.75,4,101
+Q-48th-st-47th-ave-2k9p90,Q - 48th St / 47th Ave,2025-10-30 19:13:43+00:00,,0.5714285714285714,7,101
+BK-marion-st-howard-ave-215zzc,BK - Marion St/Howard Ave,2025-10-30 19:13:29+00:00,,0.75,8,101
+M-e-122nd-st-3rd-1yjns0,M - E 122nd St/3rd,2025-10-30 19:13:17+00:00,,0.7,10,101
+BK-malcolm-x-blvd-fulton-st-2mfbf0,BK - Fulton St/ Malcom X Blvd,2025-10-30 19:13:02+00:00,,0.75,8,101
+Q-crescent-st-hoyt-avenue-south-2ausk0,Q - Cresent St/ Hoyt Ave,2025-10-30 19:12:55+00:00,,0.19999999999999996,5,101
+Q-31st-rd-14th-st-2ausk0,Q - 14th St/ 31st Rd,2025-10-30 19:12:31+00:00,,0.33333333333333337,6,101
+Q-44th-dr-vernon-blvd-2if0k0,Q - 44th Dr/ Vernon Blvd,2025-10-30 19:11:28+00:00,,0.6666666666666667,3,101
+Q-31st-ave-32nd-st-2ausk0,Q - 31st Ave/ 32nd St,2025-10-30 19:11:16+00:00,,0.2857142857142857,7,101
+BK-troy-ave-farragut-rd-20rv6o,BK - Troy Ave/Farragut Rd,2025-10-30 19:10:33+00:00,,0.8333333333333334,6,101
+BK-knickerbocker-ave-hart-st-1e48s0,BK - Knickerbocker Ave/ Hart St,2025-10-30 19:09:13+00:00,,1.0,3,101
+M-nagle-ave-dyckman-st-1yhf80,M - Nagle Ave/Dyckman St,2025-10-30 19:08:08+00:00,,0.75,4,101
+BK-ocean-pkwy-coney-island-ave-2lavec,BK - Coney Island Ave/Park Circle,2025-10-30 19:06:24+00:00,,0.0,5,101
+BK-halsey-st-throop-ave-2mfhfo,BK - Halsey St/ Throop Ave,2025-10-30 19:06:09+00:00,,0.6,10,101
+M-hancock-pl-morningside-ave-1yjfg0,M - Hancock Pl/Morningside Ave,2025-10-30 19:05:52+00:00,,0.75,8,101
+BK-wallabout-st-throop-ave-19qu40,BK - Wallabout St/Throop Ave,2025-10-30 19:04:45+00:00,,0.25,8,101
+BK-marcy-ave-hopkins-st-278inc,BK - Marcy Ave/Hopkins St,2025-10-30 19:04:44+00:00,,0.46153846153846156,13,101
+Q-10th-st-vernon-blvd-2ausk0,Q - 10th St/ Vernon Blvd,2025-10-30 19:04:23+00:00,,0.4,5,101
+BK-kent-ave-wallabout-st-19r2g0,BK - Kent Ave/Wallabout St,2025-10-30 19:03:42+00:00,,0.36363636363636365,11,101
+BK-concord-st-navy-st-1zmfzc,BK - Concord St/Navy St,2025-10-30 19:03:30+00:00,,0.5,6,101
+BK-richardson-st-n-11th-st-1x59w1,BK - Richardson St/N 11th St,2025-10-30 19:03:26+00:00,,0.4444444444444444,9,101
+BK-meserole-ave-newel-st-2if0k0,BK - Newel Ave/ Meserole St,2025-10-30 19:02:53+00:00,,0.4,5,101
+BK-kingston-ave-rutland-rd-1dnqc0,BK - Kingston Ave/Rutland Rd,2025-10-30 19:02:07+00:00,,0.8333333333333334,6,101
+BK-humboldt-st-norman-ave-2k9nco,BK - Humboldt St / Norman Ave,2025-10-30 19:01:58+00:00,,0.4,5,101
+BK-farragut-rd-brooklyn-ave-20rvdc,BK - Farragut Rd/Brooklyn Ave,2025-10-30 19:01:56+00:00,,0.5,4,101
+BK-4th-av-garfield-pl-0erv80,BK - 4th Av/Garfield Pl,2025-10-30 19:00:49+00:00,,0.6666666666666667,6,101
+BK-walton-st-marcy-ave-19qww0,BK - Walton St/Marcy Ave,2025-10-30 19:00:12+00:00,wet_end,0.36363636363636365,11,101
+BK-church-ave-e10th-st-1lbck0,BK - Church Ave/E10th St,2025-10-30 19:00:03+00:00,,0.16666666666666663,6,101
+BK-grand-ave-greene-ave-2jg3u0,BK - Greene Ave / Grand Ave,2025-10-30 19:00:01+00:00,,0.5,14,101
+BK-caton-ave-e-8th-st-2lavl0,BK - Caton Ave/E Eighth St,2025-10-30 19:00:00+00:00,,0.0,5,101
+BK-ocean-pkwy-avenue-w-20rtno,BK - Ocean Pkwy/Avenue W,2025-10-30 18:59:54+00:00,,0.5,6,101
+Q-2nd-st-54th-ave-2k9of0,Q - 54th Ave / Second St,2025-10-30 18:59:26+00:00,,0.625,8,101
+BK-avenue-y-e-14th-st-20ru10,BK - Avenue Y/E 14th St,2025-10-30 18:59:24+00:00,,0.5,4,101
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2025-10-30 18:59:16+00:00,,0.36363636363636365,11,101
+BK-coney-island-ave-caton-ave-2lavtc,BK - Coney Island Ave/Caton Ave,2025-10-30 18:58:52+00:00,,0.0,5,101
+BK-pioneer-st-conover-st-0pzvo0,BK - Pioneer St/Conover St,2025-10-30 18:58:48+00:00,,0.5,6,101
+BK-lee-ave-middleton-st-19qok0,BK - Lee Ave/Middleton St,2025-10-30 18:58:43+00:00,,0.30000000000000004,10,101
+BK-ocean-ave-dorchester-rd-1lbi40,BK - Ocean Ave/Dorchester Rd,2025-10-30 18:57:53+00:00,,0.25,8,101
+BK-83rd-st-21st-ave-20rsoo,BK - 83rd St/21st Ave,2025-10-30 18:57:18+00:00,,0.0,3,101
+BK-ditmas-ave-westminster-rd-1lbfc0,BK - Ditmas Ave/Westminster Rd,2025-10-30 18:57:09+00:00,,0.2857142857142857,7,101
+BK-9th-st-smith-st-0mlfc0,BK - 9th St/Smith St,2025-10-30 18:56:33+00:00,,0.5555555555555556,9,101
+BK-coney-island-ave-brighton-beach-ave-20cdbc,BK - Coney Island Ave/Brighton Beach Ave,2025-10-30 18:56:25+00:00,,0.5,4,101
+BK-avenue-p-e-9th-st-20rub0,BK - Avenue P/E 9th St,2025-10-30 18:55:50+00:00,,,0,101
+BK-w-27th-st-mermaid-ave-1zbc0d,BK - Mermaid Ave/W 27th St (2),2025-10-30 18:52:30+00:00,,0.6,5,101
+BK-85th-st-24th-ave-1xv780,BK - 85th St 24th Ave,2025-10-30 18:51:13+00:00,,0.25,4,101
+BK-lorraine-st-henry-st-0pzsw0,BK - Lorraine St/Henry St,2025-10-30 18:51:02+00:00,,0.5,8,101
+BK-19th-ave-77th-st-20cdbc,BK - 19th Ave/77th St,2025-10-30 18:50:17+00:00,,0.0,3,101
+BK-2nd-ave-49th-st-2l8qvc,BK - 2nd Ave/49th St,2025-10-30 18:49:37+00:00,,1.0,4,101
+BK-10th-ave-76th-st-1umos0,BK - 76th St/10th Ave,2025-10-30 18:49:21+00:00,,,0,101
+BK-16th-ave-80th-st-20cdbc,BK - 16th Ave/80th St,2025-10-30 18:48:40+00:00,,0.0,4,101
+BK-neptune-ave-w-29th-st-1xvic0,BK - Neptune Ave W 29th St,2025-10-30 18:47:17+00:00,,0.6,5,101
+BK-dwight-st-king-st-0pznc0,BK - Dwight St/King St,2025-10-30 18:37:35+00:00,,0.5,6,101
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2025-10-30 18:35:32+00:00,,,0,101
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2025-10-30 18:30:04+00:00,,0.6,5,101
+SI-kissel-ave-snug-harbor-rd-2agb9c,SI - Snug Harbor Rd / Kissel Ave,2025-10-30 18:09:15+00:00,,,0,101
+Q-51st-ave-jacobus-st-20q7k0,Q - 51st Ave/Jacobus St,2025-10-30 17:41:14+00:00,,0.8,10,101
+SI-kissel-ave-snug-harbor-rd-2agb9c,SI - Snug Harbor Rd / Kissel Ave,2025-10-13 16:44:26+00:00,no_storm,,0,0
+BX-mullan-pl-pennyfield-ave-1vpks0,BX - Schurz Ave/Mullan Pl,2025-10-13 08:07:13+00:00,,,0,3
+Q-2nd-st-54th-ave-2k9of0,Q - 54th Ave / Second St,2025-10-13 06:04:52+00:00,,1.0,8,3
+SI-kissel-ave-snug-harbor-rd-2agb9c,SI - Snug Harbor Rd / Kissel Ave,2025-10-13 05:54:28+00:00,,,0,3
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2025-10-13 05:32:05+00:00,,1.0,5,3
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2025-10-08 11:03:11+00:00,no_storm,,0,0
+BK-church-ave-e-53rd-st-215zzc,BK - Church Ave/E 53rd St,2025-09-28 07:13:28+00:00,"dropout,no_storm",1.0,9,0
+BK-fountain-ave-flatlands-ave-215zzc,BK - Fountain Ave/Flatlands Ave,2025-09-25 03:56:53+00:00,no_storm,1.0,5,0
+BK-fountain-ave-flatlands-ave-215zzc,BK - Fountain Ave/Flatlands Ave,2025-09-25 02:56:54+00:00,no_storm,1.0,5,0
+BK-fountain-ave-flatlands-ave-215zzc,BK - Fountain Ave/Flatlands Ave,2025-09-24 10:33:56+00:00,no_storm,1.0,5,0
+BK-fountain-ave-flatlands-ave-215zzc,BK - Fountain Ave/Flatlands Ave,2025-09-24 08:33:56+00:00,no_storm,1.0,5,0
+BK-fountain-ave-flatlands-ave-215zzc,BK - Fountain Ave/Flatlands Ave,2025-09-18 07:13:18+00:00,no_storm,1.0,5,0
+BK-fountain-ave-flatlands-ave-215zzc,BK - Fountain Ave/Flatlands Ave,2025-09-17 23:16:19+00:00,no_storm,1.0,5,0
+BK-fountain-ave-flatlands-ave-215zzc,BK - Fountain Ave/Flatlands Ave,2025-09-17 22:25:19+00:00,no_storm,1.0,5,0
+BK-fountain-ave-flatlands-ave-215zzc,BK - Fountain Ave/Flatlands Ave,2025-09-11 01:22:45+00:00,no_storm,1.0,5,0
+BK-lorraine-st-henry-st-0pzsw0,BK - Lorraine St/Henry St,2025-09-07 13:23:42+00:00,no_storm,1.0,8,0
+BK-lorraine-st-henry-st-0pzsw0,BK - Lorraine St/Henry St,2025-09-07 12:47:55+00:00,no_storm,1.0,8,0
+BK-lorraine-st-henry-st-0pzsw0,BK - Lorraine St/Henry St,2025-09-06 20:48:35+00:00,no_storm,1.0,8,0
+BK-lorraine-st-henry-st-0pzsw0,BK - Lorraine St/Henry St,2025-09-06 06:02:10+00:00,no_storm,1.0,8,0
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2025-09-05 08:01:55+00:00,no_storm,1.0,9,0
+SI-kissel-ave-snug-harbor-rd-2agb9c,SI - Snug Harbor Rd / Kissel Ave,2025-08-21 23:12:05+00:00,no_storm,,0,0
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2025-08-21 01:33:19+00:00,no_storm,,0,0
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2025-08-20 21:05:19+00:00,no_storm,,0,0
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2025-08-17 22:53:40+00:00,,,0,1
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2025-08-17 22:45:46+00:00,,1.0,5,1
+Q-maurice-ave-queens-midtown-expy-1vejk0,Q - Maurice Ave/Queens Midtown Expressway,2025-08-16 10:56:48+00:00,no_storm,1.0,4,0
+BX-brady-ave-muliner-ave-2917g0,BX - Brady Ave/ Muliner Ave,2025-08-14 13:19:52+00:00,no_storm,1.0,4,0
+BX-brady-ave-muliner-ave-2917g0,BX - Brady Ave/ Muliner Ave,2025-08-14 06:27:53+00:00,"spike,dropout,no_storm,odd",1.0,4,0
+BX-allerton-ave-e-gun-hill-rd-2918u0,BX - E Gun Hill Rd/ Gunther Ave,2025-08-13 23:35:04+00:00,dropout,,0,7
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2025-08-13 23:22:52+00:00,,,0,7
+Q-maurice-ave-queens-midtown-expy-1vejk0,Q - Maurice Ave/Queens Midtown Expressway,2025-08-13 23:19:56+00:00,,1.0,4,7
+Q-133rd-st-97th-ave-21vxbc,Q - 133rd St/97th Ave,2025-08-13 23:14:26+00:00,,1.0,6,7
+BK-lee-ave-middleton-st-19qok0,BK - Lee Ave/Middleton St,2025-08-13 23:09:41+00:00,,0.9,10,7
+BK-wallabout-st-throop-ave-19qu40,BK - Wallabout St/Throop Ave,2025-08-13 23:09:28+00:00,,0.875,8,7
+BK-coney-island-ave-brighton-beach-ave-20cdbc,BK - Coney Island Ave/Brighton Beach Ave,2025-08-13 23:05:15+00:00,,1.0,4,7
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2025-08-13 23:01:47+00:00,,1.0,5,7
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2025-08-13 10:13:56+00:00,no_storm,1.0,7,0
+BK-dumont-ave-hendrix-st-215zzc,BK - Dumont Ave/Hendrix St,2025-07-31 20:39:07+00:00,,1.0,5,21
+Q-155th-ave-79th-st-215zzc,Q - 155th Ave/79th St,2025-07-31 20:37:08+00:00,,1.0,3,21
+Q-51st-ave-jacobus-st-20q7k0,Q - 51st Ave/Jacobus St,2025-07-31 20:33:33+00:00,,1.0,10,21
+BK-utica-ave-rutland-rd-215zzc,BK - Utica Ave/Rutland Rd,2025-07-31 20:32:25+00:00,,0.8888888888888888,9,21
+BK-church-ave-e10th-st-1lbck0,BK - Church Ave/E10th St,2025-07-31 20:26:03+00:00,,,0,21
+BK-wallabout-st-harrison-ave-19qrc0,BK - Wallabout St/Harrison Ave,2025-07-31 20:24:12+00:00,,0.5555555555555556,9,21
+BK-concord-st-navy-st-1zmfzc,BK - Concord St/Navy St,2025-07-31 20:23:26+00:00,,0.6666666666666667,3,21
+BK-9th-st-smith-st-0mlfc0,BK - 9th St/Smith St,2025-07-31 20:22:41+00:00,,1.0,8,21
+BK-wallabout-st-throop-ave-19qu40,BK - Wallabout St/Throop Ave,2025-07-31 20:22:37+00:00,,0.5,8,21
+BK-lee-ave-middleton-st-19qok0,BK - Lee Ave/Middleton St,2025-07-31 20:22:12+00:00,,0.5,8,21
+BK-troy-ave-farragut-rd-20rv6o,BK - Troy Ave/Farragut Rd,2025-07-31 20:22:09+00:00,,0.8333333333333334,6,21
+BK-walton-st-marcy-ave-19qww0,BK - Walton St/Marcy Ave,2025-07-31 20:21:42+00:00,,0.5555555555555556,9,21
+BK-kingston-ave-rutland-rd-1dnqc0,BK - Kingston Ave/Rutland Rd,2025-07-31 20:21:18+00:00,,0.8333333333333334,6,21
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2025-07-31 20:19:10+00:00,,0.375,8,21
+BK-farragut-rd-brooklyn-ave-20rvdc,BK - Farragut Rd/Brooklyn Ave,2025-07-31 20:15:21+00:00,,0.5,4,21
+BK-ocean-ave-dorchester-rd-1lbi40,BK - Ocean Ave/Dorchester Rd,2025-07-31 20:14:33+00:00,,0.25,4,21
+BK-ditmas-ave-westminster-rd-1lbfc0,BK - Ditmas Ave/Westminster Rd,2025-07-31 20:12:08+00:00,,0.33333333333333337,3,21
+BK-2nd-ave-49th-st-20cdbc,BK - 2nd Ave/49th St,2025-07-31 20:11:56+00:00,,1.0,4,21
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2025-07-31 19:40:54+00:00,,,0,21
+SI-catherine-ct-jewett-ave-1wu5w0,SI - Catherine Ct/Jewett Ave,2025-07-31 19:40:39+00:00,,1.0,4,21
+SI-willow-rd-e-nina-ave-0xx2c0,SI - Willow Rd E/Nina Ave,2025-07-31 19:23:51+00:00,,,0,21
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2025-07-31 19:09:32+00:00,,,0,21
+Q-87th-st-astoria-blvd-1pmwk0,Q - 87th St/Astoria Blvd,2025-07-30 23:13:08+00:00,,1.0,4,1
+Q-10th-st-vernon-blvd-2ausk0,Q - 10th St/ Vernon Blvd,2025-07-30 23:08:17+00:00,,1.0,5,1
+BX-bronxdale-ave-poplar-st-291z80,BX - Bronxdale Ave/ Poplar St,2025-07-14 23:51:26+00:00,,1.0,5,9
+BX-boynton-ave-lafayette-ave-1zby7c,BX - Boynton Ave/Lafayette Ave,2025-07-14 23:42:36+00:00,,0.9166666666666666,12,9
+BX-edgewater-rd-seneca-ave-214yhc,BX - Edgewater Rd/Seneca Ave,2025-07-14 23:41:48+00:00,,0.9,10,9
+M-e-122nd-st-3rd-1yjns0,M - E 122nd St/3rd,2025-07-14 23:30:32+00:00,,0.8571428571428572,7,9
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2025-07-14 23:29:54+00:00,,1.0,7,9
+M-hancock-pl-morningside-ave-1yjfg0,M - Hancock Pl/Morningside Ave,2025-07-14 23:24:28+00:00,,0.8571428571428572,7,9
+Q-31st-ave-32nd-st-2ausk0,Q - 31st Ave/ 32nd St,2025-07-14 23:23:38+00:00,,0.8571428571428572,7,9
+Q-10th-st-vernon-blvd-2ausk0,Q - 10th St/ Vernon Blvd,2025-07-14 23:17:07+00:00,,0.8,5,9
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2025-07-14 22:56:59+00:00,,,0,9
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2025-07-14 22:37:30+00:00,,,0,9
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2025-07-09 00:28:47+00:00,no_storm,,0,0
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2025-07-02 05:37:28+00:00,no_storm,1.0,7,0
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2025-06-29 01:07:15+00:00,no_storm,1.0,7,0
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2025-06-28 22:59:15+00:00,no_storm,1.0,7,0
+BK-lorraine-st-henry-st-0pzsw0,BK - Lorraine St/Henry St,2025-06-21 05:01:39+00:00,,1.0,8,1
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2025-06-21 04:38:53+00:00,dropout,1.0,7,1
+Q-queens-boulevard-broadway-20q4s0,Q - Queens Blvd/Broadway,2025-06-19 21:15:37+00:00,,1.0,11,2
+BX-mullan-pl-pennyfield-ave-1vpks0,BX - Schurz Ave/Mullan Pl,2025-06-19 20:59:52+00:00,,,0,2
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2025-06-19 20:52:03+00:00,,1.0,8,2
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2025-06-18 09:48:06+00:00,,1.0,7,1
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2025-06-18 09:10:48+00:00,,,0,1
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2025-06-18 09:05:06+00:00,,1.0,7,1
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2025-06-17 10:46:59+00:00,no_storm,1.0,7,0
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2025-06-17 04:56:59+00:00,no_storm,1.0,7,0
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2025-06-16 05:12:59+00:00,no_storm,1.0,7,0
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2025-06-14 21:28:59+00:00,no_storm,1.0,7,0
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2025-06-14 18:12:00+00:00,no_storm,1.0,7,0
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2025-06-14 17:04:00+00:00,no_storm,1.0,7,0
+BX-webster-ave-e-166th-st-215110,BX - Webster Ave/E 166th St,2025-06-14 16:26:00+00:00,no_storm,1.0,7,0
+BK-lorraine-st-henry-st-0pzsw0,BK - Lorraine St/Henry St,2025-06-11 11:43:08+00:00,no_storm,1.0,8,0
+BK-lorraine-st-henry-st-0pzsw0,BK - Lorraine St/Henry St,2025-06-11 10:00:56+00:00,no_storm,1.0,8,0
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2025-06-10 16:01:00+00:00,no_storm,1.0,8,0
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2025-06-07 18:21:43+00:00,no_storm,1.0,8,0
+BX-morris-park-ave-radcliff-ave-25geeo,BX - Morris Park Ave/ Radcliff Ave,2025-05-31 07:07:41+00:00,,1.0,5,2
+BX-w-234th-st-tibbett-ave-2cakho,BX - Tibbett Ave/W 234th St,2025-05-31 05:52:23+00:00,,,0,2
+Q-51st-ave-jacobus-st-20q7k0,Q - 51st Ave/Jacobus St,2025-05-31 05:35:01+00:00,,1.0,10,2
+BK-marion-st-howard-ave-215zzc,BK - Marion St/Howard Ave,2025-05-29 07:41:14+00:00,no_storm,1.0,4,0
+BX-1st-st-avenue-a-1zby90,BX - 1st St/Avenue A,2025-04-26 23:17:20+00:00,no_storm,1.0,7,0
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2025-04-01 01:55:05+00:00,no_storm,1.0,5,0
+BX-1st-st-avenue-a-1zby90,BX - 1st St/Avenue A,2025-03-05 23:41:55+00:00,"dropout,no_storm,odd",1.0,7,0
+Q-bay-24-st-cornage-ave-1w2rs0,Q - 24th St/Bay 24th St,2025-02-13 12:21:51+00:00,no_storm,,0,0
+M-w-125th-st-12th-ave-1yji80,M - W 125th St/12th Ave,2025-02-12 12:29:41+00:00,no_storm,1.0,3,0
+SI-catherine-ct-jewett-ave-1wu5w0,SI - Catherine Ct/Jewett Ave,2024-12-30 08:14:23+00:00,no_storm,,0,0
+BK-church-ave-e-53rd-st-215zzc,BK - Church Ave/E 53rd St,2024-09-23 00:43:12+00:00,no_storm,1.0,10,0
+BK-83rd-st-21st-ave-20rsoo,BK - 83rd St/21st Ave,2024-08-19 04:50:31+00:00,,1.0,3,1
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2024-08-19 04:35:29+00:00,,1.0,5,1
+M-nagle-ave-dyckman-st-1yhf80,M - Nagle Ave/Dyckman St,2024-08-19 01:06:15+00:00,,0.75,4,11
+Q-peck-ave-153rd-st-1lmug0,Q - Peck Ave/153rd st,2024-08-19 00:49:43+00:00,,0.5,4,11
+Q-kissena-blvd-rose-ave-1mpkw0,Q - Kissena Blvd/ Rose Ave,2024-08-19 00:48:03+00:00,,0.33333333333333337,3,11
+Q-holly-ave-union-st-1vcow0,Q - Holly Ave/Union St,2024-08-19 00:35:05+00:00,,0.33333333333333337,3,11
+Q-penelope-ave-83rd-pl-1vcug0,Q - 83rd Pl/Penelope Ave,2024-08-19 00:27:54+00:00,,1.0,4,11
+BK-wallabout-st-throop-ave-19qu40,BK - Wallabout St/Throop Ave,2024-08-19 00:18:48+00:00,,0.875,8,11
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2024-08-19 00:13:53+00:00,,0.8571428571428572,7,11
+BX-mullan-pl-pennyfield-ave-1vpks0,BX - Schurz Ave/Mullan Pl,2024-08-19 00:03:25+00:00,,,0,11
+BX-colgate-av-westchester-av-0pmzs0,BX - Colgate Av/Westchester Av,2024-08-18 23:57:22+00:00,,1.0,10,11
+Q-87th-st-astoria-blvd-1pmwk0,Q - 87th St/Astoria Blvd,2024-08-18 23:53:59+00:00,,0.6666666666666667,3,11
+Q-30th-ave-77th-st-1vcm40,Q - 30th Ave/77th St,2024-08-18 23:53:19+00:00,,0.75,4,11
+M-10th-ave-w-211th-st-1yhnk0,M - 10th Ave/ W 211th St,2024-08-18 23:51:08+00:00,,0.75,4,11
+M-nagle-ave-dyckman-st-1yhf80,M - Nagle Ave/Dyckman St,2024-08-18 23:50:33+00:00,,0.75,4,11
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2024-08-07 01:38:16+00:00,,1.0,5,2
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2024-08-07 00:09:04+00:00,,1.0,5,4
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2024-08-07 00:08:15+00:00,,,0,4
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2024-08-06 22:45:32+00:00,,1.0,9,4
+BX-mullan-pl-pennyfield-ave-1vpks0,BX - Schurz Ave/Mullan Pl,2024-08-06 21:39:38+00:00,,,0,4
+M-10th-ave-w-211th-st-1yhnk0,M - 10th Ave/ W 211th St,2024-08-06 21:16:50+00:00,,1.0,4,4
+BK-mermaid-ave-w-32th-st-1uodw0,BK - Mermaid Ave/W 32th St,2024-08-04 00:04:54+00:00,,0.5,4,2
+BK-mermaid-ave-w-32th-st-1uodw0,BK - Mermaid Ave/W 32th St,2024-08-03 22:56:08+00:00,,0.5,4,2
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2024-08-03 22:50:17+00:00,,0.5,4,2
+BK-neptune-ave-w-29th-st-1xvic0,BK - Neptune Ave W 29th St,2024-08-03 22:49:43+00:00,,0.5,4,2
+BX-1st-st-avenue-a-1zby90,BX - 1st St/Avenue A,2024-08-02 23:25:12+00:00,,1.0,6,3
+BK-neptune-ave-w-29th-st-1xvic0,BK - Neptune Ave W 29th St,2024-08-02 23:16:29+00:00,,0.75,4,3
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2024-08-02 23:15:03+00:00,,0.75,4,3
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2024-08-02 22:59:56+00:00,,,0,3
+SI-lenevar-ave--drumgoole-rd-w-1wubg0,SI - Lenevar Ave & Drumgoole Rd W,2024-07-24 22:39:00+00:00,no_storm,,0,0
+Q-160th-st-107th-ave-1jtyc0,Q - 160th St/107th Ave,2024-07-18 02:35:01+00:00,,1.0,7,4
+BK-mermaid-ave-w-32th-st-1uodw0,BK - Mermaid Ave/W 32th St,2024-07-18 02:18:44+00:00,,0.75,4,4
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2024-07-18 02:12:15+00:00,,0.75,4,4
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2024-07-18 02:07:22+00:00,,,0,4
+Q-160th-st-107th-ave-1jtyc0,Q - 160th St/107th Ave,2024-07-18 02:04:29+00:00,,1.0,7,4
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2024-07-18 01:40:49+00:00,,1.0,6,4
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2024-07-13 11:42:30+00:00,,1.0,6,2
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2024-07-13 11:37:02+00:00,,1.0,8,2
+BK-neptune-ave-w-35th-st-1xvfk0,BK - Neptune Ave W 35th St,2024-07-13 11:02:16+00:00,,1.0,4,2
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2024-06-30 21:41:40+00:00,no_storm,,0,0
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2024-06-27 05:37:45+00:00,no_storm,1.0,8,0
+BK-church-ave-e10th-st-1lbck0,BK - Church Ave/E10th St,2024-06-14 23:19:54+00:00,,,0,2
+BK-ditmas-ave-westminster-rd-1lbfc0,BK - Ditmas Ave/Westminster Rd,2024-06-14 23:01:03+00:00,,,0,2
+BK-ocean-ave-dorchester-rd-1lbi40,BK - Ocean Ave/Dorchester Rd,2024-06-14 23:00:12+00:00,,,0,2
+BK-wallabout-st-throop-ave-19qu40,BK - Wallabout St/Throop Ave,2024-06-06 18:59:39+00:00,,0.75,8,3
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2024-06-06 18:55:09+00:00,,0.6666666666666667,6,3
+BK-walton-st-marcy-ave-19qww0,BK - Walton St/Marcy Ave,2024-06-06 18:52:54+00:00,,0.75,8,3
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2024-06-06 18:50:26+00:00,,1.0,8,3
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2024-05-23 14:07:56+00:00,no_storm,1.0,6,0
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2024-04-03 21:50:42+00:00,,,0,1
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2024-04-03 21:45:01+00:00,,1.0,6,1
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2024-03-23 16:32:44+00:00,no_storm,,0,0
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2024-03-10 02:28:27+00:00,no_storm,,0,0
+SI-haven-ave-adam-ave-1qijg0,SI - Haven Ave/ Adam Ave,2024-03-06 21:49:37+00:00,,,0,1
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2024-03-06 21:10:53+00:00,,1.0,8,1
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2024-02-28 01:26:25+00:00,no_storm,1.0,8,0
+BK-ditmas-ave-westminster-rd-1lbfc0,BK - Ditmas Ave/Westminster Rd,2023-12-18 12:36:29+00:00,,,0,2
+BX-colgate-av-westchester-av-0pmzs0,BX - Colgate Av/Westchester Av,2023-12-18 12:28:31+00:00,,1.0,3,2
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2023-12-18 12:20:31+00:00,,1.0,6,2
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2023-12-18 06:08:45+00:00,no_storm,1.0,8,0
+BK-knickerbocker-ave-hart-st-1e48s0,BK - Knickerbocker Ave/ Hart St,2023-11-22 09:46:12+00:00,,,0,2
+BK-lee-ave-middleton-st-19qok0,BK - Lee Ave/Middleton St,2023-11-22 09:40:12+00:00,,1.0,6,2
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2023-11-22 07:20:12+00:00,,1.0,8,2
+SI-boundary-ave-hull-ave-1debg0,SI - Boundary Ave/ Hull Ave,2023-09-29 13:25:48+00:00,,,0,10
+BX-colgate-av-westchester-av-0pmzs0,BX - Colgate Av/Westchester Av,2023-09-29 13:16:57+00:00,,1.0,3,10
+BK-kent-ave-wallabout-st-19r2g0,BK - Kent Ave/Wallabout St,2023-09-29 12:19:12+00:00,,0.33333333333333337,6,10
+BK-knickerbocker-ave-hart-st-1e48s0,BK - Knickerbocker Ave/ Hart St,2023-09-29 12:11:14+00:00,,,0,10
+BK-marcy-ave-flushing-ave-19qzo0,BK - Marcy Ave/Flushing Ave,2023-09-29 12:11:08+00:00,,0.4285714285714286,7,10
+BK-walton-st-marcy-ave-19qww0,BK - Walton St/Marcy Ave,2023-09-29 12:08:57+00:00,spike,0.4285714285714286,7,10
+BK-lee-ave-middleton-st-19qok0,BK - Lee Ave/Middleton St,2023-09-29 12:07:18+00:00,,0.33333333333333337,6,10
+BK-wallabout-st-throop-ave-19qu40,BK - Wallabout St/Throop Ave,2023-09-29 12:05:49+00:00,,0.4285714285714286,7,10
+BK-9th-st-smith-st-0mlfc0,BK - 9th St/Smith St,2023-09-29 11:54:23+00:00,,0.75,8,10
+BK-carroll-st-4th-av-0ery00,BK - Carroll St/4th Av,2023-09-29 11:53:39+00:00,odd,0.6,5,10
+BK-4th-av-garfield-pl-0erv80,BK - 4th Av/Garfield Pl,2023-09-29 11:52:26+00:00,,0.6,5,10
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2023-09-29 07:23:34+00:00,no_storm,1.0,8,0
+BK-carroll-st-4th-av-0ery00,BK - Carroll St/4th Av,2023-09-11 22:41:36+00:00,,0.6,5,2
+BK-9th-st-smith-st-0mlfc0,BK - 9th St/Smith St,2023-09-11 22:40:19+00:00,,0.75,8,2
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2023-09-11 22:33:27+00:00,,0.75,8,2
+BK-carroll-st-4th-av-0ery00,BK - Carroll St/4th Av,2023-09-11 04:45:03+00:00,,0.6,5,3
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2023-09-11 04:37:39+00:00,,1.0,6,3
+BK-9th-st-smith-st-0mlfc0,BK - 9th St/Smith St,2023-09-11 04:15:40+00:00,wet_end,0.75,8,3
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2023-09-11 03:18:04+00:00,,0.75,8,3
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2023-09-10 15:08:34+00:00,,1.0,6,1
+BK-winthrop-st-e-94th-st-1dnt40,BK - Winthrop St/ E 94th St,2023-09-10 15:06:05+00:00,,1.0,4,1
+BK-marcy-ave-flushing-ave-19qzo0,BK - Marcy Ave/Flushing Ave,2023-08-18 09:17:35+00:00,,0.5714285714285714,7,4
+BK-walton-st-marcy-ave-19qww0,BK - Walton St/Marcy Ave,2023-08-18 09:15:15+00:00,,0.5714285714285714,7,4
+BK-lee-ave-middleton-st-19qok0,BK - Lee Ave/Middleton St,2023-08-18 09:13:55+00:00,,0.5,6,4
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2023-08-18 09:12:12+00:00,,0.5,6,4
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2023-08-18 09:08:57+00:00,,1.0,8,4
+BX-colgate-av-westchester-av-0pmzs0,BX - Colgate Av/Westchester Av,2023-08-16 07:59:37+00:00,no_storm,1.0,3,0
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2023-08-15 05:47:52+00:00,,1.0,6,1
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2023-08-15 05:47:50+00:00,,1.0,8,1
+BK-9th-st-smith-st-0mlfc0,BK - 9th St/Smith St,2023-07-16 14:41:20+00:00,,0.875,8,1
+BK-carroll-st-4th-av-0ery00,BK - Carroll St/4th Av,2023-07-16 14:39:39+00:00,odd,0.8,5,1
+BK-9th-st-smith-st-0mlfc0,BK - 9th St/Smith St,2023-07-04 16:00:16+00:00,,0.875,8,2
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2023-07-04 15:49:08+00:00,,1.0,6,2
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2023-07-04 15:47:17+00:00,,0.875,8,2
+BK-walton-st-marcy-ave-19qww0,BK - Walton St/Marcy Ave,2023-07-02 21:34:22+00:00,,0.7142857142857143,7,2
+BK-lee-ave-middleton-st-19qok0,BK - Lee Ave/Middleton St,2023-07-02 21:33:49+00:00,,0.6666666666666667,6,2
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2023-07-02 21:28:43+00:00,,0.6666666666666667,6,2
+BK-kingston-ave-rutland-rd-1dnqc0,BK - Kingston Ave/Rutland Rd,2023-06-02 23:01:30+00:00,no_storm,1.0,3,0
+BX-colgate-av-westchester-av-0pmzs0,BX - Colgate Av/Westchester Av,2023-04-30 21:34:06+00:00,,1.0,3,6
+BK-marcy-ave-flushing-ave-19qzo0,BK - Marcy Ave/Flushing Ave,2023-04-30 21:24:34+00:00,,0.5,6,6
+BK-wythe-ave-wallabout-st-19qzo0,BK - Wythe Ave/Wallabout St,2023-04-30 21:23:48+00:00,,0.5,6,6
+BK-walton-st-marcy-ave-19qww0,BK - Walton St/Marcy Ave,2023-04-30 21:23:26+00:00,,0.5,6,6
+BK-wallabout-st-harrison-ave-19qrc0,BK - Wallabout St/Harrison Ave,2023-04-30 21:22:30+00:00,,0.5,6,6
+BK-9th-st-smith-st-0mlfc0,BK - 9th St/Smith St,2023-04-30 21:20:58+00:00,,0.875,8,6
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2023-04-30 21:17:16+00:00,,0.875,8,6
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2023-04-29 09:13:24+00:00,no_storm,1.0,8,0
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2023-03-04 06:40:06+00:00,no_storm,1.0,8,0
+BK-9th-st-smith-st-0mlfc0,BK - 9th St/Smith St,2022-12-23 09:07:29+00:00,,0.8888888888888888,9,1
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2022-12-23 08:51:52+00:00,,0.8888888888888888,9,1
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2022-09-26 01:30:24+00:00,no_storm,1.0,9,0
+BK-9th-st-smith-st-0mlfc0,BK - 9th St/Smith St,2022-09-13 08:38:14+00:00,,0.6666666666666667,9,4
+BK-carroll-st-4th-av-0ery00,BK - Carroll St/4th Av,2022-09-13 08:35:09+00:00,odd,0.6,5,4
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2022-09-13 08:33:09+00:00,,0.6666666666666667,9,4
+BK-van-brunt-st-reed-st-0pzyg0,BK - Van Brunt St/Reed St,2022-09-13 08:29:07+00:00,,0.7142857142857143,7,4
+SI-willow-rd-e-nina-ave-0xx2c0,SI - Willow Rd E/Nina Ave,2022-09-13 08:25:32+00:00,,,0,4
+BX-colgate-av-westchester-av-0pmzs0,BX - Colgate Av/Westchester Av,2022-09-13 04:51:18+00:00,no_storm,1.0,3,0
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2021-10-26 14:02:44+00:00,no_storm,1.0,3,0
+BK-carroll-st-4th-av-0ery00,BK - Carroll St/4th Av,2021-09-02 01:27:16+00:00,"step,odd",0.33333333333333337,3,2
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2021-09-02 01:24:41+00:00,,0.33333333333333337,3,2
+BK-9th-st-smith-st-0etvg0,BK - 9th St/Smith St,2021-09-02 00:11:58+00:00,step,0.33333333333333337,3,2
+BK-carroll-st-4th-av-0ery00,BK - Carroll St/4th Av,2021-08-22 04:05:05+00:00,,0.6666666666666667,3,1
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2021-08-22 03:56:10+00:00,,0.6666666666666667,3,1
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2021-08-22 01:23:12+00:00,,0.33333333333333337,3,2
+BK-carroll-st-4th-av-0ery00,BK - Carroll St/4th Av,2021-08-22 01:19:06+00:00,,0.33333333333333337,3,2
+BK-9th-st-smith-st-0etvg0,BK - 9th St/Smith St,2021-08-22 00:01:22+00:00,,0.33333333333333337,3,2
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2020-11-30 16:04:47+00:00,"no_storm,odd",,0,0
+BK-hoyt-st-5th-st-007sk0,BK - Hoyt St/5th St,2020-11-16 01:41:17+00:00,no_storm,,0,0

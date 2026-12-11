@@ -1,0 +1,23 @@
+{
+ "knobs": {
+  "offset_m": -0.75,
+  "n": 0.034,
+  "held_gauge_held_flow_miss_m": 0.008,
+  "held_gauge_all_flows_rms_m": 0.05,
+  "bed_rmse_gauged_reach_m": 0.423
+ },
+ "gradient": {
+  "n": 0.0376,
+  "held_gauge_held_flow_miss_m": 0.087,
+  "held_gauge_all_flows_rms_m": 0.112,
+  "bed_rmse_gauged_reach_m": 0.364,
+  "final_loss": 0.0016402632459848487
+ },
+ "start": {
+  "n": 0.05,
+  "held_gauge_held_flow_miss_m": 1.449,
+  "bed_rmse_gauged_reach_m": 0.976
+ },
+ "verdict": "FAIL",
+ "case": 1
+}

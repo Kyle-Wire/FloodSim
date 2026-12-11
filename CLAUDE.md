@@ -39,6 +39,39 @@ npm run build:swmm                 # rebuild vendor/swmm (EPA SWMM 5.2.4) with E
 - `docs/ACCEPTANCE.md` maps FloodSim against FEMA 44 CFR 65.6; `docs/METHODS.md` and `docs/specs/` hold method and feature specs.
 - Nothing is called validated unless it passed its stated review. Write the expected answer before a new case runs, and report failures as findings.
 
+## Model development standard (Kyle, 11 Dec 2026; project rule 8)
+
+Every SPARC model follows the Universal Model Development & Experimentation Standard v1.0:
+`docs/standards/MODEL-DEV-STANDARD.md` in climate-home-inspection (Kyle's text plus the adopted tweaks). Before changing
+the model or launching a run, read `STATUS.md` and `MODEL_SPECIFIC_RULES.md` at this repo's root. In short: understand,
+diagnose, research, competing hypotheses, predict, then test cheap to expensive (T0 static, T1 analytical, T2 component,
+T3 integration, T4 full benchmark, T5 independent validation). A five-line proposal for T0-T3 and the full template for
+T4 and up (`experiments/templates/`); results in `experiments/REGISTRY.csv` and `STATUS.md`. Heavy runs need an EXP id
+approved with climate-home-inspection `tools/exp/exp.py` (coordinator up to ~2 GPU h, Kyle above) and a SPARC Live log;
+`tools/gate2/wait_for_gpu.sh` refuses a GPU experiment without both. Independent verification for T4 and up and for
+anything that feeds a report. The residual gate below stays and maps into Stage 6.
+
+FloodSim's `STATUS.md` has one section per flood type (river, street ponding, tidal, storm surge, compound, sea-level
+rise, core); each is owned by one thread and only that thread edits it. Use your type's EXP number block
+(`MODEL_SPECIFIC_RULES.md` section 1).
+
+## Residual leads: the gate (Kyle, 10 Dec 2026)
+
+The standing rule for every SPARC engine is `gridzip-lab/physics/RESIDUAL-GATE.md`. For this repo it means:
+
+- **Keep the residual table, not just the score.** `npm run validate` writes `benchmarks/validation/residuals/marks.csv` and `marks.meta.json` from each case's scored marks (`src/residuals.js`, `tests/run-residuals-tests.mjs`): one row per mark, the residual in metres (model minus observed), the case as the group, coordinates, and the inputs, each flagged if it was built from the measurement. Fast-loop and street-sensor scripts write the same form for their own points (the sidecar format is described at the top of `gridzip-lab/physlib/residuals.py`). Held-out sets carry bucket TEST or SEALED, which the reader refuses to open unasked.
+- **No lead without the gate.** A pattern in the errors counts as a lead only after `physlib.residuals.gate` in gridzip-lab:
+  a group-aware chance check (the event at a place is the independent unit; per-pixel tables are cut into map tiles first), a forecast of
+  what fixing it would buy, capped at its physical limit, and a planted test of whether the table could have seen it.
+  Write the forecast down before building the fix and score it afterwards.
+- **Row-shuffle chance checks are historical only.** They call noise a signal most of the time on grouped data. Old results
+  that used them stay as they are, marked as such; new analyses use the group-aware forms.
+- **Inputs before physics.** For a large residual, first perturb the dominant inputs (lidar ground height, roughness and infiltration tables, roof routing, inlet and pipe sizes, rainfall source) by their stated
+  uncertainty with the engine held fixed (`physlib.inputmc.input_budget` shows the form). Add process code or a learned
+  term only for what the inputs cannot explain.
+- **Ideas travel, code does not.** Findings, formats and term definitions move freely between gridzip-lab and this repo.
+  Source code does not: re-implement any diagnostic here, never copy it.
+
 ## Rules specific to this repo
 
 - `README.md` is long (~1,700 lines) and is the feature-level record: when you change behaviour, update its section and the matching test in the same change.

@@ -29,6 +29,20 @@ const fc = (features) => ({ type: 'FeatureCollection', features });
   check('line length in metres', near(lineLength([ll(0, 0), ll(30, 40)]), 50, 0.1));
 }
 
+// ---- builder: a street that only crosses the area, and long straight runs (splitLong)
+{
+  const cross = [{ line: [ll(-5, 100), ll(205, 100)], kind: 'residential', width: 8 }];
+  const X = ll(100, 100), tee = [{ line: [ll(100, 180), X], kind: 'residential', width: 8 }, { line: [ll(-5, 100), X, ll(205, 100)], kind: 'residential', width: 8 }];
+  const none = synthNetwork(g, f, { roads: cross, waterways: [] }, null, sim, {});
+  check('a street crossing the area edge to edge with no vertex inside: no network (null), not an empty one', none === null);
+  const split = synthNetwork(g, f, { roads: cross, waterways: [] }, null, sim, { splitLong: true });
+  check('splitLong: the same street gets a manhole every spacing or less, each with a grate', split && split.stats.junctions >= 3 && split.pipes.filter(q => !q.offsite).every(q => q.L <= split.opts.spacing + 1e-6) && split.inlets.filter(q => q.grates > 0).length >= 3, split ? `${split.stats.junctions} junctions, longest pipe ${Math.max(...split.pipes.filter(q => !q.offsite).map(q => q.L)).toFixed(1)} m` : 'null');
+  const a = synthNetwork(g, f, { roads: tee, waterways: [] }, null, sim, {}), b = synthNetwork(g, f, { roads: tee, waterways: [] }, null, sim, { splitLong: false }), c = synthNetwork(g, f, { roads: tee, waterways: [] }, null, sim, { splitLong: true });
+  const sig = (n) => JSON.stringify([n.nodes.map(q => [q.name, q.p, q.invert]), n.pipes.map(q => [q.from, q.to, q.L, q.D])]);
+  check('splitLong off: the network is the same as with no option', sig(a) === sig(b));
+  check('splitLong on: more inlets on the same streets', c.stats.inlets > a.stats.inlets, `${a.stats.inlets} → ${c.stats.inlets} inlets`);
+}
+
 // ---- estimate round trip: street network → layer → tier-1 builder reproduces it
 {
   const X = ll(100, 100); // a crossroads (shared vertex) with streets leaving the area on all four sides
@@ -48,6 +62,53 @@ const fc = (features) => ({ type: 'FeatureCollection', features });
     `${onsite(net).length} pipes, ${len(net).toFixed(1)} vs ${len(synth).toFixed(1)} m, inverts ${net.stats.inverts}`);
   const invSynth = Math.min(...synth.nodes.map(n => n.invert)), invNet = Math.min(...net.nodes.filter(n => !n.offsite).map(n => n.invert));
   check('estimated inverts survive the round trip', near(Math.min(...synth.nodes.filter(n => !n.offsite).map(n => n.invert)), invNet, 1e-3), `lowest on-site invert ${invNet.toFixed(3)} m (synthetic ${invSynth.toFixed(3)})`);
+}
+
+// ---- shore outfalls (benchmarks/tidal): a street end by open water becomes an outfall that feels the tide; off = unchanged
+{
+  const roads = [{ line: [ll(-5, 100), ll(100, 100), ll(180, 100)], kind: 'residential', width: 8 }]; // dead end at x = 180, 10 m from the "bay"
+  const water = new Uint8Array(N); for (let j = 0; j < 200; j++) for (let i = 190; i < 200; i++) water[j * 200 + i] = 1;
+  const off = synthNetwork(g, f, { roads, waterways: [] }, null, sim, {}), off2 = synthNetwork(g, f, { roads, waterways: [] }, null, sim, { shoreWater: null });
+  const on = synthNetwork(g, f, { roads, waterways: [] }, null, sim, { shoreWater: water });
+  const far = synthNetwork(g, f, { roads, waterways: [] }, null, sim, { shoreWater: water, shoreDist: 5 });
+  const tidal = (n) => n.nodes.filter(x => x.outfall && x.toStream);
+  check('shore outfalls off: no outfall feels the tide, network unchanged', tidal(off).length === 0 && JSON.stringify(off.nodes) === JSON.stringify(off2.nodes) && JSON.stringify(off.pipes) === JSON.stringify(off2.pipes));
+  const end = on.nodes.find(x => !x.outfall && Math.abs(x.p[0] - 180) < 1.5);
+  check('shore outfalls on: the outfall sits on the water, the street end keeps its inlet', tidal(on).length === 1 && tidal(on).every(x => x.p[0] >= 190 && x.shoreOutfall) && tidal(on).every(returnsHere) && end?.inletFine.length === 1 && on.inlets.some(g => g.node === on.nodes.indexOf(end)), `${tidal(on).length} outfall(s) at x ${tidal(on).map(x => x.p[0].toFixed(0)).join()}`);
+  check('shore distance is respected', tidal(far).length === 0);
+  { // the mask overlaps a dry bank (30 m land-cover pixels): the outfall goes to the lowest masked cell, not the nearest
+    const z2 = Float32Array.from(z), w2 = new Uint8Array(N); for (let j = 0; j < 200; j++) for (let i = 184; i < 200; i++) { w2[j * 200 + i] = 1; if (i >= 195) z2[j * 200 + i] = 5; }
+    const low = synthNetwork(g, { ...f, z: z2 }, { roads, waterways: [] }, null, sim, { shoreWater: w2 });
+    check('shore outfall lands on the lowest water-mask cell', tidal(low).length === 1 && tidal(low)[0].p[0] >= 195, `x ${tidal(low).map(x => x.p[0].toFixed(0)).join()}`);
+  }
+}
+
+// ---- a mapped (utility) outfall on tidal water (11 Dec 2026, Linden Pl: a real outfall 124 m from a sensor carried the
+// dip's water and drained freely with its pipe below bay level). The street node can be up to 50 m inland of its mapped
+// outfall, so the shore test on the node misses it. With shore outfalls on, the outfall's own mapped point decides.
+{
+  const roads = [{ line: [ll(-5, 100), ll(100, 100), ll(140, 100)], kind: 'residential', width: 8 }]; // dead end at x = 140, 50 m from the "bay"
+  const water = new Uint8Array(N); for (let j = 0; j < 200; j++) for (let i = 190; i < 200; i++) water[j * 200 + i] = 1;
+  const at = (x, y) => { const [lon, lat] = ll(x, y); return { lon, lat }; };
+  const atBay = [at(188, 100)], inland = [at(156, 100)]; // mapped outfall 2 m from the water; and one 34 m from it (past the 30 m shore distance)
+  const build = (o) => synthNetwork(g, f, { roads, waterways: [] }, null, sim, o);
+  const tidal = (n) => n.nodes.filter(x => x.outfall && x.toStream), free = (n) => n.nodes.filter(x => x.outfall && x.realOutfall && !x.toStream);
+  const off = build({ realOutfalls: atBay }), off2 = build({ realOutfalls: atBay, shoreWater: null });
+  check('mapped outfall, shore outfalls off: a free outfall with no tide, as before', tidal(off).length === 0 && free(off).length === 1 && JSON.stringify(off.nodes) === JSON.stringify(off2.nodes) && JSON.stringify(off.pipes) === JSON.stringify(off2.pipes), `${free(off).length} free, ${tidal(off).length} tidal`);
+  check('no mapped outfall, shore outfalls on: a street end 50 m from the water is not a shore outfall', tidal(build({ shoreWater: water })).length === 0);
+  const on = build({ realOutfalls: atBay, shoreWater: water }), end = on.nodes.find(x => !x.outfall && Math.abs(x.p[0] - 140) < 1.5);
+  check('mapped outfall by the water, shore outfalls on: it sits on the water and feels the tide', tidal(on).length === 1 && tidal(on)[0].p[0] >= 190 && tidal(on)[0].shoreOutfall && tidal(on).every(returnsHere) && free(on).length === 0,
+    `${tidal(on).length} tidal at x ${tidal(on).map(x => x.p[0].toFixed(0)).join()}, ${free(on).length} free`);
+  check('... and a pipe runs to it from the street end, which keeps its inlet', !!end && on.pipes.some(q => q.from === on.nodes.indexOf(end) && on.nodes[q.to] === tidal(on)[0] && q.L >= 45) && end.inletFine.length === 1,
+    end ? `pipe ${on.pipes.find(q => q.from === on.nodes.indexOf(end))?.L.toFixed(0)} m` : 'no street end');
+  // a mapped outfall within 50 m of two street nodes (x = 100 and 140): shore outfalls off, both nodes are outfalls and no
+  // pipe can be laid (no network, as before); on, and the mapped point by the water, one outfall and the other node drains to it
+  const both = [at(149, 100)], w2 = new Uint8Array(N); for (let j = 0; j < 200; j++) for (let i = 160; i < 200; i++) w2[j * 200 + i] = 1;
+  const one = build({ realOutfalls: both, shoreWater: w2 });
+  check('one mapped outfall on the water is one outfall: only the nearest street node discharges there', build({ realOutfalls: both }) === null && !!one && tidal(one).length === 1 && free(one).length === 0 && one.nodes.filter(x => !x.outfall).length === 2,
+    one ? `${tidal(one).length} tidal, ${one.nodes.filter(x => !x.outfall).length} manholes` : 'no network');
+  const dry = build({ realOutfalls: inland, shoreWater: water });
+  check('mapped outfall 34 m from the water, shore outfalls on: stays a free outfall (shore distance respected)', tidal(dry).length === 0 && free(dry).length === 1);
 }
 
 // ---- direction: a rising placeholder invert must not cut a main; a culvert head at an endwall takes water

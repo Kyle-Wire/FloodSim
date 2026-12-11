@@ -196,7 +196,13 @@ this session's runs and the project's saved runs.
     freeboard (under the setting, default 1 ft), surcharged (above the crown of the pipe leaving it);
   - a pipe table with max flow, max depth / D and max velocity;
   - from new per-run books: the coupler keeps each node's max head and time, time surcharged and flooded volume, and
-    each pipe's peaks, at every 2 s exchange.
+    each pipe's peaks, at every 2 s exchange. Each inlet's books also carry `backVol` (water pushed back out of that
+    grate by pipe head above the street; the per-grate parts of the run's backflow total) and `retVol` (its share of
+    its manhole's overflow), so a street that floods through its drain can be told from one that only fails to drain.
+- **Synthetic network, long straight streets:** the builder lays a manhole (and grate) only at street vertices, so a
+  straight block has none along it. Option `splitLong` (builder option, off by default; off is the network as before)
+  adds one every `spacing` or less. A street that only crosses the area edge to edge, with no vertex inside, used to
+  come back as a network with zero nodes; it now gives no network (`null`), as any area with nothing to pipe does.
 - **Water surface profiles:** along each profile line (Site design → *Profile*):
   - the ground (before and after), max water surface and depth every 1 m;
   - marks for the finished floors of buildings within 5 m (existing ones estimated);
@@ -1259,6 +1265,18 @@ the channel (land cover marks only its middle as water), plus 138 cells where th
 inflow edge above the dam and a corner 12 m up. The baseflow warm-up holds the tide at its level at the storm's start.
 The rest of the edge stays a free outfall.
 
+**One flood system** (`benchmarks/compound/`). Rain, drains, river and coast are forcing in one run, never separate
+models added afterwards; `INTERFACE.md` lists the five blocks, their app inputs and owners, and where the blocks do
+not yet meet. `node benchmarks/compound/run.mjs` runs the one-system sandbox (11 made-up cases with answers fixed
+first: a tide or a river holding a storm drain shut, water coming up a drain, rain that cannot leave; CPU, about 6 min
+on 4 cores; `--check` exits 1 unless the kept rule passes). `node benchmarks/compound/verify.mjs <run folder> --want
+rain,coast,drains,river` says whether a saved run carried every block it was asked for. Drainage → *Outfalls feel
+local water* (`localTail`, off by default, experimental): each outfall that discharges inside the area sees the water
+standing on its own cell and gives up what runs back up its pipe (`Coupler` option `tailwater: 'local'`; FINDINGS
+F30–F31). `summary.json` now records river entries (`inflow`) and the outfall rule (`coupling`).
+`benchmarks/compound/FASTLOOP.md` registers the real-event loop (rain on a high tide at NYC street sensors; hurricanes
+with Florence 2018 as the exam). No real event has been scored. An outfall that is not on mapped water and whose cell's ground stands above its pipe crown is buried under that cell: it does not feel the water on top of it and keeps the edge rule (case K13, finding F34: given that level, the pipe filled with water nobody supplied). With it on, the level each open outfall sees is ramped up from its invert over the first 15 minutes (`stageRamp`), so pipes that start empty fill without a surge (`benchmarks/FINDINGS.md` F33); gated outfalls are not ramped.
+
 **Compound flooding and sea-level rise** (Storm → under the design storm; `src/compound.js`, report section
 `app/report-compound.js`). Where a tide gauge was found, its NOAA CO-OPS station datums, sea-level rise projections and
 extreme water levels load with the model:
@@ -1269,6 +1287,29 @@ extreme water levels load with the model:
   (`slr_projectionOffsets`: 1992 → 2000 and 2000 → 2005), so a rise adds straight onto MHHW. Philadelphia, Intermediate:
   +0.21 m today (2026), +0.43 m by 2050, +1.21 m by 2100 (High: +2.04 m). "Observed trend" is NOAA's trend at the
   gauge (3.15 mm/yr). Years from today to 2150.
+  **Start from the measured sea level** (`slrMeasured`, off by default; off is the curve exactly as above) moves the
+  scenario so it passes through the gauge's mean sea level over the last five full years (`SLR_ANCHOR_YEARS`, `measuredRise`,
+  `slrAnchored`; CO-OPS `monthly_mean` against the MSL datum) and keeps the scenario's own rise from there. Why: the
+  sea-level fast loop (`benchmarks/slr/`, 10 Dec 2026) found NOAA's Intermediate curve 0.03 m above the measured
+  2021-2025 sea at the median of 10 gauges and 0.08 m above it at Galveston and Grand Isle. On the 12 held-out gauges (one look, 10 Dec 2026) the plain
+  curve was within 0.022 m at the median (worst 0.063 m, Honolulu) and the switch brought that to 0.015 m (worst
+  0.056 m). An 11-year window won the tuning on the first 10 gauges and lost to five years on the held-out 12, so
+  the window stays at five (FASTLOOP A3-A6). A run records the
+  measurement it used in `wl.design.slr.measured`.
+  **Let a high tide come in over land** (`coastSpill`, a level in m NAVD88, blank = off and unchanged). The tide
+  edge is seeded only where the box edge meets mapped water (NLCD water or wetland, or an OSM waterway within 30 m).
+  A box on low ground with no mapped water on its edge holds no tide cells at all, however high the level
+  (the Louisiana tract: 0 edge cells below about 1.9 m). When the design level is at or above the spill level
+  typed here, every edge cell below the level carries the tide (`overlandSeeds` in `src/waterlevels.js`). The spill
+  level is the lowest level at which open water outside the box reaches it overland; it comes from a regional
+  ground check, not from this box. Unit-tested only; no model run has used it.
+  **Use the next usable gauge and NOAA's gridded scenario** (`coastFallback`, off by default; off is unchanged).
+  The gauge FloodSim finds is the nearest CO-OPS water-level station of any kind, and some have no tidal datums or no
+  sea-level scenario of their own; a design tide there was refused, or ran with no rise. With the switch on, the next
+  station within 60 km that has MHHW and a reference datum carries the design tide (`usableTideGauge`), and a station
+  with no scenario takes NOAA's 1-degree grid cell at the site from the same 2022 report (`slr_projections` by
+  lat/lon). The log says which, and the run record's `tide` block carries `insteadOf` and `slrSource`. First case: St.
+  John the Baptist Parish, Louisiana (Bayou Gauche at 34 km has no MHHW; New Canal on Lake Pontchartrain at 36 km has).
 - **Design tide** for a design storm (Atlas 14, site record or custom): the open water on the edges takes
   - still water: MHHW + a surge + the rise, for the whole run;
   - a tide cycle between MLLW and MHHW (period M2, 12.42 h), with high or low water at the rain peak;
@@ -1279,6 +1320,8 @@ extreme water levels load with the model:
   water-level series like an observed one, so it drives the same tidal edge cells, the warm-up, the starting tidal
   water and the forcing fingerprint exactly as a historic tide does. A historic event's observed level can be raised by
   the scenario's rise from the event's year to the scenario year.
+  A run waits for the site's record search to find the tide gauge before it checks the design tide (a batch job
+  that started within seconds of the project opening used to be refused with "no tide gauge within 60 km").
 - **Joint rain–surge probability** (button). Two-sided conditional sampling (Bender and Jensen 2017; Jane et al. 2020):
   - each year's wettest day with the highest water within ±1 day (rain-driven), and each year's highest water with
     the most rain within ±1 day (surge-driven);
@@ -1293,6 +1336,23 @@ extreme water levels load with the model:
     driver is the rarer of the two;
   - the 100-yr rain with its conditional median water;
   - the 100-yr high water with its conditional median rain.
+
+**Tide gauge for replays (Storm → Historic; `tideSite`, empty by default).** A dated replay puts the nearest NOAA
+station's observed level on the open-water edges. A bay can stand higher than that station: at high water Jamaica Bay
+is about 0.14 m above The Battery, steadily (`benchmarks/tidal/pathcheck/baygauge.json`). Naming a USGS tidal gauge in
+the same water (it must report water-surface elevation in NAVD88; `siteWaterLevel` in `src/waterlevels.js`) uses its
+record instead. Design tides and the nowcast stay on the NOAA station. Empty is identical to before.
+
+**Shore outfalls (experimental, off by default; Drainage → *Shore outfalls feel the tide*).** A synthetic network has
+outfalls only at mapped streams and at the edge of the area, so in a shoreline block no pipe feels the tide and the
+pipes carry tide water out of the model. With the switch on (`synthNetwork` option `shoreWater`): a street node within
+30 m of the tidal-water mask gets its own outfall pipe to the lowest water cell there and keeps its inlet; off-site
+outlets get the tide as tailwater behind a flap gate (`tideGate`; given the tide only while the node upstream holds
+water, since SWMM books a held stage above a shut gate as stored water that never came in); and the pipes of a network
+that ends in an open tidal outfall start filled to the starting tide (`toINP` option `hotStage`), because pipes that
+start empty under a standing tide fill in a rush and surge at their far ends. Off is identical to before. Known
+answers: `benchmarks/tidal/sandbox` (`run.mjs --check`, `surge.mjs --check`). Real-tide tests so far do not keep it
+(`benchmarks/tidal/FASTLOOP.md`): it floods Beach 84 St through its drain but does not lower the typical miss.
 
   "Use" sets a pair as the storm: Atlas 14 24 h at the rain's return period (annual maximum converted to partial
   duration, nearest offered), with a still design tide at the pair's water level.
@@ -1367,6 +1427,15 @@ Each entry says whether its publisher allows commercial use (`commercial`). Buil
 the page with `?utilities=all` to include the rest for research. The City of Philadelphia's terms prohibit commercial
 use without its written permission, and NYC's have not been read, so both are skipped by default and those areas get
 FloodSim's own inlet placement like everywhere else (23 Nov 2026).
+A mapped outfall is not a node of its own: the street manhole within 50 m of it becomes a free outfall, which can stand
+well inland. With **shore outfalls** on (`shoreOutfalls`, off by default) the mapped point itself is tested: if open
+water (bay, tidal creek, pond) lies within the shore distance (30 m) of it, the nearest street manhole discharges on that
+water through a pipe laid to it and feels its level; other manholes near the same mapped point stay manholes. Off, or
+with no water near the mapped point, nothing changes (Linden Pl, 11 Dec 2026: a mapped outfall drained freely with its
+pipe below the water it empties into; `tests/run-infra-tests.mjs`, cases M0 to M2 in `benchmarks/tidal/sandbox`).
+Which level it feels follows the tailwater setting, as for every shore outfall: the tide record by default, the water
+standing at the outfall with `localTail`. A mapped outfall on a pond or lake therefore needs `localTail`, or it is given
+the bay's level (Linden Pl: pond 0.22 m at most, bay up to 1.64 m).
 New York City (NYC DEP) comes from NYC Open Data (Socrata): catch basins (2w2g-fk3i) and outfalls (8rjn-kpsh). Its
 combined-sewer test is the share of the area outside DEP's separate-storm-sewer (MS4) drainage areas, bundled as
 `src/nyc-ms4.js` (438 polygons, simplified to 30 m), since that layer is a download only: under half separate counts as
@@ -1535,12 +1604,43 @@ own terrain (.hdf) and mesh from these; no RAS project, plan, geometry or unstea
 - `README_HEC-RAS.txt`: the RAS Mapper steps, and `hecras_package.json`, which has the same as data.
 - Not exported: the storm sewer (the 3D package has it as SWMM), culverts, ponds and GI, and starting water levels.
 
+**OpenStreetMap from a local extract (10 Dec 2026).** With `FLOODSIM_OSM_DIR` set to a folder of `.osm.pbf` extracts
+(Geofabrik state files, ODbL), the server answers the app's one Overpass query from disk (`tools/osm_local.py`, needs
+`pip install osmium`; `FLOODSIM_PYTHON` names the interpreter) before any public server is tried, and caches the answer
+under the request's own key, so the app sees an ordinary Overpass answer. A box no extract covers falls through to the
+public servers as before; with the variable unset nothing changes. Ways come back whole when a node is in the box or a
+segment crosses it, building multipolygons with their members' geometry. `--compare <overpass answer.json>` prints
+how an extract's answer differs from a saved Overpass one. The data is as old as the extract: its replication
+timestamp rides in the answer (`osm3s.timestamp_osm_base`). Why: overpass-api.de banned the build machine's address
+and the mirrors fail for hours; it also keeps the boxes being built off other people's servers. Test:
+`tests/run-osmlocal-tests.mjs`.
+
 **Caching.** `server/server.mjs` proxies an allowlist of open-data hosts and caches responses in `.cache/`, so rebuilding
 an area is instant and works offline. Overpass is the least reliable source (public servers return 429/504 under load). A
 mirror whose database is down can answer 200 with an XML error page, or JSON whose `remark` is a runtime error: since
 4 Dec 2026 `fetchOSM` treats either as a failure and tries the next mirror, failing with every reason when none answers,
 and the server never caches such a page, nor an answer with no waterway in it (a loaded server can cut an answer short) (before, a project could open with no streets, buildings or rivers, and the
 cached error page came back on every reopen). `node tests/run-phase1-tests.mjs` checks the fall-through.
+
+**Pacing.** Every request the proxy sends upstream waits its host's turn (`server/pace.mjs`, `tests/run-pace-tests.mjs`).
+Most hosts take six at a time. The two Iowa State hosts (the MRMS radar archive and the IEM station records) take one at a
+time, 3 s apart, after a burst of 12 radar files in 6 s for a day never downloaded before drew a 429 on 11 Dec 2026 and
+failed a run before it modelled anything. That is our choice of pace, not a limit the archive publishes (its API page,
+opened 11 Dec 2026, states none), and it is not a safe pace for a long download: the same morning the archive took 18
+files in a row at 3 s, then refused one after about 15 minutes and 250 files at that pace, with a plain nginx 429 and no
+Retry-After. So a long first download will meet the cool-down below and has to be resumed. `FLOODSIM_PACE_MS` changes
+the gap. A 429 (or a 503 with a Retry-After) is not retried: it
+opens a cool-down for that host (the publisher's Retry-After, else 60 s, doubling with each refusal in a row up to 10
+minutes), during which the proxy answers 429 itself with `x-floodsim-cooldown: 1` and sends nothing. The server log keeps
+the status, the Retry-After and the first 200 bytes of each refusal. A new replay day therefore loads slowly the first
+time (about 3 s a file, and a refusal part-way fails the load; opening the storm again resumes from the cache) and from
+the cache after that: fetch a new day's rain before queueing GPU runs on it.
+
+**Offline hosts.** `FLOODSIM_OFFLINE=all` (or a comma-separated list of host names) makes the proxy serve those hosts
+from its cache only: a request that is not cached is answered here with 504 (`x-floodsim-offline: 1`), logged, and
+never sent. Use it for runs whose data was fetched beforehand, so a run cannot surprise a publisher with a request. A
+replay judged fully cached can still ask for files the rain itself does not need (an hourly soil-wetness file, gauge
+lists for the end-of-run check); with a host offline those notes are simply missing from the summary.
 
 ### Phase 1 known limits
 
@@ -1708,6 +1808,7 @@ node tests/run-mrms-tests.mjs     # radar rainfall: PNG decoding (8 and 16 bit, 
 node tests/run-nowcast-tests.mjs  # live radar: storm motion (whole and part pixels), advection, a live build with a cell arriving in the nowcast, PrecipRate fill
 node tests/run-validate-tests.mjs  # validation scorecard: peaks and timing, STN event matching, statuses and verdict, gauge levels in NAVD88, flood-map lines
 node tests/run-floodmap-tests.mjs  # flood maps: polygons onto cells, the 0.25-acre floor, hit rate / false alarms / CSI, depth bands and error, masks, DEP classes
+node tests/run-residuals-tests.mjs  # residual table for the physics compressor: rows, sidecar, inputs flagged when built from the measurement
 node tests/run-uncertainty-tests.mjs # uncertainty bands: marks inside / outside the variants' spread, the variant that moves them most, map-score ranges
 npm run validate                   # validation suite: each case's latest run scored into benchmarks/validation (tools/validate.mjs; --run [--ensemble] runs them again)
 node tests/run-streamstats-tests.mjs # ungauged inflow: StreamStats replies, snapping retry, 90 % intervals, NRCS lag and unit hydrograph, report section (--live: Wissahickon)
@@ -1806,6 +1907,7 @@ src/emulator.js       per-project emulator: Latin hypercube, Gaussian processes,
 src/cascade.js        emulator cascade: when the emulator may answer and when the solver must run; calibration
 tools/batch.mjs       runs a project's batch study headless (tools/headless.mjs: Chrome/Edge over DevTools)
 tools/validate.mjs    the validation suite: scores each case in benchmarks/validation, keeps the history, writes its summary
+                      and the residual table of the scored marks (benchmarks/validation/residuals/, src/residuals.js)
 tools/outlet-reach.mjs a river outlet's edge level two ways (prismatic, lidar cross-sections) for a gauge and a box
 tools/build-swmm.mjs  compiles vendor/swmm (EPA SWMM 5.2.4 source) with Emscripten
 server/server.mjs     dev server + cached open-data proxy

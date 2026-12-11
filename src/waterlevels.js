@@ -110,6 +110,22 @@ export async function levelSeries(g, fetcher, t0, t1) {
 }
 
 /**
+ * A USGS tidal gauge's water level over [startMs, endMs] as the water-level record a replay puts on its open-water
+ * edges, in the shape history.js fetchWaterLevel returns. Only a NAVD88 elevation series is taken (no gage heights).
+ * For water bodies whose tide differs from the nearest NOAA station (Jamaica Bay stands ~0.14 m above The Battery at
+ * high water: benchmarks/tidal/pathcheck/baygauge.json). → { t, v, station, datum, source }
+ */
+export async function siteWaterLevel(site, startMs, endMs, fetcher) {
+  if (!/^\d{8,15}$/.test(String(site))) throw new Error(`"${site}" is not a USGS site number`);
+  const lv = await levelSeries({ site: String(site) }, fetcher, startMs, endMs);
+  if (!lv.series?.length) throw new Error(`USGS ${site}: ${lv.why}`);
+  if (!/elevation, NAVD88/.test(lv.how)) throw new Error(`USGS ${site} reports no NAVD88 water-surface elevation (${lv.how})`);
+  const pts = lv.series.filter(([t]) => t >= startMs && t <= endMs).sort((p, q) => p[0] - q[0]);
+  if (pts.length < 2) throw new Error(`USGS ${site}: no water-level data for this window`);
+  return { t: pts.map(p => p[0]), v: pts.map(p => p[1]), station: `USGS ${site}`, datum: 'NAVD88', source: 'USGS NWIS instantaneous values' };
+}
+
+/**
  * The lidar water surface near a gauge: a 1 m 3DEP patch r metres around it, the 5th-percentile height (the river is
  * the lowest ground near its gauge; gauges sit on banks and bridges).
  */
@@ -226,6 +242,24 @@ export function waterBase(water, zs, nx, ny, r, tol) {
   };
   for (let k = 0; k < N; k++) a[k] = water[k] && zs[k] - a[k] > tol && flat(k) < 0.3 ? a[k] : zs[k];
   return a;
+}
+
+/**
+ * Low ground the sea reaches overland (`coastSpill`, off when not a number; off returns `water` itself). The tide edge
+ * is seeded only at mapped water (NLCD water and wetland, OSM waterways), which is right where a model box touches a
+ * river or a bay. On a coastal plain the water arrives over the land, and a box with no mapped water on its edge held no
+ * tide at any level (St. John the Baptist Parish, Louisiana: 27 % of the box below the 2100 high-tide line, no edge
+ * cell held under 1.9 m). `spill` is the lowest still-water level at which the tidal water body reaches the box over
+ * the surrounding ground, found outside FloodSim from a regional DEM (m on the run's datum). When the water level
+ * `top` stands at or above it, every edge cell seeds, and tidalEdgeCells keeps those whose ground is below the level.
+ * → Uint8Array (a copy with the ring set) or `water` unchanged
+ */
+export function overlandSeeds(c, water, top, spill) {
+  if (!Number.isFinite(spill) || !(top >= spill)) return water;
+  const { nx, ny } = c, out = Uint8Array.from(water);
+  for (let i = 0; i < nx; i++) out[i] = out[(ny - 1) * nx + i] = 1;
+  for (let j = 0; j < ny; j++) out[j * nx] = out[j * nx + nx - 1] = 1;
+  return out;
 }
 
 /**

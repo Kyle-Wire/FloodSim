@@ -30,6 +30,9 @@ import { inletFlow, inletOptions, grateCapture, returnsHere, posKey } from './dr
 
 const FOLLOW_GAIN = 0.5;   // share of the head gap closed each interval
 
+/** 'local' tailwater: a return cell under this depth (m) is dry ground the outfall falls freely onto. */
+const LOCAL_WET = 0.01;
+
 export class Coupler {
   /**
    * @param solver GPUSolver created with `inlets` = net.inlets.map(i => i.cell) (same order)
@@ -38,8 +41,22 @@ export class Coupler {
    * @param swmm   SWMM engine already opened with the network's .inp
    * @param zs     solver bed elevations (absolute, m) to read the surface level at each inlet cell
    */
-  constructor(solver, net, swmm, zs, { interval = 2, roofArea = null, twoWay = false, returns = [], follow = true, nodeArea = 1.2 } = {}) {
+  constructor(solver, net, swmm, zs, { interval = 2, roofArea = null, twoWay = false, returns = [], follow = true, nodeArea = 1.2, tailwater = 'stage', stageRamp = 0, gateHold = false } = {}) {
+    // stageRamp (s): the level given to an outfall (the edge stage, or with 'local' its return cell's water) rises from
+    // the outfall's invert to that level over this long, so empty pipes fill instead of taking the whole head at t = 0
+    // (benchmarks/compound K12: 0.42 m overshoot at the manhole without it). 0 = off, as before. Same option and law as
+    // the tidal thread's (branch fu9288), extended to 'local'.
+    this.stageRamp = stageRamp; this.gateHold = gateHold;
     Object.assign(this, { solver, net, swmm, interval });
+    // tailwater (benchmarks/compound, cases K8–K10): what an outfall that discharges inside the model discharges against.
+    //   'stage' (default, as before)  the one external level (`this.stage`: the tide or the river outlet), and only at
+    //                                 outfalls into a mapped stream; with no external level every outfall is free
+    //   'local'                       the water standing on the outfall's own cell (its bed + depth, read with the
+    //                                 exchange), so a river in flood, a surge that has come inland or a full pond holds
+    //                                 the pipe back exactly as far as it stands above it; and water that runs back up the
+    //                                 pipe from there is taken off that cell (booked in totals.outfallDrawn), not made
+    if (tailwater !== 'stage' && tailwater !== 'local') throw new Error(`Coupler: tailwater must be 'stage' or 'local', not ${tailwater}`);
+    this.tailwater = tailwater;
     // follow: with twoWay, a manhole's exchange follows the street level (see the top of this file); false = the
     // orifice law on the head difference of the moment, as before. nodeArea: SWMM's MIN_SURFAREA (m²)
     this.follow = twoWay && follow;
@@ -75,12 +92,19 @@ export class Coupler {
     // exchange points after the inlets: each outfall-return cell and the outfall nodes (by position) that discharge there
     this.returns = returns.map(r => ({ cell: r.cell, nodes: net.nodes.map((n, i) => (returnsHere(n) && r.at.includes(posKey(n)) ? i : -1)).filter(i => i >= 0) }));
     this.retQ = new Float64Array(this.returns.length); // m³/s each return puts back over the coming interval
+    this.retZ = returns.map(r => zs[r.cell]);          // bed (m) of each return cell: its water level is retZ + depth
+    // 'local': an outfall whose return cell's ground stands above its pipe crown is buried under that cell and cannot feel
+    // the water on top of it. Given that level, SWMM fills the pipe below it with water nobody supplied, and where the
+    // discharge ponds it goes round and grows (benchmarks/compound K13, FINDINGS F34; a real run handled 11,230 m³
+    // against 374 m³). Such outfalls, when they are not on mapped water, keep the 'stage' rule
+    this.buried = new Set(); this.returns.forEach((r, k) => { for (const i of r.nodes) { const D = Math.max(0, ...net.pipes.filter(q => q.to === i).map(q => q.D ?? 0)); if (!net.nodes[i].toStream && this.retZ[k] > net.nodes[i].invert + D) this.buried.add(i); } }); // not outfalls on mapped water: there the lidar "ground" is the water surface and a pipe below it is simply submerged
+    this.retPipes = this.returns.map(r => net.pipes.map((p, k) => (r.nodes.includes(p.to) ? k + 1 : r.nodes.includes(p.from) ? -(k + 1) : 0)).filter(Boolean)); // ±(pipe + 1): the pipes at its outfalls, + flowing in
     this.q = new Float32Array(this.inletNodes.length + this.returns.length);
     this.ret = new Float64Array(this.inletNodes.length); // overflow (m³/s) netted out of each inlet's rate this interval
     this.tNext = interval;
     this.stage = null; // observed water level (m) applied to outfalls that discharge to a stream
-    this.streamOutfalls = net.nodes.map((n, i) => (n.toStream ? i : -1)).filter(i => i >= 0);
-    this.totals = { toNetwork: 0, toSurface: 0, overflowReturned: 0, overflowLost: 0, roofToSewer: 0, backflow: 0, latOut: 0, extra: 0, outfallReturned: 0 };
+    this.streamOutfalls = net.nodes.map((n, i) => (n.toStream || n.tideGate ? i : -1)).filter(i => i >= 0); // tideGate: off-site outlets of a shoreline network (drainage.js shoreWater)
+    this.totals = { toNetwork: 0, toSurface: 0, overflowReturned: 0, overflowLost: 0, roofToSewer: 0, backflow: 0, latOut: 0, extra: 0, outfallReturned: 0, ...(tailwater === 'local' ? { outfallDrawn: 0 } : {}) };
     // lateral inflow (m³/s) other link models add at nodes for the coming interval (pond outlets, underdrains); they
     // step before the coupler in the hub, and it is cleared once given to SWMM
     this.extra = new Float64Array(net.nodes.length);
@@ -110,6 +134,7 @@ export class Coupler {
     // back so SWMM is not charged twice (it already booked it as flooding).
     const lat = new Float64Array(net.nodes.length);
     for (let r = 0; r < this.returns.length; r++) this.totals.outfallReturned += Math.max(0, -vol[M + r]); // what the ground received
+    if (this.tailwater === 'local') for (let r = 0; r < this.returns.length; r++) this.totals.outfallDrawn += Math.max(0, vol[M + r]); // what ran back up the pipes from the ground
     // a window rerun: inlets outside the window replay what the existing run exchanged (prescribe: Map inlet → (t0, t1) ⇒ m³)
     if (this.prescribe) for (const [m, f] of this.prescribe) vol[m] = f(tNext - interval, tNext);
     for (let m = 0; m < M; m++) {
@@ -127,15 +152,31 @@ export class Coupler {
     this.extra.fill(0);
     for (let i = 0; i < lat.length; i++) if (lat[i] < 0 && (this.perNode[i] || this.roofArea?.[i])) this.totals.latOut += -lat[i] * interval;
     for (let i = 0; i < lat.length; i++) if (this.perNode[i] || this.roofArea?.[i] || this.extraNodes?.has(i)) swmm.setLatFlow(this.swIdx[i], lat[i]);
-    if (this.stage != null) for (const i of this.streamOutfalls) swmm.setOutfallStage(this.swIdx[i], Math.max(this.stage, net.nodes[i].invert));
+    const w = this.stageRamp > 0 ? Math.min(1, tNext / this.stageRamp) : 1, ramp = (L, inv, gated) => (w < 1 && L > inv && !gated ? inv + w * (L - inv) : L); // a gated outfall takes no backflow, so it has no start-up fill to soften, and a ramp would let it drain against a low level (compound K5)
+    // a gated outlet is given the water level only while the node upstream of it holds water: SWMM books a held stage
+    // above a shut gate as water stored in the outlet pipe that never came in (about half the pipe per outlet; tidal
+    // sandbox T9). With a dry node upstream there is nothing to hold back, so no flow changes. Always on for tide-gated
+    // off-site outlets (shoreOutfalls); gateHold: true extends it to every gated outfall (compound K7, K9)
+    const up = this.gateUp ??= new Map(net.nodes.map((n, i) => (n.outfall && (n.tideGate || (this.gateHold && n.gated)) ? i : -1)).filter(i => i >= 0).map(i => [i, net.pipes.find(q => q.to === i)?.from ?? -1]));
+    const held = (i, L, inv) => { const u = up.get(i) ?? -1; return u >= 0 && this.exchanged && this.state.head[u] - net.nodes[u].invert < 0.01 ? inv : L; };
+    if (this.stage != null) for (const i of this.streamOutfalls) { const inv = net.nodes[i].invert; swmm.setOutfallStage(this.swIdx[i], Math.max(ramp(held(i, this.stage, inv), inv, net.nodes[i].gated), inv)); }
+    // 'local': an outfall with a return cell sees that cell's water instead (a dry cell: its own invert, a free fall)
+    if (this.tailwater === 'local') this.returns.forEach((r, k) => { const L = h[M + k] > LOCAL_WET ? this.retZ[k] + h[M + k] : -Infinity; for (const i of r.nodes) { if (this.buried.has(i)) continue; const inv = net.nodes[i].invert; swmm.setOutfallStage(this.swIdx[i], Math.max(ramp(held(i, L, inv), inv, net.nodes[i].gated), inv)); } });
+    this.exchanged = true;
     // advance SWMM step by step, integrating each node's overflow (flooding) volume exactly as SWMM books it
     const flood = new Float64Array(net.nodes.length), junc = this.junctions ??= net.nodes.map((n, i) => (n.outfall ? -1 : i)).filter(i => i >= 0);
     const into = new Float64Array(net.nodes.length); // m³ into each outfall this interval
+    const drawn = this.tailwater === 'local' ? new Float64Array(this.returns.length) : null; // m³ up the pipes from each return cell
     swmm.stepTo(tNext, (dt) => {
       for (const i of junc) { const q = swmm.node('OVERFLOW', this.swIdx[i]); if (q > 0) flood[i] += q * dt; }
       for (const i of this.outNodes) { const v = swmm.node('INFLOW', this.swIdx[i]) * dt; this.outVol[i] += v; into[i] += v; }
+      // SWMM reports an outfall's INFLOW as a positive rate whichever way its pipe runs (seen in benchmarks/compound K3:
+      // pipe −0.30 m³/s, outfall INFLOW +0.30), so 'local' reads the pipes at each returning outfall, signed
+      if (drawn) for (let k = 0; k < drawn.length; k++) for (const s of this.retPipes[k]) drawn[k] -= Math.sign(s) * swmm.link('FLOW', this.lkIdx[Math.abs(s) - 1]) * dt;
     });
-    this.returns.forEach((r, k) => { let v = 0; for (const i of r.nodes) v += Math.max(0, into[i]); this.retQ[k] = v / interval; });
+    // 'stage': what SWMM calls each outfall's inflow goes back on its cell (so water running up a pipe from its outfall
+    // is also put on the cell: FINDINGS F30). 'local': the pipes' net volume, negative when the cell gives water up
+    this.returns.forEach((r, k) => { let v = 0; for (const i of r.nodes) v += Math.max(0, into[i]); this.retQ[k] = (drawn ? -drawn[k] : v) / interval; });
     // network state → next interval's exchange: flooded volume goes back on the street over the next interval
     let surcharged = 0, flooding = 0;
     const overflow = flood.map(v => v / interval);
@@ -186,7 +227,8 @@ export class Coupler {
       }
       this.q[m] = take - share - bk; this.ret[m] = share;
       if (this.prescribe?.has(m)) { this.q[m] = 0; this.ret[m] = 0; } // replayed: no surface exchange (the cell is outside the window)
-      if (back) this.totals.backflow += bk * interval;
+      if (back) { this.totals.backflow += bk * interval; (this.backVol ??= new Float64Array(M))[m] += bk * interval; } // per grate too, for the books
+      if (share > 0) (this.retVol ??= new Float64Array(M))[m] += share * interval;
       flooding += share;
     }
     for (let k = 0; k < this.returns.length; k++) this.q[M + k] = -this.retQ[k]; // negative: onto the ground
@@ -200,7 +242,9 @@ export class Coupler {
   /**
    * Report books every exchange: per node the max head (HGL) and its time, time surcharged (head within 5 cm of the rim
    * or above, as `surcharged` counts) and flooded volume; per pipe max flow, max depth / D and max velocity; per inlet the
-   * volume taken in, the peak rate and the peak depth at its grate; outfall inflows every 10 s.
+   * volume taken in, the peak rate and the peak depth at its grate, plus what the exchange asked back out of it: `backVol`
+   * (pipe head above the street: backflow, the per-grate parts of `totals.backflow`) and `retVol` (its share of its
+   * manhole's overflow); outfall inflows every 10 s.
    */
   record(vol, h, interval, t, flood) {
     const { swmm, net } = this, N = net.nodes.length, P = net.pipes.length, M = this.inletNodes.length;
@@ -235,6 +279,6 @@ export class Coupler {
     const r = this.rec; if (!r) return null;
     const fin = (v) => (Number.isFinite(v) ? v : null);
     return { nodes: r.nodes.map(s => ({ maxHead: fin(s.maxHead), tMax: fin(s.tMax), surchargedS: s.surchargedS, floodVol: s.floodVol })), pipes: r.pipes.map(s => ({ ...s, tMaxQ: fin(s.tMaxQ) })),
-      inlets: r.inlets.map(s => ({ ...s, tPeakQ: fin(s.tPeakQ) })), outfalls: r.outfalls, series: r.series, outVol: Array.from(this.outVol), ...(r.inletSeries ? { inletSeries: r.inletSeries } : {}) };
+      inlets: r.inlets.map((s, m) => ({ ...s, tPeakQ: fin(s.tPeakQ), backVol: this.backVol?.[m] ?? 0, retVol: this.retVol?.[m] ?? 0 })), outfalls: r.outfalls, series: r.series, outVol: Array.from(this.outVol), ...(r.inletSeries ? { inletSeries: r.inletSeries } : {}) };
   }
 }
