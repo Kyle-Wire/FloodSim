@@ -100,3 +100,15 @@ K13 is K2 (rain only, low water, no tide edge, channel free to drain east) with 
 - surface books and SWMM continuity as in every case.
 
 Under 'stage' there is no level to feel (no tide), so the loop checks pass trivially; the case is aimed at 'local'.
+
+## K14 (11 Dec 2026, answer written before the run)
+
+From the Hamilton Beach probe and the sea-level thread's LaPlace runs: free off-site outlets below the tide carry tide
+and rain out of the model. The tidal thread's `shoreOutfalls` switch ends such a pipe in the same water behind a flap
+gate (`tideGate`, with its shut-gate stage rule). K14 is K7 (rain on a tide that holds at +1.50 m for 2 h, then falls
+to −0.80 m by 3 h; 5 h run) with the outfall made that kind of outlet: off-site (no outfall cell inside the area),
+gated, `tideGate`. Expected, under both outfall rules, as K7:
+
+- at 2 h the sag is locked at the bowl level for the rain (the gate holds, nothing leaves);
+- at 5 h the sag is dry (the rain left once the tide fell);
+- SWMM continuity within 1 %, surface books closed.
