@@ -1573,6 +1573,16 @@ mirror whose database is down can answer 200 with an XML error page, or JSON who
 and the server never caches such a page, nor an answer with no waterway in it (a loaded server can cut an answer short) (before, a project could open with no streets, buildings or rivers, and the
 cached error page came back on every reopen). `node tests/run-phase1-tests.mjs` checks the fall-through.
 
+**Pacing.** Every request the proxy sends upstream waits its host's turn (`server/pace.mjs`, `tests/run-pace-tests.mjs`).
+Most hosts take six at a time. The two Iowa State hosts (the MRMS radar archive and the IEM station records) take one at a
+time, 3 s apart: the pace that archive was seen to accept on 11 Dec 2026, after a burst of 12 radar files in 6 s for a
+day never downloaded before drew a 429 and failed a run before it modelled anything. That is our choice of pace, not a
+limit the archive publishes; `FLOODSIM_PACE_MS` changes the gap. A 429 (or a 503 with a Retry-After) is not retried: it
+opens a cool-down for that host (the publisher's Retry-After, else 60 s, doubling with each refusal in a row up to 10
+minutes), during which the proxy answers 429 itself with `x-floodsim-cooldown: 1` and sends nothing. The server log keeps
+the status, the Retry-After and the first 200 bytes of each refusal. A new replay day therefore loads slowly the first
+time (about 3 s a file) and from the cache after that: fetch a new day's rain before queueing GPU runs on it.
+
 ### Phase 1 known limits
 
 - Without linked pipes, pipes are synthetic even where inlets are real; combined-sewer regulators are generic (an outlet to
