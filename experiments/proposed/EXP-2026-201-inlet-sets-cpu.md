@@ -22,3 +22,12 @@ Champion commit: main c605000                    Candidate branch/commit: none (
    it cannot say whether the real dips behave so.
 
 ## Result (append only, never edit the lines above)
+
+### Note before any result (11 Dec 2026, ~21:55Z, from the pre-run check; pass lines unchanged)
+- Approved by coordinator (exp.py, ref "coordinator relay 2026-12-11T21:37:19Z", CHI-runner ffd0b10). Worktree on main bd3ef87; rebuilt synthetic inlets match each GPU run's inlets.json; offline, no IEM requests.
+- Dip depth to spill on the 2 m ground (pool reaching 60 m from the sensor): Linden 11.8 in, Bell 3.4 in, Wallabout 0.5 in.
+  At Wallabout the 18.1 in reading needs ~17.6 in standing above the spill level, so P2 is expected to read
+  "drains off stays far below the sensor". If so, the reading is that the 2 m ground plus open-rim inflow cannot hold that water
+  (terrain, kerbs, inflow, or the sensor datum), not only that inlets are innocent.
+- Inlets within 60 m, assumed / corner / real: Linden 3/5/8, Wallabout 3/5/9, Bell 7/10/9. Script diag/exp201/exp201-replay.mjs
+  (copy of a11-replay.mjs; output, checkpoint and drains-off changes only; 10-min probes of all 11 arms close books to 0.0000 %).
