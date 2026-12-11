@@ -66,3 +66,13 @@ export function makePacer({ now = Date.now, sleep = (ms) => new Promise(ok => se
     ok(host) { state(host).strikes = 0; },
   };
 }
+
+// Offline hosts (FLOODSIM_OFFLINE): "all", or host names separated by commas. For a listed host the proxy serves only
+// what is already in its cache and sends nothing: a miss is answered here with 504. For runs whose data was fetched
+// beforehand, so that a run can never surprise a publisher with a request (11 Dec 2026: runs judged "fully cached"
+// still asked Iowa State for an hourly file and gauge lists the rain itself did not need).
+export function offlineHosts(v) {
+  const list = String(v ?? '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+  return { all: list.includes('all'), hosts: new Set(list.filter(x => x !== 'all')) };
+}
+export const isOffline = (off, host) => !!off && (off.all || off.hosts.has(String(host).toLowerCase()));

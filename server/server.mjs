@@ -8,6 +8,7 @@
 // their contents), part of every run's record.
 // GET /api/bluetopo?bbox=w,s,e,n → { scheme, tiles }: NOAA BlueTopo bathymetry tiles under a box (from its tile index).
 import { createServer } from 'node:http';
+import { offlineHosts, isOffline } from './pace.mjs';
 import { makePacer, isRefusal } from './pace.mjs';
 import { codeState } from '../tools/codestate.mjs';
 import { readFile, writeFile, appendFile, rename, mkdir, stat, readdir } from 'node:fs/promises';
@@ -52,6 +53,8 @@ const ALLOW = new Set([
   'noaa-hrrr-bdp-pds.s3.amazonaws.com', // NOAA HRRR forecast rain (GRIB2 by byte range) past the radar nowcast
 ]);
 const pacer = makePacer();
+const OFFLINE = offlineHosts(process.env.FLOODSIM_OFFLINE);
+if (OFFLINE.all || OFFLINE.hosts.size) console.log('[offline] cache only, nothing sent, for: ' + (OFFLINE.all ? 'all hosts' : [...OFFLINE.hosts].join(', ')));
 const UA = 'FloodSim/0.1 (urban flood research prototype)';
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
@@ -115,6 +118,12 @@ async function proxy(req, res) {
       res.writeHead(200, { 'content-type': 'application/json', 'x-cache': 'miss', 'x-source': 'osm-local' });
       return res.end(local);
     }
+  }
+  // FLOODSIM_OFFLINE: for a listed host only the cache answers; a miss is refused here and nothing is sent
+  if (isOffline(OFFLINE, host)) {
+    console.warn(`[offline] not in the cache, not sent: ${method} ${u.href.slice(0, 200)}`);
+    res.writeHead(504, { 'content-type': 'text/plain; charset=utf-8', 'x-floodsim-offline': '1' });
+    return res.end(`${host} is offline here (FLOODSIM_OFFLINE) and this request is not in the cache; nothing was sent.`);
   }
   // Every upstream request waits its host's turn (server/pace.mjs). A 429 is never retried here: it opens a cool-down
   // for that host, during which the proxy answers 429 itself and sends nothing. 5xx and network errors are still

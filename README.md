@@ -1619,6 +1619,12 @@ the status, the Retry-After and the first 200 bytes of each refusal. A new repla
 time (about 3 s a file, and a refusal part-way fails the load; opening the storm again resumes from the cache) and from
 the cache after that: fetch a new day's rain before queueing GPU runs on it.
 
+**Offline hosts.** `FLOODSIM_OFFLINE=all` (or a comma-separated list of host names) makes the proxy serve those hosts
+from its cache only: a request that is not cached is answered here with 504 (`x-floodsim-offline: 1`), logged, and
+never sent. Use it for runs whose data was fetched beforehand, so a run cannot surprise a publisher with a request. A
+replay judged fully cached can still ask for files the rain itself does not need (an hourly soil-wetness file, gauge
+lists for the end-of-run check); with a host offline those notes are simply missing from the summary.
+
 ### Phase 1 known limits
 
 - Without linked pipes, pipes are synthetic even where inlets are real; combined-sewer regulators are generic (an outlet to

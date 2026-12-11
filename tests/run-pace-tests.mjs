@@ -1,5 +1,6 @@
 // Per-host pacing of the cache proxy (server/pace.mjs). Usage: node tests/run-pace-tests.mjs
 // A fake clock and sleep: nothing here waits or touches the network.
+import { offlineHosts, isOffline } from '../server/pace.mjs';
 import { makePacer, retryAfterMs, isRefusal, HOST_PACE, COOL_BASE_MS, COOL_MAX_MS } from '../server/pace.mjs';
 
 let fails = 0;
@@ -12,6 +13,12 @@ check('retry-after: seconds, an HTTP date, and junk', retryAfterMs('120') === 12
 check('refusal: 429 always, 503 only with a retry-after, 500 and 404 never', isRefusal(429, null) && isRefusal(503, '30') && !isRefusal(503, null) && !isRefusal(500, null) && !isRefusal(404, '30'));
 check('the Iowa State hosts go one at a time with a gap', HOST_PACE[H].parallel === 1 && HOST_PACE[H].gapMs >= 1000 && HOST_PACE['mesonet.agron.iastate.edu'] === HOST_PACE[H]);
 
+{ // FLOODSIM_OFFLINE
+  const none = offlineHosts(undefined), two = offlineHosts(' Mtarchive.geol.iastate.edu, mesonet.agron.iastate.edu '), all = offlineHosts('all');
+  check('offline: unset means no host is offline', !isOffline(none, H) && !isOffline(none, 'example.org'));
+  check('offline: listed hosts only, case and spaces ignored', isOffline(two, H) && isOffline(two, 'MESONET.agron.iastate.edu') && !isOffline(two, 'data.cityofnewyork.us'));
+  check('offline: "all" covers every host', isOffline(all, H) && isOffline(all, 'example.org'));
+}
 { // the 11 Dec burst: 12 files asked for at once start at least a gap apart, never two in flight
   const c = clock(), p = makePacer({ now: c.now, sleep: c.sleep, rules: { [H]: { parallel: 1, gapMs: 3000 } } });
   const starts = []; let inFlight = 0, most = 0;
