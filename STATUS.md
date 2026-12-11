@@ -155,12 +155,13 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
 - Owed: sandbox case for thin-sheet tide advance over a flat street (102nd St).
 
 ## Sea-level rise
-Owner: the sea-level thread (last: "Build and test sea-level rise flooding"). Record: `benchmarks/slr/FASTLOOP.md` (A1-A7).
+Owner: thread "Improve sea-level rise flooding under the new standard" (from 11 Dec; before: "Build and test sea-level rise flooding"). Record: `benchmarks/slr/FASTLOOP.md` (A1-A7), experiments 600s.
 
-- Tide-gauge method passes held-out (slr-test1: 12 gauges). Philadelphia samples are not reached by the tide (report record F8).
+- Tide-gauge method passes held-out (slr-test1: 12 gauges, TEST spent; no SEALED set drawn). Philadelphia samples are not reached by the tide (report record F8).
 - LaPlace box A7 FAIL: free outlets drained the box (FLD-E1), books 1.3e-4 / 2.0e-4, start-up wave 6 mm over.
-- Next: rerun L1/L2 only after off-site outlets hold the edge level; rule "settled site depth within 0.05 m of still water".
-
+- Stage 1-4 (11 Dec): H1 free off-site outlets are the sink (strong); H2 slow overland advance (weak); H3 spill level / culverts into the ring (input, untested); H4 start-up wave (minor). Since A7, main's `shoreOutfalls` gates off-site outlets at the tide, but it was never scored for tide arriving overland.
+- Books: tide-edge books close on the CPU reference (40 sandbox runs, ≤ 3e-12) and miss only on GPU (35 runs, 2e-6 to 2e-4): handed to Core.
+- Active: EXP-2026-600 (T2 CPU, proposed): does the tide gate hold an overland tide at still water? Decides gate vs drains-off twin for the L1/L2 rerun (rule: settled site depth within 0.05 m of still water).
 ## Core (shared solver, ingest, GPU)
 Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` (F1-F34), `benchmarks/physics/`.
 
@@ -169,3 +170,4 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
 
 ## Notes from other threads
 (dated one-liners; the section owner folds them in)
+- 11 Dec 2026 (sea-level rise thread, for Core): surface books with a tide edge close on the CPU reference (compound sandbox, 40 runs, 8e-16 to 3e-12) but miss on every GPU tide-edge run (35 runs, 2e-6 to 2e-4). Suggests the GPU path (fp32 sums or edge accounting there), not the stage-edge method. A small GPU-vs-CPU tide box in `test:gpu` would separate the two. Chart: project files flood-sea-level/stage2-diagnosis.png.
