@@ -560,3 +560,13 @@ Kyle's semi-restart (11 Dec 3:34 PM ET): light tests first, GPU only after a CPU
 Sandbox: the CPU dip-catchment replay used for R1 (October storm, open rim). Three sites: Linden (too deep), Wallabout and Bell (too dry). Three inlet sets on the same synthetic pipes: assumed (today's), corner (A10.1's rule), real (NYC DEP basins). Outputs: sensor-cell peak, deepest street cell within 15 m (M15), grate intake totals, the nearest grate's fullness.
 Expected first (sensor peak, in; sensor reading in brackets): Linden assumed 12.2 (0), real about 6 (S1 on GPU gave 5.2, and the replay ran about 0.6 in high), corner 7-10. Wallabout assumed about 4 (18.1), real 2-4, corner 2-5: no inlet set makes it wet enough, because its fault is capacity (A8), not position. Bell assumed about 7 (11.1), real 6-7, corner 5-8.
 Pass line (one line): corner earns the small GPU set (Linden, Wallabout, Bell) if at Linden it removes >= 50 % of the assumed-to-real fall AND at neither too-dry site does it move the model more than 1 in further from the sensor than assumed. If real moves Linden >= 3 in on the CPU but corner doesn't, the GPU set runs real only, and the corner rule goes back to the drawing board for dips.
+
+### PAUSE (11 Dec 2026, 3:45 PM ET, Kyle: pause everything except fire; research pipeline rules to be rewritten)
+
+State at pause:
+- **A9:** held after job 1 (Linden drains-off, August: A4 22.5 in against 12.2 with drains, sensor 2.7; compressor forecast 13.5 missed by 9 in). 16 builds kept, nothing queued, resume line commented out.
+- **A10.1:** corner rule passes on 30 boxes. It is not built into FloodSim.
+- **A11:** CPU sandbox written but not run.
+- **Tier 3 step 0** (Mapillary coverage): stopped partway, and the partial result is marked as such.
+- **FloodSim PR 67** (NYC real basins on by default, plus `?utilities=none`) is open and its check is green.
+- No ponding job is running on THE-COW.
