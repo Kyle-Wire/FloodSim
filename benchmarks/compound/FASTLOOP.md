@@ -224,6 +224,6 @@ settings as C and T plus `shoreOutfalls`: **CS** (rain and tide) and **TS** (tid
 cached data (the switch changes the drainage tree, so the one-build rule cannot hold; expect about 0.02 m of noise).
 
 Pass rule, one line: CS's median miss at the sensor is at least 1 in below C's 4.62 in with wet/dry no worse than 67 %,
-AND TS loses under 5 % of T's 303,567 m³ through the drains. Also read: is CS deeper than both RS-free singles (do rain
+AND TS loses under 5 % of T's 303,567 m³ through the drains. Also read: is CS deeper than both single runs R and T (do rain
 and tide add), SWMM continuity, and the free off-site outlets left below the tide (`coupling.offsite`).
 `probe.sh` takes the variants in `VARIANTS`; `probe_score.py --tags R,T,C,CS,TS`.
