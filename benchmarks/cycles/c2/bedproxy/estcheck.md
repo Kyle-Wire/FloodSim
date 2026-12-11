@@ -22,7 +22,7 @@ same sources and filters as `geo.py` and ../bedsurvey; DEV gauges only.
 - **The rows are.** The measured bed is the median of stage - max depth over HYDRoSWOT rows. At 11 of 15 gauges fewer
   than 3 of those are low flow, so it falls back to all flows: the median measurement behind it is at 9 x q25.
   The estimate uses the low-flow rows, which are almost all USGS channel measurements (mean depth = area / width;
-  only 23 of 492 low-flow rows across the 15 are HYDRoSWOT, and 1 of 241 across the 8). So the two methods use
+  only 47 of 475 low-flow rows across the 15 are HYDRoSWOT, and 1 of 211 across the 8). So the two methods use
   different measurements, mostly at different flows and probably at different sections: low-flow wading
   sections are often riffles, shallower than the cableway or bridge section used at higher flow.
 - **Stage.** Both use gage height at the measurement: HYDRoSWOT `stage_va` and the measurement's `gh`, on the same
