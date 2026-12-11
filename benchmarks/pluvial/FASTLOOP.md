@@ -285,3 +285,26 @@ Each run is void if its rain differs from 53.34 mm or its summary lacks the real
 O87's flow. The repo route for S2 is now built (shore outfalls test the mapped point, 0f1da10; sandbox M0 to M2 pass);
 on the real site it would also put the bay level on the off-site outlets, so S2 uses the drawn-pipe route to change
 one thing only.
+
+### A6.5 result (11 Dec 2026, ~7:25 AM ET): the two split runs, both valid
+
+Same rain in all four runs (53.34 mm, gauge-adjusted radar, no fallback), downspout 100, about 2,198 m3 from roofs to
+the sewer. S1 on the pinned code, S2 on main (c7a9722).
+
+| Linden, in at the sensor (sensor 0) | RS | S1: real basins, RS pipes | CB | S2: CB, O87 on the pond |
+|---|---|---|---|---|
+| Model peak | 11.5 | 5.2 | 5.0 | 5.0 |
+| Forecast written first | | 6.5 (4 to 10) | | 5.3 (4.5 to 7); mine 5.0 to 6.0 |
+| Grates within 60 m | 3 | 8 | 8 | 8 |
+| Their combined peak intake, L/s | 319 | 454 | 446 | 446 |
+| Nearest grate took, m3 | 1,582, full | 38 | 38 | 38 |
+
+Read by the rules: S1 is under 7 in, so the basins' positions carry the fall (6.3 of 6.5 in). S2 rose less than 1 in,
+so the 5.0 stands; O87 carried 2,816 m3 with its water at 0.30 m against the pond's 0.27 m, and pipe water near the
+dip stayed about 0.9 m below the lowest grate. All three forecasts held. This overturns the A6.4 reading that a fall
+over 6 in means outfalls: that rule was wrong. No keep or drop: one sensor, one storm, and 5 in is still a false alarm.
+The lowest real grate (37 m from the sensor) took the most, 609 m3 at 132 L/s.
+
+Finding to follow up, not used in any number above: in S2 the box-edge outfall 317 m away (O59 in CB) handled
+11,230 m3 against 374 m3 in CB and drew 1,750 m3 back up its pipe. With `localTail` an outfall drawn onto dry ground
+(2.56 m here) appears to feel its own discharge ponding on its cell. S2's whole-box outfall totals are not to be used.
