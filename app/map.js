@@ -2230,7 +2230,7 @@ async function fillRainQA(r, v) {
 }
 // ---- end of rain QA
 const hwmOf = (sc) => sc && { n: sc.n, bias: sc.bias, mae: sc.mae, rmse: sc.rmse, within15: sc.within15, calls: sc.calls, hits: sc.hits, misses: sc.misses, falseAlarms: sc.falseAlarms, skipped: sc.skipped ?? 0,
-  points: sc.points.map(p => ({ name: p.name, lon: p.lon, lat: p.lat, kind: p.kind, observed: p.wse ?? p.depth ?? null, model: p.model ?? null, error: p.error ?? null, call: p.skip ?? p.call ?? null })) };
+  points: sc.points.map(p => ({ name: p.name, lon: p.lon, lat: p.lat, kind: p.kind, observed: p.wse ?? p.depth ?? null, model: p.model ?? null, error: p.error ?? null, call: p.skip ?? p.call ?? null, ground: p.ground ?? null, modelDepth: p.modelDepth ?? null })) };
 /**
  * River entries' cells, and the solver mask: a river entering across the domain edge has the edge closed across it and
  * its flow put in over the channel just inside (entryEdge), else the edge's free outfall sends much of it straight back

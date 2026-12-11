@@ -1739,6 +1739,7 @@ node tests/run-mrms-tests.mjs     # radar rainfall: PNG decoding (8 and 16 bit, 
 node tests/run-nowcast-tests.mjs  # live radar: storm motion (whole and part pixels), advection, a live build with a cell arriving in the nowcast, PrecipRate fill
 node tests/run-validate-tests.mjs  # validation scorecard: peaks and timing, STN event matching, statuses and verdict, gauge levels in NAVD88, flood-map lines
 node tests/run-floodmap-tests.mjs  # flood maps: polygons onto cells, the 0.25-acre floor, hit rate / false alarms / CSI, depth bands and error, masks, DEP classes
+node tests/run-residuals-tests.mjs  # residual table for the physics compressor: rows, sidecar, inputs flagged when built from the measurement
 node tests/run-uncertainty-tests.mjs # uncertainty bands: marks inside / outside the variants' spread, the variant that moves them most, map-score ranges
 npm run validate                   # validation suite: each case's latest run scored into benchmarks/validation (tools/validate.mjs; --run [--ensemble] runs them again)
 node tests/run-streamstats-tests.mjs # ungauged inflow: StreamStats replies, snapping retry, 90 % intervals, NRCS lag and unit hydrograph, report section (--live: Wissahickon)
@@ -1837,6 +1838,7 @@ src/emulator.js       per-project emulator: Latin hypercube, Gaussian processes,
 src/cascade.js        emulator cascade: when the emulator may answer and when the solver must run; calibration
 tools/batch.mjs       runs a project's batch study headless (tools/headless.mjs: Chrome/Edge over DevTools)
 tools/validate.mjs    the validation suite: scores each case in benchmarks/validation, keeps the history, writes its summary
+                      and the residual table of the scored marks (benchmarks/validation/residuals/, src/residuals.js)
 tools/outlet-reach.mjs a river outlet's edge level two ways (prismatic, lidar cross-sections) for a gauge and a box
 tools/build-swmm.mjs  compiles vendor/swmm (EPA SWMM 5.2.4 source) with Emscripten
 server/server.mjs     dev server + cached open-data proxy
