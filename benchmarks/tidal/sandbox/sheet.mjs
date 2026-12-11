@@ -5,7 +5,8 @@
 // Prints, per sensor, level against time, peak level, arrival time and the gap to the edge peak.
 //
 //   node benchmarks/tidal/sandbox/sheet.mjs --project <dir with pathcheck/> --tide tide.json [--F 2] [--nscale 1]
-//        [--from 2026-04-18T23:00Z --to 2026-04-19T04:00Z] [--pad 150] [--out out.json]
+//        [--from 2026-04-18T23:00Z --to 2026-04-19T04:00Z] [--pad 150] [--fbed 0.5] [--out out.json]
+//   --fbed d: beds of held tidal water cells raised to (lowest gauge level in the window - d): same held level, longer step
 //   node benchmarks/tidal/sandbox/sheet.mjs --selftest        (synthetic box: lake at rest, books, a slow sheet)
 //
 // tide.json: [[isoUTC, level_m_NAVD88], ...] (e.g. USGS 01311850 parameter 62620, fetched on THE-COW by fetch_tide.mjs).
@@ -36,7 +37,7 @@ export function buildBox({ nx, ny, dx, z, bld, road, nlcd }, crop, F, nscale) {
   return { fine, c, ccls, w, h };
 }
 
-export function run({ c, ccls }, { dx, tide, t0, t1, sensors, startLevel, reportEvery = 300, fringeM = 6, log = console.log }) {
+export function run({ c, ccls }, { dx, tide, t0, t1, sensors, startLevel, reportEvery = 300, fringeM = 6, fbedDepth = 0, log = console.log }) {
   const { nx, ny } = c, N = nx * ny, cdx = dx * c.F;
   const water = new Uint8Array(N); for (let k = 0; k < N; k++) water[k] = (ccls[k] === 11 && c.mask[k] && c.z[k] < startLevel) ? 1 : 0;
   // distance (cells) from land, 8-neighbour sweeps; keep only water within fringeM of land
@@ -51,7 +52,11 @@ export function run({ c, ccls }, { dx, tide, t0, t1, sensors, startLevel, report
   const mask = Uint8Array.from(c.mask), forced = [];
   for (let k = 0; k < N; k++) if (water[k]) { if (dist[k] * cdx <= fringeM) forced.push(k); else mask[k] = 0; }
   if (!forced.length) throw new Error('no tidal water next to land in the box');
+  // held water is the gauge level, whatever the bed under it: raising beds deeper than fbedDepth below the lowest level
+  // of the window shortens nothing on land and doubles the time step (dt is set by the deepest wet cell)
   const z = Float32Array.from(c.z);
+  if (fbedDepth > 0) { let lmin = Infinity; for (const [tt, l] of tide) if (tt >= t0 && tt <= t1) lmin = Math.min(lmin, l);
+    for (const k of forced) z[k] = Math.max(z[k], lmin - fbedDepth); }
   const s = new CPUSolver({ nx, ny, dx: cdx, z, mask, manning: Float32Array.from(c.manning), hdry: 1e-5, hfront: 1e-3, dtDry: 1.0 });
   const NX = nx + 2 * GH, cell = (k) => (Math.floor(k / nx) + GH) * NX + (k % nx) + GH;
   const level = (t) => { // linear in time between gauge readings
@@ -139,10 +144,10 @@ const startLevel = tideRaw.find(r => r[0] >= t0)[1];
 const sensors = sens.map(s => ({ ...s, x: (s.fi - crop[0]) * g.dx, y: (s.fj - crop[1]) * g.dx }));
 console.log(`EXP-2026-300 ${proj}  box ${box.w} x ${box.h} m at ${g.dx * F} m (F=${F}), n x${nscale}, ${new Date(t0 * 1000).toISOString()} to ${new Date(t1 * 1000).toISOString()}, start level ${startLevel.toFixed(3)} m`);
 const lar = lakeAtRest(box, g.dx); console.log(`lake at rest: max drift ${(lar * 1000).toFixed(3)} mm over 600 s`);
-const r = run(box, { dx: g.dx, tide: tideRaw, t0, t1, sensors, startLevel });
+const r = run(box, { dx: g.dx, tide: tideRaw, t0, t1, sensors, startLevel, fbedDepth: +(A.fbed ?? 0) });
 console.log(`edge peak ${r.edgePeak.toFixed(3)} m at ${new Date(r.edgePeakT * 1000).toISOString().slice(11, 16)}Z; books ${(r.booksRel * 100).toFixed(4)} %; ${r.steps} steps, ${r.wallS.toFixed(0)} s wall`);
 for (const q of r.sensors) console.log(`  ${q.name.padEnd(28)} peak ${q.peakLevel?.toFixed(3) ?? 'dry  '} m  gap to edge ${q.gapIn?.toFixed(1) ?? '-'} in  peak lag ${q.lagMinAfterEdgePeak?.toFixed(0) ?? '-'} min  arrival ${q.arriveT ? new Date(q.arriveT * 1000).toISOString().slice(11, 16) + 'Z' : 'never'}`);
 const out = A.out ?? join(here, 'results', `sheet-F${F}-n${nscale}-${new Date().toISOString().replace(/[-:]/g, '').slice(0, 13)}Z.json`);
 mkdirSync(join(out, '..'), { recursive: true });
-writeFileSync(out, JSON.stringify({ exp: 'FloodSim/EXP-2026-300', project: proj, F, nscale, crop, t0, t1, lakeAtRestM: lar, ...r }, null, 1));
+writeFileSync(out, JSON.stringify({ exp: 'FloodSim/EXP-2026-300', project: proj, F, nscale, fbed: +(A.fbed ?? 0), crop, t0, t1, lakeAtRestM: lar, ...r }, null, 1));
 console.log('wrote', out);
