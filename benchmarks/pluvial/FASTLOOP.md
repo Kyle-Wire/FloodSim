@@ -356,3 +356,27 @@ too and its median miss is not above A4's on those rows. Otherwise A4 stays and 
 Consequence for A6.6: the Gun Hill and E 108th runs stay queued and are reported under all three scores, with no
 verdict until this is settled. Known weakness: the 1 m lidar may not resolve the curb at every post, and one sensor
 (Wallabout, 18.1 in measured) may sit in the roadway or have a datum issue.
+
+### A5.2 result and A5.3 (11 Dec 2026, ~8:30 AM ET)
+
+**A5.2: DROP.** The level score failed its fixed test on the October rows: wet/dry right at 4 of 10 (needed 7),
+median miss 5.9 in (needed under 3.0). On sloping streets the highest water level within 10 m is a thin film uphill,
+not the puddle; and lidar at the listed point is not a clean sidewalk height (differences from the lowest street cell
+run from -0.9 to 39.9 in). A4 stays official.
+
+**A5.3: the publisher's own datum, rule before any number.** NYC Open Data, FloodNet Sensor Deployment Metadata
+(kb2e-tjy3, column description read 11 Dec 2026) defines "Sensor Ground Height Above Local Low Point (inches)" as the
+difference between the surface beneath the sensor and "the lowest point in the immediate local area, where flood
+water is expected to accumulate first", and says sensors are typically NOT mounted over the lowest point, and that
+the field "enables the estimation of flood depth at the deepest point in the immediate local area". So by the
+publisher's definition: depth at the local low point = sensor reading + H when the sensor is wet, and at most H when
+the sensor reads 0. H for the ten: Linden 4.69, Gun Hill 21.02, E 108th 1.81, 51st 10.71, Utica 11.02, Bell 9.13,
+Ocean 5.98, Wallabout 9.13, W 125th 24.25, 133rd 5.08 in.
+
+**Low-point score:** M = the model's peak depth at its deepest street cell within 15 m of the listed position
+("immediate local area" is not given a distance; 15 m is fixed here, 10 and 30 m reported as sensitivity only).
+Model-as-the-sensor-would-read = max(0, M - H). Miss = that minus the sensor reading. Flooded = 2 in or more, as before.
+Test: October has been read three ways and is reported only. The verdict is on the 10 August rows, none scored this
+way: the low-point score becomes the official score if wet/dry is right at 7 or more of 10 and its median miss is not
+above A4's on the same rows. If it fails, A4 stays and the datum is a documented caveat.
+If it passes, every earlier verdict (RS, CB, real basins) is rescored and restated, whichever way it goes.
