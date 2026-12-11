@@ -862,3 +862,22 @@ outfall is not ramped: it takes no backflow, and a ramp let 7.7 % of the rain ou
 manhole peaks at 1.52 m. Sandbox with 'local': 10 of 12 (was 8 of 11). Still failing: K7 SWMM book −1.17 % on the
 falling-tide gated drain, K8 sill reference (F32). The ramp is a start-up patch; a hot start (pipes pre-filled to the
 initial tailwater) is the cleaner answer and is not built.
+
+**F34. Under tailwater 'local', a pipe buried below its outfall cell fills with water nobody supplied (11 Dec 2026, case K13).** Compound sandbox K13 (benchmarks/compound, answer written first): K2's rain-only drain with the pipe 1 m deeper, so the
+outfall invert (−1.60 m) lies under the channel bed (−0.88 m). Under 'stage' (no level to feel) the books close: 223.1 m³
+in, 223.2 m³ out, SWMM continuity −0.018 %. Under 'local' the outfall feels a film of water on its cell at the bed
+level, 0.7 m above its invert; SWMM fills the pipe up to that level (12 m³ stored at the end) while the coupler took
+0.0 m³ from the cell: 223.1 m³ in, 217.8 m³ out, 12 m³ stored, SWMM continuity −3.17 %. About 7 m³ came from nowhere.
+Giving a dry cell its ground level instead of the invert does not help (−3.13 %; tried, dropped).
+
+This is the mechanism suspected in the street ponding thread's real run (PLUVCB Linden S2, `localTail` on: a box-edge
+outfall on dry ground at 2.56 m handled 11,230 m³ against 374 m³ without the switch and drew 1,750 m³ back): where the
+discharged water ponds on the cell instead of running off, the made-up water comes out, ponds, raises the level the
+outfall feels, and goes round again. K13's channel drains away, so it shows the made-up water but not the loop.
+It is the open-outfall twin of the tidal thread's shut-gate finding (a held stage above a pipe is booked as stored
+water). **Fix (same day):** under 'local', an outfall that is not on mapped water (`toStream`) and whose return cell's ground
+stands above its pipe crown is treated as buried: it does not feel that cell's water and keeps the 'stage' rule
+(`Coupler.buried`; the run summary counts them in `coupling.buriedOutfalls`). K13 then closes: 223.2 m³ out, SWMM
+−0.018 %. Outfalls on mapped water are left alone, because there the lidar ground is the water surface and a pipe
+below it is simply submerged; the same made-up fill can still happen there, bounded by the pipe's volume (not fixed).
+Not yet rerun on the Linden project. `localTail` stays a candidate, off by default.

@@ -1275,7 +1275,7 @@ local water* (`localTail`, off by default, experimental): each outfall that disc
 standing on its own cell and gives up what runs back up its pipe (`Coupler` option `tailwater: 'local'`; FINDINGS
 F30–F31). `summary.json` now records river entries (`inflow`) and the outfall rule (`coupling`).
 `benchmarks/compound/FASTLOOP.md` registers the real-event loop (rain on a high tide at NYC street sensors; hurricanes
-with Florence 2018 as the exam). No real event has been scored. With it on, the level each open outfall sees is ramped up from its invert over the first 15 minutes (`stageRamp`), so pipes that start empty fill without a surge (`benchmarks/FINDINGS.md` F33); gated outfalls are not ramped.
+with Florence 2018 as the exam). No real event has been scored. An outfall that is not on mapped water and whose cell's ground stands above its pipe crown is buried under that cell: it does not feel the water on top of it and keeps the edge rule (case K13, finding F34: given that level, the pipe filled with water nobody supplied). With it on, the level each open outfall sees is ramped up from its invert over the first 15 minutes (`stageRamp`), so pipes that start empty fill without a surge (`benchmarks/FINDINGS.md` F33); gated outfalls are not ramped.
 
 **Compound flooding and sea-level rise** (Storm → under the design storm; `src/compound.js`, report section
 `app/report-compound.js`). Where a tide gauge was found, its NOAA CO-OPS station datums, sea-level rise projections and
@@ -1336,6 +1336,23 @@ extreme water levels load with the model:
     driver is the rarer of the two;
   - the 100-yr rain with its conditional median water;
   - the 100-yr high water with its conditional median rain.
+
+**Tide gauge for replays (Storm → Historic; `tideSite`, empty by default).** A dated replay puts the nearest NOAA
+station's observed level on the open-water edges. A bay can stand higher than that station: at high water Jamaica Bay
+is about 0.14 m above The Battery, steadily (`benchmarks/tidal/pathcheck/baygauge.json`). Naming a USGS tidal gauge in
+the same water (it must report water-surface elevation in NAVD88; `siteWaterLevel` in `src/waterlevels.js`) uses its
+record instead. Design tides and the nowcast stay on the NOAA station. Empty is identical to before.
+
+**Shore outfalls (experimental, off by default; Drainage → *Shore outfalls feel the tide*).** A synthetic network has
+outfalls only at mapped streams and at the edge of the area, so in a shoreline block no pipe feels the tide and the
+pipes carry tide water out of the model. With the switch on (`synthNetwork` option `shoreWater`): a street node within
+30 m of the tidal-water mask gets its own outfall pipe to the lowest water cell there and keeps its inlet; off-site
+outlets get the tide as tailwater behind a flap gate (`tideGate`; given the tide only while the node upstream holds
+water, since SWMM books a held stage above a shut gate as stored water that never came in); and the pipes of a network
+that ends in an open tidal outfall start filled to the starting tide (`toINP` option `hotStage`), because pipes that
+start empty under a standing tide fill in a rush and surge at their far ends. Off is identical to before. Known
+answers: `benchmarks/tidal/sandbox` (`run.mjs --check`, `surge.mjs --check`). Real-tide tests so far do not keep it
+(`benchmarks/tidal/FASTLOOP.md`): it floods Beach 84 St through its drain but does not lower the typical miss.
 
   "Use" sets a pair as the storm: Atlas 14 24 h at the rain's return period (annual maximum converted to partial
   duration, nearest offered), with a still design tide at the pair's water level.

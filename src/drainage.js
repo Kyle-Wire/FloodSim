@@ -457,7 +457,7 @@ export const ROUTING_DEFAULTS = Object.freeze({ routingStep: 1, variableStep: 0.
 const ROUTING_CHOICES = { surcharge: ['SLOT', 'EXTRAN'], inertialDamping: ['PARTIAL', 'FULL', 'NONE'], normalFlowLimited: ['BOTH', 'SLOPE', 'FROUDE'] };
 
 /** SWMM 5 .inp for the network, metric (CMS), dynamic wave. Coordinates in the grid's UTM CRS. */
-export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge = 'SLOT', title = 'FloodSim synthetic network', pressurise = false, routing = {} } = {}) {
+export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge = 'SLOT', title = 'FloodSim synthetic network', pressurise = false, routing = {}, hotStage = null } = {}) {
   const r = { ...ROUTING_DEFAULTS, routingStep, surcharge, ...routing };
   for (const [k, ok] of Object.entries(ROUTING_CHOICES)) if (!ok.includes(r[k])) throw new Error(`toINP: ${k} must be one of ${ok.join(', ')}, not ${r[k]}`);
   for (const k of ['routingStep', 'variableStep', 'minSurfArea', 'headTol', 'maxTrials', 'minSlope']) if (!(Number.isFinite(r[k]) && r[k] >= 0)) throw new Error(`toINP: ${k} must be a number ≥ 0, not ${r[k]}`);
@@ -480,7 +480,17 @@ export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge 
     `MIN_SURFAREA ${r.minSurfArea}`, `NORMAL_FLOW_LIMITED ${r.normalFlowLimited}`, `INERTIAL_DAMPING ${r.inertialDamping}`,
     `SURCHARGE_METHOD ${r.surcharge}`, `MIN_SLOPE ${r.minSlope}`, `MAX_TRIALS ${Math.round(r.maxTrials)}`, `HEAD_TOLERANCE ${r.headTol}`, 'THREADS 1', '');
   L.push('[JUNCTIONS]', ';;Name           Elevation  MaxDepth   InitDepth  SurDepth   Aponded');
-  for (const n of net.nodes) if (!n.outfall && !n.storageArea) L.push(`${pad(n.name, 16)} ${pad(f3(n.invert), 10)} ${pad(f3(n.depth), 10)} 0          ${pad(surDepth, 10)} 0`);
+  // hotStage (m): the junctions of a network that ends in an open tidal outfall (toStream, no flap gate) start filled to
+  // this level, capped at the rim. Pipes that start empty under a standing tide fill in a rush and the far ends surge
+  // (tidal sandbox S1: 0.39 m above the tide on a 720 m dead end). null (the default) writes 0 exactly as before
+  const hot = new Uint8Array(net.nodes.length);
+  if (hotStage != null && Number.isFinite(hotStage)) {
+    const adj = net.nodes.map(() => []); for (const q of net.pipes) { adj[q.from].push(q.to); adj[q.to].push(q.from); }
+    const todo = net.nodes.map((n, i) => (n.outfall && n.toStream && !n.gated ? i : -1)).filter(i => i >= 0); for (const i of todo) hot[i] = 1;
+    while (todo.length) for (const j of adj[todo.pop()]) if (!hot[j]) { hot[j] = 1; todo.push(j); }
+  }
+  const init = (n, i) => (hot[i] ? f3(Math.max(0, Math.min(hotStage - n.invert, n.depth))) : '0');
+  net.nodes.forEach((n, i) => { if (!n.outfall && !n.storageArea) L.push(`${pad(n.name, 16)} ${pad(f3(n.invert), 10)} ${pad(f3(n.depth), 10)} ${pad(init(n, i), 10)} ${pad(surDepth, 10)} 0`); });
   if (net.nodes.some(n => n.storageArea)) { // tanks: constant plan area over the manhole depth (FUNCTIONAL A = 0 + 0·d^0 + C)
     L.push('', '[STORAGE]', ';;Name           Elev.      MaxDepth   InitDepth  Shape      Curve/Params                    SurDepth  Fevap');
     for (const n of net.nodes) if (n.storageArea) L.push(`${pad(n.name, 16)} ${pad(f3(n.invert), 10)} ${pad(f3(n.depth), 10)} 0          FUNCTIONAL 0          0          ${pad(f3(n.storageArea), 10)} ${pad(surDepth, 9)} 0`);

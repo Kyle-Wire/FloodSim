@@ -96,3 +96,14 @@ below today's high tide of 0.29 m).
 Roof downspouts go 100 % to the sewer (`downspout: 100`; NYC plumbing code 1101.2), adopted as the drain baseline in
 `benchmarks/pluvial/FASTLOOP.md` A4.1. The builders copy a Charlotte template with 0, which puts all roof rain on the
 street. Every New York box in any flood loop is built with `--set downspout=100`; the compound probe does (probe.sh).
+
+## Free off-site outlets below the edge level (11 Dec 2026, from the sea-level thread's LaPlace runs)
+
+Pipes that leave the box end in free outlets that never feel the edge level. On low ground they are a large sink in any
+coast or surge run: at the LaPlace box 16 outlets with inverts 0.85 to 2.87 m below datum took 842,000 and 1,122,000 m³
+out in 12 h and let nothing in, and the site stayed dry under a 1.91 m edge. Every run's summary now records them
+(`coupling.offsite`: count, inverts, volume taken), and `verify.mjs --want outletsAboveTide` fails a run where any lie
+below the edge peak. A failing run is not a coast, surge or compound result until those outlets are given the edge
+level (the tidal thread's `shoreOutfalls`, or a stage on off-site outlets: not built). Also open from those runs:
+surface books of 2e-6 to 2e-4 on tide-edge runs (cause not found), and a start-up wave from a stage edge that begins
+at full height on dry ground.

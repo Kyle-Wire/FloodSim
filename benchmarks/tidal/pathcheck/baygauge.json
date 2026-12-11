@@ -1,0 +1,1250 @@
+{
+ "gauges": {
+  "8518750": {
+   "name": "The Battery",
+   "parameter": "CO-OPS water_level, NAVD88",
+   "step_min": 6
+  },
+  "8531680": {
+   "name": "Sandy Hook",
+   "parameter": "CO-OPS water_level, NAVD88",
+   "step_min": 6
+  },
+  "01311850": {
+   "name": "Jamaica Bay at Inwood",
+   "parameter": "62620: Estuary or ocean water surface elevation above NAVD 1988, feet",
+   "step_min": 6
+  },
+  "01311875": {
+   "name": "Rockaway Inlet near Floyd Bennett Field",
+   "parameter": "62620: Estuary or ocean water surface elevation above NAVD 1988, feet",
+   "step_min": 6
+  },
+  "01311145": {
+   "name": "East Rockaway Inlet at Atlantic Beach",
+   "parameter": "62620: Estuary or ocean water surface elevation above NAVD 1988, feet",
+   "step_min": 6
+  },
+  "01311143": {
+   "name": "Hog Island Channel at Island Park",
+   "parameter": "62620: Estuary or ocean water surface elevation above NAVD 1988, feet",
+   "step_min": 6
+  }
+ },
+ "dates": {
+  "2024-11-15": {
+   "window": [
+    "2024-10-31",
+    "2024-11-30"
+   ],
+   "gauges": {
+    "8518750": {
+     "name": "The Battery",
+     "peak_m": 1.463,
+     "peak_utc": "2024-11-15 12:36",
+     "readings": 7440,
+     "minus_battery_m": 0.0,
+     "lag_min": 0,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "median_lag_min": 0
+     }
+    },
+    "8531680": {
+     "name": "Sandy Hook",
+     "peak_m": 1.485,
+     "peak_utc": "2024-11-15 12:06",
+     "readings": 7440,
+     "minus_battery_m": 0.022,
+     "lag_min": -30,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.034,
+      "sd": 0.028,
+      "min": -0.029,
+      "max": 0.099,
+      "median_lag_min": -30
+     }
+    },
+    "01311850": {
+     "name": "Jamaica Bay at Inwood",
+     "peak_m": 1.561,
+     "peak_utc": "2024-11-15 12:12",
+     "readings": 7433,
+     "minus_battery_m": 0.098,
+     "lag_min": -24,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.123,
+      "sd": 0.056,
+      "min": 0.03,
+      "max": 0.243,
+      "median_lag_min": -12
+     }
+    },
+    "01311875": {
+     "name": "Rockaway Inlet near Floyd Bennett Field",
+     "peak_m": 1.585,
+     "peak_utc": "2024-11-15 12:06",
+     "readings": 7270,
+     "minus_battery_m": 0.122,
+     "lag_min": -30,
+     "hhw_minus_battery_m": {
+      "n": 29,
+      "mean": 0.126,
+      "sd": 0.039,
+      "min": 0.023,
+      "max": 0.198,
+      "median_lag_min": -30
+     }
+    },
+    "01311145": {
+     "name": "East Rockaway Inlet at Atlantic Beach",
+     "peak_m": 1.359,
+     "peak_utc": "2024-11-15 12:00",
+     "readings": 7428,
+     "minus_battery_m": -0.104,
+     "lag_min": -36,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": -0.045,
+      "sd": 0.033,
+      "min": -0.116,
+      "max": 0.042,
+      "median_lag_min": -36
+     }
+    },
+    "01311143": {
+     "name": "Hog Island Channel at Island Park",
+     "peak_m": 1.515,
+     "peak_utc": "2024-11-15 12:30",
+     "readings": 7433,
+     "minus_battery_m": 0.052,
+     "lag_min": -6,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.084,
+      "sd": 0.026,
+      "min": 0.033,
+      "max": 0.151,
+      "median_lag_min": -6
+     }
+    }
+   }
+  },
+  "2025-03-01": {
+   "window": [
+    "2025-02-14",
+    "2025-03-16"
+   ],
+   "gauges": {
+    "8518750": {
+     "name": "The Battery",
+     "peak_m": 1.112,
+     "peak_utc": "2025-03-01 14:06",
+     "readings": 7440,
+     "minus_battery_m": 0.0,
+     "lag_min": 0,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "median_lag_min": 0
+     }
+    },
+    "8531680": {
+     "name": "Sandy Hook",
+     "peak_m": 1.162,
+     "peak_utc": "2025-03-01 13:30",
+     "readings": 7440,
+     "minus_battery_m": 0.05,
+     "lag_min": -36,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.038,
+      "sd": 0.027,
+      "min": -0.03,
+      "max": 0.087,
+      "median_lag_min": -30
+     }
+    },
+    "01311850": {
+     "name": "Jamaica Bay at Inwood",
+     "peak_m": 1.292,
+     "peak_utc": "2025-03-01 13:48",
+     "readings": 7430,
+     "minus_battery_m": 0.18,
+     "lag_min": -18,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.145,
+      "sd": 0.048,
+      "min": 0.053,
+      "max": 0.257,
+      "median_lag_min": -12
+     }
+    },
+    "01311875": {
+     "name": "Rockaway Inlet near Floyd Bennett Field",
+     "peak_m": 1.262,
+     "peak_utc": "2025-03-01 13:36",
+     "readings": 7251,
+     "minus_battery_m": 0.15,
+     "lag_min": -30,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.125,
+      "sd": 0.023,
+      "min": 0.08,
+      "max": 0.167,
+      "median_lag_min": -30
+     }
+    },
+    "01311145": {
+     "name": "East Rockaway Inlet at Atlantic Beach",
+     "peak_m": 1.018,
+     "peak_utc": "2025-03-01 13:48",
+     "readings": 7426,
+     "minus_battery_m": -0.094,
+     "lag_min": -18,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": -0.045,
+      "sd": 0.039,
+      "min": -0.099,
+      "max": 0.052,
+      "median_lag_min": -36
+     }
+    },
+    "01311143": {
+     "name": "Hog Island Channel at Island Park",
+     "peak_m": 1.152,
+     "peak_utc": "2025-03-01 14:00",
+     "readings": 7412,
+     "minus_battery_m": 0.04,
+     "lag_min": -6,
+     "hhw_minus_battery_m": {
+      "n": 29,
+      "mean": 0.071,
+      "sd": 0.042,
+      "min": 0.005,
+      "max": 0.169,
+      "median_lag_min": -18
+     }
+    }
+   }
+  },
+  "2026-09-24": {
+   "window": [
+    "2026-08-26",
+    "2026-09-25"
+   ],
+   "gauges": {
+    "8518750": {
+     "name": "The Battery",
+     "peak_m": 1.166,
+     "peak_utc": "2026-09-25 12:06",
+     "readings": 7440,
+     "minus_battery_m": 0.0,
+     "lag_min": 0,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "median_lag_min": 0
+     }
+    },
+    "8531680": {
+     "name": "Sandy Hook",
+     "peak_m": 1.27,
+     "peak_utc": "2026-09-25 11:54",
+     "readings": 7440,
+     "minus_battery_m": 0.104,
+     "lag_min": -12,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.09,
+      "sd": 0.03,
+      "min": 0.028,
+      "max": 0.149,
+      "median_lag_min": -33
+     }
+    },
+    "01311850": {
+     "name": "Jamaica Bay at Inwood",
+     "peak_m": 1.274,
+     "peak_utc": "2026-09-25 11:48",
+     "readings": 7440,
+     "minus_battery_m": 0.108,
+     "lag_min": -18,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.171,
+      "sd": 0.067,
+      "min": 0.042,
+      "max": 0.314,
+      "median_lag_min": -27
+     }
+    },
+    "01311875": {
+     "name": "Rockaway Inlet near Floyd Bennett Field",
+     "peak_m": 1.317,
+     "peak_utc": "2026-09-25 11:42",
+     "readings": 7440,
+     "minus_battery_m": 0.151,
+     "lag_min": -24,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.163,
+      "sd": 0.037,
+      "min": 0.1,
+      "max": 0.247,
+      "median_lag_min": -36
+     }
+    },
+    "01311145": {
+     "name": "East Rockaway Inlet at Atlantic Beach",
+     "peak_m": 1.146,
+     "peak_utc": "2026-09-25 11:42",
+     "readings": 7440,
+     "minus_battery_m": -0.02,
+     "lag_min": -24,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": -0.015,
+      "sd": 0.021,
+      "min": -0.058,
+      "max": 0.028,
+      "median_lag_min": -36
+     }
+    },
+    "01311143": {
+     "name": "Hog Island Channel at Island Park",
+     "peak_m": 1.25,
+     "peak_utc": "2026-09-25 12:12",
+     "readings": 5543,
+     "minus_battery_m": 0.084,
+     "lag_min": 6,
+     "hhw_minus_battery_m": {
+      "n": 23,
+      "mean": 0.069,
+      "sd": 0.033,
+      "min": -0.004,
+      "max": 0.125,
+      "median_lag_min": -12
+     }
+    }
+   }
+  },
+  "2024-08-19": {
+   "window": [
+    "2024-08-04",
+    "2024-09-03"
+   ],
+   "gauges": {
+    "8518750": {
+     "name": "The Battery",
+     "peak_m": 1.28,
+     "peak_utc": "2024-08-20 00:54",
+     "readings": 7440,
+     "minus_battery_m": 0.0,
+     "lag_min": 0,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "median_lag_min": 0
+     }
+    },
+    "8531680": {
+     "name": "Sandy Hook",
+     "peak_m": 1.375,
+     "peak_utc": "2024-08-20 00:12",
+     "readings": 7440,
+     "minus_battery_m": 0.095,
+     "lag_min": -42,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.041,
+      "sd": 0.028,
+      "min": -0.049,
+      "max": 0.095,
+      "median_lag_min": -30
+     }
+    },
+    "01311850": {
+     "name": "Jamaica Bay at Inwood",
+     "peak_m": 1.487,
+     "peak_utc": "2024-08-20 00:30",
+     "readings": 7440,
+     "minus_battery_m": 0.207,
+     "lag_min": -24,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.119,
+      "sd": 0.053,
+      "min": 0.018,
+      "max": 0.217,
+      "median_lag_min": -6
+     }
+    },
+    "01311875": {
+     "name": "Rockaway Inlet near Floyd Bennett Field",
+     "peak_m": 1.457,
+     "peak_utc": "2024-08-20 00:36",
+     "readings": 7239,
+     "minus_battery_m": 0.177,
+     "lag_min": -18,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.118,
+      "sd": 0.036,
+      "min": 0.037,
+      "max": 0.19,
+      "median_lag_min": -24
+     }
+    },
+    "01311145": {
+     "name": "East Rockaway Inlet at Atlantic Beach",
+     "peak_m": 1.204,
+     "peak_utc": "2024-08-20 00:36",
+     "readings": 7439,
+     "minus_battery_m": -0.076,
+     "lag_min": -18,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": -0.077,
+      "sd": 0.035,
+      "min": -0.137,
+      "max": -0.012,
+      "median_lag_min": -24
+     }
+    },
+    "01311143": {
+     "name": "Hog Island Channel at Island Park",
+     "peak_m": 1.323,
+     "peak_utc": "2024-08-20 00:54",
+     "readings": 7434,
+     "minus_battery_m": 0.043,
+     "lag_min": 0,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.033,
+      "sd": 0.028,
+      "min": -0.018,
+      "max": 0.089,
+      "median_lag_min": -3
+     }
+    }
+   }
+  },
+  "2026-04-18": {
+   "window": [
+    "2026-04-03",
+    "2026-05-03"
+   ],
+   "gauges": {
+    "8518750": {
+     "name": "The Battery",
+     "peak_m": 1.323,
+     "peak_utc": "2026-04-19 02:06",
+     "readings": 7440,
+     "minus_battery_m": 0.0,
+     "lag_min": 0,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "median_lag_min": 0
+     }
+    },
+    "8531680": {
+     "name": "Sandy Hook",
+     "peak_m": 1.42,
+     "peak_utc": "2026-04-19 01:36",
+     "readings": 7440,
+     "minus_battery_m": 0.097,
+     "lag_min": -30,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.092,
+      "sd": 0.03,
+      "min": 0.027,
+      "max": 0.144,
+      "median_lag_min": -36
+     }
+    },
+    "01311850": {
+     "name": "Jamaica Bay at Inwood",
+     "peak_m": 1.542,
+     "peak_utc": "2026-04-19 01:54",
+     "readings": 7440,
+     "minus_battery_m": 0.219,
+     "lag_min": -12,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.161,
+      "sd": 0.05,
+      "min": 0.007,
+      "max": 0.247,
+      "median_lag_min": -18
+     }
+    },
+    "01311875": {
+     "name": "Rockaway Inlet near Floyd Bennett Field",
+     "peak_m": 1.509,
+     "peak_utc": "2026-04-19 01:24",
+     "readings": 7440,
+     "minus_battery_m": 0.186,
+     "lag_min": -42,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.157,
+      "sd": 0.037,
+      "min": 0.055,
+      "max": 0.232,
+      "median_lag_min": -36
+     }
+    },
+    "01311145": {
+     "name": "East Rockaway Inlet at Atlantic Beach",
+     "peak_m": 1.237,
+     "peak_utc": "2026-04-19 01:24",
+     "readings": 7440,
+     "minus_battery_m": -0.086,
+     "lag_min": -42,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": -0.01,
+      "sd": 0.04,
+      "min": -0.088,
+      "max": 0.062,
+      "median_lag_min": -36
+     }
+    },
+    "01311143": {
+     "name": "Hog Island Channel at Island Park",
+     "peak_m": 1.301,
+     "peak_utc": "2026-04-19 02:00",
+     "readings": 7433,
+     "minus_battery_m": -0.022,
+     "lag_min": -6,
+     "hhw_minus_battery_m": {
+      "n": 30,
+      "mean": 0.031,
+      "sd": 0.031,
+      "min": -0.036,
+      "max": 0.082,
+      "median_lag_min": -12
+     }
+    }
+   }
+  }
+ },
+ "held_days_dropped": [
+  "2024-01-12",
+  "2024-01-13",
+  "2024-01-14",
+  "2024-03-08",
+  "2024-03-09",
+  "2024-03-10",
+  "2024-09-18",
+  "2024-09-19",
+  "2024-09-20",
+  "2024-09-21",
+  "2024-09-22",
+  "2024-09-23",
+  "2024-10-17",
+  "2024-10-18",
+  "2024-10-19",
+  "2025-06-25",
+  "2025-06-26",
+  "2025-06-27",
+  "2025-08-20",
+  "2025-08-21",
+  "2025-08-22",
+  "2025-08-23",
+  "2026-06-14",
+  "2026-06-15",
+  "2026-06-16",
+  "2026-08-09",
+  "2026-08-10",
+  "2026-08-11",
+  "2026-08-12",
+  "2026-08-13",
+  "2026-08-14",
+  "2026-09-26",
+  "2026-09-27",
+  "2026-09-28",
+  "2026-09-29"
+ ],
+ "box_gauges": {
+  "hamilton": {
+   "01311850": 7.4,
+   "01311875": 9.8,
+   "01311145": 10.4
+  },
+  "beach84": {
+   "01311850": 5.2,
+   "01311875": 6.7,
+   "01311145": 6.1
+  }
+ },
+ "local_gauge": {
+  "hamilton": "01311850",
+  "beach84": "01311850"
+ },
+ "b1": {
+  "probe_13": {
+   "source": "20261210T0600Z-A2reread.json",
+   "stats": {
+    "pt_run_in": {
+     "n": 13,
+     "n_wet": 8,
+     "wet_median_abs_miss_in": 2.34,
+     "wet_missed_over_6in": 1,
+     "median_abs_miss_in": 1.06,
+     "bias_in": -1.46,
+     "wet_dry_right": "12 of 13"
+    },
+    "pt_local_in": {
+     "n": 13,
+     "n_wet": 8,
+     "wet_median_abs_miss_in": 2.17,
+     "wet_missed_over_6in": 1,
+     "median_abs_miss_in": 1.53,
+     "bias_in": 1.76,
+     "wet_dry_right": "11 of 13"
+    },
+    "pt_inlet_in": {
+     "n": 13,
+     "n_wet": 8,
+     "wet_median_abs_miss_in": 3.01,
+     "wet_missed_over_6in": 0,
+     "median_abs_miss_in": 1.89,
+     "bias_in": 1.83,
+     "wet_dry_right": "12 of 13"
+    },
+    "r5_run_in": {
+     "n": 13,
+     "n_wet": 8,
+     "wet_median_abs_miss_in": 2.74,
+     "wet_missed_over_6in": 1,
+     "median_abs_miss_in": 2.44,
+     "bias_in": 2.52,
+     "wet_dry_right": "11 of 13"
+    },
+    "r5_local_in": {
+     "n": 13,
+     "n_wet": 8,
+     "wet_median_abs_miss_in": 6.82,
+     "wet_missed_over_6in": 5,
+     "median_abs_miss_in": 6.69,
+     "bias_in": 7.38,
+     "wet_dry_right": "8 of 13"
+    },
+    "r5_inlet_in": {
+     "n": 13,
+     "n_wet": 8,
+     "wet_median_abs_miss_in": 6.71,
+     "wet_missed_over_6in": 5,
+     "median_abs_miss_in": 6.18,
+     "bias_in": 7.27,
+     "wet_dry_right": "8 of 13"
+    }
+   },
+   "rows": [
+    {
+     "box": "hamilton",
+     "date": "2024-11-15",
+     "name": "Q - 102nd St/160th Ave",
+     "obs_in": 9.21,
+     "ground_m": 1.256,
+     "ground5_m": 1.122,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.463,
+     "pt_run_in": 8.15,
+     "r5_run_in": 13.43,
+     "hw_local_m": 1.561,
+     "pt_local_in": 12.01,
+     "r5_local_in": 17.28,
+     "hw_inlet_m": 1.585,
+     "pt_inlet_in": 12.95,
+     "r5_inlet_in": 18.23,
+     "obs_level_m": 1.49
+    },
+    {
+     "box": "hamilton",
+     "date": "2024-11-15",
+     "name": "Q - 161st Ave/99th St",
+     "obs_in": 7.6,
+     "ground_m": 1.329,
+     "ground5_m": 1.148,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.463,
+     "pt_run_in": 5.28,
+     "r5_run_in": 12.4,
+     "hw_local_m": 1.561,
+     "pt_local_in": 9.13,
+     "r5_local_in": 16.26,
+     "hw_inlet_m": 1.585,
+     "pt_inlet_in": 10.08,
+     "r5_inlet_in": 17.2,
+     "obs_level_m": 1.522
+    },
+    {
+     "box": "hamilton",
+     "date": "2024-11-15",
+     "name": "Q - Russell St 1",
+     "obs_in": 12.83,
+     "ground_m": 1.214,
+     "ground5_m": 1.13,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.463,
+     "pt_run_in": 9.8,
+     "r5_run_in": 13.11,
+     "hw_local_m": 1.561,
+     "pt_local_in": 13.66,
+     "r5_local_in": 16.97,
+     "hw_inlet_m": 1.585,
+     "pt_inlet_in": 14.61,
+     "r5_inlet_in": 17.91,
+     "obs_level_m": 1.54
+    },
+    {
+     "box": "hamilton",
+     "date": "2024-11-15",
+     "name": "Q - 1st St/104th St",
+     "obs_in": 12.87,
+     "ground_m": 1.397,
+     "ground5_m": 0.974,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.463,
+     "pt_run_in": 2.6,
+     "r5_run_in": 19.25,
+     "hw_local_m": 1.561,
+     "pt_local_in": 6.46,
+     "r5_local_in": 23.11,
+     "hw_inlet_m": 1.585,
+     "pt_inlet_in": 7.4,
+     "r5_inlet_in": 24.06,
+     "obs_level_m": 1.724
+    },
+    {
+     "box": "hamilton",
+     "date": "2024-11-15",
+     "name": "Q - Davenport Ct 1",
+     "obs_in": 19.02,
+     "ground_m": 0.982,
+     "ground5_m": 0.918,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.463,
+     "pt_run_in": 18.94,
+     "r5_run_in": 21.46,
+     "hw_local_m": 1.561,
+     "pt_local_in": 22.8,
+     "r5_local_in": 25.31,
+     "hw_inlet_m": 1.585,
+     "pt_inlet_in": 23.74,
+     "r5_inlet_in": 26.26,
+     "obs_level_m": 1.465
+    },
+    {
+     "box": "hamilton",
+     "date": "2025-03-01",
+     "name": "Q - 102nd St/160th Ave",
+     "obs_in": 0.0,
+     "ground_m": 1.256,
+     "ground5_m": 1.122,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.112,
+     "pt_run_in": 0.0,
+     "r5_run_in": 0.0,
+     "hw_local_m": 1.292,
+     "pt_local_in": 1.42,
+     "r5_local_in": 6.69,
+     "hw_inlet_m": 1.262,
+     "pt_inlet_in": 0.24,
+     "r5_inlet_in": 5.51,
+     "obs_level_m": null
+    },
+    {
+     "box": "hamilton",
+     "date": "2025-03-01",
+     "name": "Q - 161st Ave/99th St",
+     "obs_in": 0.0,
+     "ground_m": 1.329,
+     "ground5_m": 1.148,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.112,
+     "pt_run_in": 0.0,
+     "r5_run_in": 0.0,
+     "hw_local_m": 1.292,
+     "pt_local_in": 0.0,
+     "r5_local_in": 5.67,
+     "hw_inlet_m": 1.262,
+     "pt_inlet_in": 0.0,
+     "r5_inlet_in": 4.49,
+     "obs_level_m": null
+    },
+    {
+     "box": "hamilton",
+     "date": "2025-03-01",
+     "name": "Q - Russell St 1",
+     "obs_in": 0.0,
+     "ground_m": 1.214,
+     "ground5_m": 1.13,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.112,
+     "pt_run_in": 0.0,
+     "r5_run_in": 0.0,
+     "hw_local_m": 1.292,
+     "pt_local_in": 3.07,
+     "r5_local_in": 6.38,
+     "hw_inlet_m": 1.262,
+     "pt_inlet_in": 1.89,
+     "r5_inlet_in": 5.2,
+     "obs_level_m": null
+    },
+    {
+     "box": "hamilton",
+     "date": "2025-03-01",
+     "name": "Q - 1st St/104th St",
+     "obs_in": 0.0,
+     "ground_m": 1.397,
+     "ground5_m": 0.974,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.112,
+     "pt_run_in": 0.0,
+     "r5_run_in": 5.43,
+     "hw_local_m": 1.292,
+     "pt_local_in": 0.0,
+     "r5_local_in": 12.52,
+     "hw_inlet_m": 1.262,
+     "pt_inlet_in": 0.0,
+     "r5_inlet_in": 11.34,
+     "obs_level_m": null
+    },
+    {
+     "box": "hamilton",
+     "date": "2025-03-01",
+     "name": "Q - Davenport Ct 1",
+     "obs_in": 0.0,
+     "ground_m": 0.982,
+     "ground5_m": 0.918,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.112,
+     "pt_run_in": 5.12,
+     "r5_run_in": 7.64,
+     "hw_local_m": 1.292,
+     "pt_local_in": 12.2,
+     "r5_local_in": 14.72,
+     "hw_inlet_m": 1.262,
+     "pt_inlet_in": 11.02,
+     "r5_inlet_in": 13.54,
+     "obs_level_m": null
+    },
+    {
+     "box": "beach84",
+     "date": "2024-11-15",
+     "name": "Q - Beach 84 St",
+     "obs_in": 21.65,
+     "ground_m": 1.023,
+     "ground5_m": 0.956,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.463,
+     "pt_run_in": 17.32,
+     "r5_run_in": 19.96,
+     "hw_local_m": 1.561,
+     "pt_local_in": 21.18,
+     "r5_local_in": 23.82,
+     "hw_inlet_m": 1.585,
+     "pt_inlet_in": 22.13,
+     "r5_inlet_in": 24.76,
+     "obs_level_m": 1.573
+    },
+    {
+     "box": "beach84",
+     "date": "2025-03-01",
+     "name": "Q - Beach 84 St",
+     "obs_in": 5.87,
+     "ground_m": 1.023,
+     "ground5_m": 0.956,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.112,
+     "pt_run_in": 3.5,
+     "r5_run_in": 6.14,
+     "hw_local_m": 1.292,
+     "pt_local_in": 10.59,
+     "r5_local_in": 13.23,
+     "hw_inlet_m": 1.262,
+     "pt_inlet_in": 9.41,
+     "r5_inlet_in": 12.05,
+     "obs_level_m": 1.172
+    },
+    {
+     "box": "cityisland",
+     "date": "2025-03-01",
+     "name": "BX - Ditmars St/Hunter Ave 2",
+     "obs_in": 7.24,
+     "ground_m": 1.377,
+     "ground5_m": 1.284,
+     "battery_or_run_gauge": "8516945",
+     "hw_run_m": 1.545,
+     "pt_run_in": 6.61,
+     "r5_run_in": 10.28,
+     "hw_local_m": 1.545,
+     "pt_local_in": 6.61,
+     "r5_local_in": 10.28,
+     "hw_inlet_m": 1.545,
+     "pt_inlet_in": 6.61,
+     "r5_inlet_in": 10.28,
+     "obs_level_m": 1.561
+    }
+   ]
+  },
+  "tsh3_12": {
+   "source": "20261210T2210Z-SH3.json",
+   "stats": {
+    "pt_run_in": {
+     "n": 12,
+     "n_wet": 7,
+     "wet_median_abs_miss_in": 2.37,
+     "wet_missed_over_6in": 1,
+     "median_abs_miss_in": 1.69,
+     "bias_in": -1.53,
+     "wet_dry_right": "11 of 12"
+    },
+    "pt_local_in": {
+     "n": 12,
+     "n_wet": 7,
+     "wet_median_abs_miss_in": 2.8,
+     "wet_missed_over_6in": 1,
+     "median_abs_miss_in": 2.17,
+     "bias_in": 1.96,
+     "wet_dry_right": "10 of 12"
+    },
+    "pt_inlet_in": {
+     "n": 12,
+     "n_wet": 7,
+     "wet_median_abs_miss_in": 3.54,
+     "wet_missed_over_6in": 0,
+     "median_abs_miss_in": 2.19,
+     "bias_in": 2.03,
+     "wet_dry_right": "11 of 12"
+    },
+    "r5_run_in": {
+     "n": 12,
+     "n_wet": 7,
+     "wet_median_abs_miss_in": 2.44,
+     "wet_missed_over_6in": 1,
+     "median_abs_miss_in": 2.06,
+     "bias_in": 2.48,
+     "wet_dry_right": "10 of 12"
+    },
+    "r5_local_in": {
+     "n": 12,
+     "n_wet": 7,
+     "wet_median_abs_miss_in": 7.36,
+     "wet_missed_over_6in": 5,
+     "median_abs_miss_in": 7.03,
+     "bias_in": 7.74,
+     "wet_dry_right": "7 of 12"
+    },
+    "r5_inlet_in": {
+     "n": 12,
+     "n_wet": 7,
+     "wet_median_abs_miss_in": 7.24,
+     "wet_missed_over_6in": 5,
+     "median_abs_miss_in": 6.71,
+     "bias_in": 7.62,
+     "wet_dry_right": "7 of 12"
+    }
+   },
+   "rows": [
+    {
+     "box": "hamilton",
+     "date": "2024-11-15",
+     "name": "Q - 102nd St/160th Ave",
+     "obs_in": 9.21,
+     "ground_m": 1.256,
+     "ground5_m": 1.122,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.463,
+     "pt_run_in": 8.15,
+     "r5_run_in": 13.43,
+     "hw_local_m": 1.561,
+     "pt_local_in": 12.01,
+     "r5_local_in": 17.28,
+     "hw_inlet_m": 1.585,
+     "pt_inlet_in": 12.95,
+     "r5_inlet_in": 18.23,
+     "obs_level_m": 1.49
+    },
+    {
+     "box": "hamilton",
+     "date": "2024-11-15",
+     "name": "Q - 161st Ave/99th St",
+     "obs_in": 7.6,
+     "ground_m": 1.329,
+     "ground5_m": 1.148,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.463,
+     "pt_run_in": 5.28,
+     "r5_run_in": 12.4,
+     "hw_local_m": 1.561,
+     "pt_local_in": 9.13,
+     "r5_local_in": 16.26,
+     "hw_inlet_m": 1.585,
+     "pt_inlet_in": 10.08,
+     "r5_inlet_in": 17.2,
+     "obs_level_m": 1.522
+    },
+    {
+     "box": "hamilton",
+     "date": "2024-11-15",
+     "name": "Q - Russell St 1",
+     "obs_in": 12.83,
+     "ground_m": 1.214,
+     "ground5_m": 1.13,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.463,
+     "pt_run_in": 9.8,
+     "r5_run_in": 13.11,
+     "hw_local_m": 1.561,
+     "pt_local_in": 13.66,
+     "r5_local_in": 16.97,
+     "hw_inlet_m": 1.585,
+     "pt_inlet_in": 14.61,
+     "r5_inlet_in": 17.91,
+     "obs_level_m": 1.54
+    },
+    {
+     "box": "hamilton",
+     "date": "2024-11-15",
+     "name": "Q - 1st St/104th St",
+     "obs_in": 12.87,
+     "ground_m": 1.397,
+     "ground5_m": 0.974,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.463,
+     "pt_run_in": 2.6,
+     "r5_run_in": 19.25,
+     "hw_local_m": 1.561,
+     "pt_local_in": 6.46,
+     "r5_local_in": 23.11,
+     "hw_inlet_m": 1.585,
+     "pt_inlet_in": 7.4,
+     "r5_inlet_in": 24.06,
+     "obs_level_m": 1.724
+    },
+    {
+     "box": "hamilton",
+     "date": "2024-11-15",
+     "name": "Q - Davenport Ct 1",
+     "obs_in": 19.02,
+     "ground_m": 0.982,
+     "ground5_m": 0.918,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.463,
+     "pt_run_in": 18.94,
+     "r5_run_in": 21.46,
+     "hw_local_m": 1.561,
+     "pt_local_in": 22.8,
+     "r5_local_in": 25.31,
+     "hw_inlet_m": 1.585,
+     "pt_inlet_in": 23.74,
+     "r5_inlet_in": 26.26,
+     "obs_level_m": 1.465
+    },
+    {
+     "box": "hamilton",
+     "date": "2025-03-01",
+     "name": "Q - 102nd St/160th Ave",
+     "obs_in": 0.0,
+     "ground_m": 1.256,
+     "ground5_m": 1.122,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.112,
+     "pt_run_in": 0.0,
+     "r5_run_in": 0.0,
+     "hw_local_m": 1.292,
+     "pt_local_in": 1.42,
+     "r5_local_in": 6.69,
+     "hw_inlet_m": 1.262,
+     "pt_inlet_in": 0.24,
+     "r5_inlet_in": 5.51,
+     "obs_level_m": null
+    },
+    {
+     "box": "hamilton",
+     "date": "2025-03-01",
+     "name": "Q - 161st Ave/99th St",
+     "obs_in": 0.0,
+     "ground_m": 1.329,
+     "ground5_m": 1.148,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.112,
+     "pt_run_in": 0.0,
+     "r5_run_in": 0.0,
+     "hw_local_m": 1.292,
+     "pt_local_in": 0.0,
+     "r5_local_in": 5.67,
+     "hw_inlet_m": 1.262,
+     "pt_inlet_in": 0.0,
+     "r5_inlet_in": 4.49,
+     "obs_level_m": null
+    },
+    {
+     "box": "hamilton",
+     "date": "2025-03-01",
+     "name": "Q - Russell St 1",
+     "obs_in": 0.0,
+     "ground_m": 1.214,
+     "ground5_m": 1.13,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.112,
+     "pt_run_in": 0.0,
+     "r5_run_in": 0.0,
+     "hw_local_m": 1.292,
+     "pt_local_in": 3.07,
+     "r5_local_in": 6.38,
+     "hw_inlet_m": 1.262,
+     "pt_inlet_in": 1.89,
+     "r5_inlet_in": 5.2,
+     "obs_level_m": null
+    },
+    {
+     "box": "hamilton",
+     "date": "2025-03-01",
+     "name": "Q - 1st St/104th St",
+     "obs_in": 0.0,
+     "ground_m": 1.397,
+     "ground5_m": 0.974,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.112,
+     "pt_run_in": 0.0,
+     "r5_run_in": 5.43,
+     "hw_local_m": 1.292,
+     "pt_local_in": 0.0,
+     "r5_local_in": 12.52,
+     "hw_inlet_m": 1.262,
+     "pt_inlet_in": 0.0,
+     "r5_inlet_in": 11.34,
+     "obs_level_m": null
+    },
+    {
+     "box": "hamilton",
+     "date": "2025-03-01",
+     "name": "Q - Davenport Ct 1",
+     "obs_in": 0.0,
+     "ground_m": 0.982,
+     "ground5_m": 0.918,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.112,
+     "pt_run_in": 5.12,
+     "r5_run_in": 7.64,
+     "hw_local_m": 1.292,
+     "pt_local_in": 12.2,
+     "r5_local_in": 14.72,
+     "hw_inlet_m": 1.262,
+     "pt_inlet_in": 11.02,
+     "r5_inlet_in": 13.54,
+     "obs_level_m": null
+    },
+    {
+     "box": "beach84",
+     "date": "2024-11-15",
+     "name": "Q - Beach 84 St",
+     "obs_in": 21.65,
+     "ground_m": 1.023,
+     "ground5_m": 0.956,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.463,
+     "pt_run_in": 17.32,
+     "r5_run_in": 19.96,
+     "hw_local_m": 1.561,
+     "pt_local_in": 21.18,
+     "r5_local_in": 23.82,
+     "hw_inlet_m": 1.585,
+     "pt_inlet_in": 22.13,
+     "r5_inlet_in": 24.76,
+     "obs_level_m": 1.573
+    },
+    {
+     "box": "beach84",
+     "date": "2025-03-01",
+     "name": "Q - Beach 84 St",
+     "obs_in": 5.87,
+     "ground_m": 1.023,
+     "ground5_m": 0.956,
+     "battery_or_run_gauge": "8518750",
+     "hw_run_m": 1.112,
+     "pt_run_in": 3.5,
+     "r5_run_in": 6.14,
+     "hw_local_m": 1.292,
+     "pt_local_in": 10.59,
+     "r5_local_in": 13.23,
+     "hw_inlet_m": 1.262,
+     "pt_inlet_in": 9.41,
+     "r5_inlet_in": 12.05,
+     "obs_level_m": 1.172
+    }
+   ]
+  }
+ },
+ "beach84_ceiling": {
+  "2024-11-15": {
+   "8518750": {
+    "peak_m": 1.463,
+    "ceiling_in": 17.3,
+    "over_rim_m": 0.253,
+    "hours_over_rim": 2.6
+   },
+   "01311850": {
+    "peak_m": 1.561,
+    "ceiling_in": 21.2,
+    "over_rim_m": 0.351,
+    "hours_over_rim": 3.2
+   },
+   "01311875": {
+    "peak_m": 1.585,
+    "ceiling_in": 22.1,
+    "over_rim_m": 0.375,
+    "hours_over_rim": 3.2
+   }
+  },
+  "2025-03-01": {
+   "8518750": {
+    "peak_m": 1.112,
+    "ceiling_in": 3.5,
+    "over_rim_m": -0.098,
+    "hours_over_rim": 0.0
+   },
+   "01311850": {
+    "peak_m": 1.292,
+    "ceiling_in": 10.6,
+    "over_rim_m": 0.082,
+    "hours_over_rim": 1.5
+   },
+   "01311875": {
+    "peak_m": 1.262,
+    "ceiling_in": 9.4,
+    "over_rim_m": 0.052,
+    "hours_over_rim": 1.2
+   }
+  }
+ }
+}
