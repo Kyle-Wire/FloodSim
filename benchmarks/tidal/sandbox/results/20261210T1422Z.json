@@ -1,0 +1,818 @@
+{
+ "run": "2026-12-10T14:22:50.812Z",
+ "cases": [
+  {
+   "case": "T7",
+   "offsiteIn": 0,
+   "offsiteOut": 0,
+   "wallSeconds": 133.218,
+   "series": [
+    {
+     "t": 300,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 600,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 900,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 1200,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 1500,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 1800,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 2100,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 2400,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 2700,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 3000,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 3300,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 3600,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 3900,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 4200,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 4500,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 4800,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 5100,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 5400,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 5700,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 6000,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 6300,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 6600,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 6900,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 7200,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 7500,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 7800,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 8100,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 8400,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 8700,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 9000,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 9300,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 9600,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 9900,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 10200,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 10500,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 10800,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    }
+   ],
+   "maxDepth": 0,
+   "end": {
+    "t": 10800,
+    "depth": 0,
+    "level": null,
+    "tide": 1.46
+   },
+   "earlyHead": null,
+   "earlyNode": null,
+   "swmm": {
+    "externalInflow": null,
+    "dryWeatherInflow": null,
+    "externalOutflow": null,
+    "flooding": null,
+    "initialStored": null,
+    "finalStored": null,
+    "errorPct": null
+   },
+   "totals": {
+    "toNetwork": 0,
+    "toSurface": 0,
+    "overflowReturned": 0,
+    "overflowLost": 0,
+    "roofToSewer": 0,
+    "backflow": 0,
+    "latOut": 0,
+    "extra": 0,
+    "outfallReturned": 0
+   },
+   "network": {
+    "nodes": 0,
+    "pipes": 0,
+    "inlets": 0,
+    "tideOutfalls": [],
+    "offsite": 0,
+    "endInlet": false
+   },
+   "rows": [
+    {
+     "check": "T7 bowl at the tide with an edge outlet (1.46 ± 0.05 m)",
+     "pass": false,
+     "got": "dry",
+     "want": "1.460"
+    },
+    {
+     "check": "T7 nothing enters through the off-site outlet",
+     "pass": true,
+     "got": "0.000 m³ in, 0.0 m³ out",
+     "want": "0"
+    }
+   ]
+  },
+  {
+   "case": "T8",
+   "offsiteIn": 0,
+   "offsiteOut": 0,
+   "wallSeconds": 112.375,
+   "series": [
+    {
+     "t": 300,
+     "depth": 0.11397308460164275,
+     "level": 1.0139730607597848,
+     "tide": 0.7
+    },
+    {
+     "t": 600,
+     "depth": 0.11399095818792677,
+     "level": 1.013990934346069,
+     "tide": 0.7
+    },
+    {
+     "t": 900,
+     "depth": 0.1139930548212988,
+     "level": 1.013993030979441,
+     "tide": 0.7
+    },
+    {
+     "t": 1200,
+     "depth": 0.11399321148722426,
+     "level": 1.0139931876453663,
+     "tide": 0.7
+    },
+    {
+     "t": 1500,
+     "depth": 0.11399323184017948,
+     "level": 1.0139932079983216,
+     "tide": 0.7
+    },
+    {
+     "t": 1800,
+     "depth": 0.11399323436800417,
+     "level": 1.0139932105261462,
+     "tide": 0.7
+    },
+    {
+     "t": 2100,
+     "depth": 0.11399323467726977,
+     "level": 1.013993210835412,
+     "tide": 0.7
+    },
+    {
+     "t": 2400,
+     "depth": 0.11399323467726953,
+     "level": 1.0139932108354117,
+     "tide": 0.7
+    },
+    {
+     "t": 2700,
+     "depth": 0.11399323467726953,
+     "level": 1.0139932108354117,
+     "tide": 0.7
+    },
+    {
+     "t": 3000,
+     "depth": 0.1139932346772695,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 3300,
+     "depth": 0.1139932346772695,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 3600,
+     "depth": 0.11399323467726949,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 3900,
+     "depth": 0.11399323467726949,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 4200,
+     "depth": 0.11399323467726949,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 4500,
+     "depth": 0.11399323467726949,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 4800,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 5100,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 5400,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 5700,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 6000,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 6300,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 6600,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 6900,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 7200,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 7500,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 7800,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 8100,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 8400,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 8700,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 9000,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 9300,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 9600,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 9900,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 10200,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 10500,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    },
+    {
+     "t": 10800,
+     "depth": 0.11399323467726946,
+     "level": 1.0139932108354115,
+     "tide": 0.7
+    }
+   ],
+   "maxDepth": 0.11399323467726977,
+   "end": {
+    "t": 10800,
+    "depth": 0.11399323467726946,
+    "level": 1.0139932108354115,
+    "tide": 0.7
+   },
+   "earlyHead": null,
+   "earlyNode": null,
+   "swmm": {
+    "externalInflow": null,
+    "dryWeatherInflow": null,
+    "externalOutflow": null,
+    "flooding": null,
+    "initialStored": null,
+    "finalStored": null,
+    "errorPct": null
+   },
+   "totals": {
+    "toNetwork": 0,
+    "toSurface": 0,
+    "overflowReturned": 0,
+    "overflowLost": 0,
+    "roofToSewer": 0,
+    "backflow": 0,
+    "latOut": 0,
+    "extra": 0,
+    "outfallReturned": 0
+   },
+   "network": {
+    "nodes": 0,
+    "pipes": 0,
+    "inlets": 0,
+    "tideOutfalls": [],
+    "offsite": 0,
+    "endInlet": false
+   },
+   "rows": [
+    {
+     "check": "T8 low tide: the bowl drains through the pipes (< 0.02 m at 3 h)",
+     "pass": false,
+     "got": "0.114 m",
+     "want": "< 0.02"
+    }
+   ]
+  },
+  {
+   "case": "T1",
+   "offsiteIn": 0,
+   "offsiteOut": 0,
+   "wallSeconds": 127.798,
+   "series": [
+    {
+     "t": 300,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 600,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 900,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 1200,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 1500,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 1800,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 2100,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 2400,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 2700,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 3000,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 3300,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 3600,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 3900,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 4200,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 4500,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 4800,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 5100,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 5400,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 5700,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 6000,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 6300,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 6600,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 6900,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 7200,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 7500,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 7800,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 8100,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 8400,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 8700,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 9000,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 9300,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 9600,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 9900,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 10200,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 10500,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    },
+    {
+     "t": 10800,
+     "depth": 0,
+     "level": null,
+     "tide": 1.46
+    }
+   ],
+   "maxDepth": 0,
+   "end": {
+    "t": 10800,
+    "depth": 0,
+    "level": null,
+    "tide": 1.46
+   },
+   "earlyHead": -0.6,
+   "earlyNode": "J0",
+   "swmm": {
+    "externalInflow": 0,
+    "dryWeatherInflow": 0,
+    "externalOutflow": 0,
+    "flooding": 0,
+    "initialStored": 0,
+    "finalStored": 0,
+    "errorPct": 0
+   },
+   "totals": {
+    "toNetwork": 0,
+    "toSurface": 0,
+    "overflowReturned": 0,
+    "overflowLost": 0,
+    "roofToSewer": 0,
+    "backflow": 0,
+    "latOut": 0,
+    "extra": 0,
+    "outfallReturned": 0
+   },
+   "network": {
+    "nodes": 3,
+    "pipes": 2,
+    "inlets": 2,
+    "tideOutfalls": [],
+    "offsite": 1,
+    "endInlet": true
+   },
+   "rows": [
+    {
+     "check": "T1 sensor dry with the switch off",
+     "pass": true,
+     "got": "0.0000 m",
+     "want": "< 0.01"
+    }
+   ]
+  }
+ ]
+}

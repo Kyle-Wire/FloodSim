@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osm version="0.6" generator="test">
+ <bounds minlat="40.0" minlon="-74.1" maxlat="40.1" maxlon="-74.0"/>
+ <node id="1" lat="40.0100000" lon="-74.0500000" version="1"/><node id="2" lat="40.0100000" lon="-74.0490000" version="1"/>
+ <node id="3" lat="40.0110000" lon="-74.0490000" version="1"/><node id="4" lat="40.0110000" lon="-74.0500000" version="1"/>
+ <node id="5" lat="40.0000000" lon="-74.0900000" version="1"/><node id="6" lat="40.0900000" lon="-74.0100000" version="1"/>
+ <node id="7" lat="40.0500000" lon="-74.0900000" version="1"/><node id="8" lat="40.0501000" lon="-74.0900000" version="1"/>
+ <node id="9" lat="40.0105000" lon="-74.0496000" version="1"/><node id="10" lat="40.0105000" lon="-74.0494000" version="1"/><node id="11" lat="40.0107000" lon="-74.0494000" version="1"/>
+ <way id="100" version="1"><nd ref="1"/><nd ref="2"/><nd ref="3"/><nd ref="4"/><nd ref="1"/><tag k="building" v="yes"/><tag k="height" v="9"/></way>
+ <way id="101" version="1"><nd ref="5"/><nd ref="6"/><tag k="highway" v="residential"/><tag k="name" v="Diagonal St"/></way>
+ <way id="102" version="1"><nd ref="7"/><nd ref="8"/><tag k="waterway" v="stream"/></way>
+ <way id="103" version="1"><nd ref="1"/><nd ref="2"/><nd ref="3"/><nd ref="4"/><nd ref="1"/></way>
+ <way id="104" version="1"><nd ref="9"/><nd ref="10"/><nd ref="11"/><nd ref="9"/></way>
+ <relation id="200" version="1"><member type="way" ref="103" role="outer"/><member type="way" ref="104" role="inner"/><tag k="type" v="multipolygon"/><tag k="building" v="apartments"/></relation>
+</osm>

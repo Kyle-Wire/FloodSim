@@ -825,3 +825,40 @@ cell moves inward, that row's ghosts mirror it like a wall (CPU `_fillGhost` and
 rule is unchanged otherwise. The same box then stores exactly what it is fed (`tests/run-outlet-tests.mjs`). Runs
 before this fix with free sides carry the extra water in their books as inflow through the edge. Not yet measured on
 a real run; `test:gpu` must agree before merge.
+
+### F30–F32. One-system sandbox: outfalls, backflow books and a sill (10 Dec 2026; `benchmarks/compound/`)
+
+Found by running rain, a storm drain, a tide edge and a river in one made-up scene with answers fixed first
+(`benchmarks/compound/CASES.md`, `RESULTS.md`).
+
+**F30. Water running up a pipe from its outfall is also put on the outfall's cell.** SWMM reports an outfall's
+`INFLOW` as a positive rate whichever way its pipe runs (seen: pipe −0.30 m³/s, outfall INFLOW +0.30). The coupler
+returns that "inflow" to the outfall's cell, so backflow appears twice: once on the street it comes up into, once in
+the channel it came from, which never gives it up. With a still tide and nothing flowing (K1), the pipe's own sloshing
+put 63 m³ on the channel in 3 h; with the tide coming up the drain (K3), the 1,135 m³ that filled the street was not
+taken from the channel. Where the channel is held by the tide edge the extra leaves through the edge and levels
+stay right; in a pond or a non-tidal creek it stays. `outVol` (reported as what left through each outfall) counts
+backflow as outflow too. Fixed under `tailwater: 'local'`, where the pipes at each returning outfall are read signed.
+
+**F31. An outfall never sees the water standing where it discharges.** Only the one external level (tide or river
+outlet) reaches outfalls, and only those into mapped streams. A river in flood, a surge that has run inland, or a
+full pond does not hold a pipe back: the street drains into water higher than itself, and nothing comes up the pipe
+(K8–K11: the street stays dry beside a river standing 3 ft 8 in above it). Fixed under `tailwater: 'local'` (app
+input `localTail`, off by default): the outfall sees its own cell's water level, and gives up what runs back.
+
+**F32 (lead, not fixed). A sill with vertical faces holds the river 0.40 m higher than the weir formula.** 30 m³/s
+over a 12 m wide, two-cell sill 1.18 m above the bed: critical-flow energy gives 1.54 m upstream; the solver gives
+1.94 m. With 1:5 faces on the same crest it gives 1.69 m (a real broad-crested weir's losses would put it near
+1.6–1.65 m). So about 0.25 m of head comes from the abrupt bed step itself at 2 m cells. Worth a case in the river
+work: lidar road decks and embankments across channels are steps of this kind, and the cycle 2 bridge sites read high.
+One made-up geometry on the CPU solver; not yet checked on the GPU or against a measured weir.
+
+**F33. Empty pipes behind a submerged outfall overshoot at start-up (10 Dec 2026, case K12).** A run starts with dry
+pipes. If an outfall's tailwater is already 2 m above its invert at t = 0, the pipe fills in seconds and the manhole
+head swings to 1.92 m against a 1.50 m tide (0.42 m over) at 8 s, under both outfall rules. The same shock was the
+cause of the K1 and K7 pipe-book fails. Fix: Coupler option `stageRamp` (s), the level an outfall sees rises from its
+invert over the ramp; 900 s when `localTail` (or the tidal thread's `shoreOutfalls`) is on, 0 otherwise. A gated
+outfall is not ramped: it takes no backflow, and a ramp let 7.7 % of the rain out past a shut gate (K5). With it the
+manhole peaks at 1.52 m. Sandbox with 'local': 10 of 12 (was 8 of 11). Still failing: K7 SWMM book −1.17 % on the
+falling-tide gated drain, K8 sill reference (F32). The ramp is a start-up patch; a hot start (pipes pre-filled to the
+initial tailwater) is the cleaner answer and is not built.

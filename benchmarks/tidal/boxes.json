@@ -1,0 +1,144 @@
+{
+ "note": "Fast-loop boxes (FASTLOOP.md amendment A1). bbox = w,s,e,n, drawn to reach open tidal water. 'scored' sensors are the tide-driven ones (triage/onset.csv, CSI >= 0.45); 'info' sensors sit in the box and are reported, not scored. dev_dates: four big sunny-day tides from the DEV episodes plus 2025-03-01, an ordinary spring tide (Sandy Hook 1.16 m NAVD88) picked by rule as the dry control. also_held: the compound thread's TEST days (rain plus tide); never scored or read here.",
+ "dev_dates": [
+  "2024-11-15",
+  "2025-03-01",
+  "2026-09-24",
+  "2024-08-19",
+  "2026-04-18"
+ ],
+ "boxes": [
+  {
+   "key": "hamilton",
+   "name": "Hamilton Beach and Howard Beach, Queens",
+   "bbox": [
+    -73.84,
+    40.644,
+    -73.824,
+    40.661
+   ],
+   "scored_names": [
+    "Q - 161st Ave/99th St",
+    "Q - 102nd St/160th Ave",
+    "Q - 1st St/104th St",
+    "Q - Davenport Ct 1",
+    "Q - Davenport Ct 2",
+    "Q - Russell St 1"
+   ],
+   "info_names": [
+    "Q - Russell St 2",
+    "Q - 164th Dr/104th St"
+   ]
+  },
+  {
+   "key": "beach84",
+   "name": "Beach 84 St, Rockaway, Queens",
+   "bbox": [
+    -73.816,
+    40.588,
+    -73.804,
+    40.599
+   ],
+   "scored_names": [
+    "Q - Beach 84 St",
+    "Q - Beach 84 St (2)"
+   ],
+   "info_names": [
+    "Q - Beach 90th St/ Rockaway Fwy"
+   ]
+  },
+  {
+   "key": "cityisland",
+   "name": "City Island, Bronx",
+   "bbox": [
+    -73.795,
+    40.842,
+    -73.781,
+    40.856
+   ],
+   "scored_names": [
+    "BX - Ditmars St/Hunter Ave 2"
+   ],
+   "info_names": [
+    "BX - Ditmars St/Hunter Ave 1",
+    "BX - Tier St/William Ave",
+    "BX - Cross St/Minnieford Ave",
+    "BX - Centre St/City Island Ave"
+   ]
+  },
+  {
+   "key": "edgemere",
+   "name": "Edgemere, Rockaway, Queens",
+   "bbox": [
+    -73.776,
+    40.5935,
+    -73.762,
+    40.603
+   ],
+   "scored_names": [
+    "Q - Beach 35 St/Beach Channel Dr",
+    "Q - Beach Channel Dr/Beach 38th St"
+   ],
+   "info_names": [
+    "Q - Beach 42nd St/Beach Channel Dr",
+    "Q - Beach 43rd St",
+    "Q - Deerfield Rd/Beach 28th St"
+   ]
+  },
+  {
+   "key": "broadchannel",
+   "name": "Broad Channel, Queens",
+   "bbox": [
+    -73.826,
+    40.603,
+    -73.812,
+    40.614
+   ],
+   "scored_names": [
+    "Q - Church Rd/E 6th Rd"
+   ],
+   "info_names": [
+    "Q - Church Rd/E 7th Rd",
+    "Q - W 16th Rd/Cross Bay Blvd",
+    "Q - W16th Rd/Cross Bay Blvd"
+   ]
+  },
+  {
+   "key": "snakerd",
+   "name": "Brookville Blvd (Snake Rd), Queens",
+   "bbox": [
+    -73.752,
+    40.638,
+    -73.738,
+    40.65
+   ],
+   "scored_names": [
+    "Q - Brookville Blvd/ Snake Rd 1"
+   ],
+   "info_names": [
+    "Q - Brookville Blvd/ Snake Rd 2",
+    "Q - Brookville Blvd/ Snake Rd 3"
+   ]
+  },
+  {
+   "key": "arverne",
+   "name": "Arverne, Rockaway, Queens",
+   "bbox": [
+    -73.796,
+    40.59,
+    -73.783,
+    40.6
+   ],
+   "scored_names": [
+    "Q - Beach Chn Dr/ Beach 59th St"
+   ],
+   "info_names": [
+    "Q - Beach 66th St/Thursby Ave"
+   ]
+  }
+ ],
+ "also_held": [
+  "2026-09-26",
+  "2026-09-27"
+ ]
+}

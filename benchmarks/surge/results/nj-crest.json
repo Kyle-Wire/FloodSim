@@ -1,0 +1,78 @@
+{
+ "run": "2026-12-09_220355_Surge-Existing-conditions",
+ "tide_station": "8531680",
+ "tide_peak": 3.175,
+ "bay_shore_max_wse": 3.2010252475738525,
+ "marks": [
+  {
+   "name": "HWM 6162",
+   "observed": 3.9624,
+   "model": 3.627533257007599,
+   "ground": 3.5409412384033203,
+   "crest_to_sea": 3.582717180252075,
+   "sea_lon": -74.22314,
+   "sea_lat": 40.450045,
+   "local_max_wse": 3.630422830581665
+  },
+  {
+   "name": "HWM 6173",
+   "observed": 3.9624,
+   "model": 4.341782093048096,
+   "ground": 4.341782093048096,
+   "crest_to_sea": 4.341782093048096,
+   "sea_lon": -74.22314,
+   "sea_lat": 40.450045,
+   "local_max_wse": null
+  },
+  {
+   "name": "HWM 6172",
+   "observed": 3.9014400000000005,
+   "model": null,
+   "ground": 1.923221230506897,
+   "crest_to_sea": 1.923221230506897,
+   "sea_lon": -74.22314,
+   "sea_lat": 40.450045,
+   "local_max_wse": 3.1828513145446777
+  },
+  {
+   "name": "HWM 6116",
+   "observed": 3.9624,
+   "model": 4.341782093048096,
+   "ground": 4.341782093048096,
+   "crest_to_sea": 4.341782093048096,
+   "sea_lon": -74.22314,
+   "sea_lat": 40.450045,
+   "local_max_wse": null
+  },
+  {
+   "name": "HWM 6160",
+   "observed": 4.4196,
+   "model": 2.301950514316559,
+   "ground": 2.001141309738159,
+   "crest_to_sea": 4.02314567565918,
+   "sea_lon": -74.213553,
+   "sea_lat": 40.44998,
+   "local_max_wse": 2.3019509315490723
+  },
+  {
+   "name": "HWM 6159",
+   "observed": 4.4196,
+   "model": 2.7242967411875725,
+   "ground": 2.595259189605713,
+   "crest_to_sea": 4.02314567565918,
+   "sea_lon": -74.213553,
+   "sea_lat": 40.44998,
+   "local_max_wse": 2.724296808242798
+  },
+  {
+   "name": "HWM 6161",
+   "observed": 4.08432,
+   "model": null,
+   "ground": 5.956202983856201,
+   "crest_to_sea": 5.956202983856201,
+   "sea_lon": -74.22314,
+   "sea_lat": 40.450045,
+   "local_max_wse": 6.13328218460083
+  }
+ ]
+}

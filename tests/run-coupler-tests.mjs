@@ -81,6 +81,31 @@ const nodes = [
   check('the orifice law of the moment (follow: false) swings on the same manhole', e.spread > 0.01, `spread ${e.spread.toFixed(4)} m³/s`);
 }
 
+{ // tailwater 'local' (benchmarks/compound, FINDINGS F30–F31): an outfall with a return cell sees that cell's water, and
+  // water running up its pipe is taken from the cell. SWMM stands in: the pipe runs backward at 0.3 m³/s while the
+  // outfall's INFLOW reads +0.3, as SWMM reports it
+  const nodesL = [node('J0', 4, 4), node('O2', 30, 30, { outfall: true, toStream: true, invert: 8 })], run = (tailwater, depth, extra = {}, gated = false) => {
+    const net = { nodes: gated ? nodesL.map(n => (n.outfall ? { ...n, gated: true } : n)) : nodesL, pipes: [{ name: 'C0', from: 0, to: 1 }], inlets: [{ node: 0, cell: 2 * nx + 2, grates: 1 }], opts: DESIGN_DEFAULTS }, set = [];
+    const swmm = { index: (kind, name) => (kind === 'NODE' ? nodesL.findIndex(n => n.name === name) : 0), setLatFlow() {}, setOutfallStage(i, z) { set.push(z); },
+      stepTo(t, cb) { for (let k = 0; k < 4; k++) cb(0.5); }, node: (what, i) => (what === 'INFLOW' && i === 1 ? 0.3 : what === 'HEAD' ? 8 : 0), link: (what) => (what === 'FLOW' ? -0.3 : 0) };
+    const zs = new Float32Array(nx * ny).fill(10), returns = outfallCells(nodesL, W, sim, new Set([2 * nx + 2]));
+    const cp = new Coupler({ rainRate: 0 }, net, swmm, zs, { interval: 2, returns, ...(tailwater ? { tailwater } : {}), ...extra });
+    const h = new Float64Array(cp.count); h[1] = depth;
+    const q = cp.step(new Float64Array(cp.count), h, 2, 2), vol = new Float64Array(cp.count); vol[1] = q[1] * 2; cp.step(vol, h, 2, 4);
+    return { q: q[1], set, totals: cp.totals };
+  };
+  const off = run(null, 1.5), on = run('local', 1.5), dry = run('local', 0);
+  const rampd = run('local', 1.5, { stageRamp: 8 }), rampG = run('local', 1.5, { stageRamp: 8 }, true);
+  check("stageRamp: the level an outfall sees rises from its invert (8 m) to its cell's water (11.5 m) over the ramp (benchmarks/compound K12)", Math.abs(rampd.set[0] - (8 + 3.5 * 2 / 8)) < 1e-6 && Math.abs(rampd.set[1] - (8 + 3.5 * 4 / 8)) < 1e-6, JSON.stringify(rampd.set));
+  check('stageRamp: a gated outfall is not ramped (it would drain against a low level)', rampG.set.every(z => Math.abs(z - 11.5) < 1e-6), JSON.stringify(rampG.set));
+  check("tailwater 'stage' (default): no stage without an external level, and the backward pipe's volume is put ON the cell (F30, kept as it was)", off.set.length === 0 && Math.abs(off.q + 0.3) < 1e-6 && !('outfallDrawn' in off.totals), `${off.q}`);
+  check("tailwater 'local': the outfall sees its cell's water (bed 10 + 1.5 m)", on.set.length > 0 && on.set.every(z => Math.abs(z - 11.5) < 1e-6), JSON.stringify(on.set));
+  check("tailwater 'local': water running up the pipe is taken from the cell and booked", Math.abs(on.q - 0.3) < 1e-6 && Math.abs(on.totals.outfallDrawn - 0.6) < 1e-6 && on.totals.outfallReturned === 0, `${on.q}, drawn ${on.totals.outfallDrawn}`);
+  check("tailwater 'local': a dry cell leaves the outfall at its invert (a free fall)", dry.set.every(z => z === 8), JSON.stringify(dry.set));
+  let threw = false; try { new Coupler({ rainRate: 0 }, { nodes: nodesL, pipes: [], inlets: [], opts: DESIGN_DEFAULTS }, { index: () => 0 }, new Float32Array(4), { tailwater: 'tide' }); } catch { threw = true; }
+  check('an unknown tailwater rule is refused', threw);
+}
+
 { // books: backflow per grate. Two grates on two manholes, one pressurised 0.5 m above a dry street, one not: the
   // pressurised one's backVol is the whole of totals.backflow, the other's is 0, and neither took water in
   const net = { nodes: [node('J0', 4, 4), node('J1', 4, 4), node('O1', 10, 10, { outfall: true })], pipes: [], inlets: [{ node: 0, cell: 0, grates: 1 }, { node: 1, cell: 1, grates: 1 }], opts: DESIGN_DEFAULTS };

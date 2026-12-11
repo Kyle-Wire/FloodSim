@@ -1,0 +1,246 @@
+{
+ "source": "FloodNet NYC via NYC Open Data (kb2e-tjy3, aq7i-eu5q), read 2026-12-09; NOAA CO-OPS 8518750 hourly heights",
+ "seed": 31,
+ "episodes": [
+  {
+   "start": "2023-09-29",
+   "days": 1,
+   "role": "DEV",
+   "tidal_wet": 11,
+   "tidal_active": 25,
+   "inland_wet": 12,
+   "battery_above_mhhw_m": 0.6,
+   "tide_high": true,
+   "median_peak_in": 8.1
+  },
+  {
+   "start": "2025-07-14",
+   "days": 1,
+   "role": "TEST",
+   "tidal_wet": 10,
+   "tidal_active": 40,
+   "inland_wet": 10,
+   "battery_above_mhhw_m": 0.21,
+   "tide_high": true
+  },
+  {
+   "start": "2025-07-31",
+   "days": 1,
+   "role": "SEALED",
+   "tidal_wet": 9,
+   "tidal_active": 40,
+   "inland_wet": 22,
+   "battery_above_mhhw_m": 0.07,
+   "tide_high": true
+  },
+  {
+   "start": "2025-10-30",
+   "days": 1,
+   "role": "DEV",
+   "tidal_wet": 24,
+   "tidal_active": 41,
+   "inland_wet": 102,
+   "battery_above_mhhw_m": 0.79,
+   "tide_high": true,
+   "median_peak_in": 8.8
+  },
+  {
+   "start": "2026-05-20",
+   "days": 1,
+   "role": "TEST",
+   "tidal_wet": 14,
+   "tidal_active": 53,
+   "inland_wet": 80,
+   "battery_above_mhhw_m": -0.02,
+   "tide_high": true
+  },
+  {
+   "start": "2026-07-05",
+   "days": 2,
+   "role": "DEV",
+   "tidal_wet": 15,
+   "tidal_active": 58,
+   "inland_wet": 24,
+   "battery_above_mhhw_m": 0.19,
+   "tide_high": true,
+   "median_peak_in": 3.5
+  },
+  {
+   "start": "2026-07-18",
+   "days": 1,
+   "role": "SEALED",
+   "tidal_wet": 13,
+   "tidal_active": 58,
+   "inland_wet": 64,
+   "battery_above_mhhw_m": 0.18,
+   "tide_high": true
+  },
+  {
+   "start": "2026-08-03",
+   "days": 1,
+   "role": "TEST",
+   "tidal_wet": 15,
+   "tidal_active": 58,
+   "inland_wet": 19,
+   "battery_above_mhhw_m": 0.13,
+   "tide_high": true
+  },
+  {
+   "start": "2026-08-07",
+   "days": 1,
+   "role": "SEALED",
+   "tidal_wet": 12,
+   "tidal_active": 58,
+   "inland_wet": 16,
+   "battery_above_mhhw_m": 0.14,
+   "tide_high": true
+  },
+  {
+   "start": "2026-08-20",
+   "days": 1,
+   "role": "DEV",
+   "tidal_wet": 19,
+   "tidal_active": 58,
+   "inland_wet": 77,
+   "battery_above_mhhw_m": -0.01,
+   "tide_high": true,
+   "median_peak_in": 2.7
+  },
+  {
+   "start": "2026-08-23",
+   "days": 1,
+   "role": "TEST",
+   "tidal_wet": 10,
+   "tidal_active": 58,
+   "inland_wet": 54,
+   "battery_above_mhhw_m": 0.04,
+   "tide_high": true
+  },
+  {
+   "start": "2026-08-27",
+   "days": 1,
+   "role": "DEV",
+   "tidal_wet": 10,
+   "tidal_active": 58,
+   "inland_wet": 10,
+   "battery_above_mhhw_m": 0.16,
+   "tide_high": true,
+   "median_peak_in": 4.9
+  },
+  {
+   "start": "2026-09-26",
+   "days": 2,
+   "role": "TEST",
+   "tidal_wet": 31,
+   "tidal_active": 58,
+   "inland_wet": 22,
+   "battery_above_mhhw_m": 0.97,
+   "tide_high": true
+  },
+  {
+   "start": "2026-11-12",
+   "days": 1,
+   "role": "SEALED",
+   "tidal_wet": 17,
+   "tidal_active": 57,
+   "inland_wet": 42,
+   "battery_above_mhhw_m": 0.39,
+   "tide_high": true
+  }
+ ],
+ "dev_episodes": [
+  [
+   "2023-09-29"
+  ],
+  [
+   "2026-07-05",
+   "2026-07-06"
+  ]
+ ],
+ "sites": [
+  {
+   "sensor": "Q-russell-st-1-07zqc0",
+   "name": "Q - Russell St 1",
+   "lat": 40.654312,
+   "lon": -73.831566,
+   "borough": "Queens",
+   "low_point_offset_in": "6.10",
+   "peak_in": {
+    "2023-09-29": 8.07,
+    "2026-07-05": 0.83
+   }
+  },
+  {
+   "sensor": "Q-beach-66th-st-thursby-ave-1a5vs0",
+   "name": "Q - Beach 66th St/Thursby Ave",
+   "lat": 40.595956,
+   "lon": -73.795556,
+   "borough": "Queens",
+   "low_point_offset_in": "7.44",
+   "peak_in": {
+    "2023-09-29": 6.85,
+    "2026-07-05": 0.0
+   }
+  },
+  {
+   "sensor": "Q-231st-st-148th-ave-1edkw0",
+   "name": "Q - 231st St/ 148th Ave",
+   "lat": 40.655678,
+   "lon": -73.751291,
+   "borough": "Queens",
+   "low_point_offset_in": "6.73",
+   "peak_in": {
+    "2023-09-29": 0.0,
+    "2026-07-05": 0.94
+   }
+  },
+  {
+   "sensor": "SI-grimsby-st-mapleton-ave-1de5w0",
+   "name": "SI - Grimsby St/ Mapleton Ave",
+   "lat": 40.574836,
+   "lon": -74.093448,
+   "borough": "Staten Island",
+   "low_point_offset_in": "7.68",
+   "peak_in": {
+    "2023-09-29": 0.0,
+    "2026-07-05": 9.61
+   }
+  },
+  {
+   "sensor": "SI-quincy-ave-iona-st-1deh00",
+   "name": "SI - Quincy Ave/Iona St",
+   "lat": 40.576402,
+   "lon": -74.084275,
+   "borough": "Staten Island",
+   "low_point_offset_in": "3.70",
+   "peak_in": {
+    "2023-09-29": 5.59,
+    "2026-07-05": 0.0
+   }
+  },
+  {
+   "sensor": "BX-centre-st-city-island-ave-1gmzg0",
+   "name": "BX - Centre St/City Island Ave",
+   "lat": 40.844349,
+   "lon": -73.785508,
+   "borough": "Bronx",
+   "low_point_offset_in": "11.42",
+   "peak_in": {
+    "2023-09-29": 0.0,
+    "2026-07-05": 0.0
+   }
+  },
+  {
+   "sensor": "SI-mclaughlin-st-agnes-pl-1aigk0",
+   "name": "SI - McLaughlin St/Agnes Pl",
+   "lat": 40.589132,
+   "lon": -74.072692,
+   "borough": "Staten Island",
+   "low_point_offset_in": "14.06",
+   "peak_in": {
+    "2023-09-29": 0.0,
+    "2026-07-05": 0.0
+   }
+  }
+ ]
+}

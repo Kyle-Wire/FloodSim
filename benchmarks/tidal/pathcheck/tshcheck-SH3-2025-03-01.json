@@ -1,0 +1,1166 @@
+{
+ "hamilton": {
+  "TO": {
+   "run": "2026-12-09_235621_Tide-replay-Existing-condition",
+   "wall_s": 1114,
+   "peak_tide_m": 1.112,
+   "n_outfalls": 19,
+   "n_offsite": 19,
+   "shore_outfalls": [],
+   "books": {
+    "into_pipes_m3": 115092,
+    "backflow_up_inlets_m3": 0,
+    "returned_at_outfalls_m3": 0,
+    "offsite_outflow_m3": 114700,
+    "swmm_external_in_m3": 115.08,
+    "swmm_external_out_m3": 114.692,
+    "swmm_error_pct": -0.023,
+    "surface_mass_rel": -1.700570827214361e-05
+   },
+   "continuity": [
+    "Continuity Error (%) .....        -0.023"
+   ],
+   "sensors": [
+    {
+     "sensor": "Q - 161st Ave/99th St",
+     "nearest_shore_outfall": null,
+     "nearest_inlets": [
+      {
+       "m": 11,
+       "node": "J247",
+       "rim_m": 1.22,
+       "max_head_m": -3.762,
+       "head_over_rim_m": -4.985,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 44,
+       "node": "J257",
+       "rim_m": -1.62,
+       "max_head_m": -1.632,
+       "head_over_rim_m": -0.012,
+       "taken_in_m3": 56134.7,
+       "grates": 1,
+       "max_gutter_depth_m": 2.721,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 5020,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 60,
+       "node": "J256",
+       "rim_m": 1.46,
+       "max_head_m": -0.268,
+       "head_over_rim_m": -1.725,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      }
+     ]
+    },
+    {
+     "sensor": "Q - 102nd St/160th Ave",
+     "nearest_shore_outfall": null,
+     "nearest_inlets": [
+      {
+       "m": 11,
+       "node": "J159",
+       "rim_m": 1.12,
+       "max_head_m": -3.528,
+       "head_over_rim_m": -4.646,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 11,
+       "node": "J179",
+       "rim_m": 1.0,
+       "max_head_m": -0.577,
+       "head_over_rim_m": -1.575,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 17,
+       "node": "J163",
+       "rim_m": 1.08,
+       "max_head_m": -3.487,
+       "head_over_rim_m": -4.568,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      }
+     ]
+    },
+    {
+     "sensor": "Q - 1st St/104th St",
+     "nearest_shore_outfall": null,
+     "nearest_inlets": [
+      {
+       "m": 174,
+       "node": "J138",
+       "rim_m": 2.27,
+       "max_head_m": 0.4,
+       "head_over_rim_m": -1.875,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 197,
+       "node": "J146",
+       "rim_m": 1.18,
+       "max_head_m": -1.034,
+       "head_over_rim_m": -2.211,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 201,
+       "node": "J147",
+       "rim_m": 1.22,
+       "max_head_m": -1.077,
+       "head_over_rim_m": -2.302,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      }
+     ]
+    },
+    {
+     "sensor": "Q - Davenport Ct 1",
+     "nearest_shore_outfall": null,
+     "nearest_inlets": [
+      {
+       "m": 144,
+       "node": "J252",
+       "rim_m": 1.63,
+       "max_head_m": -0.175,
+       "head_over_rim_m": -1.8,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 146,
+       "node": "J250",
+       "rim_m": 1.71,
+       "max_head_m": -0.092,
+       "head_over_rim_m": -1.8,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 173,
+       "node": "J189",
+       "rim_m": 1.72,
+       "max_head_m": -2.284,
+       "head_over_rim_m": -4.005,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      }
+     ]
+    },
+    {
+     "sensor": "Q - Davenport Ct 2",
+     "nearest_shore_outfall": null,
+     "nearest_inlets": [
+      {
+       "m": 144,
+       "node": "J252",
+       "rim_m": 1.63,
+       "max_head_m": -0.175,
+       "head_over_rim_m": -1.8,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 146,
+       "node": "J250",
+       "rim_m": 1.71,
+       "max_head_m": -0.092,
+       "head_over_rim_m": -1.8,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 173,
+       "node": "J189",
+       "rim_m": 1.72,
+       "max_head_m": -2.284,
+       "head_over_rim_m": -4.005,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      }
+     ]
+    },
+    {
+     "sensor": "Q - Russell St 1",
+     "nearest_shore_outfall": null,
+     "nearest_inlets": [
+      {
+       "m": 112,
+       "node": "J144",
+       "rim_m": 1.08,
+       "max_head_m": -0.796,
+       "head_over_rim_m": -1.875,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 119,
+       "node": "J250",
+       "rim_m": 1.71,
+       "max_head_m": -0.092,
+       "head_over_rim_m": -1.8,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 120,
+       "node": "J255",
+       "rim_m": -1.62,
+       "max_head_m": -1.371,
+       "head_over_rim_m": 0.249,
+       "taken_in_m3": 56100.3,
+       "grates": 1,
+       "max_gutter_depth_m": 2.72,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 15562,
+       "grate_orifice_at_max_head_m3s": 0.265
+      }
+     ]
+    }
+   ],
+   "over_rim_max_in_first_15_min": [
+    "J255"
+   ],
+   "over_rim_early_m_and_s": {
+    "J255": [
+     0.249,
+     24
+    ]
+   },
+   "offsite_gated": 0,
+   "offsite_at_tide": 0,
+   "area": {
+    "wet_over_5cm_m2": 960284,
+    "wet_over_30cm_m2": 936812,
+    "newly_wet_over_5cm_m2": 118884,
+    "newly_wet_over_30cm_m2": 95544
+   },
+   "over_rim_ever": [
+    "J255"
+   ],
+   "total_back_m3": 0,
+   "total_ret_m3": 0
+  },
+  "SH3": {
+   "run": "2026-12-10_165625_Tide-replay-Existing-condition",
+   "wall_s": 1223,
+   "peak_tide_m": 1.112,
+   "n_outfalls": 23,
+   "n_offsite": 19,
+   "shore_outfalls": [
+    {
+     "name": "O213X",
+     "lonlat": [
+      -73.836624,
+      40.648595
+     ],
+     "invert_m": -1.17,
+     "ground_m": 1.89,
+     "max_head_m": 1.112,
+     "t_max_h": 14.1,
+     "return_cell_wet_at_start": true,
+     "start_depth_m": 1.4,
+     "any_wet_within_2_cells": true
+    },
+    {
+     "name": "O182X",
+     "lonlat": [
+      -73.831077,
+      40.649989
+     ],
+     "invert_m": -6.95,
+     "ground_m": 1.48,
+     "max_head_m": 1.112,
+     "t_max_h": 14.1,
+     "return_cell_wet_at_start": true,
+     "start_depth_m": 1.35,
+     "any_wet_within_2_cells": true
+    },
+    {
+     "name": "O61X",
+     "lonlat": [
+      -73.83608,
+      40.649292
+     ],
+     "invert_m": -4.02,
+     "ground_m": 1.83,
+     "max_head_m": 1.112,
+     "t_max_h": 14.1,
+     "return_cell_wet_at_start": true,
+     "start_depth_m": 2.3,
+     "any_wet_within_2_cells": true
+    },
+    {
+     "name": "O214X",
+     "lonlat": [
+      -73.836236,
+      40.647141
+     ],
+     "invert_m": 0.2,
+     "ground_m": 1.82,
+     "max_head_m": 1.112,
+     "t_max_h": 14.1,
+     "return_cell_wet_at_start": true,
+     "start_depth_m": 2.12,
+     "any_wet_within_2_cells": true
+    }
+   ],
+   "books": {
+    "into_pipes_m3": 5103,
+    "backflow_up_inlets_m3": 885,
+    "returned_at_outfalls_m3": 7575,
+    "offsite_outflow_m3": 1895,
+    "swmm_external_in_m3": 9.397,
+    "swmm_external_out_m3": 6.062,
+    "swmm_error_pct": -5.296,
+    "surface_mass_rel": -1.7661061407806333e-05
+   },
+   "continuity": [
+    "Continuity Error (%) .....        -5.296"
+   ],
+   "sensors": [
+    {
+     "sensor": "Q - 161st Ave/99th St",
+     "nearest_shore_outfall": {
+      "name": "O182X",
+      "m": 760
+     },
+     "nearest_inlets": [
+      {
+       "m": 11,
+       "node": "J247",
+       "rim_m": 1.22,
+       "max_head_m": 1.118,
+       "head_over_rim_m": -0.104,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": 0,
+       "ret_m3": 0,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 44,
+       "node": "J257",
+       "rim_m": -1.62,
+       "max_head_m": 1.12,
+       "head_over_rim_m": 2.74,
+       "taken_in_m3": 1764.4,
+       "grates": 1,
+       "max_gutter_depth_m": 2.744,
+       "back_m3": 3.8,
+       "ret_m3": 0,
+       "surcharged_s": 82284,
+       "grate_orifice_at_max_head_m3s": 0.88
+      },
+      {
+       "m": 60,
+       "node": "J256",
+       "rim_m": 1.46,
+       "max_head_m": -0.268,
+       "head_over_rim_m": -1.725,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": 0,
+       "ret_m3": 0,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      }
+     ]
+    },
+    {
+     "sensor": "Q - 102nd St/160th Ave",
+     "nearest_shore_outfall": {
+      "name": "O182X",
+      "m": 976
+     },
+     "nearest_inlets": [
+      {
+       "m": 11,
+       "node": "J159",
+       "rim_m": 1.12,
+       "max_head_m": 1.114,
+       "head_over_rim_m": -0.004,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": 0,
+       "ret_m3": 0,
+       "surcharged_s": 2882,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 11,
+       "node": "J179",
+       "rim_m": 1.0,
+       "max_head_m": 1.117,
+       "head_over_rim_m": 0.119,
+       "taken_in_m3": 3.5,
+       "grates": 1,
+       "max_gutter_depth_m": 0.09,
+       "back_m3": 3.4,
+       "ret_m3": 0,
+       "surcharged_s": 4976,
+       "grate_orifice_at_max_head_m3s": 0.183
+      },
+      {
+       "m": 17,
+       "node": "J163",
+       "rim_m": 1.08,
+       "max_head_m": 1.114,
+       "head_over_rim_m": 0.034,
+       "taken_in_m3": 2.2,
+       "grates": 1,
+       "max_gutter_depth_m": 0.052,
+       "back_m3": 2.6,
+       "ret_m3": 0,
+       "surcharged_s": 3872,
+       "grate_orifice_at_max_head_m3s": 0.097
+      }
+     ]
+    },
+    {
+     "sensor": "Q - 1st St/104th St",
+     "nearest_shore_outfall": {
+      "name": "O182X",
+      "m": 689
+     },
+     "nearest_inlets": [
+      {
+       "m": 174,
+       "node": "J138",
+       "rim_m": 2.27,
+       "max_head_m": 1.288,
+       "head_over_rim_m": -0.987,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": 0,
+       "ret_m3": 0,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 197,
+       "node": "J146",
+       "rim_m": 1.18,
+       "max_head_m": 1.183,
+       "head_over_rim_m": 0.006,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": 0,
+       "ret_m3": 0,
+       "surcharged_s": 38,
+       "grate_orifice_at_max_head_m3s": 0.04
+      },
+      {
+       "m": 201,
+       "node": "J147",
+       "rim_m": 1.22,
+       "max_head_m": 1.179,
+       "head_over_rim_m": -0.046,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": 0,
+       "ret_m3": 0,
+       "surcharged_s": 4,
+       "grate_orifice_at_max_head_m3s": 0.0
+      }
+     ]
+    },
+    {
+     "sensor": "Q - Davenport Ct 1",
+     "nearest_shore_outfall": {
+      "name": "O182X",
+      "m": 380
+     },
+     "nearest_inlets": [
+      {
+       "m": 144,
+       "node": "J252",
+       "rim_m": 1.63,
+       "max_head_m": 1.574,
+       "head_over_rim_m": -0.052,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": 0,
+       "ret_m3": 0,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 146,
+       "node": "J250",
+       "rim_m": 1.71,
+       "max_head_m": 1.958,
+       "head_over_rim_m": 0.25,
+       "taken_in_m3": 0.1,
+       "grates": 1,
+       "max_gutter_depth_m": 0.046,
+       "back_m3": 0.2,
+       "ret_m3": 0,
+       "surcharged_s": 10,
+       "grate_orifice_at_max_head_m3s": 0.266
+      },
+      {
+       "m": 173,
+       "node": "J189",
+       "rim_m": 1.72,
+       "max_head_m": 1.43,
+       "head_over_rim_m": -0.292,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": 0,
+       "ret_m3": 0,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      }
+     ]
+    },
+    {
+     "sensor": "Q - Davenport Ct 2",
+     "nearest_shore_outfall": {
+      "name": "O182X",
+      "m": 380
+     },
+     "nearest_inlets": [
+      {
+       "m": 144,
+       "node": "J252",
+       "rim_m": 1.63,
+       "max_head_m": 1.574,
+       "head_over_rim_m": -0.052,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": 0,
+       "ret_m3": 0,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 146,
+       "node": "J250",
+       "rim_m": 1.71,
+       "max_head_m": 1.958,
+       "head_over_rim_m": 0.25,
+       "taken_in_m3": 0.1,
+       "grates": 1,
+       "max_gutter_depth_m": 0.046,
+       "back_m3": 0.2,
+       "ret_m3": 0,
+       "surcharged_s": 10,
+       "grate_orifice_at_max_head_m3s": 0.266
+      },
+      {
+       "m": 173,
+       "node": "J189",
+       "rim_m": 1.72,
+       "max_head_m": 1.43,
+       "head_over_rim_m": -0.292,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": 0,
+       "ret_m3": 0,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      }
+     ]
+    },
+    {
+     "sensor": "Q - Russell St 1",
+     "nearest_shore_outfall": {
+      "name": "O182X",
+      "m": 482
+     },
+     "nearest_inlets": [
+      {
+       "m": 112,
+       "node": "J144",
+       "rim_m": 1.08,
+       "max_head_m": 1.116,
+       "head_over_rim_m": 0.038,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": 0,
+       "ret_m3": 0,
+       "surcharged_s": 3952,
+       "grate_orifice_at_max_head_m3s": 0.103
+      },
+      {
+       "m": 119,
+       "node": "J250",
+       "rim_m": 1.71,
+       "max_head_m": 1.958,
+       "head_over_rim_m": 0.25,
+       "taken_in_m3": 0.1,
+       "grates": 1,
+       "max_gutter_depth_m": 0.046,
+       "back_m3": 0.2,
+       "ret_m3": 0,
+       "surcharged_s": 10,
+       "grate_orifice_at_max_head_m3s": 0.266
+      },
+      {
+       "m": 120,
+       "node": "J255",
+       "rim_m": -1.62,
+       "max_head_m": 1.124,
+       "head_over_rim_m": 2.744,
+       "taken_in_m3": 1855.5,
+       "grates": 1,
+       "max_gutter_depth_m": 2.743,
+       "back_m3": 804.6,
+       "ret_m3": 0,
+       "surcharged_s": 82420,
+       "grate_orifice_at_max_head_m3s": 0.88
+      }
+     ]
+    }
+   ],
+   "over_rim_max_in_first_15_min": [
+    "J184",
+    "J191",
+    "J221",
+    "J222",
+    "J225",
+    "J226",
+    "J229",
+    "J231",
+    "J250",
+    "J253"
+   ],
+   "over_rim_early_m_and_s": {
+    "J184": [
+     0.04,
+     900
+    ],
+    "J191": [
+     0.224,
+     898
+    ],
+    "J221": [
+     0.435,
+     842
+    ],
+    "J222": [
+     0.153,
+     864
+    ],
+    "J225": [
+     0.093,
+     828
+    ],
+    "J226": [
+     0.113,
+     842
+    ],
+    "J229": [
+     0.006,
+     842
+    ],
+    "J231": [
+     0.163,
+     868
+    ],
+    "J250": [
+     0.25,
+     888
+    ],
+    "J253": [
+     0.198,
+     900
+    ]
+   },
+   "offsite_gated": 19,
+   "offsite_at_tide": 19,
+   "area": {
+    "wet_over_5cm_m2": 960916,
+    "wet_over_30cm_m2": 936876,
+    "newly_wet_over_5cm_m2": 119516,
+    "newly_wet_over_30cm_m2": 95608
+   },
+   "over_rim_ever": [
+    "J140",
+    "J142",
+    "J144",
+    "J145",
+    "J146",
+    "J158",
+    "J163",
+    "J178",
+    "J179",
+    "J180",
+    "J184",
+    "J185",
+    "J186",
+    "J187",
+    "J188",
+    "J191",
+    "J192",
+    "J194",
+    "J221",
+    "J222",
+    "J225",
+    "J226",
+    "J229",
+    "J231",
+    "J238",
+    "J240",
+    "J241",
+    "J250",
+    "J253",
+    "J255",
+    "J257"
+   ],
+   "total_back_m3": 885,
+   "total_ret_m3": 0
+  }
+ },
+ "beach84": {
+  "TO": {
+   "run": "2026-12-10_000959_Tide-replay-Existing-condition",
+   "wall_s": 759,
+   "peak_tide_m": 1.112,
+   "n_outfalls": 13,
+   "n_offsite": 13,
+   "shore_outfalls": [],
+   "books": {
+    "into_pipes_m3": 0,
+    "backflow_up_inlets_m3": 0,
+    "returned_at_outfalls_m3": 0,
+    "offsite_outflow_m3": 0,
+    "swmm_external_in_m3": 0,
+    "swmm_external_out_m3": 0,
+    "swmm_error_pct": 0,
+    "surface_mass_rel": -3.2710170406032858e-06
+   },
+   "continuity": [
+    "Continuity Error (%) .....         0.000"
+   ],
+   "sensors": [
+    {
+     "sensor": "Q - Beach 84 St",
+     "nearest_shore_outfall": null,
+     "nearest_inlets": [
+      {
+       "m": 76,
+       "node": "J91",
+       "rim_m": 1.21,
+       "max_head_m": -0.892,
+       "head_over_rim_m": -2.1,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 93,
+       "node": "J104",
+       "rim_m": 1.77,
+       "max_head_m": 0.193,
+       "head_over_rim_m": -1.575,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 93,
+       "node": "J92",
+       "rim_m": 1.62,
+       "max_head_m": -1.814,
+       "head_over_rim_m": -3.434,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      }
+     ]
+    },
+    {
+     "sensor": "Q - Beach 84 St (2)",
+     "nearest_shore_outfall": null,
+     "nearest_inlets": [
+      {
+       "m": 38,
+       "node": "J91",
+       "rim_m": 1.21,
+       "max_head_m": -0.892,
+       "head_over_rim_m": -2.1,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 113,
+       "node": "J87",
+       "rim_m": 0.54,
+       "max_head_m": -1.258,
+       "head_over_rim_m": -1.8,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 128,
+       "node": "J104",
+       "rim_m": 1.77,
+       "max_head_m": 0.193,
+       "head_over_rim_m": -1.575,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": null,
+       "ret_m3": null,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      }
+     ]
+    }
+   ],
+   "over_rim_max_in_first_15_min": [],
+   "over_rim_early_m_and_s": {},
+   "offsite_gated": 0,
+   "offsite_at_tide": 0,
+   "area": {
+    "wet_over_5cm_m2": 761760,
+    "wet_over_30cm_m2": 756664,
+    "newly_wet_over_5cm_m2": 8480,
+    "newly_wet_over_30cm_m2": 3388
+   },
+   "over_rim_ever": [],
+   "total_back_m3": 0,
+   "total_ret_m3": 0
+  },
+  "SH3": {
+   "run": "2026-12-10_171032_Tide-replay-Existing-condition",
+   "wall_s": 774,
+   "peak_tide_m": 1.112,
+   "n_outfalls": 17,
+   "n_offsite": 12,
+   "shore_outfalls": [
+    {
+     "name": "O105X",
+     "lonlat": [
+      -73.806592,
+      40.592264
+     ],
+     "invert_m": -1.29,
+     "ground_m": 1.78,
+     "max_head_m": 1.112,
+     "t_max_h": 14.1,
+     "return_cell_wet_at_start": true,
+     "start_depth_m": 2.3,
+     "any_wet_within_2_cells": true
+    },
+    {
+     "name": "O49X",
+     "lonlat": [
+      -73.81184,
+      40.591544
+     ],
+     "invert_m": -2.99,
+     "ground_m": 1.35,
+     "max_head_m": 1.112,
+     "t_max_h": 14.1,
+     "return_cell_wet_at_start": true,
+     "start_depth_m": 1.35,
+     "any_wet_within_2_cells": true
+    },
+    {
+     "name": "O25X",
+     "lonlat": [
+      -73.813486,
+      40.590723
+     ],
+     "invert_m": -0.59,
+     "ground_m": 2.05,
+     "max_head_m": 1.112,
+     "t_max_h": 14.1,
+     "return_cell_wet_at_start": false,
+     "start_depth_m": 0.0,
+     "any_wet_within_2_cells": false
+    },
+    {
+     "name": "O73X",
+     "lonlat": [
+      -73.813462,
+      40.590714
+     ],
+     "invert_m": -1.1,
+     "ground_m": 2.18,
+     "max_head_m": 1.112,
+     "t_max_h": 14.1,
+     "return_cell_wet_at_start": false,
+     "start_depth_m": 0.0,
+     "any_wet_within_2_cells": false
+    },
+    {
+     "name": "O95X",
+     "lonlat": [
+      -73.80499,
+      40.597311
+     ],
+     "invert_m": -0.38,
+     "ground_m": 1.27,
+     "max_head_m": 1.112,
+     "t_max_h": 14.1,
+     "return_cell_wet_at_start": true,
+     "start_depth_m": 1.14,
+     "any_wet_within_2_cells": true
+    }
+   ],
+   "books": {
+    "into_pipes_m3": 58,
+    "backflow_up_inlets_m3": 70,
+    "returned_at_outfalls_m3": 2728,
+    "offsite_outflow_m3": 0,
+    "swmm_external_in_m3": 1.693,
+    "swmm_external_out_m3": 1.162,
+    "swmm_error_pct": -12.887,
+    "surface_mass_rel": -3.2360288074691805e-06
+   },
+   "continuity": [
+    "Continuity Error (%) .....       -12.887"
+   ],
+   "sensors": [
+    {
+     "sensor": "Q - Beach 84 St",
+     "nearest_shore_outfall": {
+      "name": "O49X",
+      "m": 160
+     },
+     "nearest_inlets": [
+      {
+       "m": 76,
+       "node": "J91",
+       "rim_m": 1.21,
+       "max_head_m": 1.158,
+       "head_over_rim_m": -0.05,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": 0,
+       "ret_m3": 0,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 93,
+       "node": "J104",
+       "rim_m": 1.77,
+       "max_head_m": 1.115,
+       "head_over_rim_m": -0.653,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": 0,
+       "ret_m3": 0,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 93,
+       "node": "J92",
+       "rim_m": 1.62,
+       "max_head_m": 1.115,
+       "head_over_rim_m": -0.505,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": 0,
+       "ret_m3": 0,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      }
+     ]
+    },
+    {
+     "sensor": "Q - Beach 84 St (2)",
+     "nearest_shore_outfall": {
+      "name": "O49X",
+      "m": 163
+     },
+     "nearest_inlets": [
+      {
+       "m": 38,
+       "node": "J91",
+       "rim_m": 1.21,
+       "max_head_m": 1.158,
+       "head_over_rim_m": -0.05,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": 0,
+       "ret_m3": 0,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      },
+      {
+       "m": 113,
+       "node": "J87",
+       "rim_m": 0.54,
+       "max_head_m": 1.116,
+       "head_over_rim_m": 0.574,
+       "taken_in_m3": 57.7,
+       "grates": 1,
+       "max_gutter_depth_m": 0.461,
+       "back_m3": 64.8,
+       "ret_m3": 0,
+       "surcharged_s": 30366,
+       "grate_orifice_at_max_head_m3s": 0.403
+      },
+      {
+       "m": 128,
+       "node": "J104",
+       "rim_m": 1.77,
+       "max_head_m": 1.115,
+       "head_over_rim_m": -0.653,
+       "taken_in_m3": 0,
+       "grates": 1,
+       "max_gutter_depth_m": 0,
+       "back_m3": 0,
+       "ret_m3": 0,
+       "surcharged_s": 0,
+       "grate_orifice_at_max_head_m3s": 0.0
+      }
+     ]
+    }
+   ],
+   "over_rim_max_in_first_15_min": [],
+   "over_rim_early_m_and_s": {},
+   "offsite_gated": 12,
+   "offsite_at_tide": 12,
+   "area": {
+    "wet_over_5cm_m2": 762016,
+    "wet_over_30cm_m2": 756784,
+    "newly_wet_over_5cm_m2": 8736,
+    "newly_wet_over_30cm_m2": 3504
+   },
+   "over_rim_ever": [
+    "J65",
+    "J87"
+   ],
+   "total_back_m3": 70,
+   "total_ret_m3": 0
+  }
+ }
+}

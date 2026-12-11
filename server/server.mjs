@@ -59,6 +59,28 @@ const MIME = {
 /** Loopback, link-local and private-network hosts are never proxied (a linked URL must be public). */
 const PRIVATE = /^(localhost|.*\.local|.*\.internal|0\.0\.0\.0|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|169\.254\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+|\[?::1\]?|\[?f[cd][0-9a-f:]*\]?|\[?fe80:.*\]?)$/i;
 
+// ------------------------------------------------------------------ OpenStreetMap from local extracts
+const OSM_DIR = process.env.FLOODSIM_OSM_DIR || '';
+/** src/ingest.js fetchOSM's query, answered from a .osm.pbf extract in FLOODSIM_OSM_DIR → Buffer of Overpass-shaped JSON,
+ *  or null when the body is another query or no extract covers the box (the public servers are then tried as before). */
+function osmLocalBox(body) {
+  let ql; try { ql = decodeURIComponent(String(body).replace(/^data=/, '')); } catch { return null; }
+  const m = /^\[out:json\]\[timeout:\d+\];\(way\["building"\]\(([-\d.]+),([-\d.]+),([-\d.]+),([-\d.]+)\);relation\["building"\]\["type"="multipolygon"\]\(\1,\2,\3,\4\);way\["highway"\]\(\1,\2,\3,\4\);way\["waterway"\]\(\1,\2,\3,\4\);\);out geom;$/.exec(ql);
+  if (!m) return null;
+  const [s, w, n, e] = m.slice(1).map(Number);
+  return [w, s, e, n].every(Number.isFinite) ? [w, s, e, n] : null;
+}
+function osmLocal(body) {
+  const box = osmLocalBox(body); if (!box) return Promise.resolve(null);
+  return new Promise((ok, fail) => {
+    const py = spawn(process.env.FLOODSIM_PYTHON || 'python', [join(root, 'tools', 'osm_local.py'), '--dir', OSM_DIR, '--bbox=' + box.join(',')], { stdio: ['ignore', 'pipe', 'pipe'] });
+    const out = []; let err = '';
+    py.stdout.on('data', (c) => out.push(c)); py.stderr.on('data', (c) => { err += c; });
+    py.on('error', fail);
+    py.on('close', (code) => { const b = Buffer.concat(out); code === 0 && b[0] === 0x7b ? ok(b) : code === 3 ? ok(null) : fail(new Error(`tools/osm_local.py exited ${code}: ${err.trim().slice(-300)}`)); });
+  });
+}
+
 async function proxy(req, res) {
   // the app always sends this header; a cross-site page cannot without a CORS preflight, which is never granted
   if (req.headers['x-floodsim'] !== '1') return send(res, 403, 'missing x-floodsim header');
@@ -81,6 +103,17 @@ async function proxy(req, res) {
     res.writeHead(200, { 'content-type': JSON.parse(meta).type, 'x-cache': 'hit' });
     return res.end(data);
   } catch { /* miss */ }
+  // OpenStreetMap from extracts on this computer (FLOODSIM_OSM_DIR, tools/osm_local.py) before any public Overpass
+  // server: the answer is cached under the request's own key, so the app and its cache see an ordinary Overpass answer
+  if (OSM_DIR && /overpass/.test(host) && method === 'POST') {
+    const local = await osmLocal(q.body || '').catch((e) => { console.warn('osm-local:', e.message); return null; });
+    if (local) {
+      await mkdir(cacheDir, { recursive: true });
+      await Promise.all([writeFile(file, local), writeFile(file + '.json', JSON.stringify({ url: u.href, type: 'application/json', source: 'osm-local' }))]);
+      res.writeHead(200, { 'content-type': 'application/json', 'x-cache': 'miss', 'x-source': 'osm-local' });
+      return res.end(local);
+    }
+  }
   // public data services are often briefly overloaded: retry 429 / 5xx / network errors twice with backoff
   let r, data, lastErr;
   for (let attempt = 0; attempt < 3; attempt++) {
