@@ -86,31 +86,6 @@ export function surveyDepth(s, s0, X, reach) {
   const d = Math.abs(s - s0);
   return d <= reach ? X : d >= 2 * reach ? 0 : X * (2 - d / reach);
 }
-/**
- * Cycle 2 G36M: make a stem's bed non-rising downstream between chainages lo and hi (m). pts are [x, y] in cells in flow
- * order, cum their chainage (m), W their bankfull widths (m). Walks the line one cell at a time; at each point the lowest
- * ground on the cross-section within max(3 m, W/4) of the line is the bed; where it rises above the running minimum, that cell and its neighbours within
- * 1.5 cells are lowered to the minimum. Edits z in place. → { cells, vol } lowered.
- */
-export function monoStem(z, nx, ny, dx, pts, cum, W, lo, hi) {
-  let run = Infinity, cells = 0, vol = 0; const P = [];
-  for (let i = 0; i + 1 < pts.length; i++) {
-    const [ax, ay] = pts[i], [bx, by] = pts[i + 1], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay)));
-    for (let t = 0; t < n; t++) { const f = t / n, s = cum[i] + (cum[i + 1] - cum[i]) * f; if (s >= lo && s <= hi) P.push([ax + (bx - ax) * f, ay + (by - ay) * f, (W[i] || 0) + ((W[i + 1] || 0) - (W[i] || 0)) * f]); }
-  }
-  for (let p = 0; p < P.length; p++) {
-    const [ci, cj, w] = P[p], q = P[Math.min(P.length - 1, p + 1)], o = P[Math.max(0, p - 1)];
-    let tx = q[0] - o[0], ty = q[1] - o[1]; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
-    // the cross-section through this point (normal to the line), so a narrow sill is not seen past along the stem
-    const r = Math.max(3, w / 4) / dx, ks = [];
-    for (let u = -r; u <= r + 1e-9; u += 0.5) { const i = Math.round(ci - ty * u), j = Math.round(cj + tx * u); if (i >= 0 && j >= 0 && i < nx && j < ny && !ks.includes(j * nx + i)) ks.push(j * nx + i); }
-    if (!ks.length) continue;
-    let zl = Infinity, kl = -1; for (const k of ks) if (z[k] < zl) { zl = z[k]; kl = k; }
-    if (zl <= run) { run = zl; continue; }
-    for (const k of ks) if (Math.hypot((k % nx) - (kl % nx), ((k / nx) | 0) - ((kl / nx) | 0)) <= 1.5 && z[k] > run) { vol += (z[k] - run) * dx * dx; z[k] = run; cells++; }
-  }
-  return { cells, vol };
-}
 export function scourDepth(s, sb, Wbf, Dbf, k) {
   let best = 0;
   for (const b of sb) {

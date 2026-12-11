@@ -151,15 +151,6 @@ function geoTiff(w, h, tw, th, spp, val, { x0, y0, d, zone = 18, vertical = 'nav
   check('G2: scour full under the deck, decaying downstream to 4 W, none upstream beyond W/2', sd(100) === 1 && sd(105) === 1 && sd(150) < 1 && sd(150) > 0.3 && sd(181) === 0 && sd(85) === 0, [sd(100), sd(150), sd(181), sd(85)].map(v => v.toFixed(3)).join(','));
   const sv = (x) => B.surveyDepth(x, 500, 1.2, 200);
   check('G6: surveyed-bed depth full within ±reach of the gauge, linear to 0 at 2 × reach, off for X 0', sv(500) === 1.2 && sv(300) === 1.2 && Math.abs(sv(800) - 0.6) < 1e-12 && sv(900) === 0 && sv(50) === 0 && B.surveyDepth(500, 500, 0, 200) === 0, [sv(500), sv(800), sv(900)].join(','));
-  { // G36M: a 0.8 m sill across a sloping channel is cut to the running minimum; a falling bed is left alone
-    const nx = 60, ny = 11, z = new Float32Array(nx * ny);
-    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) z[j * nx + i] = 10 - 0.01 * i + (Math.abs(j - 5) > 1 ? 2 : 0) + (i >= 30 && i <= 32 ? 0.8 : 0);
-    const z0 = Float32Array.from(z), r = B.monoStem(z, nx, ny, 1, [[0, 5], [59, 5]], [0, 59], [8, 8], 0, 59);
-    const sill = z[5 * nx + 31], up = z[5 * nx + 20];
-    check('G36M: sill on the stem cut to the running minimum, rest of the bed untouched', sill <= z0[5 * nx + 29] + 1e-6 && up === z0[5 * nx + 20] && r.cells > 0 && z[0] === z0[0], `sill ${sill.toFixed(2)} cells ${r.cells}`);
-    const z2 = Float32Array.from(z0); B.monoStem(z2, nx, ny, 1, [[0, 5], [59, 5]], [0, 59], [8, 8], 0, 20);
-    check('G36M: outside [lo, hi] nothing changes', z2.every((v, k) => v === z0[k]));
-  }
 }
 
 console.log(fails ? `\n${fails} FAILED` : '\nall bathymetry tests passed');

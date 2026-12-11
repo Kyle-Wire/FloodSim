@@ -60,7 +60,7 @@ import { findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells
 import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection, edgeBC, MAP_SIDE } from '../src/outlet.js';
 import * as FEMA from '../src/fema.js';
 import * as WIN from '../src/window.js';
-import { CURVES, flatWater, accumulation, carveChannels, bed1Bankfull, bed3Bankfull, bed3Flight, scourDepth, surveyDepth, monoStem, stemCrossings, loadBed3, bankfull, sectionCarve, stationAreas, partsAwayFrom } from '../src/bathymetry.js';
+import { CURVES, flatWater, accumulation, carveChannels, bed1Bankfull, bed3Bankfull, bed3Flight, scourDepth, surveyDepth, stemCrossings, loadBed3, bankfull, sectionCarve, stationAreas, partsAwayFrom } from '../src/bathymetry.js';
 import { channelRoughness, waterComponents } from '../src/roughness.js';
 import { blueTopoGrid, mergeSurvey } from '../src/topobathy.js';
 import * as CK from '../src/checkpoint.js';
@@ -3930,7 +3930,6 @@ function carveBathymetry(m, mode, sv) {
       let ib = 0, db = Infinity; L0.pts.forEach(([x, y], i) => { const d = Math.hypot(x - gi, y - gj); if (d < db) { db = d; ib = i; } });
       const X0 = L0.Xp || L0.area.map(() => 0); let c = 0;
       L0.Xp = X0.map((x, i) => { const v = surveyDepth(cum[i], cum[ib], survX, survR); if (v > 0) c++; return Math.max(x, v); });
-      if (sd.bedSurvey.mono) m.g6mono = { pts: L0.pts, cum, s0: cum[ib], R: survR, W: L0.Wp };
       scourNote += `; surveyed bed at the gauge: ${survX} m below the lidar over ±${survR} m (${c} stem points, gauge ${(db * fine.dx).toFixed(0)} m off the stem)`;
     }
     if (chanN) bfMask = sectionCarve(m.zLidar, nx, ny, fine.dx, parts.map((sa) => { const b = sa.area.map(a => bed3Bankfull(a, sd.q2PerKm2 * a, lat0, lon0, alt0)); return { pts: sa.pts, Wp: b.map(q => q.W), Dp: b.map(() => 1e-6) }; })
@@ -3948,14 +3947,6 @@ function carveBathymetry(m, mode, sv) {
   const beds = m.xsBed ? RAS.layerBeds(sv?.cells ? sv.z : null, m.xsBed.z, nx * ny) : sv?.cells ? { z: sv.z } : null;
   const mg = beds ? mergeSurvey(m.zLidar, water2, beds.z, r.dz, fine.dx * fine.dx) : null, dz = mg ? mg.dz : r.dz, volume = mg ? mg.volume.surveyed + mg.volume.estimated : r.volume;
   for (let k = 0; k < dz.length; k++) if (dz[k]) base.z[k] = m.zLidar[k] - dz[k];
-  // cycle 2 G36M (steadyTest.bedSurvey.mono, FASTLOOP P9): inside the surveyed-bed carve (±2 × reach of the gauge) the
-  // stem's bed may not rise downstream; a sill left where the NHD line loops off the channel (MN +40 m) is cut to the
-  // running minimum of the lowest ground within W/4 of each stem point (lowest within 3 m where W/4 is less)
-  if (m.g6mono && sd?.bedSurvey?.mono) {
-    const g = m.g6mono, { cells, vol } = monoStem(base.z, nx, ny, fine.dx, g.pts, g.cum, g.W, g.s0 - 2 * g.R, g.s0 + 2 * g.R);
-    log(`Surveyed-bed carve made non-rising downstream (cycle 2 G36M): ${cells} cells lowered, ${fmtVol(vol)} cut`, 'ok');
-  }
-  m.g6mono = null;
   // cycle 2 G4 (steadyTest.openDecks: m, FASTLOOP amendment P4): under each mapped deck, the bankfull channel footprint is
   // lowered to the 20th-percentile ground of the footprint cells within that many metres around the deck (not under it),
   // as if the deck and any fill left under it were gone. Needs channelN 'bankfull' (its footprint). Off: nothing changes.
