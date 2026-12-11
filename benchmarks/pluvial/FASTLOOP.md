@@ -509,3 +509,15 @@ Kyle shared three ideas: vision-detected inlets, a physics-guided GNN, and BUSN 
 - Scores per source and sensor: recall = share of real basins within 100 m that have a placed inlet within 8 m; precision = share of placed inlets with a real basin within 8 m; and the height of the nearest inlet above the dip low point, against the real one (A6 step 1's measure, read on the 2 m cells).
 - **Pass rule (one line):** a source is worth a GPU arm in the next drain probe if its median recall across the 10 sensors is >= 0.5 AND at >= 6 of 10 sensors its in-dip inlet is within 2 in of the real one's height. Aerial-photo detection waits: at 6 in imagery a grate is about 4 x 6 pixels (9 Dec drain brief), and image licences must allow commercial use (no Google imagery).
 - Expectation written first: rule recall 0.4-0.6, mapillary 0.1-0.3 (patchy), union about 0.5-0.65; rule passes the height test at more sites than mapillary.
+
+### A10 result (11 Dec 2026, ~2:50 PM ET, CPU, no network; THE-COW diag/a10/: a10-scores.csv, a10-maps.png, a10.py, METHOD.md)
+
+| Source | median recall | median precision | in-dip height within 2 in | pass |
+|---|---|---|---|---|
+| assumed (today) | 0.58 | 0.53 | 6 of 10 | yes (only set to clear the bar, on the median) |
+| rule (sags, dip lows, corners) | 0.40 | 0.38 | 7 of 10 | no (recall) |
+| mapillary (9 Dec saved files) | 0.00 | 0.50 | 1 of 10 | no |
+| union | 0.40 | 0.38 | 7 of 10 | no (recall) |
+
+Neither new source earns a GPU arm. Against the expectations: rule at the floor of its range, Mapillary below it (14 catch-basin detections within 100 m of all 10 sensors; 6 sensors have none; mostly manholes there). Today's grates miss badly exactly where the model misses (recall Linden 0.08, W125 0.08, E108 0.17, Gun Hill 0). Reading: the rule finds the right heights but the wrong places. NYC basins sit at kerbs near corners, in groups; the centreline points don't reach them. Choices fixed before scoring (METHOD.md): no inlet in the dip in both truth and source = height match; snap to the lowest street 2 m cell within 2 m; rule capped at 1.8x today's count. An after-the-fact network-streets-only variant (recall 0.38, heights 7 of 10) is disclosed and not part of the verdict.
+Next idea (not run): kerb-corner groups (inlets at the kerbs of each corner). Score it on NYC blocks AWAY from the 10 DEV sensors (a random draw of DEP-mapped blocks, seed fixed first) so the rule isn't tuned to its own test.
