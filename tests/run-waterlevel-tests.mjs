@@ -2,7 +2,7 @@
 // connected low ground only, each water body takes the nearest gauge, gauge datums need to be surveyed, and NGVD29
 // readings shift to NAVD88.
 // Usage: node tests/run-waterlevel-tests.mjs  (--live: reads the Patapsco at Hollofield gauge and the lidar at it through the local server)
-import { startDepths, components, gaugeSurface, waterNear, steadyGaugeCells, nearestCells, surfaceAtGauge, gaugeWater, waterBase, tidalEdgeCells } from '../src/waterlevels.js';
+import { startDepths, components, gaugeSurface, waterNear, steadyGaugeCells, nearestCells, surfaceAtGauge, gaugeWater, waterBase, tidalEdgeCells, overlandSeeds } from '../src/waterlevels.js';
 
 let fails = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  ' + detail : ''}`); if (!ok) fails++; };
@@ -119,6 +119,18 @@ if (process.argv.includes('--live')) {
   const g2 = tidalEdgeCells(c, m2, water, 2.0);
   check('tide edge: a closed (masked) edge cell is left out', g2.length === 7 && !g2.includes((ny - 1) * nx + 10));
   check('tide edge: the pool takes the tide once the tide stands above it', tidalEdgeCells(c, mask, water, 3.5).filter(k => k < nx).length === 4);
+}
+
+{ // coastSpill: a coastal plain with no mapped water on the edge. Ground rises from 0.5 m on the south edge to 2.5 m on the north
+  const nx = 30, ny = 20, N = nx * ny, z = new Float64Array(N), mask = new Uint8Array(N).fill(1), water = new Uint8Array(N);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) z[j * nx + i] = 2.5 - 2 * j / (ny - 1);
+  const c = { nx, ny, z, mask }, held = (top, spill) => tidalEdgeCells(c, mask, overlandSeeds(c, water, top, spill), top);
+  check('overland spill off (blank): no mapped water on the edge, no tide held at any level, and the seeds are the same array', held(3, NaN).length === 0 && overlandSeeds(c, water, 3, NaN) === water && overlandSeeds(c, water, 3, undefined) === water);
+  check('overland spill: below the spill level nothing is held', held(1.2, 1.5).length === 0 && overlandSeeds(c, water, 1.2, 1.5) === water);
+  const h = held(1.6, 1.5), rows = new Set(h.map(k => (k / nx) | 0));
+  check('overland spill: at or above it, the edge cells with ground below the level and no others', h.length > nx && h.every(k => z[k] < 1.6 + 0.3 + 1e-9) && h.filter(k => z[k] < 1.6).length >= nx + 2 * 8 && !rows.has(0),
+    `${h.length} cells, rows ${Math.min(...rows)}-${Math.max(...rows)}`);
+  check('overland spill: the input array is not changed', water.every(v => v === 0));
 }
 
 { // steady-test gauge cells: the mapped river's cells near the gauge; where the mapped line is out of reach, every model

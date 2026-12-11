@@ -16,3 +16,6 @@ benchmarks/rating/.cache/
 
 # street sandbox: the laboratory spreadsheets and paper (re-fetched by benchmarks/physics/street/lab/fetch.mjs; Zenodo 1434156, CC BY 4.0)
 benchmarks/physics/street/lab/data/
+
+# sea-level fast loop: cached NOAA CO-OPS replies (re-fetched by benchmarks/slr/fetch.mjs)
+benchmarks/slr/.cache/

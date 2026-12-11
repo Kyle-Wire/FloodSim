@@ -1,0 +1,183 @@
+{
+ "n": 23,
+ "features": [
+  "areaKm2",
+  "slope",
+  "q2",
+  "qMean",
+  "Wm",
+  "Dm",
+  "bridge",
+  "alt"
+ ],
+ "spearman_di_abs_error": 0.278,
+ "median_abs_err_low_third": 0.532,
+ "median_abs_err_high_third": 1.228,
+ "flagged_unlike": 1,
+ "median_abs_err_flagged": 3.721,
+ "median_abs_err_inside": 0.542,
+ "verdict": "FAIL",
+ "rows": [
+  {
+   "id": "010965852",
+   "state": "New Hampshire",
+   "di": 0.545,
+   "unlike": false,
+   "abs_error": 1.228
+  },
+  {
+   "id": "01115276",
+   "state": "Rhode Island",
+   "di": 0.872,
+   "unlike": true,
+   "abs_error": 3.721
+  },
+  {
+   "id": "01452000",
+   "state": "Pennsylvania",
+   "di": 0.372,
+   "unlike": false,
+   "abs_error": 0.182
+  },
+  {
+   "id": "01672500",
+   "state": "Virginia",
+   "di": 0.589,
+   "unlike": false,
+   "abs_error": 2.134
+  },
+  {
+   "id": "0242354750",
+   "state": "Alabama",
+   "di": 0.351,
+   "unlike": false,
+   "abs_error": 0.514
+  },
+  {
+   "id": "03202750",
+   "state": "West Virginia",
+   "di": 0.411,
+   "unlike": false,
+   "abs_error": 1.218
+  },
+  {
+   "id": "03307000",
+   "state": "Kentucky",
+   "di": 0.332,
+   "unlike": false,
+   "abs_error": 2.065
+  },
+  {
+   "id": "03431060",
+   "state": "Tennessee",
+   "di": 0.448,
+   "unlike": false,
+   "abs_error": 0.824
+  },
+  {
+   "id": "03565500",
+   "state": "Tennessee",
+   "di": 0.292,
+   "unlike": false,
+   "abs_error": 0.532
+  },
+  {
+   "id": "04276842",
+   "state": "New York",
+   "di": 0.679,
+   "unlike": false,
+   "abs_error": 1.572
+  },
+  {
+   "id": "05063398",
+   "state": "Minnesota",
+   "di": 0.408,
+   "unlike": false,
+   "abs_error": 0.637
+  },
+  {
+   "id": "05382325",
+   "state": "Wisconsin",
+   "di": 0.292,
+   "unlike": false,
+   "abs_error": 0.24
+  },
+  {
+   "id": "05454000",
+   "state": "Iowa",
+   "di": 0.35,
+   "unlike": false,
+   "abs_error": 0.042
+  },
+  {
+   "id": "06342260",
+   "state": "North Dakota",
+   "di": 0.296,
+   "unlike": false,
+   "abs_error": 0.54
+  },
+  {
+   "id": "06402430",
+   "state": "South Dakota",
+   "di": 0.727,
+   "unlike": false,
+   "abs_error": 0.366
+  },
+  {
+   "id": "06836500",
+   "state": "Nebraska",
+   "di": 0.677,
+   "unlike": false,
+   "abs_error": 0.31
+  },
+  {
+   "id": "06923250",
+   "state": "Missouri",
+   "di": 0.356,
+   "unlike": false,
+   "abs_error": 1.043
+  },
+  {
+   "id": "07326000",
+   "state": "Oklahoma",
+   "di": 0.299,
+   "unlike": false,
+   "abs_error": 0.851
+  },
+  {
+   "id": "09143000",
+   "state": "Colorado",
+   "di": 0.768,
+   "unlike": false,
+   "abs_error": 0.29
+  },
+  {
+   "id": "09258050",
+   "state": "Wyoming",
+   "di": 0.378,
+   "unlike": false,
+   "abs_error": 0.543
+  },
+  {
+   "id": "10140700",
+   "state": "Utah",
+   "di": 0.45,
+   "unlike": false,
+   "abs_error": 0.533
+  },
+  {
+   "id": "10265150",
+   "state": "California",
+   "di": 0.393,
+   "unlike": false,
+   "abs_error": 0.359
+  },
+  {
+   "id": "13047600",
+   "state": "Idaho",
+   "di": 0.528,
+   "unlike": false,
+   "abs_error": 1.065
+  }
+ ]
+}

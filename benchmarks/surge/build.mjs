@@ -1,0 +1,48 @@
+// Storm surge fast loop (FASTLOOP.md): write one FloodSim project per site and variant, with the site's Sandy marks as
+// observations. Variants are projects, not batch variants, because the water-level switches are read when the storm
+// loads (tools/suite.mjs deriveProject says why).
+//   node benchmarks/surge/build.mjs [--site <id>] [--variant A|S1|P] [--all]   (default: the fast-loop DEV sites, variant A)
+import fs from 'node:fs';
+import path from 'node:path';
+import { homedir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url)), FT = 0.3048;
+const projectsDir = process.env.FLOODSIM_PROJECTS || path.join(homedir(), 'Documents', 'FloodSim Projects');
+const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
+export const EVENT = { date: '2012-10-29', label: 'Storm of 2012-10-29', stn: 'USGS STN, 2012 Sandy' };
+/** A: the app as it is (drains off: the surge alone). S1: A + the gauge record guard. P: A with the synthetic sewer (outfalls under the surge). */
+export const VARIANTS = { A: {}, S1: { wlGuard: true }, S2: { wlGuard: true, wlBlend: true }, S3: { wlGuard: true, wlLift: 'cora' }, S4: { wlGuard: true, wlLift: 'sensor' }, S5: { wlGuard: true, wlLift: 'sensor2' }, P: { drainSrc: 'network' } };
+export const SITES = JSON.parse(fs.readFileSync(path.join(here, 'sites.json'), 'utf8')).sites;
+const liftFile = k => JSON.parse(fs.readFileSync(path.join(here, 'data', `${k}-lift.json`), 'utf8')).sites;
+const LIFT = { cora: liftFile('cora'), sensor: liftFile('sensor'), sensor2: JSON.parse(fs.readFileSync(path.join(here, 'data', 'sensor-lift-v2.json'), 'utf8')).sites }; // S5: as S4 without sensors flagged 'peak suspect'
+// // S4: USGS Sandy storm-tide sensors near the box minus the gauge (OFR 2013-1043)
+// // S3: NOAA CORA, site minus gauge (cora_check.py)
+const MARKS = JSON.parse(fs.readFileSync(path.join(here, 'data', 'sandy-hwms.json'), 'utf8')).marks;
+
+export function projectFor(site, variant) {
+  const v = VARIANTS[variant]; if (!v) throw new Error(`surge variant ${variant}?`);
+  const [w, s, e, n] = site.box, name = `Surge ${site.id} ${variant}`;
+  // every coastal Sandy mark in the box goes in (the app skips the indoor ones); the scorer keeps the site's own mark ids
+  const obs = MARKS.filter(h => h.environment === 'Coastal' && Number.isFinite(h.elev_ft) && h.longitude_dd >= w && h.longitude_dd <= e && h.latitude_dd >= s && h.latitude_dd <= n)
+    .map(h => ({ name: `HWM ${h.id}`, lon: h.longitude_dd, lat: h.latitude_dd, flooded: true, source: EVENT.stn, quality: h.hwm_quality_name ?? '', environment: h.environment ?? '', wse: h.elev_ft * FT, where: h.location_description ?? '' }));
+  const { drainSrc = 'none', wlLift, ...sw } = v;
+  if (wlLift) { const L = LIFT[wlLift][site.id]; if (!L) throw new Error(`no ${wlLift} lift for ${site.id} (data/${wlLift}-lift.json)`); sw.wlLiftM = String(L.lift_m); }
+  const inputs = { dxSel: '2', bathySel: 'off', histEvent: 'date', histDate: EVENT.date, histSrc: 'hourly', tCoast: true, wlGuard: false, wlBlend: false, wlLiftM: '0', dtMode: 'off', dtSurge: 'none',
+    tail: '120', infilModel: 'ga', wetness: 'normal', startWater: 'gauge', roof: '100', bankOn: false, sedOn: false, debrisOn: false, csoOn: false,
+    giPave: '0', giGarden: '0', giRoof: '0', giTank: '0', speed: '100', calManning: '1', calInfil: '1', frameEvery: '0', hwmEvent: EVENT.stn, ...sw };
+  const project = { version: 1, area: site.box, poly: null, place: `${site.id} (storm surge fast loop, Sandy 2012, ${variant})`, stormSrc: 'hist', drainSrc, inputs,
+    hist: { event: 'date', label: EVENT.label, date: EVENT.date }, view: { center: [(w + e) / 2, (s + n) / 2], zoom: 14 }, obs, obsEvent: EVENT.stn, name, app: 'FloodSim', maps: [] };
+  return { name, project };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const only = opt('site'), variant = opt('variant', 'A');
+  for (const site of SITES.filter(x => (only ? x.id === only : argv.includes('--all') ? x.role === 'DEV' : x.fast))) {
+    if (site.role !== 'DEV' && !argv.includes('--exam')) { console.log(`${site.id} is ${site.role}: not built without --exam`); continue; }
+    const { name, project } = projectFor(site, variant), dir = path.join(projectsDir, name);
+    fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'project.json'), JSON.stringify(project, null, 1));
+    const kx = 111.32 * Math.cos(site.box[1] * Math.PI / 180);
+    console.log(`wrote "${name}": ${project.obs.length} marks in the box (${site.marks} scored), ${((site.box[2] - site.box[0]) * kx).toFixed(1)} × ${((site.box[3] - site.box[1]) * 111.32).toFixed(1)} km, ${site.water}, gauge ${site.gauge}${site.gauge_ok ? '' : ' (stopped before its peak)'}`);
+  }
+}
