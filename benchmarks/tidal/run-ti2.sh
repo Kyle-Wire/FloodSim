@@ -20,12 +20,14 @@ B="node benchmarks/tidal/build.mjs --sensors benchmarks/tidal/data/floodnet-sens
 [ -f "$P/${Q[0]}/project.json" ] || { $B --tag O2 >> "$L" 2>&1 && $B --tag I2 --set tideSite=01311850 >> "$L" 2>&1 || { say "TI2 stopped: building the projects failed"; exit 1; }; }
 for i in "${!Q[@]}"; do
   p=${Q[$i]}; n=$((i + 1)); ok=0
+  ls "$P/$p/runs/"2*/summary.json > /dev/null 2>&1 && { say "job $n of 8 done earlier: $p"; continue; }
   for try in 1 2 3; do
     [ -e "$STOP" ] && { say "TI2 paused by its STOP file before job $n"; exit 0; }
     y=0
     while :; do
       while [ "$(others)" != 0 ] || [ "$(busy)" != 0 ]; do [ $y = 0 ] && { y=1; say "TI2 yields before job $n of 8: another flood job is at the gate or running"; }; sleep 60; done
-      bash "$GATE" 24 >> "$L" 2>&1 && [ "$(others)" = 0 ] && break
+      # settle: a job whose gate opened seconds before ours has no browser up yet, so look again after 90 s
+      bash "$GATE" 24 >> "$L" 2>&1 && [ "$(others)" = 0 ] && sleep 90 && [ "$(others)" = 0 ] && [ "$(busy)" = 0 ] && break
     done
     [ $y = 1 ] && say "TI2 resumes"
     say "job $n of 8: $p (try $try)"; t0=$(date +%s)
