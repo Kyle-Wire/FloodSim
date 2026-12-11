@@ -42,3 +42,22 @@ the drain owner), so T1 as first run was empty and D1/T7/T8 read nothing. The ed
 slope) with a cross street one cell behind the street end that leaves the area on both sides; its two low inlets
 (ground 0.94 m) drain to off-site outlets. The trough holds about 940 m³ below the tide, so T7 runs 8 h and is read
 at 8 h. Expected answers and tolerances are unchanged. T1 is rerun on this scene (it must have a network: checked).
+
+## Added 11 Dec 2026, 11:45Z, by the street ponding thread, before the cases are run: a mapped (city) outfall
+
+Linden Pl, 11 Dec 2026: with the city's own basins and outfalls loaded, a mapped outfall drained 2,535 m3 freely with
+its pipe below the water it empties into. The builder makes the street node within 50 m of a mapped outfall a free
+outfall, and the shore test looks only at that node, which can stand well inland. Fix to test (part of the same
+`shoreOutfalls` switch): the mapped point itself is tested; if open water lies within the shore distance of it, the
+nearest street node's outfall goes to that water and feels its level.
+
+Scene: T2's (dead end inside, bowl behind the bulkhead), shore distance cut to 4 m so the street end (8 m from the
+water mask) is NOT a shore outfall by itself, and one mapped outfall placed in the bay 12 m from the street end.
+
+| Case | Mapped outfall | Switch | Tide | Expected | Pass rule (written before the run) |
+|---|---|---|---|---|---|
+| M0 | in the bay | off | 1.46 m, 3 h | today's behaviour: a free outfall, the tide never enters, the bowl stays dry | depth < 0.01 m throughout; no tide outfall |
+| M1 | in the bay | on | 1.46 m, 3 h | the bowl fills to the tide through the mapped outfall, as in T2 | level at the sensor 1.46 +/- 0.03 m at 3 h; one tide outfall with ground < 0 m; SWMM continuity within 1 % |
+| M2 | none | on | 1.46 m, 3 h | control: with the 4 m shore distance and no mapped outfall the street has no outfall at all | no network, dry |
+
+Reference for M1: still water, as T2 (hand answer).

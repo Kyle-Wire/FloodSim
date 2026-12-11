@@ -1410,6 +1410,12 @@ Each entry says whether its publisher allows commercial use (`commercial`). Buil
 the page with `?utilities=all` to include the rest for research. The City of Philadelphia's terms prohibit commercial
 use without its written permission, and NYC's have not been read, so both are skipped by default and those areas get
 FloodSim's own inlet placement like everywhere else (23 Nov 2026).
+A mapped outfall is not a node of its own: the street manhole within 50 m of it becomes a free outfall, which can stand
+well inland. With **shore outfalls** on (`shoreOutfalls`, off by default) the mapped point itself is tested: if open
+water (bay, tidal creek, pond) lies within the shore distance (30 m) of it, the nearest street manhole discharges on that
+water through a pipe laid to it and feels its level; other manholes near the same mapped point stay manholes. Off, or
+with no water near the mapped point, nothing changes (Linden Pl, 11 Dec 2026: a mapped outfall drained freely with its
+pipe below the water it empties into; `tests/run-infra-tests.mjs`, cases M0 to M2 in `benchmarks/tidal/sandbox`).
 New York City (NYC DEP) comes from NYC Open Data (Socrata): catch basins (2w2g-fk3i) and outfalls (8rjn-kpsh). Its
 combined-sewer test is the share of the area outside DEP's separate-storm-sewer (MS4) drainage areas, bundled as
 `src/nyc-ms4.js` (438 polygons, simplified to 30 m), since that layer is a download only: under half separate counts as
