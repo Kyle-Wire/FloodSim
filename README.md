@@ -196,7 +196,13 @@ this session's runs and the project's saved runs.
     freeboard (under the setting, default 1 ft), surcharged (above the crown of the pipe leaving it);
   - a pipe table with max flow, max depth / D and max velocity;
   - from new per-run books: the coupler keeps each node's max head and time, time surcharged and flooded volume, and
-    each pipe's peaks, at every 2 s exchange.
+    each pipe's peaks, at every 2 s exchange. Each inlet's books also carry `backVol` (water pushed back out of that
+    grate by pipe head above the street; the per-grate parts of the run's backflow total) and `retVol` (its share of
+    its manhole's overflow), so a street that floods through its drain can be told from one that only fails to drain.
+- **Synthetic network, long straight streets:** the builder lays a manhole (and grate) only at street vertices, so a
+  straight block has none along it. Option `splitLong` (builder option, off by default; off is the network as before)
+  adds one every `spacing` or less. A street that only crosses the area edge to edge, with no vertex inside, used to
+  come back as a network with zero nodes; it now gives no network (`null`), as any area with nothing to pipe does.
 - **Water surface profiles:** along each profile line (Site design → *Profile*):
   - the ground (before and after), max water surface and depth every 1 m;
   - marks for the finished floors of buildings within 5 m (existing ones estimated);
@@ -1279,6 +1285,8 @@ extreme water levels load with the model:
   water-level series like an observed one, so it drives the same tidal edge cells, the warm-up, the starting tidal
   water and the forcing fingerprint exactly as a historic tide does. A historic event's observed level can be raised by
   the scenario's rise from the event's year to the scenario year.
+  A run waits for the site's record search to find the tide gauge before it checks the design tide (a batch job
+  that started within seconds of the project opening used to be refused with "no tide gauge within 60 km").
 - **Joint rain–surge probability** (button). Two-sided conditional sampling (Bender and Jensen 2017; Jane et al. 2020):
   - each year's wettest day with the highest water within ±1 day (rain-driven), and each year's highest water with
     the most rain within ±1 day (surge-driven);

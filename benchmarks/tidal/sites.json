@@ -1,0 +1,182 @@
+{
+ "source": "FloodNet NYC via NYC Open Data (kb2e-tjy3, aq7i-eu5q), read 2026-12-09",
+ "seed": 31,
+ "episodes": [
+  {
+   "start": "2024-01-09",
+   "days": 1,
+   "role": "DEV"
+  },
+  {
+   "start": "2024-01-13",
+   "days": 1,
+   "role": "TEST"
+  },
+  {
+   "start": "2024-03-09",
+   "days": 1,
+   "role": "SEALED"
+  },
+  {
+   "start": "2024-08-19",
+   "days": 1,
+   "role": "DEV"
+  },
+  {
+   "start": "2024-09-19",
+   "days": 4,
+   "role": "TEST"
+  },
+  {
+   "start": "2024-10-18",
+   "days": 1,
+   "role": "SEALED"
+  },
+  {
+   "start": "2024-11-14",
+   "days": 3,
+   "role": "DEV"
+  },
+  {
+   "start": "2025-06-26",
+   "days": 1,
+   "role": "TEST"
+  },
+  {
+   "start": "2025-08-21",
+   "days": 2,
+   "role": "SEALED"
+  },
+  {
+   "start": "2026-04-18",
+   "days": 1,
+   "role": "DEV"
+  },
+  {
+   "start": "2026-06-15",
+   "days": 1,
+   "role": "TEST"
+  },
+  {
+   "start": "2026-08-10",
+   "days": 4,
+   "role": "SEALED"
+  },
+  {
+   "start": "2026-09-25",
+   "days": 1,
+   "role": "DEV"
+  },
+  {
+   "start": "2026-09-28",
+   "days": 1,
+   "role": "TEST"
+  }
+ ],
+ "dev_episodes": [
+  [
+   "2024-01-09"
+  ],
+  [
+   "2024-08-19"
+  ]
+ ],
+ "sites": [
+  {
+   "sensor": "Q-beach-72nd-st-almeda-ave-1a5hw0",
+   "name": "Q - Beach 72nd St/Almeda Ave",
+   "lat": 40.596572,
+   "lon": -73.800994,
+   "borough": "Queens",
+   "low_point_offset_in": "15.51",
+   "peak_in": {
+    "2024-01-09": 0.83,
+    "2024-08-19": 0.0
+   }
+  },
+  {
+   "sensor": "Q-161st-ave-99th-st-1a5q80",
+   "name": "Q - 161st Ave/99th St",
+   "lat": 40.656567,
+   "lon": -73.833553,
+   "borough": "Queens",
+   "low_point_offset_in": "22.95",
+   "peak_in": {
+    "2024-01-09": 0.0,
+    "2024-08-19": 4.33
+   }
+  },
+  {
+   "sensor": "BX-tier-st-william-ave-1kwuc0",
+   "name": "BX - Tier St/William Ave",
+   "lat": 40.848094,
+   "lon": -73.789491,
+   "borough": "Bronx",
+   "low_point_offset_in": "3.46",
+   "peak_in": {
+    "2024-01-09": 2.83,
+    "2024-08-19": 0.0
+   }
+  },
+  {
+   "sensor": "SI-baden-pl-mapleton-ave-1dejs0",
+   "name": "SI - Baden Pl/ Mapleton Ave",
+   "lat": 40.573189,
+   "lon": -74.090386,
+   "borough": "Staten Island",
+   "low_point_offset_in": "10.43",
+   "peak_in": {
+    "2024-01-09": 2.2,
+    "2024-08-19": 0.0
+   }
+  },
+  {
+   "sensor": "Q-beach-35-st-beach-channel-dr-1oeug0",
+   "name": "Q - Beach 35 St/Beach Channel Dr",
+   "lat": 40.596618,
+   "lon": -73.767808,
+   "borough": "Queens",
+   "low_point_offset_in": "6.97",
+   "peak_in": {
+    "2024-01-09": 0.0,
+    "2024-08-19": 7.52
+   }
+  },
+  {
+   "sensor": "Q-beach-84-st-0me680",
+   "name": "Q - Beach 84 St",
+   "lat": 40.59136,
+   "lon": -73.80996,
+   "borough": "Queens",
+   "low_point_offset_in": "8.27",
+   "peak_in": {
+    "2024-01-09": 2.44,
+    "2024-08-19": 17.64
+   }
+  },
+  {
+   "sensor": "SI-rector-st-richmond-terr-1aijc0",
+   "name": "SI - Rector St/Richmond Terr",
+   "lat": 40.637113,
+   "lon": -74.127786,
+   "borough": "Staten Island",
+   "low_point_offset_in": "9.02",
+   "peak_in": {
+    "2024-01-09": 0.0,
+    "2024-08-19": 0.0
+   }
+  },
+  {
+   "sensor": "Q-149th-ave-brookville-blvd-1f54k0",
+   "name": "Q - 149th Ave/ Brookville Blvd",
+   "lat": 40.65259,
+   "lon": -73.746435,
+   "borough": "Queens",
+   "low_point_offset_in": "15.24",
+   "peak_in": {
+    "2024-01-09": 0.0,
+    "2024-08-19": 0.0
+   }
+  }
+ ]
+}

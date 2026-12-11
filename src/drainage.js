@@ -22,6 +22,7 @@ const G = 9.81;
 
 export const DESIGN_DEFAULTS = {
   spacing: 60,          // m between inlets along a street
+  splitLong: false,     // true: straight runs longer than `spacing` get manholes along them (off: only at street vertices)
   cover: 1.2,           // m of cover over the pipe crown
   minSlope: 0.005,
   n: 0.013,             // concrete pipe
@@ -76,7 +77,17 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
       const at = (t) => [a[0] + t * d[0], a[1] + t * d[1]];
       const u = t0 > 0 ? clipVertex(at(t0)) : vertex(r.line[s], a), v = t1 < 1 ? clipVertex(at(t1)) : vertex(r.line[s + 1], b);
       const L = Math.hypot(d[0], d[1]) * (t1 - t0) * dx;
-      if (L > 0 && u !== v) { adj[u].set(v, L); adj[v].set(u, L); }
+      if (!(L > 0) || u === v) continue;
+      // splitLong (off by default): a straight run longer than the manhole spacing gets interior vertices, so it gets
+      // manholes and grates along it (a chain only gains a manhole at a vertex, and a straight block has none)
+      const parts = o.splitLong ? Math.max(1, Math.ceil(L / o.spacing - 1e-9)) : 1;
+      let prev = u;
+      for (let q = 1; q <= parts; q++) {
+        const nxt = q === parts ? v : clipVertex(at(t0 + (t1 - t0) * q / parts));
+        if (q < parts) { V[nxt].edge = false; V[nxt].split = true; } // not an edge crossing: a manhole of its own (step 2)
+        if (nxt !== prev) { adj[prev].set(nxt, L / parts); adj[nxt].set(prev, L / parts); }
+        prev = nxt;
+      }
     }
   }
 
@@ -139,7 +150,7 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
 
   // ---- 2. manholes: junctions, ends, edges, inlets, and every `spacing` m along chains (100 m when inlets are real)
   const spacing = real ? Math.max(100, o.spacing) : o.spacing;
-  const isKey = V.map((v, i) => adj[i].size > 0 && (adj[i].size !== 2 || v.edge || v.grates?.length > 0));
+  const isKey = V.map((v, i) => adj[i].size > 0 && (adj[i].size !== 2 || v.edge || v.split || v.grates?.length > 0));
   const nodes = [], nodeOf = new Map(), pipesRaw = [];
   const addNode = (i) => { if (!nodeOf.has(i)) { nodeOf.set(i, nodes.length); nodes.push({ v: i, p: V[i].p, edge: !!V[i].edge, grates: V[i].grates || [] }); } return nodeOf.get(i); };
   const seen = new Set();
@@ -208,6 +219,9 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
     }
   }
   const drained = nodes.map((_, i) => dist[i] < Infinity);
+  // every manhole an outfall (a street that only crosses the area, edge to edge, with no vertex inside): no pipe can be
+  // laid, so there is no network (it used to come back with zero nodes, which the callers took for a network)
+  if (!parent.some(q => q >= 0)) return null;
 
   // ---- 5. drainage areas, rational method, sizing, inverts
   const area = new Float64Array(nodes.length), CA = new Float64Array(nodes.length);

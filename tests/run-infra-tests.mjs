@@ -29,6 +29,20 @@ const fc = (features) => ({ type: 'FeatureCollection', features });
   check('line length in metres', near(lineLength([ll(0, 0), ll(30, 40)]), 50, 0.1));
 }
 
+// ---- builder: a street that only crosses the area, and long straight runs (splitLong)
+{
+  const cross = [{ line: [ll(-5, 100), ll(205, 100)], kind: 'residential', width: 8 }];
+  const X = ll(100, 100), tee = [{ line: [ll(100, 180), X], kind: 'residential', width: 8 }, { line: [ll(-5, 100), X, ll(205, 100)], kind: 'residential', width: 8 }];
+  const none = synthNetwork(g, f, { roads: cross, waterways: [] }, null, sim, {});
+  check('a street crossing the area edge to edge with no vertex inside: no network (null), not an empty one', none === null);
+  const split = synthNetwork(g, f, { roads: cross, waterways: [] }, null, sim, { splitLong: true });
+  check('splitLong: the same street gets a manhole every spacing or less, each with a grate', split && split.stats.junctions >= 3 && split.pipes.filter(q => !q.offsite).every(q => q.L <= split.opts.spacing + 1e-6) && split.inlets.filter(q => q.grates > 0).length >= 3, split ? `${split.stats.junctions} junctions, longest pipe ${Math.max(...split.pipes.filter(q => !q.offsite).map(q => q.L)).toFixed(1)} m` : 'null');
+  const a = synthNetwork(g, f, { roads: tee, waterways: [] }, null, sim, {}), b = synthNetwork(g, f, { roads: tee, waterways: [] }, null, sim, { splitLong: false }), c = synthNetwork(g, f, { roads: tee, waterways: [] }, null, sim, { splitLong: true });
+  const sig = (n) => JSON.stringify([n.nodes.map(q => [q.name, q.p, q.invert]), n.pipes.map(q => [q.from, q.to, q.L, q.D])]);
+  check('splitLong off: the network is the same as with no option', sig(a) === sig(b));
+  check('splitLong on: more inlets on the same streets', c.stats.inlets > a.stats.inlets, `${a.stats.inlets} → ${c.stats.inlets} inlets`);
+}
+
 // ---- estimate round trip: street network → layer → tier-1 builder reproduces it
 {
   const X = ll(100, 100); // a crossroads (shared vertex) with streets leaving the area on all four sides
