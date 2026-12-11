@@ -111,3 +111,11 @@ run: the K13 outfall is now marked as placed on dry ground, not on mapped water,
 (its numbers under 'local' without the fix are unchanged: −3.172 %). With the buried-outfall rule (FINDINGS F34) K13
 passes under 'local': 223 m³ out, nothing taken back, SWMM −0.018 %. The other twelve cases use an outfall on mapped
 water, which the rule does not touch: 'local' is 11 of 13 (K7, K8 still fail), 'stage' 4 of 13.
+
+## 11 Dec 2026, K14: off-site tide-gated outlet (results/2026-12-11T13-50-00Z-k14.json)
+
+Answer in CASES.md before the run. Levels are right under both rules (locked at the bowl level 1.203 m at 2 h, dry at
+5 h, surface books closed), but **SWMM continuity is −1.157 % under both, against the 1 % limit**: the same miss as K7,
+about 2.6 m³ on 223 m³. So K7's pipe-book miss is not special to an outfall inside the area or to 'local'; it belongs
+to a gate held shut by a stage while its manhole is full. The limit is not moved. Count: 'stage' 4 of 14, 'local' 11 of
+14 (K7, K8, K14). The gate itself works, which is what the real-storm variant below relies on.

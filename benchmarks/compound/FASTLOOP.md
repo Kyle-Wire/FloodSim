@@ -214,3 +214,16 @@ day and the first real compound residuals.
 See PROBE-1-RESULT.md. C median miss 4.62 in against R 3.78 and T 6.30; C equals max(R, T) at every sensor; the
 tide-only run lost 303,567 m³ through free off-site outlets below the tide. Runs take 27 to 68 min, so later probes are
 one box at a time. Next variant, sandbox first: off-site outlets below the edge level take that level.
+
+## Amendment A7 (11 Dec 2026, before the runs): shore outlets at Hamilton Beach (variants CS, TS)
+
+Probe 1 showed the tide and the rain leaving through free off-site outlets below the tide. The tidal thread's
+`shoreOutfalls` input (on main since PR 57, with its hot start and shut-gate rule from PR 61) ends those pipes in the
+same water behind a flap gate. Sandbox K14 shows the gate holding. Two runs at Hamilton Beach, 29 Sep 2023, same
+settings as C and T plus `shoreOutfalls`: **CS** (rain and tide) and **TS** (tide only). New builds from the same
+cached data (the switch changes the drainage tree, so the one-build rule cannot hold; expect about 0.02 m of noise).
+
+Pass rule, one line: CS's median miss at the sensor is at least 1 in below C's 4.62 in with wet/dry no worse than 67 %,
+AND TS loses under 5 % of T's 303,567 m³ through the drains. Also read: is CS deeper than both RS-free singles (do rain
+and tide add), SWMM continuity, and the free off-site outlets left below the tide (`coupling.offsite`).
+`probe.sh` takes the variants in `VARIANTS`; `probe_score.py --tags R,T,C,CS,TS`.
