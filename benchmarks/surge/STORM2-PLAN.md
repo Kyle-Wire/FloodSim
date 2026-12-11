@@ -1,0 +1,64 @@
+# Storm surge: second-storm test plan (draft, 10 Dec 2026)
+
+Status: DRAFT for Kyle. Nothing here has been run and no water level from a second storm has been read.
+
+## Why a second storm
+Every surge number so far comes from Hurricane Sandy, and every Sandy mark elevation has been read. Sandy is practice.
+What Sandy says: FloodSim carries the sea level on its edge inland almost unchanged, so the edge level sets the score.
+Three edge sources were tried there (836 marks, median miss, data only, no model):
+
+| Edge source | Sandy | Usable in a report for a future storm? |
+|---|---|---|
+| Nearest working NOAA gauge peak | 10.7 in | Yes (design levels come from the same gauges) |
+| Gauge plus NOAA coastal reanalysis shape (CORA) | 7.6 in | Yes, CORA covers 1979 to 2022 and gives the shape between gauges |
+| Nearest USGS storm sensor | 6.6 in | No. Sensors exist only for storms USGS instrumented. Test tool |
+
+A second storm answers two questions Sandy cannot: do these numbers hold somewhere else, and with the right sea level
+on the edge does the model's own physics land within a foot.
+
+## Storm: Hurricane Michael 2018, Florida Panhandle (pick from counts only)
+`data/storm2-counts.json`: 480 coastal marks, 34 water-level sensors, 30 with a data file, 21 with a linked peak.
+Isaac 2012 is the backup (113 marks, 109 sensors with files, no peak summaries). Laura 2020 has 16 marks. Isabel 2003
+has no sensors in the database. Florence, Matthew, Irma, Harvey and Ian belong to the compound thread and are not used.
+Michael is a different coast from Sandy: open Gulf shore, a shallow shelf, big bays (St. Andrew, Apalachicola, St.
+Joseph), few NOAA gauges. CORA covers 2018.
+
+## Before the exam: fix what Sandy exposed (practice storm only, CPU first)
+1. Replay inflow: the surge builder leaves the app's automatic river inflow on (a 10-year flood on the Saugatuck in a
+   storm with 7 mm of rain). Set observed or zero inflow for dated replays.
+2. Held edge: at Westport the water inside stood 0.14 m above the edge level with a steeper edge record; edge speed
+   reached 3 m/s. Reproduce on the CPU solver, fix or bound it, add a sandbox case with a known answer.
+3. Edge gaps: a low gap in a box edge drained freely instead of holding the tide. Check every box for this at build.
+4. Scorer: wet, dry and "cannot be wet" (surveyed at or below lidar ground) are three classes; marks under decks are
+   out. Settled now; frozen before the exam.
+5. Sensor rule: peaks from sensors flagged "peak suspect" are skipped (rule in `fetch-sensors.py`); frozen as is.
+6. Box size: 3 km2 or less.
+Then pin: one FloodSim commit, one builder, one scorer. No change after the first Michael elevation is read.
+
+## Design
+- Split first, by location only: each Michael mark goes to TEST or SEALED by a hash of its rounded coordinates
+  (seed 31), half each, before any elevation is read. SEALED stays unread for a final exam.
+- Step 1, data check on the TEST half (CPU, minutes): gauge peak, gauge plus CORA shape, nearest unflagged sensor,
+  each against the marks. Same formulas as Sandy, nothing tuned. Read once.
+- Step 2, model on TEST boxes (GPU): boxes chosen by rule from locations and counts only (3 or more TEST marks,
+  a sensor within 5 km, 3 km2 or less, spread over open coast, bay and river). Start with 4, widen to 8 to 10 only
+  if step 1 and the first 4 are clean. Each box runs twice: gauge edge (what a report could do) and sensor edge
+  (tests the physics). About 30 min a run.
+
+## Pass lines (written now)
+- Edge sources, TEST half: reanalysis shape "holds" if it beats the gauge by 1 in or more in median miss, as on
+  Sandy. Sensor edge "holds" if it beats the gauge by 2 in or more.
+- Model physics, sensor edge: median miss at scorable wet-able marks of 12 in or less and the lean within 8 in
+  (the fast-loop exam-ready line), and no more than 2 in worse than the sensor peak alone at the same marks.
+- Model as a report would run it, gauge or reanalysis edge: reported, with no pass line. It is the honest number
+  for what a buyer's surge map can claim today.
+- Waves are not modelled. Open-coast marks are scored and shown apart, and do not count toward the pass line.
+
+## What it costs
+CPU for step 1. GPU: 8 runs (4 boxes x 2 edges), about 4 hours, queued. One storm's TEST half is spent.
+
+## Disclosure (10 Dec 2026)
+While testing which STN routes work for the counts, two calls ignored the storm filter and returned the whole
+high-water-mark table (39,811 rows with elevations) into the script's memory, and one call returned 11 Mississippi
+sensor peak rows. Only row counts and field names were printed. No elevation or peak was printed, saved or seen, so
+the storms are treated as unread. The saved script drops elevations on arrival and does not call the peak route.
