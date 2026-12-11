@@ -243,3 +243,34 @@ switch already answers them (drain-away 140,731 to 3,314 m³, sensor depths unch
 for a later run. Next is a CPU inputs check for Hamilton Beach on 29 Sep 2023: rain total and timing by source (the
 runs used 157 mm from the site hourly record), the edge tide against the bay gauges, and the observed water level
 (ground + depth) at each sensor against both.
+
+## Result, inputs check (11 Dec 2026, CPU only): the tide and the rain were both low
+
+Hamilton Beach, 29 Sep 2023, no model run. Numbers on THE-COW in `sparc-scratch\compound-probe\inputs-2023-09-29.json`.
+
+- **Tide.** The runs used The Battery (8518750): 1.30 m NAVD88 at the storm tide. USGS Rockaway Inlet (01311875)
+  crested at 1.40 m and Inwood (01311850) at 1.50 m. Russell St 1 reported all three days without a gap over 3.2
+  minutes; its four tide peaks (1.37, 1.42, 1.39, 1.38 m, model ground + depth) stay within 0.03 m of Rockaway Inlet and
+  0.08 to 0.12 m above The Battery, on tides with and without rain.
+- **Rain.** The runs used 157 mm. JFK (6.1 km) measured 226 mm, a volunteer gauge 1.3 km away at most 200 mm,
+  radar without gauge correction 124 mm, LaGuardia 124 mm, Central Park 149 mm.
+- **Observations.** 102nd St/160th Ave flooded on the tides either side of the storm (2.7 in at 00:16 UTC 29 Sep, 3.1 in
+  at 13:44 UTC 30 Sep) and logged nothing at the higher storm tide: scored at 3.1 in over the run's window. Russell St 2
+  logged no flood on any of the three days; the city lists its ground 30.9 in above the local low point against 6.1 in
+  for Russell St 1, while the model has it at 1.16 m. Left out of scoring until its ground is checked.
+- **Rescore of the existing runs, five sensors:** R 4.92 in, 2 of 5; T 6.69 in, 1 of 5; C 4.33 in, 3 of 5. With
+  Russell St 2 counted dry (six sensors) R leads (3.78 against 4.62 in), so the ranking rests on one sensor.
+
+## Amendment A9 (11 Dec 2026, before the run): the bay gauge on the edge (variant CI)
+
+One run from the build of C: `tideSite=01311875` (Rockaway Inlet), everything else as C. Rockaway Inlet rather than
+Inwood because Russell St 1 follows it within 0.03 m on four tides; Inwood ran 0.03 to 0.08 m above that sensor.
+Rain is not changed in this run (one input at a time).
+
+- **Pass rule:** over the five sensors above, CI's point median miss is at least 1 in below C's 4.33 in and wet/dry is
+  at least 4 of 5. `verify.mjs --want rain,coast,drains,noRiver`; the summary must name USGS 01311875.
+- **Forecast, written before the run** (still water at 1.40 m where the ground is lower, C's depth elsewhere):
+  161st Ave 2.8 in (measured 6.7), Russell St 1 7.5 (8.1), 1st St 3.5 (8.5), Davenport Ct 1 17.3 (15.4), 102nd St 5.5
+  (3.1). Median miss 2.4 in (range 2.0 to 3.5), wet/dry 5 of 5. The cap is the still-water level: 1st St cannot gain
+  from the tide (its ground is the tide level), so its 5 in shortfall is left for the rain input.
+- If it passes, the next single change is the rain (JFK total against the 157 mm used), with its own forecast.
