@@ -54,7 +54,7 @@ import { parseObservations, scoreRun, sweepPlan, PARAMS, fromSTN } from '../src/
 import { fromGeoJSONMap, scoreFloodMap, DEP_CLASSES } from '../src/floodmaps.js';
 import { markBands, mapBands } from '../src/uncertainty.js';
 import { gaugeScore, hydrographScore, matchEvent } from '../src/validate.js';
-import { findGauges, gaugeFlows, annualPeaks, lp3, designHydrograph, recordedHydrograph, replayInflow, riverEntries, entryCells, entryEdge, InflowLinks, CFS, basinAreaKm2, areaRatioScale } from '../src/inflow.js';
+import { findGauges, gaugeFlows, dailyFlows, annualPeaks, lp3, designHydrograph, recordedHydrograph, replayInflow, riverEntries, entryCells, entryEdge, InflowLinks, CFS, basinAreaKm2, areaRatioScale } from '../src/inflow.js';
 import { STANDARDS, HazardTracker, WET, VCUT } from '../src/hazard.js';
 import { siteWaterLevel, findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, steadyGaugeCells, sectionGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, overlandSeeds, edgeGaps, levelGauge } from '../src/waterlevels.js';
 import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection, edgeBC, MAP_SIDE } from '../src/outlet.js';
@@ -4147,10 +4147,18 @@ async function prepareInflow() {
     let flow, label;
     if (mode === 'event') {
       if (!st?.t0) throw new Error(`recorded flows need a historic storm (pick one under Storm, or a design peak for ${g.name})`);
-      const series = await gaugeFlows(site, st.t0 - 3600e3, st.t0 + (tStop() + 3600) * 1000, fetcher);
-      if (!series.length && replay === 'recorded') { log(`River inflow: ${g.name} has no 15-minute flows for this storm: no inflow (test input replayInflow)`, 'warn'); continue; }
+      const t1 = st.t0 + (tStop() + 3600) * 1000;
+      // replayInflow 'recorded': a failed or empty 15-minute fetch falls back to daily means (EXP-2026-403 found it ran
+      // silently with no river); with neither, the entry is left dry with a warning. Without replayInflow: unchanged.
+      let series = replay === 'recorded' ? await gaugeFlows(site, st.t0 - 3600e3, t1, fetcher).catch(e => { log(`River inflow: ${g.name} 15-minute flows failed (${e.message})`, 'warn'); return []; })
+        : await gaugeFlows(site, st.t0 - 3600e3, t1, fetcher), kind = 'recorded';
+      if (!series.length && replay === 'recorded') {
+        series = await dailyFlows(site, st.t0, t1, fetcher).catch(() => []); kind = 'recorded daily means (no 15-minute flows)';
+        if (!series.length) { log(`River inflow: ${g.name} has no 15-minute or daily flows for this storm: no inflow (test input replayInflow)`, 'warn'); continue; }
+        log(`River inflow: ${g.name} has no 15-minute flows for this storm: using daily means (test input replayInflow)`, 'warn');
+      }
       if (!series.length) throw new Error(`${g.name} has no 15-minute flows for this storm`);
-      flow = recordedHydrograph(series, st.t0); label = `${g.name}, recorded (peak ${(Math.max(...series.map(p => p.q)) / CFS).toLocaleString(undefined, { maximumFractionDigits: 0 })} cfs)`;
+      flow = recordedHydrograph(series, st.t0); label = `${g.name}, ${kind} (peak ${(Math.max(...series.map(p => p.q)) / CFS).toLocaleString(undefined, { maximumFractionDigits: 0 })} cfs)`;
     } else {
       if (!inflow.peaks.has(site)) inflow.peaks.set(site, await annualPeaks(site, fetcher));
       const T = entryT(i, st); if (!(T > 0)) throw new Error(`${g.name}: "the storm's return period" needs a design storm: pick a return period`);

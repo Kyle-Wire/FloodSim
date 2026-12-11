@@ -3,7 +3,7 @@
 // through the peak (3.44 m NAVD88 at 01:24 UTC on 30 Oct).
 //   node tests/run-surge-tests.mjs
 import { readFileSync } from 'node:fs';
-import { replayInflow } from '../src/inflow.js';
+import { replayInflow, dailyFlows } from '../src/inflow.js';
 import { edgeGaps } from '../src/waterlevels.js';
 import { classify } from '../benchmarks/surge/score.mjs';
 import { throughFlow, closedBasin } from '../benchmarks/surge/stage-head-sandbox.mjs';
@@ -68,6 +68,17 @@ const w0 = Date.parse('2012-10-28T00:00Z'), w1 = Date.parse('2012-10-30T23:59Z')
   check('replay inflow: recorded and none apply to a historic storm', replayInflow('recorded', true) === 'recorded' && replayInflow('none', true) === 'none');
   check('replay inflow: a design storm keeps its settings', replayInflow('recorded', false) === '' && replayInflow('none', false) === '');
   check('replay inflow: an unknown value is off', replayInflow('zero', true) === '');
+  { // daily-means fallback for recorded replays (EXP-2026-403): parse, noon placement, cfs -> m3/s, the URL asked for
+    let url = ''; const fake = async (u) => { url = u; return { ok: true, json: async () => ({ value: { timeSeries: [{ values: [{ value: [
+      { dateTime: '2012-10-29T00:00:00.000', value: '54' }, { dateTime: '2012-10-30T00:00:00.000', value: '68' }, { dateTime: '2012-10-31T00:00:00.000', value: '-999999' }] }] }] } }) }; };
+    const d = await dailyFlows('01209500', Date.parse('2012-10-29T12:00Z'), Date.parse('2012-10-30T12:00Z'), fake);
+    check('daily flows: two valid days, missing value dropped', d.length === 2);
+    check('daily flows: placed at noon UTC', d[0].t === Date.parse('2012-10-29T12:00:00Z'));
+    check('daily flows: cfs to m3/s', Math.abs(d[1].q - 68 * 0.0283168466) < 1e-6);
+    check('daily flows: asks the dv service for mean discharge with a day either side', /\/dv\/\?/.test(url) && /statCd=00003/.test(url) && /startDT=2012-10-28/.test(url) && /endDT=2012-10-31/.test(url));
+    let bad = false; try { await dailyFlows('x', 0, 0, async () => ({ ok: false, status: 503 })); } catch { bad = true; }
+    check('daily flows: a failed request throws (the caller leaves the entry dry with a warning)', bad);
+  }
 }
 { // P6: a held water level is still water outside (benchmarks/surge/stage-head-sandbox.mjs; answers fixed there)
   const off = throughFlow(1, false), on = throughFlow(1, true);

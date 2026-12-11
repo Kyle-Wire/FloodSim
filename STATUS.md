@@ -149,8 +149,9 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
 - EXP-2026-402 (done, PASS 11 Dec): stageHead gives the same answer on GPU and CPU (to the mm; off path bit-identical).
 - EXP-2026-403 (done 11 Dec, verifier PASS WITH CAVEATS): at Westport the held-edge fix takes the wet marks from +0.16 to
   +0.01 m (forecast held); the design river inflow was not a material cause. `stageHead` stays off by default (candidate).
-- Found: `replayInflow:'recorded'` silently runs with no river when the USGS 15-minute service times out.
-- Next: Keyport no-change check for stageHead (2 runs), replayInflow fallback fix (CPU), then pin, Michael location-only
+- Found and fixed (11 Dec, CPU tests): `replayInflow:'recorded'` ran silently with no river when the USGS 15-minute
+  service timed out; it now falls back to daily means (`dailyFlows`) and warns. Not yet run in the app.
+- Next: Keyport no-change check for stageHead (2 runs), then pin, Michael location-only
   split, CPU data check. The GPU suite's BR-4 still-water failure is Core's (stageHead code not involved).
 
 ## Compound (rain + tide + river) and the one-run interface

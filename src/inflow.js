@@ -35,6 +35,20 @@ export async function gaugeFlows(site, t0, t1, fetcher) {
   return ts.map(v => ({ t: Date.parse(v.dateTime), q: Number(v.value) * CFS })).filter(v => v.q >= 0 && Number.isFinite(v.t));
 }
 
+/**
+ * Daily mean discharge between two times (ms), from the NWIS daily-values service. Used only as a fallback for a dated
+ * replay's recorded flows (`replayInflow: 'recorded'`) when the 15-minute service returns nothing or fails (THE-COW,
+ * 11 Dec 2026: nwis/iv timed out while nwis/dv answered; EXP-2026-403). Each day's mean is placed at noon UTC.
+ * → [{ t (ms), q (m³/s) }]
+ */
+export async function dailyFlows(site, t0, t1, fetcher) {
+  const day = (t) => new Date(t).toISOString().slice(0, 10);
+  const r = await fetcher(`${NWIS}/dv/?format=json&sites=${site}&parameterCd=00060&statCd=00003&startDT=${day(t0 - 864e5)}&endDT=${day(t1 + 864e5)}`);
+  if (!r.ok) throw new Error(`NWIS daily flows for ${site}: ${r.status}`);
+  const ts = (await r.json()).value?.timeSeries?.[0]?.values?.[0]?.value ?? [];
+  return ts.map(v => ({ t: Date.parse(String(v.dateTime).slice(0, 10) + 'T12:00:00Z'), q: Number(v.value) * CFS })).filter(v => v.q >= 0 && Number.isFinite(v.t));
+}
+
 /** Annual peak flows. → [{ year, q (m³/s) }] */
 export async function annualPeaks(site, fetcher) {
   const r = await fetcher(`https://nwis.waterdata.usgs.gov/nwis/peak?site_no=${site}&agency_cd=USGS&format=rdb`);
