@@ -495,3 +495,17 @@ wet first (3 to 57 minutes early; Linden and Gun Hill about 50 minutes early in 
 Ocean Pkwy, 20 Aug 2026 (clean, 764 s, MRMS Pass 2, 44.4 mm; only the one known missing frame, 03:24Z 21 Aug, timing only): sensor 0 (not confirmed), A4 2.96 in, street 0.00, low-point 2.03 in (deepest road cell within 15 m 8.01 in minus H 5.98). The low-point score needed less than 8.0 in there; it missed by 0.01 in. The rule is applied as written.
 
 Verdict over the 10 August rows: **not official**. Wet/dry 6 of 10 (needs 7): fail. Median miss 2.23 in vs A4's 3.34: pass. Earlier verdicts are not rescored. Low-point stays a reported second score: August hit rate 0.60 / false-alarm rate 0.40 / CSI 0.43 / bias +0.24 in, against A4 at 0.60 / 1.00 / 0.30 / +1.45 in; both storms, CSI 0.43 vs 0.32.
+
+### A10: where do inlets come from in a city with no inlet map? (11 Dec 2026, 2:25 PM ET, CPU only, written before any numbers)
+
+Kyle shared three ideas: vision-detected inlets, a physics-guided GNN, and BUSN graph rules (Chegini & Li 2022, HESS 26:4279). Here is where each stands:
+- BUSN derives pipe topology from streets, DEM and land cover (59-76 % of real pipe length matched in 4 cities). It **does not place inlets**. Our evidence says inlet *positions and capture* set the depth (Linden: real positions carry 6.3 of 6.5 in; probe 1: pipe size by design era changed nothing). So BUSN is not tested now. Its sizing rules are an idea for the surcharging sites (Utica, Bell, Ocean) later.
+- The GNN is parked until after launch: it needs training data we don't have outside NYC.
+- Inlet *positions* without a city map are the lever, so A10 compares position sources against the NYC DEP catch-basin map (2w2g-fk3i, used as test truth only) at the 10 DEV sensors:
+  1. **assumed**: today's synthNetwork grates (street vertices);
+  2. **rule**: grates at every 2 m-grid sag (local low along the street centreline, filled-dip spill points) plus corners, at about 1.8x today's density (`grate placement rule` idea, needs no data);
+  3. **mapillary**: `object--catch-basin` detections (Mapillary API; 9 Dec coverage was 0-50 per 600 m box);
+  4. **union** of rule and mapillary.
+- Scores per source and sensor: recall = share of real basins within 100 m that have a placed inlet within 8 m; precision = share of placed inlets with a real basin within 8 m; and the height of the nearest inlet above the dip low point, against the real one (A6 step 1's measure, read on the 2 m cells).
+- **Pass rule (one line):** a source is worth a GPU arm in the next drain probe if its median recall across the 10 sensors is >= 0.5 AND at >= 6 of 10 sensors its in-dip inlet is within 2 in of the real one's height. Aerial-photo detection waits: at 6 in imagery a grate is about 4 x 6 pixels (9 Dec drain brief), and image licences must allow commercial use (no Google imagery).
+- Expectation written first: rule recall 0.4-0.6, mapillary 0.1-0.3 (patchy), union about 0.5-0.65; rule passes the height test at more sites than mapillary.
