@@ -13,7 +13,7 @@ Atlantic coast of the United States, October 2012: USGS Open-File Report 2013-10
 Writes benchmarks/surge/data/sandy-sensor-peaks.json. Standard library only; the .xlsx files are parsed as XML data
 (nothing in them is run). Peaks in feet are converted to m (x 0.3048). Rows on NGVD29 keep their original value but
 get no NAVD88 metre value (a datum shift needs VDatum, not done here). Only water-level rows go in "peaks"; the rest
-are counted in "dropped" with the reason.
+are counted in "dropped" with the reason. Then run flag-sensors.py, which adds the peak_suspect field to each row.
 """
 import sys, os, re, json, math, hashlib, zipfile, datetime, urllib.request, xml.etree.ElementTree as ET
 
