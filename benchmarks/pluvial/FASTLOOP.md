@@ -434,3 +434,18 @@ is about a quarter of nominal at this site" is a lead, to be tested next on Octo
 no refit, and then at one site where the model is already too deep (where clogging must make it worse) before any
 wider use. If W2 moves the depth less than 2 in, inlet capacity is not the lever here. One site: no keep or drop.
 Combined-sewer tailwater (full sewer at the dip's outlet) is the other half of this lead; not run until W1/W2 are read.
+
+### Exposure log (11 Dec 2026, ~10:45 AM ET): held-out readings seen at one sensor
+
+While checking 133rd St's record for A7 R3, the device printed that sensor's whole FloodNet event history, which
+showed its depths on the TEST storms of 20 May and 23 Aug 2026 and the SEALED storms of 18 Jul and 12 Nov 2026. It
+also showed that Linden, Utica and Ocean Pkwy logged a flood on 20 May 2026 (no depths). Nothing was saved or used,
+and no depth was passed on; one message mentioned Linden's first logged flood was in May 2026.
+Decision, before any exam: **133rd St is removed from the exams of all four of those storms**, and **Linden, Utica and
+Ocean Pkwy are removed from the 20 May 2026 exam**. Every exam report states this. From now on any look at a sensor's
+history is filtered to DEV storms (30 Oct 2025, 20 Aug 2026) before it is printed.
+
+A5.4 result (disclosed sensitivity, no score changed): only 1 of the 10 zeros is confirmed (51st Ave, August). The rule
+cannot confirm any October zero, because none of the 10 sensors logged a flood in the 90 days after that storm,
+including the five that were clearly working during it; so for October it says nothing about broken sensors. The
+low-point score beats A4 on the confirmed rows too, on 5 and 6 rows only.
