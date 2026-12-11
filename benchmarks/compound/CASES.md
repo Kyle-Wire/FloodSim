@@ -112,3 +112,22 @@ gated, `tideGate`. Expected, under both outfall rules, as K7:
 - at 2 h the sag is locked at the bowl level for the rain (the gate holds, nothing leaves);
 - at 5 h the sag is dry (the rain left once the tide fell);
 - SWMM continuity within 1 %, surface books closed.
+
+## Sheet case S1 (11 Dec 2026, written before it ran): a tide sheet over a flat street
+
+Why: at Hamilton Beach (run CI) the tide reached 1.41 m in a canal, but over the last 130 m of street the peak level
+fell to 1.23 m and the sensor at 102nd St stayed dry. Is the solver slow over a thin sheet, or does something take the water?
+
+Scene: a 20 m wide dead-end street, flat at 1.23 m, 140 m long, walls on three sides, open to a bay (bed −1 m) held at
+`1.40 − 0.9·(1 − cos(2π(t − 2 h)/12.42 h))` m for 4 h (peak 1.40 m at 2 h; above the street for about 2.5 h).
+Manning n 0.02, cells 2 m (the grid CI ran on). No rain, no drains, no infiltration.
+
+Expected: a street with no sink fills to the tide. A separate 1-D zero-inertia solver in the script (0.5 m cells,
+written without the FloodSim solver) gives the reference peak level 130 m from the bay.
+
+Pass rules: (a) the reference peak at 130 m is within 0.02 m of 1.40 m (if not, the scene itself loses head and the
+case says nothing); (b) FloodSim's peak level at 130 m is within 0.02 m of the reference; (c) FloodSim's front
+(depth over 0.05 m) reaches 130 m no more than 10 minutes after the reference's.
+
+Reading: pass means the solver carries a thin tide sheet, so CI's 0.17 m loss is water being taken on the way
+(inlets to the free off-site outlets, storage inland, infiltration). Fail means a solver or thin-depth setting fault.
