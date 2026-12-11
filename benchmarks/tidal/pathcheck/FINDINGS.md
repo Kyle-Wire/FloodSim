@@ -418,3 +418,86 @@ was rerun on a window reaching 1 to 2 km further and its land path stayed at 1.5
 
 **What it means for TI2.** No datum shift is justified. Two input fixes are worth testing before it restarts: the city's 2017 ground at Hamilton, and a drain path
 at Beach 84, where a better tide alone cannot flood the street at the right time.
+
+### A6 step 1: can the tide come up the drains? (`drainpath_net.mjs`, `drainpath.py`, `drainpath_png.py`, `drainpath.json`, `drainpath.png`), 11 Dec 2026
+
+CPU only: no model run, score or event depth. Networks are what the app's own builder makes on 5c8d835 with `shoreOutfalls` on, twice: with
+estimated inlets (the product today) and with the city's catch basins and outfalls (`?utilities=all`, research). The Beach 84 rebuild matches
+the saved project's ground in every cell. **The city publishes no pipes, so every pipe here is FloodSim's estimate. This tests the
+model's path, not the real one.** Peaks at Inwood: 1.530 m (14 Nov 2024) and 1.542 m (19 Apr 2026, UTC).
+
+What the city's records say:
+
+| Sensor | Street at sensor, m | Onset seen, m | Nearest city catch basin (id, distance, rim m) | Nearest live city storm outfall |
+|---|---|---|---|---|
+| Beach 84 St | 1.02 | 1.12 | CB405791, 88 m, 1.70 | ROC-657, 11' X 4' 6", 104 m |
+| Beach 84 St (2) | 0.95 | 1.08 | CB405780, 114 m, 1.29 | ROC-657, 11' X 4' 6", 67 m |
+| Beach Chn Dr/ Beach 59th St | 1.19 | 1.23 | CB492479, 4 m, 1.17 | ROC-636, DBL 7' X 4', 128 m |
+| Beach 35 St/Beach Channel Dr | 1.21 | 1.30 | CB486399, 6 m, 1.14 | ROC-651, DBL 12' 9" X 6', 153 m |
+| Beach Channel Dr/Beach 38th St | 1.41 | 1.38 | CB486533, 2 m, 1.18 | ROC-638, 54" DIA, 288 m |
+| Church Rd/E 6th Rd | 0.86 | 1.33 | CB407807, 4 m, 0.66 | ROC-705, 15" DIA, 199 m |
+
+What the model builds. The opening tide is the lowest, over all grates on an open tidal outfall, of the highest point on the way: pipe, grate rim,
+street. Nothing is fitted. Hand fill is an orifice-law bucket with grate and pipe losses and a level pool, so on the high side.
+
+| Sensor | Drains | Nearest grate (node, distance, rim m) | Its pipes: length, lowest, highest invert m | Ends in | Tide that opens the drain path, m | Seen minus that, in | Ceiling at sensor, 14 Nov / 19 Apr, in | Hand fill, in |
+|---|---|---|---|---|---|---|---|---|
+| Beach 84 St | estimated | J91, 73 m, 1.21 | 409 m, -2.99, -0.89 | tidal, open, end cell -0.64 m | 1.22 | -3.9 | 20.0 / 20.4 | 16.5 / 15.8 |
+| Beach 84 St | city | J119, 88 m, 1.70 | 257 m, -2.46, -0.07 | tidal, open, end cell -1.62 m | 1.62 | -19.7 | 20.0 / 20.4 | 0.0 / 0.0 |
+| Beach 84 St (2) | estimated | J91, 36 m, 1.21 | 409 m, -2.99, -0.89 | tidal, open, end cell -0.64 m | 1.22 | -5.7 | 22.6 / 23.1 | 19.2 / 18.4 |
+| Beach 84 St (2) | city | J93, 115 m, 1.29 | 257 m, -2.00, -0.44 | tidal, open, end cell -0.64 m | 1.62 | -21.4 | 22.6 / 23.1 | 0.0 / 0.0 |
+| Beach Chn Dr/ Beach 59th St | estimated | J148, 3 m, 1.37 | 565 m, -3.43, -0.58 | gated, leaves the area | 1.70 | -18.5 | 13.3 / 13.8 | 0.0 / 0.0 |
+| Beach Chn Dr/ Beach 59th St | city | J171, 4 m, 1.17 | 565 m, -3.98, -0.78 | gated, leaves the area | 1.79 | -21.9 | 13.3 / 13.8 | 0.0 / 0.0 |
+| Beach 35 St/Beach Channel Dr | estimated | J176, 11 m, 1.24 | 354 m, -2.68, -0.91 | tidal, open, end cell 0.09 m | 1.24 | +2.1 | 12.5 / 13.0 | 12.0 / 12.5 |
+| Beach 35 St/Beach Channel Dr | city | J225, 7 m, 1.14 | 354 m, -3.26, -1.16 | tidal, open, end cell 0.09 m | 1.24 | +2.1 | 12.5 / 13.0 | 12.5 / 12.7 |
+| Beach Channel Dr/Beach 38th St | estimated | J106, 35 m, 1.50 | 296 m, -2.68, -0.62 | tidal, open, end cell 0.09 m | 1.50 | -4.7 | 4.7 / 5.2 | 4.3 / 4.2 |
+| Beach Channel Dr/Beach 38th St | city | J119, 3 m, 1.18 | 323 m, -3.26, -0.39 | tidal, open, end cell 0.09 m | 1.41 | -1.3 | 4.7 / 5.2 | 4.7 / 4.9 |
+| Church Rd/E 6th Rd | estimated | J40, 4 m, 0.66 | 353 m, -3.82, -1.14 | tidal, open, end cell -0.37 m | 0.86 | +18.6 | 26.4 / 26.9 | 12.4 / 12.3 |
+| Church Rd/E 6th Rd | city | J38, 4 m, 0.79 | 195 m, -3.49, -0.74 | tidal, open, end cell -1.62 m | 0.86 | +18.6 | 26.4 / 26.9 | 14.9 / 13.1 |
+
+- **Estimated drains open within 6 in of the real onset at 4 of 5 Rockaway sensors** (both Beach 84, 35th, 38th). That is the count A6 forecast,
+  but it is a tide level from a hand check, not a model result. Beach 59th stays shut: its grate, 3 m away, drains to a gated outlet that leaves the area.
+- **City records do worse as built: 2 of 5** (35th, 38th). At Beach 84 the city maps no catch basin within 88 m of either sensor and the
+  nearest grates on an open outfall reach the sensors only over 1.62 m, so the path closes. The estimated path there hangs on one grate (J91) the app places itself, with no city basin behind it.
+- **Grates do not limit Beach 35th and 38th**: the hand fill ends within 1 in of the ceiling. At Beach 84 the one grate costs 3 to 5 in.
+- **Church Rd fails the other way.** Its drain opens at 0.86 m, 19 in below the real onset. In the 30 days around 15 Nov 2024, 30 of 61 high
+  tides at Inwood passed 0.86 m and 5 passed the real onset. An open drain would flood that street about every other tide. The real
+  drain is probably gated or blocked, or runs elsewhere. Davenport Ct showed the same sign.
+- At Edgemere the open outfall's end cell is at 0.09 m, above low water (-0.80 and -0.97 m): it feels the tide only above that, which is enough for a flood tide.
+
+**The builder can barely use the city's outfalls.** Of 23 city storm (MS4) outfalls in the four boxes it can use 2. It wants a street node within 50 m
+(16 miss that; the farthest is 240 m) and land-cover water within 30 m (11 miss that). All 23 have lidar ground at or under 0.2 m within 30 m, so
+lidar would fix the water half; the street distance is the bigger block. It also takes outfalls it should not: two the city lists as abandoned (ROC-655X at Beach 84, ROC-668X at Church Rd, where
+it carries the sensor's drain) and private 4 to 6 in pipes at Edgemere. No code was changed.
+
+**Licence.** Neither city dataset (2w2g-fk3i, 8rjn-kpsh) carries a licence in its record. NYC's Open Data FAQ, read 11 Dec 2026, says "There are no
+restrictions on the use of Open Data." It does not name commercial use. The general NYC.gov terms reserve rights in NYC.gov content
+and do not mention the data portal; the Open Data Law text could not be opened. So it looks usable, but `commercial` stays `null` until that is decided.
+The estimated drains need none of it.
+
+### A6 step 2: model ground against city ground at the open-path sensors: NOT KEPT
+
+| Open-path sensor | Half | Miss, model ground, in | Miss, city ground, in |
+|---|---|---|---|
+| Ditmars St/Hunter Ave 2 | held back | 1.6 | 6.2 |
+| 102nd St/160th Ave | first | 3.4 | 0.9 |
+| 161st Ave/99th St | first | 1.5 | 0.1 |
+| 1st St/104th St | held back | 0.3 | 0.8 |
+| Brookville Blvd/ Snake Rd 1 | first | 8.6 | 9.3 |
+| Davenport Ct 1 | held back | 4.4 | 3.1 |
+| Russell St 1 | held back | 2.8 | 1.2 |
+
+Held-back half: 2.22 in with model ground, 2.15 in with city ground, a gain of 0.1 in. The rule needs 1 in. **Seven sensors is too few to decide either way:**
+of the 35 ways to hold back four, 49% pass, and the city's ground is better at 4 of 7. Four of five Hamilton sensors gain; City Island loses 4.6 in. Ground stays as it
+is, with its 2 to 3 in spread carried as stated uncertainty.
+
+### Which second box: Edgemere
+
+Edgemere has two drain-flooded DEV sensors against Arverne's one, its drain path is open on both kinds of network, and neither needs a builder change.
+Arverne's is shut on both, so a run there would only show a dry street. Use the estimated drains in the retest. Before any claim, add a
+check that open drains do not flood streets that stay dry: Church Rd would fail it today.
+
+### A6 step 3: the tidal sandbox on 5c8d835
+
+`run.mjs --check` and `surge.mjs --check` pass every check, M0 to M2 (mapped outfalls) included. `risefall.mjs` has no pass rule of its own: after the tide
+drops below the bed its edge cells keep a 1.0 to 1.1 cm film and nothing grows over the next 2.5 h, as A6 states.
