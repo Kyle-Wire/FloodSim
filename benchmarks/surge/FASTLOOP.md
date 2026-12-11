@@ -151,3 +151,28 @@ the 4.02 m crest, so the site median stays above 1 m.
 Rule: the model "passes with the right edge" if the median |miss| over all 12 marks at the three sites (dry marks
 scored at ground) is under 0.30 m and at least 2 of the 3 forecasts hold. A fail at NJ-1348--1856 alone points at
 the crest (lidar ground or a missing opening), not the edge.
+
+### Result, probe 3 (10 Dec 2026, evening; `results/2026-12-11-00-50.json`, which replaces `2026-12-10-15-43.json`)
+Scorer fixed first: a dry mark's ground now comes from the lidar ground in calibration.csv (it had used nearby model
+water). Of the six marks dry in probe 2 only 5966 and 6113 can be wet at their surveyed level; 5967, 6098, 6173 and
+6116 were surveyed at or below the lidar ground.
+
+| Site | Edge before / S4 (m) | Marks, model minus surveyed (m), before to S4 |
+|---|---|---|
+| CT-1371--1835 | 2.836 / 3.118 | 5966 -0.27 to +0.15; 5967 -0.30 to +0.12; 5968 -0.27 to +0.15 |
+| NJ-1348--1857 | 3.175 (A) / 3.929 | 6114 -0.96 to -0.22; 6098 +0.02 to 0.00; 6113 -0.11 to -0.06 |
+| NJ-1348--1856 | 3.438 (S1) / 3.851 | 6162 -0.33 to -0.11; 6160 -2.12 and 6159 -1.70 unchanged; 6173, 6116 +0.38 (ground) |
+
+- Rule, part 1 (median |miss| under 0.30 m): MET, 0.15 m over the 11 scorable marks (before 0.34 m; nearest complete
+  gauge peak 0.52 m). Mark 6161 is under a deck, so 11 not 12.
+- Rule, part 2 (2 of 3 forecasts hold): NOT MET as written. Westport overshot (+0.15, forecast within 0.05); Keyport
+  creek's median is 0.11 m as forecast but only one mark counts as wet; Keyport bay did what was forecast for 6162,
+  6160 and 6159, but the site median is 0.38 m, not above 1 m. Verdict by the rule: FAIL, with the level part met.
+- Reading: where the surge can reach a mark, the right sea level on the edge brings the model within 0.1 to 0.2 m.
+  Marks 6160 and 6159 never see surge in any variant (identical to the mm while the edge rose 0.68 m): ponded rain
+  behind a 4.02 m crest, 0.17 m above this edge. Earlier "wet-mark" scores at that site were not measuring surge.
+- Open, CPU only: (1) Westport's water stands 0.14 m above its own edge level in S4 only (flat in A and S2, flat at
+  both Keyport sites): possible model error with a steeper edge record; (2) sensor SSS-NJ-MID-001WL (3.57 m, peak
+  23:03 UTC) reads 0.5 m under its neighbours and may have stopped early, pulling both Keyport lifts down; settle from
+  its own record, not from the marks; (3) is the 4.02 m crest at 6160 and 6159 real or a missing opening.
+- The lift's source label no longer says "NOAA CORA" for every lift (`src/history.js`, `app/map.js`).

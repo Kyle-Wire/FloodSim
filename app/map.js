@@ -1119,7 +1119,7 @@ $('histLoad').onclick = async () => {
       }
       { const liftM = parseFloat($('wlLiftM')?.value) || 0; // surge fast loop S3: the reanalysis lift between the gauge and the site
         if (liftM) { const keep = { guard: wl.guard, blend: wl.blend }; wl = H.liftWaterLevel(wl, liftM); if (keep.guard) wl.guard = keep.guard; if (keep.blend) wl.blend = keep.blend;
-          if (wl.lift) log(`Water level: lifted ${liftM > 0 ? '+' : ''}${liftM.toFixed(2)} m at the peak (${wl.lift.peakBefore.toFixed(2)} to ${(wl.lift.peakBefore + liftM).toFixed(2)} m) from the NOAA CORA reanalysis`); } }
+          if (wl.lift) log(`Water level: lifted ${liftM > 0 ? '+' : ''}${liftM.toFixed(2)} m at the peak (${wl.lift.peakBefore.toFixed(2)} to ${(wl.lift.peakBefore + liftM).toFixed(2)} m) (test input wlLiftM)`); } }
       st = padForSurge(st, wl); st.wl = wl;
     }
     st.rp = stormRP(st);

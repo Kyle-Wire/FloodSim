@@ -292,7 +292,7 @@ export function liftWaterLevel(wl, liftM) {
   const sorted = [...wl.v].sort((a, b) => a - b), ref = sorted[sorted.length >> 1], pk = sorted[sorted.length - 1];
   if (!(pk > ref)) return wl;
   const v = wl.v.map(x => x + liftM * Math.min(1, Math.max(0, (x - ref) / (pk - ref))));
-  return { ...wl, v, lift: { m: liftM, ref: +ref.toFixed(3), peakBefore: +pk.toFixed(3), source: 'NOAA CORA (site minus gauge)' } };
+  return { ...wl, v, lift: { m: liftM, ref: +ref.toFixed(3), peakBefore: +pk.toFixed(3), source: 'local peak minus gauge peak (reanalysis or storm sensors; the test builder records which)' } };
 }
 
 /**
