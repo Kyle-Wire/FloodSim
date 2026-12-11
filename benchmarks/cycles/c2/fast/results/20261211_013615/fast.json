@@ -1,0 +1,166 @@
+{
+ "made": "2026-12-11T01:36:15.349Z",
+ "rule": "FASTLOOP.md",
+ "sites": [
+  {
+   "id": "05063398",
+   "state": "Minnesota",
+   "bridge": true,
+   "A": 0.637,
+   "G1": null,
+   "G12": null,
+   "G3": 0.477,
+   "G3why": null,
+   "G3run": "2026-12-08_203915",
+   "G32": 0.477,
+   "G32why": null,
+   "G32run": "2026-12-09_002850",
+   "G34": null,
+   "G13": 0.418,
+   "G13why": null,
+   "G13run": "2026-12-09_142543",
+   "G135": null,
+   "G13F": null,
+   "G36": 0.321,
+   "G36why": null,
+   "G36run": "2026-12-10_135744",
+   "main": null
+  },
+  {
+   "id": "01452000",
+   "state": "Pennsylvania",
+   "bridge": false,
+   "A": 0.182,
+   "G1": null,
+   "G12": null,
+   "G3": -0.042,
+   "G3why": null,
+   "G3run": "2026-12-08_210214",
+   "G32": null,
+   "G34": null,
+   "G13": -0.493,
+   "G13why": null,
+   "G13run": "2026-12-09_174515",
+   "G135": null,
+   "G13F": null,
+   "G36": -0.164,
+   "G36why": null,
+   "G36run": "2026-12-10_203543",
+   "main": null
+  },
+  {
+   "id": "04276842",
+   "state": "New York",
+   "bridge": false,
+   "A": 1.572,
+   "G1": 1.194,
+   "G1why": null,
+   "G1run": "2026-12-08_152738",
+   "G12": null,
+   "G3": 1.121,
+   "G3why": null,
+   "G3run": "2026-12-08_181602",
+   "G32": null,
+   "G34": 1.12,
+   "G34why": null,
+   "G34run": "2026-12-09_113303",
+   "G13": 0.723,
+   "G13why": null,
+   "G13run": "2026-12-09_123614",
+   "G135": null,
+   "G13F": null,
+   "G36": -0.505,
+   "G36why": null,
+   "G36run": "2026-12-10_155418",
+   "main": null
+  },
+  {
+   "id": "010965852",
+   "state": "New Hampshire",
+   "bridge": true,
+   "A": 1.228,
+   "G1": null,
+   "G12": null,
+   "G3": 0.738,
+   "G3why": null,
+   "G3run": "2026-12-08_213030",
+   "G32": 0.756,
+   "G32why": null,
+   "G32run": "2026-12-09_102859",
+   "G34": null,
+   "G13": 0.558,
+   "G13why": null,
+   "G13run": "2026-12-09_132304",
+   "G135": null,
+   "G13F": null,
+   "G36": 0.561,
+   "G36why": null,
+   "G36run": "2026-12-10_150311",
+   "main": null
+  }
+ ],
+ "repro": {
+  "verdict": "not run"
+ },
+ "G1": {
+  "verdict": "incomplete",
+  "n": 1
+ },
+ "G2": {
+  "verdict": "incomplete",
+  "n": 0
+ },
+ "G3": {
+  "n": 4,
+  "medianBase": 0.932,
+  "medianCand": 0.607,
+  "gain": 0.325,
+  "worstGrowth": -0.14,
+  "verdict": "KEEP"
+ },
+ "G32": {
+  "n": 2,
+  "medianBase": 0.607,
+  "medianCand": 0.617,
+  "gain": -0.009,
+  "worstGrowth": 0.018,
+  "verdict": "DROP"
+ },
+ "G13": {
+  "n": 4,
+  "medianBase": 0.607,
+  "medianCand": 0.526,
+  "gain": 0.082,
+  "worstGrowth": 0.451,
+  "verdict": "DROP"
+ },
+ "G135": {
+  "n": 0,
+  "medianBase": null,
+  "medianCand": null,
+  "gain": null,
+  "worstGrowth": null,
+  "verdict": "DROP"
+ },
+ "G13F": {
+  "n": 0,
+  "medianBase": null,
+  "medianCand": null,
+  "gain": null,
+  "worstGrowth": null,
+  "verdict": "DROP"
+ },
+ "G36": {
+  "n": 4,
+  "medianBase": 0.607,
+  "medianCand": 0.413,
+  "gain": 0.194,
+  "worstGrowth": 0.122,
+  "verdict": "KEEP"
+ },
+ "bias": {
+  "A": 0.932,
+  "G1": 1.194,
+  "G3": 0.607
+ }
+}
