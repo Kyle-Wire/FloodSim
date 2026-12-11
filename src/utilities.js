@@ -31,8 +31,9 @@ export const UTILITIES = [
   },
 ];
 
-/** The registered utility covering a lon/lat box, or null. Only utilities whose terms allow commercial use, unless `all`. */
-export const utilityFor = ([w, s, e, n], { all = false } = {}) =>
+/** The registered utility covering a lon/lat box, or null. Only utilities whose terms allow commercial use, unless `all`;
+ *  none at all with `none` (own inlet placement everywhere, for A/B tests). */
+export const utilityFor = ([w, s, e, n], { all = false, none = false } = {}) => none ? null :
   UTILITIES.find(u => (all || u.commercial === true) && w >= u.bbox[0] && e <= u.bbox[2] && s >= u.bbox[1] && n <= u.bbox[3]) ?? null;
 
 /** All point features of an ArcGIS layer inside a lon/lat box, paging past the server's record limit. */

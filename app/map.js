@@ -21,8 +21,10 @@ import * as NC from '../src/nowcast.js';
 import { labelImage } from './labels.js';
 import { Coupler } from '../src/coupler.js';
 import { fetchUtility, utilityFor } from '../src/utilities.js';
-// ?utilities=all also uses utility GIS whose terms forbid commercial use (src/utilities.js); research only
-const UTIL_OPTS = { all: new URLSearchParams(location.search).get('utilities') === 'all' };
+// ?utilities=all also uses utility GIS whose terms forbid commercial use (src/utilities.js); research only.
+// ?utilities=none uses no utility GIS (FloodSim's own inlet placement everywhere), for A/B tests against real inlets.
+const UTIL_Q = new URLSearchParams(location.search).get('utilities');
+const UTIL_OPTS = { all: UTIL_Q === 'all', none: UTIL_Q === 'none' };
 import { describeSource, fetchFeatures, detectPipeFields, pipeRecords, pointRecords } from '../src/linked.js';
 import { realNetwork } from '../src/network-real.js';
 import { breachChannels, culvertLinks, culvertDiameter, bridgeMask, bridgeLossField } from '../src/channels.js';

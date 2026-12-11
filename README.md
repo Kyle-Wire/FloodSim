@@ -1428,7 +1428,8 @@ the page with `?utilities=all` to include the rest for research. The City of Phi
 use without its written permission, so it is skipped by default and gets FloodSim's own inlet placement like everywhere
 else (23 Nov 2026). NYC DEP's catch basins and outfalls are used by default since 11 Dec 2026 (Kyle's decision: the NYC
 Open Data FAQ says there are "no restrictions on the use of Open Data"; credit NYC DEP / NYC Open Data). DEP publishes no
-mains, so NYC pipes stay synthetic. Projects built before that date keep their assumed grates until rebuilt.
+mains, so NYC pipes stay synthetic. Projects built before that date keep their assumed grates until rebuilt;
+`?utilities=none` builds with FloodSim's own placement everywhere (the A/B baseline).
 A mapped outfall is not a node of its own: the street manhole within 50 m of it becomes a free outfall, which can stand
 well inland. With **shore outfalls** on (`shoreOutfalls`, off by default) the mapped point itself is tested: if open
 water (bay, tidal creek, pond) lies within the shore distance (30 m) of it, the nearest street manhole discharges on that

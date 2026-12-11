@@ -245,6 +245,7 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
   check('Philadelphia Water (no commercial use) is skipped by default', utilityFor(southStreet) === null);
   check('?utilities=all still reaches it for research', utilityFor(southStreet, { all: true })?.id === 'pwd');
   check('NYC DEP (commercial use allowed, 11 Dec 2026) is used by default', utilityFor(forestHills)?.id === 'nycdep');
+  check('?utilities=none turns every utility off (own placement, for A/B tests)', utilityFor(forestHills, { none: true }) === null && utilityFor(southStreet, { all: true, none: true }) === null);
 }
 
 // ---- roofs to sewer, linked pipe layers, tier-1 builder, continuation outlets
