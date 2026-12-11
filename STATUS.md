@@ -56,7 +56,7 @@ whether thin-sheet advance over flat streets is too slow (compound path check, s
 
 | ID | Hypothesis | Stage | Owner | Status |
 |---|---|---|---|---|
-| EXP-2026-105 | Mapped weirs/flumes/dams mark the gauges where a carve over-digs (river) | proposed, T1 CPU | River | THE-COW |
+| (none) | River: EXP-101 to 105 done (CPU); next proposal pending | | River | |
 
 ## 6. Approved Experiment Queue
 
@@ -117,7 +117,8 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   EXP-2026-102: on that clean target a gauge-free depth has skill (Manning at NWM flight-day flow rho 0.70, BED-3 0.61).
   EXP-2026-103: DEM matches the lidar returns (no bridging); VA's offset was NWM flow error. EXP-2026-104: a gauge-free Manning
   carve cuts median bed error 0.60 to 0.42 m but over-digs at CA/WI (fail): the over-dig sits at gauges with raised controls.
-  Proposed: EXP-2026-105 (mapped controls as a do-not-carve guard, THE-COW CPU).
+  EXP-2026-105: mapped weirs/flumes/dams flag 1 of the 6 over-dig gauges (CA flume): FAIL. Bed stays measured-only; unsurveyed
+  rivers keep the stated bed range. Open: a gauge-free way to find natural controls; NY unscored (no USGS days on its flight).
 
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11).

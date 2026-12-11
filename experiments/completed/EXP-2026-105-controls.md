@@ -16,3 +16,16 @@ Champion commit: main c605000   Candidate: none (input diagnosis)   Flood type: 
 5. **Cost.** Under 30 CPU min on THE-COW; no GPU.
 
 ## Result (append only, never edit the lines above)
+12 Dec 2026. Data: THE-COW commit df53dae (`benchmarks/cycles/c3/controls/`, ~6 CPU min, SPARC Live Flood--river-exp105.log rc=0;
+OSM read from the NY Geofabrik extract and, for the other 22 gauges, one OSM API map call per stem box, not Overpass; NBI + OSM
+crossing screen in place of the Stream Crossings DB). All four sources answered at all 23 gauges.
+- Flags among the six (CA, SD, CO, WI, UT, RI): **1** (CA, "flume" in the station name). Needed ≥ 4.
+- Flags among the 13 others: 0 (limit ≤ 2).
+- No OSM weir/dam/lock_gate/waterfall, no man_made=weir and no NID dam within −50..+200 m at any gauge. NBI lists only bridges.
+**FAIL.** Mapped structures do not mark the gauges where the DEM sits below the water. The guarded carve is not re-scored.
+Post hoc (not a test): a road crossing with no bridge tag sits at +9 m below RI (a likely culvert or low crossing) and at +2/+18 m
+at MO/OK (which NBI calls bridges); none at SD, CO, WI, UT. Cycle 2 also found no bed rise > 0.12 m in the DEM below any gauge, so
+neither maps nor the DEM show these controls.
+**Decision (per the pass line):** no map-based guard; the product keeps the stated bed range for unsurveyed rivers (P10 decision
+stands). The carve stays a measured-only input. What is now known: the hidden bed is the flight-day water depth (predictable,
+Manning ρ 0.70 with NWM flow, 0.79 with USGS flow); the obstacle is knowing where a natural control holds the gauge water up.
