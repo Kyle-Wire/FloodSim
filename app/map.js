@@ -56,7 +56,7 @@ import { markBands, mapBands } from '../src/uncertainty.js';
 import { gaugeScore, hydrographScore, matchEvent } from '../src/validate.js';
 import { findGauges, gaugeFlows, annualPeaks, lp3, designHydrograph, recordedHydrograph, riverEntries, entryCells, entryEdge, InflowLinks, CFS, basinAreaKm2, areaRatioScale } from '../src/inflow.js';
 import { STANDARDS, HazardTracker, WET, VCUT } from '../src/hazard.js';
-import { findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, steadyGaugeCells, sectionGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, levelGauge } from '../src/waterlevels.js';
+import { findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, steadyGaugeCells, sectionGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, overlandSeeds, levelGauge } from '../src/waterlevels.js';
 import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection, edgeBC, MAP_SIDE } from '../src/outlet.js';
 import * as FEMA from '../src/fema.js';
 import * as WIN from '../src/window.js';
@@ -778,11 +778,22 @@ function cmpdLoad(gauge) {
   $('cmpdCtl').hidden = !gauge; $('cmpdPairs').innerHTML = '';
   if (!gauge) { cmpd.loading = null; return; }
   $('cmpdStation').textContent = `Tide gauge ${gauge.id} ${gauge.name}: datums, sea-level rise and extreme water levels (NOAA CO-OPS)…`;
-  cmpd.loading = CPD.fetchTideInfo(gauge.id, fetcher)
-    .then(info => { if (cmpd.gauge === gauge) { cmpd.info = info; if (info.notes.length) log('Tide gauge ' + gauge.id + ': ' + info.notes.join('; '), 'warn'); } },
-      e => { if (cmpd.gauge === gauge) cmpd.error = e.message; })
-    .finally(() => { if (cmpd.gauge !== gauge) return; cmpd.loading = null; cmpdForm(); updateStorm(); });
+  // `coastFallback` (off by default; off is the line as it was): a station with no scenario of its own takes NOAA's
+  // grid cell at the site, and a nearest station with no tidal datums gives way to the next one that has them.
+  const fb = $('coastFallback').checked && model?.site ? model.site : null; let g = gauge;
+  cmpd.loading = (fb
+    ? CPD.fetchTideInfo(gauge.id, fetcher, { lonLat: fb }).catch(async (e) => {
+      const u = await CPD.usableTideGauge(fb[0], fb[1], fetcher, { skip: [gauge.id] }).catch(() => null);
+      if (!u || cmpd.gauge !== gauge) throw e;
+      g = cmpd.gauge = { ...u.gauge, insteadOf: gauge.id };
+      log(`Design tide: ${gauge.id} ${gauge.name} cannot carry one (${e.message}); using ${g.id} ${g.name}, ${g.km.toFixed(0)} km away`, 'warn');
+      return u.info; })
+    : CPD.fetchTideInfo(gauge.id, fetcher))
+    .then(info => { if (cmpd.gauge === g) { cmpd.info = info; if (info.notes.length) log('Tide gauge ' + g.id + ': ' + info.notes.join('; '), 'warn'); } },
+      e => { if (cmpd.gauge === g) cmpd.error = e.message; })
+    .finally(() => { if (cmpd.gauge !== g) return; cmpd.loading = null; cmpdForm(); updateStorm(); });
 }
+$('coastFallback').addEventListener('input', () => { if (hist.gauge) cmpdLoad(hist.gauge); }); // the gauge and its scenarios are re-read under the new rule
 /** What the compound controls are set to. */
 function cmpdSettings() {
   return { mode: $('dtMode').value, phase: $('dtPhase').value, date: $('dtDate').value, surge: surgeM(), slr: { scenario: $('slrScen').value, year: Number($('slrYear').value), m: slrM() } };
@@ -799,8 +810,10 @@ function surgeM() {
 function slrM(year = Number($('slrYear').value), scen = $('slrScen').value) {
   const I = cmpd.info; if (!I || scen === 'none') return 0;
   if (scen === 'trend') { const r = I.ewl?.trendMmYr ?? (I.slr ? I.slr.background * 1000 : null); return r == null ? 0 : r / 1000 * (year - I.datums.epochMid); }
-  return I.slr ? CPD.slrAt(I.slr, scen, year) : 0;
+  return I.slr ? (slrMeasuredOn() ? CPD.slrAnchored(I.slr, scen, year, I.measured) : CPD.slrAt(I.slr, scen, year)) : 0;
 }
+/** Start the scenarios from the measured sea (off by default: off is the scenario curve as NOAA serves it). */
+const slrMeasuredOn = () => !!($('slrMeasured')?.checked && cmpd.info?.measured);
 const slrName = () => ({ none: 'no sea-level rise', trend: 'the observed trend' }[$('slrScen').value] ?? `2022 Interagency ${$('slrScen').value}`);
 /** The rain peak (s from the start): the centre of the heaviest block, the middle for a uniform storm. */
 const peakTime = (st) => { if (!st.depth?.length || st.pattern === 'uniform' || st.pattern === 'constant') return st.durationMin * 30; const k = st.depth.indexOf(Math.max(...st.depth)); return (k + 0.5) * st.blockMin * 60; };
@@ -830,7 +843,7 @@ function withCoast(st) {
   // from an hour before the start to a day past the longest tail, so a tide cycle keeps turning however long the run is
   const wl = CPD.designTide(I.datums, { mode, phase: $('dtPhase').value, peakS: peakTime(st), startS: -3600, endS: st.durationMin * 60 + 25 * 3600, surge: sg.m, slr,
     pred, predAt: Date.parse($('dtDate').value + 'T12:00Z'), station: I.station, name: cmpd.gauge.name });
-  wl.design = { ...wl.design, surge: sg.label, ...(sg.T ? { surgeT: sg.T } : {}), slr: { scenario: $('slrScen').value, year, m: slr }, epoch: I.datums.epoch, ...(mode === 'predicted' ? { date: $('dtDate').value } : {}) };
+  wl.design = { ...wl.design, surge: sg.label, ...(sg.T ? { surgeT: sg.T } : {}), slr: { scenario: $('slrScen').value, year, m: slr, ...(slrMeasuredOn() && !['none', 'trend'].includes($('slrScen').value) ? { measured: I.measured } : {}) }, epoch: I.datums.epoch, ...(mode === 'predicted' ? { date: $('dtDate').value } : {}) };
   return { ...st, wl };
 }
 /** Before a run: the station data and a prediction loaded; an error when a design tide is set but cannot be made. */
@@ -877,7 +890,7 @@ function cmpdForm() {
     cmpd.predError ? `No NOAA prediction for ${$('dtDate').value}: ${cmpd.predError}.` : `NOAA's tide prediction for ${$('dtDate').value}…`;
 }
 function cmpdChanged() { if ($('dtMode').value === 'predicted') cmpdPred(); updateStorm(); }
-for (const id of ['dtMode', 'dtPhase', 'dtDate', 'dtSurge', 'dtSurgeM', 'slrScen', 'slrYear', 'slrHist']) $(id).addEventListener('input', cmpdChanged);
+for (const id of ['dtMode', 'dtPhase', 'dtDate', 'dtSurge', 'dtSurgeM', 'slrScen', 'slrYear', 'slrHist', 'slrMeasured', 'coastFallback', 'coastSpill']) $(id).addEventListener('input', cmpdChanged);
 /** Storm label suffix: the design tide, or the rise added to an observed one. */
 function cmpdLabel(st) {
   const w = st?.wl; if (!w) return '';
@@ -941,7 +954,8 @@ function tideRec(r) {
   const t0 = st.t0 ?? 0, a = t0 - 36e5, b = t0 + (tStop() + 3600) * 1000, pts = [];
   w.t.forEach((t, i) => { if (t >= a && t <= b) pts.push([(t - t0) / 1000, +w.v[i].toFixed(3)]); });
   return { station: w.station, name: w.name, datum: w.datum, kind: w.design ? 'design' : 'observed', design: w.design ?? null, slr: w.slr ?? null, mhhw: cmpd.info?.datums.mhhw ?? null,
-    peak: pts.length ? Math.max(...pts.map(p => p[1])) : null, pts, edgeCells: r.stageCells ?? 0, rainPeakS: peakTime(st) };
+    peak: pts.length ? Math.max(...pts.map(p => p[1])) : null, pts, edgeCells: r.stageCells ?? 0, rainPeakS: peakTime(st),
+    ...(cmpd.gauge?.insteadOf ? { insteadOf: cmpd.gauge.insteadOf } : {}), ...(cmpd.info?.slr?.source ? { slrSource: cmpd.info.slr.source } : {}) };
 }
 /** For the report (app/report-compound.js). */
 function cmpdReport() {
@@ -1565,7 +1579,8 @@ function stageEdgeCells(c, F, mask, st) {
   }
   const t0 = st.t0 ?? 0, t1 = t0 + st.durationMin * 60e3 + Number($('tail').value) * 60e3; // a design tide runs from 0
   const top = Math.max(...st.wl.v.filter((_, i) => st.wl.t[i] >= t0 - 36e5 && st.wl.t[i] <= t1 + 36e5), stageAt(st, 0)) + (emu?.tide ?? 0);
-  return tidalEdgeCells(c, mask, water, top);
+  const spill = parseFloat($('coastSpill').value); // blank = off: mapped water only, as before
+  return tidalEdgeCells(c, mask, overlandSeeds(c, water, top, spill), top);
 }
 
 /** Water-level chart (single series, m NAVD88) on the hyetograph's time axis. */
@@ -2746,7 +2761,7 @@ const batchUI = initBatch({
   scenarios: () => design.scenarios.map(sc => sc.name), aris: () => [...$('ari').options].map(o => Number(o.value)), durations: () => [...$('a14dur').options].map(o => ({ value: Number(o.value), label: o.textContent })),
   project: () => projects.current, readText: (p) => readProjectFile(projects.current.folder, p), writeFile: (p, d) => writeProjectFile(projects.current.folder, p, d),
   runJob, checkpointMeta, inputs: () => ({ dxSel: $('dxSel').value, ari: $('ari').value, a14dur: $('a14dur').value, calManning: $('calManning').value, calInfil: $('calInfil').value, gwShare: $('gwShare').value, gwLag: $('gwLag').value, uplift: $('uplift').value,
-    ...Object.fromEntries(['dtMode', 'dtPhase', 'dtDate', 'dtSurge', 'dtSurgeM', 'slrScen', 'slrYear', 'slrHist'].map(id => [id, $(id).type === 'checkbox' ? $(id).checked : $(id).value])) }),
+    ...Object.fromEntries(['dtMode', 'dtPhase', 'dtDate', 'dtSurge', 'dtSurgeM', 'slrScen', 'slrYear', 'slrHist', 'slrMeasured', 'coastFallback', 'coastSpill'].map(id => [id, $(id).type === 'checkbox' ? $(id).checked : $(id).value])) }),
   extraVariants: cmpdVariants, extraStorms: () => [...cmpdStorms(), ...ncStorms()], // compound flooding: SLR variants, joint design pairs; the nowcast's dry / middle / wet members
   stormSrc: () => stormSrc, ready: () => !!(model && device), log,
   // pause at the next frame boundary: a checkpoint first, then the run stops (unrecorded) and resumes from it later

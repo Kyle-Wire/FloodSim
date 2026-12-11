@@ -62,6 +62,29 @@ export function slrAt(curves, scenario, year) {
   const [ya, va] = pts.at(-2), [yb, vb] = pts.at(-1); return vb + (vb - va) * (year - yb) / (yb - ya); // past the last year: its last decade's rate
 }
 
+/**
+ * The rise that has been measured (sea-level fast loop 1, benchmarks/slr: NOAA's Intermediate curve sat 0.03 m above the
+ * 2021-2025 sea at the median of 10 gauges, 0.08 m on the Gulf). From CO-OPS `monthly_mean` (MSL on the station datum, m)
+ * and the station's MSL datum on that datum: the mean of the last `years` full calendar years (5 by default; each with ≥ 10 months,
+ * at least `years − 1` of them) minus the datum. → { m, year (the window's middle), from, to, n } | null
+ */
+export const SLR_ANCHOR_YEARS = 5; // 11 won the DEV tuning but lost to 5 on the held-out gauges (benchmarks/slr FASTLOOP A3-A6, gridzip-lab Protocol 43)
+export function measuredRise(monthly, mslStnd, { years = SLR_ANCHOR_YEARS, end = null } = {}) {
+  const by = new Map();
+  for (const r of monthly?.data ?? monthly ?? []) { const v = Number(r.MSL); if (r.MSL === '' || r.MSL == null || !Number.isFinite(v)) continue; const y = Number(r.year), e = by.get(y) ?? []; e.push(v); by.set(y, e); }
+  const full = [...by].filter(([, e]) => e.length >= 10).map(([y]) => y).sort((a, b) => a - b);
+  if (!full.length || !Number.isFinite(mslStnd)) return null;
+  const to = end ?? full.at(-1), ys = full.filter(y => y > to - years && y <= to);
+  if (ys.length < years - 1) return null;
+  const mean = ys.reduce((s, y) => s + by.get(y).reduce((a, b) => a + b, 0) / by.get(y).length, 0) / ys.length;
+  return { m: mean - mslStnd, year: to - (years - 1) / 2, from: to - years + 1, to, n: ys.length };
+}
+/** A scenario started from the measured sea: the scenario's curve moved so it passes through the measurement
+ *  (the same shift in every year, so the rise between two years is the scenario's own). */
+export function slrAnchored(curves, scenario, year, measured) {
+  return measured ? slrAt(curves, scenario, year) + (measured.m - slrAt(curves, scenario, measured.year)) : slrAt(curves, scenario, year);
+}
+
 // ------------------------------------------------------------------ datums and extreme water levels
 
 /** Station datums (CO-OPS mdapi datums.json, metres on the station datum) → levels on NAVD88 (or MSL where it has none). */
@@ -277,18 +300,44 @@ export function annualRain(rainDaily, minDays = 330) {
 const getJSON = async (fetcher, url, opts) => { const r = await fetcher(url, opts); if (!r.ok) throw new Error(`${new URL(url).hostname} ${r.status}`); const j = await r.json(); if (j.error) throw new Error(j.error.message ?? String(j.error)); return j; };
 
 /** Datums, SLR curves and NOAA extreme water levels for a CO-OPS station. → { station, datums, slr, ewl, notes } */
-export async function fetchTideInfo(station, fetcher) {
+export async function fetchTideInfo(station, fetcher, { lonLat = null } = {}) {
   const notes = [];
   const datums = stationDatums(await getJSON(fetcher, `${COOPS}/mdapi/prod/webapi/stations/${station}/datums.json?units=metric`));
-  const [proj, off, exc, ann] = await Promise.all([
+  const yNow = new Date().getUTCFullYear();
+  const [proj, off, exc, ann, mon] = await Promise.all([
     getJSON(fetcher, `${COOPS}/dpapi/prod/webapi/product/slr_projections.json?station=${station}&units=metric`).catch(e => { notes.push('SLR projections: ' + e.message); return null; }),
     getJSON(fetcher, `${COOPS}/dpapi/prod/webapi/product/slr_projectionOffsets.json?station=${station}`).catch(() => null),
     getJSON(fetcher, `${COOPS}/dpapi/prod/webapi/product.json?name=extremewaterlevels&station=${station}&details=exceedancelevels&levelType=high&units=metric`).catch(e => { notes.push('extreme water levels: ' + e.message); return null; }),
     getJSON(fetcher, `${COOPS}/dpapi/prod/webapi/product.json?name=extremewaterlevels&station=${station}&extremeType=annuals&levelType=high&units=metric`).catch(() => null),
+    getJSON(fetcher, `${COOPS}/api/prod/datagetter?product=monthly_mean&application=FloodSim&begin_date=${yNow - SLR_ANCHOR_YEARS - 2}0101&end_date=${yNow - 1}1231&datum=STND&station=${station}&time_zone=GMT&units=metric&format=json`).catch(() => null),
   ]);
-  const slr = proj ? slrCurves(proj, off, datums.epochMid) : null;
+  let slr = proj ? slrCurves(proj, off, datums.epochMid) : null;
+  if (!slr && lonLat) { // `coastFallback`: the station has no scenario of its own, so NOAA's 1° grid cell at the site (same 2022 report, same service)
+    const g = await getJSON(fetcher, `${COOPS}/dpapi/prod/webapi/product/slr_projections.json?lat=${lonLat[1].toFixed(2)}&lon=${lonLat[0].toFixed(2)}&units=metric`).catch(() => null);
+    const rows = g?.SlrProjections ?? [];
+    if (rows.length) { slr = slrCurves(rows, null, datums.epochMid); slr.source = { grid: rows[0].stationName, lat: rows[0].latitude, lon: rows[0].longitude }; notes.push(`sea-level scenarios from NOAA's grid cell ${rows[0].stationName} (the station has none of its own)`); }
+  }
   const ewl = exc ? { levels: ewlLevels(exc), annual: (ann?.extremes ?? []).filter(e => Number.isFinite(e.value)).map(e => ({ year: e.year, m: e.value })), trendMmYr: ann?.trend ?? null, datum: 'MHHW (detrended to the datum epoch mid-year)' } : null;
-  return { station, datums, slr, ewl, notes };
+  const measured = mon ? measuredRise(mon, datums.msl - datums.stnd) : null; // the sea of the last SLR_ANCHOR_YEARS full years, above the MSL datum
+  return { station, datums, slr, ewl, measured, notes };
+}
+
+/**
+ * The nearest CO-OPS water-level station that can carry a design tide (`coastFallback`): MHHW and a reference datum.
+ * FloodSim's own pick (history.js nearestTideGauge) is the nearest station of any kind, and some have water levels but
+ * no tidal datums (St. John the Baptist Parish, Louisiana: Bayou Gauche at 34 km has none, New Canal at 36 km has).
+ * → { gauge: { id, name, km, tidal }, info, passed: [{ id, name, km, why }] } | null
+ */
+export async function usableTideGauge(lon, lat, fetcher, { km = 60, skip = [], max = 6 } = {}) {
+  const st = (await getJSON(fetcher, `${COOPS}/mdapi/prod/webapi/stations.json?type=waterlevels`)).stations ?? [];
+  const dist = (s) => { const R = Math.PI / 180, a = Math.sin((s.lat - lat) * R / 2) ** 2 + Math.cos(lat * R) * Math.cos(s.lat * R) * Math.sin((s.lng - lon) * R / 2) ** 2; return 12742 * Math.asin(Math.sqrt(a)); };
+  const near = st.map(s => ({ id: s.id, name: s.name, km: dist(s), tidal: s.tidal })).filter(s => s.km <= km && !skip.includes(s.id)).sort((a, b) => a.km - b.km).slice(0, max);
+  const passed = [];
+  for (const gauge of near) {
+    try { return { gauge, info: await fetchTideInfo(gauge.id, fetcher, { lonLat: [lon, lat] }), passed }; }
+    catch (e) { passed.push({ id: gauge.id, name: gauge.name, km: gauge.km, why: e.message }); }
+  }
+  return null;
 }
 
 /** NOAA harmonic tide prediction (6 min) on the station's reference datum, for a UTC window. → { t, v } */
