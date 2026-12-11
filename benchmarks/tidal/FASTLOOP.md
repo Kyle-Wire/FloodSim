@@ -289,3 +289,36 @@ the TO and TI runs and is real weather the sensors also saw. Guard: for each sco
 the model depth 6 h before high water; a reading with 0.5 in or more there is flagged as possibly rain water and
 shown, not dropped. Nothing else in A5 and A5.1 changes. Run-time note: these replays cover 38 to 41 h, about 45 min
 (Hamilton) and 30 min (Beach 84) a run.
+
+## Amendment A6 (11 Dec 2026, about 16:00Z): TI2 stopped, inputs checked, what is built next
+
+**TI2 was stopped at 1 of 8 runs** (Kyle, 14:18Z: stop, fix the inputs, then try again). No score was read. Run 1 and
+the 8 built projects are kept on THE-COW. A5, A5.1 and A5.2 stay as written for a later restart.
+
+**Inputs check (pathcheck/inputs.json, FINDINGS.md; CPU, DEV sensors only, nothing fitted to a score):**
+- Gauge: one datum offset per gauge is NOT supported (held-back Inwood sensors: 1.5 in before, 5.7 in after). No
+  offset is applied. Inwood stays the candidate edge level for Jamaica Bay.
+- Ground: NYC 2017 topobathy lidar reads 0.6 to 3.4 in above the model's USGS 3DEP ground on the streets of all 7
+  boxes; 14 of 30 sensors differ by more than 2 in. At the four open Hamilton streets the map onset misses by 2.2 in
+  with model ground and 0.9 in with city ground (picked after seeing it: a lead).
+- Path: 6 of 13 sensors flood 8 to 25 in before any land path opens in either survey (Beach 84 St x2, Beach 59th,
+  35th, 38th, Church Rd). Five flood within -1 to +5 in of street level: water arriving through storm drains.
+- Outside review (stage ghost left stale when the tide drops below the bed): not real beyond a 1 cm film on edge
+  cells above low tide (sandbox `risefall.mjs`).
+
+**Built next, each behind an off switch (off = identical), sandbox before any GPU run:**
+1. **Drain path with the city's own outfalls.** `shoreOutfalls` now also takes mapped (utility) outfalls (street
+   ponding thread, sandbox M0 to M2, on main). CPU first: at beach84, edgemere and arverne, list the mapped outfalls
+   on tidal water, the pipe path from each drain-flooded sensor to one, and the grate/rim level against the observed
+   onset. Forecast written before any run: with Inwood on the edges and the drain path on, the drain-flooded sensors
+   wet within 6 in of observed at 4 of 5 Rockaway sensors; without the drain path they stay dry.
+2. **Ground source.** A box-level option to take ground from a second open lidar survey where one exists. Not built
+   until the cheap test passes: map-onset miss at ALL open-path DEV sensors (not the four picked ones), model ground
+   against city ground, on sensors split in half by seed 31; keep the idea only if the held-back half improves by
+   1 in. Otherwise ground stays as it is and its 2 to 3 in spread is carried as the stated uncertainty.
+3. **Retest (replaces TI2).** One look, A5 read, rain screen as A5.2: variants TO, TI, TI+drain path at beach84 and
+   one of edgemere/arverne (whichever has more drain-flooded DEV sensors) plus hamilton TI as the open-path control,
+   on 19 Apr 2026 and 14 Nov 2024. KEPT rule for TI+drain path against TI: wet median |miss| falls at least 1 in,
+   wet/dry right does not fall by more than one, SWMM continuity within 1 %, no node over its rim in the first
+   15 min. Also printed: water level against time at each sensor (onset time and lag after high water), and a GPU
+   run of the `risefall` case against the CPU answer.

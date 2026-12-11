@@ -10,7 +10,8 @@ import argparse, csv, json, os, glob, datetime as dt, statistics as st
 csv.field_size_limit(10**9)
 ap = argparse.ArgumentParser(); ap.add_argument('--events', required=True); ap.add_argument('--sensors', required=True); ap.add_argument('--date', required=True)
 ap.add_argument('--projects', default=os.environ.get('FLOODSIM_PROJECTS', os.path.join(os.path.expanduser('~'), 'Documents', 'FloodSim Projects')))
-ap.add_argument('--out', default=None); A = ap.parse_args()
+ap.add_argument('--out', default=None); ap.add_argument('--tags', default='R,T,C', help='variant tags to score, e.g. R,T,C,CS,TS'); A = ap.parse_args()
+TAGS = A.tags.split(',')
 here = os.path.dirname(os.path.abspath(__file__))
 SJ = json.load(open(os.path.join(here, 'sites.json')))
 if A.date not in {'2023-09-29', '2026-07-05', '2026-07-06', '2026-08-27'}: raise SystemExit(f'{A.date} is not a compound DEV date: refused')
@@ -40,7 +41,7 @@ def read5(pj, rd, lon, lat, R=5.0):
 
 rows, notes, runs = [], [], {}
 for b in BJ['boxes']:
-    for tag in 'RTC':
+    for tag in TAGS:
         pj = os.path.join(A.projects, f"TIDE-{b['key']}-{A.date}-{tag}")
         if not os.path.isdir(pj): continue
         sm = rd = None
@@ -52,7 +53,7 @@ for b in BJ['boxes']:
         if not sm: notes.append(f"{os.path.basename(pj)}: no finished run"); continue
         stm = sm.get('storm') or {}; wl = stm.get('waterLevel'); bd = sm.get('boundary') or {}; cp = sm.get('coupling') or {}
         inp = dict(rain_mm=stm.get('totalMM', stm.get('total')), tide_peak_m=round(max(wl['m']), 3) if wl else None, tide_station=wl.get('station') if wl else None,
-                   edge_kind=bd.get('kind'), edge_cells=bd.get('cells'), edge_open=bd.get('open'), outfall_cells=cp.get('outfallCells'), tailwater=cp.get('tailwater'), log_land_cover_ok=None)
+                   edge_kind=bd.get('kind'), edge_cells=bd.get('cells'), edge_open=bd.get('open'), outfall_cells=cp.get('outfallCells'), tailwater=cp.get('tailwater'), offsite=cp.get('offsite'), buried=cp.get('buriedOutfalls'), log_land_cover_ok=None)
         runs[(b['key'], tag)] = dict(project=os.path.basename(pj), run=rd, **inp)
         cal = os.path.join(pj, 'runs', rd, 'calibration.csv')
         if not os.path.exists(cal): notes.append(f"{os.path.basename(pj)}: no calibration.csv"); continue
@@ -73,13 +74,13 @@ def stats(tag, key):
     return dict(n=len(v), median_abs_miss_in=round(st.median(miss), 2), n_wet=len(wet), median_abs_miss_wet_in=round(st.median(wet), 2) if wet else None,
                 bias_in=round(sum(r[key] - r['obs_in'] for r in v) / len(v), 2), wet_dry_right=round(sum((r[key] >= 2) == (r['obs_in'] >= 2) for r in v) / len(v), 3))
 out = dict(scored=dt.datetime.now(dt.timezone.utc).isoformat(), date=A.date, read_rule='point = at the sensor (calibration.csv); 5m = deepest cell within 5 m of it',
-           point={t: stats(t, 'model_in') for t in 'RTC'}, within_5m={t: stats(t, 'model5_in') for t in 'RTC'}, runs={f"{k[0]}-{k[1]}": v for k, v in runs.items()}, rows=rows, notes=notes)
+           point={t: stats(t, 'model_in') for t in TAGS}, within_5m={t: stats(t, 'model5_in') for t in TAGS}, runs={f"{k[0]}-{k[1]}": v for k, v in runs.items()}, rows=rows, notes=notes)
 by = {}
 for r in rows: by.setdefault((r['box'], r['name'], r['obs_in']), {})[r['tag']] = r
-print(f"{'sensor':46s} {'obs in':>7s} {'R':>6s} {'T':>6s} {'C':>6s} | within 5 m {'R':>6s} {'T':>6s} {'C':>6s}")
+print(f"{'sensor':46s} {'obs in':>7s} " + ' '.join(f"{t:>6s}" for t in TAGS) + ' | within 5 m ' + ' '.join(f"{t:>6s}" for t in TAGS))
 g = lambda r, k: f"{r[k]:6.1f}" if r and r.get(k) is not None else '     -'
-for (box, name, obs), t in sorted(by.items()): print(f"{(box + ' ' + name)[:46]:46s} {obs:7.1f} {g(t.get('R'), 'model_in')} {g(t.get('T'), 'model_in')} {g(t.get('C'), 'model_in')} |            {g(t.get('R'), 'model5_in')} {g(t.get('T'), 'model5_in')} {g(t.get('C'), 'model5_in')}")
+for (box, name, obs), t in sorted(by.items()): print(f"{(box + ' ' + name)[:46]:46s} {obs:7.1f} " + ' '.join(g(t.get(x), 'model_in') for x in TAGS) + ' |            ' + ' '.join(g(t.get(x), 'model5_in') for x in TAGS))
 for k in ('point', 'within_5m'):
-    for t in 'RTC': print(k, t, out[k][t])
+    for t in TAGS: print(k, t, out[k][t])
 for n in notes: print('NOTE', n)
 if A.out: json.dump(out, open(A.out, 'w'), indent=1)

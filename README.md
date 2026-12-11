@@ -1275,7 +1275,7 @@ local water* (`localTail`, off by default, experimental): each outfall that disc
 standing on its own cell and gives up what runs back up its pipe (`Coupler` option `tailwater: 'local'`; FINDINGS
 F30–F31). `summary.json` now records river entries (`inflow`) and the outfall rule (`coupling`).
 `benchmarks/compound/FASTLOOP.md` registers the real-event loop (rain on a high tide at NYC street sensors; hurricanes
-with Florence 2018 as the exam). No real event has been scored. With it on, the level each open outfall sees is ramped up from its invert over the first 15 minutes (`stageRamp`), so pipes that start empty fill without a surge (`benchmarks/FINDINGS.md` F33); gated outfalls are not ramped.
+with Florence 2018 as the exam). No real event has been scored. An outfall that is not on mapped water and whose cell's ground stands above its pipe crown is buried under that cell: it does not feel the water on top of it and keeps the edge rule (case K13, finding F34: given that level, the pipe filled with water nobody supplied). With it on, the level each open outfall sees is ramped up from its invert over the first 15 minutes (`stageRamp`), so pipes that start empty fill without a surge (`benchmarks/FINDINGS.md` F33); gated outfalls are not ramped.
 
 **Compound flooding and sea-level rise** (Storm → under the design storm; `src/compound.js`, report section
 `app/report-compound.js`). Where a tide gauge was found, its NOAA CO-OPS station datums, sea-level rise projections and
@@ -1427,6 +1427,15 @@ Each entry says whether its publisher allows commercial use (`commercial`). Buil
 the page with `?utilities=all` to include the rest for research. The City of Philadelphia's terms prohibit commercial
 use without its written permission, and NYC's have not been read, so both are skipped by default and those areas get
 FloodSim's own inlet placement like everywhere else (23 Nov 2026).
+A mapped outfall is not a node of its own: the street manhole within 50 m of it becomes a free outfall, which can stand
+well inland. With **shore outfalls** on (`shoreOutfalls`, off by default) the mapped point itself is tested: if open
+water (bay, tidal creek, pond) lies within the shore distance (30 m) of it, the nearest street manhole discharges on that
+water through a pipe laid to it and feels its level; other manholes near the same mapped point stay manholes. Off, or
+with no water near the mapped point, nothing changes (Linden Pl, 11 Dec 2026: a mapped outfall drained freely with its
+pipe below the water it empties into; `tests/run-infra-tests.mjs`, cases M0 to M2 in `benchmarks/tidal/sandbox`).
+Which level it feels follows the tailwater setting, as for every shore outfall: the tide record by default, the water
+standing at the outfall with `localTail`. A mapped outfall on a pond or lake therefore needs `localTail`, or it is given
+the bay's level (Linden Pl: pond 0.22 m at most, bay up to 1.64 m).
 New York City (NYC DEP) comes from NYC Open Data (Socrata): catch basins (2w2g-fk3i) and outfalls (8rjn-kpsh). Its
 combined-sewer test is the share of the area outside DEP's separate-storm-sewer (MS4) drainage areas, bundled as
 `src/nyc-ms4.js` (438 polygons, simplified to 30 m), since that layer is a download only: under half separate counts as
@@ -1612,6 +1621,26 @@ mirror whose database is down can answer 200 with an XML error page, or JSON who
 4 Dec 2026 `fetchOSM` treats either as a failure and tries the next mirror, failing with every reason when none answers,
 and the server never caches such a page, nor an answer with no waterway in it (a loaded server can cut an answer short) (before, a project could open with no streets, buildings or rivers, and the
 cached error page came back on every reopen). `node tests/run-phase1-tests.mjs` checks the fall-through.
+
+**Pacing.** Every request the proxy sends upstream waits its host's turn (`server/pace.mjs`, `tests/run-pace-tests.mjs`).
+Most hosts take six at a time. The two Iowa State hosts (the MRMS radar archive and the IEM station records) take one at a
+time, 3 s apart, after a burst of 12 radar files in 6 s for a day never downloaded before drew a 429 on 11 Dec 2026 and
+failed a run before it modelled anything. That is our choice of pace, not a limit the archive publishes (its API page,
+opened 11 Dec 2026, states none), and it is not a safe pace for a long download: the same morning the archive took 18
+files in a row at 3 s, then refused one after about 15 minutes and 250 files at that pace, with a plain nginx 429 and no
+Retry-After. So a long first download will meet the cool-down below and has to be resumed. `FLOODSIM_PACE_MS` changes
+the gap. A 429 (or a 503 with a Retry-After) is not retried: it
+opens a cool-down for that host (the publisher's Retry-After, else 60 s, doubling with each refusal in a row up to 10
+minutes), during which the proxy answers 429 itself with `x-floodsim-cooldown: 1` and sends nothing. The server log keeps
+the status, the Retry-After and the first 200 bytes of each refusal. A new replay day therefore loads slowly the first
+time (about 3 s a file, and a refusal part-way fails the load; opening the storm again resumes from the cache) and from
+the cache after that: fetch a new day's rain before queueing GPU runs on it.
+
+**Offline hosts.** `FLOODSIM_OFFLINE=all` (or a comma-separated list of host names) makes the proxy serve those hosts
+from its cache only: a request that is not cached is answered here with 504 (`x-floodsim-offline: 1`), logged, and
+never sent. Use it for runs whose data was fetched beforehand, so a run cannot surprise a publisher with a request. A
+replay judged fully cached can still ask for files the rain itself does not need (an hourly soil-wetness file, gauge
+lists for the end-of-run check); with a host offline those notes are simply missing from the summary.
 
 ### Phase 1 known limits
 

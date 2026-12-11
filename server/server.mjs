@@ -8,6 +8,8 @@
 // their contents), part of every run's record.
 // GET /api/bluetopo?bbox=w,s,e,n → { scheme, tiles }: NOAA BlueTopo bathymetry tiles under a box (from its tile index).
 import { createServer } from 'node:http';
+import { offlineHosts, isOffline } from './pace.mjs';
+import { makePacer, isRefusal } from './pace.mjs';
 import { codeState } from '../tools/codestate.mjs';
 import { readFile, writeFile, appendFile, rename, mkdir, stat, readdir } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
@@ -50,6 +52,9 @@ const ALLOW = new Set([
   'noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com', // NOAA National Bathymetric Source: BlueTopo tiles (surveyed river and harbour beds)
   'noaa-hrrr-bdp-pds.s3.amazonaws.com', // NOAA HRRR forecast rain (GRIB2 by byte range) past the radar nowcast
 ]);
+const pacer = makePacer();
+const OFFLINE = offlineHosts(process.env.FLOODSIM_OFFLINE);
+if (OFFLINE.all || OFFLINE.hosts.size) console.log('[offline] cache only, nothing sent, for: ' + (OFFLINE.all ? 'all hosts' : [...OFFLINE.hosts].join(', ')));
 const UA = 'FloodSim/0.1 (urban flood research prototype)';
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
@@ -114,16 +119,39 @@ async function proxy(req, res) {
       return res.end(local);
     }
   }
-  // public data services are often briefly overloaded: retry 429 / 5xx / network errors twice with backoff
-  let r, data, lastErr;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    if (attempt) await new Promise(ok => setTimeout(ok, 1500 * attempt));
-    try {
-      r = await fetch(u, { method, body: q.body, headers: { 'user-agent': UA, ...(q.contentType ? { 'content-type': q.contentType } : {}), ...(range ? { range } : {}) }, signal: AbortSignal.timeout(90e3) });
-      data = Buffer.from(await r.arrayBuffer());
-      if (r.status !== 429 && r.status < 500) break;
-    } catch (e) { lastErr = e; r = null; }
+  // FLOODSIM_OFFLINE: for a listed host only the cache answers; a miss is refused here and nothing is sent
+  if (isOffline(OFFLINE, host)) {
+    console.warn(`[offline] not in the cache, not sent: ${method} ${u.href.slice(0, 200)}`);
+    res.writeHead(504, { 'content-type': 'text/plain; charset=utf-8', 'x-floodsim-offline': '1' });
+    return res.end(`${host} is offline here (FLOODSIM_OFFLINE) and this request is not in the cache; nothing was sent.`);
   }
+  // Every upstream request waits its host's turn (server/pace.mjs). A 429 is never retried here: it opens a cool-down
+  // for that host, during which the proxy answers 429 itself and sends nothing. 5xx and network errors are still
+  // tried up to three times, inside the same turn.
+  const turn = await pacer.acquire(host);
+  if (!turn) {
+    const s = Math.max(1, Math.ceil(pacer.cooling(host) / 1000));
+    res.writeHead(429, { 'content-type': 'text/plain; charset=utf-8', 'retry-after': String(s), 'x-floodsim-cooldown': '1' });
+    return res.end(`${host} asked for fewer requests; none was sent. Try again in ${s} s.`);
+  }
+  let r, data, lastErr;
+  try {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (attempt) await new Promise(ok => setTimeout(ok, 1500 * attempt));
+      try {
+        r = await fetch(u, { method, body: q.body, headers: { 'user-agent': UA, ...(q.contentType ? { 'content-type': q.contentType } : {}), ...(range ? { range } : {}) }, signal: AbortSignal.timeout(90e3) });
+        data = Buffer.from(await r.arrayBuffer());
+        const ra = r.headers.get('retry-after');
+        if (isRefusal(r.status, ra)) { // keep what the publisher said: the next person needs it to tell a rate limit from a block
+          const ms = pacer.refused(host, ra);
+          console.warn(`[pace] ${new Date().toISOString()} ${host} answered ${r.status}, retry-after ${ra ?? 'none'}; holding this host for ${Math.round(ms / 1000)} s. Body: ${data.subarray(0, 200).toString().replace(/\s+/g, ' ')}`);
+          break;
+        }
+        if (r.status < 500) break;
+      } catch (e) { lastErr = e; r = null; }
+    }
+  } finally { turn(); }
+  if (r?.ok) pacer.ok(host);
   if (!r) return send(res, 502, 'upstream error: ' + (lastErr?.message ?? 'unreachable'));
   const type = r.headers.get('content-type') || 'application/octet-stream';
   // an Overpass mirror with its database down answers 200 with an XML error page (or JSON with a runtime-error remark):

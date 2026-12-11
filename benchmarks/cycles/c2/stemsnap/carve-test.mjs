@@ -1,0 +1,6 @@
+import fs from 'fs'; import { sectionCarve, surveyDepth } from './src/bathymetry.js'; const X0={MN:1.18,NH:1.09,PA:.2};
+for (const st of ['MN','NH','PA']) { const m=JSON.parse(fs.readFileSync(st+'.json')), b=fs.readFileSync(st+'-lid.f32'), z=new Float32Array(b.buffer.slice(b.byteOffset,b.byteOffset+b.length));
+ for (const [nm,pts,R] of [['nhd200',m.pts,200],['nhd600',m.pts,600],['snap600',JSON.parse(fs.readFileSync(`snap-${st}.json`)),600],['snap200',JSON.parse(fs.readFileSync(`snap-${st}.json`)),200]]) {
+  const P=[]; for(let i=0;i+1<pts.length;i++){const [a,c]=pts[i],[d,e]=pts[i+1],n=Math.max(1,Math.ceil(Math.hypot(d-a,e-c)/20));for(let t=0;t<n;t++)P.push([a+(d-a)*t/n,c+(e-c)*t/n]);} P.push(pts.at(-1)); // close points so the depth taper is followed
+  const cum=[0]; for(let i=1;i<P.length;i++)cum.push(cum[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])); const gi=m.g[0]-m.x0,gj=m.y1-m.g[1]; let ib=0,db=1e9; P.forEach(([x,y],i)=>{const d=Math.hypot(x-gi,y-gj);if(d<db){db=d;ib=i}});
+  const r=sectionCarve(z,m.nx,m.ny,1,[{pts:P,Wp:P.map(()=>m.W),Dp:P.map(()=>1e-6),Xp:cum.map(s=>surveyDepth(s,cum[ib],X0[st],R))}],{minW:2}); const o=z.slice(); for(let k=0;k<o.length;k++)o[k]-=r.dz[k]; fs.writeFileSync(`${st}-${nm}.out`,Buffer.from(o.buffer)); } }

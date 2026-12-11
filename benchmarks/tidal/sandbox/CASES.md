@@ -98,3 +98,22 @@ Result (not a pass/fail gate, no answer was fixed first): the beach follows the 
 water, level 1.000 m at 60 m inland), and drains to 4.4 m3 (wall) / 4.1 m3 (outflow): a 1 cm film left on the flat
 shelf once the stage is below its bed. So the claim holds only as a 0.4 in residual on edge cells that sit above low
 tide; it cannot move a peak-depth score. GPU parity for this case is not run yet.
+
+## Added 11 Dec 2026, 11:45Z, by the street ponding thread, before the cases are run: a mapped (city) outfall
+
+Linden Pl, 11 Dec 2026: with the city's own basins and outfalls loaded, a mapped outfall drained 2,535 m3 freely with
+its pipe below the water it empties into. The builder makes the street node within 50 m of a mapped outfall a free
+outfall, and the shore test looks only at that node, which can stand well inland. Fix to test (part of the same
+`shoreOutfalls` switch): the mapped point itself is tested; if open water lies within the shore distance of it, the
+nearest street node's outfall goes to that water and feels its level.
+
+Scene: T2's (dead end inside, bowl behind the bulkhead), shore distance cut to 4 m so the street end (8 m from the
+water mask) is NOT a shore outfall by itself, and one mapped outfall placed in the bay 12 m from the street end.
+
+| Case | Mapped outfall | Switch | Tide | Expected | Pass rule (written before the run) |
+|---|---|---|---|---|---|
+| M0 | in the bay | off | 1.46 m, 3 h | today's behaviour: a free outfall, the tide never enters, the bowl stays dry | depth < 0.01 m throughout; no tide outfall |
+| M1 | in the bay | on | 1.46 m, 3 h | the bowl fills to the tide through the mapped outfall, as in T2 | level at the sensor 1.46 +/- 0.03 m at 3 h; one tide outfall with ground < 0 m; SWMM continuity within 1 % |
+| M2 | none | on | 1.46 m, 3 h | control: with the 4 m shore distance and no mapped outfall the street has no outfall at all | no network, dry |
+
+Reference for M1: still water, as T2 (hand answer).
