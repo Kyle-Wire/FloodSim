@@ -274,3 +274,23 @@ Rain is not changed in this run (one input at a time).
   (3.1). Median miss 2.4 in (range 2.0 to 3.5), wet/dry 5 of 5. The cap is the still-water level: 1st St cannot gain
   from the tide (its ground is the tide level), so its 5 in shortfall is left for the rain input.
 - If it passes, the next single change is the rain (JFK total against the 157 mm used), with its own forecast.
+
+## Amendment A10 (11 Dec 2026, before CI is scored): the "both must beat the better single run" rule is withdrawn
+
+Reason, seen before this amendment: at Hamilton Beach C equalled max(R, T) at all six sensors within 0.04 in, and
+the old rule (C at least 1 in better than the best of R and T) scored that as a failure. Where rain water and tide
+water do not share a volume or a blocked drain, max(R, T) is the right answer, so the rule punished correct behaviour.
+An outside review Kyle passed on (11 Dec) made the same point. A9's rule for CI is unchanged: it compares CI with C
+against the sensors, not with a single-forcing run.
+
+From here a compound site is read in this order:
+
+1. **Inputs.** Edge level against a gauge on the same water body, rain against the nearest gauges, sensor ground
+   against lidar and the city's listed height. A site with an open input fault gets no physics verdict.
+2. **Components.** Tide-only must pass on dry tides at the same sensors (the tidal thread's test), and rain-only inland
+   (the ponding thread's), before the both-run is judged there.
+3. **Coupled.** The both-run is scored on absolute miss and wet/dry against the sensors (exam-ready at 6 in and 75 %).
+   The interaction `I = C − max(R, T)` is reported per sensor beside the sign the local hydraulics give: positive only
+   where a drain is tide-blocked or one low spot takes both (sandbox cases K2, K5, K9 show the size), zero elsewhere.
+   A nonzero I where zero is expected, or the reverse, is a finding.
+4. **Held-out.** No verdict from one site; TEST days only after at least three boxes read clean through 1 to 3.
