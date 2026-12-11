@@ -192,6 +192,29 @@ Rule: S5 is the better sensor rule if the median |miss| over the 8 scorable Keyp
 at the same marks and both site forecasts hold. Either way this is one bay on the practice storm: the test that
 counts is a second storm.
 
+### Result, probe 4 (11 Dec 2026; `results/2026-12-11-16-17.json`, chart `results/probe4-keyport.png`)
+Both runs finished (2,587 s and 2,441 s), rain identical to S4 (`rain-match.mjs`), no land-cover or download fault, no
+river inflow carried. The bay site ran first; the creek site's daily rain list was fetched with one request.
+
+| Site | Edge S4 / S5 (m) | Mark: surveyed, lidar ground; S4 to S5 model (m); S5 error (m) |
+|---|---|---|
+| NJ-1348--1857 | 3.929 / 4.108 | 6114: 4.145, 1.962; 3.930 to 4.112; -0.03. 6098: 3.932, 3.947; dry to 4.110; +0.18. 6113: 3.993, 3.887; dry to 4.110; +0.12 |
+| NJ-1348--1856 | 3.851 / 4.133 | 6162: 3.962, 3.541; 3.850 to 4.135; +0.17. 6160: 4.420, 2.001; 2.302 to 2.660; -1.76. 6159: 4.420, 2.595; 2.724 to 2.724; -1.70. 6173 and 6116: 3.962, 4.342; dry in both |
+
+- Creek forecast: HELD. All three wet, 4.110 to 4.112 m, median |miss| 0.12 m. Deep water stands level with the edge.
+- Bay forecast: NOT MET as written. 6162 (4.135 m), the wall being topped (4.079 m over the 4.021 m low point, 14.5 h in)
+  and 6160 (up 0.36 m, still 1.76 m short) came in as forecast. 6159 did not rise: it reads the same thin rain film in
+  every variant, and the pool beside it reached only 2.67 m.
+- Median |miss|, 8 marks: S4 0.297 m. S5 is 0.279 m with dry marks at lidar ground (amendment P3's convention; 0.7 in
+  better, under the 1 in asked), or 0.172 m with the scorer's nearest-water level at 6173 and 6116 (4.9 in better).
+  P4 did not say which. The verdict does not depend on it.
+- Verdict by the rule: FAIL, because the bay forecast did not hold.
+- Reading: the marks do not favour either lift. At the four marks surge reaches (6114, 6098, 6113, 6162) S4 reads about
+  0.10 m low on average (nearest water where the mark is dry) and S5 about 0.11 m high; S5 is closer at 6114 only. The
+  flagged sensor still looks cut short on its own record, but leaving it out is not shown to improve the model.
+- 6160 and 6159 are not an edge-level problem of this size: 0.28 m more sea put 0.36 m more water at 6160, with 1.7 m
+  still missing. Not tested: waves over the wall (not modelled), or a wall that was lower or open during the storm.
+
 ### Amendment P5 (11 Dec 2026, written before any run): river entries in a dated replay (`replayInflow`)
 Fault found in probe 3 follow-up: the app starts a matched stream gauge on its 10-year design peak whatever the storm,
 and the surge builder never set it, so every Sandy replay with a river entry carried a design flood (Saugatuck at
