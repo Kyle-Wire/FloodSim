@@ -17,3 +17,19 @@ Champion commit: main c605000   Candidate: carve rule only, not built   Flood ty
 5. **Cost.** Seconds of CPU in the cloud.
 
 ## Result (append only, never edit the lines above)
+12 Dec 2026 ~00:15Z, `benchmarks/cycles/c3/carve/` (carve.py, carve.json). 16 gauges with an NWM flight-day flow.
+| rule | median abs(bed error) | worst growth vs no carve | gauges worse by > 0.30 m |
+|---|---|---|---|
+| no carve | 0.600 | 0 | 0 |
+| constant 0.9 m | 0.575 | +0.90 (RI) | 6 |
+| 1.45 × BED-3 at Q_F | 0.516 | +0.98 (CA) | 5 |
+| Manning at Q_F | **0.424** | **+0.89 (CA)** | 2 (CA, WI) |
+Manning: −29 % (line −30 %, missed by 0.004 m), worst-site clause fails (CA +0.89, WI +0.73), beats the constant → **FAIL**, as
+predicted. On the 10 measured-max gauges: 0.83 → 0.42, worst WI +0.73, also fail. No GPU.
+Post hoc looks (not tests): (1) Where the lidar classed water returns in the channel (VA, TN 1060, MO, ID, WI), their height sits
+within 0.22 m of the USGS flight-day stage at 4 of 5, so the stage fit and the DEM agree there; WI is 0.90 m off (a gauge-specific
+offset: datum or rating). (2) The large negative D sit at the gauges with a raised control: CA is a flume, CO and SD were already
+flagged for weir/flume controls (cycle 2), RI is a structure. A control holds the gauge's water above the natural channel the DEM
+shows, so carving there over-digs. That ties H4 (missing controls) to the over-dig.
+**Learned.** The depth part is predictable, but a carve fails wherever a control sets the gauge level. Next: EXP-2026-105, can
+controls be found without the gauge's own stage (station descriptions, gauge names, OSM weirs/dams), as a do-not-carve guard.
