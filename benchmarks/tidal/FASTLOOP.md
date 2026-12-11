@@ -60,3 +60,127 @@ wet/dry agreement does not fall; ready for its TEST exam at median |miss| of 6 i
 | TG | T1 with `gwShare` on | shallow groundwater under barrier-island streets |
 
 Order: a 3-site probe of T0 and T1 on 19 Aug 2024 first (6 short runs), widen only on a signal.
+
+---
+
+## Amendment A1 (10 Dec 2026, 00:20Z; tidal thread; written before any model run)
+
+**What had been seen:** no model output. A data-only triage (T-0, `triage/`): every FloodNet flood at a tidal sensor
+outside the TEST and SEALED episodes (those days and one day either side were dropped before any per-sensor read)
+against NOAA CO-OPS 6-minute levels at Sandy Hook, The Battery and Kings Point, 2021 to 2026. The DEV dates' sensor
+peaks were read. Charts: project files `flood-tidal/01-which-sensors-are-tidal.png`, `02-beach-84-tide-vs-depth.png`.
+
+**Findings that change the test**
+1. *The first pass rule could be passed by a model that predicts nothing.* With 9 of 16 site-episodes dry, "always dry"
+   has a median miss of 0 in. The rule is replaced below.
+2. *FloodNet's "tidally influenced" flag over-includes.* Of 23 flagged sensors with 8 or more dry-weather floods, 14
+   flood when the harbor passes one fixed level (one threshold separates flood from no-flood high tides, CSI 0.48 to
+   0.78). The other 9 (the Staten Island Midland Beach group, Snake Rd 2 and 3, two more) flood in dry weather with no
+   relation to the gauge level: not a test of a tide edge. Two of the eight seed-31 sites were of that kind.
+3. *At the 14, street depth is close to still water.* With the onset level right, "depth = harbor level minus onset"
+   misses by a median of about 1 in at 10 of them (Theil-Sen slopes 0.7 to 1.06 in per in). So the test is mostly a
+   test of the onset level: lidar ground, the gauge-to-site transfer, and the path the water takes.
+4. *9 Jan 2024 is a storm, not a sunny day* (non-tidal residual 0.8 to 0.9 m on 10 Jan). It leaves the fast loop.
+5. *The design tide cannot run rain-free.* `dtMode predicted` rides on a design or constant storm and the constant
+   storm's floor is 5 mm/h for 5 min. T0 and T1 above are withdrawn. The dated replay (`stormSrc hist`, event `date`)
+   handles a dry day: zero rain, NOAA's observed level on the open-water edges, 12 h before to 6 h after the highest
+   water of the day before to the day after.
+6. *FloodNet publishes floods, not uptime.* A zero on a tide 0.15 m or more above a sensor's own fitted onset is
+   treated as an outage and left out (`score.py` prints each).
+
+**DEV set (replaces the seed-31 sites for the fast loop):** seven boxes holding the 14 tide-driven sensors
+(`boxes.json`), drawn to reach open tidal water. DEV dates: 15 Nov 2024, 25 Sep 2026, 19 Aug 2024, 18 Apr 2026 (the
+DEV episodes) and 1 Mar 2025, an ordinary spring tide picked by rule (first 2025 day with Sandy Hook high water 1.10 to
+1.18 m NAVD88, the highest of its three days, no non-tidal sensor wet) as the dry control. Events outside the 14
+episodes are DEV. TEST and SEALED episodes are untouched; their per-sensor depths are still unread.
+
+**Scored:** per site-tide, the model's depth at the sensor against the sensor's peak from 2 h before to 5 h after the
+high water the run simulated. Baselines on the same rows: B0 always dry; B1 lidar bathtub (gauge high water minus the
+model's ground at the sensor); B2 the sensor's own fitted still-water line (a ceiling, not a model; 3.8 in median on
+the four big DEV tides).
+
+**Pass rule (one line):** ready for its TEST exam when, over the scored site-tides, the median |miss| on wet readings is
+6 in or less, wet/dry is right at 80 % or more with the control date in, and it beats B0 and B1 on median |miss|; a
+variant is KEPT when it gains 1 in or more of median |miss| without wet/dry falling.
+
+**Variants**
+| Key | What | Why |
+|---|---|---|
+| TO | dated replay, drains as built (base) | what the app does today |
+| TO-S | TO with `drainSrc none` | whether the pipe path matters (outfalls back up; the near-house thread owns drain settings) |
+| TG | TO with `gwShare` on | shallow groundwater under barrier-island streets |
+| TA | TO with the edge level scaled for back-bay amplification (to build, off by default) | only if the onset errors lean one way by bay |
+
+**Order:** one smoke run (Hamilton Beach, 15 Nov 2024) to prove the tooling, then the 6-run probe: Hamilton Beach,
+Beach 84 St and City Island on 15 Nov 2024 and 1 Mar 2025. Widen only on a signal. `run.sh` queues behind
+`wait_for_gpu.sh`.
+
+**A1 note 2 (10 Dec 2026, 00:35Z, before any model run).** The compound thread's TEST episode is 26-27 Sep 2026 (rain
+plus tide). The dated replay for 25 Sep 2026 loads 24 to 26 Sep and would have simulated the 26 Sep storm tide, so the
+DEV date moves to 24 Sep 2026 (highest water of 23 to 25 Sep is 25 Sep 11:48 UTC, 1.26 m at Sandy Hook, dry) and
+26-27 Sep join the held-out days in `score.py` and `triage/`. Disclosure: before this note the triage table held 48
+tidal-sensor events from 26-27 Sep and a scorer dry-run printed the peaks of the scored sensors at the 26 Sep 12:30
+UTC high water. No model was compared with them. The onset fits used dry-proxy tides only, which excluded that tide;
+`onset.csv` is kept as fitted (26 Sep 00:18 UTC, a dry tide on local 25 Sep, was in it).
+
+## Amendment A2 (10 Dec 2026, after the 6-run probe; post hoc, said so)
+
+Seen before writing this: probe `results/20261210T0526Z.json` (TO fails: wet median |miss| 7.2 in, wet/dry 69 %;
+bathtub B1 2.3 in, 92 %) and `pathcheck/FINDINGS.md`.
+
+1. **Where the model is read.** The probe read the model at the sensor's exact point. FloodNet points sit a few
+   metres off the street they hang over, and at Hamilton Beach the same run has 0.12 to 0.39 m of water within 5 m of
+   sensors that scored 0. From now on the model AND the bathtub B1 are read at the deepest open (non-building) cell
+   within 5 m of the point. Because this was chosen after seeing that it helps (TO on the 6 wet readings of
+   15 Nov: 8.9 in at the point, about 4.6 in within 5 m), every table shows both readings, and the point reading
+   stays the one quoted for the first probe.
+2. **Variant TSH, shore outfalls** (`shoreOutfalls`, off by default, `src/drainage.js` option `shoreWater`). The path
+   check found that no outfall in either box feels the tide: the synthetic network ends only at mapped streams and at
+   the edges of the area, as NORMAL off-site outlets, so pipes only carry tide water away (141,208 m³ at Hamilton
+   Beach, backflow 0), and Beach 84 St sits in a pocket behind a 1.63 to 1.80 m crest that no surface route crosses on
+   a 1.46 m tide. TSH makes a street end within 30 m of open water an outfall that takes the tide level.
+   Rule, written before any TSH run: KEPT if the wet median |miss| (5 m reading) falls at least 1 in against TO on the
+   same readings without wet/dry falling, and Beach 84 St is wet on 15 Nov 2024. The dry control date must stay
+   right before it goes wider (it can over-flood on ordinary tides: run 1 Mar 2025 next if kept).
+3. TO-S (drains off) stays as a diagnostic at Hamilton Beach: it shows how much the pipes draining the tide away costs.
+
+## Result log and Amendment A3 (10 Dec 2026, after TO-S and TSH)
+
+- **TO-S (drains off)**, `results/20261210T0727Z-S.json`: point reading 8.88 → 5.71 in, wet/dry 3 → 4 of 6: KEPT by
+  the rule as written (point). At the 5 m reading it gains nothing (5.38 → 5.43). The whole effect is 102nd St. A
+  diagnostic, not a candidate: real streets have drains.
+- **TSH (shore outfalls, first shape)**, `results/20261210T0805Z-SH.json`, `pathcheck/tshcheck.json`: Beach 84 St goes
+  from dry to 11.8 in at the point (14.5 in within 5 m; sensor 21.6 in), wet/dry 6 of 6 at 5 m, mean |miss| at 5 m
+  8.2 → 5.9 in, but the median moves 0.01 in. **NOT KEPT under the A2 rule as written**; the rule is not changed
+  after the fact. The mechanism works (the tide comes up through inlets J91 and J87), and nothing changes at Hamilton.
+- Faults found in that shape, fixed before any rerun: (1) 5 of 7 shore outfalls landed on dry ground 0.3 to 0.7 m
+  above the tide, because the water mask overlaps the banks: the outfall now goes to the LOWEST water-mask cell within
+  30 m. (2) Start-up shock: empty pipes took the whole tide head at t = 0 (heads to 11.6 m, 51 nodes over their rims in
+  the first 3 min): the stage at stream outfalls now ramps from the invert over 900 s when the switch is on
+  (`Coupler` option `stageRamp`, 0 = as before). (3) SWMM continuity −1.39 % at Beach 84 St: watch it on the rerun.
+- **A3, rule for the rerun (TSH2), written before it runs.** The median over 6 readings cannot see one sensor going
+  from a 21.6 in miss to a 7 in miss, so TSH2 is judged on the full DEV probe set instead (3 boxes × 2 tides, 8 wet
+  readings, 5 m reading): KEPT if the wet median |miss| falls at least 1 in against TO (5.29 in) OR the count of wet
+  readings missed by more than 6 in falls by at least 2 with the median no worse, AND the 1 Mar 2025 control keeps
+  every dry sensor dry, AND no start-up shock (no node over its rim in the first 15 min), AND continuity within 1 %.
+  It still has to beat B1 before any TEST look; TSH2 alone is not expected to.
+- Queue: no tidal GPU run until the surge thread's probe 2 finishes (agreed 10 Dec 07:45Z).
+
+## Amendment A3.1 (10 Dec 2026, 15:05Z, before the rerun): sandbox first, fewer runs, places picked for the fault
+
+Kyle's rule (10 Dec, 9:06 AM ET): research, compressor, sandbox, and only then long runs, at places specific to the
+problem. `shoreOutfalls` had gone to a real tide without a closed case. Done now: `benchmarks/tidal/sandbox/`
+(`CASES.md`, answers fixed first). It passes T1 to T8 and it found two more faults before any GPU time:
+- with the switch on, every node within 30 m of water became its own outfall and, having no pipe coming in, was
+  dropped with its inlet: waterfront streets lost their drains (why no outfall sat at the end of Beach 84 St). Fixed:
+  a lone shore outfall keeps its inlet and gets its pipe to the water.
+- D1 reproduces the Hamilton Beach effect: with free off-site outlets the street stands 0.28 m below a 1.46 m tide
+  (3,542 m³ carried out in 8 h). Fix, part of the same switch: off-site outlets of a shoreline network get the tide
+  as tailwater behind a flap gate (`tideGate`; T7 reaches 1.459 m, nothing enters through them; T8 still drains at
+  low tide). Gated outfalls are never ramped (compound K5).
+Rerun = **TSH3**, 4 runs instead of 6: Hamilton Beach (edge drains carry tide away) and Beach 84 St (drain-only
+pocket), 15 Nov 2024 and the 1 Mar 2025 control. City Island is not about either fault and runs only if TSH3 is kept.
+Rule (A3, restated for these 10 scored site-tides, 7 wet, 5 m reading): KEPT if the wet median |miss| falls at least
+1 in against TO on the same readings OR the count of wet readings missed by more than 6 in falls by at least 2 with
+the median no worse; AND every sensor dry on 1 Mar 2025 stays dry; AND no node over its rim in the first 15 min; AND
+SWMM continuity within 1 %. It must still beat B1 before any TEST look.

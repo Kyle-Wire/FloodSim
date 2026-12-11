@@ -1,0 +1,1237 @@
+{
+ "fetched": "2026-12-10T00:12:28.639Z",
+ "source": "https://api.waterdata.usgs.gov/stnservices/hwms/filteredhwms/?states=<ST>",
+ "note": "counts only",
+ "counts": {
+  "2012 Sandy": {
+   "NY": {
+    "n": 347,
+    "coastal": 347,
+    "navd88": 347
+   },
+   "NJ": {
+    "n": 169,
+    "coastal": 169,
+    "navd88": 169
+   },
+   "CT": {
+    "n": 157,
+    "coastal": 150,
+    "navd88": 157
+   },
+   "RI": {
+    "n": 76,
+    "coastal": 76,
+    "navd88": 76
+   },
+   "MA": {
+    "n": 131,
+    "coastal": 130,
+    "navd88": 131
+   },
+   "VA": {
+    "n": 25,
+    "coastal": 25,
+    "navd88": 25
+   },
+   "PA": {
+    "n": 5,
+    "coastal": 5,
+    "navd88": 5
+   }
+  },
+  "2017 Lake Ontario Flood": {
+   "NY": {
+    "n": 34,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2016 Jan Extratropical Cyclone": {
+   "NY": {
+    "n": 30,
+    "coastal": 25,
+    "navd88": 18
+   },
+   "NJ": {
+    "n": 21,
+    "coastal": 21,
+    "navd88": 21
+   }
+  },
+  "1972 Jun OH Flood": {
+   "NY": {
+    "n": 84,
+    "coastal": 0,
+    "navd88": 0
+   },
+   "PA": {
+    "n": 504,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1967 Sep OH Flood": {
+   "NY": {
+    "n": 84,
+    "coastal": 0,
+    "navd88": 0
+   },
+   "PA": {
+    "n": 42,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2023 July MA NY VT Flood": {
+   "NY": {
+    "n": 186,
+    "coastal": 0,
+    "navd88": 168
+   },
+   "MA": {
+    "n": 94,
+    "coastal": 0,
+    "navd88": 94
+   }
+  },
+  "2021 Ida": {
+   "NY": {
+    "n": 159,
+    "coastal": 0,
+    "navd88": 159
+   },
+   "NJ": {
+    "n": 139,
+    "coastal": 0,
+    "navd88": 139
+   },
+   "DE": {
+    "n": 39,
+    "coastal": 0,
+    "navd88": 39
+   },
+   "MD": {
+    "n": 50,
+    "coastal": 0,
+    "navd88": 49
+   },
+   "PA": {
+    "n": 262,
+    "coastal": 0,
+    "navd88": 205
+   },
+   "MS": {
+    "n": 2,
+    "coastal": 1,
+    "navd88": 2
+   },
+   "LA": {
+    "n": 4,
+    "coastal": 3,
+    "navd88": 3
+   }
+  },
+  "1976 Feb OH Flood": {
+   "NY": {
+    "n": 31,
+    "coastal": 0,
+    "navd88": 0
+   },
+   "PA": {
+    "n": 32,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2018 March Extratropical Cyclone": {
+   "NY": {
+    "n": 10,
+    "coastal": 10,
+    "navd88": 9
+   },
+   "CT": {
+    "n": 8,
+    "coastal": 5,
+    "navd88": 8
+   },
+   "RI": {
+    "n": 2,
+    "coastal": 2,
+    "navd88": 2
+   },
+   "MA": {
+    "n": 86,
+    "coastal": 86,
+    "navd88": 82
+   }
+  },
+  "1975 Feb OH Flood": {
+   "NY": {
+    "n": 8,
+    "coastal": 0,
+    "navd88": 0
+   },
+   "PA": {
+    "n": 89,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2011 Irene": {
+   "NY": {
+    "n": 13,
+    "coastal": 13,
+    "navd88": 13
+   },
+   "MA": {
+    "n": 323,
+    "coastal": 0,
+    "navd88": 323
+   },
+   "MD": {
+    "n": 46,
+    "coastal": 0,
+    "navd88": 43
+   },
+   "VA": {
+    "n": 18,
+    "coastal": 16,
+    "navd88": 18
+   },
+   "NC": {
+    "n": 100,
+    "coastal": 100,
+    "navd88": 100
+   }
+  },
+  "1979 Sep OH Flood": {
+   "NY": {
+    "n": 17,
+    "coastal": 0,
+    "navd88": 0
+   },
+   "PA": {
+    "n": 5,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1981 Feb OH Flood": {
+   "NY": {
+    "n": 17,
+    "coastal": 0,
+    "navd88": 0
+   },
+   "PA": {
+    "n": 4,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1967 Aug OH Flood": {
+   "NY": {
+    "n": 10,
+    "coastal": 0,
+    "navd88": 0
+   },
+   "PA": {
+    "n": 6,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1968 Dec OH Flood": {
+   "NY": {
+    "n": 7,
+    "coastal": 0,
+    "navd88": 0
+   },
+   "PA": {
+    "n": 2,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1942 Jul OH Flood": {
+   "NY": {
+    "n": 9,
+    "coastal": 0,
+    "navd88": 0
+   },
+   "PA": {
+    "n": 7,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1964 Mar OH Flood": {
+   "NY": {
+    "n": 5,
+    "coastal": 0,
+    "navd88": 0
+   },
+   "PA": {
+    "n": 41,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2015 Joaquin": {
+   "NY": {
+    "n": 2,
+    "coastal": 2,
+    "navd88": 2
+   },
+   "DE": {
+    "n": 3,
+    "coastal": 2,
+    "navd88": 3
+   },
+   "MD": {
+    "n": 6,
+    "coastal": 3,
+    "navd88": 6
+   },
+   "VA": {
+    "n": 1,
+    "coastal": 0,
+    "navd88": 1
+   },
+   "NC": {
+    "n": 8,
+    "coastal": 4,
+    "navd88": 8
+   },
+   "SC": {
+    "n": 602,
+    "coastal": 28,
+    "navd88": 549
+   }
+  },
+  "1961 Apr OH Flood": {
+   "NY": {
+    "n": 2,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2017 Mar Extratropical Cyclone": {
+   "NY": {
+    "n": 1,
+    "coastal": 0,
+    "navd88": 1
+   }
+  },
+  "April 2-4, 2005 Delaware River Flood": {
+   "NJ": {
+    "n": 96,
+    "coastal": 0,
+    "navd88": 96
+   },
+   "PA": {
+    "n": 56,
+    "coastal": 0,
+    "navd88": 56
+   }
+  },
+  "2026 Sept Extratropical Cyclone": {
+   "NJ": {
+    "n": 29,
+    "coastal": 20,
+    "navd88": 29
+   }
+  },
+  "2021 Henri": {
+   "CT": {
+    "n": 12,
+    "coastal": 7,
+    "navd88": 12
+   },
+   "RI": {
+    "n": 2,
+    "coastal": 2,
+    "navd88": 2
+   },
+   "MA": {
+    "n": 1,
+    "coastal": 1,
+    "navd88": 1
+   }
+  },
+  "2010 March - April RI MA Flood": {
+   "CT": {
+    "n": 4,
+    "coastal": 0,
+    "navd88": 4
+   },
+   "RI": {
+    "n": 377,
+    "coastal": 0,
+    "navd88": 374
+   },
+   "MA": {
+    "n": 110,
+    "coastal": 0,
+    "navd88": 109
+   }
+  },
+  "1978 Feb Extratropical Cyclone": {
+   "MA": {
+    "n": 207,
+    "coastal": 200,
+    "navd88": 0
+   }
+  },
+  "1991 October Extratropical Cyclone": {
+   "MA": {
+    "n": 104,
+    "coastal": 102,
+    "navd88": 0
+   }
+  },
+  "2018 January Extratropical Cyclone": {
+   "MA": {
+    "n": 85,
+    "coastal": 85,
+    "navd88": 71
+   }
+  },
+  "2021 October Extratropical Cyclone": {
+   "DE": {
+    "n": 2,
+    "coastal": 1,
+    "navd88": 2
+   }
+  },
+  "2023 Ophelia": {
+   "DE": {
+    "n": 4,
+    "coastal": 2,
+    "navd88": 4
+   }
+  },
+  "2022 Ian": {
+   "DE": {
+    "n": 2,
+    "coastal": 1,
+    "navd88": 2
+   },
+   "MD": {
+    "n": 1,
+    "coastal": 0,
+    "navd88": 1
+   },
+   "VA": {
+    "n": 1,
+    "coastal": 1,
+    "navd88": 1
+   },
+   "FL": {
+    "n": 360,
+    "coastal": 286,
+    "navd88": 358
+   }
+  },
+  "2025 May MD Flood": {
+   "MD": {
+    "n": 14,
+    "coastal": 0,
+    "navd88": 14
+   }
+  },
+  "2003 Isabel": {
+   "MD": {
+    "n": 155,
+    "coastal": 155,
+    "navd88": 149
+   },
+   "VA": {
+    "n": 158,
+    "coastal": 157,
+    "navd88": 0
+   }
+  },
+  "1954 Oct OH Flood": {
+   "MD": {
+    "n": 1,
+    "coastal": 0,
+    "navd88": 0
+   },
+   "PA": {
+    "n": 32,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2024 Helene": {
+   "VA": {
+    "n": 94,
+    "coastal": 0,
+    "navd88": 89
+   },
+   "SC": {
+    "n": 211,
+    "coastal": 0,
+    "navd88": 171
+   },
+   "FL": {
+    "n": 16,
+    "coastal": 14,
+    "navd88": 16
+   }
+  },
+  "2022 July VA Flood": {
+   "VA": {
+    "n": 4,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "Flood Shakedown Test 2015": {
+   "VA": {
+    "n": 6,
+    "coastal": 0,
+    "navd88": 0
+   },
+   "SC": {
+    "n": 2,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2018 Florence": {
+   "VA": {
+    "n": 1,
+    "coastal": 0,
+    "navd88": 1
+   },
+   "NC": {
+    "n": 462,
+    "coastal": 66,
+    "navd88": 430
+   },
+   "SC": {
+    "n": 179,
+    "coastal": 17,
+    "navd88": 163
+   }
+  },
+  "1974 Jun OH Flood": {
+   "PA": {
+    "n": 219,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "September 2011 flood - Tropical Storm Lee": {
+   "PA": {
+    "n": 796,
+    "coastal": 0,
+    "navd88": 361
+   }
+  },
+  "2015 Oct SC DOT Bridge": {
+   "PA": {
+    "n": 26,
+    "coastal": 0,
+    "navd88": 25
+   },
+   "SC": {
+    "n": 333,
+    "coastal": 6,
+    "navd88": 280
+   }
+  },
+  "1992 Jul OH Flood": {
+   "PA": {
+    "n": 29,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2013 June PA Flood": {
+   "PA": {
+    "n": 51,
+    "coastal": 0,
+    "navd88": 49
+   }
+  },
+  "1996 Jul OH Flood": {
+   "PA": {
+    "n": 80,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1980 Aug OH Flood": {
+   "PA": {
+    "n": 27,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1972 Sep OH Flood": {
+   "PA": {
+    "n": 75,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1967 Mar OH Flood": {
+   "PA": {
+    "n": 36,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2014 May PA Flood": {
+   "PA": {
+    "n": 9,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1977 Jul OH Flood": {
+   "PA": {
+    "n": 248,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1889 May OH Flood": {
+   "PA": {
+    "n": 10,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1936 Mar OH Flood": {
+   "PA": {
+    "n": 48,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1971 May OH Flood": {
+   "PA": {
+    "n": 53,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1995 Aug OH Flood": {
+   "PA": {
+    "n": 14,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1996 Jan OH Flood": {
+   "PA": {
+    "n": 47,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1981 Jun OH Flood": {
+   "PA": {
+    "n": 7,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1972 Mar OH Flood": {
+   "PA": {
+    "n": 86,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1959 Jan OH Flood": {
+   "PA": {
+    "n": 83,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1970 Jun OH Flood": {
+   "PA": {
+    "n": 60,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1981 Apr OH Flood": {
+   "PA": {
+    "n": 25,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2017 June PA Flood": {
+   "PA": {
+    "n": 13,
+    "coastal": 0,
+    "navd88": 7
+   }
+  },
+  "1913 Mar OH Flood": {
+   "PA": {
+    "n": 9,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1960 Mar OH Flood": {
+   "PA": {
+    "n": 19,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2007 Aug OH Flood": {
+   "PA": {
+    "n": 27,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1966 Feb OH Flood": {
+   "PA": {
+    "n": 13,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1974 Jul OH Flood": {
+   "PA": {
+    "n": 14,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1956 Aug OH Flood": {
+   "PA": {
+    "n": 28,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1963 Mar OH Flood": {
+   "PA": {
+    "n": 34,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1971 Sep OH Flood": {
+   "PA": {
+    "n": 25,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1975 Jun OH Flood": {
+   "PA": {
+    "n": 48,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1973 Jul OH Flood": {
+   "PA": {
+    "n": 15,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1971 Jun OH Flood": {
+   "PA": {
+    "n": 28,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1997 Jul OH Flood": {
+   "PA": {
+    "n": 14,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1985 Nov OH Flood": {
+   "PA": {
+    "n": 17,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1995 Jun OH Flood": {
+   "PA": {
+    "n": 18,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1979 Aug OH Flood": {
+   "PA": {
+    "n": 11,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2006 June NY PA DE MD NJ VA Flood": {
+   "PA": {
+    "n": 30,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1980 Jul OH Flood": {
+   "PA": {
+    "n": 15,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1981 Jan OH Flood": {
+   "PA": {
+    "n": 4,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2004 Sep OH Flood": {
+   "PA": {
+    "n": 30,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1958 Jul OH Flood": {
+   "PA": {
+    "n": 7,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1973 Sep OH Flood": {
+   "PA": {
+    "n": 10,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1888 Jul OH Flood": {
+   "PA": {
+    "n": 2,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1986 May OH Flood": {
+   "PA": {
+    "n": 48,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1973 May OH Flood": {
+   "PA": {
+    "n": 30,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1987 Jun OH Flood": {
+   "PA": {
+    "n": 26,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2016 Dec PA Flood": {
+   "PA": {
+    "n": 6,
+    "coastal": 0,
+    "navd88": 6
+   }
+  },
+  "1974 Mar OH Flood": {
+   "PA": {
+    "n": 12,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2025 May PA Flood": {
+   "PA": {
+    "n": 42,
+    "coastal": 0,
+    "navd88": 39
+   }
+  },
+  "1976 Aug OH Flood": {
+   "PA": {
+    "n": 9,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1950 Jul OH Flood": {
+   "PA": {
+    "n": 7,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1974 May OH Flood": {
+   "PA": {
+    "n": 9,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2026 September PA Flood": {
+   "PA": {
+    "n": 14,
+    "coastal": 0,
+    "navd88": 14
+   }
+  },
+  "2024 Debby": {
+   "PA": {
+    "n": 18,
+    "coastal": 0,
+    "navd88": 18
+   },
+   "SC": {
+    "n": 286,
+    "coastal": 0,
+    "navd88": 248
+   }
+  },
+  "1936 Jul OH Flood": {
+   "PA": {
+    "n": 4,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2022 August PA Flood": {
+   "PA": {
+    "n": 6,
+    "coastal": 0,
+    "navd88": 6
+   }
+  },
+  "1994 Aug OH Flood": {
+   "PA": {
+    "n": 9,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1984 Feb OH Flood": {
+   "PA": {
+    "n": 1,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1974 Jan OH Flood": {
+   "PA": {
+    "n": 1,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1962 Feb OH Flood": {
+   "PA": {
+    "n": 3,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1941 Aug OH Flood": {
+   "PA": {
+    "n": 2,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "1972 May OH Flood": {
+   "PA": {
+    "n": 1,
+    "coastal": 0,
+    "navd88": 0
+   }
+  },
+  "2016 Matthew": {
+   "NC": {
+    "n": 267,
+    "coastal": 149,
+    "navd88": 254
+   },
+   "SC": {
+    "n": 501,
+    "coastal": 209,
+    "navd88": 185
+   },
+   "GA": {
+    "n": 79,
+    "coastal": 54,
+    "navd88": 61
+   },
+   "FL": {
+    "n": 156,
+    "coastal": 153,
+    "navd88": 155
+   }
+  },
+  "2019 Dorian": {
+   "NC": {
+    "n": 33,
+    "coastal": 29,
+    "navd88": 33
+   },
+   "SC": {
+    "n": 24,
+    "coastal": 19,
+    "navd88": 21
+   },
+   "GA": {
+    "n": 1,
+    "coastal": 0,
+    "navd88": 0
+   },
+   "FL": {
+    "n": 22,
+    "coastal": 12,
+    "navd88": 21
+   }
+  },
+  "2020 Isaias": {
+   "NC": {
+    "n": 1,
+    "coastal": 0,
+    "navd88": 1
+   },
+   "SC": {
+    "n": 16,
+    "coastal": 16,
+    "navd88": 16
+   }
+  },
+  "2024 November SC Flood": {
+   "SC": {
+    "n": 125,
+    "coastal": 0,
+    "navd88": 104
+   }
+  },
+  "2018 Sep SC DOT Bridge": {
+   "SC": {
+    "n": 235,
+    "coastal": 0,
+    "navd88": 235
+   }
+  },
+  "2017 Irma": {
+   "SC": {
+    "n": 30,
+    "coastal": 30,
+    "navd88": 30
+   },
+   "GA": {
+    "n": 42,
+    "coastal": 23,
+    "navd88": 41
+   },
+   "FL": {
+    "n": 397,
+    "coastal": 155,
+    "navd88": 375
+   }
+  },
+  "2023 Idalia": {
+   "SC": {
+    "n": 93,
+    "coastal": 1,
+    "navd88": 54
+   }
+  },
+  "1992 October SC Flood": {
+   "SC": {
+    "n": 1129,
+    "coastal": 0,
+    "navd88": 2
+   }
+  },
+  "2018 Lane": {
+   "SC": {
+    "n": 1,
+    "coastal": 0,
+    "navd88": 1
+   }
+  },
+  "2018 Michael": {
+   "FL": {
+    "n": 522,
+    "coastal": 480,
+    "navd88": 503
+   }
+  },
+  "2016 Hermine": {
+   "FL": {
+    "n": 13,
+    "coastal": 13,
+    "navd88": 13
+   }
+  },
+  "2005 Wilma": {
+   "FL": {
+    "n": 10,
+    "coastal": 9,
+    "navd88": 9
+   }
+  },
+  "2017 Nate": {
+   "FL": {
+    "n": 18,
+    "coastal": 14,
+    "navd88": 18
+   },
+   "MS": {
+    "n": 24,
+    "coastal": 24,
+    "navd88": 24
+   }
+  },
+  "FEMA 2013 exercise": {
+   "FL": {
+    "n": 9,
+    "coastal": 7,
+    "navd88": 7
+   }
+  },
+  "2024 Milton": {
+   "FL": {
+    "n": 3,
+    "coastal": 3,
+    "navd88": 3
+   }
+  },
+  "2012 Isaac": {
+   "AL": {
+    "n": 2,
+    "coastal": 2,
+    "navd88": 2
+   },
+   "MS": {
+    "n": 50,
+    "coastal": 50,
+    "navd88": 50
+   },
+   "LA": {
+    "n": 63,
+    "coastal": 63,
+    "navd88": 63
+   }
+  },
+  "2005 Katrina": {
+   "MS": {
+    "n": 317,
+    "coastal": 305,
+    "navd88": 317
+   },
+   "LA": {
+    "n": 507,
+    "coastal": 472,
+    "navd88": 507
+   }
+  },
+  "2016 Mar LA Flood": {
+   "MS": {
+    "n": 8,
+    "coastal": 0,
+    "navd88": 8
+   },
+   "LA": {
+    "n": 436,
+    "coastal": 0,
+    "navd88": 256
+   },
+   "TX": {
+    "n": 8,
+    "coastal": 0,
+    "navd88": 8
+   }
+  },
+  "2016 Aug LA Flood": {
+   "MS": {
+    "n": 1,
+    "coastal": 0,
+    "navd88": 1
+   },
+   "LA": {
+    "n": 589,
+    "coastal": 0,
+    "navd88": 461
+   }
+  },
+  "2020 Delta": {
+   "MS": {
+    "n": 1,
+    "coastal": 1,
+    "navd88": 1
+   }
+  },
+  "2020 Laura": {
+   "MS": {
+    "n": 1,
+    "coastal": 1,
+    "navd88": 1
+   },
+   "LA": {
+    "n": 42,
+    "coastal": 15,
+    "navd88": 42
+   }
+  },
+  "2017 Harvey": {
+   "LA": {
+    "n": 66,
+    "coastal": 0,
+    "navd88": 66
+   },
+   "TX": {
+    "n": 2298,
+    "coastal": 331,
+    "navd88": 2224
+   }
+  },
+  "2005 Rita": {
+   "LA": {
+    "n": 7,
+    "coastal": 7,
+    "navd88": 7
+   }
+  },
+  "2020 Sally": {
+   "LA": {
+    "n": 1,
+    "coastal": 0,
+    "navd88": 1
+   }
+  },
+  "2025 July TX Flood": {
+   "TX": {
+    "n": 681,
+    "coastal": 0,
+    "navd88": 666
+   }
+  }
+ }
+}

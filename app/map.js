@@ -953,7 +953,7 @@ function tideRec(r) {
   const st = r.storm, w = st?.wl; if (!w) return null;
   const t0 = st.t0 ?? 0, a = t0 - 36e5, b = t0 + (tStop() + 3600) * 1000, pts = [];
   w.t.forEach((t, i) => { if (t >= a && t <= b) pts.push([(t - t0) / 1000, +w.v[i].toFixed(3)]); });
-  return { station: w.station, name: w.name, datum: w.datum, kind: w.design ? 'design' : 'observed', design: w.design ?? null, slr: w.slr ?? null, mhhw: cmpd.info?.datums.mhhw ?? null,
+  return { station: w.station, name: w.name, datum: w.datum, kind: w.design ? 'design' : 'observed', design: w.design ?? null, slr: w.slr ?? null, ...(w.guard ? { guard: w.guard } : {}), ...(w.blend ? { blend: w.blend } : {}), ...(w.lift ? { lift: w.lift } : {}), mhhw: cmpd.info?.datums.mhhw ?? null,
     peak: pts.length ? Math.max(...pts.map(p => p[1])) : null, pts, edgeCells: r.stageCells ?? 0, rainPeakS: peakTime(st),
     ...(cmpd.gauge?.insteadOf ? { insteadOf: cmpd.gauge.insteadOf } : {}), ...(cmpd.info?.slr?.source ? { slrSource: cmpd.info.slr.source } : {}) };
 }
@@ -1106,9 +1106,39 @@ $('histLoad').onclick = async () => {
     }
     let st = src.startsWith('radar') ? await radarStorm(e, hourly, { gauge: src === 'radar', fit: src === 'radarFit' }) : H.seriesStorm(series, { blockMin, name: e.name ?? `Storm of ${e.peakDate}` });
     if (!st) st = { blockMin: 60, depth: [0], intensity: [0], total: 0, peakIntensity: 0, durationMin: 60, pattern: 'historic', name: e.name, source: series.source, t0: Date.parse(e.peakDate + 'T00:00Z') };
+    // histDry (benchmarks/compound, variant T): the event's water level with its rain switched off, to see the tide alone on a rain day
+    if ($('histDry')?.checked) st = { ...st, depth: st.depth.map(() => 0), intensity: st.intensity.map(() => 0), total: 0, peakIntensity: 0, name: `${st.name ?? 'Storm'} (rain off)` };
     if ($('tCoast').checked && hist.gauge) {
-      const wl = await H.fetchWaterLevel(hist.gauge.id, Date.parse(d0 + 'T00:00Z'), Date.parse(d1 + 'T23:59Z'), fetcher);
+      const w0 = Date.parse(d0 + 'T00:00Z'), w1 = Date.parse(d1 + 'T23:59Z');
+      let wl = await H.fetchWaterLevel(hist.gauge.id, w0, w1, fetcher);
       wl.name = hist.gauge.name;
+      if ($('wlGuard')?.checked) { // surge fast loop S1 (benchmarks/surge/FASTLOOP.md): a gauge that stopped on the rising limb is not the storm's level
+        const why = H.recordFault(wl, w0, w1);
+        if (why) {
+          let swapped = false;
+          for (const g of (await H.tideGaugesNear(lon, lat, fetcher, 100).catch(() => [])).filter(g => g.id !== hist.gauge.id)) {
+            const alt = await H.fetchWaterLevel(g.id, w0, w1, fetcher).catch(() => null); if (!alt || H.recordFault(alt, w0, w1)) continue;
+            alt.name = g.name; alt.guard = { from: hist.gauge.id, fromName: hist.gauge.name, why, km: +g.km.toFixed(1) };
+            log(`Water level: ${hist.gauge.name} is not used (${why}); ${g.name}, ${g.km.toFixed(0)} km from the site, stands in`, 'warn'); wl = alt; swapped = true; break;
+          }
+          if (!swapped) log(`Water level: ${hist.gauge.name}: ${why}, and no complete record within 100 km: the run holds the last reading`, 'warn');
+        }
+      }
+      if ($('wlBlend')?.checked) { // surge fast loop S2: the edge level between gauges, not the nearest gauge's alone
+        const recs = [{ wl, km: wl.guard?.km ?? hist.gauge.km }];
+        for (const g of (await H.tideGaugesNear(lon, lat, fetcher, 85).catch(() => [])).filter(g => g.id !== hist.gauge.id && g.id !== wl.station).slice(0, 5)) {
+          const alt = await H.fetchWaterLevel(g.id, w0, w1, fetcher).catch(() => null); if (!alt || H.recordFault(alt, w0, w1)) continue;
+          alt.name = g.name; recs.push({ wl: alt, km: g.km });
+        }
+        if (H.recordFault(wl, w0, w1)) recs.shift(); // a record that missed the peak does not join the blend
+        recs.sort((a, b) => a.km - b.km);
+        const b = H.blendWaterLevels(recs);
+        if (b?.blend) { if (wl.guard) b.guard = wl.guard; wl = b; log(`Water level: blended from ${b.blend.gauges.map(g => `${g.name} (${g.km.toFixed(0)} km, ${(100 * g.weight).toFixed(0)} %)`).join(', ')}`); }
+        else if (b) wl = b;
+      }
+      { const liftM = parseFloat($('wlLiftM')?.value) || 0; // surge fast loop S3: the reanalysis lift between the gauge and the site
+        if (liftM) { const keep = { guard: wl.guard, blend: wl.blend }; wl = H.liftWaterLevel(wl, liftM); if (keep.guard) wl.guard = keep.guard; if (keep.blend) wl.blend = keep.blend;
+          if (wl.lift) log(`Water level: lifted ${liftM > 0 ? '+' : ''}${liftM.toFixed(2)} m at the peak (${wl.lift.peakBefore.toFixed(2)} to ${(wl.lift.peakBefore + liftM).toFixed(2)} m) (test input wlLiftM)`); } }
       st = padForSurge(st, wl); st.wl = wl;
     }
     st.rp = stormRP(st);
@@ -1670,7 +1700,7 @@ function setDrainSource(d) {
   if (model) resetRun();
 }
 $('drainSrc').onclick = (e) => { const b = e.target.closest('button'); if (b && !(run?.solver)) setDrainSource(b.dataset.d); };
-for (const id of ['designAri', 'spacing', 'lumpRate', 'downspout', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'inletType', 'inletArea', 'inletPerim', 'inletCw', 'inletCo', 'inletCrest', 'inletStd', 'inletTypePicks', 'swmmPreset', 'swmmStep', 'swmmVarStep', 'swmmHeadTol', 'swmmTrials', 'swmmMinArea', 'swmmSurcharge', 'swmmDamping', 'swmmNormal', 'swmmMinSlope', 'swmmLengthen', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates']) $(id).addEventListener('change', () => { if (model && !(run?.solver)) resetRun(); });
+for (const id of ['designAri', 'spacing', 'lumpRate', 'downspout', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'localTail', 'shoreOutfalls', 'inletType', 'inletArea', 'inletPerim', 'inletCw', 'inletCo', 'inletCrest', 'inletStd', 'inletTypePicks', 'swmmPreset', 'swmmStep', 'swmmVarStep', 'swmmHeadTol', 'swmmTrials', 'swmmMinArea', 'swmmSurcharge', 'swmmDamping', 'swmmNormal', 'swmmMinSlope', 'swmmLengthen', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates']) $(id).addEventListener('change', () => { if (model && !(run?.solver)) resetRun(); });
 for (const [id, fmt] of [['giPave', v => v + ' %'], ['giGarden', v => v + ' %'], ['giRoof', v => v + ' %'], ['giTank', v => (v > 0 ? Number(v).toLocaleString() + ' m³' : 'none')]]) {
   const show = () => { $(id + 'Out').textContent = fmt($(id).value); }; $(id).addEventListener('input', show); show();
 }
@@ -1726,7 +1756,7 @@ function makeNetwork(c, F, { ignoreLayer = false } = {}) {
     if (net) return withQ(net);
   }
   return withQ(synthNetwork(model.fine, model.f, model.osm, model.atlas14, { ...c, F }, { designARI: Number($('designAri').value), spacing: Number($('spacing').value),
-    realInlets: inlets, realOutfalls: outfalls }));
+    realInlets: inlets, realOutfalls: outfalls, shoreWater: $('shoreOutfalls')?.checked ? fineWater() : null }));
 }
 const nodeLL = (n) => { const fine = model.fine; return fromUTM(fine.x0 + n.p[0] * fine.dx, fine.y1 - n.p[1] * fine.dx, fine.zone); };
 function drawNetwork(net) {
@@ -1986,6 +2016,10 @@ function ensureSolver() {
       `${o.series.v[0].toFixed(2)} m NAVD88 at the start, ${o.series.v[pk].toFixed(2)} m at its crest (gauge ${o.series.down[pk].toFixed(2)} m + ${(o.series.v[pk] - o.series.down[pk]).toFixed(2)} m at ${Math.round(o.series.q[pk]).toLocaleString()} m³/s)`, 'ok', 'USGS NWIS');
   } else if (stageCells && run.outletReady) log('River outlet: not used with a tide on the edges (the solver holds one external level)', 'warn');
   run.stageCells = stageCells?.length ?? 0;
+  // stage cells whose inward neighbour is modelled: in a polygon area the cells between the polygon and the box are sinks
+  // (solver o.sink), so a tide held on the box edge behind that band never reaches the model (benchmarks/compound INTERFACE.md)
+  run.stageOpen = (stageCells ?? []).filter(K => { const i = Math.max(1, Math.min(c.nx - 2, K % c.nx)), j = Math.max(1, Math.min(c.ny - 2, (K / c.nx) | 0)); return !c.inside || c.inside[j * c.nx + i]; }).length;
+  if (run.stageCells && !run.stageOpen) log(`The water level on the edge cannot reach the model: all ${run.stageCells} edge cells sit behind the strip between the polygon and the box, which removes water. Draw the area as a box, or to the edge.`, 'warn');
   inflows.forEach(e => e.cells.forEach(k => used.add(k)));
   for (const e of inflows.filter(e => e.edgeWidth)) log(`${e.name || e.label}: enters across the model edge over ${e.edgeWidth} m of channel; the edge is closed across it and the flow goes in just inside`, 'ok');
   run.inflow = inflows.length ? new InflowLinks(inflows) : null;
@@ -2031,13 +2065,14 @@ function ensureSolver() {
   run.rainBase = rainBase0(run, c); run.radarK = -1; run.radarW = run.radarNodeW = null;
   if (coupled) {
     run.swmm = swmmEngine; run.swmmClosed = false;
-    run.twoWay = $('twoWay').checked;
+    run.twoWay = $('twoWay').checked; run.localTail = !!$('localTail')?.checked;
     if (run.cso) csoBeforeRun(run);
     const routing = swmmRouting();
     if (run.twoWay && routing.surcharge === 'EXTRAN') { routing.surcharge = 'SLOT'; log('EXTRAN cannot be used with two-way exchange (manhole heads swing by metres): this run uses SLOT', 'warn'); }
     run.inp = toINP(run.net, model.fine, { durationS: Math.ceil(tStop() / 60) * 60 + 3600, title: 'FloodSim synthetic network (data tier 2)', pressurise: run.twoWay, routing });
     run.swmm.open(run.inp);
-    run.coupler = new Coupler(run.solver, run.net, run.swmm, c.z, { interval: 2, roofArea: run.roofStages ? run.roofStages[0].roofArea ?? run.roof?.roofArea : run.roofEarly?.roofArea ?? run.roof?.roofArea, twoWay: run.twoWay, returns: run.netReturns, nodeArea: routing.minSurfArea });
+    run.coupler = new Coupler(run.solver, run.net, run.swmm, c.z, { interval: 2, roofArea: run.roofStages ? run.roofStages[0].roofArea ?? run.roof?.roofArea : run.roofEarly?.roofArea ?? run.roof?.roofArea, twoWay: run.twoWay, returns: run.netReturns, nodeArea: routing.minSurfArea, tailwater: run.localTail ? 'local' : 'stage', stageRamp: run.localTail || $('shoreOutfalls')?.checked ? 900 : 0 }); // ramp: benchmarks/compound K12
+    if (run.localTail) log(`Outfalls feel local water: ${run.netReturns?.length ?? 0} outfall cell${run.netReturns?.length === 1 ? '' : 's'} inside the area set their pipes' tailwater and give up what runs back up them`, 'ok');
     $('netReadouts').hidden = false;
   }
   if (run.coupler && run.window?.mode === 'record') run.coupler.recordInlets = true;
@@ -2449,7 +2484,7 @@ function forcingRecord(r) {
   return {
     storm: st ? { ...stormMeta(st), waterLevel: undefined, depth: st.depth, t0: st.t0 ?? null } : null,
     inflow: (r.inflowReady ?? []).map(e => ({ label: e.label, site: e.site ?? null, at: e.at, flow: typeof e.flow === 'function' ? sample(e.flow) : e.flow, ...(e.scale != null && e.scale !== 1 ? { scale: e.scale } : {}), ...(e.ungauged ? { ungauged: e.ungauged } : {}) })),
-    tide: st?.wl ? { station: st.wl.station, t: st.wl.t, v: st.wl.v, edges: st.wl.design ? true : $('tCoast').checked, ...(st.wl.design ? { design: st.wl.design } : {}), ...(st.wl.slr ? { slr: st.wl.slr } : {}), ...(st.wl.observedUntil ? { observedUntil: st.wl.observedUntil, surge: st.wl.surge } : {}), ...(emu?.tide ? { offset: emu.tide } : {}) } : null,
+    tide: st?.wl ? { station: st.wl.station, t: st.wl.t, v: st.wl.v, edges: st.wl.design ? true : $('tCoast').checked, ...(st.wl.design ? { design: st.wl.design } : {}), ...(st.wl.slr ? { slr: st.wl.slr } : {}), ...(st.wl.guard ? { guard: st.wl.guard } : {}), ...(st.wl.blend ? { blend: st.wl.blend } : {}), ...(st.wl.lift ? { lift: st.wl.lift } : {}), ...(st.wl.observedUntil ? { observedUntil: st.wl.observedUntil, surge: st.wl.surge } : {}), ...(emu?.tide ? { offset: emu.tide } : {}) } : null,
     startLevels: { mode: $('startWater').value, ...(Number.isFinite(startReach()) ? { reachM: startReach() } : {}), readings: r.levelsReady ? [...r.levelsReady.lv].map(([site, v]) => [site, v]) : null },
     outlet: r.outletReady?.fixed != null ? { fixed: r.outletReady.fixed, side: r.outletReady.side } : r.outletReady ? { site: r.outletReady.g.site, length: Number($('outLen').value) || null, readings: r.outletReady.level.length, flows: r.outletReady.flow.length,
       reach: r.outletReady.reach ? { sections: r.outletReady.reach.sections.length, km: r.outletReady.reach.length / 1000, depth: r.outletReady.reach.depth } : 'prismatic' } : null,
@@ -2458,7 +2493,7 @@ function forcingRecord(r) {
     solver: { hdry: 1e-5, hfront: 1e-3, dtDry: 2, quantum: STEP_QUANTUM, ...(r.thinFilm ? { thinFilm: true, implicitFriction: true, stepFlux: !r.solver?.lts } : {}), ...(r.bridgeLoss ? { bridgeLoss: r.bridgeLoss.K } : {}), ...(r.sides && r.sides !== 'free' ? { sides: r.sides } : {}) },
     runLength: { stop: tStop(), ...(r.warm ? { warmUpH: r.warm.hours } : {}), ...(r.warm?.settle ? { settle: r.warm.settle } : {}) },
     options: { sediment: !!r.sed, debris: !!r.debris, ...val('topsoil'), banks: !!r.banks },
-    drainage: { src: drainSrc, ...linkedPart(), ...val('designAri', 'spacing', 'downspout', 'roof', 'lumpRate', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates', 'csoIet'), infra: CMP.hashOf(infra.layer), linked: linkedLinks(), cal: cal() },
+    drainage: { src: drainSrc, ...linkedPart(), ...val('designAri', 'spacing', 'downspout', 'roof', 'lumpRate', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates', 'csoIet'), ...($('shoreOutfalls')?.checked ? { shoreOutfalls: true } : {}), infra: CMP.hashOf(infra.layer), linked: linkedLinks(), cal: cal() },
     drainSettings: drainSettings(),
     utilityData: utilityData(),
     area: { box: S.area, poly: S.poly, curb: model.curb, curbSel: $('curbSel').value, ...(model.bathy ? { bathy: model.bathy.curve, bathyVol: Math.round(model.bathy.volume), ...(model.bathy.surveyed ? { bathySurveyed: { source: 'NOAA BlueTopo', tiles: model.bathy.surveyed.tiles, volume: Math.round(model.bathy.surveyed.volume) } } : {}), ...(model.bathy.xs ? { bathyXS: { source: model.bathy.xs.source, volume: Math.round(model.bathy.xs.volume) } } : {}) } : {}) },
@@ -4364,7 +4399,7 @@ function swmmRouting() {
 }
 /** A run's inlet and pipe solver settings where they differ from the defaults ({ inlets, routing }), else null: the
  *  forcing record's drainSettings part, which a settings test may differ in (src/compare.js comparable). */
-const drainSettings = () => { const s = { ...inletRecord(), ...inletTypesRecord(), ...routingRecord() }; return Object.keys(s).length ? s : null; };
+const drainSettings = () => { const s = { ...inletRecord(), ...inletTypesRecord(), ...routingRecord(), ...($('localTail')?.checked ? { tailwater: 'local' } : {}) }; return Object.keys(s).length ? s : null; };
 /** The SWMM settings for a run's forcing record, only those changed from the defaults (older runs keep their fingerprint). */
 const routingRecord = () => {
   const ch = Object.entries(swmmRouting()).filter(([k, x]) => typeof x === 'number' ? Math.abs(x - ROUTING_DEFAULTS[k]) > 1e-12 : x !== ROUTING_DEFAULTS[k]);
@@ -4653,9 +4688,13 @@ async function runFiles() {
     batch: run.batchInfo ?? null, // the batch study job (src/batch.js) this run was, for the sensitivity and EAD sections
     scenario: run.scenario ?? 'Existing conditions', designHash: run.record?.designHash ?? gridHash(), forcingHash: (run.record?.forcing ?? CMP.fingerprint(forcingRecord(run))).hash,
     startWater: run.startNote ?? null,
+    // the pieces of a compound run as they ran (benchmarks/compound/INTERFACE.md, verify.mjs): each river entry with its
+    // peak flow, and what the drains' outfalls discharged against
+    inflow: (run.inflowReady ?? []).map(e => { let pk = 0; if (typeof e.flow === 'function') for (let t = 0; t <= tStop(); t += 60) pk = Math.max(pk, e.flow(t) * (e.scale ?? 1)); return { label: e.label ?? null, site: e.site ?? null, cells: e.cells?.length ?? 0, peakM3s: +pk.toFixed(3) }; }),
+    coupling: run.coupler ? { twoWay: !!run.twoWay, tailwater: run.coupler.tailwater, outfallCells: run.netReturns?.length ?? 0, ...(run.coupler.totals.outfallDrawn != null ? { outfallDrawnM3: Math.round(run.coupler.totals.outfallDrawn) } : {}) } : null,
     // the downstream boundary the run actually had (requested in the inputs; a level that finds no edge water is a free outfall)
     boundary: run.outlet ? (run.outlet.fixed != null ? { kind: 'fixed', level: run.outlet.fixed, side: run.outlet.side, cells: run.outlet.cells.length }
-      : { kind: 'river outlet', site: run.outlet.g.site, side: run.outlet.side, cells: run.outlet.cells.length }) : run.stageCells ? { kind: 'tide', cells: run.stageCells } : { kind: 'free outfall' },
+      : { kind: 'river outlet', site: run.outlet.g.site, side: run.outlet.side, cells: run.outlet.cells.length, open: run.stageOpen ?? run.outlet.cells.length }) : run.stageCells ? { kind: 'tide', cells: run.stageCells, open: run.stageOpen ?? run.stageCells } : { kind: 'free outfall' },
     // whether the run was resumed from a checkpoint, and at what model time (s); runs before 10 Nov 2026 do not say, and
     // a run resumed before 742b56e stopped reading frames back at the resume (gauge series, max speeds, saved frames)
     resume: { at: run.resumedAt ?? null },
