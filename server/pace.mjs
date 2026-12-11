@@ -9,8 +9,10 @@
 //     itself, with a Retry-After, and sends nothing upstream: a limit is the publisher's and is not worked around;
 //   - the cool-down is the publisher's Retry-After when it gives one, else 60 s, doubling with each refusal in a row
 //     up to 10 minutes, and it clears at the first good answer.
-// The pace for the Iowa State hosts (one at a time, 3 s apart) is the pace that archive was seen to accept on
-// 11 Dec 2026 (18 files in a row), not a limit it publishes. FLOODSIM_PACE_MS overrides the gap for those hosts.
+// The pace for the Iowa State hosts (one at a time, 3 s apart) is our choice, not a limit the archive publishes. On
+// 11 Dec 2026 it took 18 files in a row at that pace, then refused one after about 15 minutes and 250 files (a plain
+// nginx 429, no Retry-After): a long first download will meet the cool-down and has to be resumed.
+// FLOODSIM_PACE_MS overrides the gap for those hosts.
 // Pure apart from the clock and the sleep, which are injected so tests run with no waiting.
 
 const IOWA = { parallel: 1, gapMs: Number(process.env.FLOODSIM_PACE_MS) > 0 ? Number(process.env.FLOODSIM_PACE_MS) : 3000 };

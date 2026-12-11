@@ -244,3 +244,24 @@ falls 2 in or more from 11.5; a fall over 6 in points at the 3 real outfalls ins
 The Linden question is now inflow and capture (a real dip filled to the brim, pipe with room, sensor dry, wet 6 h
 before the burst). CPU first: where the water in the dip comes from before the burst (roofs, street upstream, rain on
 the dip) against its 20,486 m2 contributing area, and what the grate takes at shallow depth.
+
+### A6.4 result (11 Dec 2026, 6:03 AM ET): the Linden run
+
+One run, CB at Linden, storm 2025-10-30, valid: same rain as the 10 Dec RS run (53.34 mm, 25.7 mm in the peak hour,
+17,782 m3 on the box, no fallback), 83 real inlets, downspout 100, 2,199 m3 from roofs to the sewer.
+
+| Linden, in at the sensor (sensor 0) | Base | RS | RS + real basins and outfalls (CB) |
+|---|---|---|---|
+| Model peak | 12.0 | 11.5 | 5.0 |
+| Nearest grate took | 1,699 m3, full | 1,582 m3, full | 38 m3, not full |
+| To pipes, whole box | 8,078 m3 | 6,872 m3 | 6,699 m3 |
+
+Read by the rule written first: the fall is 6.5 in. That is over 2 in (real drains matter here) and also over 6 in,
+which the rule reads as the real outfalls and changed manholes, not basin position. The books agree it is not
+settled: one real outfall 124 m from the sensor (O87) carried 2,535 m3, nearly all the water from the dip's basins,
+and drained freely although its pipe is below bay level the whole storm (the bay level is applied only to outfalls
+the model marks as on open water; O59 has it, O87 and O103 do not). So 5.0 in is likely too low. A hand estimate, not
+a run, puts the pipe water at the rain peak about 0.18 m below the lowest grate with the bay applied.
+Forecast scored: restated forecast 9.5 in (6 to 11.5); result 5.0, outside the range. The first forecast said 5.
+No keep or drop: one sensor, one storm. Next, each with a forecast first: real basins on the assumed pipes and
+outfalls (splits basins from outfalls), and the bay level on real outfalls near tidal water (with the tidal thread).

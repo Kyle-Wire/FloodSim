@@ -1598,13 +1598,17 @@ cached error page came back on every reopen). `node tests/run-phase1-tests.mjs` 
 
 **Pacing.** Every request the proxy sends upstream waits its host's turn (`server/pace.mjs`, `tests/run-pace-tests.mjs`).
 Most hosts take six at a time. The two Iowa State hosts (the MRMS radar archive and the IEM station records) take one at a
-time, 3 s apart: the pace that archive was seen to accept on 11 Dec 2026, after a burst of 12 radar files in 6 s for a
-day never downloaded before drew a 429 and failed a run before it modelled anything. That is our choice of pace, not a
-limit the archive publishes; `FLOODSIM_PACE_MS` changes the gap. A 429 (or a 503 with a Retry-After) is not retried: it
+time, 3 s apart, after a burst of 12 radar files in 6 s for a day never downloaded before drew a 429 on 11 Dec 2026 and
+failed a run before it modelled anything. That is our choice of pace, not a limit the archive publishes (its API page,
+opened 11 Dec 2026, states none), and it is not a safe pace for a long download: the same morning the archive took 18
+files in a row at 3 s, then refused one after about 15 minutes and 250 files at that pace, with a plain nginx 429 and no
+Retry-After. So a long first download will meet the cool-down below and has to be resumed. `FLOODSIM_PACE_MS` changes
+the gap. A 429 (or a 503 with a Retry-After) is not retried: it
 opens a cool-down for that host (the publisher's Retry-After, else 60 s, doubling with each refusal in a row up to 10
 minutes), during which the proxy answers 429 itself with `x-floodsim-cooldown: 1` and sends nothing. The server log keeps
 the status, the Retry-After and the first 200 bytes of each refusal. A new replay day therefore loads slowly the first
-time (about 3 s a file) and from the cache after that: fetch a new day's rain before queueing GPU runs on it.
+time (about 3 s a file, and a refusal part-way fails the load; opening the storm again resumes from the cache) and from
+the cache after that: fetch a new day's rain before queueing GPU runs on it.
 
 ### Phase 1 known limits
 
