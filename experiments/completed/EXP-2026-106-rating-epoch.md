@@ -16,3 +16,10 @@ Champion commit: main c605000   Candidate: none   Flood type: River
 5. **Cost.** Seconds, no GPU, no downloads.
 
 ## Result (append only, never edit the lines above)
+12 Dec 2026, `benchmarks/cycles/c3/epoch/` (epoch.py, epoch.json). All 21 gauges with a USGS flow refit on measurements within
+±3 years (9-44 points each). D moved toward 0 by ≥ 0.30 m at **0 of 6** (largest change at the six: 0.02 m); the others moved
+< 0.30 m at 15 of 15. **C3 FAILS, as predicted:** the rating has not moved enough to matter; the six are not a rating-epoch fault.
+Disclosure: the ±100 m DEM station profiles that C1 would use were already printed during the EXP-104 post hoc look (CA, WI, UT
+fall no faster than the reach slope; RI drops 3.7 m in 100 m below the gauge). So a C1 test on those profiles cannot be blind;
+read as post hoc: only RI shows a drop within 100 m. C1 beyond 100 m and C2 (datum method and water returns) remain, both need
+THE-COW.
