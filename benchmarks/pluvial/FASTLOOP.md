@@ -244,3 +244,139 @@ falls 2 in or more from 11.5; a fall over 6 in points at the 3 real outfalls ins
 The Linden question is now inflow and capture (a real dip filled to the brim, pipe with room, sensor dry, wet 6 h
 before the burst). CPU first: where the water in the dip comes from before the burst (roofs, street upstream, rain on
 the dip) against its 20,486 m2 contributing area, and what the grate takes at shallow depth.
+
+### A6.4 result (11 Dec 2026, 6:03 AM ET): the Linden run
+
+One run, CB at Linden, storm 2025-10-30, valid: same rain as the 10 Dec RS run (53.34 mm, 25.7 mm in the peak hour,
+17,782 m3 on the box, no fallback), 83 real inlets, downspout 100, 2,199 m3 from roofs to the sewer.
+
+| Linden, in at the sensor (sensor 0) | Base | RS | RS + real basins and outfalls (CB) |
+|---|---|---|---|
+| Model peak | 12.0 | 11.5 | 5.0 |
+| Nearest grate took | 1,699 m3, full | 1,582 m3, full | 38 m3, not full |
+| To pipes, whole box | 8,078 m3 | 6,872 m3 | 6,699 m3 |
+
+Read by the rule written first: the fall is 6.5 in. That is over 2 in (real drains matter here) and also over 6 in,
+which the rule reads as the real outfalls and changed manholes, not basin position. The books agree it is not
+settled: one real outfall 124 m from the sensor (O87) carried 2,535 m3, nearly all the water from the dip's basins,
+and drained freely although its pipe is below bay level the whole storm (the bay level is applied only to outfalls
+the model marks as on open water; O59 has it, O87 and O103 do not). So 5.0 in is likely too low. A hand estimate, not
+a run, puts the pipe water at the rain peak about 0.18 m below the lowest grate with the bay applied.
+Forecast scored: restated forecast 9.5 in (6 to 11.5); result 5.0, outside the range. The first forecast said 5.
+No keep or drop: one sensor, one storm. Next, each with a forecast first: real basins on the assumed pipes and
+outfalls (splits basins from outfalls), and the bay level on real outfalls near tidal water (with the tidal thread).
+
+### A6.5 (11 Dec 2026, ~7:15 AM ET, before any split run): correction, and the two Linden split runs
+
+Correction to the A6.4 result: "5.0 in is likely too low" is withdrawn. O87 does not empty into the bay. The two city
+outfall records nearest it (34 and 39 m away) discharge to a pond ("Lake/Reservoir"), which peaked at 0.22 m in the
+run while the tidal creek beyond reached 1.64 m; the ground between is at least 2.06 m and one mapped culvert of
+unknown size links them. So O87 should feel the pond, not the bay. The compressor thread's forecast for "bay level on
+real outfalls" (7.5 in, 5 to 11) was made on my wrong description; it may restate before the run.
+
+Two diagnostic runs at Linden, storm 2025-10-30, each one change from a run already made. No keep or drop from either.
+- **S1, real basins on the RS run's own pipes and outfalls** (city basins saved in the project's drawn layer; 2 basins
+  over 30 m from a pipe drop out). Forecast on record: 6.5 in (4 to 10). Rule: at 7 in or less the basins' positions
+  carry most of the 6.5 in fall; at 10 in or more the outfalls and manholes carry it; between, both.
+- **S2, CB with O87 discharging at its surveyed point in the pond and feeling the pond's level** (drawn pipes,
+  `localTail`). My forecast: 5.0 to 6.0 in. Rule: a rise of 2 in or more over 5.0 means the free outfall flattered the
+  CB run; under 1 in, the 5.0 stands.
+Each run is void if its rain differs from 53.34 mm or its summary lacks the real inlets. Record per-basin inflow and
+O87's flow. The repo route for S2 is now built (shore outfalls test the mapped point, 0f1da10; sandbox M0 to M2 pass);
+on the real site it would also put the bay level on the off-site outlets, so S2 uses the drawn-pipe route to change
+one thing only.
+
+### A6.5 result (11 Dec 2026, ~7:25 AM ET): the two split runs, both valid
+
+Same rain in all four runs (53.34 mm, gauge-adjusted radar, no fallback), downspout 100, about 2,198 m3 from roofs to
+the sewer. S1 on the pinned code, S2 on main (c7a9722).
+
+| Linden, in at the sensor (sensor 0) | RS | S1: real basins, RS pipes | CB | S2: CB, O87 on the pond |
+|---|---|---|---|---|
+| Model peak | 11.5 | 5.2 | 5.0 | 5.0 |
+| Forecast written first | | 6.5 (4 to 10) | | 5.3 (4.5 to 7); mine 5.0 to 6.0 |
+| Grates within 60 m | 3 | 8 | 8 | 8 |
+| Their combined peak intake, L/s | 319 | 454 | 446 | 446 |
+| Nearest grate took, m3 | 1,582, full | 38 | 38 | 38 |
+
+Read by the rules: S1 is under 7 in, so the basins' positions carry the fall (6.3 of 6.5 in). S2 rose less than 1 in,
+so the 5.0 stands; O87 carried 2,816 m3 with its water at 0.30 m against the pond's 0.27 m, and pipe water near the
+dip stayed about 0.9 m below the lowest grate. All three forecasts held. This overturns the A6.4 reading that a fall
+over 6 in means outfalls: that rule was wrong. No keep or drop: one sensor, one storm, and 5 in is still a false alarm.
+The lowest real grate (37 m from the sensor) took the most, 609 m3 at 132 L/s.
+
+Finding to follow up, not used in any number above: in S2 the box-edge outfall 317 m away (O59 in CB) handled
+11,230 m3 against 374 m3 in CB and drew 1,750 m3 back up its pipe. With `localTail` an outfall drawn onto dry ground
+(2.56 m here) appears to feel its own discharge ponding on its cell. S2's whole-box outfall totals are not to be used.
+
+### A6.6 (11 Dec 2026, ~7:40 AM ET, before any run): real basin positions at the other sensors, by class
+
+Lever: real basins on the RS run's own pipes and outfalls (the S1 build), storm 2025-10-30. Forecasts on record from
+the compressor thread (gridzip PR 59, 52d3f1b), RS -> real basins, in: Gun Hill 5.1 -> 3.0 (1 to 4.8), E 108th
+2.5 -> 1.5 (0.3 to 2.5), 51st 4.0 -> 3.2 (2 to 4), Utica 11.2 -> 10.5 (9 to 11.5), Bell 6.9 -> 6.0 (4 to 7.2),
+Ocean 1.1 -> 0.5 (0 to 1.1); 7-sensor median |miss| 4.1 -> 3.9, 15 % chance of a 1 in gain. Its rule: sites where the
+grate is full and pipes are not surcharged (intake-limited) move, pipe-limited sites barely.
+
+Rules, by class, written first:
+- **Dry-sensor sites (Linden done, Gun Hill, E 108th):** step 1 is Gun Hill and E 108th only (2 runs). Real basins
+  count as the right INPUT for dry-sensor sites if both fall by 1 in or more and neither rises. If Gun Hill falls
+  under 0.5 in, the Linden result does not generalise and the lever stops here.
+- **Only if step 1 passes:** 51st, Utica, Bell, Ocean (4 runs). As a FIX it is kept only if the 7-sensor median |miss|
+  falls 1 in or more from 4.13. As a SETUP it is adopted if the mean |miss| does not rise and wet/dry does not fall
+  below 2 of 7 (the RS precedent, A4.1).
+- **Wet-sensor shortfall (Bell, Ocean, Wallabout: model too shallow) is its own lead**, not judged here: rain total
+  against the gauge, inflow cut by the box edge, pipes draining too freely; Wallabout's sensor datum and rain first.
+Void a run if its rain differs from the RS run's or basins are missing from the summary. NYC basin data: tests only.
+
+### A5.1 (11 Dec 2026, ~7:55 AM ET): a second score for sensors listed off the street
+
+Written after probe 4's first run (133rd St: A4 score 1.6 in against the sensor's 13.0 in; the listed position is on
+ground that never wets, the street 5 to 10 m east holds up to 13.2 in) and before any other 20 Aug run was scored.
+The A4 score stays the official one and no rule changes. A second number is reported beside it for every sensor and
+both storms: the **street score** = median model peak depth over the street (road) cells within 10 m of the sensor's
+listed position. Where the two differ by 2 in or more the row is flagged "position-sensitive" and is not used to
+argue for or against a physics lead. 133rd St's street score counts as seen-before-rule.
+
+### A5.2 (11 Dec 2026, ~8:10 AM ET): scoring lead, what surface the sensor measures. Rule before the numbers
+
+The street score (A5.1) flagged 6 of 10 October rows as position-sensitive (7-site median miss 4.1 in official, 1.3 in
+street; wet/dry 2 of 7 against 6 of 7; nine of ten listed positions are 1 to 7 m off the model's street). So where
+the sensor measures is a bigger term than any drain lever tested so far. Research (opened 11 Dec 2026): the FloodNet
+design report (NYU, USDOT ROSAP dot/59897) says sensors are ultrasonic units on street sign posts, 7 to 11 ft up,
+ranging to "the road/sidewalk surface", and describes the reflecting surface at its example post as the sidewalk. A
+sign post stands on the sidewalk, usually a curb height above the gutter. If so, the sensor reads water above the
+sidewalk at the post, and a street holding less than a curb of water reads 0.
+
+**Level score** (third column, nothing replaced): the model's highest water LEVEL over the street cells within 10 m
+of the listed position, minus the 1 m lidar ground at the listed position, floored at 0. No fitted number.
+Test, fixed now, before it is computed for any row: on the 10 October rows it is a lead if wet/dry is right at 7 or
+more of 10 and the median miss is under 3.0 in. It is then CHECKED on the 10 August rows (none scored this way yet;
+133rd St's other scores are seen): it becomes the official score only if wet/dry is right at 7 or more of 10 there
+too and its median miss is not above A4's on those rows. Otherwise A4 stays and position stays a flagged caveat.
+Consequence for A6.6: the Gun Hill and E 108th runs stay queued and are reported under all three scores, with no
+verdict until this is settled. Known weakness: the 1 m lidar may not resolve the curb at every post, and one sensor
+(Wallabout, 18.1 in measured) may sit in the roadway or have a datum issue.
+
+### A5.2 result and A5.3 (11 Dec 2026, ~8:30 AM ET)
+
+**A5.2: DROP.** The level score failed its fixed test on the October rows: wet/dry right at 4 of 10 (needed 7),
+median miss 5.9 in (needed under 3.0). On sloping streets the highest water level within 10 m is a thin film uphill,
+not the puddle; and lidar at the listed point is not a clean sidewalk height (differences from the lowest street cell
+run from -0.9 to 39.9 in). A4 stays official.
+
+**A5.3: the publisher's own datum, rule before any number.** NYC Open Data, FloodNet Sensor Deployment Metadata
+(kb2e-tjy3, column description read 11 Dec 2026) defines "Sensor Ground Height Above Local Low Point (inches)" as the
+difference between the surface beneath the sensor and "the lowest point in the immediate local area, where flood
+water is expected to accumulate first", and says sensors are typically NOT mounted over the lowest point, and that
+the field "enables the estimation of flood depth at the deepest point in the immediate local area". So by the
+publisher's definition: depth at the local low point = sensor reading + H when the sensor is wet, and at most H when
+the sensor reads 0. H for the ten: Linden 4.69, Gun Hill 21.02, E 108th 1.81, 51st 10.71, Utica 11.02, Bell 9.13,
+Ocean 5.98, Wallabout 9.13, W 125th 24.25, 133rd 5.08 in.
+
+**Low-point score:** M = the model's peak depth at its deepest street cell within 15 m of the listed position
+("immediate local area" is not given a distance; 15 m is fixed here, 10 and 30 m reported as sensitivity only).
+Model-as-the-sensor-would-read = max(0, M - H). Miss = that minus the sensor reading. Flooded = 2 in or more, as before.
+Test: October has been read three ways and is reported only. The verdict is on the 10 August rows, none scored this
+way: the low-point score becomes the official score if wet/dry is right at 7 or more of 10 and its median miss is not
+above A4's on the same rows. If it fails, A4 stays and the datum is a documented caveat.
+If it passes, every earlier verdict (RS, CB, real basins) is rescored and restated, whichever way it goes.

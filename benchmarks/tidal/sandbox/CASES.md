@@ -86,3 +86,22 @@ Result, 23:10Z (`results/20261210T2243Z.json`, `surge.mjs`): S1 0.385 m (the fau
 2 h, S3 and off = identical pass. Whole sandbox with both fixes: every check passes. With the pipes starting full
 T8's continuity is -0.62 % (the +1.92 % was the empty pipes filling), T3's is 0 %, T7 -0.16 %, 1.459 m. `RAMP=1`
 reruns the cases as they were (empty pipes, 900 s ramp).
+
+## Added 11 Dec 2026, 11:45Z, by the street ponding thread, before the cases are run: a mapped (city) outfall
+
+Linden Pl, 11 Dec 2026: with the city's own basins and outfalls loaded, a mapped outfall drained 2,535 m3 freely with
+its pipe below the water it empties into. The builder makes the street node within 50 m of a mapped outfall a free
+outfall, and the shore test looks only at that node, which can stand well inland. Fix to test (part of the same
+`shoreOutfalls` switch): the mapped point itself is tested; if open water lies within the shore distance of it, the
+nearest street node's outfall goes to that water and feels its level.
+
+Scene: T2's (dead end inside, bowl behind the bulkhead), shore distance cut to 4 m so the street end (8 m from the
+water mask) is NOT a shore outfall by itself, and one mapped outfall placed in the bay 12 m from the street end.
+
+| Case | Mapped outfall | Switch | Tide | Expected | Pass rule (written before the run) |
+|---|---|---|---|---|---|
+| M0 | in the bay | off | 1.46 m, 3 h | today's behaviour: a free outfall, the tide never enters, the bowl stays dry | depth < 0.01 m throughout; no tide outfall |
+| M1 | in the bay | on | 1.46 m, 3 h | the bowl fills to the tide through the mapped outfall, as in T2 | level at the sensor 1.46 +/- 0.03 m at 3 h; one tide outfall with ground < 0 m; SWMM continuity within 1 % |
+| M2 | none | on | 1.46 m, 3 h | control: with the 4 m shore distance and no mapped outfall the street has no outfall at all | no network, dry |
+
+Reference for M1: still water, as T2 (hand answer).
