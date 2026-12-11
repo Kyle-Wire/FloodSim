@@ -291,6 +291,6 @@ From here a compound site is read in this order:
    (the ponding thread's), before the both-run is judged there.
 3. **Coupled.** The both-run is scored on absolute miss and wet/dry against the sensors (exam-ready at 6 in and 75 %).
    The interaction `I = C − max(R, T)` is reported per sensor beside the sign the local hydraulics give: positive only
-   where a drain is tide-blocked or one low spot takes both (sandbox cases K2, K5, K9 show the size), zero elsewhere.
+   where a drain is tide-blocked or one low spot takes both (sandbox cases K5, K6, K9 against K2 show the size), zero elsewhere.
    A nonzero I where zero is expected, or the reverse, is a finding.
 4. **Held-out.** No verdict from one site; TEST days only after at least three boxes read clean through 1 to 3.
