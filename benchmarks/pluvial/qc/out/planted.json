@@ -1,0 +1,15 @@
+{
+ "planted": 200,
+ "caught": 0.99,
+ "by_kind": {
+  "dropout": 0.95,
+  "spike": 1.0,
+  "step": 1.0,
+  "stuck": 1.0,
+  "wet_end": 1.0
+ },
+ "shape_flag_rate_on_real_check_events": 0.0616,
+ "no_storm_caught": "40/40",
+ "pass_rule": "catch >= 0.90 and shape flag rate <= 0.05",
+ "verdict": "FAIL"
+}
