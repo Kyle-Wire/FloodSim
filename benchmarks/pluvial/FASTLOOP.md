@@ -480,3 +480,12 @@ but a ~1 km pixel against a point sensor still smooths bursts. So, before any ca
 - **Scoring for every run from now on:** hit rate, false alarm rate, critical success index, depth bias, timing of
   first wet (model vs sensor), plus A4 and low-point depths; zeros flagged as confirmed or not (A5.4).
 Forecasts for steps 2 and 3 come from the compressor thread before the runs.
+
+A9 amendment (11 Dec 2026, ~11:45 AM ET, before any A9 run): compressor forecasts on record (gridzip-lab 6b13090).
+Set A (drains off) also sends roof water to the ground, since there is no sewer to take it: A against B measures drains
+and roof routing together, and is read that way. Set C runs at all 10 sensors (the queued Gun Hill / E 108th basin runs
+are the October storm). C adds city grates within 60 m at every sensor (B -> C: 3->8, 7->9, 5->12, 7->15, 3->10, 5->11,
+3->10, 6->9, 2->3, 2->7), so it is expected to lower depth where the model is already too shallow as well.
+Rain QA, model side (no gauges yet): fallback shapes are at most 11 % of wet pixel-hours in October and almost none in
+August; no missing frames except Ocean's known one. Timing: wherever model and sensor both pass 2 in, the model is
+wet first (3 to 57 minutes early; Linden and Gun Hill about 50 minutes early in August).
