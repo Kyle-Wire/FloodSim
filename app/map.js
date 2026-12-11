@@ -954,7 +954,7 @@ function tideRec(r) {
   const t0 = st.t0 ?? 0, a = t0 - 36e5, b = t0 + (tStop() + 3600) * 1000, pts = [];
   w.t.forEach((t, i) => { if (t >= a && t <= b) pts.push([(t - t0) / 1000, +w.v[i].toFixed(3)]); });
   return { station: w.station, name: w.name, datum: w.datum, kind: w.design ? 'design' : 'observed', design: w.design ?? null, slr: w.slr ?? null, ...(w.guard ? { guard: w.guard } : {}), ...(w.blend ? { blend: w.blend } : {}), ...(w.lift ? { lift: w.lift } : {}), mhhw: cmpd.info?.datums.mhhw ?? null,
-    peak: pts.length ? Math.max(...pts.map(p => p[1])) : null, pts, edgeCells: r.stageCells ?? 0, ...(r.stageGaps ? { gaps: r.stageGaps } : {}), rainPeakS: peakTime(st),
+    peak: pts.length ? Math.max(...pts.map(p => p[1])) : null, pts, edgeCells: r.stageCells ?? 0, ...(r.stageGaps ? { gaps: r.stageGaps } : {}), ...(r.solver?.stageHead ? { stageHead: true } : {}), rainPeakS: peakTime(st),
     ...(cmpd.gauge?.insteadOf ? { insteadOf: cmpd.gauge.insteadOf } : {}), ...(cmpd.info?.slr?.source ? { slrSource: cmpd.info.slr.source } : {}) };
 }
 /** For the report (app/report-compound.js). */
@@ -2021,6 +2021,7 @@ function ensureSolver() {
   } else if (stageCells && run.outletReady) log('River outlet: not used with a tide on the edges (the solver holds one external level)', 'warn');
   run.stageCells = stageCells?.length ?? 0;
   run.stageGaps = stageCells?.gaps ?? null;
+  if (stageCells?.length && $('stageHead')?.checked) log('Water level on the edge: inflow drops by its velocity head (test input stageHead)', 'ok');
   if (run.stageGaps?.n) log(`Water level on the edge: ${run.stageGaps.n} ${run.stageGaps.n > 1 ? 'runs' : 'run'} of edge ground below the highest level (${Math.round(run.stageGaps.lengthM)} m in all, the longest ${Math.round(run.stageGaps.longest[0].lengthM)} m on the ${run.stageGaps.longest[0].side} edge down to ${run.stageGaps.longest[0].lowest} m) do not hold it and drain freely. If that ground is open to the sea, set the overland spill level.`, 'warn');
   // stage cells whose inward neighbour is modelled: in a polygon area the cells between the polygon and the box are sinks
   // (solver o.sink), so a tide held on the box edge behind that band never reaches the model (benchmarks/compound INTERFACE.md)
