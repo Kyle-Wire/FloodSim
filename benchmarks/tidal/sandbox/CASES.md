@@ -86,3 +86,15 @@ Result, 23:10Z (`results/20261210T2243Z.json`, `surge.mjs`): S1 0.385 m (the fau
 2 h, S3 and off = identical pass. Whole sandbox with both fixes: every check passes. With the pipes starting full
 T8's continuity is -0.62 % (the +1.92 % was the empty pipes filling), T3's is 0 %, T7 -0.16 %, 1.459 m. `RAMP=1`
 reruns the cases as they were (empty pipes, 900 s ramp).
+
+## Added 11 Dec 2026, 15:30Z: rise-then-fall at the water-level edge (`risefall.mjs`, CPU solver alone)
+
+Why: an outside code review suggested the water-level ghost update is skipped when the stage drops below the bed and
+may leave stale water. Read of the code first: `_fillGhost` refills every ghost from its edge cell (wall or outflow)
+on every call and only then overrides it with the stage where the stage stands above the bed, so the ghost is never
+stale; the GPU kernel has the same order. Case: 1 % beach above a flat shelf at 0 m, tide 0.5 to 1.0 m in 1 h, down
+to -0.5 m (below the shelf) by 3 h, held to 5 h; both `wall` and `outflow` on the stage side.
+Result (not a pass/fail gate, no answer was fixed first): the beach follows the tide up and down (2,360 m3 at high
+water, level 1.000 m at 60 m inland), and drains to 4.4 m3 (wall) / 4.1 m3 (outflow): a 1 cm film left on the flat
+shelf once the stage is below its bed. So the claim holds only as a 0.4 in residual on edge cells that sit above low
+tide; it cannot move a peak-depth score. GPU parity for this case is not run yet.
