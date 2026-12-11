@@ -265,3 +265,23 @@ a run, puts the pipe water at the rain peak about 0.18 m below the lowest grate 
 Forecast scored: restated forecast 9.5 in (6 to 11.5); result 5.0, outside the range. The first forecast said 5.
 No keep or drop: one sensor, one storm. Next, each with a forecast first: real basins on the assumed pipes and
 outfalls (splits basins from outfalls), and the bay level on real outfalls near tidal water (with the tidal thread).
+
+### A6.5 (11 Dec 2026, ~7:15 AM ET, before any split run): correction, and the two Linden split runs
+
+Correction to the A6.4 result: "5.0 in is likely too low" is withdrawn. O87 does not empty into the bay. The two city
+outfall records nearest it (34 and 39 m away) discharge to a pond ("Lake/Reservoir"), which peaked at 0.22 m in the
+run while the tidal creek beyond reached 1.64 m; the ground between is at least 2.06 m and one mapped culvert of
+unknown size links them. So O87 should feel the pond, not the bay. The compressor thread's forecast for "bay level on
+real outfalls" (7.5 in, 5 to 11) was made on my wrong description; it may restate before the run.
+
+Two diagnostic runs at Linden, storm 2025-10-30, each one change from a run already made. No keep or drop from either.
+- **S1, real basins on the RS run's own pipes and outfalls** (city basins saved in the project's drawn layer; 2 basins
+  over 30 m from a pipe drop out). Forecast on record: 6.5 in (4 to 10). Rule: at 7 in or less the basins' positions
+  carry most of the 6.5 in fall; at 10 in or more the outfalls and manholes carry it; between, both.
+- **S2, CB with O87 discharging at its surveyed point in the pond and feeling the pond's level** (drawn pipes,
+  `localTail`). My forecast: 5.0 to 6.0 in. Rule: a rise of 2 in or more over 5.0 means the free outfall flattered the
+  CB run; under 1 in, the 5.0 stands.
+Each run is void if its rain differs from 53.34 mm or its summary lacks the real inlets. Record per-basin inflow and
+O87's flow. The repo route for S2 is now built (shore outfalls test the mapped point, 0f1da10; sandbox M0 to M2 pass);
+on the real site it would also put the bay level on the off-site outlets, so S2 uses the drawn-pipe route to change
+one thing only.
