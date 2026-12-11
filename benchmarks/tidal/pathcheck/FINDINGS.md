@@ -501,3 +501,21 @@ check that open drains do not flood streets that stay dry: Church Rd would fail 
 
 `run.mjs --check` and `surge.mjs --check` pass every check, M0 to M2 (mapped outfalls) included. `risefall.mjs` has no pass rule of its own: after the tide
 drops below the bed its edge cells keep a 1.0 to 1.1 cm film and nothing grows over the next 2.5 h, as A6 states.
+
+## Snake Rd and Church Rd: why they flood late (`streets.py`, `streets.json`, `streets.png`), 11 Dec 2026
+
+CPU only, DEV floods only, no score, no code change. City outfalls read from NYC Open Data 8rjn-kpsh, map features from OSM.
+
+**Snake Rd 1**
+1. No rim, berm or tide gate in either survey: the land path crosses open marsh at 0.4 to 0.5 m and its highest point (0.93 to 0.95 m) is the road's own shoulder, 24 to 36 m away.
+2. The ground agrees: 0.902 m (model, USGS 2024), 0.913 m (city 2017), 0.953 m (2013). At most 2 in apart, so not the 9 in.
+3. The water is what differs: over 56 tide floods the street peaks 9.7 in below the Inwood gauge (middle half 9.0 to 10.8) and 37 min after it. Snake Rd 3, 640 m north, shows the same: 9.5 in and 32 min over 22 floods.
+4. The map assumes the bay's level arrives at once. Here it is lost on the way, across the marsh or up the creek; there is no gauge at the marsh to split the two. A hand estimate needs a marsh roughness near 0.2 to lose it all on the marsh, against 0.07 to 0.10 in the app, so the model will probably flood this road too high.
+5. OSM maps one culvert, under Rockaway Blvd 370 m away; it feeds only the marsh west of the road. The city lists three highway outfalls there (21 to 33 in, to Thurston Basin) and no gate, but neither source promises to list gates.
+
+**Church Rd**
+1. The street sits beside a 5 to 6 ha marsh shut in by Cross Bay Blvd and the railway. Overland the bay reaches that marsh only at 1.55 m (model ground) or 1.70 m (city ground).
+2. The city lists a culvert into it under Cross Bay Blvd (ROC-829, type CLVT, with its inlet ROC-829A, about 210 m north-west; no size given). That is the only mapped way in below those levels.
+3. The outfall at the end of East 6th Rd (ROC-668X, 12 in) is listed abandoned. The nearest live ones (ROC-702 and 705, 18 and 15 in) empty into the marsh, not the bay. The city publishes no pipes, so which one serves this street is not known.
+4. Over 8 tide floods the street starts at a tide of 1.33 m, peaks 15 in below the tide and 34 min late, and drains once the tide is back at street level (0.84 m against 0.86 m). With the city's ground, 6 in higher here, the gap is about 9 in. That fits drains ending in a marsh filled slowly through the culvert. No record shows a gate, and none rules one out.
+5. So the modelled drain is wrong by where it ends (open bay), not by its grate: it should end in the marsh, behind a culvert of unknown size. Until then Church Rd stays out of any drain verdict. It is not in the TD probe.
