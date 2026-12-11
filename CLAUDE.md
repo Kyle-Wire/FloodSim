@@ -39,6 +39,22 @@ npm run build:swmm                 # rebuild vendor/swmm (EPA SWMM 5.2.4) with E
 - `docs/ACCEPTANCE.md` maps FloodSim against FEMA 44 CFR 65.6; `docs/METHODS.md` and `docs/specs/` hold method and feature specs.
 - Nothing is called validated unless it passed its stated review. Write the expected answer before a new case runs, and report failures as findings.
 
+## Model development standard (Kyle, 11 Dec 2026; project rule 8)
+
+Every SPARC model follows the Universal Model Development & Experimentation Standard v1.0:
+`docs/standards/MODEL-DEV-STANDARD.md` in climate-home-inspection (Kyle's text plus the adopted tweaks). Before changing
+the model or launching a run, read `STATUS.md` and `MODEL_SPECIFIC_RULES.md` at this repo's root. In short: understand,
+diagnose, research, competing hypotheses, predict, then test cheap to expensive (T0 static, T1 analytical, T2 component,
+T3 integration, T4 full benchmark, T5 independent validation). A five-line proposal for T0-T3 and the full template for
+T4 and up (`experiments/templates/`); results in `experiments/REGISTRY.csv` and `STATUS.md`. Heavy runs need an EXP id
+approved with climate-home-inspection `tools/exp/exp.py` (coordinator up to ~2 GPU h, Kyle above) and a SPARC Live log;
+`tools/gate2/wait_for_gpu.sh` refuses a GPU experiment without both. Independent verification for T4 and up and for
+anything that feeds a report. The residual gate below stays and maps into Stage 6.
+
+FloodSim's `STATUS.md` has one section per flood type (river, street ponding, tidal, storm surge, compound, sea-level
+rise, core); each is owned by one thread and only that thread edits it. Use your type's EXP number block
+(`MODEL_SPECIFIC_RULES.md` section 1).
+
 ## Residual leads: the gate (Kyle, 10 Dec 2026)
 
 The standing rule for every SPARC engine is `gridzip-lab/physics/RESIDUAL-GATE.md`. For this repo it means:
