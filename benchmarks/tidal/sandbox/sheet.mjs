@@ -88,7 +88,7 @@ export function run({ c, ccls }, { dx, tide, t0, t1, sensors, startLevel, report
 }
 
 function lakeAtRest(box, dx) { // constant level, everything that can be wet is wet: nothing should move
-  const { c } = box, N = c.nx * c.ny, z = Float32Array.from(c.z), lvl = Math.min(...Array.from(z).filter((v, k) => c.mask[k])) + 0.3;
+  const { c } = box, N = c.nx * c.ny, z = Float32Array.from(c.z), lvl = Array.from(z).reduce((m, v, k) => c.mask[k] && v < m ? v : m, Infinity) + 0.3; // no spread: 100k+ cells overflow the stack
   const s = new CPUSolver({ nx: c.nx, ny: c.ny, dx: dx * c.F, z, mask: c.mask, manning: Float32Array.from(c.manning), hdry: 1e-5, hfront: 1e-3 });
   s.setDepth((x, y, zz) => Math.max(0, lvl - zz)); const NX = c.nx + 2 * GH;
   const ws0 = []; for (let k = 0; k < N; k++) ws0.push(s.h[(Math.floor(k / c.nx) + GH) * NX + k % c.nx + GH] + z[k]);

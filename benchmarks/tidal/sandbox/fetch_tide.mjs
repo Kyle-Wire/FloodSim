@@ -1,5 +1,7 @@
 // Fetch an observed gauge level series for sheet.mjs: USGS instantaneous values (default 01311850 Jamaica Bay at Inwood,
 // parameter 62620 estuary elevation, ft NAVD88) -> [[isoUTC, metres NAVD88], ...]. Run where USGS is reachable (THE-COW).
+// NOTE 11 Dec 2026: waterservices.usgs.gov now redirects to a host that times out from THE-COW; EXP-300 took the same
+// series from api.waterdata.usgs.gov/ogcapi/v0 (collection "continuous"). Use that route if this one fails.
 //   node benchmarks/tidal/sandbox/fetch_tide.mjs 2026-04-18T22:00Z 2026-04-19T05:00Z out.json [site] [param]
 import { writeFileSync } from 'node:fs';
 const [from, to, out, site = '01311850', param = '62620'] = process.argv.slice(2);
