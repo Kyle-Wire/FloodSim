@@ -41,7 +41,12 @@ function network(z, kind) { // kind: 'offsite' (S2) or 'canal' (S3)
   nodes.push(out);
   const pipes = [];
   for (let m = INLETS.length - 1; m >= 1; m--) pipes.push({ name: 'C' + m, from: m, to: m - 1, L: INLETS[m] - INLETS[m - 1], D: 0.45, inOffset: 0, outOffset: 0 });
-  pipes.push({ name: 'C0', from: 0, to: nodes.length - 1, L: INLETS[0] - out.p[0], D: 0.6, inOffset: 0, outOffset: 0 });
+  const L0 = +(process.env.SHEET_C0L ?? (INLETS[0] - out.p[0])), stub = +(process.env.SHEET_STUB ?? 0); // EXP-2026-502 knobs
+  if (stub > 0) { // a short last pipe at the outfall: J0 -> JS (stub length from the outfall) -> O1
+    const js = node('JS', [Math.round(out.p[0] - 0.5 + stub), ROW], { invert: out.invert + 0.001, depth: z[k(Math.round(out.p[0] - 0.5 + stub), ROW)] - out.invert, outfall: false });
+    nodes.splice(nodes.length - 1, 0, js); const o = nodes.length - 1, s = nodes.length - 2;
+    pipes.push({ name: 'C0', from: 0, to: s, L: L0 - stub, D: 0.6, inOffset: 0, outOffset: 0 }, { name: 'CS', from: s, to: o, L: stub, D: 0.6, inOffset: 0, outOffset: 0 });
+  } else pipes.push({ name: 'C0', from: 0, to: nodes.length - 1, L: L0, D: 0.6, inOffset: 0, outOffset: 0 });
   return { nodes, pipes, inlets: INLETS.map((x, m) => ({ node: m, cell: k(x, ROW), grates: 1 })), opts: { ...DESIGN_DEFAULTS, capture: null } };
 }
 
@@ -62,6 +67,19 @@ export async function runSheet(id, n, { every = 60, log = () => {} } = {}) {
     cp = new Coupler(sim, net, swmm, S.z, { interval: 2, twoWay: true, returns, tailwater: 'stage', stageRamp: 0 });
     cp.stage = z0; hub = new LinkHub(sim, [cp], 2);
   }
+  // EXP-2026-501 diagnostic (SHEET_LEDGER=1): every exchange, SWMM's own stored volume (nodes + pipe cross-sections,
+  // full above the crown: slot storage not counted) against the integrated junction inflow and outfall pipe flow.
+  const ledger = !!(process.env.SHEET_LEDGER && cp), L = { rows: [], inV: 0, outV: 0, tPrev: 0 };
+  const segA = (y, D) => { if (y <= 0) return 0; if (y >= D) return Math.PI * D * D / 4; const r = D / 2, th = 2 * Math.acos((r - y) / r); return r * r * (th - Math.sin(th)) / 2; };
+  const ledgerStep = (stage) => {
+    const nN = swmm.count('NODE'), dt = sim.t - L.tPrev; L.tPrev = sim.t;
+    let nodeV = 0, lat = 0; for (let i = 0; i < nN; i++) { nodeV += swmm.node('VOLUME', i); lat += swmm.node('LATFLOW', i); }
+    let linkV = 0, maxHead = -Infinity; for (const q of net.pipes) { const li = swmm.index('LINK', q.name); linkV += segA(swmm.link('DEPTH', li), q.D) * q.L; }
+    for (let i = 0; i < nN; i++) maxHead = Math.max(maxHead, swmm.node('HEAD', i));
+    const q0 = swmm.link('FLOW', swmm.index('LINK', process.env.SHEET_STUB ? 'CS' : 'C0')), oi = swmm.index('NODE', 'O1'), qOut = Math.sign(q0) * Math.abs(swmm.node('INFLOW', oi)); // at the outfall itself (F30: INFLOW is unsigned there)
+    L.inV += lat * dt; L.outV += qOut * dt;
+    L.rows.push({ t: Math.round(sim.t), stage: +stage.toFixed(4), stored: +(nodeV + linkV).toFixed(3), nodeV: +nodeV.toFixed(3), linkV: +linkV.toFixed(3), inV: +L.inV.toFixed(3), outV: +L.outV.toFixed(3), miss: +(L.inV - L.outV - nodeV - linkV).toFixed(3), maxHead: +maxHead.toFixed(3) });
+  };
   const sens = Array.from({ length: NY - 2 }, (_, j) => k(SENSOR, j + 1));
   const level = (s, c) => (s.h[c] > 1e-3 ? S.z[c] + s.h[c] : null);
   let peak = { level: -Infinity, t: 0 }, firstWet = null, profileAtPeak = null, streetVmax = 0;
@@ -71,7 +89,7 @@ export async function runSheet(id, n, { every = 60, log = () => {} } = {}) {
       const tn = hub ? Math.min(T, hub.tNext) : T;
       await sim.advance(tn);
       const z = tide(sim.t); sim.setStage(z);
-      if (hub && sim.t >= hub.tNext - 1e-6) { cp.stage = z; await hub.exchange(); }
+      if (hub && sim.t >= hub.tNext - 1e-6) { cp.stage = z; await hub.exchange(); if (ledger) ledgerStep(z); }
     }
     const s = await sim.readState();
     let lv = -Infinity, wet = false; for (const c of sens) { const L = level(s, c); if (L != null) { wet = true; lv = Math.max(lv, L); } }
@@ -86,7 +104,7 @@ export async function runSheet(id, n, { every = 60, log = () => {} } = {}) {
   const s = await sim.readState();
   let cont = null; if (swmm) { const rpt = swmm.finish(); cont = SWMM.continuity(rpt); swmm.dispose?.(); }
   return { case: id, n, wallSeconds: (Date.now() - t0) / 1000, tidePeak: PEAK, sensorGround: S.z[sens[0]], peak, firstWet, highWater: TPEAK, streetVmax,
-    outVol: cp ? cp.outVol[net.nodes.length - 1] : 0, surfaceRel: s.mass.rel, swmm: cont, totals: cp ? { ...cp.totals } : null, profileAtPeak, series };
+    outVol: cp ? cp.outVol[net.nodes.length - 1] : 0, surfaceRel: s.mass.rel, swmm: cont, totals: cp ? { ...cp.totals } : null, profileAtPeak, series, ledger: ledger ? L.rows.filter((r, i) => i % 30 === 0) : undefined };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

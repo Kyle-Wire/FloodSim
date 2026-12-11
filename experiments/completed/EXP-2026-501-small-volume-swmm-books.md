@@ -24,3 +24,22 @@ Champion commit: main c605000   Candidate branch/commit: none (diagnosis); claud
 5. **Cost.** CPU only, 4 runs × ~7 min in the cloud. No GPU.
 
 ## Result (append only, never edit the lines above)
+**11 Dec 2026, commits 574d0c6 + ledger in sheet.mjs (SHEET_LEDGER=1), CPU.** Results `results/sheet-exp501-*.json`.
+
+| Variant | SWMM in / out / final stored, m³ | Book | Street level at HW | Reading |
+|---|---|---|---|---|
+| S3 (EXP-500) | 184 / 160 / 31 | −3.44 % | 1.400 | baseline: ≈7 m³ unbooked |
+| V2 hot start | identical to S3 | −3.44 % | 1.400 | inert here: start tide (−0.32 m) is at J0's invert, so `hotStage` fills nothing |
+| V3 tide starts below the outfall invert | 180 / 172 / 13 | −3.00 % | 1.400 | **B1 as written dropped**: no submerged start, same miss |
+| V4 no slot (EXTRAN) | 10,721 / 15 / 31, flooding 10,683 | −0.08 % | **1.441** | fails "must not change": without the slot the coupling loops (network floods the street 4 cm over the tide). B2 not testable this way |
+| V5 tide peak 1.0 m (no street exchange) | 32 / 8 / 31 | −19.9 % | dry | **B4 dropped**: same ≈7 m³ with no inlet exchange |
+
+Volume ledger (every 2 s: node + pipe cross-section volumes against integrated junction inflow and the outfall pipe's
+flow) shows when it goes missing: **while the stage at the outfall crosses the outfall pipe** (V5: 6.2 m³ in C0 at t = 2 s
+with no inflow; V3: 0 at t = 122 s, then 7.0 m³ stored against 1.5 m³ of measured backflow by t = 3,122 s as the tide
+passes −0.8 to −0.2 m). The miss (5.5 to 6.2 m³) is about **half the outfall pipe's full volume** (C0: 39.5 m × 0.6 m,
+11.2 m³). New lead **B5**: SWMM books the last conduit's volume from its two end depths, and the outfall end's depth is
+imposed by the stage, so the outfall half of that pipe fills by geometry with no flow booked. While pipes are full and
+pressurised the ledger's miss shrinks (slot storage is not in my ledger), then returns on the falling tide.
+Pass line: no listed cause met it; B5 named, untested. Next: EXP-2026-502 (scale with the outfall pipe's volume; a short
+stub conduit at the outfall).
