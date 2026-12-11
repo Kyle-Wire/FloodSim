@@ -233,3 +233,129 @@ over 6 in, wet/dry 11 of 12).
 - If TI is kept, the drain switch is retested on top of it (TSH4 = TI + shoreOutfalls with the A3.2 fixes, same 4
   runs, A3.1 rule against TI). If TI is not kept, no drain run: back to the CPU.
 - 1st St/104th St on 15 Nov implies street water at 1.72 m, above every gauge: scored as it is, flagged, not dropped.
+
+## Amendment A5 (11 Dec 2026, about 10:50Z, before any new run): TI result, the sensor read is replaced, one retest
+
+**TI result (results/20261211T1016Z-I.json, pathcheck/ticompare.json): NOT KEPT under A4.** 5 m read: wet median
+|miss| 5.87 to 6.26 in, wet/dry right 10 to 9 of 12 (A4 quoted TO as 11 of 12; the committed TO rows give 10; the
+verdict is the same). At the sensor point: 8.55 to 3.74 in, wet misses over 6 in 4 to 2. Russell St 1 wets on the
+1 Mar control (3.2 in). Beach 84 St is dry on both tides. That verdict stands and is not rescored.
+
+**Why the read changes (pathcheck/readcheck.json, CPU, DEV dates only; post hoc, said so).** The A2 read (deepest
+open cell within 5 m) was chosen after the first probe, when the model under-filled. The read check shows it adds
+water: the model surface is flat within 5 m, so "deepest cell" is just "lowest ground nearby", 0.07 to 0.42 m below
+the sensor's own ground. The sensor's ground can be trusted at 5 of 6 sensors (each sensor's flood-onset tide on the
+Inwood scale agrees with lidar at the point within 0.10 m; Davenport Ct 1 floods only 0.44 m above its ground, not
+explained). So the A2 read flattered the under-filled Battery runs and penalised a run with the right level.
+
+**Read from now on (fixed before any new score; applies to new tests only):** model water level = median water
+surface on open wet cells within 5 m of the sensor; depth = that level minus lidar ground at the sensor point, never
+below 0; wet = 2 in or more. B0 and B1 are read at the point. The A2 5 m read and the plain point read are still
+printed beside it, never used for a verdict. 1st St/104th St stays flagged, scored as it is.
+
+**Retest TI2 (one look).** TO against TI (`tideSite=01311850`) at hamilton and beach84 on DEV tides not yet used for
+any TI or drain score: 2024-08-19 and 2026-04-18. Existing TO runs for those box-dates are reused; missing ones are
+run. Up to 8 short runs. Sandbox `--check` first.
+- KEPT (Inwood becomes the edge level for the Jamaica Bay boxes) if, on the A5 read, the wet median |miss| falls at
+  least 1 in against TO AND wet/dry right does not fall by more than one reading.
+- If fewer than 4 wet scored readings come out of the two tides, add 2026-09-24 before reading any score.
+- If kept: TSH4 = TI + shoreOutfalls (A3.2 fixes) on the four A4 runs, A3.1 rule against TI, A5 read. If not kept:
+  back to the CPU; no further tide-gauge runs.
+- Still owed before any TEST look: beat the better B1 on the A5 read.
+
+### A5.1 (11 Dec 2026, about 11:00Z, before any TI2 run): dates changed, nothing else
+
+Only tide gauges and rain were read to decide this, no sensor depths. 2024-08-19 is dropped (4.6 to 5.6 mm of rain
+in the hour before high water; the scorer refuses replays over 2.5 mm). The 2026-09-24 fallback is dropped (the
+replay window's highest level is a rising tide running into the held-out 26 Sep). TI2 is now TO against TI at
+hamilton and beach84 on two tides, 8 runs:
+- 19 Apr 2026, about 02:00 UTC (replay date 2026-04-18; Battery 1.323 m, Inwood 1.542 m). 102nd St was removed on
+  3 Apr 2026, so up to 5 readings.
+- 14 Nov 2024, about 11:20 UTC (replay date 2024-11-13 so the window does not pick the 15th again; Battery 1.390 m,
+  Inwood 1.530 m). Same DEV episode and sensors as 15 Nov, the tide that shaped the A5 read: not independent of it,
+  said now.
+Verdict: the A5 rule on the pooled readings, AND the April tide alone must not get worse (its wet median |miss| on
+the A5 read must not rise against TO). Each tide is also shown on its own. If fewer than 4 wet scored readings in
+the pool, add the 16 Nov 2024 tide (replay date 2024-11-17) before reading any score.
+
+### A5.2 (11 Dec 2026, about 11:50Z; after TI2 run 1 of 8 started, before any score or sensor depth was read): the rain screen counts the tide window only
+
+Found while run 1 was going: the app starts a dated replay at the wettest hour of its 3-day window, so the April
+runs carry 3.56 mm (Hamilton) and 2.54 mm (Beach 84) of rain that fell about 31 hours before high water, and the
+scorer's 2.5 mm screen (written for the whole replay) would refuse all four. Rule change, made after launch and said
+so: the screen counts rain from 12 h before to 6 h after high water (the window the dry-day rule was meant for).
+April counts 0 mm there; 19 Aug 2024 (rain 1.5 to 2 h before high water) is still refused. The rain is the same in
+the TO and TI runs and is real weather the sensors also saw. Guard: for each scored sensor the scorer also prints
+the model depth 6 h before high water; a reading with 0.5 in or more there is flagged as possibly rain water and
+shown, not dropped. Nothing else in A5 and A5.1 changes. Run-time note: these replays cover 38 to 41 h, about 45 min
+(Hamilton) and 30 min (Beach 84) a run.
+
+## Amendment A6 (11 Dec 2026, about 16:00Z): TI2 stopped, inputs checked, what is built next
+
+**TI2 was stopped at 1 of 8 runs** (Kyle, 14:18Z: stop, fix the inputs, then try again). No score was read. Run 1 and
+the 8 built projects are kept on THE-COW. A5, A5.1 and A5.2 stay as written for a later restart.
+
+**Inputs check (pathcheck/inputs.json, FINDINGS.md; CPU, DEV sensors only, nothing fitted to a score):**
+- Gauge: one datum offset per gauge is NOT supported (held-back Inwood sensors: 1.5 in before, 5.7 in after). No
+  offset is applied. Inwood stays the candidate edge level for Jamaica Bay.
+- Ground: NYC 2017 topobathy lidar reads 0.6 to 3.4 in above the model's USGS 3DEP ground on the streets of all 7
+  boxes; 14 of 30 sensors differ by more than 2 in. At the four open Hamilton streets the map onset misses by 2.2 in
+  with model ground and 0.9 in with city ground (picked after seeing it: a lead).
+- Path: 6 of 13 sensors flood 8 to 25 in before any land path opens in either survey (Beach 84 St x2, Beach 59th,
+  35th, 38th, Church Rd). Five flood within -1 to +5 in of street level: water arriving through storm drains.
+- Outside review (stage ghost left stale when the tide drops below the bed): not real beyond a 1 cm film on edge
+  cells above low tide (sandbox `risefall.mjs`).
+
+**Built next, each behind an off switch (off = identical), sandbox before any GPU run:**
+1. **Drain path with the city's own outfalls.** `shoreOutfalls` now also takes mapped (utility) outfalls (street
+   ponding thread, sandbox M0 to M2, on main). CPU first: at beach84, edgemere and arverne, list the mapped outfalls
+   on tidal water, the pipe path from each drain-flooded sensor to one, and the grate/rim level against the observed
+   onset. Forecast written before any run: with Inwood on the edges and the drain path on, the drain-flooded sensors
+   wet within 6 in of observed at 4 of 5 Rockaway sensors; without the drain path they stay dry.
+2. **Ground source.** A box-level option to take ground from a second open lidar survey where one exists. Not built
+   until the cheap test passes: map-onset miss at ALL open-path DEV sensors (not the four picked ones), model ground
+   against city ground, on sensors split in half by seed 31; keep the idea only if the held-back half improves by
+   1 in. Otherwise ground stays as it is and its 2 to 3 in spread is carried as the stated uncertainty.
+3. **Retest (replaces TI2).** One look, A5 read, rain screen as A5.2: variants TO, TI, TI+drain path at beach84 and
+   one of edgemere/arverne (whichever has more drain-flooded DEV sensors) plus hamilton TI as the open-path control,
+   on 19 Apr 2026 and 14 Nov 2024. KEPT rule for TI+drain path against TI: wet median |miss| falls at least 1 in,
+   wet/dry right does not fall by more than one, SWMM continuity within 1 %, no node over its rim in the first
+   15 min. Also printed: water level against time at each sensor (onset time and lag after high water), and a GPU
+   run of the `risefall` case against the CPU answer.
+
+### A6.1 (11 Dec 2026, about 16:45Z, before any run): the retest is cut to a 5-run probe on one tide
+
+CPU results first (pathcheck/drainpath.json, FINDINGS.md): with the app's estimated (synthetic) drains and
+`shoreOutfalls`, the drain path opens within 6 in of the observed onset tide at 4 of 5 Rockaway drain-flooded
+sensors (Beach 84 St x2, Beach 35th, Beach 38th; Beach 59th's path ends at a gated off-site outlet and stays shut).
+Church Rd is the warning: its modelled drain opens 19 in too low. The held-back ground test fails its rule (2.2 in
+with either ground, gain 0.1 in against 1 in; 7 sensors): ground stays as it is, and no ground switch is built.
+Sandbox on 5c8d835: run.mjs (M0 to M2 included) and surge.mjs pass. The city's mapped outfalls stay OFF (licence
+not stated on the record; only 2 of 23 usable by the builder): estimated drains only.
+
+**Probe TD (5 runs, one tide: 19 Apr 2026, replay date 2026-04-18; A5 read; rain screen A5.2):**
+- beach84: TI, TID. edgemere: TI, TID. hamilton: TI (its TO exists: TI2 run 1).
+  TI = `tideSite=01311850`. TID = TI + `shoreOutfalls=true` (estimated drains, hot start, tide gate).
+- Check before comparing any pair: both runs peak on the same tide (the window follows the gauge's highest point).
+- Forecast, written now: TID wets Beach 84 St, Beach 84 St (2) and Beach 35th within 6 in of observed and Beach 38th
+  within 4 in (its ceiling is about 5 in); under TI all four stay dry. Hamilton TI beats Hamilton TO by 1 in or more
+  on the wet median.
+- TID KEPT against TI if, pooled over the beach84 and edgemere readings: wet median |miss| falls at least 1 in,
+  wet/dry right does not fall by more than one reading (a street that stayed dry in life must stay dry), SWMM
+  continuity within 1 %, no node over its rim in the first 15 min.
+- Hamilton TO vs TI on this tide is shown beside it, not part of the TID verdict; it is the first clean (unused
+  tide, fixed read) look at the bay gauge. The 14 Nov 2024 tide is held back for a second look only if this one
+  gives a signal. Also printed: level against time at each sensor (onset time, lag after high water).
+
+## Amendment A6.2 (11 Dec 2026, 20:25Z; written before any TD run has started, no TD score read)
+
+From the compound thread's 29 Sep 2023 runs (FloodSim PR 64; a different storm, their data, not read by us):
+
+- 1st St/104th St sits in a closed hollow that spills at 1.41 m, has no inlet and filled with rain on that storm.
+  It has been flagged here since 10 Dec (it implies 1.72 m water, above every gauge). In TD the Hamilton numbers
+  are printed twice: all sensors (the verdict, as written in A6.1) and without 1st St/104th St (shown beside it).
+- Russell St 2's mapped point looks about 15 m off. It is not in our Hamilton scoring set; it stays out.
+- 102nd St: no sill on its land route, but the last 130 m is a 2-10 cm sheet that had not arrived when the tide
+  turned. For 102nd St the level-against-time print (A6.1) is read for this: does the model's water arrive later
+  than the sensor's onset? No change to the verdict rule.
+- calibration.csv reads the 2 m cell. The A5 read (score.py) already uses the lidar ground at the point; no change.

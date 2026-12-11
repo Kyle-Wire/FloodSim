@@ -992,7 +992,7 @@ function stormLabel0(st) {
   if (!st) return 'none';
   if (st.pattern === 'constant') return `custom constant ${st.peakIntensity} mm/hr for ${fmtDur(st.durationMin)} (${st.total.toFixed(0)} mm)`;
   if (st.pattern === 'historic') return `historic: ${st.name}, ${st.total.toFixed(0)} mm over ${fmtDur(st.durationMin)} from ${new Date(st.t0).toISOString().slice(0, 16).replace('T', ' ')} UTC (${st.source}${st.radar ? '; the radar pattern varies the rain cell by cell, total is the area mean' : ''})` +
-    (st.wl ? `; water level from NOAA CO-OPS ${st.wl.station} (${st.wl.name}), peak ${Math.max(...st.wl.v).toFixed(2)} m ${st.wl.datum} on ${run?.stageCells ?? 0} open-water edge cells` : '');
+    (st.wl ? `; water level from ${/^USGS/.test(st.wl.station) ? st.wl.station : `NOAA CO-OPS ${st.wl.station} (${st.wl.name})`}, peak ${Math.max(...st.wl.v).toFixed(2)} m ${st.wl.datum} on ${run?.stageCells ?? 0} open-water edge cells` : '');
   if (st.pattern === 'record') return `site-record ${st.ari}-yr 24 h: ${st.total.toFixed(0)} mm from a GEV fitted to ${st.gev.years} annual maxima (${hist.recordSource}), shaped like the largest recorded storm with an hourly record (${hist.patternFrom})` +
     `${st.factor !== 1 ? `, +${Math.round((st.factor - 1) * 100)}% uplift` : ''}<span class="pill warn">no Atlas 14</span>`;
   const p = model.atlas14, est = st.which === 'median' ? '' : `, ${st.which} 90% bound`;
