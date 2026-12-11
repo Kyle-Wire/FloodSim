@@ -78,3 +78,23 @@ K12's answer was committed before it ran (CASES.md). First run, no ramp: FAIL un
 K1 and K7's earlier pipe-book fails were the start-up shock (K1 now passes; K7 is gated, so it keeps its 1.17 %).
 Gated cases K4, K5, K7, K9 under 'local' were rerun after the gated rule; the other runs just before it, where the rule
 changes nothing. The keep rule (every case passes under 'local') is still NOT met: `localTail` stays a candidate.
+
+## 11 Dec 2026, third run (diagnostic): hot start and the shut-gate rule (results/2026-12-11T02-20-00Z-hot-hold.json)
+
+The tidal thread fixed two pipe faults on its own sandbox (branch fu9288, 9d3e31a): pipes behind an open tidal outfall
+start full (`toINP` option `hotStage`), and a tide-gated outlet is given the tide only while the node above it holds
+water (SWMM books a stage held above a shut gate as stored water). Question written before the run: under 'local', does
+a hot start do the ramp's job, and does the shut-gate rule on every gated outfall (new Coupler option `gateHold`, off
+by default) clear K7's pipe books? Both switched on with `COMPOUND_HOT=1 COMPOUND_GATEHOLD=1`, ramp off.
+
+| setting ('local') | cases passing | failing |
+|---|---|---|
+| ramp 900 s (kept, A3) | 10 of 12 | K7 SWMM continuity −1.172 %; K8 sill reference |
+| hot start + gateHold, no ramp | 9 of 12 | K7 −1.157 %; K8; K12 manhole head 1.554 m at 4,936 s (limit 1.550) |
+
+- **Hot start: no gain here.** The start-up surge is gone (no early peak), but a slow swing later in the run tops the
+  line by 4 mm. The ramp stays the setting with `localTail`. With `shoreOutfalls` on, the app follows the tidal thread
+  (hot start, no ramp); expect the same few-millimetre swing there.
+- **Shut-gate rule: not K7's fault.** K7's manhole holds rain water behind the gate, so the rule never applies, and the
+  books move by 0.015 points. K7's −1.2 % is still unexplained. `gateHold` stays off and unused by the app.
+- Normal setting rechecked after the merge (K5, K7, K12 under 'local'): unchanged. `npm test`: all 60 suites pass.

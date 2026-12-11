@@ -96,6 +96,110 @@ What the fixes did: every off-site outlet is gated and reaches the tide (19 of 1
 return to dry ground. Beach 84 St still has no outfall at its end: the nearest, O49X, is 160 m from the sensor, and J91
 reaches it through six pipes (the outlet pipe included). Backflow at Beach 84 is 1,302 m3, the same as the first TSH shape; 814 m3 of it is at J91.
 
-Not explained yet: the balance error and the overshoot. Both boxes have the error with few non-converging steps (0.08 % and
-0.01 %), and Hamilton's overshoots peak at 786 to 900 s, at the end of the 900 s stage ramp. Sandbox T3 checks both on a
-small dead-end network and passes, so it does not reproduce what these networks do.
+### The two faults, from the saved files (`sh3faults.py`, `sh3faults.json`)
+
+**Balance error: phantom storage in the gated outlet pipes.** A shut outlet holds the tide stage at its end, and SWMM books
+the pipe as partly full (length x mean end area) though no water entered. Estimate with a dry upstream end, at the end of the run:
+
+| run | gap m3 | all gated outlets | only outlets whose upstream node was never wet |
+|---|---|---|---|
+| Hamilton 15 Nov | -543 | 591 | 414, 14 of 19 |
+| Hamilton 1 Mar | -497 | 533 | 374, 15 of 19 |
+| Beach 84 15 Nov | -223 | 222 | 222, 12 of 12 |
+| Beach 84 1 Mar | -218 | 216 | 216, 12 of 12 |
+
+At Beach 84 no gated outlet's upstream node was ever wet, so that water is not real and it accounts for the whole gap. At
+Hamilton some upstream nodes took water; final node heads are not saved, so the share there is bounded by the last two columns.
+
+**Early over-rim nodes: an overshoot, not the previous high tide.** On 15 Nov the tide is 1.15 to 1.18 m in the first 15 min
+and all 12 rims are above it (1.24 to 1.71 m). The 12 heads stand 0.37 to 0.96 m over the tide of the moment; on 1 Mar the 10
+nodes stand 0.60 to 1.21 m over a 0.75 m tide. SWMM's own node table gives the same times (13 to 14 min). Only each node's max
+is saved, so heads at 30 and 60 min are not known. The network starts empty and fills under the 900 s stage ramp; that is
+the likely cause, not shown yet.
+
+### Why Beach 84 St stays shallow (`shoredist.mjs`, `shoredist.json`)
+
+CPU only: the network is rebuilt from the saved layers and cached OSM and Atlas 14, no solver. At 30 m it matches the SH3
+runs' networks exactly in name, place and invert (127 of 127 nodes at Beach 84, 238 of 238 at Hamilton).
+
+**J91 gets no outfall because the water mask is 42 m away and `shoreDist` is 30 m.** No mask cell lies within 30 m of it, and
+no building is involved. Ground below 0 m starts 28 m away; the mask starts later. The line to the water crosses a 1.86 m
+crest 11 m out. J87 is 58 m from the mask (59 m to mask below 0 m, crest 2.22 m).
+
+| shoreDist, m | Beach 84 shore outfalls | return ground over 0 m | J91 own outfall (pipe) | J87 own | Hamilton shore outfalls | return ground over 0 m |
+|---|---|---|---|---|---|---|
+| 30 | 5 | 2 | no | no | 4 | 0 |
+| 45 | 8 | 2 | yes (43 m) | no | 15 | 3 |
+| 60 | 10 | 1 | yes (43 m) | yes (59 m) | 20 | 1 |
+| 90 | 20 | 1 | yes (43 m) | yes (87 m) | 28 | 4 |
+| 120 | 26 | 1 | yes (43 m) | yes (87 m) | 34 | 6 |
+
+At Hamilton no setting puts a shore outfall within 100 m of Davenport Ct 1 (nearest 179 m) or 1st St/104th St (397 m).
+
+**The grate limits the inflow at J91 more than the pipes.** J91 is the only inlet in the pocket, with one grate; its path is
+6 pipes, 409 m, 0.9 m or wider. With both losses going with flow squared, the grate takes 82 % of the head, the pipes 18 %.
+The pipe head at J91 reaches 1.444 m against a 1.463 m tide. No grate rate over time is saved: the orifice law gives
+0.19 m3/s at the model's peak street level and 0.26 m3/s onto a dry street. Pocket: 829 m3 at the model's peak (4,143 m2; 814 m3
+came up J91), 1,497 m3 at the tide, 2,085 m3 at the observed depth (5,579 m2).
+
+Hand fill of the pocket by the orifice law (no outflow, so on the high side; the run itself gave 11.8 in at the sensor):
+
+| grates at J91 | run's path, in at sensor | direct 45 m outlet, in |
+|---|---|---|
+| 1 | 14.1 | 14.5 |
+| 2 | 16.0 | 16.7 |
+| 4 | 16.6 | 17.2 |
+
+**With the Battery tide, no drain change can reach the observed depth** (with the bay level it can: see the next section). Observed 21.65 in is a level of 1.573 m, 0.11 m over the Battery peak used as
+the tide; on 1 Mar it is 1.172 m, 0.06 m over a 1.112 m peak that is also below J91's 1.21 m rim. So the most drains can give is
+17.3 in on 15 Nov, and nothing on 1 Mar. All 7 wet B1 point misses are low, which fits local water higher than at the
+Battery; sensor ground height (lidar) could also be part of it. Not settled here.
+
+At Hamilton the nearest inlets of 102nd St, 161st Ave, 1st St and Russell St drain to gated off-site outlets, so no tide can
+come up their own path. Only the two Davenport Ct sensors' inlet (144 m away) drains to a shore outfall.
+
+### The tide input: Jamaica Bay stands higher than the Battery (`baygauge.py`, `baygauge.json`)
+
+DEV dates only; no sensor reading beyond those already scored; nothing from 26 Sep 2026 on was fetched. NOAA levels are
+6-min NAVD88. The USGS gauges are 6-min, parameter 62620 (estuary elevation over NAVD88, ft): 01311850 Inwood, 01311875
+Rockaway Inlet, 01311145 Atlantic Beach, 01311143 Hog Island Channel (the last two are outside Jamaica Bay). No other
+active USGS tidal gauge with this parameter turned up in the search box (-74.05 to -73.60, 40.50 to 40.75).
+
+Peak, m NAVD88, with (difference from the Battery, m; lag, min):
+
+| DEV date (peak UTC at the Battery) | Battery | Sandy Hook | Inwood | Rockaway Inlet | Atlantic Beach |
+|---|---|---|---|---|---|
+| 15 Nov 2024 (12:36) | 1.463 | 1.485 (+0.02, -30) | 1.561 (+0.10, -24) | 1.585 (+0.12, -30) | 1.359 (-0.10, -36) |
+| 1 Mar 2025 (14:06) | 1.112 | 1.162 (+0.05, -36) | 1.292 (+0.18, -18) | 1.262 (+0.15, -30) | 1.018 (-0.09, -18) |
+| 19 Aug 2024 (20 Aug 00:54) | 1.280 | 1.375 (+0.10, -42) | 1.487 (+0.21, -24) | 1.457 (+0.18, -18) | 1.204 (-0.08, -18) |
+| 18 Apr 2026 (19 Apr 02:06) | 1.323 | 1.420 (+0.10, -30) | 1.542 (+0.22, -12) | 1.509 (+0.19, -42) | 1.237 (-0.09, -42) |
+| 24 Sep 2026 (25 Sep 12:06) | 1.166 | 1.270 (+0.10, -12) | 1.274 (+0.11, -18) | 1.317 (+0.15, -24) | 1.146 (-0.02, -24) |
+
+**The offset is steady.** Over the 30 days around each date (the 30 days before, for Sep 2026) the daily higher high water
+is above the Battery by 0.12 to 0.17 m at Inwood (daily sd 0.05 to 0.07) and 0.12 to 0.16 m at Rockaway Inlet (sd 0.02 to
+0.04). So it is the bay, not one day's wind, though single days run from +0.01 to +0.31 m at Inwood.
+
+**B1 with the nearest bay gauge (Inwood for both boxes, fixed before scoring) is not better overall.** City Island keeps its own
+gauge.
+
+| set, read | gauge | wet median miss, in | wet misses over 6 in | bias, in | wet/dry right |
+|---|---|---|---|---|---|
+| 13 probe, point | as run / Inwood | 2.34 / 2.17 | 1 / 1 | -1.46 / +1.76 | 12 / 11 |
+| 13 probe, 5 m | as run / Inwood | 2.74 / 6.82 | 1 / 5 | +2.52 / +7.38 | 11 / 8 |
+| 12 TSH3, point | Battery / Inwood | 2.37 / 2.80 | 1 / 1 | -1.53 / +1.96 | 11 / 10 |
+| 12 TSH3, 5 m | Battery / Inwood | 2.44 / 7.36 | 1 / 5 | +2.48 / +7.74 | 10 / 7 |
+
+On 15 Nov five of the six observed water levels (sensor ground + reading) are 1.465 to 1.573 m, between the Battery (1.463)
+and Inwood (1.561) or within 0.02 m of them; 1st St/104th St is 1.724 m, over every gauge, so its ground height or reading
+is suspect. On 1 Mar the bay level floods three Hamilton sensors in B1 that read dry. B1 lets water go anywhere below the
+level at once, so a true, higher tide makes it overshoot; the Battery's low tide was hiding part of that. The tide should
+be chosen on the gauges, not on B1's score.
+
+**Beach 84 St ceiling with the bay level** (this replaces "no drain change can reach the observed depth" above, which holds only
+for the Battery): 15 Nov 21.2 in (Battery 17.3, observed 21.65); 1 Mar 10.6 in (Battery 3.5, observed 5.87). On 1 Mar Inwood
+is 0.08 m over J91's 1.21 m rim for 1.5 h; the Battery never reaches it.
+
+**App.** `nearestTideGauge` (src/history.js) takes the nearest CO-OPS station within 60 km; `histLoad` (app/map.js) puts its
+`fetchWaterLevel` series on the edges. A USGS gauge needs a saved project input with the site number and a branch there that
+calls the existing `levelGauge` + `levelSeries` (src/waterlevels.js, already reads 62620 in NAVD88) and returns { t, v, name,
+station, datum }; compound design tides and the nowcast would stay on CO-OPS. Not built.

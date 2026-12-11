@@ -197,3 +197,14 @@ day and the first real compound residuals.
   and T, with wet/dry no worse. Read at the point and within 5 m (the tidal thread's A2 read rule); the point read
   decides.
 - Reading: the highest FloodNet peak among floods starting on the local date; 0 for an installed sensor with none.
+
+## Amendment A6 (11 Dec 2026, before the probe ran): river inflow check, and a disclosure
+
+- **No river in the probe boxes.** The surge thread found that the app adds a design-flood river inflow on its own where
+  a mapped stream enters a box (the Saugatuck got a 10-year flood in a storm with 7 mm of rain). Every probe run is now
+  also checked with `verify.mjs --want noRiver` when it is scored (the summary records `inflow`); a run with a river
+  entry is reported and not scored as a compound baseline.
+- **Disclosure (surge thread, 11 Dec 01:48Z).** Two of its test calls to the USGS high-water-mark service ignored the
+  storm filter and returned the whole table (39,811 rows) into a script's memory on THE-COW, including Florence,
+  Matthew, Irma, Harvey and Ian. Only the row count and field names were printed; no elevation was printed, saved or
+  read. This thread treats the five storms as still unread: roles unchanged.

@@ -56,7 +56,7 @@ import { markBands, mapBands } from '../src/uncertainty.js';
 import { gaugeScore, hydrographScore, matchEvent } from '../src/validate.js';
 import { findGauges, gaugeFlows, annualPeaks, lp3, designHydrograph, recordedHydrograph, riverEntries, entryCells, entryEdge, InflowLinks, CFS, basinAreaKm2, areaRatioScale } from '../src/inflow.js';
 import { STANDARDS, HazardTracker, WET, VCUT } from '../src/hazard.js';
-import { findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, steadyGaugeCells, sectionGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, levelGauge } from '../src/waterlevels.js';
+import { siteWaterLevel, findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, steadyGaugeCells, sectionGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, levelGauge } from '../src/waterlevels.js';
 import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection, edgeBC, MAP_SIDE } from '../src/outlet.js';
 import * as FEMA from '../src/fema.js';
 import * as WIN from '../src/window.js';
@@ -1091,9 +1091,11 @@ $('histLoad').onclick = async () => {
     if (!st) st = { blockMin: 60, depth: [0], intensity: [0], total: 0, peakIntensity: 0, durationMin: 60, pattern: 'historic', name: e.name, source: series.source, t0: Date.parse(e.peakDate + 'T00:00Z') };
     // histDry (benchmarks/compound, variant T): the event's water level with its rain switched off, to see the tide alone on a rain day
     if ($('histDry')?.checked) st = { ...st, depth: st.depth.map(() => 0), intensity: st.intensity.map(() => 0), total: 0, peakIntensity: 0, name: `${st.name ?? 'Storm'} (rain off)` };
-    if ($('tCoast').checked && hist.gauge) {
-      const wl = await H.fetchWaterLevel(hist.gauge.id, Date.parse(d0 + 'T00:00Z'), Date.parse(d1 + 'T23:59Z'), fetcher);
-      wl.name = hist.gauge.name;
+    const tideSite = ($('tideSite')?.value ?? '').trim(); // a USGS tidal gauge named for this water body, instead of the nearest NOAA station
+    if ($('tCoast').checked && (hist.gauge || tideSite)) {
+      const wl = tideSite ? await siteWaterLevel(tideSite, Date.parse(d0 + 'T00:00Z'), Date.parse(d1 + 'T23:59Z'), fetcher)
+        : await H.fetchWaterLevel(hist.gauge.id, Date.parse(d0 + 'T00:00Z'), Date.parse(d1 + 'T23:59Z'), fetcher);
+      wl.name = tideSite ? `USGS ${tideSite}` : hist.gauge.name;
       st = padForSurge(st, wl); st.wl = wl;
     }
     st.rp = stormRP(st);
@@ -2023,9 +2025,9 @@ function ensureSolver() {
     if (run.cso) csoBeforeRun(run);
     const routing = swmmRouting();
     if (run.twoWay && routing.surcharge === 'EXTRAN') { routing.surcharge = 'SLOT'; log('EXTRAN cannot be used with two-way exchange (manhole heads swing by metres): this run uses SLOT', 'warn'); }
-    run.inp = toINP(run.net, model.fine, { durationS: Math.ceil(tStop() / 60) * 60 + 3600, title: 'FloodSim synthetic network (data tier 2)', pressurise: run.twoWay, routing });
+    run.inp = toINP(run.net, model.fine, { durationS: Math.ceil(tStop() / 60) * 60 + 3600, title: 'FloodSim synthetic network (data tier 2)', pressurise: run.twoWay, routing, hotStage: $('shoreOutfalls')?.checked ? stageAt(run.storm, 0) : null }); // shore outfalls: pipes start at the starting tide (tidal sandbox S2)
     run.swmm.open(run.inp);
-    run.coupler = new Coupler(run.solver, run.net, run.swmm, c.z, { interval: 2, roofArea: run.roofStages ? run.roofStages[0].roofArea ?? run.roof?.roofArea : run.roofEarly?.roofArea ?? run.roof?.roofArea, twoWay: run.twoWay, returns: run.netReturns, nodeArea: routing.minSurfArea, tailwater: run.localTail ? 'local' : 'stage', stageRamp: run.localTail || $('shoreOutfalls')?.checked ? 900 : 0 }); // ramp: benchmarks/compound K12
+    run.coupler = new Coupler(run.solver, run.net, run.swmm, c.z, { interval: 2, roofArea: run.roofStages ? run.roofStages[0].roofArea ?? run.roof?.roofArea : run.roofEarly?.roofArea ?? run.roof?.roofArea, twoWay: run.twoWay, returns: run.netReturns, nodeArea: routing.minSurfArea, tailwater: run.localTail ? 'local' : 'stage', stageRamp: run.localTail && !$('shoreOutfalls')?.checked ? 900 : 0 }); // ramp: benchmarks/compound K12; with shore outfalls the pipes start full (hotStage) and a ramp only moved the surge to its end
     if (run.localTail) log(`Outfalls feel local water: ${run.netReturns?.length ?? 0} outfall cell${run.netReturns?.length === 1 ? '' : 's'} inside the area set their pipes' tailwater and give up what runs back up them`, 'ok');
     $('netReadouts').hidden = false;
   }
@@ -3651,7 +3653,7 @@ async function rasFiles() {
     const { mask } = edgeEntries(c, entries, new Set()), cells = stageEdgeCells(c, F, mask, st) ?? [];
     cells.forEach(k => taken.add(k));
     RAS.edgeRuns(cells, c.nx, c.ny).forEach((r, i, all) => bcs.push({ name: `Tide ${st.wl.name ?? st.wl.station ?? ''}${all.length > 1 ? ' ' + (i + 1) : ''}`.trim(), kind: 'stage', line: lineXY(r),
-      series: sample(t => stageAt(st, t), 360), note: `observed water level${st.wl.station ? ` (NOAA CO-OPS ${st.wl.station})` : ''}, m NAVD88` }));
+      series: sample(t => stageAt(st, t), 360), note: `observed water level${st.wl.station ? ` (${/^USGS/.test(st.wl.station) ? '' : 'NOAA CO-OPS '}${st.wl.station})` : ''}, m NAVD88` }));
   } else if (run?.outlet) { // a river outlet: the run's edge level (the downstream gauge carried up the reach)
     const o = run.outlet; o.cells.forEach(k => taken.add(k));
     RAS.edgeRuns(o.cells, c.nx, c.ny).forEach((r, i, all) => bcs.push({ name: `Outlet ${o.g.site}${all.length > 1 ? ' ' + (i + 1) : ''}`, kind: 'stage', line: lineXY(r),

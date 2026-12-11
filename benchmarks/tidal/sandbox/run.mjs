@@ -60,8 +60,8 @@ async function runCase(id, log = () => {}) {
   sim.setDepth((x, y, zz) => (zz < 0 ? Math.max(0, tide0 - zz) : K.wet && zz < 0.99 ? K.wet : 0)); sim.setStage(tide0);
   let cp = null, hub = null, swmm = null;
   if (net) {
-    swmm = await loadSWMM(); swmm.open(toINP(net, g, { durationS: tEnd + 600, pressurise: true }));
-    cp = new Coupler(sim, net, swmm, S.z, { interval: 2, twoWay: true, returns, stageRamp: K.on ? 900 : 0 }); cp.stage = tide0;
+    swmm = await loadSWMM(); swmm.open(toINP(net, g, { durationS: tEnd + 600, pressurise: true, hotStage: K.on && !process.env.RAMP ? tide0 : null })); // RAMP=1: the run as it was before the hot start (empty pipes, 900 s ramp)
+    cp = new Coupler(sim, net, swmm, S.z, { interval: 2, twoWay: true, returns, stageRamp: K.on && process.env.RAMP ? 900 : 0 }); cp.stage = tide0;
     hub = new LinkHub(sim, [cp], 2);
   }
   let offIn = 0, offOut = 0; const offIdx = net ? net.nodes.map((n, i) => (n.offsite ? i : -1)).filter(i => i >= 0) : [], prev = new Map(offIdx.map(i => [i, 0]));
@@ -82,6 +82,7 @@ async function runCase(id, log = () => {}) {
   const cont = swmm ? SWMM.continuity(swmm.finish()) : null; swmm?.dispose?.();
   const tidal = net ? net.nodes.filter(n => n.outfall && n.toStream) : [];
   const cellZ = (n) => S.z[k(Math.floor(n.p[0]), Math.floor(n.p[1]))];
+  if (process.env.DBG && cp) console.log('nodes', net.nodes.map((n, i) => `${n.name}${n.tideGate ? 'g' : n.toStream ? 't' : ''} inv ${n.invert.toFixed(2)} H ${cp.state.head[i].toFixed(2)}`).join(' | '), '\npipes', net.pipes.map((q, j) => `${q.name} ${net.nodes[q.from].name}>${net.nodes[q.to].name} D ${q.D} L ${q.L.toFixed(0)} depth ${cp.state.depth[j].toFixed(2)} full ${(Math.PI * q.D * q.D / 4 * q.L).toFixed(1)}`).join(' | '));
   if (process.env.DBG && cp) console.log(JSON.stringify({ totals: cp.totals, out: net.nodes.map((n, i) => [n.name, n.outfallType ?? '', +cp.outVol[i].toFixed(1), +cp.state.head[i].toFixed(2)]), inl: cp.report?.().inlets?.map((q, m) => [net.nodes[net.inlets[m].node].name, +(q.vol ?? q.volume ?? 0).toFixed?.(1), q.backVol]) }));
   return { case: id, offsiteIn: offIn, offsiteOut: offOut, wallSeconds: (Date.now() - t0) / 1000, series, maxDepth, end: series.at(-1), earlyHead: Number.isFinite(early) ? early : null, earlyNode, swmm: cont, totals: cp ? { ...cp.totals } : null,
     network: net ? { nodes: net.nodes.length, pipes: net.pipes.length, inlets: net.inlets.length, tideOutfalls: tidal.map(n => ({ name: n.name, ground: cellZ(n) })), offsite: net.nodes.filter(n => n.offsite).length,
@@ -96,7 +97,7 @@ function score(r) {
     case 'T2':
       add('T2 bowl at the tide (1.46 ± 0.03 m) at 3 h', r.end.level != null && Math.abs(r.end.level - TIDE) <= 0.03, f(r.end.level), '1.460');
       add('T3 no start-up jolt (heads ≤ tide + 0.05 in the first 15 min)', r.earlyHead != null && r.earlyHead <= TIDE + 0.05, `${f(r.earlyHead)} at ${r.earlyNode}`, '≤ 1.510');
-      add('T3 SWMM continuity within 1 %', contPct <= 1, `${contPct.toFixed(2)} %`, '≤ 1 %');
+      add('T3 SWMM continuity within 1 %', Math.abs(r.swmm.errorPct) <= 1, `${r.swmm.errorPct} %`, '≤ 1 %');
       add('T6 one tide outfall, in the bay (ground < 0), street end keeps an inlet', r.network.tideOutfalls.length === 1 && r.network.tideOutfalls[0].ground < 0 && r.network.endInlet, JSON.stringify(r.network.tideOutfalls) + ` endInlet ${r.network.endInlet}`, 'ground < 0');
       break;
     case 'T4': add('T4 dry when the tide is below the street', r.maxDepth < 0.01, `${r.maxDepth.toFixed(4)} m`, '< 0.01'); break;
@@ -104,8 +105,10 @@ function score(r) {
     case 'D1': add('D1 (no rule) off-site outlets left free: level at 8 h', true, `${f(r.end.level)} vs tide 1.460; ${r.offsiteOut.toFixed(0)} m³ left through the off-site outlets`, 'reported'); break;
     case 'T7':
       add('T7 bowl at the tide with an edge outlet (1.46 ± 0.05 m) at 8 h', r.end.level != null && Math.abs(r.end.level - TIDE) <= 0.05, f(r.end.level), '1.460');
-      add('T7 nothing enters through the off-site outlet', r.offsiteIn <= 1e-3, `${r.offsiteIn.toFixed(3)} m³ in, ${r.offsiteOut.toFixed(1)} m³ out`, '0'); break;
-    case 'T8': add('T8 low tide: the bowl drains through the pipes (< 0.02 m at 3 h)', r.end.depth < 0.02, `${r.end.depth.toFixed(3)} m`, '< 0.02'); break;
+      add('T7 nothing enters through the off-site outlet', r.offsiteIn <= 1e-3, `${r.offsiteIn.toFixed(3)} m³ in, ${r.offsiteOut.toFixed(1)} m³ out`, '0');
+      add('T9 SWMM continuity within 1 % with gated outlets (T7 scene)', Math.abs(r.swmm.errorPct) <= 1, `${r.swmm.errorPct} %`, '≤ 1 %'); break;
+    case 'T8': add('T8 low tide: the bowl drains through the pipes (< 0.02 m at 3 h)', r.end.depth < 0.02, `${r.end.depth.toFixed(3)} m`, '< 0.02');
+      add('T9 SWMM continuity within 1 % with gated outlets (T8 scene; -7.06 % before the fix)', Math.abs(r.swmm.errorPct) <= 1, `${r.swmm.errorPct} % (in ${r.swmm.externalInflow} out ${r.swmm.externalOutflow} stored ${r.swmm.finalStored})`, '≤ 1 %'); break;
   }
   return rows;
 }

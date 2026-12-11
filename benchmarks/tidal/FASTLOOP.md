@@ -184,3 +184,52 @@ Rule (A3, restated for these 10 scored site-tides, 7 wet, 5 m reading): KEPT if 
 1 in against TO on the same readings OR the count of wet readings missed by more than 6 in falls by at least 2 with
 the median no worse; AND every sensor dry on 1 Mar 2025 stays dry; AND no node over its rim in the first 15 min; AND
 SWMM continuity within 1 %. It must still beat B1 before any TEST look.
+
+## Amendment A3.2 (10 Dec 2026, about 22:50Z; commit times are the record): TSH3 result, its two faults explained, and no rerun yet
+
+**TSH3 result (results/20261210T2210Z-SH3.json): NOT KEPT.** 12 scored site-tides, 7 wet. Wet median |miss| at 5 m
+5.87 to 5.87 in (point 8.55 to 5.87); wet misses over 6 in 3 to 2 (Davenport Ct 6.03 to 5.95, a threshold crossing);
+dry control 5 of 5 dry; 12 and 10 Hamilton nodes over their rims in the first 15 min; SWMM continuity -4.1 to -12.9 %.
+B1 2.44 in. Real changes: Beach 84 St 0 to 14.4 in (21.7 measured), 102nd St 4.8 to 13.6 in (9.2 measured); Hamilton
+off-site outflow 140,731 to 3,314 m3.
+
+**The two guard failures, both reproduced in the sandbox and fixed on the CPU (sandbox CASES.md, T9 and S cases):**
+- Continuity: not real water. SWMM books a stage held above a shut flap gate as water stored in the outlet pipe.
+  The estimate from pipe sizes matches the gap to within 2 m3 at Beach 84 (pathcheck/sh3faults.json). Fix: a
+  tide-gated outlet is given the tide only while its upstream node holds water. T8 -7.06 to +1.92 % (still over the
+  1 % line on an 83 m3 flow: logged as a fail of that check).
+- Start-up surge: real. Pipes start empty under a standing tide (1.15 m at the start of 15 Nov), fill in a rush and
+  overshoot at the far ends by 0.37 to 0.96 m. A 720 m dead-end chain on SWMM alone gives 0.385 m; the 900 s ramp
+  only moves it. Fix: `toINP` `hotStage` (open tidal networks start filled to the starting tide), no ramp: 0.042 m.
+
+**No GPU rerun on these fixes alone.** Neither fault touched the peak depths (the surge is over 11 h before the peak
+and the phantom water never leaves the pipe), so a TSH4 would score the same depths and fail the same depth rule.
+The depth problem is the thing to work on, on the CPU first: (1) Beach 84 St has no outfall at its end (J91 reaches
+O49X through six pipes, 160 m away; dry on 1 Mar); (2) Hamilton fills too slowly (Davenport Ct 13 of 19 in, 1st St
+6.6 of 12.9 in) while the bathtub is close: water does not arrive in the 1 to 2 h the tide stands above the street.
+Rule for the next real run (TSH4), unchanged from A3.1, with one clarification made before any run: SWMM
+continuity is also reported as m3 (in - out - flooding - change in stored), because a per cent of a near-zero
+throughflow is not a stable number; the 1 % line stays the rule.
+
+## Amendment A4 (10 Dec 2026, 23:15Z by the commit clock, before any run): the tide input, a local bay gauge (variant TI)
+
+CPU finding (pathcheck/baygauge.json, DEV dates only): every run so far put The Battery's level on the edges of the
+Jamaica Bay boxes. USGS gauges inside the bay (Inwood 01311850, Rockaway Inlet 01311875; water-surface elevation in
+NAVD88, 6 min) peak 0.10 to 0.22 m higher on all five DEV dates, and over 30 days the daily high stands 0.12 to
+0.17 m higher (sd about 0.05 m): steady, not one day's wind. With the Battery the most Beach 84 St can reach on
+15 Nov 2024 is 17.3 in (observed 21.7); with Inwood 21.2 in. On 1 Mar 2025 the Battery peak (1.112 m) is below the
+street drain's rim (1.21 m), Inwood (1.292 m) is above it.
+New input `tideSite` (a USGS site number; empty = the nearest NOAA station, identical to before; unit-tested in
+run-validate-tests). Gauge fixed before any score: Inwood 01311850 for hamilton and beach84 (nearest bay gauge to
+both). City Island keeps Kings Point.
+
+**TI** = base model, drains as in TO, `SET=tideSite=01311850`, the same 4 runs as TSH3 (hamilton, beach84 ×
+2024-11-15, 2025-03-01; 12 scored site-tides, 7 wet, 5 m read; TO on the same 12: wet median 5.87 in, 3 wet misses
+over 6 in, wet/dry 11 of 12).
+- KEPT (the bay gauge becomes the edge level for these boxes) if the wet median |miss| falls at least 1 in against TO
+  AND wet/dry right does not fall by more than one reading. Known risk, stated now: at the bay's level the bathtub
+  already wets three Hamilton sensors that stayed dry on 1 Mar; if the model does too, that counts against it here.
+- B1 is shown with both gauges. The model still has to beat the better B1 before any TEST look.
+- If TI is kept, the drain switch is retested on top of it (TSH4 = TI + shoreOutfalls with the A3.2 fixes, same 4
+  runs, A3.1 rule against TI). If TI is not kept, no drain run: back to the CPU.
+- 1st St/104th St on 15 Nov implies street water at 1.72 m, above every gauge: scored as it is, flagged, not dropped.

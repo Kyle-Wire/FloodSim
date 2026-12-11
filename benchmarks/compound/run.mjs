@@ -86,8 +86,9 @@ export async function runCase(id, tailwater, { every = 300, log = () => {} } = {
   const tide0 = K.tide ? K.tide(0) : null;
   sim.setDepth((x, y, z) => (tide0 != null && y < CH * DX ? Math.max(0, tide0 - z) : 0));
   if (tide0 != null) sim.setStage(tide0);
-  const swmm = await loadSWMM(); swmm.open(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: true }));
-  const cp = new Coupler(sim, net, swmm, S.z, { interval: 2, twoWay: true, returns, tailwater, stageRamp: process.env.COMPOUND_NORAMP ? 0 : tailwater === 'local' ? 900 : K.ramp ?? 0 }); // the app sets 900 s with localTail (A3)
+  const swmm = await loadSWMM(); const HOT = !!process.env.COMPOUND_HOT, HOLD = !!process.env.COMPOUND_GATEHOLD; // diagnostics (amendment A4): pipes start full at the starting tide; shut-gate stage rule on every gated outfall
+  swmm.open(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: true, hotStage: HOT ? tide0 : null }));
+  const cp = new Coupler(sim, net, swmm, S.z, { interval: 2, twoWay: true, returns, tailwater, stageRamp: process.env.COMPOUND_NORAMP || HOT ? 0 : tailwater === 'local' ? 900 : K.ramp ?? 0, gateHold: HOLD }); // the app sets 900 s with localTail (A3)
   if (tide0 != null) cp.stage = tide0;
   const members = [cp];
   let inflow = null;
