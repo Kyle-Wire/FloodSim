@@ -22,7 +22,7 @@ const newest = (p) => {
 };
 const rows = SITES.map(s => {
   const r = { id: s.id, state: s.state, bridge: s.bridge, A: s.error };
-  for (const v of ['G1', 'G12', 'G3', 'G32', 'G34', 'G13', 'G135', 'G13F', 'G36', 'main']) {
+  for (const v of ['G1', 'G12', 'G3', 'G32', 'G34', 'G13', 'G135', 'G13F', 'G36', 'G36M', 'main']) {
     const n = newest(`C2 ${s.id} ${v}`); if (!n) { r[v] = null; continue; }
     const e = siteError(n.sc); r[v] = e.scored ? rd(e.error) : null; r[v + 'why'] = e.scored ? null : e.why; r[v + 'run'] = n.run;
   }
@@ -35,7 +35,7 @@ const rule = (base, cand, set) => {
 };
 const co = rows.find(r => r.id === '09143000'), repro = co?.main == null ? 'not run' : Math.abs(co.main - co.A) <= 0.05 ? 'PASS' : 'FAIL: rerun main before any call';
 const out = { made: new Date().toISOString(), rule: 'FASTLOOP.md', sites: rows, repro: { A: co?.A, main: co?.main, verdict: repro },
-  G1: rule('A', 'G1', rows), G2: rule('G1', 'G12', rows.filter(r => r.bridge)), G3: rule('A', 'G3', rows), G32: rule('G3', 'G32', rows.filter(r => r.bridge)), G13: rule('G3', 'G13', rows.filter(r => r.G13 != null)), G135: rule('G3', 'G135', rows.filter(r => r.G135 != null)), G13F: rule('G3', 'G13F', rows.filter(r => r.G13F != null)), G36: rule('G3', 'G36', rows.filter(r => r.G36 != null)),
+  G1: rule('A', 'G1', rows), G2: rule('G1', 'G12', rows.filter(r => r.bridge)), G3: rule('A', 'G3', rows), G32: rule('G3', 'G32', rows.filter(r => r.bridge)), G13: rule('G3', 'G13', rows.filter(r => r.G13 != null)), G135: rule('G3', 'G135', rows.filter(r => r.G135 != null)), G13F: rule('G3', 'G13F', rows.filter(r => r.G13F != null)), G36: rule('G3', 'G36', rows.filter(r => r.G36 != null)), G36M: rule('G3', 'G36M', rows.filter(r => r.G36M != null)),
   bias: { A: rd(median(rows.map(r => r.A))), G1: rd(median(rows.filter(r => r.G1 != null).map(r => r.G1))), G3: rd(median(rows.filter(r => r.G3 != null).map(r => r.G3))) } };
 const dir = path.join(here, 'results', out.made.slice(0, 19).replace(/[-:]/g, '').replace('T', '_'));
 fs.mkdirSync(dir, { recursive: true });
@@ -48,6 +48,7 @@ const md = [`# Flood cycle 2 fast loop, ${out.made.slice(0, 16)}Z`, '',
   `- **G13 (G3 + G1 flight-day carve, gauge-reach):** ${out.G13.verdict} — median |error| ${out.G13.medianBase} → ${out.G13.medianCand} m over ${out.G13.n} sites run (gain ${out.G13.gain}, needs ≥ 0.10), worst site growth ${out.G13.worstGrowth} m (needs ≤ 0.30).`,
   `- **G13F (G3 + carve at the lidar-day flow, P7):** ${out.G13F.verdict} — median |error| ${out.G13F.medianBase} → ${out.G13F.medianCand} m over ${out.G13F.n} sites run (gain ${out.G13F.gain}, needs ≥ 0.10), worst site growth ${out.G13F.worstGrowth} m (needs ≤ 0.30).`,
   `- **G36 (G3 + surveyed bed at the gauge, P8 diagnosis):** ${out.G36.verdict} — median |error| ${out.G36.medianBase} → ${out.G36.medianCand} m over ${out.G36.n} sites run (gain ${out.G36.gain}, needs ≥ 0.10), worst site growth ${out.G36.worstGrowth} m (needs ≤ 0.30).`,
+  `- **G36M (G36 with the stem bed non-rising, P9):** ${out.G36M.verdict} — median |error| ${out.G36M.medianBase} → ${out.G36M.medianCand} m over ${out.G36M.n} sites run (gain ${out.G36M.gain}, needs ≥ 0.10), worst site growth ${out.G36M.worstGrowth} m (needs ≤ 0.30).`,
   `- **G135 (G13 carving only hydro-flattened stations, P6):** ${out.G135.verdict} — median |error| ${out.G135.medianBase} → ${out.G135.medianCand} m over ${out.G135.n} sites run (gain ${out.G135.gain}, needs ≥ 0.10), worst site growth ${out.G135.worstGrowth} m (needs ≤ 0.30).`,
   `- Reproduction (main at CO vs RT-3 A): ${repro} (A ${f(co?.A)}, main ${f(co?.main)}).`,
   `- **G1:** ${out.G1.verdict} — median |error| ${out.G1.medianBase} → ${out.G1.medianCand} m over ${out.G1.n} sites (gain ${out.G1.gain}, needs ≥ 0.10), worst site growth ${out.G1.worstGrowth} m (needs ≤ 0.30).`,

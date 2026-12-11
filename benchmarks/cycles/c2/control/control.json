@@ -1,0 +1,672 @@
+{
+ "sites": {
+  "MN": {
+   "site": "05063398",
+   "nChannel": 0.0439,
+   "rmseG3": 0.104,
+   "rmseG36": 0.128,
+   "gauge1D": {
+    "G3": 294.452,
+    "G36": 294.113
+   },
+   "gauge2D": {
+    "G3": 294.274,
+    "G36": 294.369
+   },
+   "errorG36": 0.321,
+   "measuredTop": 293.75,
+   "scoredTop": 294.1275,
+   "lastStationWithWaterAboveMeasuredGaugeLevel": 330.0,
+   "waterAt+200mMinusMeasuredGaugeLevel": 0.23,
+   "waterAt+300mMinusMeasuredGaugeLevel": 0.06,
+   "waterAt+400mMinusMeasuredGaugeLevel": -0.1,
+   "largest30mDropsBelowGauge": [
+    {
+     "x": 40.0,
+     "dropM": 0.35,
+     "nearestCrossing": [
+      80.0,
+      "200th Street North",
+      -25
+     ]
+    },
+    {
+     "x": 450.0,
+     "dropM": 0.27,
+     "nearestCrossing": [
+      490.0,
+      "200th Street North",
+      -25
+     ]
+    },
+    {
+     "x": 820.0,
+     "dropM": 0.24,
+     "nearestCrossing": [
+      860.0,
+      "200th Street North",
+      -25
+     ]
+    },
+    {
+     "x": 1030.0,
+     "dropM": 0.24,
+     "nearestCrossing": [
+      1070.0,
+      "200th Street North",
+      -25
+     ]
+    },
+    {
+     "x": 1720.0,
+     "dropM": 0.22,
+     "nearestCrossing": [
+      1760.0,
+      "200th Street North",
+      -25
+     ]
+    },
+    {
+     "x": 1210.0,
+     "dropM": 0.19,
+     "nearestCrossing": [
+      1250.0,
+      "200th Street North",
+      -25
+     ]
+    }
+   ],
+   "expectedChangeAtGaugeG36_1D": {
+    "outlet stage -0.5 m": 0.0,
+    "outlet stage +0.5 m": 0.0,
+    "hump at +840 m shaved to the bed line (\u00b150 m)": -0.001,
+    "surveyed carve carried to +400 m": -0.078,
+    "surveyed carve carried to +600 m": -0.071,
+    "surveyed carve carried to +800 m": -0.071,
+    "surveyed carve carried to +1200 m": -0.071,
+    "surveyed carve carried to the outlet": -0.071
+   },
+   "sill": {
+    "-100..0": {
+     "G3": {
+      "sill": 293.79,
+      "at": -20.0,
+      "above": 0.64
+     },
+     "G36-K1": {
+      "sill": 292.7,
+      "at": -20.0,
+      "above": 0.69
+     }
+    },
+    "0..100": {
+     "G3": {
+      "sill": 293.29,
+      "at": 20.0,
+      "above": 0.16
+     },
+     "G36-K1": {
+      "sill": 292.83,
+      "at": 40.0,
+      "above": 0.81
+     }
+    },
+    "100..200": {
+     "G3": {
+      "sill": 292.65,
+      "at": 160.0,
+      "above": 0.2
+     },
+     "G36-K1": {
+      "sill": 291.77,
+      "at": 170.0,
+      "above": 0.13
+     }
+    },
+    "200..300": {
+     "G3": {
+      "sill": 292.51,
+      "at": 210.0,
+      "above": 0.06
+     },
+     "G36-K1": {
+      "sill": 292.06,
+      "at": 290.0,
+      "above": 0.16
+     }
+    },
+    "300..400": {
+     "G3": {
+      "sill": 292.3,
+      "at": 360.0,
+      "above": 0.23
+     },
+     "G36-K1": {
+      "sill": 292.3,
+      "at": 360.0,
+      "above": 0.39
+     }
+    },
+    "400..500": {
+     "G3": {
+      "sill": 291.95,
+      "at": 470.0,
+      "above": 0.11
+     },
+     "G36-K1": {
+      "sill": 291.95,
+      "at": 470.0,
+      "above": 0.11
+     }
+    },
+    "500..600": {
+     "G3": {
+      "sill": 292.01,
+      "at": 560.0,
+      "above": 0.17
+     },
+     "G36-K1": {
+      "sill": 292.01,
+      "at": 560.0,
+      "above": 0.17
+     }
+    }
+   },
+   "gapAndLongCarve1D": {
+    "gap closed (0..+100 m)": {
+     "+0": -0.092,
+     "+50": -0.003,
+     "+100": 0.001,
+     "+200": 0.0,
+     "+300": 0.0,
+     "+400": 0.0
+    },
+    "gap closed, carve to +600 m": {
+     "+0": -0.508,
+     "+50": -0.542,
+     "+100": -0.56,
+     "+200": -0.566,
+     "+300": -0.505,
+     "+400": -0.376
+    },
+    "gap closed, carve to the outlet": {
+     "+0": -0.6,
+     "+50": -0.797,
+     "+100": -0.85,
+     "+200": -0.976,
+     "+300": -1.037,
+     "+400": -1.041
+    },
+    "1-D minus 2-D (G36)": {
+     "+0": -0.223,
+     "+50": -0.343,
+     "+100": -0.095,
+     "+200": -0.06,
+     "+300": -0.034,
+     "+400": -0.029
+    }
+   }
+  },
+  "NH": {
+   "site": "010965852",
+   "nChannel": 0.0531,
+   "rmseG3": 0.086,
+   "rmseG36": 0.085,
+   "gauge1D": {
+    "G3": 49.696,
+    "G36": 49.495
+   },
+   "gauge2D": {
+    "G3": 49.609,
+    "G36": 49.564
+   },
+   "errorG36": 0.561,
+   "measuredTop": 49.01,
+   "scoredTop": 49.46,
+   "lastStationWithWaterAboveMeasuredGaugeLevel": 420.0,
+   "waterAt+200mMinusMeasuredGaugeLevel": 0.36,
+   "waterAt+300mMinusMeasuredGaugeLevel": 0.29,
+   "waterAt+400mMinusMeasuredGaugeLevel": 0.19,
+   "largest30mDropsBelowGauge": [
+    {
+     "x": 1220.0,
+     "dropM": 0.74,
+     "nearestCrossing": [
+      10.0,
+      "Castle Hill Road",
+      1245
+     ]
+    },
+    {
+     "x": 1040.0,
+     "dropM": 0.55,
+     "nearestCrossing": [
+      190.0,
+      "Castle Hill Road",
+      1245
+     ]
+    },
+    {
+     "x": 410.0,
+     "dropM": 0.34,
+     "nearestCrossing": [
+      440.0,
+      "Mammoth Road",
+      -15
+     ]
+    },
+    {
+     "x": 1890.0,
+     "dropM": 0.21,
+     "nearestCrossing": [
+      140.0,
+      "Tallant Road",
+      1765
+     ]
+    },
+    {
+     "x": 710.0,
+     "dropM": 0.18,
+     "nearestCrossing": [
+      520.0,
+      "Castle Hill Road",
+      1245
+     ]
+    },
+    {
+     "x": 1730.0,
+     "dropM": 0.16,
+     "nearestCrossing": [
+      20.0,
+      "Tallant Road",
+      1765
+     ]
+    }
+   ],
+   "expectedChangeAtGaugeG36_1D": {
+    "outlet stage -0.5 m": 0.0,
+    "outlet stage +0.5 m": 0.0,
+    "hump at +660 m shaved to the bed line (\u00b150 m)": -0.015,
+    "surveyed carve carried to +400 m": -0.046,
+    "surveyed carve carried to +600 m": -0.269,
+    "surveyed carve carried to +800 m": -0.384,
+    "surveyed carve carried to +1200 m": -0.457,
+    "surveyed carve carried to the outlet": -0.457
+   },
+   "sill": {
+    "-100..0": {
+     "G3": {
+      "sill": 47.84,
+      "at": -80.0,
+      "above": 0.03
+     },
+     "G36-K1": {
+      "sill": 46.8,
+      "at": -70.0,
+      "above": 0.07
+     }
+    },
+    "0..100": {
+     "G3": {
+      "sill": 47.68,
+      "at": 30.0,
+      "above": 0.04
+     },
+     "G36-K1": {
+      "sill": 46.59,
+      "at": 20.0,
+      "above": 0.04
+     }
+    },
+    "100..200": {
+     "G3": {
+      "sill": 47.52,
+      "at": 110.0,
+      "above": 0.02
+     },
+     "G36-K1": {
+      "sill": 46.43,
+      "at": 110.0,
+      "above": 0.03
+     }
+    },
+    "200..300": {
+     "G3": {
+      "sill": 47.38,
+      "at": 220.0,
+      "above": 0.04
+     },
+     "G36-K1": {
+      "sill": 46.51,
+      "at": 290.0,
+      "above": 0.0
+     }
+    },
+    "300..400": {
+     "G3": {
+      "sill": 47.4,
+      "at": 310.0,
+      "above": 0.28
+     },
+     "G36-K1": {
+      "sill": 46.94,
+      "at": 390.0,
+      "above": 0.0
+     }
+    },
+    "400..500": {
+     "G3": {
+      "sill": 47.22,
+      "at": 420.0,
+      "above": 0.1
+     },
+     "G36-K1": {
+      "sill": 47.2,
+      "at": 430.0,
+      "above": 0.25
+     }
+    },
+    "500..600": {
+     "G3": {
+      "sill": 47.06,
+      "at": 560.0,
+      "above": 0.12
+     },
+     "G36-K1": {
+      "sill": 47.06,
+      "at": 560.0,
+      "above": 0.12
+     }
+    }
+   },
+   "gapAndLongCarve1D": {
+    "gap closed (0..+100 m)": {
+     "+0": -0.022,
+     "+50": -0.01,
+     "+100": 0.004,
+     "+200": 0.0,
+     "+300": 0.0,
+     "+400": 0.0
+    },
+    "gap closed, carve to +600 m": {
+     "+0": -0.353,
+     "+50": -0.36,
+     "+100": -0.364,
+     "+200": -0.376,
+     "+300": -0.376,
+     "+400": -0.37
+    },
+    "gap closed, carve to the outlet": {
+     "+0": -0.598,
+     "+50": -0.626,
+     "+100": -0.66,
+     "+200": -0.733,
+     "+300": -0.79,
+     "+400": -0.861
+    },
+    "1-D minus 2-D (G36)": {
+     "+0": -0.065,
+     "+50": 0.009,
+     "+100": -0.011,
+     "+200": -0.022,
+     "+300": -0.008,
+     "+400": 0.033
+    }
+   }
+  },
+  "NY": {
+   "site": "04276842",
+   "nChannel": 0.0385,
+   "rmseG3": 0.21,
+   "rmseG36": 0.528,
+   "gauge1D": {
+    "G3": 67.685,
+    "G36": 65.74
+   },
+   "gauge2D": {
+    "G3": 67.718,
+    "G36": 66.789
+   },
+   "errorG36": -0.505,
+   "measuredTop": 66.68,
+   "scoredTop": 66.4615,
+   "lastStationWithWaterAboveMeasuredGaugeLevel": 20.0,
+   "waterAt+200mMinusMeasuredGaugeLevel": -2.81,
+   "waterAt+300mMinusMeasuredGaugeLevel": -3.87,
+   "waterAt+400mMinusMeasuredGaugeLevel": -5.24,
+   "largest30mDropsBelowGauge": [
+    {
+     "x": 1090.0,
+     "dropM": 0.95,
+     "nearestCrossing": [
+      0.0,
+      "Creek Road",
+      1105
+     ]
+    },
+    {
+     "x": 20.0,
+     "dropM": 0.91,
+     "nearestCrossing": [
+      40.0,
+      "Fish Hatchery Road",
+      75
+     ]
+    },
+    {
+     "x": 410.0,
+     "dropM": 0.9,
+     "nearestCrossing": [
+      350.0,
+      "Fish Hatchery Road",
+      75
+     ]
+    },
+    {
+     "x": 760.0,
+     "dropM": 0.9,
+     "nearestCrossing": [
+      330.0,
+      "Creek Road",
+      1105
+     ]
+    },
+    {
+     "x": 270.0,
+     "dropM": 0.85,
+     "nearestCrossing": [
+      210.0,
+      "Fish Hatchery Road",
+      75
+     ]
+    },
+    {
+     "x": 930.0,
+     "dropM": 0.7,
+     "nearestCrossing": [
+      160.0,
+      "Creek Road",
+      1105
+     ]
+    }
+   ],
+   "expectedChangeAtGaugeG36_1D": {
+    "outlet stage -0.5 m": 0.0,
+    "outlet stage +0.5 m": 0.0,
+    "hump at +100 m shaved to the bed line (\u00b150 m)": 0.0,
+    "surveyed carve carried to +400 m": 0.0,
+    "surveyed carve carried to +600 m": 0.0,
+    "surveyed carve carried to +800 m": 0.0,
+    "surveyed carve carried to +1200 m": 0.0,
+    "surveyed carve carried to the outlet": 0.0
+   }
+  }
+ },
+ "rule": "next switch only if ONE identifiable control below the \u00b1200 m reach explains >= 0.25 m of the high bias left at BOTH MN and NH",
+ "oneDCheck": {
+  "MN": {
+   "G13": {
+    "+0": {
+     "oneD": -0.13,
+     "twoD": 0.1
+    },
+    "+100": {
+     "oneD": -0.36,
+     "twoD": -0.21
+    },
+    "+200": {
+     "oneD": -0.3,
+     "twoD": -0.14
+    },
+    "+400": {
+     "oneD": -0.22,
+     "twoD": -0.02
+    },
+    "scoredCells2D": -0.11
+   },
+   "G36-K1": {
+    "+0": {
+     "oneD": -0.34,
+     "twoD": 0.1
+    },
+    "+100": {
+     "oneD": -0.25,
+     "twoD": -0.13
+    },
+    "+200": {
+     "oneD": -0.07,
+     "twoD": 0.03
+    },
+    "+400": {
+     "oneD": 0.0,
+     "twoD": 0.04
+    },
+    "scoredCells2D": -0.19
+   },
+   "n": 0.0439
+  },
+  "NH": {
+   "G13": {
+    "+0": {
+     "oneD": -0.16,
+     "twoD": -0.14
+    },
+    "+100": {
+     "oneD": -0.15,
+     "twoD": -0.14
+    },
+    "+200": {
+     "oneD": -0.12,
+     "twoD": -0.12
+    },
+    "+400": {
+     "oneD": -0.09,
+     "twoD": -0.11
+    },
+    "scoredCells2D": -0.16
+   },
+   "G36-K1": {
+    "+0": {
+     "oneD": -0.2,
+     "twoD": -0.05
+    },
+    "+100": {
+     "oneD": -0.16,
+     "twoD": -0.13
+    },
+    "+200": {
+     "oneD": -0.07,
+     "twoD": -0.06
+    },
+    "+400": {
+     "oneD": -0.01,
+     "twoD": 0.0
+    },
+    "scoredCells2D": -0.16
+   },
+   "n": 0.0531
+  },
+  "NY": {
+   "G13": {
+    "+0": {
+     "oneD": -0.24,
+     "twoD": -0.41
+    },
+    "+100": {
+     "oneD": -0.39,
+     "twoD": -0.5
+    },
+    "+200": {
+     "oneD": -0.36,
+     "twoD": -0.27
+    },
+    "+400": {
+     "oneD": -0.02,
+     "twoD": -0.01
+    },
+    "scoredCells2D": -0.45
+   },
+   "G36-K1": {
+    "+0": {
+     "oneD": -1.95,
+     "twoD": -0.93
+    },
+    "+100": {
+     "oneD": -1.93,
+     "twoD": -0.84
+    },
+    "+200": {
+     "oneD": -1.52,
+     "twoD": -0.56
+    },
+    "+400": {
+     "oneD": -0.0,
+     "twoD": 0.29
+    },
+    "scoredCells2D": -1.42
+   },
+   "n": 0.0385
+  },
+  "PA": {
+   "G13": {
+    "+0": {
+     "oneD": -0.66,
+     "twoD": -0.44
+    },
+    "+100": {
+     "oneD": -0.53,
+     "twoD": -0.41
+    },
+    "+200": {
+     "oneD": -0.47,
+     "twoD": -0.38
+    },
+    "+400": {
+     "oneD": -0.35,
+     "twoD": -0.29
+    },
+    "scoredCells2D": -0.43
+   },
+   "G36-K1": {
+    "+0": {
+     "oneD": -0.1,
+     "twoD": -0.09
+    },
+    "+100": {
+     "oneD": -0.05,
+     "twoD": -0.03
+    },
+    "+200": {
+     "oneD": -0.03,
+     "twoD": -0.0
+    },
+    "+400": {
+     "oneD": 0.0,
+     "twoD": 0.01
+    },
+    "scoredCells2D": -0.11
+   },
+   "n": 0.031
+  }
+ }
+}
