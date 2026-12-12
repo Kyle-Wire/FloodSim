@@ -221,6 +221,7 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
 
 - Open: FLD-E2 tide-edge books; coarse 2 m runs lose gutters and kerbs (F22); stage-ghost "stale water" claim checked and not real.
 - EXP-2026-513 side finding (compound, 12 Dec): `decodeWindow` refused gauge-corrected GRIB2 hours packed as 8-bit grey PNG (40 of 836 hours over Beach 35 St, 2023-2026), which would stop a historic build. Fixed: 8-bit grey accepted; every file that read before reads the same.
+- EXP-2026-706 (proposed, T0): city outfalls beyond 50 m (`outfallReach`) and published sizes, ABND/INLT skipped (`outfallCity`), both off by default. Asked by compound (Beach 35th ROC-651 at 68.9 m); street ponding's conditions: downhill, never across a block, every join logged, static before/after join list on its 10 sensor boxes before any default flips.
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads
