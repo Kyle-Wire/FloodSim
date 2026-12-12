@@ -92,6 +92,8 @@ per-cell netting of opposite outfall flows from a real leak. Re-approval by the 
 Check (ii) uses PR 78 b34bbc6 fields in summary.json coupling: stageBackflowGrossM3, stageNettedM3, multiPipeReturns.
 The verifier adds stageNettedM3 back before judging the +/-0.05 % line and reports both.
 
+**Re-approval (12 Dec 2026, 17:08Z).** Coordinator re-approved TR with stageNet=true, about 45 min GPU, cap 1 h (gate check: cheaper tests done, not a final exam). PR 78 merged on main. exp.py: --by coordinator --ref "coordinator re-approval 12 Dec 17:08Z", via compound's THE-COW session.
+
 ## 11. Results
 ## 12. Decision
 ## 13. Findings
