@@ -230,7 +230,11 @@ Cycle 2 (from 12 Dec 2026)
   line (0.70-0.83 of the hydraulics reference); the long grass crest passes (0.90-0.92). Physics: a 5 cm overflow across
   60 m of grass passes about a seventh of a weir's discharge. Numerics: a one-cell bed step before the lip costs up to
   43 % more, growing with step height over head (FLD-E6, Core). Chart `benchmarks/slr/sandbox/results/lip-result.png`.
-- Next: T0 lip profile at LaPlace on the 1 m DEM (Δz/H on the approach; THE-COW, CPU), to size FLD-E6's share of L1.
+- EXP-2026-603 (T0, cloud, 3DEP 1 m): the LaPlace lip is a long flat rim (355 faces at 1.86-1.91 m, lowest 1.866 m),
+  not a notch, with gentle approaches (Δz/H median 0.7): FLD-E6 costs ~4 % there, so it is not what kept L1 dry. Physics
+  allows ~0.4-0.7 m³/s into the hollow (fill in ~8-14 h); L1 managed ~0.03. Open (H-d): the ring's canals on the lake side
+  of the rim had not reached ~1.87 m for most of the run, so there was no head. Chart `benchmarks/slr/results/lip-profile.png`.
+- Next: EXP-2026-604, a T0 readout of L1's saved first-wet times at the rim cells and canal levels (THE-COW, no run).
 
 
 Final state
