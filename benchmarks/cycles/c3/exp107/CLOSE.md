@@ -27,3 +27,9 @@ About 5.5 GPU h. The filed dry runs account for 12,106 s; the rest is 03080000's
 - exp107.sh: the final copy of the runner.
 
 The runner was stopped by hand at 07:28Z. The P3 go flag was renamed to rt2-runner/exp107.p3-go.held-20261212.
+
+## Correction, 12 Dec 2026: the "public Overpass" label
+overpass-api.de has permanently banned THE-COW's address. It answers HTTP 200 with an error body, so `overpass_up` in
+exp107.sh (status code only) read it as up. The app rejects that answer (no `elements`) and goes on to its mirrors
+(overpass.private.coffee, overpass.kumi.systems), so runs labelled "public Overpass" above and in osm-source.txt may have
+used a mirror. No ban answer was found in any FloodSim or rating cache. The P2 results are unchanged.
