@@ -109,8 +109,9 @@ The verifier adds stageNettedM3 back before judging the +/-0.05 % line and repor
 - R1 bathtub leg PASS (max 0.17 in); TI leg FAIL at 102nd (+3.38, +2.44 after the 0.94 in gauge shift; no TI run at Rockaway Inlet).
 - Wet median |miss| FAIL: 3.89 in (3.25 without 1st St) vs 2.0. 102nd within 2 in FAIL (+3.89). R2 not supported (1 sensor rises).
 - R3: combined balance PASS (-0.021 %, both 0.1 % and +/-0.05 %; netted 4 m3, multiPipeReturns 2; SWMM external inflow minus
-  coupler inflow = stageBackflow within 1 m3). SWMM continuity -1.52 % raw, -0.53 % shaft-corrected (PASS at central, FAIL at the
-  upper shaft estimate -1.51 %). Rim in first 15 min NOT MEASURED (no first checkpoint); SWMM flooding 0 over the run.
+  coupler inflow = stageBackflow within 1 m3). SWMM's own continuity: -1.52 % raw, -0.53 % shaft-corrected, -1.51 % with the second
+  correction (field to be confirmed; if fullyCorrectedPct, this is the known FLD-E5b outlet-half term under tide). SWMM's own
+  book is NOT closed under tide; the R3 verdict rests on the combined books (-0.021 %), per Core 18:03Z. Rim in first 15 min NOT MEASURED (no first checkpoint); SWMM flooding 0 over the run.
 - Predictions: bathtub within 1.5 in right; median <= 2.0 wrong; 102nd wrong; SWMM books (raw 1 %, corrected 0.3 %) wrong.
 - Engine commit f0aa648 = local unpushed merge of fd37951 + 2d9390e (PR 67) in FloodSim-tr302; an independent redo gives the same tree c4299c7 (compound, 18:01Z). Resolved: the approved build.
 ## 12. Decision
