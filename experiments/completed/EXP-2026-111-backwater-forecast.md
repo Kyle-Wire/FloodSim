@@ -1,6 +1,6 @@
 # EXP-2026-111: Can a 1D backwater forecast reproduce the G36 carve drops? (short proposal, T2)
 
-Model / component: river bed input (forecast tool)   Owner: Improve river flooding, cycle 2   Date: 12 Dec 2026   Status: Proposed
+Model / component: river bed input (forecast tool)   Owner: Improve river flooding, cycle 2   Date: 12 Dec 2026   Status: Done (FAIL)
 Champion commit: main ea6fae7   Candidate: none (tool only)   Flood type: river
 
 1. **Question.** Before any GPU run of a gauge-free carve (H1, c4/STAGES-1-4.md), is there a CPU tool that forecasts how much a
@@ -19,3 +19,20 @@ Champion commit: main ea6fae7   Candidate: none (tool only)   Flood type: river
 5. **Cost.** Minutes of cloud CPU. No GPU. Cheaper test considered: linear theory alone (part a, reported, not the pass line).
 
 ## Result (append only, never edit the lines above)
+12 Dec 2026 ~19:40Z, cloud CPU, script `benchmarks/cycles/c4/fwd1d/fwd1d.py` -> `fwd1d.json` (proposal committed first, 492fad9).
+
+| Site | X (m) | GPU drop | 1D drop | linear theory | n fitted | fit at gauge | within |
+|---|---|---|---|---|---|---|---|
+| MN 05063398 | 1.18 | 0.16 | 1.18 | 1.06 | 0.005 (bound) | +0.72 m off | no |
+| NH 010965852 | 1.09 | 0.18 | 0.19 | 1.21 | 0.028 | exact | yes |
+| NY 04276842 | 2.66 | 1.63 | 2.65 | 4.31 | 0.089 | exact | no |
+| PA 01452000 | 0.20 | 0.12 | 0.19 | 0.21 | 0.022 | exact (profile rms 1.06 m) | yes |
+
+**FAIL: 2 of 4 within the line (needed 3).** As predicted, MN misses (the 1D cannot even reproduce the G3 level: n runs to
+its bound) and linear theory over-forecasts MN and NH. Not predicted: NY misses by 1 m (the 1D drops the full carve; the GPU
+dropped 61 %, NY's gauge sits off the carved stem, gauge-reach finding 4). NH's hit is real (the high lidar bed below the gauge
+holds the level, as on the GPU). PA's hit rests on a profile the 1D fits badly (rms 1.06 m), so it is weak.
+Learned: a 1D on the lowest-ground profile can tell "held by the reach below" (NH) but not stem-loop or off-stem gauges, which
+are common (MN, NY). Linear theory with bankfull depth is useless at these flows (F near 1). Per line 4: no 1D forecasts are
+used for H1. Next most informative step: H3 data count (USGS observed peak stages at the 23 DEV gauges, CPU on THE-COW) and
+the H1 question goes to a small GPU probe only if no lighter test remains.

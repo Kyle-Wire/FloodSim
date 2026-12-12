@@ -56,3 +56,9 @@ the reach below the gauge, not the gauge section.
 
 Order: EXP-111 (cloud CPU, minutes) decides whether a 1D tool can forecast carve effects before any GPU; then H3 data count on
 THE-COW (CPU); a GPU probe of H1 only if EXP-111 passes and its forecast clears the H1 line.
+
+## Results log
+- EXP-2026-111 (T2, cloud CPU): 1D backwater forecast of the G36 drops FAILS, 2 of 4 within (NH, PA hit; MN, NY miss).
+  No 1D forecasts for H1. `fwd1d/fwd1d.json`.
+- D1 chart: `lowreaders/lowreaders.png` (error vs the model's ±50 m level spread, steepest left; 3 of 23 inside: CO, SD, IA).
+- EXP-2026-112 (H3 data count): proposed, runs on THE-COW.
