@@ -1746,7 +1746,7 @@ function makeNetwork(c, F, { ignoreLayer = false } = {}) {
   // precedence: pipes in the infrastructure layer, then linked pipes, then the street-following estimate; catch basins
   // and outfalls in the layer replace the linked / utility ones
   const lay = ignoreLayer ? null : infra.inputs(), L = model.linked;
-  // infraAddInlets (off by default): drawn inlets join the linked / utility basins instead of replacing them (EXP-2026-705)
+  // infraAddInlets (on by default since 12 Dec 2026, Kyle): drawn inlets join the linked / utility basins instead of replacing them (EXP-2026-705)
   const inlets0 = pickInlets(lay?.inlets, L?.inlets, model.util?.inlets, { add: !!$('infraAddInlets')?.checked }).inlets;
   const inlets = applyInletKinds(inlets0, inletKinds(inlets0)); // each grate its own hydraulics where its type has a kind of inlet
   const outfalls = lay?.outfalls.length ? lay.outfalls : L?.outfalls.length ? L.outfalls : model.util?.outfalls;

@@ -18,3 +18,5 @@ Found by: compound EXP-2026-510 (beach84 CR build, THE-COW FloodSim-cr508; recor
 12 Dec 2026: PASS. tests/run-infra-tests.mjs: off 2 inlets (replace, as before); add 4 inlets, 1 replaced; nothing drawn
 leaves the city set untouched. Recommendation: make `infraAddInlets` the default for buyer site-design edits (Kyle's call:
 it changes product behaviour), since the replace rule silently drops real basins in NYC boxes.
+
+Decision (12 Dec 2026 17:47Z): Kyle said yes to making it the default ("yeah sure", relayed by the coordinator). `infraAddInlets` is now ticked by default in app/map.html; unticking restores the replace rule; models with no drawn inlets are unchanged. Batch variants can still set `infraAddInlets=false`.
