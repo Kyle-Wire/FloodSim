@@ -135,7 +135,7 @@ Owner: the ponding thread ("Improve street ponding under the new standard" from 
 - EXP-2026-201 (12 Dec, CPU replay, Oct storm): Linden assumed 12.2 -> corner 5.8 / real 5.5 in, and real positions wet it
   37 min later. Corner rule = real basins at all 3 sites. With real positions Bell (11.1 sensor) and Wallabout (18.1) read
   dry; drains off gives 16.2 / 15.1. Bell's real grates 67 % full (intake lever); Wallabout's < 20 % full, dip holds 0.5 in
-  on 2 m ground (ground/grid lever). Chart `benchmarks/pluvial/figures/09-exp201-inlet-sets.png`.
+  on 2 m ground (ground/grid lever). Chart `benchmarks/pluvial/figures/09-exp201-inlet-sets.png`. CORRECTION 12 Dec: the replay's grates are free sinks with no pipes; Bell's GPU nodes surcharge, so the replay over-drains Bell.
 - EXP-2026-202 (12 Dec): intake per real basin x0.5/x0.25 FAILS (Bell best 4.9 in vs 11.1; Linden +4.1 in at x0.25;
   Wallabout dry throughout). Too-dry sites now point at the 2 m ground at the sensor and sensor position (H5, H7).
   Chart `figures/10-exp202-intake-cut.png`. EXP-203 (static): 1 m ground holds no more than 2 m at the sensors; listed points sit 15-17 in above the nearest low at Bell and Wallabout. Next: EXP-2026-204, sewer state (H4).

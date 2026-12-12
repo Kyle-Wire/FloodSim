@@ -44,3 +44,7 @@ sewer, outfall head, pipes smaller than the synthetic ones), which our pipes, st
 storm, never do. H7 (listed position or datum off) remains the alternative.
 **Next most informative step:** EXP-2026-204, sewer state at the too-dry sites on the same replay (real basins, pipes
 restricted and/or a held downstream head), Linden as guard. Needs approval (CPU > 1 h).
+
+### Correction (12 Dec 2026, ~08:30Z)
+"Our pipes ... never do" in the reading above refers to the GPU model. EXP-201/202's replay had no pipes at all (see EXP-201's
+correction); at Bell the GPU run's nearest nodes did surcharge. The H4 question stands and is sharper: test it on a replay that has pipes.

@@ -43,3 +43,8 @@ low-point reading (M15 minus 9.13), drains-off gives Bell 16.6 vs 11.1 and Walla
 the result, so it is no evidence. It only says what the next proposal must test in advance.
 **Next most informative step:** EXP-2026-203, ground at the two too-dry sensors: 1 m vs 2 m ground and the sensor-to-low-point
 datum, on the same replay, rules first.
+
+### Correction (12 Dec 2026, ~08:30Z)
+Same as EXP-201's correction: the replay's grates are free sinks with no pipes, so the intake cut here limits only the
+grate opening, never the pipe. The FAIL stands for "grate opening alone"; it says nothing about pipe capacity or backflow,
+which is now EXP-204's question on a pipe-coupled replay.

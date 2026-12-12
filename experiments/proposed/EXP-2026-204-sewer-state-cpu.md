@@ -21,3 +21,12 @@ Champion commit: main bd3ef87   Candidate: inputs only (pipe sizes, outfall head
    that shows backflow at the sensor; EXP-203 already took the static route.
 
 ## Result (append only, never edit the lines above)
+
+### Note before any run (12 Dec 2026, ~08:30Z): the replay must first get pipes
+Prep found the EXP-201 replay has no pipes (free-inflow grates), so arms P and O cannot act there. Before any arm runs:
+step 0 (T2, short CPU, no approval needed) builds a pipe-coupled CPU replay as a diag script, with no FloodSim source edit:
+src/swmm.js + Coupler on each run's own network.inp, plus a shim giving the CPU solver readInlets/setInletRates.
+Its check, fixed now: on the ASSUMED network it must reproduce the GPU run's sensor-cell peak within 1.5 in and the
+surcharge of J103 at Bell (max head within 0.1 m, surcharged >= 1,000 s), and Linden within 1.5 in of 12.2. If it fails,
+204 stops there and the failure is reported. The pass line above is unchanged; real basins attach to synthetic nodes
+by S1's rule.

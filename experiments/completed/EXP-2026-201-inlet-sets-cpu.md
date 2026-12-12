@@ -68,3 +68,11 @@ Linden's gain: the two opposite faults may separate.
 
 **Next most informative step:** EXP-2026-202, intake per real basin x0.5 and x0.25 at the same three sites (CPU).
 Wallabout's ground/1 m question goes in a later proposal.
+
+### Correction (12 Dec 2026, ~08:30Z, found in EXP-204 prep; results unchanged, reading narrowed)
+The replay has NO pipes: every grate (assumed, corner, real) is a free-inflow sink (inletFlow with pipe head -Infinity);
+no SWMM, no network, no outfall. "On the same synthetic pipes" above and in the proposal is wrong. Free inflow was exact at
+Linden (GPU pipe head stayed below every grate) but NOT at Bell: in Bell's GPU run (2026-12-10_180829) the nearest nodes
+surcharged (J103 0.34 m above the street for 2,366 s; J22 956 s; J118 884 s). So the replay over-drains Bell, and
+"with drains in the right places the too-dry sites get drier" holds only for unlimited drains. Linden's result (positions
+carry its excess and its early wetting) stands. P2's drains-off bound stands (no drains needs no pipes).
