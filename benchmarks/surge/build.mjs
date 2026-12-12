@@ -36,7 +36,47 @@ export function projectFor(site, variant) {
   return { name, project };
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Michael 2018 (STORM2-PLAN.md, pinned in PIN-MICHAEL.md before any Michael level was read). TEST boxes only
+// (sites-michael.json, location-only pick). Edge: G = the gauge as a report would run it; S = + local sensor lift =
+// mean peak of up to 3 unflagged NAVD88 sensors within 5 km of the box centre (data-check-michael.py's flag) minus the
+// peak at the box's gauge. Both with the record guard, recorded river flows and stageHead (surge's replay settings).
+export const MICHAEL = { event: { date: '2018-10-10', label: 'Storm of 2018-10-10', stn: 'USGS STN, 2018 Michael' },
+  variants: { G: { wlGuard: true, replayInflow: 'recorded', stageHead: true }, S: { wlGuard: true, replayInflow: 'recorded', stageHead: true, wlLift: 'michael' } } };
+const kmTo = (a, b, c, d) => 6371 * Math.hypot((d - b) * Math.PI / 180 * Math.cos((a + c) * Math.PI / 360), (c - a) * Math.PI / 180);
+export function michaelLift(site) {
+  const rd = n => JSON.parse(fs.readFileSync(path.join(here, 'data', n), 'utf8'));
+  const G = rd('michael-coops-peaks.json')[site.gauge], P = rd('michael-sensor-peaks.json').peaks.filter(p => p.peak_stage_ft != null && /NAVD/i.test(String(p.datum)) && p.suspect === false); // flag written by data-check-michael.py
+  if (!G?.complete) throw new Error(`gauge ${site.gauge} has no complete Michael record: no lift for ${site.id}`);
+  const [w, s, e, n] = site.box, c = [(s + n) / 2, (w + e) / 2];
+  const near = P.map(p => [kmTo(c[0], c[1], p.lat, p.lon), p]).filter(([d]) => d <= 5).sort((a, b) => a[0] - b[0]).slice(0, 3);
+  if (!near.length) throw new Error(`no unflagged sensor within 5 km of ${site.id}`);
+  return near.reduce((t, [, p]) => t + p.peak_stage_ft * FT, 0) / near.length - G.peak;
+}
+export function michaelProject(site, variant) {
+  const v = MICHAEL.variants[variant]; if (!v) throw new Error(`Michael variant ${variant}? (G or S)`);
+  if (site.role !== 'TEST') throw new Error(`${site.id} is ${site.role}: Michael builds TEST boxes only`);
+  const rd = n => JSON.parse(fs.readFileSync(path.join(here, 'data', n), 'utf8')), E = MICHAEL.event;
+  const loc = new Map(rd('michael-marks-loc.json').marks.map(m => [m.id, m])), el = rd('michael-test-marks.json').marks;
+  const [w, s, e, n] = site.box, name = `Surge ${site.id} M${variant}`;
+  const obs = el.filter(h => Number.isFinite(h.elev_ft) && /NAVD/i.test(String(h.datum).replace(/\s/g, ''))).map(h => ({ h, m: loc.get(h.id) }))
+    .filter(({ m }) => m && m.bucket === 'TEST' && m.lon >= w && m.lon <= e && m.lat >= s && m.lat <= n)
+    .map(({ h, m }) => ({ name: `HWM ${h.id}`, lon: m.lon, lat: m.lat, flooded: true, source: E.stn, quality: m.quality, environment: 'Coastal', wse: h.elev_ft * FT, where: m.indoors ? 'inside' : '' }));
+  const { wlLift, ...sw } = v; if (wlLift) sw.wlLiftM = String(+michaelLift(site).toFixed(3));
+  const inputs = { dxSel: '2', bathySel: 'off', histEvent: 'date', histDate: E.date, histSrc: 'hourly', tCoast: true, wlGuard: false, wlBlend: false, wlLiftM: '0', replayInflow: '', stageHead: false, dtMode: 'off', dtSurge: 'none',
+    tail: '120', infilModel: 'ga', wetness: 'normal', startWater: 'gauge', roof: '100', bankOn: false, sedOn: false, debrisOn: false, csoOn: false,
+    giPave: '0', giGarden: '0', giRoof: '0', giTank: '0', speed: '100', calManning: '1', calInfil: '1', frameEvery: '0', hwmEvent: E.stn, ...sw };
+  return { name, project: { version: 1, area: site.box, poly: null, place: `${site.id} (storm surge, Michael 2018 TEST, ${variant})`, stormSrc: 'hist', drainSrc: 'none', inputs,
+    hist: { event: 'date', label: E.label, date: E.date }, view: { center: [(w + e) / 2, (s + n) / 2], zoom: 14 }, obs, obsEvent: E.stn, name, app: 'FloodSim', maps: [] } };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url) && opt('storm') === 'michael') {
+  const M = JSON.parse(fs.readFileSync(path.join(here, 'sites-michael.json'), 'utf8')).sites, only = opt('site'), variant = opt('variant', 'G');
+  for (const site of M.filter(x => (only ? x.id === only : x.fast))) {
+    const { name, project } = michaelProject(site, variant), dir = path.join(projectsDir, name);
+    fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'project.json'), JSON.stringify(project, null, 1));
+    console.log(`wrote "${name}": ${project.obs.length} TEST marks, ${site.area_km2} km2, ${site.water}, gauge ${site.gauge}, lift ${project.inputs.wlLiftM} m`);
+  }
+} else if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const only = opt('site'), variant = opt('variant', 'A');
   for (const site of SITES.filter(x => (only ? x.id === only : argv.includes('--all') ? x.role === 'DEV' : x.fast))) {
     if (site.role !== 'DEV' && !argv.includes('--exam')) { console.log(`${site.id} is ${site.role}: not built without --exam`); continue; }
