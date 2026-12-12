@@ -27,3 +27,19 @@ north of it. "Cat 5" in lines 2-4 becomes "the highest category modelled at the 
 Same thresholds. (c) compares Categories 1-4.
 
 ## Result (append only, never edit the lines above)
+12 Dec 2026, `mom_envelope.py` (with A1) on NHC National Storm Surge Risk Maps v4 (20260617), 236 outdoor Sandy marks
+with a surveyed height above ground (CT 113, MA 64, RI 59; no NY or NJ mark carries one). results/mom-envelope.json,
+residuals/mom-envelope.csv, chart results/17-surge-mom-envelope.png.
+
+- (a) Inside the worst modelled category (Cat 4 here): 232 of 236 = 98.3 % (prediction >= 90 % HELD).
+- (b) Sandy's depth <= the worst-case bin top at 232 of 232 inside = 100 % (prediction >= 95 % HELD). Under Cat 3:
+  100 %; Cat 2: 98.3 %; Cat 1: 94.4 % (prediction for Cat 3 >= 80 % HELD).
+- (c) Median MOM minus Sandy: Cat 1 +3.9 ft, Cat 2 +7.7, Cat 3 +12.0, Cat 4 +17.5. Best match Cat 1 (prediction
+  Cat 2-3 MISSED): at these New England marks Sandy was a below-Cat-1-worst-case event.
+- **Verdict: ENVELOPE HOLDS.** No real depth exceeded NHC's worst case anywhere tested.
+
+**What it means.** The NHC maps are a safe, open, nationwide "how deep could a hurricane put water here" layer for
+the report, with NHC's own limit (community scale, not parcel). They are generous: even Cat 1 sits ~4 ft above what
+Sandy did at these marks, so they say "could", not "will". This is an easy test (an envelope, on a moderate storm,
+New England only). Harder next step: Michael's TEST marks against Cat 5 at a real Cat-5 landfall (needs the marks'
+height above ground, one more STN fetch of TEST rows only).
