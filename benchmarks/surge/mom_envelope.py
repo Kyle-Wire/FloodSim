@@ -21,19 +21,24 @@ for m in B:
     for k, ras in R.items(): r[f'cat{k}'] = look(ras, m['lat'], m['lon'])
     rows.append(r)
 num = lambda b: b if isinstance(b, int) else None
-inside5 = [r for r in rows if num(r['cat5'])]
+# Amendment A1 (before any result was seen; the first run crashed with no mark inside Cat 5): NHC's Cat-5 grid stops at
+# 36.76 N (no Cat-5 MOMs north of North Carolina), so the worst case at a mark is its highest MODELLED category.
+for r in rows:
+    top_k = 5 if r['lat'] <= 36.75 else 4
+    r['worst_cat'] = top_k; r['worst'] = r[f'cat{top_k}']
+inside5 = [r for r in rows if num(r['worst'])]
 top = lambda b: 999 if b == 21 else b                 # bin b = b-1 to b ft
 env = lambda k: [r for r in inside5 if num(r[f'cat{k}']) and r['depth_ft'] <= top(r[f'cat{k}'])]
-match = {k: round(S.median(((top(r[f'cat{k}']) - 0.5) if num(r[f'cat{k}']) else 0) - r['depth_ft'] for r in rows), 2) for k in R}
-out = dict(n=len(rows), levee_cat5=sum(r['cat5'] == 'levee' for r in rows), inside_cat5=len(inside5), inside_cat5_share=round(len(inside5) / len(rows), 3),
+match = {k: round(S.median(((top(r[f'cat{k}']) - 0.5) if num(r[f'cat{k}']) else 0) - r['depth_ft'] for r in rows), 2) for k in range(1, 5)}
+out = dict(n=len(rows), levee_worst=sum(r['worst'] == 'levee' for r in rows), inside_worst=len(inside5), inside_worst_share=round(len(inside5) / len(rows), 3),
            inside_share={k: round(sum(bool(num(r[f'cat{k}'])) for r in rows) / len(rows), 3) for k in R},
-           envelope_share_of_inside5={k: round(len(env(k)) / len(inside5), 3) for k in R},
+           envelope_share_of_inside5={k: round(len(env(k)) / len(inside5), 3) for k in range(1, 5)}, envelope_worst_share=round(sum(r['depth_ft'] <= top(r['worst']) for r in inside5) / len(inside5), 3),
            median_mom_minus_sandy_ft=match, best_category=min(match, key=lambda k: abs(match[k])),
-           by_state={s: dict(n=sum(r['state'] == s for r in rows), inside5=sum(r['state'] == s and bool(num(r['cat5'])) for r in rows)) for s in sorted({r['state'] for r in rows})},
-           misses_over_cat5=[{k: r[k] for k in ('id', 'state', 'water', 'depth_ft', 'cat5')} for r in inside5 if r['depth_ft'] > top(r['cat5'])])
-a, b = out['inside_cat5_share'], out['envelope_share_of_inside5'][5]
+           by_state={s: dict(n=sum(r['state'] == s for r in rows), inside_worst=sum(r['state'] == s and bool(num(r['worst'])) for r in rows)) for s in sorted({r['state'] for r in rows})},
+           misses_over_worst=[{k: r[k] for k in ('id', 'state', 'water', 'depth_ft', 'worst_cat', 'worst')} for r in inside5 if r['depth_ft'] > top(r['worst'])])
+a, b = out['inside_worst_share'], out['envelope_worst_share']
 out['verdict'] = 'ENVELOPE HOLDS' if a >= 0.90 and b >= 0.95 else 'ENVELOPE FAILS'
 json.dump(out, open(os.path.join(HERE, 'results', 'mom-envelope.json'), 'w'), indent=1)
 with open(os.path.join(HERE, 'residuals', 'mom-envelope.csv'), 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
-print(json.dumps({k: v for k, v in out.items() if k != 'misses_over_cat5'}, indent=1)); print('misses over cat5:', len(out['misses_over_cat5']))
+print(json.dumps({k: v for k, v in out.items() if k != 'misses_over_worst'}, indent=1)); print('misses over worst:', len(out['misses_over_worst']))

@@ -21,4 +21,9 @@ Champion commit: main   Candidate branch/commit: claude/project-thread-f9f6rh   
    community-scale, so a report would say "worst case for a Category N storm" with that limit.
 5. **Cost.** CPU minutes; one 1.6 GB public download (done). No GPU.
 
+**Amendment A1 (12 Dec, before any result was seen; the first run stopped with no mark inside the Cat-5 grid):**
+NHC's Cat-5 grid ends at 36.76 N (no Cat-5 storms are modelled north of North Carolina), and Sandy's marks are all
+north of it. "Cat 5" in lines 2-4 becomes "the highest category modelled at the mark" (Cat 4 north of 36.75 N).
+Same thresholds. (c) compares Categories 1-4.
+
 ## Result (append only, never edit the lines above)
