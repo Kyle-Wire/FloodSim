@@ -24,6 +24,11 @@ const DX = (() => { const i = process.argv.indexOf('--dx'); const v = i > 0 ? pr
 const projectsDir = process.env.FLOODSIM_PROJECTS || path.join(homedir(), 'Documents', 'FloodSim Projects');
 const NLDI = 'https://api.water.usgs.gov/nldi/linked-data', API = 'https://api.waterdata.usgs.gov/ogcapi/v0/collections';
 const FT = 0.3048, CFS = 0.028316846592;
+// EXP-2026-114, opt-in (unset: the build is unchanged): RT_STEPS="q1,q2,..." (m³/s, highest first) replaces only the
+// steady steps, each kept at the site's own hold, with the fill at the highest; the project is named "RT-3 <id> A peaks".
+const RT_STEPS = process.env.RT_STEPS ? process.env.RT_STEPS.split(',').map(Number) : null;
+if (RT_STEPS && !RT_STEPS.every((q, i) => q > 0 && (!i || q < RT_STEPS[i - 1]))) throw new Error('RT_STEPS takes flows in m³/s, highest first');
+export const withSteps = (pl, qs) => (!qs ? pl : { ...pl, stepsOverride: qs, steps: qs.map(q => [q, pl.holdMin]), fill: { ...pl.fill, q: qs[0] }, totalH: pl.holdMin * qs.length / 60 + 2 * pl.holdMin / 60 });
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 
 // The sites as revised (REGISTRATION.md, Revision 1). up: inflow edge distance above the gauge (m; short where a
@@ -300,7 +305,7 @@ export function sectionFault(pl) {
 /** The FloodSim project for a site and configuration (A: lidar; B: + estimated bathymetry). */
 export function projectFor(pl, config) {
   const tag = [opt('extend') ? `ext${opt('extend')}` : '', opt('shift') ? `shift${opt('shift')}` : ''].filter(Boolean).join(' ');
-  const name = `RT-3 ${pl.site.id} ${config}${tag ? ' ' + tag : ''}${DX === '4' ? ' dry' : ''}`;
+  const name = `RT-3 ${pl.site.id} ${config}${tag ? ' ' + tag : ''}${DX === '4' ? ' dry' : ''}${pl.stepsOverride ? ' peaks' : ''}`;
   const steadyTest = { steps: pl.steps, fill: pl.fill, settle: { startLevel: false, change: 0.01, capHours: +(pl.totalH + 12).toFixed(2) }, ramp: 10, inflow: pl.inflowAt, gauge: { site: pl.site.id, name: pl.name, lon: pl.gauge[0], lat: pl.gauge[1] } };
   const inputs = {
     dxSel: DX, bathySel: config === 'B' ? pl.site.curve : 'off', steadyTest: JSON.stringify(steadyTest),
@@ -320,7 +325,7 @@ async function main() {
   const only = opt('site'), configs = ['A'];
   const plans = [];
   for (const site of SITES.filter(s => (only ? s.id === only : s.role === 'site'))) {
-    let pl; try { pl = await planSite(site); } catch (e) { console.log(`${site.id} INVALID SETUP (build): ${e.message}`); plans.push({ site, invalid: e.message }); continue; } plans.push(pl);
+    let pl; try { pl = withSteps(await planSite(site), RT_STEPS); } catch (e) { console.log(`${site.id} INVALID SETUP (build): ${e.message}`); plans.push({ site, invalid: e.message }); continue; } plans.push(pl);
     if (pl.boxCells > 20e6) console.log(`${site.id} INVALID SETUP: ${(pl.boxCells / 1e6).toFixed(1)} M cells at 1 m (limit 20 M)`);
     if (pl.noEntry) console.log(`${site.id} INVALID SETUP: Revision 1: the main stem does not cross the app grid's ${pl.entrySide} side into the box`);
     if (pl.crossBack) console.log(`${site.id} INVALID SETUP: the main stem crosses back over the inflow cut`);
