@@ -109,9 +109,8 @@ The verifier adds stageNettedM3 back before judging the +/-0.05 % line and repor
 - R1 bathtub leg PASS (max 0.17 in); TI leg FAIL at 102nd (+3.38, +2.44 after the 0.94 in gauge shift; no TI run at Rockaway Inlet).
 - Wet median |miss| FAIL: 3.89 in (3.25 without 1st St) vs 2.0. 102nd within 2 in FAIL (+3.89). R2 not supported (1 sensor rises).
 - R3: combined balance PASS (-0.021 %, both 0.1 % and +/-0.05 %; netted 4 m3, multiPipeReturns 2; SWMM external inflow minus
-  coupler inflow = stageBackflow within 1 m3). SWMM's own continuity: -1.52 % raw (summary errorPct); corrected continuity NOT DETERMINED
-  (about -0.9 to +0.3 %: compound 18:05Z, post-hoc fullyCorrectedPct redone with the tide-filled start; the earlier -0.53/-1.51 %
-  set the starting shaft water to 0 and are withdrawn). SWMM's own book is not shown closed under tide; the R3 verdict rests on the combined books (-0.021 %), per Core 18:03Z.
+  coupler inflow = stageBackflow within 1 m3). SWMM's own continuity: -1.52 % raw (summary errorPct); corrected value undetermined (start state not recorded;
+  build lacks PR 75; TR2 started at 1.295 m with 227 manholes wet; Core 18:05Z). SWMM's own book is not shown closed under tide; the R3 verdict rests on the combined books (-0.021 %), per Core 18:03Z.
   Pipe exchange: out of the pipes onto the ground 32,839 m3 (toSurface 12,091 + outfallReturned 20,748) vs into the pipes 32,005
   (stageBackflow 16,000 + toNetwork 16,005 = SWMM external inflow). SWMM out exceeds in by 834 m3 = network storage change +
   SWMM's own continuity miss (~-480 m3); the combined books carry it (-0.021 %). toNetwork ~= stageBackflow is the tide loop
