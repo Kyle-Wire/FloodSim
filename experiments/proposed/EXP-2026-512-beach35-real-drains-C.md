@@ -12,4 +12,10 @@ Why this test and not a lighter one: the build checks (EXP-509, EXP-511) are don
 4. **Pass line (H3 kept at this box if all hold).** (a) The sensor is wet (> 5 cm) before the land path is wet at it, and onset is within ±20 min of 00:47Z. (b) |peak miss| ≤ 2.3 in (half of bathtub's 4.65 in miss). (c) Drain loss through off-site free outlets is < 5 % of the box's tide inflow. (d) Combined balance |raw| ≤ 0.1 % with stageNet, and stageBackflow is reported. (e) I = C − T at the sensor is ≥ −0.2 in (no negative interaction beyond noise). Fail on (a) or (b) = H3 not supported at a second box. Fail only on (c), (d) or (e) = books/drain fault: report it and hand it to Core, with no verdict on H3. Caveats printed with the result: O341X is app-placed (nearest city outfall 42 m, unused); 1 sensor only.
 5. **Cost, gate, verification.** ~45 min GPU, cap 1 GPU h, coordinator approval via exp.py, SPARC_EXP + Live log (Flood--compound-b35.log). Run detached with 45-min check-ins. An independent fresh-subagent verifier scores it from the saved run before any verdict. Queue only after EXP-2026-304 is scored and tidal agrees, and after step 0.
 
+## A1 (12 Dec 2026 17:35Z, before any run; tidal review, wording only, lines unchanged)
+- Read for (a) and (b) is tidal's A5 read: median wet water surface on open cells within 5 m of the sensor, minus point lidar 1.212 m, floored at 0. "Wet" (the "> 5 cm" in (a)) means A5 read ≥ 2 in; model onset is the first minute the A5 read is ≥ 2 in. Peak miss in (b) uses the same read, as do the bathtub's 13.0 in and its 4.65 in miss.
+- Step 0 also reports rain for tidal's A5.2 screen window (12 h before to 6 h after high water). The ±6 h window decides whether 512 runs; the A5.2 window decides whether tidal's tide-only EXP-2026-305 vs the logged 8.35 in is clean (rain there labels 305 rain-contaminated, not scored as tide-only).
+- (d) prints stageBackflowGrossM3, stageNettedM3 and multiPipeReturns beside the balance, as in EXP-2026-304.
+- If step 0 closes 512, tidal's EXP-2026-305 still runs after 304 on its own approval.
+
 ## Result (append only, never edit the lines above)
