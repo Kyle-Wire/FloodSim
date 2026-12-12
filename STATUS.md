@@ -161,14 +161,24 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
 - Owed: sandbox case for thin-sheet tide advance over a flat street (102nd St).
 
 ## Sea-level rise
-Owner: thread "Improve sea-level rise flooding under the new standard" (from 11 Dec; before: "Build and test sea-level rise flooding"). Record: `benchmarks/slr/FASTLOOP.md` (A1-A7), experiments 600s.
+Owner: thread "Improve sea-level rise flooding under the new standard". **Cycle CLOSED 12 Dec 2026 (Kyle).** Record: `benchmarks/slr/FASTLOOP.md` (A1-A7), experiments 600-601.
 
-- Tide-gauge method passes held-out (slr-test1: 12 gauges, TEST spent; no SEALED set drawn). Philadelphia samples are not reached by the tide (report record F8).
-- LaPlace box A7 FAIL: free outlets drained the box (FLD-E1), books 1.3e-4 / 2.0e-4, start-up wave 6 mm over.
-- Stage 1-4 (11 Dec): H1 free off-site outlets are the sink (strong); H2 slow overland advance (weak); H3 spill level / culverts into the ring (input, untested); H4 start-up wave (minor). Since A7, main's `shoreOutfalls` gates off-site outlets at the tide, but it was never scored for tide arriving overland.
-- Books: tide-edge books close on the CPU reference (40 sandbox runs, ≤ 3e-12) and miss only on GPU (35 runs, 2e-6 to 2e-4): handed to Core.
-- EXP-2026-600 (T2 CPU, 11 Dec) FAIL on its leak line: the `shoreOutfalls` gate holds an overland tide at still water and cuts the outlet sink ~140x, but leaks 3.4 % through the shut gate at start-up (SWMM books -15.8 %). Free outlet settles 0.114 m low (the sandbox sees FLD-E1). Decision: the L1/L2 rerun uses a drains-off twin: EXP-2026-601 (run 12 Dec, see next line).
-- EXP-2026-601 (T4 GPU, 12 Dec, drains off, verified) FAIL: L2 (2.69 m) settles at still water (1.087 vs 1.09 m) and wet share matches; L1 (1.91 m) stays dry where still water is 0.31 m deep, wet 62.7 vs 69.0 %. Likely slow fill over a lip only 5 cm under the lake (not proven); wet share recedes while the lake is held (open). Bathtub levels near a box's spill level are an upper bound for a 12 h hold.
+Final state
+- Tide-gauge still water: passes held-out (slr-test1, 12 gauges; TEST spent, no SEALED set drawn). Report record F8 is gauge-based; the Philadelphia samples are not reached by the tide.
+- Tide on land (LaPlace box, `coastSpill` 1.76): EXP-2026-601 (drains off, verified) passes at a lake 0.8 m above the lowest way in (L2: site 1.087 vs 1.09 m still water) and fails within 12 h at 5 cm above it (L1). The site hollow was still filling at ~1.2 cm/h, so roughly a week to still water. Elsewhere the run matches the fill (81 % of the mismatch is one patch at the site). Near a spill level, bathtub is the upper bound for a finite hold.
+- Free off-site outlets below the tide are a sink (FLD-E1): the `shoreOutfalls` gate holds level but leaks at start-up (FLD-E5, EXP-2026-600). Tide-on-land runs use drains off until FLD-E5 is fixed.
+- Nothing kept or pinned from this cycle. No engine code changed (sandbox `benchmarks/slr/sandbox/run.mjs` added).
+
+Open leads (owner if not this type)
+- FLD-E5 gated outfall: start-up forward leak (Core) and SWMM books on tide outfalls (Core EXP-70x; no stub variant fit for runs).
+- FLD-E2 tide-edge surface books, GPU only so far (Core).
+- Infiltration under a held tide (8.7k m³ in L1) and the start-up wave (5.6 cm overshoot, no surface `stageRamp`).
+- `exp.py finish` for EXP-2026-601 not recorded on THE-COW (the device's permission check refused it). Fold it into the next approved run. Result line in REGISTRY.csv.
+
+What would reopen it
+- A place with tide edge cells (edgeCells > 0) entering a report (Louisiana tract, any coastal order), or a buyer-facing sea-level claim needing a SEALED gauge read.
+- A fix to FLD-E5, so drains can stay on in tide-on-land runs, or storm surge / compound needing long holds near a spill level.
+- A new NOAA sea-level scenario release or a tide-gauge datum change.
 ## Core (shared solver, ingest, GPU)
 Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` (F1-F34), `benchmarks/physics/`.
 
