@@ -9,4 +9,7 @@ Champion: none   Candidate: none   Flood type: compound (H3 second box)   Bucket
 4. **Pass line.** An event is usable for a rain + tide run if MRMS ±6 h ≥ 5 mm, the Inwood peak ≥ the 1.297 m onset, the sensor was live (no gap over 30 min in the window), and the event isn't already spent in a tidal or compound score. If one or more qualify, the first-ranked one goes into a new T3 proposal with tidal's tide-only twin on the same window. If none qualify, Beach 35 is tide-only for H3 and the second compound box search moves on.
 5. **Cost.** CPU ~20-30 min, no GPU.
 
+## A1 (12 Dec 2026 17:35Z, tidal's guard, sent to THE-COW before any rows were reported)
+Before any per-sensor read, drop held-out days ±1 day: tidal TEST/SEALED 13 Jan 2024, 9 Mar 2024, 19-22 Sep 2024, 18 Oct 2024, 26 Jun 2025, 21-22 Aug 2025, 15 Jun 2026, 10-13 Aug 2026, 28 Sep 2026 (benchmarks/tidal/FASTLOOP.md), and compound held-out 26-27 Sep 2026. Filter by date first; report only the count dropped; rank what is left.
+
 ## Result (append only, never edit the lines above)
