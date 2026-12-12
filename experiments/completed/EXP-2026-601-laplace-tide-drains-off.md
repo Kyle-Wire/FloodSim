@@ -130,3 +130,10 @@ No change to the engine or the report: sea-level report records are gauge-based 
 - Next most informative step (cheap, no new run): from L1's saved outputs, the pool level over time (rising = slow fill,
   flat = cut off), whether infiltration was on, the volume in m³, and a cell-by-cell compare with still water. Asked of
   the device session 12 Dec.
+
+### Follow-up readout (12 Dec, saved L1/L2 outputs only, no new runs; files `L1-L2-followup.json`, `L1-end-vs-still-water.png`)
+- **Pool nearest the site was still rising at the end of L1.** Level rebuilt from first-wet times, so it's an estimate: about 0.523 m at 8 h, then 0.535, 0.546, 0.558 and 0.564 m at 12 h, about 1.2 cm/h. The hollow held about 1,110 m³ against 19,750 m³ at still water. At the late rate (about 110 m³/h) it would need roughly a week to fill. This supports slow fill over the shallow lip (H2), not a cut-off.
+- **Cell compare, L1 end vs still water at 1.91 m (1 m² cells):** 369,014 wet in both, 37,592 still-water only, 335 model only. 81 % of the still-water-only cells (30,578) are one patch around the site; the next largest patch is 115. So outside the site's hollow the run matches the fill.
+- **Infiltration was on** (Green-Ampt, normal wetness), taking 8,689 m³ in L1 and 13,816 m³ in L2. That explains the wet share receding while the lake was held. Both runs started dry (0 m³; the "gauge" start applied nothing).
+- **Books in m³:** -131 (L1) and -467 (L2) against 176,159 and 627,627 m³ on the surface. Small.
+- **Reading:** the tide edge reproduces still water wherever the head over the way in is large. Near a spill level it fills on the order of days, not hours. For still-water sea-level levels this is a known limit of a dynamic run with a finite hold, not a fault. A bathtub fill is the upper bound there.
