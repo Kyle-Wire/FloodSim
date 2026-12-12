@@ -359,3 +359,10 @@ From the compound thread's 29 Sep 2023 runs (FloodSim PR 64; a different storm, 
   turned. For 102nd St the level-against-time print (A6.1) is read for this: does the model's water arrive later
   than the sensor's onset? No change to the verdict rule.
 - calibration.csv reads the 2 m cell. The A5 read (score.py) already uses the lidar ground at the point; no change.
+
+**A7 (12 Dec 2026, 17:40Z): held-out exposure at Beach 35 St/Beach Channel Dr.** Compound's THE-COW session saw Beach 35 St
+flood rows (start, end, depth, duration) for 9 Mar 2024 (SEALED, two rows) and 12 Jan 2024 (inside the 13 Jan 2024 TEST
+episode's ±1 day) before a date guard was in place (compound EXP-2026-513 A2, a0ea095). Nothing was matched with rain or tide or
+used. Rule: Beach 35 St is marked SEEN for the 13 Jan 2024 TEST and 9 Mar 2024 SEALED episodes and is left out of those
+episodes' scores; every other sensor and episode is unaffected. The tidal thread itself read Beach 35 rows only for DEV
+windows (8-10 Jan 2024, 18-20 Aug 2024, 13-16 Nov 2024, 17-20 Apr 2026) on 12 Dec 17:32Z.
