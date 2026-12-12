@@ -55,4 +55,14 @@ Champion commit: main ea6fae7   Candidate branch/commit: claude/project-thread-2
 5. **Cost.** CPU minutes (about 200k wet cells x 40k steps). Data: hgrid.ll 339 MB (NODD S3), HURDAT2 (nhc.noaa.gov),
    CO-OPS water level and predictions (api.tidesandcurrents.noaa.gov). No GPU.
 
+**Amendment A1 (12 Dec 2026, ~19:25Z, before any storm run; only the grid build and the gauge file have been made,
+no model level computed).** (1) "Node depths averaged into cells" is done as: each 1/96 deg cell = mean of 4 x 4
+sub-points, each linearly interpolated inside its mesh triangle (`regional/build-grid.mjs`); a cell with any sub-point
+outside the mesh is land wall. Reason: the mesh is coarse offshore (many cells hold no node) and a plain node mean
+would leave holes. (2) Gauges are read at the nearest cell whose bed is below -0.5 m (always water), not "nearest wet
+cell", so a gauge never reads a cell that is only briefly wet. (3) Extra gauges' series fetched by
+`regional/fetch-coops.py` (data/michael-coops-series.json); no value printed or plotted before the run. EXP-411 (c)
+first failed with an impulsive start (a free seiche left in a near-frictionless 4 km deep basin: 0.577 vs 0.497 m);
+the test now deepens the low over 2 days and passes at 0.4973 vs 0.4973 m. No solver change.
+
 ## Result (append only, never edit the lines above)
