@@ -17,4 +17,7 @@ Before any per-sensor read, drop held-out days ±1 day: tidal TEST/SEALED 13 Jan
 - Guard widened: compound's own held-out days ±1 day are added (benchmarks/compound/FASTLOOP.md): TEST 14 Jul 2025, 20 May 2026, 3 Aug 2026, 23 Aug 2026; SEALED 31 Jul 2025, 18 Jul 2026, 7 Aug 2026, 12 Nov 2026. A1 left them out, which was my miss. The filter runs on dates alone before any depth, onset or rain is read.
 - The 10 Jan 2024 event, if it qualifies, is listed and flagged "seen before analysis".
 
+## A3 (12 Dec 2026 17:36Z): coordinator ruling
+The two seen held-out episodes at Beach 35 St (9 Mar 2024; 12-13 Jan 2024) are now spent (DEV), and tidal drops them from its exam. They stay filtered out of this search. The date filter runs first in every search from now on.
+
 ## Result (append only, never edit the lines above)
