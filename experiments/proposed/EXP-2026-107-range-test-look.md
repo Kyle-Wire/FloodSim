@@ -64,3 +64,7 @@ gauge_cells.json; files in `benchmarks/cycles/c3/exp107/hang-03080000/`). 7 cand
 Change: one rule for any scorable count n >= 6: pass if the count inside band80 is at least k(n), the largest k with
 P(>= k | 80 % coverage) >= 0.79 (n = 8: 6, P 0.797; n = 7: 5, P 0.85; n = 6: 4, P 0.90). Fewer than 6 scorable: no verdict.
 The failed site is reported as a tool fault, not as outside the band. The hang goes to the core section as a finding.
+A2 correction (12 Dec ~01:40Z, still before any look): core thread (EXP-2026-700) reads the code: the run did NOT end early.
+Model time restarts after the fill, so 20.25 h is the planned end of step 3. No gauge_cells.json was written because the app
+drops a steady-test gauge whose 4 m cell is a wall / outside the ring / off the grid, and run-dry.mjs waited for that file.
+So 03080000 fails P2 on RT-3's own rule (no gauge cell read), not a tool fault. The A2 count rule is unchanged.
