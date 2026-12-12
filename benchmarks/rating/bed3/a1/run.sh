@@ -20,6 +20,7 @@ done
 say "c1 rehearsal over; waiting for the GPU"
 for attempt in 1 2 3; do
   bash "$CHI/tools/gate2/wait_for_gpu.sh" 48 2>&1 | tee -a "$LOG"
+  { g=$?; [[ "$g" == 0 ]] || { echo "$(date -u +%FT%TZ)  GPU gate refused or gave up (rc=$g): not starting (rule 8)" | tee -a "$LOG"; exit "$g"; }; }
   node benchmarks/rating/bed3/a1/run-queue.mjs 2>&1 | tee -a "$LOG"; rc=${PIPESTATUS[0]}
   if [[ "$rc" == 0 ]]; then say "ALL_DONE"; say "rc=0"; exit 0; fi
   say "queue FAILED (attempt $attempt of 3, rc=$rc); scored jobs are kept, retrying in 10 min"
