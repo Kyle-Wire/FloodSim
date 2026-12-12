@@ -1,0 +1,42 @@
+2:18:17 PM  RT-3 01452000 A peaks: opening
+2:20:42 PM    layer: DEM 2,032 × 1,536 at 1 mnative # m lidar · PA_Northcentral_2019_B19, PA_AllentownOrthoLidar_D24
+2:20:42 PM    layer: 5,533 buildings, 743 road segmentsOpenStreetMap contributors, ODbL
+2:20:42 PM    layer: NLCD 2021 land cover → Manning’s n, impervious %
+2:20:42 PM    layer: 41 soil map units → infiltrationB, A, D, urban/none
+2:20:42 PM    layer: Terrain conditioned53.21 ha buildings as walls · 48.59 ha streets (lidar curbs kept as surveyed) · 0 mapped culverts linked · 1 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments, 0 
+2:20:42 PM  RT-3 01452000 A peaks: Run clicked
+2:23:12 PM    Opened project RT-3 01452000 A peakssaved 
+2:23:12 PM    River inflow: steady-flow test at Jordan Creek: 478.60 m³/s for 330 min, 376.60 m³/s for 330 min, 174.40 m³/s for 330 minbenchmarks/rating
+2:23:12 PM    Fill: 1 of 11 h at 478.6 m³/s (1,722,002 m³ in)
+2:24:12 PM    Fill: 2 of 11 h at 478.6 m³/s (3,444,972 m³ in)
+2:25:42 PM    Fill: 3 of 11 h at 478.6 m³/s (5,168,184 m³ in)
+2:27:12 PM    Fill: 4 of 11 h at 478.6 m³/s (6,891,489 m³ in)
+2:28:42 PM    Fill: 5 of 11 h at 478.6 m³/s (8,614,793 m³ in)
+2:30:12 PM    Fill: 6 of 11 h at 478.6 m³/s (10,338,095 m³ in)
+2:31:42 PM    Fill: 7 of 11 h at 478.6 m³/s (12,061,397 m³ in)
+2:33:12 PM    Fill: 8 of 11 h at 478.6 m³/s (13,784,699 m³ in)
+2:34:42 PM    Fill: 9 of 11 h at 478.6 m³/s (15,508,001 m³ in)
+2:36:12 PM    Fill: 10 of 11 h at 478.6 m³/s (17,229,793 m³ in)
+2:37:42 PM    Fill: 11 of 11 h at 478.6 m³/s (18,951,413 m³ in)
+2:37:42 PM    Settled after 11 h of fill
+2:37:42 PM    Fill: 11 h at 478.6 m³/s before the steps (18,951,413 m³ in, 1002.5 s)
+2:37:42 PM    model time 0.1 h
+2:39:14 PM    model time 1.1 h
+2:40:44 PM    model time 2.2 h
+2:42:15 PM    model time 3.3 h
+2:44:45 PM    model time 5.0 h
+2:46:15 PM    model time 6.1 h
+2:47:45 PM    Checkpoint at 7:07 of the run: 36 MB in 3.1 s
+2:47:45 PM    model time 7.2 h
+2:49:15 PM    model time 8.3 h
+2:50:15 PM    model time 9.0 h
+2:51:45 PM    model time 10.1 h
+2:53:15 PM    model time 11.2 h
+2:54:46 PM    model time 12.3 h
+2:55:46 PM    model time 13.1 h
+2:57:16 PM    model time 14.3 h
+2:57:46 PM    Checkpoint at 14:38 of the run: 36 MB in 3.2 s
+2:58:16 PM    model time 15.1 h
+2:59:46 PM    model time 16.3 h
+3:00:46 PM  RT-3 01452000 A peaks: filed 2026-12-12_150004
+3:00:46 PM  queue done
