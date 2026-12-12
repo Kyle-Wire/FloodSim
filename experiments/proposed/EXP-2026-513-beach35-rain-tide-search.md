@@ -12,4 +12,9 @@ Champion: none   Candidate: none   Flood type: compound (H3 second box)   Bucket
 ## A1 (12 Dec 2026 17:35Z, tidal's guard, sent to THE-COW before any rows were reported)
 Before any per-sensor read, drop held-out days ±1 day: tidal TEST/SEALED 13 Jan 2024, 9 Mar 2024, 19-22 Sep 2024, 18 Oct 2024, 26 Jun 2025, 21-22 Aug 2025, 15 Jun 2026, 10-13 Aug 2026, 28 Sep 2026 (benchmarks/tidal/FASTLOOP.md), and compound held-out 26-27 Sep 2026. Filter by date first; report only the count dropped; rank what is left.
 
+## A2 (12 Dec 2026 ~17:45Z, before any analysis): exposure disclosure and fuller guard
+- Disclosure: before A1 reached THE-COW, the session there had seen four Beach 35 St flood rows (start, end, depth, duration). Two were on 9 Mar 2024, a tidal SEALED day: seen in a text search for position flags during EXP-509. One was on 12 Jan 2024, the day before a tidal TEST day, and one on 10 Jan 2024, outside the guard; both were seen while checking the event file for 513. It also saw that the file holds 77 rows for this sensor. None of these numbers was used in EXP-509 to 512, none was matched with rain or tide, and the depths are not repeated here. Treatment of the two held-out episodes at this sensor is tidal's call (suggested: mark Beach 35 St as seen for them and leave it out when they are scored).
+- Guard widened: compound's own held-out days ±1 day are added (benchmarks/compound/FASTLOOP.md): TEST 14 Jul 2025, 20 May 2026, 3 Aug 2026, 23 Aug 2026; SEALED 31 Jul 2025, 18 Jul 2026, 7 Aug 2026, 12 Nov 2026. A1 left them out, which was my miss. The filter runs on dates alone before any depth, onset or rain is read.
+- The 10 Jan 2024 event, if it qualifies, is listed and flagged "seen before analysis".
+
 ## Result (append only, never edit the lines above)
