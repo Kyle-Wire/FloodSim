@@ -59,7 +59,9 @@ Caveat: the Linden worst node must be identified before reading any Linden arm f
 - Real-basin arm: DEP basins laid onto each run's own network.json (rebuilding the synthetic network in code moved
   inverts by up to 0.22 m, so it was not used). Each basin joins the nearest pipe within 30 m. Bell 105 attached / 10
   dropped, Wallabout 146 / 4, Linden 82 / 2. Run nodes kept with inverts within 1 mm (Bell, Wallabout), 95 of 96
-  within 3 cm (Linden).
-- Bell 10-min probe with real basins: surface books close (-4e-11 %). SWMM continuity reads -20 % at 10 min on both
-  arms (tiny volumes, ~3 m3 stored beyond in-out, likely initial node depth); the full assumed runs closed at -0.1 %.
+  within 3 cm (Linden). Unaccounted basins (neither attached nor dropped): Bell 6, Wallabout 7,
+  Linden 10; their fate is not yet traced.
+- Bell 10-min probe with real basins: surface books close (-4e-11 %). SWMM continuity reads -20 % at 10 min on the real arm
+  (tiny volumes, ~3 m3 stored beyond in-out, cause not traced; the assumed arm was not probed at 10 min); the full
+  assumed runs closed at -0.1 %.
   Recheck at full length before reading any arm.
