@@ -20,9 +20,12 @@ SP = json.load(open(D('michael-sensor-peaks.json'), encoding='utf-8'))
 P = [p for p in SP['peaks'] if p['peak_stage_ft'] is not None and 'NAVD' in str(p['datum']).upper()]
 
 
-def when(p):
-    try: return dt.datetime.fromisoformat(str(p['peak_date']).replace('Z', '')[:19])
+TZ = {'UTC': 0, 'GMT': 0, 'EST': -5, 'EDT': -4, 'CST': -6, 'CDT': -5}
+def when(p):                                     # peak time in UTC; a time with an unknown zone is not timed
+    try: t = dt.datetime.fromisoformat(str(p['peak_date']).replace('Z', '')[:19])
     except ValueError: return None
+    z = str(p.get('time_zone') or 'UTC').upper()
+    return t - dt.timedelta(hours=TZ[z]) if z in TZ else None
 
 
 for p in P:

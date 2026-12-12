@@ -47,14 +47,14 @@ link = {}
 for f in files:
     s = ref(f.get('sensor')) or f.get('instrument_id')
     if s in SENS and f.get('peak_summary') is not None: link.setdefault(s, set()).add(ref(f['peak_summary']))
-DAT = {d.get('datum_id', d.get('id')): d.get('datum_abbreviation') or d.get('datum_name') for d in get('/verticaldatums/')}
+DAT = {d.get('id'): d.get('abbreviation') or d.get('name') for d in get('/verticaldatums/')}
 peaks, odd = [], set()
 for s, ids in sorted(link.items()):
     for pid in sorted(ids):
         p = get(f'/peaksummaries/{pid}')
         if 'peak_stage' not in p: odd |= set(p); continue
         peaks.append({'sensor': s, 'site': SENS[s]['site'], 'lat': SENS[s]['lat'], 'lon': SENS[s]['lon'], 'water': SENS[s]['water'], 'peak_summary': pid,
-                      'peak_stage_ft': p.get('peak_stage'), 'peak_date': p.get('peak_date'), 'datum': DAT.get(p.get('vdatum_id'), p.get('vdatum_id')),
+                      'peak_stage_ft': p.get('peak_stage'), 'peak_date': p.get('peak_date'), 'datum': DAT.get(p.get('vdatum'), p.get('vdatum')), 'time_zone': p.get('time_zone'),
                       'estimated': p.get('is_peak_stage_estimated'), 'time_estimated': p.get('is_peak_time_estimated')})
 made = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
 json.dump({'made': made, 'storm': '2018 Michael', 'bucket': 'TEST', 'note': 'TEST marks only; SEALED rows were cut to their id while parsing.', 'marks': marks},

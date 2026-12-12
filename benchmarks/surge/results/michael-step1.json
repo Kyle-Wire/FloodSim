@@ -1,0 +1,38 @@
+{
+ "rule": "sensor edge holds if median |miss| over non-wave TEST marks beats the gauge by >= 0.0508 m",
+ "dropped": {
+  "no sensor 0.5-60 km": 81,
+  "indoors or quality below Fair": 75,
+  "no complete gauge within 60 km": 39,
+  "no elevation": 7
+ },
+ "sensors": {
+  "navd88": 0,
+  "suspect": 0
+ },
+ "gauges_complete": [
+  "8727520",
+  "8728690",
+  "8729108",
+  "8729210"
+ ],
+ "non_wave": {
+  "n": 0,
+  "cells": 0,
+  "gauge_median_abs": null,
+  "gauge_lean": null,
+  "sensor_median_abs": null,
+  "sensor_lean": null
+ },
+ "wave_flagged": {
+  "n": 0,
+  "cells": 0,
+  "gauge_median_abs": null,
+  "gauge_lean": null,
+  "sensor_median_abs": null,
+  "sensor_lean": null
+ },
+ "by_water": {},
+ "gain_m": null,
+ "verdict": null
+}

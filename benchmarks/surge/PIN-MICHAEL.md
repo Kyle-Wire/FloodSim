@@ -18,3 +18,9 @@ read." This file is that pin. The pinned commit is the one that adds this file (
   same marks (non-wave). Gauge-edge model: reported, no pass line. Wave-flagged marks scored apart.
 - **Known thinness** (written now): only 2 non-wave boxes (sound, river; 10 marks) can carry the step 2 line; all
   picked boxes share one gauge (Apalachicola 8728690, 38-89 km). Step 1 over all scorable TEST marks is the stronger test.
+
+## Changes after the pin (mechanical only)
+- 12 Dec, after the first TEST fetch (no value looked at): STN peak summaries carry the datum as `vdatum` (an id into
+  /verticaldatums/, `abbreviation`), not `vdatum_id`, so every sensor datum came back empty and step 1 had 0 usable
+  sensors. Fixed the two field names in fetch-michael-test.py and kept `time_zone` (peak times may be local);
+  the sensor fetch is rerun. Found from the schema keys only; no peak, stage or mark value was printed.
