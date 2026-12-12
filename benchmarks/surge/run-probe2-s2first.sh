@@ -14,6 +14,7 @@ say "surge probe 2, S2 stage: FloodSim $(git rev-parse --short HEAD), pid $$, 4 
 Q=("Surge NJ-1348--1856 S2" "Surge NJ-1348--1857 S2" "Surge CT-1372--1828 S2" "Surge CT-1371--1835 S2")
 for attempt in 1 2 3; do
   bash "$CHI/tools/gate2/wait_for_gpu.sh" 48 2>&1 | tee -a "$LOG"
+  { g=$?; [[ "$g" == 0 ]] || { echo "$(date -u +%FT%TZ)  GPU gate refused or gave up (rc=$g): not starting (rule 8)" | tee -a "$LOG"; exit "$g"; }; }
   # run.mjs ends with ALL_DONE / rc=; this stage is not the end of the probe, so those lines are renamed
   node benchmarks/surge/run.mjs "${Q[@]}" 2>&1 | sed -u 's/ALL_DONE/S2 stage done/; s/^rc=/S2 stage rc=/' | tee -a "$LOG"; rc=${PIPESTATUS[0]}
   if [[ "$rc" == 0 ]]; then echo "surge's 4 gauge-blend runs finished $(date -u +%FT%TZ)" > "$LOGS/pluvial-probe2.go"; echo "blend runs done, holding for pluvial ALL_DONE" >> "$LOG"; exit 0; fi

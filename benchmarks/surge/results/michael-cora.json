@@ -1,0 +1,48 @@
+{
+ "rule": "CORA shape holds if median |miss| over non-wave TEST marks beats the gauge by >= 0.0254 m",
+ "dropped_no_cora_node": 0,
+ "cora_at_gauges": {
+  "8727520": {
+   "cora_msl": 1.9252419426300789,
+   "obs_navd": 1.717
+  },
+  "8728690": {
+   "cora_msl": 2.1153770457108982,
+   "obs_navd": 2.613
+  },
+  "8729108": {
+   "cora_msl": 1.1409485633703906,
+   "obs_navd": 1.856
+  },
+  "8729210": {
+   "cora_msl": 1.2190452322830805,
+   "obs_navd": 1.439
+  }
+ },
+ "non_wave": {
+  "n": 11,
+  "cells": 5,
+  "gauge_median_abs": 0.411,
+  "gauge_lean": -0.411,
+  "cora_median_abs": 0.988,
+  "cora_lean": -0.988
+ },
+ "wave_flagged": {
+  "n": 70,
+  "cells": 26,
+  "gauge_median_abs": 0.494,
+  "gauge_lean": -0.472,
+  "cora_median_abs": 0.55,
+  "cora_lean": -0.518
+ },
+ "all": {
+  "n": 81,
+  "cells": 30,
+  "gauge_median_abs": 0.476,
+  "gauge_lean": -0.465,
+  "cora_median_abs": 0.57,
+  "cora_lean": -0.55
+ },
+ "gain_m": -0.577,
+ "verdict": "DOES NOT HOLD"
+}

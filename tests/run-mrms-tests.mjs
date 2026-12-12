@@ -10,7 +10,7 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
 const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol;
 
 /** A PNG of W × H values, each row written with filters[row % filters.length]: 8-bit palette, or 16-bit grey (bits 16). */
-function encodePNG(W, H, data, filters = [0], bits = 8) {
+function encodePNG(W, H, data, filters = [0], bits = 8, grey = false) {
   const bpp = bits / 8, RB = W * bpp, bytes = new Uint8Array(H * RB);
   for (let k = 0; k < W * H; k++) if (bpp === 1) bytes[k] = data[k]; else { bytes[2 * k] = data[k] >> 8; bytes[2 * k + 1] = data[k] & 255; }
   const raw = new Uint8Array(H * (RB + 1));
@@ -24,8 +24,8 @@ function encodePNG(W, H, data, filters = [0], bits = 8) {
     }
   }
   const chunk = (type, body) => { const b = Buffer.alloc(12 + body.length); b.writeUInt32BE(body.length, 0); b.write(type, 4, 'latin1'); Buffer.from(body).copy(b, 8); return b; }; // CRC left 0: not checked
-  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(W, 0); ihdr.writeUInt32BE(H, 4); ihdr[8] = bits; ihdr[9] = bpp === 1 ? 3 : 0;
-  return new Uint8Array(Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk('IHDR', ihdr), ...(bpp === 1 ? [chunk('PLTE', Buffer.alloc(768))] : []), chunk('IDAT', deflateSync(Buffer.from(raw))), chunk('IEND', Buffer.alloc(0))]));
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(W, 0); ihdr.writeUInt32BE(H, 4); ihdr[8] = bits; ihdr[9] = bpp === 1 && !grey ? 3 : 0;
+  return new Uint8Array(Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk('IHDR', ihdr), ...(bpp === 1 && !grey ? [chunk('PLTE', Buffer.alloc(768))] : []), chunk('IDAT', deflateSync(Buffer.from(raw))), chunk('IEND', Buffer.alloc(0))]));
 }
 /** A gauge-corrected MRMS GRIB2 file: the CONUS grid, PNG packing (R, E, D), the 16-bit image of X values. */
 function encodeGRIB(png, { R = -30, E = 0, D = 1, gzip = true, nx = GRID.nx } = {}) {
@@ -88,6 +88,12 @@ function encodeGRIB(png, { R = -30, E = 0, D = 1, gzip = true, nx = GRID.nx } = 
   check('GRIB2: not gzipped, other scaling', near(raw[1], 0.6, 1e-6) && near(raw[2], 2.6, 1e-6), Array.from(raw.slice(0, 3)).join(' '));
   let threw = false; try { await decodeGribWindow(encodeGRIB(encodePNG(100, H, X.subarray(0, 300), [0], 16), { nx: 100 }), { r0: 0, r1: 1, c0: 0, c1: 2 }); } catch { threw = true; }
   check('GRIB2: another grid is refused', threw);
+  // some hours are packed as an 8-bit grey PNG (40 of 836 hours over Beach 35 St, 2023-2026; EXP-2026-513)
+  const X8 = new Uint8Array(W * H); [[0, 2, 0], [0, 3, 30], [0, 4, 130], [1, 2, 31], [2, 4, 255]].forEach(([r, c, v]) => { X8[r * W + c] = v; });
+  const v8 = await decodeGribWindow(encodeGRIB(encodePNG(W, H, X8, [0, 4], 8, true)), win);
+  check('GRIB2: 8-bit grey PNG packing reads like 16-bit', Number.isNaN(v8[0]) && v8[1] === 0 && near(v8[2], 10, 1e-6) && near(v8[3], 0.1, 1e-6) && near(v8[8], 22.5, 1e-6), Array.from(v8).join(' '));
+  threw = false; try { const p = encodePNG(4, 2, new Uint8Array(8), [0], 8, true); p[25] = 4; await decodeWindow(p, { r0: 0, r1: 1, c0: 0, c1: 1 }); } catch { threw = true; }
+  check('decode refuses an 8-bit grey+alpha PNG', threw);
 }
 
 // ---- pixel window and interpolation

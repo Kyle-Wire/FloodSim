@@ -1,5 +1,5 @@
 {
- "made": "2026-12-07T15:44:01.357Z",
+ "made": "2026-12-12T07:26:50.418Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -1800,6 +1800,278 @@
     }
    ],
    "checked": "2026-12-07T15:44:01.356Z"
+  },
+  {
+   "id": "03080000",
+   "pass": false,
+   "why": "P2 fail: no gauge cell read (gauge dropped by app, no gauge_cells.json)",
+   "checked": "2026-12-12T01:36:10.079Z",
+   "note": "both tries ran to the planned end (model time restarts after the fill; 20.25 h = end of step 3) and saved without gauge_cells.json; earlier recorded as a hang/tool failure (corrected 12 Dec, A2 correction)"
+  },
+  {
+   "id": "01408000",
+   "project": "RT-3 01408000 A dry",
+   "run": "2026-12-12_001401",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Manasquan River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9734,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9884,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9968,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 7,
+      "driftMm": 0
+     }
+    }
+   ],
+   "checked": "2026-12-12T05:14:38.607Z"
+  },
+  {
+   "id": "04072076",
+   "project": "RT-3 04072076 A dry",
+   "run": "2026-12-12_005146",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "NLDI main stem"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1,
+     "wetCells": 182,
+     "deepCells": 182,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 8
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0078,
+     "wetCells": 182,
+     "deepCells": 182,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 1.0185,
+     "wetCells": 182,
+     "deepCells": 182,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 1,
+     "samples": 8
+    }
+   ],
+   "checked": "2026-12-12T05:52:59.718Z"
+  },
+  {
+   "id": "01607500",
+   "project": "RT-3 01607500 A dry",
+   "run": "2026-12-12_012103",
+   "pass": false,
+   "why": "gauge section passes 32 % of the top inflow (90 % needed); no gauge cell over 10 cm at step 1, 2, 3; not steady at step 1L, 2L, 3L (L level, Q flow, R ordering; Revision 2: 20 min where 10 min has under 5 readings)",
+   "setup": "invalid: no water at the gauge at the top step",
+   "entry": [
+    "South Fork South Branch Potomac River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.3165,
+     "wetCells": 0,
+     "deepCells": 0,
+     "steadyLevel": false,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 6
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.3562,
+     "wetCells": 0,
+     "deepCells": 0,
+     "steadyLevel": false,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 6
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.3997,
+     "wetCells": 0,
+     "deepCells": 0,
+     "steadyLevel": false,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 7
+    }
+   ],
+   "checked": "2026-12-12T06:22:17.992Z"
+  },
+  {
+   "id": "06102500",
+   "project": "RT-3 06102500 A dry",
+   "run": "2026-12-12_015329",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Teton River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1,
+     "wetCells": 32,
+     "deepCells": 32,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 9,
+      "driftMm": 0
+     }
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0008,
+     "wetCells": 32,
+     "deepCells": 32,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9999,
+     "wetCells": 31,
+     "deepCells": 31,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-12T06:54:36.304Z"
+  },
+  {
+   "id": "03173000",
+   "project": "RT-3 03173000 A dry",
+   "run": "2026-12-12_022551",
+   "pass": false,
+   "why": "no gauge cell over 10 cm at step 1, 2, 3; not steady at step 1L, 2L, 3L (L level, Q flow, R ordering; Revision 2: 20 min where 10 min has under 5 readings)",
+   "setup": "invalid: no water at the gauge at the top step",
+   "entry": [
+    "NLDI main stem"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9627,
+     "wetCells": 0,
+     "deepCells": 0,
+     "steadyLevel": false,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 6
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9995,
+     "wetCells": 0,
+     "deepCells": 0,
+     "steadyLevel": false,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 7
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9991,
+     "wetCells": 0,
+     "deepCells": 0,
+     "steadyLevel": false,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 7
+    }
+   ],
+   "checked": "2026-12-12T07:26:50.417Z"
+  },
+  {
+   "id": "06625000",
+   "project": "RT-3 06625000 A dry",
+   "run": null,
+   "pass": null,
+   "why": "not run: experiment closed, no verdict possible",
+   "setup": "not run",
+   "note": "EXP-2026-107 closed by coordinator at 3 of 8 P2 passers (max 5 < 6, A2): stopped while waiting at the GPU gate (07:26:53Z); no dry run started, no run filed. Not a fail.",
+   "checked": "2026-12-12T07:27:55Z"
+  },
+  {
+   "id": "01487000",
+   "project": "RT-3 01487000 A dry",
+   "run": null,
+   "pass": null,
+   "why": "not run: experiment closed, no verdict possible",
+   "setup": "not run",
+   "note": "EXP-2026-107 closed by coordinator at 3 of 8 P2 passers (max 5 < 6, A2): never started. Not a fail.",
+   "checked": "2026-12-12T07:27:55Z"
   }
  ]
 }

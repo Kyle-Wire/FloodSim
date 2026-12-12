@@ -1,0 +1,50 @@
+7:34:42 PM  RT-3 03080000 A dry: opening
+7:35:50 PM  RT-3 03080000 A dry: Run clicked
+7:46:15 PM    Opened project RT-3 03080000 A drysaved 
+7:46:15 PM    River inflow: steady-flow test at Laurel Hill Creek: 209.83 m³/s for 405 min, 115.88 m³/s for 405 min, 64.00 m³/s for 405 minbenchmarks/rating
+7:46:15 PM    Fill: 1 of 13.5 h at 209.828 m³/s (754,962 m³ in)
+7:47:15 PM    Fill: 2 of 13.5 h at 209.828 m³/s (1,510,344 m³ in)
+7:48:15 PM    Fill: 3 of 13.5 h at 209.828 m³/s (2,265,639 m³ in)
+7:49:45 PM    Fill: 4 of 13.5 h at 209.828 m³/s (3,020,841 m³ in)
+7:51:15 PM    Fill: 5 of 13.5 h at 209.828 m³/s (3,776,068 m³ in)
+7:52:15 PM    Fill: 6 of 13.5 h at 209.828 m³/s (4,531,264 m³ in)
+7:53:45 PM    Fill: 7 of 13.5 h at 209.828 m³/s (5,286,460 m³ in)
+7:55:15 PM    Fill: 8 of 13.5 h at 209.828 m³/s (6,041,656 m³ in)
+7:56:15 PM    Fill: 9 of 13.5 h at 209.828 m³/s (6,796,853 m³ in)
+7:57:45 PM    Fill: 10 of 13.5 h at 209.828 m³/s (7,552,049 m³ in)
+7:59:15 PM    Fill: 11 of 13.5 h at 209.828 m³/s (8,307,245 m³ in)
+8:00:15 PM    Fill: 12 of 13.5 h at 209.828 m³/s (9,062,441 m³ in)
+8:01:45 PM    Fill: 13 of 13.5 h at 209.828 m³/s (9,817,637 m³ in)
+8:02:15 PM    Settled after 13.5 h of fill
+8:02:15 PM    Fill: 13.5 h at 209.828 m³/s before the steps (10,195,235 m³ in, 1580.6 s)
+8:02:15 PM    model time 0.1 h
+8:03:46 PM    model time 2.1 h
+8:05:16 PM    model time 4.1 h
+8:06:46 PM    model time 6.1 h
+8:08:16 PM    model time 8.1 h
+8:09:46 PM    model time 10.1 h
+8:11:17 PM    model time 12.2 h
+8:12:17 PM    Checkpoint at 13:26 of the run: 20 MB in 1.4 s
+8:12:47 PM    model time 14.3 h
+8:13:17 PM    model time 15.0 h
+8:14:48 PM    model time 17.3 h
+8:16:48 PM    model time 20.2 h
+8:17:18 PM    model time 20.3 h
+8:17:48 PM    model time 20.3 h
+8:18:18 PM    model time 20.3 h
+8:18:48 PM    model time 20.3 h
+8:19:18 PM    model time 20.3 h
+8:19:48 PM    model time 20.3 h
+8:20:18 PM    model time 20.3 h
+8:20:48 PM    model time 20.3 h
+8:21:18 PM    model time 20.3 h
+8:21:48 PM    model time 20.3 h
+8:22:18 PM    model time 20.3 h
+8:22:48 PM    model time 20.3 h
+8:23:18 PM    model time 20.3 h
+8:23:48 PM    model time 20.3 h
+8:24:18 PM    model time 20.3 h
+8:24:48 PM    model time 20.3 h
+8:25:18 PM    model time 20.3 h
+8:25:48 PM    model time 20.3 h
+8:26:18 PM    model time 20.3 h
