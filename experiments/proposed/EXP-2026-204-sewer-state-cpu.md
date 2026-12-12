@@ -115,3 +115,15 @@ Wallabout 0-2, Linden 5-6.5. H4 reading: the halving effect at a site = P minus 
 written, and reported beside P - C; a pass with P - C < 2 in at Bell or Wallabout means the coupled pipes, not the
 halving, did the work, and earns no follow-up proposal by itself.
 Disclosure: Bell P (9.84 in) was known when A2 was written; Bell's C forecast was made from EXP-201/step 0, not from it.
+
+### Arm P result (12 Dec 2026, 18:43Z; device 3db77f0, ace8f4e, 80f3382). Control C still running
+| Site | Sensor | P sensor-cell peak | Miss | Forecast P | M15 | Surcharged nodes | Backflow near sensor (m3) |
+|---|---|---|---|---|---|---|---|
+| Bell | 11.1 | 9.84 | -1.3 | 0-6 (missed high) | 19.37 | 65 | 212 |
+| Wallabout | 18.1 | 5.49 | -12.6 | 0-4 (missed high) | 17.96 | 57 | 101 |
+| Linden | 0 (unconfirmed) | 14.61 | +14.6 | 5.5-8 (missed high) | 19.26 | 20 | 18 |
+Books close <= 2e-11 %; SWMM continuity -0.02 to -0.03 %, no flooding. Pass line on P: FAIL (Wallabout 12.6 in short,
+Linden 14.6 > 8.0). Wallabout's sensor cell wet only ~1 h (4.2 in at 15.5 h, dry by 16.5 h). Linden P includes the
+tide boundary (20,181 m3 net in over the edge), so Linden P vs EXP-201 is not like-for-like; C gives the comparison.
+Under A2 the reading waits for C (P - C per site). Wallabout is >6 in short under P: H4 as "half-size pipes" is
+dropped there regardless of C.
