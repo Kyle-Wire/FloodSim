@@ -79,7 +79,7 @@ ground instead of 3DEP (A6.1 split-half test failed, ground stays 3DEP).
 fix of the shore-outfall backflow balance; it is re-proposed with the fixed commit. No GPU time used.
 
 **Correction (12 Dec 2026, 16:55Z).** "No GPU time used" above is not confirmed: TR had started on THE-COW at about
-16:17Z, and compound asked the device session to stop it. GPU minutes used are to be filled in from the device's report.
+16:17Z, and compound asked the device session to stop it. GPU used: 343 s (5.7 min), 16:17Z to 16:23Z (compound, from exp.py "stopped" record).
 No TR output is read or scored.
 
 **Amendment 2, before any rerun (12 Dec 2026, 16:55Z).** Core's fix is FloodSim PR 78 (EXP-2026-704, switch stageNet =
