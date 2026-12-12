@@ -19,3 +19,19 @@ Why this test and not a lighter one: the build checks (EXP-509, EXP-511) are don
 - If step 0 closes 512, tidal's EXP-2026-305 still runs after 304 on its own approval.
 
 ## Result (append only, never edit the lines above)
+
+### Result (12 Dec 2026 ~17:50Z, step 0 only, THE-COW via RC, CPU; sparc-scratch\compound-probe\exp512\rain-step0.json)
+
+**CLOSED by step 0: "no compound event at Beach 35". No run made, no GPU used.**
+
+| Rain (mm) | 19 Apr 2026 (HW 01:54Z) | 15 Nov 2024 (HW 12:18Z) |
+|---|---|---|
+| ±6 h, MRMS gauge-corrected at the sensor | 0 | 0 |
+| ±6 h, MRMS edgemere box mean | 0 | 0 |
+| ±6 h, JFK ASOS | 0.25 | 0 |
+| A5.2 window (−12/+6 h), MRMS at the sensor | 0 | 0 |
+| A5.2 window, JFK | 0.25 | 0 |
+
+The only rain is one 0.25 mm JFK tip at 07-08Z 19 Apr (a trace, ≥ 5 h after high water, ~5 km north). MRMS came from NOAA open data on AWS, 38/38 hourly files. Reading check: 29 Sep 2023 one hour gives 16.2 mm at JFK from both this copy and the Hamilton file. JFK 1-min record is missing 2-3 of 1,080 minutes per event. MRMS clock hours slightly over-cover the windows.
+
+Per A1, tidal's EXP-2026-305 (tide-only) runs on its own approval after 304 and is clean on rain for both windows. Next (new proposal): a CPU search of Beach 35th's logged floods for one with ≥ 5 mm near high water.
