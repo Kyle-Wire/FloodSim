@@ -37,7 +37,7 @@ for r in rows:
 inside5 = [r for r in rows if num(r['worst'])]
 top = lambda b: 999 if b == 21 else b                 # bin b = b-1 to b ft
 env = lambda k: [r for r in inside5 if num(r[f'cat{k}']) and r['depth_ft'] <= top(r[f'cat{k}'])]
-match = {k: round(S.median(((top(r[f'cat{k}']) - 0.5) if num(r[f'cat{k}']) else 0) - r['depth_ft'] for r in rows), 2) for k in range(1, 6)}
+match = {k: round(S.median(((min(top(r[f'cat{k}']), 21) - 0.5) if num(r[f'cat{k}']) else 0) - r['depth_ft'] for r in rows), 2) for k in range(1, 6) if any(num(r[f'cat{k}']) for r in rows)}  # bin 21 (over 20 ft) counted as 20.5; categories with no grid here left out
 out = dict(n=len(rows), levee_worst=sum(r['worst'] == 'levee' for r in rows), inside_worst=len(inside5), inside_worst_share=round(len(inside5) / len(rows), 3),
            inside_share={k: round(sum(bool(num(r[f'cat{k}'])) for r in rows) / len(rows), 3) for k in R},
            envelope_share_of_inside5={k: round(len(env(k)) / len(inside5), 3) for k in range(1, 6)}, envelope_worst_share=round(sum(r['depth_ft'] <= top(r['worst']) for r in inside5) / len(inside5), 3),
