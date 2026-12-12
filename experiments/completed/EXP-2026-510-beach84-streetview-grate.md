@@ -19,3 +19,22 @@ Rule: the grate is added only because outside evidence shows it. It goes into th
 - T2 scores Beach 84 St (1) only: Beach 84 St (2) was installed Oct 2025 and did not exist in Sep 2023. Print the level-vs-time at the grate beside sensor 1's five logged floods.
 
 ## Result (append only, never edit the lines above)
+
+### Result (12 Dec 2026 ~17:35Z, THE-COW via RC, CPU, no solver; sparc-scratch\compound-probe\exp510\ t0.json, exp510-map.png; no independent review)
+
+**Verdict: T0 FAILS (b) on two counts; T2 not run. Beach 84 St stays out of H3 by the written line.**
+
+| T0 item | Result |
+|---|---|
+| (a) CR gate items | PASS, all clear |
+| (b) within 50 m of the sensor | FAIL: 75.5 m from Beach 84 St (1) |
+| (b) grate ground ≤ 1.22 m | FAIL by 1.6 cm: 1.236 m (build lidar at the placed cell) |
+| (b) tide-feeling outfall | PASS: J98, then 30 m of 0.9 m pipe to O98X (shore outfall, -2.40, tide stage, no gate) |
+| (c) land sill ≥ onset + 0.3 | PASS: 1.57 vs 1.12 |
+
+- Placement (rule fixed before building): east edge of the road in the city open pavement map, 3 m short of the mapped dead end, 0.3 m into the road. Placed from the written description. To come within 50 m it would have to be ~29 m short of the dead end, so placement cannot change the distance verdict; the 1.6 cm ground miss could change with the exact spot.
+- Inlet settings: the standard real-basin settings, nothing tuned (A1). Link to J98 3.6 m, inferred; the app attaches a grate straight to its manhole (no side pipe or slope).
+- Prediction error: "~40 m from the sensor" was the distance to Beach 84 St (2) (38 m), which did not exist in Sep 2023; sensor (1) is 75.5 m away. My mistake in writing the prediction.
+- Side effect: drainage areas re-split, one pipe elsewhere (J93-J91) grew 525 -> 600 mm and seven nodes on that line dropped 7.5 cm.
+- App limit: drawing one inlet in the app replaces every city basin; RC added this grate to the city list with a temporary local patch (removed afterwards).
+- Note for later (not a change to this line): the grate opens into the same hollow as sensor (1), so "drains the sensor's hollow" may be the better test than "within 50 m". Any such rule needs its own proposal written before use.
