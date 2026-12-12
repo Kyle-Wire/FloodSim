@@ -11,7 +11,7 @@
 // against the run's own network.inp).
 import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto'; import { spawnSync } from 'node:child_process';
 import { gridFromLonLatBox, toUTM } from '../../../../src/geo.js'; import { fetchDEM, fetchOSM, fetchNLCD, fetchSoils } from '../../../../src/ingest.js'; import { buildFine, coarsen, roofConnections } from '../../../../src/terrain.js';
-import { breachChannels, bridgeMask } from '../../../../src/channels.js'; import { joinLines } from '../../../../src/crossings.js'; import { synthNetwork, outfallCells, toINP, DESIGN_DEFAULTS } from '../../../../src/drainage.js'; import { networkToLayer, layerInputs, feature } from '../../../../src/infra.js'; import { realNetwork } from '../../../../src/network-real.js'; import { fromUTM } from '../../../../src/geo.js';
+import { breachChannels, bridgeMask } from '../../../../src/channels.js'; import { joinLines } from '../../../../src/crossings.js'; import { synthNetwork, outfallCells, toINP, DESIGN_DEFAULTS } from '../../../../src/drainage.js'; import { networkToLayer, layerInputs, feature } from '../../../../src/infra.js'; import { realNetwork } from '../../../../src/network-real.js'; import { fromUTM } from '../../../../src/geo.js'; import { toCells } from '../../../../src/ingest.js';
 import { gaCells } from '../../../../src/soil.js'; import { CPUSolver } from '../../../../src/solver-cpu.js'; import { loadSWMM } from '../../../../src/swmm.js'; import { Coupler } from '../../../../src/coupler.js';
 const [R, out, END = '61200'] = process.argv.slice(2), J = f => JSON.parse(fs.readFileSync(path.join(R, f))), S = J('summary.json'), miss = [], IN = 0.0254;
 const SET = process.env.INLETS || 'assumed'; if (!['assumed', 'real'].includes(SET)) throw new Error('INLETS must be assumed or real');
@@ -32,6 +32,18 @@ if (SET === 'real') {
   const LY = layerInputs(JSON.parse(JSON.stringify(fc))); net = realNetwork(fine, f, LY.pipes, { ...c, F }, { realInlets: LY.inlets, outfalls: LY.outfalls });
   realStats = { basins_in_file: basins.length, basins_used: net.stats?.grates, dropped_over_30m: net.stats?.unconnectedGrates, inlets: net.inlets.length, nodes: net.nodes.length, pipes: net.pipes.length, outfalls: net.nodes.filter(q => q.outfall).length };
   { const key = q => Math.round(q.p[0]) + ',' + Math.round(q.p[1]), m = new Map(net.nodes.map(q => [key(q), q])), hit = RN.nodes.filter(q => !q.offsite && !q.storage).map(q => [q, m.get(key(q))]).filter(([, b]) => b); realStats.run_nodes_matched_by_position = hit.length + ' of ' + RN.nodes.filter(q => !q.offsite && !q.storage).length; realStats.max_abs_invert_diff_m = +Math.max(0, ...hit.map(([a, b]) => Math.abs(a.invert - b.invert))).toFixed(4); const dR = RN.pipes.filter(q => !q.offsite && !q.storageLink).map(q => q.D).sort(), dN = net.pipes.filter(q => !q.offsite && !q.storageLink && !q.inletLink).map(q => q.D).sort(); realStats.pipe_D_lists_equal = JSON.stringify(dR) === JSON.stringify(dN); realStats.pipes_run_vs_real = [dR.length, dN.length]; const LD = a => { const o = {}; for (const q of a) o[q.D] = +((o[q.D] || 0) + q.L).toFixed(1); return o; }; realStats.length_by_D_run = LD(RN.pipes.filter(q => !q.offsite && !q.storageLink)); realStats.length_by_D_real = LD(net.pipes.filter(q => !q.offsite && !q.storageLink)); }
+  if (process.env.TRACE) { // fate of every basin: off the grid, over 30 m from a pipe, on a node that became an outfall, merged on a cell another manhole exchanges at, or a live grate
+    const W = fine.nx, H = fine.ny, cells = basins.map(b => toCells(fine, [b])[0]), lines = LY.pipes.map(r => toCells(fine, r.line));
+    const segD = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy, t = L2 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2)) : 0; return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
+    const near = p => Math.min(...lines.map(l => Math.min(...l.slice(1).map((b, k) => segD(p, l[k], b))))) * fine.dx;
+    const low = p => { const ci = Math.floor(p[0]), cj = Math.floor(p[1]); let best = Infinity, bk = -1; for (let j = cj - 1; j <= cj + 1; j++) for (let i = ci - 1; i <= ci + 1; i++) { if (i < 0 || j < 0 || i >= W || j >= H) continue; const k = j * W + i; if (!f.bld[k] && f.z[k] < best) { best = f.z[k]; bk = k; } } return bk >= 0 ? bk : Math.min(H - 1, Math.max(0, cj)) * W + Math.min(W - 1, Math.max(0, ci)); };
+    const onJ = new Map(); net.nodes.forEach((n, i) => { if (!n.outfall) for (const k of n.inletFine) onJ.set(k, (onJ.get(k) || []).concat(i)); });
+    const fate = { off_grid: 0, over_30m: 0, attached: 0, on_outfall_node: 0 }, outfallCases = [];
+    cells.forEach((p, b) => { if (p[0] < 0 || p[1] < 0 || p[0] >= W || p[1] >= H) { fate.off_grid++; return; } const d = near(p); if (d > 30) { fate.over_30m++; return; } fate.attached++;
+      if (!onJ.has(low(p))) { fate.on_outfall_node++; const o = net.nodes.map((n, i) => [i, Math.hypot(n.p[0] - p[0], n.p[1] - p[1]) * fine.dx]).filter(([i]) => net.nodes[i].outfall).sort((x, y) => x[1] - y[1])[0]; const nn = net.nodes.map((n, i) => [i, Math.hypot(n.p[0] - p[0], n.p[1] - p[1]) * fine.dx]).sort((x, y) => x[1] - y[1]).slice(0, 2).map(([i, m]) => { const n = net.nodes[i]; return n.name + "@" + m.toFixed(1) + "m:" + (n.outfall ? "outfall" : "junction") + ":grates" + n.inletFine.length + ":fineIn=" + n.inletFine.includes(low(p)); }); outfallCases.push({ basin: b, to_pipe_m: +d.toFixed(1), nearest_nodes: nn, nearest_outfall: net.nodes[o[0]].name, at_m: +o[1].toFixed(1), edge: !!net.nodes[o[0]].edge }); } });
+    const onNodes = net.nodes.reduce((s, n) => s + (n.outfall ? 0 : n.inletFine.length), 0), live = net.inlets.reduce((s, g) => s + g.grates, 0);
+    fate.on_junctions = onNodes; fate.lost_cell_taken_by_other_manhole = onNodes - live; fate.live_grates = live; fate.unconnectedGrates_stat = net.stats.unconnectedGrates;
+    realStats.basin_fate = fate; realStats.basins_on_outfall_nodes = outfallCases; console.log('basin fate:', JSON.stringify(fate), JSON.stringify(outfallCases)); if (process.env.TRACE === 'only') process.exit(0); }
   console.log('real basins (S1 rule):', JSON.stringify(realStats)); }
 const inp = S.settings.inputs; net.opts = { ...net.opts, clog: 0, inletArea: +inp.inletArea, inletPerim: +inp.inletPerim, Cw: +inp.inletCw, Co: +inp.inletCo }; for (const g of net.inlets) if (g.crest == null) g.crest = +inp.inletCrest / 100;
 const roof = roofConnections(c, net, +inp.downspout / 100, +inp.roof / 100, 80); c.rainField = roof.rainField;
@@ -80,13 +92,22 @@ const save = (final = false) => { const rep = cp.report(), hgl = J('hgl.json'), 
   if (final) info.swmm_continuity = SWMM_CONT;
   fs.writeFileSync(out, JSON.stringify({ info, series, swmm_report: final ? rep : undefined }, null, 1)); };
 let SWMM_CONT = null; cp.tNext = 2;
+// TIDE=1: the run's observed water level (summary.tide.pts, the NOAA CO-OPS series it used, s from the storm start) is
+// given to the coupler as its stage, as app/map.js does (run.coupler.stage = stageAt(storm, t), linear in time, no ramp).
+// The coupler applies it to the outfalls it treats as on the water (toStream or tideGate). The solver's 96 open-water
+// edge cells and the tidal starting water are NOT applied here.
+const TP = process.env.TIDE ? S.tide?.pts : null; if (process.env.TIDE && !TP?.length) throw new Error('TIDE set but the run has no tide series');
+const tideAt = t => { if (t <= TP[0][0]) return TP[0][1]; if (t >= TP.at(-1)[0]) return TP.at(-1)[1]; let lo = 0, hi = TP.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (TP[m][0] <= t) lo = m; else hi = m; } return TP[lo][1] + (TP[hi][1] - TP[lo][1]) * (t - TP[lo][0]) / (TP[hi][0] - TP[lo][0]); };
+const tideTrace = []; let tideNext = 0; if (TP) { info.tide = { station: S.tide.station, peak_m: S.tide.peak, stage_outfalls: cp.streamOutfalls.map(i => net.nodes[i].name), surface_edge_cells_applied: false, trace_every_s: 360, trace: tideTrace }; console.log('tide: stage outfalls', info.tide.stage_outfalls.join(' ')); }
 while (s.t < tEnd - 1e-6) {
   const b = Math.floor(s.t / B + 1e-9), r = (I[b] ?? 0) / 3.6e6; s.rainRate = r; shim.rainRate = r;
   const dt = s.step(Math.max(1e-6, Math.min(2, (b + 1) * B - s.t, cp.tNext - s.t)));
   for (let m = 0; m < P; m++) { const q = rate[m], k = pts[m]; if (q > 0) { const h = s.h[k], take = Math.min(q * dt / A, h); if (take > 0) { const f_ = (h - take) / h; s.h[k] -= take; s.hu[k] *= f_; s.hv[k] *= f_; vol[m] += take * A; } } else if (q < 0) { s.h[k] += -q * dt / A; vol[m] -= -q * dt; } }
   if (s.h[sc] > peak[0]) peak = [s.h[sc], s.t]; s.maxDepth[sc] = Math.max(s.maxDepth[sc], s.h[sc]);
   if (wet == null && s.h[sc] > 0.05) { wet = s.t; info.first_wet_s = wet; } if (wet1 == null && s.h[sc] > 0.01) { wet1 = s.t; info.first_wet_1cm_s = wet1; }
+  if (TP && s.t >= cp.tNext - 1e-6) cp.stage = tideAt(s.t);
   if (s.t >= cp.tNext - 1e-6) await cp.exchange();
+  if (TP && s.t >= tideNext - 1e-6) { tideTrace.push([Math.round(s.t), +tideAt(s.t).toFixed(3), ...cp.streamOutfalls.map(i => +cp.state.head[i].toFixed(3))]); tideNext += 360; }
   if (s.t >= next - 1e-6) { series.push([Math.round(s.t), s.h[sc], cp.state.head[net.nodes.findIndex(n => n.name === 'J103')] ?? null]); save(); console.log(`t ${(s.t / 3600).toFixed(1)} h  sensor ${(s.h[sc] / IN).toFixed(2)} in  max ${(s.maxDepth[sc] / IN).toFixed(2)} in  to pipes ${cp.totals.toNetwork.toFixed(0)} m3  surcharged ${cp.state.surcharged}  (${((Date.now() - t0) / 1000).toFixed(0)} s)`); next += 1800; }
 }
 { const st = Date.parse(S.storm.startUTC), iso = x => x == null ? null : new Date(st + x * 1000).toISOString(); info.storm_start_utc = S.storm.startUTC; info.first_wet_utc = iso(info.first_wet_s); info.first_wet_1cm_utc = iso(info.first_wet_1cm_s); info.peak_sensor_utc = iso(peak[1]); }
