@@ -68,6 +68,13 @@ TR is a CLEAN BASE for CR if R1 holds (every sensor within 1.5 in of TI at the s
 median |miss| <= 2.0 in, and R3 is clear. If R2 shows instead, CR's verdict is read against TR, not against the
 synthetic-drain runs. Nothing becomes a default from this run.
 
+**Amendment before TR runs (12 Dec 2026, 16:25Z).** From CR on the same build (compound EXP-2026-506, independent check):
+the combined surface + pipe water balance was -0.42 % (about 1-2e4 m3 created), likely tide backflow from shore outfalls
+not drawn from the canal and put back on it (outfall inflow read unsigned; sent to Core). Added to R3: the combined
+balance must be within 0.1 % (CI managed 0.0003 %), else TR's drain-path levels are not trusted and TR is read for its
+surface levels only (edge-held). Also printed beside the verdict, never used for it: each sensor's miss with NYC 2017
+ground instead of 3DEP (A6.1 split-half test failed, ground stays 3DEP).
+
 ## 11. Results
 ## 12. Decision
 ## 13. Findings
