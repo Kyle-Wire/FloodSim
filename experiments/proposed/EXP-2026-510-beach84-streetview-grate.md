@@ -13,4 +13,9 @@ Champion: beach84 CR-settings build from EXP-508 (no grate within 50 m)   Candid
 
 Rule: the grate is added only because outside evidence shows it. It goes into the build as a labelled, source-tagged input (not default, not in reports), and the J98 link stays marked inferred until a second source (city sewer map, DEP record) confirms it.
 
+## A1 (12 Dec 2026, 17:20Z, before T0 reports; tidal's review)
+- Grate ground comes from the build's lidar ground at the placed cell, and the grate gets the standard real-inlet type and coefficients. Neither is tuned to the sensor; both values are written into this file before T2 runs.
+- Source recorded as "field observation by Kyle (street imagery, 2022)". The imagery itself is not stored or shipped; only open data enters the build.
+- T2 scores Beach 84 St (1) only: Beach 84 St (2) was installed Oct 2025 and did not exist in Sep 2023. Print the level-vs-time at the grate beside sensor 1's five logged floods.
+
 ## Result (append only, never edit the lines above)
