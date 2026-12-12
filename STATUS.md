@@ -34,7 +34,7 @@ Classifications follow Section 14 of the standard; evidence is the climate-home-
 | Street ponding at sensors | Experimental | Low | 10 FloodNet sensors: typical miss 3.5-4.8 in, wet/dry 3-4 of 10; model hardly changes between storms |
 | Tidal (sunny-day) | Experimental | Low | wet median miss ~5.9 in; lidar bathtub still beats the model (2.4 in) |
 | Storm surge | Experimental | Low-medium | gauge level on the edge: 0.34 to 0.15 m median miss on 3 practice sites (11 marks); Keyport rerun failed its rule |
-| Compound (rain + tide) | Experimental | Low | one box (Hamilton Beach), one storm: bay-gauge edge 4.33 to 1.89 in, 5 sensors, DEV |
+| Compound (rain + tide) | Experimental | Low | one box (Hamilton Beach), one storm: bay-gauge edge 4.33 to 1.89 in, 5 sensors, DEV; 102nd St miss traced to synthetic drains (EXP-2026-500) |
 | Sea-level rise, still water at tide gauges | Independently Validated (narrow) | Medium | held-out 12 gauges pass (today's level 0.022 m high); overland tide on land (LaPlace) failed its rule |
 | What-if emulator | Numerically Verified | Medium | both fixed rules pass against its own FloodSim runs; not against observations |
 
@@ -152,7 +152,20 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
 - Hamilton Beach 29 Sep 2023: C = max(R, T) (no addition); bay-gauge edge (Rockaway Inlet) passes A9, 4.33 to 1.89 in on 5
   sensors (DEV, one box). Rain used 157 mm vs gauge-corrected MRMS 165 mm.
 - A10 order: inputs, then components (tide-only on dry tides, rain-only inland), then coupled, then held-out (3+ boxes).
-- Owed: sandbox case for thin-sheet tide advance over a flat street (102nd St).
+- 11 Dec (new owner, under the standard): EXP-2026-500 (CPU sandbox) clears the solver for a thin tide sheet on a flat
+  street (S1 level = tide at the sensor) and reproduces the 102nd St drop only with street inlets draining off the map
+  (S2 −0.062 m). Real NYC drains there: 18 in city outfall JAM-656 84 m away, 4 catch basins within 50 m.
+- Remaining Hamilton misses by cause: 161st Ave = edge gauge (Inwood fits); 1st St = rain-filled hollow (rain total or
+  spill height); 102nd St = drains (H1/H3 above); Davenport 1.9 in over, open. Russell St 2 out (ground in doubt).
+- Hypotheses kept open: H1 synthetic inlets sink the tide sheet; H3 real drains bring the tide up (needs real network);
+  H4 Inwood vs Rockaway edge gauge (tidal's call). Small-volume SWMM books through submerged ends fail 1 % (K7, K14,
+  S3 −3.4 %, sea-level EXP-600 −15.8 %). EXP-501/502 (11 Dec): cause found on CPU = the outfall half of the last pipe fills
+  by the stage imposed at its end with no flow booked (scales with that pipe's length); a 2 m stub pipe at the outfall
+  takes S3 from −3.44 % to +0.06 %. EXP-503: built as toINP `outfallStub` (off by default, .inp unchanged when off); fixes
+  S3/K7/K14 but breaks K1/K5/K9 books (+3.8 to +13 %): dropped as built, not for use in runs. FLD-E5 (sea level): shut
+  gate passes ~77 m³ forward at start-up, separate.
+- Next: T0 real-vs-synthetic drain count on the Hamilton box (cloud, NYC open data), then one proposal for C with real
+  drains + mapped outfalls on water, agreed with tidal and ponding. No GPU before it.
 
 ## Sea-level rise
 Owner: the sea-level thread (last: "Build and test sea-level rise flooding"). Record: `benchmarks/slr/FASTLOOP.md` (A1-A7).

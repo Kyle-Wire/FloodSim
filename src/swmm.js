@@ -49,6 +49,19 @@ export class SWMM {
     this._check(this._open('/m.inp', '/m.rpt', '/m.out'), 'open');
     this._check(this._start(0), 'start');
     this.t = 0;
+    // Core EXP-2026-701: the water SWMM keeps out of its books in surcharged manhole shafts (see shaftVolume)
+    const { crowns, minSurfArea } = nodeCrowns(inp);
+    this._shaftNodes = [...crowns].map(([name, crown]) => [this.index('NODE', name), crown]).filter(([i]) => i >= 0);
+    this._minSurf = minSurfArea; this.shaft = { start: this.shaftVolume(), end: null };
+  }
+  /**
+   * Water (m³) standing above the crown in the junctions' shafts. SWMM since 5.1.013 leaves the volume it holds at
+   * MIN_SURFAREA out of initial and final storage (massbal.c), and a surcharged junction under SLOT stores its whole rise
+   * above the crown that way (dynwave.c setNodeDepth). The books close only with it added (Core EXP-2026-701).
+   */
+  shaftVolume() {
+    let v = 0; for (const [i, crown] of this._shaftNodes ?? []) v += this._minSurf * Math.max(0, this.node('DEPTH', i) - crown);
+    return v;
   }
   /** Advance by `sec` seconds of routing; returns elapsed simulation time (s). */
   stride(sec) {
@@ -85,16 +98,39 @@ export class SWMM {
   }
   /** End the run and return the SWMM report text (continuity tables, node flooding, link surcharge). */
   finish() {
+    if (this.shaft) this.shaft.end = this.shaftVolume();
     this._end(); this._report(); const rpt = this.M.FS.readFile('/m.rpt', { encoding: 'utf8' }); this._close();
     return rpt;
   }
   /** Flow-routing continuity table from a finished report: volumes (10^6 L) and error (%). */
-  static continuity(rpt) {
+  static continuity(rpt, shaft = null) {
     const block = (rpt.split('Flow Routing Continuity')[1] ?? '').split('Highest Continuity Errors')[0];
     const row = (label) => { const m = block.match(new RegExp(label + '[ .]+(-?[\\d.]+)\\s+(-?[\\d.]+)')); return m ? Number(m[2]) : null; };
     return { externalInflow: row('External Inflow'), dryWeatherInflow: row('Dry Weather Inflow'), externalOutflow: row('External Outflow'), flooding: row('Flooding Loss'),
       initialStored: row('Initial Stored Volume'), finalStored: row('Final Stored Volume'),
-      errorPct: Number(block.match(/Continuity Error \(%\)[ .]+(-?[\d.]+)/)?.[1] ?? NaN) };
+      errorPct: Number(block.match(/Continuity Error \(%\)[ .]+(-?[\d.]+)/)?.[1] ?? NaN), ...(shaft ? shaftCorrection(block, row, shaft) : {}) };
   }
   dispose() { try { this._close(); } catch { /* already closed */ } this.M._free(this.buf); }
+}
+
+/** Core EXP-2026-701: the continuity error with the shaft water (swmm.shaft: m³ at the start and end) added to storage.
+ *  SWMM's error is (inflows + initial storage − outflows − final storage) / (inflows + initial storage); its table is in
+ *  10^6 L to 3 decimals, so the correction carries ±1 m³ of rounding in the base on small networks. */
+function shaftCorrection(block, row, shaft) {
+  const ins = ['Dry Weather Inflow', 'Wet Weather Inflow', 'Groundwater Inflow', 'RDII Inflow', 'External Inflow', 'Initial Stored Volume'].reduce((a, l) => a + (row(l) ?? 0), 0) * 1000;
+  const err = Number(block.match(/Continuity Error \(%\)[ .]+(-?[\d.]+)/)?.[1] ?? NaN), d = (shaft.end ?? 0) - (shaft.start ?? 0);
+  return { shaftStartM3: +(shaft.start ?? 0).toFixed(3), shaftEndM3: +(shaft.end ?? 0).toFixed(3), correctedPct: ins > 0 ? +(err - 100 * d / ins).toFixed(3) : null };
+}
+
+/** From .inp text: each junction's crown (m above its invert: the highest conduit top at it, LINK_OFFSETS DEPTH) and
+ *  MIN_SURFAREA (m², SWMM's default 12.566 ft² when unset). Storage units and outfalls are left out. */
+export function nodeCrowns(inp) {
+  const sec = (h) => (inp.split(new RegExp('\\[' + h + '\\]'))[1] ?? '').split(/\n\s*\[/)[0].split('\n').map(l => l.trim()).filter(l => l && !l.startsWith(';')).map(l => l.split(/\s+/));
+  const ms = Number(sec('OPTIONS').find(a => a[0] === 'MIN_SURFAREA')?.[1]), minSurfArea = ms > 0 ? ms : 12.566 * 0.3048 ** 2;
+  const crowns = new Map(sec('JUNCTIONS').map(a => [a[0], 0])), h = new Map(sec('XSECTIONS').map(a => [a[0], Number(a[2]) || 0]));
+  for (const a of sec('CONDUITS')) {
+    const H = h.get(a[0]) ?? 0;
+    for (const [node, off] of [[a[1], Number(a[5]) || 0], [a[2], Number(a[6]) || 0]]) if (crowns.has(node)) crowns.set(node, Math.max(crowns.get(node), off + H));
+  }
+  return { crowns, minSurfArea };
 }
