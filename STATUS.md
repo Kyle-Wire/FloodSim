@@ -180,6 +180,10 @@ Owner: thread "Fix shared FloodSim solver faults" (from 12 Dec 2026). EXP 700s. 
 - FLD-E5b, EXP-2026-702 (12 Dec, CPU): taking out the outfall half of the last pipe (L·a/2 at the imposed stage) moves
   every case the right way but does not close the books: 2 m stub K1 +0.08 %, K5/K9 -1.6 %; 0.5 m stub K1 -3.6 %. Pass
   line missed; kept as a reported term (`fullyCorrectedPct`, off by default). Next EXP-703: per-step outfall ledger.
+- EXP-2026-703 (12 Dec, CPU): the unbooked outfall water is tide water entering the pipe's outlet end from the boundary,
+  a nearly reversible function of outlet depth (~0.9 × L·a/2), not start-up or time-step drift. Books scored between two
+  equal tide stages, with pipes below tide pre-filled, lose it. K-case -1.6 % remainder is mostly something else (next: K5
+  per-outfall ledger). Chart project files flood-core/02-exp703-outfall-ledger.png.
 - exp.py GPU-cap check: CHI PR 246 (use / raise verbs, gate refuses a spent cap).
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
