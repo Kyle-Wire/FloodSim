@@ -65,3 +65,16 @@ Caveat: the Linden worst node must be identified before reading any Linden arm f
   (tiny volumes, ~3 m3 stored beyond in-out, cause not traced; the assumed arm was not probed at 10 min); the full
   assumed runs closed at -0.1 %.
   Recheck at full length before reading any arm.
+
+### Follow-ups (12 Dec 2026, device commit de445d5)
+- Every DEP basin now has a fate (probe/basin-fates.txt). Bell 121 = 2 off the grid + 10 over 30 m + 105 live + 4
+  cleared; Wallabout 157 = 4 + 4 + 146 + 3; Linden 94 = 5 + 2 + 82 + 5. "Cleared" = the basin joined a pipe end that
+  the app then makes an outfall (addOutlets edge continuation, or interior outfall O85 at Linden), and outfalls carry
+  no grates. This is a property of the app's rule (network-real.js, drainage.js addOutlets), so the replay keeps it.
+  Finding for a later drain-settings fix (owner: ponding): a real basin at an outfall-turned end loses its grate.
+  Not changed during 204, so the arms stay identical to what the app would build.
+- Tide: the replay now applies the run's own Kings Point 8516945 series as outfall stage (O73 at Linden only). O73
+  head matches the tide at every 6-min mark; the tide peak 1.639 m at 62,880 s matches the GPU's O73 max head and time.
+  The surface tide on 96 edge cells is added next for Linden.
+- The -20 % SWMM continuity at 10 min is the replay's start-up (assumed arm -20.2 %, real -19.9 %; tiny volumes, ~all
+  roof water); full-length runs closed at -0.1 %.
