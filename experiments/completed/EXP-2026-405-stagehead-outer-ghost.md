@@ -24,3 +24,28 @@ Champion commit: main (stageHead off by default)   Candidate branch/commit: clau
 5. **Cost.** CPU ~1 min. GPU ~30 s (one suite section, needs approval via exp.py, coordinator). No T4 run.
 
 ## Result (append only, never edit the lines above)
+12 Dec 2026, candidate = proposal commit on claude/project-thread-f9f6rh, `node benchmarks/surge/outer-ghost-bound.mjs`
+(1.8 min CPU; rows in benchmarks/surge/results/outer-ghost-bound.json).
+
+| case | stageHead | edge level, CPU rule vs GPU rule | pier stagnation / basin peak |
+|---|---|---|---|
+| through-flow, held 0.5 / 1 / 2 m (2.2-3.1 m/s at the edge) | off | 0.4988 / 0.9988 / 1.9989 m, difference < 0.05 mm | 0.6253 / 1.1800 / 2.2883 m, < 0.05 mm |
+| same | on | 0.2519 / 0.6889 / 1.5661 m, < 0.05 mm | 0.3512 / 0.8362 / 1.8088 m, < 0.05 mm |
+| closed basin, 1 -> 3 m tide | off / on | | 3.0078 / 3.0034 m, < 0.05 mm |
+
+The copy was live (checked: it rewrote 39,024 outer ghosts in a 200 s run, where the second interior cell's speed
+differed from the edge cell's by up to 1.35 m/s). It changes nothing because of the reconstruction, on both solvers:
+the inner ghost carries the edge cell's own velocity, so the velocity slope in the inner ghost is lim(u_in - u_out, 0)
+= 0 for minmod and van Leer alike (kernels.wgsl.js `lim`, solver-cpu.js `minmod`/`vanleer`), and with the switch off
+both ghosts hold the same level, so their depth and level slopes are 0 too. The outer ghost's velocity never reaches
+the face flux. With the switch on it can enter only through the small level difference between the two ghosts, which
+this case puts below 0.05 mm.
+
+**Pass line:** met (every difference far under 1 cm; forecast <= 2 mm / <= 1 cm held). **Amendment to step 3/4,
+written after the T2 result:** the proposal said the kernel fix "goes in either way". Dropped: with the outer ghost
+shown unable to reach the flux, editing the production kernel would cost a GPU check for no change in any answer,
+and the CPU/GPU difference is now documented and bounded instead. No GPU time used, no approval needed. The
+verifier's outer-ghost caveat on EXP-403/404 is closed; the Westport S7 GPU numbers stand as they are.
+
+**Next most informative step:** the Keyport creek no-change pair (NJ-1348--1857, S5 vs S8), the last site P6 named,
+then pin and the Michael marks split.

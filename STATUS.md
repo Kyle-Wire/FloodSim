@@ -88,7 +88,7 @@ and inlet tiers, no PR), `claude/project-thread-qi310y` (+13, surge probe 5b), p
 2. River: no-survey bed range as product fallback; BO on channel and floodplain n on CPU strips; weir controls at CO/SD/CA.
 3. Tidal: one probe (TD) with drains to shore outfalls, already specified with a forecast.
 4. Compound: components first (tide-only passes dry tides, rain-only inland) before any coupled verdict.
-5. Surge: stageHead outer-ghost check and Keyport creek pair, then pin and the Michael marks split.
+5. Surge: Keyport creek pair for stageHead, then pin and the Michael marks split.
 6. Sea-level rise: rerun L1/L2 only after off-site outlets can hold the edge level (FLD-E1).
 
 ## 11. Agent Instructions
@@ -154,7 +154,10 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
 - EXP-2026-404 (done 12 Dec, verifier PASS WITH CAVEATS): at the Keyport bay box stageHead changes nothing (every mark
   <= 0.1 mm, whole map <= 1 mm). Not yet default: the Keyport creek pair (P6 said both sites) and the outer-ghost
   CPU/GPU difference (verifier, 403) come first.
-- Next: outer-ghost CPU/GPU check (CPU + short test:gpu), Keyport creek no-change pair, then pin, Michael
+- EXP-2026-405 (done 12 Dec, CPU T2): the GPU's outer stage ghost (second interior cell's velocity on a mirroring
+  side) cannot reach the face flux: the inner ghost carries the edge velocity, so the limiter zeroes the slope. Copied
+  into the CPU it moved no level by 0.05 mm (off and on, up to 3.1 m/s). No kernel change; caveat closed.
+- Next: Keyport creek no-change pair, then pin, Michael
   location-only split, CPU data check. BR-4 still-water: Core logged it as the GPU's fp32 lake-at-rest floor (not a fault).
 
 ## Compound (rain + tide + river) and the one-run interface
