@@ -1,0 +1,914 @@
+{
+ "info": {
+  "inlets": "real",
+  "real_stats": {
+   "basins_in_file": 157,
+   "basins_used": 146,
+   "dropped_over_30m": 4,
+   "inlets": 202,
+   "nodes": 166,
+   "pipes": 145,
+   "outfalls": 21,
+   "run_nodes_matched_by_position": "117 of 117",
+   "max_abs_invert_diff_m": 0.0005,
+   "pipe_D_lists_equal": false,
+   "pipes_run_vs_real": [
+    96,
+    124
+   ],
+   "length_by_D_run": {
+    "0.3": 150.7,
+    "0.525": 859.7,
+    "0.375": 480.6,
+    "0.6": 460.1,
+    "0.75": 256.8,
+    "0.45": 655.5,
+    "0.675": 543.5,
+    "0.9": 401.9,
+    "1.05": 35.3
+   },
+   "length_by_D_real": {
+    "0.3": 149.7,
+    "0.525": 857.8,
+    "0.375": 480.3,
+    "0.6": 460.1,
+    "0.75": 256.8,
+    "0.45": 655.4,
+    "0.675": 543,
+    "0.9": 398.3,
+    "1.05": 35.1
+   }
+  },
+  "inp_check": {
+   "lines_run": 550,
+   "lines_toINP": 550,
+   "differing": 172,
+   "first_diff": [
+    "J1               3.794      1.575      0          30         0",
+    "J1               3.719      1.650      0          30         0"
+   ]
+  },
+  "capture_approach": true,
+  "project": "PLUV-BK-wallabout-st-throop-ave-1-2025-10-30",
+  "run": "2026-12-10_111430_2025-10-30-Existing-conditions",
+  "pipes_x": 0.5,
+  "outfall_head_below_street_m": null,
+  "inp_edits": {
+   "pipes": 145,
+   "outfalls": 0
+  },
+  "returns": 0,
+  "first_wet_s": 54485.81529272115,
+  "first_wet_1cm_s": 54394.24356774039,
+  "t_s": 61200,
+  "max_sensor_in": 5.486402824279377,
+  "peak_sensor_t_s": 54990.1193709612,
+  "M15_in": 17.958103358488483,
+  "M15_dist_m": 8.94427190999916,
+  "nodes_near_sensor": [
+   {
+    "name": "J0",
+    "ground_m": 3.293093204498291,
+    "cpu_maxHead_m": 3.61081112280185,
+    "cpu_surchargedS": 5618,
+    "cpu_tMax_s": 54960,
+    "gpu_maxHead_m": null,
+    "gpu_surchargedS": null,
+    "gpu_tMax_s": null
+   },
+   {
+    "name": "J1",
+    "ground_m": 3.2140488624572754,
+    "cpu_maxHead_m": 3.6274765934171302,
+    "cpu_surchargedS": 5694,
+    "cpu_tMax_s": 54760,
+    "gpu_maxHead_m": 3.948593842717499,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 54278
+   },
+   {
+    "name": "J2",
+    "ground_m": 3.2057273387908936,
+    "cpu_maxHead_m": 3.6111994444174567,
+    "cpu_surchargedS": 5440,
+    "cpu_tMax_s": 54982,
+    "gpu_maxHead_m": 2.3187490980791714,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 54270
+   }
+  ],
+  "J103": {
+   "name": "J103",
+   "ground_m": 4.6490797996521,
+   "cpu_maxHead_m": 3.0705547853235875,
+   "cpu_surchargedS": 0,
+   "cpu_tMax_s": 54232,
+   "gpu_maxHead_m": 1.6877139612122611,
+   "gpu_surchargedS": 0,
+   "gpu_tMax_s": 54434
+  },
+  "all_nodes_maxHead_cpu_minus_gpu_m": {
+   "n": 120,
+   "mean": 1.28409763494141,
+   "rmse": 1.884746545205001,
+   "max_abs": 4.512769434865016
+  },
+  "grates_within_60m": [
+   {
+    "node": "J0",
+    "dist_m": 6.3,
+    "intake_m3": 6.141483897408032,
+    "peak_m3s": 0.01364925224329751,
+    "max_depth_in": 20.06192353596689,
+    "backVol_m3": 2.060871333413866,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J0",
+    "dist_m": 7.2,
+    "intake_m3": 14.392187584330912,
+    "peak_m3s": 0.013817159458927569,
+    "max_depth_in": 20.720275763422705,
+    "backVol_m3": 1.8396694078147586,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J0",
+    "dist_m": 8.5,
+    "intake_m3": 8.359604415782947,
+    "peak_m3s": 0.009942785836737087,
+    "max_depth_in": 17.43593612056975,
+    "backVol_m3": 1.8095858150001178,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J1",
+    "dist_m": 12.6,
+    "intake_m3": 57.97783208504694,
+    "peak_m3s": 0.017357453703850324,
+    "max_depth_in": 15.999540068198645,
+    "backVol_m3": 13.318618848013049,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J1",
+    "dist_m": 14.1,
+    "intake_m3": 71.52633065281088,
+    "peak_m3s": 0.016390250995771974,
+    "max_depth_in": 13.127927257573484,
+    "backVol_m3": 13.612563918826918,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J2",
+    "dist_m": 20,
+    "intake_m3": 317.3777829581311,
+    "peak_m3s": 0.0853777229788857,
+    "max_depth_in": 20.159740102526648,
+    "backVol_m3": 20.22829427807849,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J0",
+    "dist_m": 20.1,
+    "intake_m3": 1.7941545693665204,
+    "peak_m3s": 0.0010271784849514378,
+    "max_depth_in": 12.465052175049825,
+    "backVol_m3": 1.063744967214532,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J1",
+    "dist_m": 22.4,
+    "intake_m3": 37.88573565313286,
+    "peak_m3s": 0.013755700550907555,
+    "max_depth_in": 14.66874521666127,
+    "backVol_m3": 13.299907413437843,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J2",
+    "dist_m": 24.3,
+    "intake_m3": 264.82365386637156,
+    "peak_m3s": 0.06065584719218513,
+    "max_depth_in": 14.471275161491933,
+    "backVol_m3": 20.245161647930527,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J1",
+    "dist_m": 26.1,
+    "intake_m3": 49.351722280449565,
+    "peak_m3s": 0.0117729548365437,
+    "max_depth_in": 13.082515160661133,
+    "backVol_m3": 13.761492440472413,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   }
+  ],
+  "surface_books_m3": {
+   "rain_in": 21405.50277485201,
+   "infiltrated": 1625.3159396442697,
+   "to_pipes_net": 13324.641581775695,
+   "out_over_edge": 907.9722508732854,
+   "clipped": 0,
+   "standing": 5547.573002558779,
+   "closing_error_m3": -1.546140993013978e-11,
+   "closing_error_pct": -7.223100570337654e-14
+  },
+  "coupler_totals_m3": {
+   "toNetwork": 13555.878666585551,
+   "toSurface": 231.23708480987725,
+   "overflowReturned": 0,
+   "overflowLost": 0,
+   "roofToSewer": 0,
+   "backflow": 231.23708481196678,
+   "latOut": 229.91563468073068,
+   "extra": 0,
+   "outfallReturned": 0
+  },
+  "gpu": {
+   "sensor_cell_max_in": null,
+   "network": {
+    "externalInflow": 13.468,
+    "dryWeatherInflow": 0,
+    "externalOutflow": 13.468,
+    "flooding": 0,
+    "initialStored": 0,
+    "finalStored": 0.001,
+    "errorPct": 0.001,
+    "combinedRel": 0.00007092943668949546
+   },
+   "exchange": {
+    "toNetwork": 13470.568400268356,
+    "toSurface": 0,
+    "overflowReturned": 0,
+    "overflowLost": 0,
+    "roofToSewer": 0,
+    "backflow": 0,
+    "latOut": 0,
+    "extra": 0,
+    "outfallReturned": 0
+   }
+  },
+  "water_outfalls_run_to_here": [],
+  "surcharged_nodes": {
+   "count": 57,
+   "total_s": 90910,
+   "max_s": 8980,
+   "list": [
+    [
+     "J27",
+     8980,
+     189
+    ],
+    [
+     "J28",
+     7318,
+     197
+    ],
+    [
+     "J1",
+     5694,
+     19
+    ],
+    [
+     "J0",
+     5618,
+     13
+    ],
+    [
+     "J2",
+     5440,
+     21
+    ],
+    [
+     "J34",
+     3104,
+     234
+    ],
+    [
+     "J35",
+     3076,
+     258
+    ],
+    [
+     "J10",
+     2526,
+     82
+    ],
+    [
+     "J118",
+     2360,
+     72
+    ],
+    [
+     "J39",
+     2138,
+     249
+    ],
+    [
+     "J4",
+     2126,
+     82
+    ],
+    [
+     "J140",
+     1928,
+     102
+    ],
+    [
+     "J134",
+     1754,
+     276
+    ],
+    [
+     "J38",
+     1740,
+     276
+    ],
+    [
+     "J128",
+     1686,
+     320
+    ],
+    [
+     "J119",
+     1530,
+     105
+    ],
+    [
+     "J7",
+     1528,
+     71
+    ],
+    [
+     "J71",
+     1442,
+     229
+    ],
+    [
+     "J59",
+     1428,
+     275
+    ],
+    [
+     "J19",
+     1420,
+     160
+    ],
+    [
+     "J132",
+     1406,
+     127
+    ],
+    [
+     "J12",
+     1336,
+     118
+    ],
+    [
+     "J11",
+     1332,
+     94
+    ],
+    [
+     "J23",
+     1330,
+     112
+    ],
+    [
+     "J3",
+     1210,
+     94
+    ],
+    [
+     "J5",
+     1180,
+     62
+    ],
+    [
+     "J8",
+     1172,
+     78
+    ],
+    [
+     "J61",
+     1134,
+     243
+    ],
+    [
+     "J120",
+     1080,
+     74
+    ],
+    [
+     "J124",
+     1034,
+     253
+    ],
+    [
+     "J15",
+     1010,
+     95
+    ],
+    [
+     "J40",
+     984,
+     300
+    ],
+    [
+     "J33",
+     980,
+     177
+    ],
+    [
+     "J17",
+     964,
+     153
+    ],
+    [
+     "J74",
+     952,
+     258
+    ],
+    [
+     "J133",
+     922,
+     106
+    ],
+    [
+     "J6",
+     882,
+     71
+    ],
+    [
+     "J56",
+     842,
+     228
+    ],
+    [
+     "J75",
+     810,
+     264
+    ],
+    [
+     "J41",
+     808,
+     242
+    ],
+    [
+     "J20",
+     798,
+     236
+    ],
+    [
+     "J129",
+     788,
+     260
+    ],
+    [
+     "J16",
+     762,
+     168
+    ],
+    [
+     "J52",
+     614,
+     341
+    ],
+    [
+     "J29",
+     566,
+     198
+    ],
+    [
+     "J136",
+     548,
+     279
+    ],
+    [
+     "J83",
+     402,
+     313
+    ],
+    [
+     "J32",
+     376,
+     177
+    ],
+    [
+     "J66",
+     354,
+     315
+    ],
+    [
+     "J9",
+     342,
+     122
+    ],
+    [
+     "J62",
+     250,
+     238
+    ],
+    [
+     "J48",
+     248,
+     214
+    ],
+    [
+     "J30",
+     174,
+     218
+    ],
+    [
+     "J68",
+     152,
+     271
+    ],
+    [
+     "J70",
+     142,
+     254
+    ],
+    [
+     "J51",
+     134,
+     230
+    ],
+    [
+     "J64",
+     56,
+     316
+    ]
+   ]
+  },
+  "outfall_heads": [
+   {
+    "name": "O60X",
+    "street_m": 5.278,
+    "invert_m": 2.08,
+    "head_m": 2.106,
+    "set_m": null
+   },
+   {
+    "name": "O72X",
+    "street_m": 5.469,
+    "invert_m": 2.275,
+    "head_m": 2.308,
+    "set_m": null
+   },
+   {
+    "name": "O81X",
+    "street_m": 5.838,
+    "invert_m": 2.591,
+    "head_m": 2.606,
+    "set_m": null
+   },
+   {
+    "name": "O87X",
+    "street_m": 6.909,
+    "invert_m": 3.611,
+    "head_m": 3.623,
+    "set_m": null
+   },
+   {
+    "name": "O100X",
+    "street_m": 4.601,
+    "invert_m": 1.923,
+    "head_m": 1.931,
+    "set_m": null
+   },
+   {
+    "name": "O102X",
+    "street_m": 4.243,
+    "invert_m": 2.106,
+    "head_m": 2.106,
+    "set_m": null
+   },
+   {
+    "name": "O109X",
+    "street_m": 6.384,
+    "invert_m": 3.711,
+    "head_m": 3.711,
+    "set_m": null
+   },
+   {
+    "name": "O110X",
+    "street_m": 3.582,
+    "invert_m": -0.651,
+    "head_m": -0.632,
+    "set_m": null
+   },
+   {
+    "name": "O112X",
+    "street_m": 4.244,
+    "invert_m": -0.862,
+    "head_m": -0.803,
+    "set_m": null
+   },
+   {
+    "name": "O114X",
+    "street_m": 3.617,
+    "invert_m": 1.535,
+    "head_m": 1.552,
+    "set_m": null
+   },
+   {
+    "name": "O115X",
+    "street_m": 4.489,
+    "invert_m": 0.788,
+    "head_m": 0.857,
+    "set_m": null
+   },
+   {
+    "name": "O116X",
+    "street_m": 5.711,
+    "invert_m": 0.109,
+    "head_m": 0.162,
+    "set_m": null
+   },
+   {
+    "name": "O104X",
+    "street_m": 4.468,
+    "invert_m": 1.726,
+    "head_m": 1.739,
+    "set_m": null
+   },
+   {
+    "name": "O111X",
+    "street_m": 3.941,
+    "invert_m": 0.28,
+    "head_m": 0.332,
+    "set_m": null
+   },
+   {
+    "name": "O69X",
+    "street_m": 5.193,
+    "invert_m": 1.961,
+    "head_m": 1.982,
+    "set_m": null
+   },
+   {
+    "name": "O106X",
+    "street_m": 3.82,
+    "invert_m": -0.373,
+    "head_m": -0.035,
+    "set_m": null
+   },
+   {
+    "name": "O84X",
+    "street_m": 3.621,
+    "invert_m": 1.076,
+    "head_m": 1.104,
+    "set_m": null
+   },
+   {
+    "name": "O76X",
+    "street_m": 6.214,
+    "invert_m": 1.134,
+    "head_m": 1.168,
+    "set_m": null
+   },
+   {
+    "name": "O107X",
+    "street_m": 4.388,
+    "invert_m": 1.573,
+    "head_m": 1.597,
+    "set_m": null
+   },
+   {
+    "name": "O103X",
+    "street_m": 4.649,
+    "invert_m": 2.094,
+    "head_m": 2.105,
+    "set_m": null
+   },
+   {
+    "name": "O82X",
+    "street_m": 5.044,
+    "invert_m": -0.547,
+    "head_m": -0.492,
+    "set_m": null
+   }
+  ],
+  "backVol_all_m3": 231.23708481196627,
+  "intake_all_m3": 13555.878666585417,
+  "storm_start_utc": "2025-10-30T04:04:00.000Z",
+  "first_wet_utc": "2025-10-30T19:12:05.815Z",
+  "first_wet_1cm_utc": "2025-10-30T19:10:34.243Z",
+  "peak_sensor_utc": "2025-10-30T19:20:30.119Z",
+  "swmm_continuity": {
+   "externalInflow": 13.552,
+   "dryWeatherInflow": 0,
+   "externalOutflow": 13.508,
+   "flooding": 0,
+   "initialStored": 0,
+   "finalStored": 0.048,
+   "errorPct": -0.029
+  }
+ },
+ "series": [
+  [
+   1800,
+   0,
+   2.600773589779011
+  ],
+  [
+   3600,
+   0,
+   2.5976891065238963
+  ],
+  [
+   5400,
+   0,
+   2.6086253111664295
+  ],
+  [
+   7200,
+   0,
+   2.5964626535219293
+  ],
+  [
+   9000,
+   0,
+   2.5944623726135334
+  ],
+  [
+   10800,
+   0,
+   2.594148724369746
+  ],
+  [
+   12600,
+   0,
+   2.594148724369746
+  ],
+  [
+   14400,
+   0,
+   2.594148724369746
+  ],
+  [
+   16200,
+   0,
+   2.594148724369746
+  ],
+  [
+   18000,
+   0.00006596739889451391,
+   2.610827525780239
+  ],
+  [
+   19800,
+   0.000011293317842791922,
+   2.6000666122085745
+  ],
+  [
+   21600,
+   0.00025120615308373776,
+   2.6456282181596187
+  ],
+  [
+   23400,
+   3.619323753691297e-7,
+   2.6125637206513006
+  ],
+  [
+   25200,
+   0.0000849253515299768,
+   2.6171107500533104
+  ],
+  [
+   27000,
+   0,
+   2.6017497262545755
+  ],
+  [
+   28800,
+   2.834488040667244e-7,
+   2.6023646414830073
+  ],
+  [
+   30600,
+   0.00004222529318761264,
+   2.6132555584519843
+  ],
+  [
+   32400,
+   0.00014317063089431493,
+   2.637046230153427
+  ],
+  [
+   34200,
+   0,
+   2.6170270296133347
+  ],
+  [
+   36000,
+   0,
+   2.5990422575273726
+  ],
+  [
+   37800,
+   0,
+   2.5978770008169247
+  ],
+  [
+   39600,
+   0.00008170508471974542,
+   2.5987686784361683
+  ],
+  [
+   41400,
+   0,
+   2.6201445336846017
+  ],
+  [
+   43200,
+   0.00007486039659161103,
+   2.6179293177513125
+  ],
+  [
+   45000,
+   0.000058815049007221714,
+   2.6356362356931573
+  ],
+  [
+   46800,
+   0,
+   2.610496375943212
+  ],
+  [
+   48600,
+   0.0002630032161334069,
+   2.6556589628265663
+  ],
+  [
+   50400,
+   0.00026705542661743494,
+   2.645271413070591
+  ],
+  [
+   52200,
+   0.0002592102845573291,
+   2.642597374959409
+  ],
+  [
+   54000,
+   0.0012476059558057843,
+   2.7890279164769383
+  ],
+  [
+   55800,
+   0.10764867868294856,
+   2.6424549779648467
+  ],
+  [
+   57600,
+   0.04856936327374653,
+   2.6223733721911295
+  ],
+  [
+   59400,
+   0,
+   2.604433191009269
+  ],
+  [
+   61200,
+   0,
+   2.6045045433790808
+  ]
+ ],
+ "note": "slimmed: the per-node/pipe/inlet swmm_report stays in the full file on THE-COW"
+}
