@@ -235,7 +235,10 @@ Cycle 2 (from 12 Dec 2026)
   not a notch, with gentle approaches (Δz/H median 0.7): FLD-E6 costs ~4 % there, so it is not what kept L1 dry. Physics
   allows ~0.4-0.7 m³/s into the hollow (fill in ~8-14 h); L1 managed ~0.03. Open (H-d): the ring's canals on the lake side
   of the rim had not reached ~1.87 m for most of the run, so there was no head. Chart `benchmarks/slr/results/lip-profile.png`.
-- Next: EXP-2026-604, a T0 readout of L1's saved first-wet times at the rim cells and canal levels (THE-COW, no run).
+- EXP-2026-604 (T0 readout of L1's saved grids, THE-COW): H-d dropped. The rim was wet within minutes and the water beside
+  it held 1.89-1.91 m all run; same hollow (20,338 m³). At 12 h the hollow held 6 % of still water, and the wet share falls
+  from 95 % just behind the rim to 17 % at 30-60 m: the fill is lost or slowed on the flat field behind the rim (H-e).
+- EXP-2026-601 closed in exp.py (THE-COW, 12 Dec).
 
 
 Final state
@@ -248,7 +251,6 @@ Open leads (owner if not this type)
 - FLD-E5 gated outfall: start-up forward leak (Core) and SWMM books on tide outfalls (Core EXP-70x; no stub variant fit for runs).
 - FLD-E2 tide-edge surface books, GPU only so far (Core).
 - Infiltration under a held tide (8.7k m³ in L1) and the start-up wave (5.6 cm overshoot, no surface `stageRamp`).
-- `exp.py finish` for EXP-2026-601 not recorded on THE-COW (the device's permission check refused it). Fold it into the next approved run. Result line in REGISTRY.csv.
 
 What would reopen it
 - A place with tide edge cells (edgeCells > 0) entering a report (Louisiana tract, any coastal order), or a buyer-facing sea-level claim needing a SEALED gauge read.

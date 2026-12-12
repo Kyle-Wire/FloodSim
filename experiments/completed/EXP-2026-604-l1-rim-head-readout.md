@@ -28,3 +28,12 @@ and rim friction cannot explain a 10-20× gap. Competing explanations:
    (the loose end), if THE-COW's permission check allows it.
 
 ## Result (append only, never edit the lines above)
+12 Dec 2026, ~3:05 PM ET, THE-COW (Remote Control, CPU, saved L1 grids only, no run). Full readout:
+`benchmarks/slr/results/exp604-rim-readout.md`, chart `exp604-rim-first-wet.png` (commit fc38b41).
+(a) rim crest first-wet median 0.10 h (10/90 %: 0.06/0.21 h; 5 cm threshold, so this is the opening surge);
+(b) level beside the rim 1.910 m at 12 h, at or above 1.89 m from ~20 min on, under it for at most 8.7 min in total;
+(c) site UTM (742696.5, 3331651.5), ground 1.600 m, same hollow; the box is fed on all four edges (3,101 cells), not at
+Belle Terre (603's assumption wrong for this run, harmless); (d) still water 20,338 m³ (603: 20,391), identification holds.
+**Verdict: H-d dropped** (rim wet by 2 h, head held from 6 h on). My 60 % on H-d missed. At 12 h the hollow held 1,316 m³
+(6 %); the wet share falls from 95 % just behind the rim to 17 % at 30-60 m: the shortfall arises on the flat field behind
+the rim (H-e: infiltration or slow shallow flow). EXP-2026-601 closed in exp.py on THE-COW in the same session.
