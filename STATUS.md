@@ -164,8 +164,12 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
   takes S3 from −3.44 % to +0.06 %. EXP-503: built as toINP `outfallStub` (off by default, .inp unchanged when off); fixes
   S3/K7/K14 but breaks K1/K5/K9 books (+3.8 to +13 %): dropped as built, not for use in runs. FLD-E5 (sea level): shut
   gate passes ~77 m³ forward at start-up, separate.
-- Next: T0 real-vs-synthetic drain count on the Hamilton box (cloud, NYC open data), then one proposal for C with real
-  drains + mapped outfalls on water, agreed with tidal and ponding. No GPU before it.
+- EXP-505 (12 Dec, T0): on the 412 m path to 102nd St the CI build has 13 inlets vs 16 real basins (count fair), but all 13
+  drain to off-site free outlets (0 feel the tide; box 19/19 off-site, all below 1.40 m), while real basins sit 7-93 m from
+  MS4 JAM-656 into Hawtree Basin. Two model inlets (J255, J257) have rims at the canal bed (-1.62 m) and took 56 % of all
+  inlet capture in the CI run: synthetic inlets placed on water drain the canal.
+- Next: CPU check of how much the canal-bed inlets lower the canal and the 102nd St sheet; then one proposal for C with real
+  drains + mapped outfalls on water + no inlets on water, agreed with tidal and ponding. No GPU before it.
 
 ## Sea-level rise
 Owner: the sea-level thread (last: "Build and test sea-level rise flooding"). Record: `benchmarks/slr/FASTLOOP.md` (A1-A7).

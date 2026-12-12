@@ -10,3 +10,9 @@ Champion commit: the build of project TIDE-hamilton-2023-09-29-CI on THE-COW (sa
 5. **Cost.** CPU only, < 15 min on THE-COW, no solver, no GPU. Cheaper test considered: counting from the cloud is impossible (the built network lives only on THE-COW).
 
 ## Result (append only, never edit the lines above)
+12 Dec 2026, CI build on THE-COW (saved network, no solver). Script and outputs: THE-COW sparc-scratch\compound-probe\exp505\ (exp505.py, exp505.json, exp505-map.png).
+- (a) PASS: 50 m corridor of the stored 412 m path: model 13 inlets, real 16 catch basins (ratio 0.81). Street part (last ~130 m): model 8, real 9. Prediction ranges (3-8 / 4-10) were low for the full path.
+- (b) FAIL: 0 of 13 path inlets reach an outlet that feels the tide. All drain to off-site free NORMAL outlets: O119X (inv -5.63; J132, J159, J163, J179, nearest the sensor), O116X (-2.79), O114X (-2.89), O108X (-7.49). Whole box: 196 inlets, 19 outlets, all off-site NORMAL, all inverts below 1.40 m.
+- Real: 10 outfalls in the corridor, all to Hawtree Basin; MS4 JAM-656 (18 in, 84 m from sensor), JAM-635 (18 in), JAM-636 (12 in), 7 DIRECT. JAM-656 is the nearest MS4 outfall to all 9 street-part basins (7-93 m). Limits: city data has no pipe links (drainage inferred by distance) and no tide-gate field.
+- Unplanned finding: model inlets J257 (on path) and J255 have rims at -1.62 m = canal bed, so they drain the canal itself; they captured ~159,000 of 283,000 m3 taken by all inlets in the CI run (56 %). Effect on 102nd St level untested.
+Verdict: network NOT fit as built. Per line 4 the Hamilton real-drains C proposal turns on real outfalls (shoreOutfalls + utilities) AND must close the canal-bed inlets (J255, J257), else the two effects mix. Next most informative step: T2/T3 check of how much the canal-bed inlets lower the canal and the 102nd St sheet (CPU, saved build), then the C proposal.
