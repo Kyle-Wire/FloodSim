@@ -1282,6 +1282,12 @@ F30–F31). `summary.json` now records river entries (`inflow`) and the outfall 
 `benchmarks/compound/FASTLOOP.md` registers the real-event loop (rain on a high tide at NYC street sensors; hurricanes
 with Florence 2018 as the exam). No real event has been scored. An outfall that is not on mapped water and whose cell's ground stands above its pipe crown is buried under that cell: it does not feel the water on top of it and keeps the edge rule (case K13, finding F34: given that level, the pipe filled with water nobody supplied). With it on, the level each open outfall sees is ramped up from its invert over the first 15 minutes (`stageRamp`), so pipes that start empty fill without a surge (`benchmarks/FINDINGS.md` F33); gated outfalls are not ramped.
 
+*Drawn inlets add to city basins* (`infraAddInlets`, off by default, experimental; 12 Dec 2026, EXP-2026-705): by
+default any inlet drawn in the infrastructure layer replaces the whole linked or utility set (an NYC box lost its 2w2g-fk3i
+basins when one grate was drawn, compound EXP-2026-510). With it on, drawn inlets are added (`pickInlets` in
+`src/infra.js`); one drawn within 2 m of a city grate stands in for it. Outfalls keep the replace rule. Adding a grate
+re-sizes the synthetic pipes around it. Test: `tests/run-infra-tests.mjs`.
+
 *Outfall backflow booked once* (`stageNet`, off by default, experimental; 12 Dec 2026, `experiments/proposed/EXP-2026-704-*`):
 with local water off, outfalls on the tide or river level put SWMM's outfall "inflow" back on their cell, and SWMM
 reports backflow as positive inflow, so tide water running up the pipes was both given to SWMM by the level and put on
