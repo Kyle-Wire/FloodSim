@@ -1,0 +1,16 @@
+# EXP-2026-510: Beach 84 St: does the grate seen in Street View give the tide a pipe path into the pocket?  (short proposal, T0 then T2)
+
+Model / component: FloodSim drainage build (real NYC drains + one evidenced grate)   Owner: compound   Date: 12 Dec 2026   Status: Proposed
+Champion: beach84 CR-settings build from EXP-508 (no grate within 50 m)   Candidate: same build + one grate at the Street View location   Flood type: compound (H3 box)
+
+**Evidence (outside, logged before use).** Google Street View, 2022 imagery (year from the watermark), Beach 84th St looking north: a rectangular curb grate in the roadway at the east curb, just short of the dead end by the block wall. Found by Kyle, 12 Dec 2026 (screenshot relayed to this thread). It is not in the city basin map (2w2g-fk3i). What it drains into is NOT seen: the pipe link to manhole J98 (city map, tide-connected to shore outfall O98X, invert -2.40) is an inference from the nearest sewer, stated as such.
+
+1. **Question.** EXP-508 failed item (b) only because no grate sat within 50 m of the sensor. With the observed grate placed and linked to the nearest real sewer, does the pocket get an open pipe path to tide water, so beach84 can come back into H3?
+2. **Prediction (written before placing it).** The grate lands on pocket ground ~1.05-1.20 m (pocket low, below the 1.57 m land sill), within ~40 m of the sensor and of J98; J98 reaches O98X with tide stage, so tides from ~1.10 m (observed onset 1.08-1.12 m, Inwood scale) back up through it before any land path opens. T2 (pipe only, no 2D solver, Inwood tide 27-30 Sep 2023): water rises out of the grate on the tides the sensor logged (five floods 27-30 Sep), and not on tides below ~1.05 m.
+3. **Test.** T0, CPU, THE-COW, beach84 build (FloodSim-cr508 worktree, CR settings): find the dead end and east curb of Beach 84th St in the build, place one grate there as a drawn real inlet linked to J98 (no other change), rebuild the network, report grate cell ground, distance to sensor and J98, link length/slope, outlet chain to O98X (type, invert, tide stage), the land sill, and the CR gate items. Only if T0 passes: T2 sandbox, SWMM network alone with the Inwood stage at O98X and the grate as an open node, report when and how high water stands at the grate vs the sensor's logged floods.
+4. **Pass line.** T0 passes if (a) CR gate items pass, (b) the placed grate is within 50 m of the sensor, links to a tide-feeling outfall, and its ground is below onset + 0.10 m (≤ 1.22 m), (c) land sill ≥ onset + 0.3 m (1.57 vs ~1.10: met in 508). T2 passes if the grate overflows on ≥ 4 of the 5 logged flood tides and on none of the tides that peaked below 1.05 m. Fail on either: beach84 stays out of H3, and the grate stays a documented local fact only.
+5. **Cost.** T0 CPU ~20 min; T2 CPU ~15 min; no GPU. Any 2D run on beach84 needs its own T3 proposal and coordinator approval.
+
+Rule: the grate is added only because outside evidence shows it. It goes into the build as a labelled, source-tagged input (not default, not in reports), and the J98 link stays marked inferred until a second source (city sewer map, DEP record) confirms it.
+
+## Result (append only, never edit the lines above)
