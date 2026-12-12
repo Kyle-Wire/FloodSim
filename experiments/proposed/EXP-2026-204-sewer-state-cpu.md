@@ -30,3 +30,23 @@ Its check, fixed now: on the ASSUMED network it must reproduce the GPU run's sen
 surcharge of J103 at Bell (max head within 0.1 m, surcharged >= 1,000 s), and Linden within 1.5 in of 12.2. If it fails,
 204 stops there and the failure is reported. The pass line above is unchanged; real basins attach to synthetic nodes
 by S1's rule.
+
+### Step 0 result (12 Dec 2026, 10:28Z): PASS on all three clauses
+Pipe-coupled CPU replay (diag/exp204/exp204-coupled.mjs on THE-COW: src/swmm.js + Coupler + shim, each GPU run's own
+network.inp, offline, 0-61,200 s), ASSUMED network. ALL_DONE rc=0 (Linden 9,286 s, Bell 9,436 s wall).
+
+| Check | CPU coupled | GPU | Rule | Verdict |
+|---|---|---|---|---|
+| Bell sensor-cell peak | 7.14 in | 7.13 in | within 1.5 in | pass |
+| Bell J103 max head | 17.996 m | 17.994 m | within 0.1 m | pass |
+| Bell J103 surcharged | 2,376 s | 2,366 s | >= 1,000 s | pass |
+| Linden sensor-cell peak | 11.94 in | 12.09 in (ref 12.2) | within 1.5 in of 12.2 | pass |
+
+Also seen (not in the rule): Bell J22 17.911 vs 17.905 m (1,010 vs 956 s), J118 17.835 vs 17.826 m (944 vs 884 s);
+Bell max-head CPU-GPU over 132 nodes mean +0.001 m, RMSE 0.018 m, worst 0.092 m. Linden over 114 nodes mean -0.064 m,
+RMSE 0.37 m, worst 2.77 m at an unidentified node (suspect: culvert links the GPU run had and the replay lacks); nodes
+near the sensor (J74, J29, J96) within 3 mm. Surface books close (Bell 5e-12 %, Linden -1.5e-12 %); SWMM continuity
+-0.09 % / -0.11 %; no flooding, no backflow. Grate intakes near the sensors run 3-13 % below the GPU's (CPU stops at
+61,200 s, GPU ran to ~95,000 s, so totals are not like-for-like).
+Reading: the coupled replay reproduces the GPU model at both sites, so arms P and O may run on it once approved.
+Caveat: the Linden worst node must be identified before reading any Linden arm far from the sensor.
