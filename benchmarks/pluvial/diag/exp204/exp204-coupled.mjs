@@ -89,6 +89,9 @@ const approach = () => { const NX = s.NX, app = new Float32Array(4 * P); pts.for
   let k = 0; for (let q = 1; q < 4; q++) if (f_[q] > f_[k]) k = q; const fm = f_[k], nb = [cc - 1, cc + 1, cc - NX, cc + NX][k];
   app.set([fm * F, (f_[0] + f_[1] + f_[2] + f_[3] - fm) * F, fm > 0 ? s.h[nb] : 0, k >= 2 ? 1 : 0], 4 * m); }); return app; };
 let exNet = 0; const shim = { nx, dx: F, rainRate: 0, async readInlets() { const v = Float64Array.from(vol); for (const x of v) exNet += x; vol.fill(0); return { vol: v, h: Float64Array.from(pts, q => s.h[q]), app: process.env.NOCAPTURE ? null : approach() }; }, setInletRates(q) { for (let m = 0; m < P; m++) rate[m] = q[m]; } };
+// the run's outfalls on mapped water keep that mark on the real-basin network (realNetwork always clears it), so the coupler
+// gives them the tide: matched by position (within 2 m). Linden: the run's O73 is O85 here. Bell and Wallabout have none.
+const waterOutfalls = []; if (SET === 'real') for (const q of syn.nodes.filter(n => n.outfall && n.toStream)) { const n = net.nodes.filter(n => n.outfall && !n.offsite).map(n => [n, Math.hypot(n.p[0] - q.p[0], n.p[1] - q.p[1]) * fine.dx]).sort((a, b) => a[1] - b[1])[0]; if (!n || n[1] > 2) throw new Error('no outfall at the run\'s ' + q.name); n[0].toStream = true; waterOutfalls.push([q.name, n[0].name]); }
 const cp = new Coupler(shim, net, swmm, c.z, { interval: 2, roofArea: roof.roofArea, twoWay: !!inp.twoWay, returns, nodeArea: +inp.swmmMinArea || 1.2, tailwater: 'stage', stageRamp: 0 });
 console.log('coupler: twoWay', cp.twoWay, 'follow', cp.follow, 'capture', cp.capture, 'grate opt', JSON.stringify(cp.opt[0]), 'edits', edits);
 // ---- sensor
@@ -109,6 +112,10 @@ const save = (final = false) => { const rep = cp.report(), hgl = J('hgl.json'), 
   const exch = exNet + vol.reduce((a, x) => a + x, 0), st = s.volume(), W = s.vol, err = W.initial + W.rain - W.infil - W.outflow - (W.clipped || 0) - exch - st;
   info.surface_books_m3 = { rain_in: W.rain, infiltrated: W.infil, to_pipes_net: exch, out_over_edge: W.outflow, clipped: W.clipped || 0, standing: st, closing_error_m3: err, closing_error_pct: 100 * err / Math.max(1e-9, W.rain) };
   info.coupler_totals_m3 = { ...cp.totals }; info.gpu = { sensor_cell_max_in: null, network: S.results?.network ?? null, exchange: S.results?.exchange ?? null };
+  info.water_outfalls_run_to_here = waterOutfalls;
+  { const sur = net.nodes.map((n, i) => ({ name: n.name, s: rep.nodes[i].surchargedS, flood_m3: rep.nodes[i].floodVol, off: !!n.offsite, d: Math.hypot(n.p[0] / F - si, n.p[1] / F - sj) * F })).filter(n => !n.off && n.s > 0).sort((a, b) => b.s - a.s); info.surcharged_nodes = { count: sur.length, total_s: sur.reduce((a, n) => a + n.s, 0), max_s: sur[0]?.s ?? 0, list: sur.map(n => [n.name, n.s, +n.d.toFixed(0)]) }; }
+  info.outfall_heads = net.nodes.map((n, i) => n.outfall ? { name: n.name, street_m: +n.ground.toFixed(3), invert_m: +n.invert.toFixed(3), head_m: +cp.state.head[i].toFixed(3), set_m: OUTHEAD == null ? null : +(n.ground - OUTHEAD).toFixed(3) } : null).filter(Boolean);
+  info.backVol_all_m3 = rep.inlets.reduce((a, g) => a + (g.backVol || 0), 0); info.intake_all_m3 = rep.inlets.reduce((a, g) => a + (g.volume || 0), 0);
   if (final) info.swmm_continuity = SWMM_CONT;
   fs.writeFileSync(out, JSON.stringify({ info, series, swmm_report: final ? rep : undefined }, null, 1)); };
 let SWMM_CONT = null; cp.tNext = 2;
@@ -128,7 +135,7 @@ while (s.t < tEnd - 1e-6) {
   for (let m = 0; m < P; m++) { const q = rate[m], k = pts[m]; if (q > 0) { const h = s.h[k], take = Math.min(q * dt / A, h); if (take > 0) { const f_ = (h - take) / h; s.h[k] -= take; s.hu[k] *= f_; s.hv[k] *= f_; vol[m] += take * A; } } else if (q < 0) { s.h[k] += -q * dt / A; vol[m] -= -q * dt; } }
   if (s.h[sc] > peak[0]) peak = [s.h[sc], s.t]; s.maxDepth[sc] = Math.max(s.maxDepth[sc], s.h[sc]);
   if (wet == null && s.h[sc] > 0.05) { wet = s.t; info.first_wet_s = wet; } if (wet1 == null && s.h[sc] > 0.01) { wet1 = s.t; info.first_wet_1cm_s = wet1; }
-  if (TP && s.t >= cp.tNext - 1e-6) { cp.stage = tideAt(s.t); if (stageCells?.length) s.setStage(cp.stage); }
+  if (TP && s.t >= cp.tNext - 1e-6) { const L = tideAt(s.t); if (OUTHEAD == null) cp.stage = L; if (stageCells?.length) s.setStage(L); }
   if (s.t >= cp.tNext - 1e-6) await cp.exchange();
   if (TP && s.t >= tideNext - 1e-6) { tideTrace.push([Math.round(s.t), +tideAt(s.t).toFixed(3), ...cp.streamOutfalls.map(i => +cp.state.head[i].toFixed(3)), ...edgeLv()]); tideNext += Number(process.env.TRACE_DT || 360); }
   if (s.t >= next - 1e-6) { series.push([Math.round(s.t), s.h[sc], cp.state.head[net.nodes.findIndex(n => n.name === 'J103')] ?? null]); save(); console.log(`t ${(s.t / 3600).toFixed(1)} h  sensor ${(s.h[sc] / IN).toFixed(2)} in  max ${(s.maxDepth[sc] / IN).toFixed(2)} in  to pipes ${cp.totals.toNetwork.toFixed(0)} m3  surcharged ${cp.state.surcharged}  (${((Date.now() - t0) / 1000).toFixed(0)} s)`); next += 1800; }
