@@ -86,3 +86,18 @@ Caveat: the Linden worst node must be identified before reading any Linden arm f
   7,920 s rising to 57 of 96 by 3 h (tide 0.466 m); cells below the tide hold it within 0-2 mm median (max 14 mm);
   edge flow reverses at ~8,800 s, 3,242 m3 net in by 3 h; O73 = tide at every 6-min mark; books close 2e-11 %
   (SWMM +2.4 % at 3 h). The replay now carries the GPU run's tide boundary.
+
+### Launch and amendment A1 (12 Dec 2026, ~14:10Z, written before any run reached the storm)
+Approved in exp.py by kyle at 13:58:06Z (Kyle card 13:43:41Z; coordinator 07:44:14Z). Six runs started 13:59:21Z
+(device commits 577d2f9, f35e12d, ed9336b; log Flood--pluvial-exp204.log). Probes 6 of 6 pass (books ~1e-10 %, pipes
+exactly x0.5 in P, outfall heads exactly street - 0.5 m in O; Linden O85 follows the tide in P, fixed in O).
+**Design fault in arm O (mine):** a fixed head of "street - 0.5 m" at EACH outfall makes every outfall on a high street an
+unlimited water source. At 10 simulated minutes, with almost no rain (32-53 m3), grates already returned 512-1,688 m3
+and Bell's sensor cell held 5.0 in. Arm O as written cannot test a full sewer; it would pass for the wrong reason.
+A1: arm O is stopped and not scored. It is replaced by arm O' plus a control, before any O' run:
+- O': every outfall in the window held at ONE level = (lowest street elevation at any outfall in the window) - 0.5 m,
+  i.e. a trunk standing near full at the box's low end, which cannot push water uphill.
+- O'-dry: O' with rain set to zero, at all three sites. Any sensor-cell water in O'-dry is supply, not storm, and the
+  storm reading becomes O' minus O'-dry at that cell (reported both ways).
+Forecast for O' (in, sensor cell): Bell 0-10, Wallabout 0-12, Linden 5.5-9; O'-dry < 0.5 in everywhere.
+Pass line unchanged (one arm brings Bell and Wallabout within 4 in, Linden <= 8.0 in). Arm P runs as launched.
