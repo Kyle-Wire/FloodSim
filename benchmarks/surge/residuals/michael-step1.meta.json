@@ -1,0 +1,22 @@
+{
+ "schema": "physlib-residual-table/1",
+ "engine": "FloodSim (no model: edge levels only)",
+ "bucket": "TEST",
+ "y": "err_gauge, err_sensor",
+ "y_def": "edge level minus observed mark (positive = edge too high)",
+ "unit": "m",
+ "groups": "cell",
+ "coords": [
+  "lon",
+  "lat"
+ ],
+ "inputs": {
+  "err_sensor": {
+   "uses_obs": false,
+   "meaning": "USGS sensor peak (a measurement, but not of the mark)"
+  },
+  "err_gauge": {
+   "uses_obs": false
+  }
+ }
+}

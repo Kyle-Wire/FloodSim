@@ -88,7 +88,7 @@ and inlet tiers, no PR), `claude/project-thread-qi310y` (+13, surge probe 5b), p
 2. River: no-survey bed range as product fallback; BO on channel and floodplain n on CPU strips; weir controls at CO/SD/CA.
 3. Tidal: one probe (TD) with drains to shore outfalls, already specified with a forecast.
 4. Compound: components first (tide-only passes dry tides, rain-only inland) before any coupled verdict.
-5. Surge: GPU test suite for `stageHead`, then Westport S7, then Michael marks split.
+5. Surge: product surge edge from NOAA SLOSH maximum-of-maximums (Stage 2 look, CPU).
 6. Sea-level rise: rerun L1/L2 only after off-site outlets can hold the edge level (FLD-E1).
 
 ## 11. Agent Instructions
@@ -137,13 +137,37 @@ Owner: the tidal thread (last: "Build and test tidal flooding"). Record: `benchm
 - Marsh streets (Snake Rd, Church Rd) lose height across marsh: keep out of drain verdicts.
 
 ## Storm surge
-Owner: the surge thread (last: "Build and test storm surge flooding"). Record: `benchmarks/surge/FASTLOOP.md`, `STORM2-PLAN.md`, open PR 65.
+Owner: "Improve storm surge flooding under the new standard" (11 Dec; before: "Build and test storm surge flooding").
+Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; experiments FloodSim/EXP-2026-401 on.
 
-- Sandy marks: gauge level on the model edge 0.34 to 0.15 m median miss on 3 practice sites (partial). Keyport rerun failed
-  its rule (bay marks 1.7 m low behind a wall, waves untested).
-- Built behind switches: `replayInflow`, `stageHead`, `edgeGaps` report, frozen scorer classes; wlGuard/wlBlend/wlLiftM test-only.
-- Owed: `npm run test:gpu` for stageHead on THE-COW (probe 5 failed rc=1 in GPU tests), one Westport S7 run, then pin, split Michael
-  2018 marks TEST/SEALED by location, CPU data check.
+- Sandy (DEV): split of each miss (chart `benchmarks/surge/results/11-surge-error-split.png`): gauge edge, edge error
+  9.7 in vs FloodSim's own transfer 0.8 in (19 marks, 6 boxes); sensor edge 5.6 vs 2.9 in (8 marks, 3 boxes). The edge
+  sea level sets the product number.
+- EXP-2026-401 (done): one Sandy mark's noise ~1.3 in (low bound; ~1.7-2.4 in across sites), heavy tail. The 2.9 in
+  transfer is not mark noise. Forecast (3-5 in) missed.
+- Built behind switches (PR 65): `replayInflow`, `stageHead`, `edgeGaps` report, frozen scorer classes; wlGuard/wlBlend/wlLiftM test-only.
+- EXP-2026-402 (done, PASS 11 Dec): stageHead gives the same answer on GPU and CPU (to the mm; off path bit-identical).
+- EXP-2026-403 (done 11 Dec, verifier PASS WITH CAVEATS): at Westport the held-edge fix takes the wet marks from +0.16 to
+  +0.01 m (forecast held); the design river inflow was not a material cause. `stageHead` stays off by default (candidate).
+- Found and fixed (11 Dec, CPU tests): `replayInflow:'recorded'` ran silently with no river when the USGS 15-minute
+  service timed out; it now falls back to daily means (`dailyFlows`) and warns. Not yet run in the app.
+- EXP-2026-404 (done 12 Dec, verifier PASS WITH CAVEATS): at the Keyport bay box stageHead changes nothing (every mark
+  <= 0.1 mm, whole map <= 1 mm). Not yet default: the Keyport creek pair (P6 said both sites) and the outer-ghost
+  CPU/GPU difference (verifier, 403) come first.
+- EXP-2026-405 (done 12 Dec, CPU T2): the GPU's outer stage ghost (second interior cell's velocity on a mirroring
+  side) cannot reach the face flux: the inner ghost carries the edge velocity, so the limiter zeroes the slope. Copied
+  into the CPU it moved no level by 0.05 mm (off and on, up to 3.1 m/s). No kernel change; caveat closed.
+- stageHead: used in surge's own replay variants; not a global default (stage edges are shared with tidal and compound).
+  The standalone Keyport creek pair is skipped as low-information GPU; the creek box runs with stageHead in later tests.
+- EXP-2026-406 (done 12 Dec, T0): Michael 2018 split by location (TEST 202 / SEALED 278 marks, by 3x4 km cell);
+  4 eligible TEST boxes, 3 picked (sites-michael.json). Physics pass line rests on 2 boxes: thin.
+- Michael pin committed before any level read (benchmarks/surge/PIN-MICHAEL.md).
+- EXP-2026-407 (done 12 Dec, CPU): Michael TEST half, sensor edge DOES NOT HOLD: non-wave marks gauge 16 in vs sensor
+  24 in (11 marks, 5 cells; thin), open coast 19 vs 21 in; both edges read 16-19 in LOW. Michael has 21 sensors ~10 km
+  from the marks (Sandy had 250 close by). No GPU step on Michael. SEALED half unread.
+- EXP-2026-408 (done 12 Dec, CPU): CORA-shaped edge on Michael's TEST half DOES NOT HOLD (bays: gauge 16 in vs
+  CORA 39 in, both low; CORA under-reads Panama City's peak ~0.7 m). No open edge source recovers Michael's local peak.
+- Next: Stage 2 for the product: NOAA SLOSH maximum-of-maximums (by category) as the surge risk edge (not yet opened). BR-4 still-water: Core logged it as the GPU's fp32 lake-at-rest floor (not a fault).
 
 ## Compound (rain + tide + river) and the one-run interface
 Owner: the compound thread (last: "Build and test compound flooding"). Record: `benchmarks/compound/FASTLOOP.md` (A1-A10), `INTERFACE.md`, open PR 64.

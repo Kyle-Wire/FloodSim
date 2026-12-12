@@ -191,3 +191,65 @@ seawall by 0.11 m through a gap one or two cells wide, so 6160 and 6159 rise abo
 Rule: S5 is the better sensor rule if the median |miss| over the 8 scorable Keyport marks is at least 1 in below S4's
 at the same marks and both site forecasts hold. Either way this is one bay on the practice storm: the test that
 counts is a second storm.
+
+### Result, probe 4 (11 Dec 2026; `results/2026-12-11-16-17.json`, chart `results/probe4-keyport.png`)
+Both runs finished (2,587 s and 2,441 s), rain identical to S4 (`rain-match.mjs`), no land-cover or download fault, no
+river inflow carried. The bay site ran first; the creek site's daily rain list was fetched with one request.
+
+| Site | Edge S4 / S5 (m) | Mark: surveyed, lidar ground; S4 to S5 model (m); S5 error (m) |
+|---|---|---|
+| NJ-1348--1857 | 3.929 / 4.108 | 6114: 4.145, 1.962; 3.930 to 4.112; -0.03. 6098: 3.932, 3.947; dry to 4.110; +0.18. 6113: 3.993, 3.887; dry to 4.110; +0.12 |
+| NJ-1348--1856 | 3.851 / 4.133 | 6162: 3.962, 3.541; 3.850 to 4.135; +0.17. 6160: 4.420, 2.001; 2.302 to 2.660; -1.76. 6159: 4.420, 2.595; 2.724 to 2.724; -1.70. 6173 and 6116: 3.962, 4.342; dry in both |
+
+- Creek forecast: HELD. All three wet, 4.110 to 4.112 m, median |miss| 0.12 m. Deep water stands level with the edge.
+- Bay forecast: NOT MET as written. 6162 (4.135 m), the wall being topped (4.079 m over the 4.021 m low point, 14.5 h in)
+  and 6160 (up 0.36 m, still 1.76 m short) came in as forecast. 6159 did not rise: it reads the same thin rain film in
+  every variant, and the pool beside it reached only 2.67 m.
+- Median |miss|, 8 marks: S4 0.297 m. S5 is 0.279 m with dry marks at lidar ground (amendment P3's convention; 0.7 in
+  better, under the 1 in asked), or 0.172 m with the scorer's nearest-water level at 6173 and 6116 (4.9 in better).
+  P4 did not say which. The verdict does not depend on it.
+- Verdict by the rule: FAIL, because the bay forecast did not hold.
+- Reading: the marks do not favour either lift. At the four marks surge reaches (6114, 6098, 6113, 6162) S4 reads about
+  0.10 m low on average (nearest water where the mark is dry) and S5 about 0.11 m high; S5 is closer at 6114 only. The
+  flagged sensor still looks cut short on its own record, but leaving it out is not shown to improve the model.
+- 6160 and 6159 are not an edge-level problem of this size: 0.28 m more sea put 0.36 m more water at 6160, with 1.7 m
+  still missing. Not tested: waves over the wall (not modelled), or a wall that was lower or open during the storm.
+
+### Amendment P5 (11 Dec 2026, written before any run): river entries in a dated replay (`replayInflow`)
+Fault found in probe 3 follow-up: the app starts a matched stream gauge on its 10-year design peak whatever the storm,
+and the surge builder never set it, so every Sandy replay with a river entry carried a design flood (Saugatuck at
+Westport: 141 m3/s in a storm with 7 mm of rain). New project input `replayInflow` (hidden select, off by default =
+run unchanged; `src/inflow.js replayInflow`, `tests/run-surge-tests.mjs`): `recorded` puts each gauged entry on the
+gauge's recorded 15-minute flows for the storm and leaves an entry with no record dry; `none` leaves all dry. It only
+acts on a historic storm. Builder variants `A6` (= S1 + recorded) and `S6` (= S5 + recorded).
+- Not yet run in the app. First check (one run, Westport S6, with the Keyport results in hand): the log line names
+  recorded flows, `summary.json` inflow peaks are the gauge's (single-digit m3/s expected, not 141), and
+  `benchmarks/compound/verify.mjs --want coast,surge` passes.
+- Forecast, written now: at Westport the marks sit on tidal water, so removing the design flood changes the two
+  surge-testing marks (5966, 5968) by less than 0.05 m. If they move more, the river was part of the +0.15 m overshoot.
+- Every second-storm (Michael) build uses `recorded`.
+
+### Amendment P6 (11 Dec 2026): a held water level is still water outside (`stageHead`)
+Probe 3 left Westport's water 0.14 m above its edge level, with 3 m/s at the held edge. Cause reproduced on the CPU
+solver in a made-up channel (`stage-head-sandbox.mjs`, answer fixed first: with still sea outside, no point inside can
+stand above the held level). The held edge sets the ghost surface to the level and copies the inside velocity, so a
+fast inflow carries the level PLUS its velocity head:
+
+| Held level | Edge speed | Total head just inside (old / new) | Stagnation at the pier (old / new) |
+|---|---|---|---|
+| 0.5 m | 2.4 m/s | 0.78 / 0.50 m | 0.63 / 0.35 m |
+| 1.0 m | 2.6 m/s | 1.35 / 1.00 m | 1.18 / 0.84 m |
+| 2.0 m | 3.1 m/s | 2.49 / 2.00 m | 2.29 / 1.81 m |
+
+Fix, off by default (run unchanged): solver option and hidden project input `stageHead`. Water entering across a held
+edge at normal speed un has its ghost surface lowered by un²/2g (Bernoulli from rest), capped at a third of the depth.
+In `src/solver-cpu.js` and `src/kernels.wgsl.js` (flags bit 4). A closed basin on a slow tide still reaches the edge
+peak within 1 cm either way (3.008 off, 3.003 on, edge 3.000). CPU tests in `tests/run-surge-tests.mjs`.
+- NOT yet run on the GPU: `npm run test:gpu` must pass on THE-COW first (the kernel edit is untested there).
+- Builder variants `S7` (= S6 + stageHead) and `A7` (= A6 + stageHead).
+- Forecast for a Westport S7 run, written now: the water at marks 5966 and 5968 stands within 0.03 m of the edge
+  peak (3.118 m), down from 3.26 m, so their errors go from +0.15 to about 0.00 m (range -0.03 to +0.03). If the rise
+  stays above 0.08 m, the velocity head is not the main cause. Keep rule: forecast holds at Westport and neither
+  Keyport site's surge marks move by more than 0.03 m (their edges were slow, so nothing should change there).
+- Limit: this treats the sea outside as still. Where a real current crosses the edge (a tidal river mouth in flood)
+  the still-water level understates the head; note it per box.

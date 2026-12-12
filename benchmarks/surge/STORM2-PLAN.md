@@ -1,6 +1,8 @@
-# Storm surge: second-storm test plan (draft, 10 Dec 2026)
+# Storm surge: second-storm test plan (10 Dec 2026; approved 11 Dec)
 
-Status: DRAFT for Kyle. Nothing here has been run and no water level from a second storm has been read.
+Status: APPROVED by Kyle 11 Dec 2026, 9:38 AM ET ("ok on hurricane michael"). Nothing here has been run and no water
+level from the second storm has been read. Order stays as written: the fixes below and the pin come first, then the
+location-only split, then the first read.
 
 ## Why a second storm
 Every surge number so far comes from Hurricane Sandy, and every Sandy mark elevation has been read. Sandy is practice.
@@ -43,14 +45,33 @@ Joseph), few NOAA gauges. CORA covers 2018.
 ## Before the exam: fix what Sandy exposed (practice storm only, CPU first)
 1. Replay inflow: the surge builder leaves the app's automatic river inflow on (a 10-year flood on the Saugatuck in a
    storm with 7 mm of rain). Set observed or zero inflow for dated replays.
+   BUILT 11 Dec: input `replayInflow` (FASTLOOP Amendment P5), not yet run in the app.
 2. Held edge: at Westport the water inside stood 0.14 m above the edge level with a steeper edge record; edge speed
    reached 3 m/s. Reproduce on the CPU solver, fix or bound it, add a sandbox case with a known answer.
+   BUILT 11 Dec: reproduced in a made-up channel and fixed behind `stageHead` (FASTLOOP Amendment P6); CPU tests
+   pass, GPU test and one Westport run still owed.
 3. Edge gaps: a low gap in a box edge drained freely instead of holding the tide. Check every box for this at build.
+   BUILT 11 Dec: every run with a held level now reports unheld edge ground below its highest level (`edgeGaps`,
+   `src/waterlevels.js`; a warning in the log and `tide.gaps` in summary.json). A report, not a fix: whether a gap is
+   open sea (hold it with the existing `coastSpill` input) or low land behind higher ground is decided per box from
+   the map, from locations only, before any level is read.
 4. Scorer: wet, dry and "cannot be wet" (surveyed at or below lidar ground) are three classes; marks under decks are
    out. Settled now; frozen before the exam.
+   FROZEN 11 Dec (`score.mjs classify`, tests): deck = surveyed more than 1 m below lidar ground, out; cannot be
+   wet = at or below lidar ground, listed and not scored; wet-able = above it, scored. A wet-able mark the model
+   leaves dry is scored at the lidar ground (ground minus surveyed, a lower bound, flagged). Every pass line in this
+   plan uses that convention (`exam` in the score file).
 5. Sensor rule: peaks from sensors flagged "peak suspect" are skipped (rule in `fetch-sensors.py`); frozen as is.
 6. Box size: 3 km2 or less.
 Then pin: one FloodSim commit, one builder, one scorer. No change after the first Michael elevation is read.
+
+## Wave flag (11 Dec 2026, from an outside review; written before any Michael level is read)
+With the edge-level offset taken out (mark minus the nearest USGS storm sensor, `chart_residual_map.py`, chart
+`09-surge-residual-map.png`), Sandy's bay, sound and tidal-river marks center on zero (medians 0, 0 and -1 in, typical
+miss 6 to 7 in). Open-ocean marks sit 9 in above the still sea with a typical miss of 19 in: waves and run-up.
+Rule for Michael, fixed now from the mark's named water body only: a mark whose water body matches
+`atlantic|ocean|gulf` is flagged **wave-affected**. Flagged marks are scored and charted apart and never count toward
+a pass line. No mark is moved between classes after its elevation is read.
 
 ## Design
 - Split first, by location only: each Michael mark goes to TEST or SEALED by a hash of its rounded coordinates
