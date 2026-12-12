@@ -209,8 +209,19 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
   next compound GPU test (A10: held-out >= 3 boxes).
 - EXP-508 (T0): beach84 has no real grate within 50 m of the Beach 84 St sensor (nearest 88 m, above the tide); real manhole J98
   under the pocket is tide-connected but closed. Dropped for H3 unless outside evidence (street photo) shows a basin there.
-- Next: tidal EXP-2026-303 (sensor surface: point lidar vs local low + delta), Core's fix for tide backflow created at stage
-  shore outfalls; then re-read CI/CR under the fixed rule; TR (tidal) re-proposed after Core. No GPU before both land.
+- Core's stageNet (PR 78) fixed the stage backflow books. Tidal's TR2 (EXP-2026-304, Hamilton tide-only, 0.41 GPU h): combined
+  -0.021 %; real drains neutral (matches bathtub at Rockaway Inlet within 0.2 in); misses are the edge level. Read CR against TR2.
+- Second H3 box search (12 Dec, all CPU): EXP-509 Beach 59th not fit (every near grate ends at a flap-gated outlet; 4 city
+  outfalls 65-121 m from street nodes, beyond the 50 m join). EXP-510 Beach 84: Kyle's Street View grate (2022) gives a real
+  tide path but sits 75.5 m from sensor 1 (limit 50), so beach84 stays out. EXP-511 Beach 35th fit (distant low grate is real
+  ground, separate pipes). EXP-512 closed: both picked tides dry. EXP-513: 10 rain+tide floods qualify; best 30 Oct 2025 (46 mm).
+  EXP-514 invalid method, EXP-515 void books. EXP-516: in the SWMM-only model rain adds 2.2-3.8 in (passes). EXP-517: passes on
+  local tide timing (-20..+10 min) but fails on the outfall: the real trunk ROC-651 (12.6x the area of app-placed O341X) is
+  69 m from the nearest node, beyond the 50 m join. Chart project files flood-compound/11-beach35-rain-share.png.
+- Held-out hygiene: Beach 35 St is SEEN for the 13 Jan 2024 TEST and 9 Mar 2024 SEALED episodes (spent, coordinator 12 Dec).
+  Every event search filters dates first (tidal + compound held-out days, each +-1 day).
+- Next: the Beach 35th T3 (30 Oct 2025, rain + tide with tidal's twin) waits for the shared outfall-join fix (Core/ponding:
+  join city outfalls beyond 50 m, use city size, skip abandoned ones; inverts are not in open data). No compound GPU before it.
 
 ## Sea-level rise
 Owner: the sea-level thread (last: "Build and test sea-level rise flooding"). Record: `benchmarks/slr/FASTLOOP.md` (A1-A7).
