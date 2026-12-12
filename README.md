@@ -1353,6 +1353,11 @@ that ends in an open tidal outfall start filled to the starting tide (`toINP` op
 start empty under a standing tide fill in a rush and surge at their far ends. Off is identical to before. Known
 answers: `benchmarks/tidal/sandbox` (`run.mjs --check`, `surge.mjs --check`). Real-tide tests so far do not keep it
 (`benchmarks/tidal/FASTLOOP.md`): it floods Beach 84 St through its drain but does not lower the typical miss.
+*Shore low ground below* (`shoreLow`, m NAVD88, blank = off): the tidal-water mask is NLCD open water and mapped
+streams, which misses narrow canals (30 m pixels) where OSM maps none; with a level set, every cell below it that is
+8-connected through such cells to open water joins the mask (`tidalLow` in `src/waterlevels.js`; a dry pit not joined
+to water, and buildings, stay land). Hamilton Beach (compound EXP-2026-506): at -0.5 m the canal outfalls JAM-656/635/636
+become shore outfalls instead of free inland ones.
 
   "Use" sets a pair as the storm: Atlas 14 24 h at the rain's return period (annual maximum converted to partial
   duration, nearest offered), with a still design tide at the pair's water level.

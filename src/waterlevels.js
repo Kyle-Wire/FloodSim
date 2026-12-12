@@ -155,6 +155,27 @@ export function waterCells(c, F, fine, nlcd, lines) {
   return water;
 }
 
+/**
+ * Tidal low ground joined to open water (compound EXP-2026-506, 12 Dec 2026): NLCD open water misses narrow canals (30 m
+ * pixels) and OSM may map none, so shore outfalls on a canal saw no water within 30 m (Hamilton Beach: JAM-656/635/636 at
+ * 252-445 m from the mask, all within 1 m of a canal). This adds every cell with ground below `level` (m, the grid's
+ * datum) that is 8-connected through such cells to a water cell; a dry pit below `level` not joined to water stays land.
+ * Returns a new mask; `water` is not changed. bld cells never join.
+ */
+export function tidalLow(water, z, nx, ny, level, bld = null) {
+  const out = Uint8Array.from(water), st = [];
+  for (let k = 0; k < out.length; k++) if (out[k]) st.push(k);
+  while (st.length) {
+    const k = st.pop(), i = k % nx, j = (k / nx) | 0;
+    for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+      const a = i + di, b = j + dj; if ((!di && !dj) || a < 0 || b < 0 || a >= nx || b >= ny) continue;
+      const q = b * nx + a; if (out[q] || !(z[q] < level) || bld?.[q]) continue;
+      out[q] = 1; st.push(q);
+    }
+  }
+  return out;
+}
+
 /** 8-connected components of water cells. → { id (Int32Array, −1 = land), count } */
 export function components(water, nx, ny) {
   const id = new Int32Array(nx * ny).fill(-1); let count = 0;

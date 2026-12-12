@@ -2,7 +2,7 @@
 // connected low ground only, each water body takes the nearest gauge, gauge datums need to be surveyed, and NGVD29
 // readings shift to NAVD88.
 // Usage: node tests/run-waterlevel-tests.mjs  (--live: reads the Patapsco at Hollofield gauge and the lidar at it through the local server)
-import { startDepths, components, gaugeSurface, waterNear, steadyGaugeCells, nearestCells, surfaceAtGauge, gaugeWater, waterBase, tidalEdgeCells, overlandSeeds } from '../src/waterlevels.js';
+import { startDepths, components, gaugeSurface, waterNear, steadyGaugeCells, nearestCells, surfaceAtGauge, gaugeWater, waterBase, tidalEdgeCells, overlandSeeds, tidalLow } from '../src/waterlevels.js';
 
 let fails = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  ' + detail : ''}`); if (!ok) fails++; };
@@ -147,6 +147,16 @@ if (process.argv.includes('--live')) {
   const z = new Float64Array(N).fill(5); for (let j = 0; j < ny; j++) for (const i of [26, 27, 28]) z[j * nx + i] = 0;
   const t = steadyGaugeCells({ ...c, z }, water, kFar, 6, 8, 10);
   check('steady gauge cells: the lowest within the read radius, not the dry bank nearest the gauge', t.length === 10 && t.every(q => z[q] === 0));
+}
+
+{ // tidalLow (compound EXP-2026-506): low ground joined to water counts; a dry pit behind a high cell and buildings do not
+  const nx = 6, ny = 3, z = new Float32Array(18).fill(1.2), w = new Uint8Array(18);
+  for (let j = 0; j < 3; j++) w[j * nx] = 1; for (const i of [1, 2, 3]) z[nx + i] = -1; z[nx + 5] = -1;
+  const o = tidalLow(w, z, nx, ny, -0.5);
+  check('tidalLow: a canal joined to open water joins the mask', o[nx + 1] && o[nx + 3] && !w[nx + 1]);
+  check('tidalLow: a low pit not joined to water stays land, high ground stays land', !o[nx + 5] && !o[2 * nx + 2]);
+  const bld = new Uint8Array(18); bld[nx + 2] = 1;
+  check('tidalLow: a building cell blocks the join', (o2 => o2[nx + 1] && !o2[nx + 2] && !o2[nx + 3])(tidalLow(w, z, nx, ny, -0.5, bld)));
 }
 
 console.log(fails ? `\n${fails} FAILED` : '\nall water-level tests passed');
