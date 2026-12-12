@@ -1,0 +1,73 @@
+# Experiment Proposal
+
+Experiment ID: FloodSim/EXP-2026-302
+Model: FloodSim
+Feature: tide-only twin (TR) of compound's EXP-2026-506 (CR): Hamilton Beach with real NYC basins and outfalls
+Owner: tidal thread ("Improve tidal flooding under the new standard")
+Date: 12 Dec 2026
+Status: Proposed
+
+Flood type (FloodSim only): Tidal (the A10 tide-only component of Compound)
+Champion commit: main bd3ef87, every switch default
+Candidate branch/commit: compound's build for EXP-2026-506 (branch eyuo30 3c816ea or later): real basins, real outfalls
+(JAM-656/635/636 as shore outfalls with stage tailwater), shoreOutfalls, no grate on water; edge gauge = the EXP-2026-301 pick
+Data buckets used: DEV. The 15 Nov 2024 tide (replay date 2024-11-15) is SPENT DEV: it shaped the A5 read and has
+TO, TO-S, TI and TSH3 runs. It is chosen on purpose so TR can be set beside those runs. No TEST or SEALED value read.
+Approval: about 0.75 GPU h; asked together with CR (compound) from the coordinator.
+Independent verifier: a reviewer who reads the run's summary.json, the build check and score.py output (not this
+thread's summary), named before the result is recorded.
+SPARC Live log or card: Flood--tidal-exp302.log
+
+## 1. Problem
+The 2D model has never run a Jamaica Bay tide with the real drain network. The synthetic network sends every Hamilton
+inlet to a free off-site outlet and puts two inlets on the canal bed (compound EXP-2026-505), so it drains the canal
+and the streets. Before real drains can be trusted for rain-plus-tide (CR), they must do no harm on a dry tide.
+
+## 2. Baseline
+15 Nov 2024 at Hamilton, A5 point read, observed / TO (Battery, synthetic drains) / TI (Inwood, synthetic drains) /
+bathtub at Inwood, inches: 102nd St 9.21 / 0 / 9.72 / 11.99; 161st Ave 7.60 / 5.20 / 9.06 / 9.12; Russell St 1
+12.83 / 9.84 / 13.66 / 13.64; 1st St/104th (flagged) 12.87 / 0 / 6.38 / 6.44; Davenport Ct 1 19.02 / 10.47 / 22.76 /
+22.78 (`pathcheck/ticompare.json`, FloodSim fu9288 d872cf3). TI wet median |miss| on these five 1.46 in.
+
+## 3. Diagnosis
+Confirmed: synthetic outlets are off-site and free; two inlets drain the canal (EXP-505). Suspected: with the bay
+gauge on the edge the open streets are set by the edge level (TI = bathtub within 0.1 in at four sensors), so real
+drains should change little on a dry tide. Unknown: whether real outfalls with stage tailwater push tide up through
+grates earlier (the drain path seen at Rockaway), and whether SWMM books close (FLD-E5b open, bounded ~100 m3).
+
+## 4. Scientific Research
+As STAGES-1-4.md: Gold et al. 2022 (networks flood within the mean tidal range), Thelen et al. 2024 (check valves
+leak; 3Di weir model). No flap gates are assumed on JAM outfalls unless the city layer says so.
+
+## 5. Competing Hypotheses
+- R1 Real drains are neutral on open streets on a dry tide (edge level rules). Falsified if any Hamilton sensor moves
+  more than 1.5 in against TI-at-the-same-gauge.
+- R2 Real outfalls bring tide up through grates and raise street water. Supported if 3 or more sensors rise 1.5 in or
+  more, or water appears at grates before the land path opens.
+- R3 Books or start-up fault: SWMM continuity beyond 1 % (shaft-corrected) or a node over its rim in the first 15 min.
+
+## 6. Predicted Outcomes (written now)
+R1: every sensor within 1.5 in of the connected bathtub at the chosen gauge; wet median |miss| on the five readings
+<= 2.0 in (1st St/104th shown with and without); 102nd St within 2 in of 9.21 in. Books: raw within 1 %, corrected
+within 0.3 %. Unchanged: no grate on water; nothing over a rim in the first 15 min.
+
+## 7. Historical Residual Screening
+Residual table (sensor, residual inches, edge level, drain inflow at the nearest grate) written beside the result.
+Grid-Zip not applied (5 readings).
+
+## 8. Test Plan
+T0: compound's build-only check (no grate on water, outfalls as stated). T2: tidal sandbox `--check` passes on the
+build's commit. T4: one GPU run, TR, 15 Nov 2024. No T5.
+
+## 9. Compute Requirements
+One run, about 45 min GPU on THE-COW, queued with CR via wait_for_gpu.sh (SPARC_EXP=FloodSim/EXP-2026-302). Cheaper
+alternatives: the connected bathtub (EXP-301) answers the edge question; only a run can show what real pipes do.
+
+## 10. Acceptance Criteria
+TR is a CLEAN BASE for CR if R1 holds (every sensor within 1.5 in of TI at the same gauge or of the bathtub), wet
+median |miss| <= 2.0 in, and R3 is clear. If R2 shows instead, CR's verdict is read against TR, not against the
+synthetic-drain runs. Nothing becomes a default from this run.
+
+## 11. Results
+## 12. Decision
+## 13. Findings
