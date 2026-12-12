@@ -310,6 +310,25 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
     [...links.values()].every(n => n === 1) && /RECT_CLOSED/.test(inp) && /NORMAL/.test(inp), JSON.stringify({ tees: s.tees, filled: s.filledSizes, grates: s.grates, offsite: s.offsiteOutlets, ends: s.interiorEnds }));
 }
 
+// ---- outfall stub (compound EXP-2026-501/502): off writes the same .inp; on splits only pipes that end at a stage-seeing outfall
+{
+  const { toINP, DESIGN_DEFAULTS } = await import('../src/drainage.js');
+  const nd = (name, x, o) => ({ name, p: [x, 5], ground: 2, inletFine: [], grateOpen: [], grateCrest: [], ...o });
+  const net = { nodes: [nd('J0', 50, { invert: 0.0, depth: 2 }), nd('O1', 10, { invert: -0.8, depth: 0.5, outfall: true, toStream: true, outfallType: 'FREE' }),
+    nd('J1', 60, { invert: 0.1, depth: 2 }), nd('X1', 99, { invert: -0.5, depth: 0.5, outfall: true, offsite: true, outfallType: 'NORMAL' })],
+    pipes: [{ name: 'C0', from: 0, to: 1, L: 40, D: 0.6, inOffset: 0, outOffset: 0.1 }, { name: 'C1', from: 2, to: 3, L: 39, D: 0.45, inOffset: 0, outOffset: 0 }], opts: { ...DESIGN_DEFAULTS } };
+  const g = { x0: 0, y1: 10, dx: 1 }, base = toINP(net, g), off = toINP(net, g, { outfallStub: 0 }), on = toINP(net, g, { outfallStub: 2 });
+  const sec = (t, h) => t.split('[' + h + ']')[1].split('\n\n')[0].split('\n').filter(l => l && !l.startsWith(';;'));
+  const cond = Object.fromEntries(sec(on, 'CONDUITS').map(l => l.trim().split(/\s+/)).map(a => [a[0], a]));
+  check('outfallStub 0 writes the same .inp as before', base === off);
+  check('outfallStub 2: toStream pipe split 38 m + 2 m stub, offsets carried, off-site outlet untouched',
+    cond.C0?.[2] === 'O1_s0' && +cond.C0[3] === 38 && +cond.C0[6] === 0 && cond.C0_s?.[1] === 'O1_s0' && cond.C0_s[2] === 'O1' && +cond.C0_s[3] === 2 && +cond.C0_s[6] === 0.1 &&
+    +cond.C1[3] === 39 && !cond.C1_s && sec(on, 'JUNCTIONS').some(l => l.startsWith('O1_s0') && Math.abs(+l.trim().split(/\s+/)[1] - -0.7) < 1e-9) &&
+    sec(on, 'XSECTIONS').filter(l => l.startsWith('C0')).length === 2 && sec(on, 'COORDINATES').length === 5, JSON.stringify({ C0: cond.C0, C0_s: cond.C0_s }));
+  let threw = false; try { toINP(net, g, { outfallStub: -1 }); } catch { threw = true; }
+  check('outfallStub rejects a negative length', threw);
+}
+
 // ---- site-record design storms (where Atlas 14 has none)
 {
   const { fitGEV, gevQuantile, pdsToAms, wettest24, recordStorm, annualMaxima24h } = await import('../src/storm.js');
