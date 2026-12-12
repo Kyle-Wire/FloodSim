@@ -366,8 +366,8 @@ Multi-Radar Multi-Sensor rain at 0.01° (about 1 km), read from the Iowa Environ
 on, lower 48).
 - **What it uses:** each pixel's hourly total, gauge-corrected where the archive has it, timed within the hour by the
   30 two-minute radar rain rates (`PrecipRate`).
-  - **Gauge-corrected totals** from IEM's raw MRMS archive (`mtarchive.geol.iastate.edu`, GRIB2 with PNG packing, read
-    in the browser): `GaugeCorr_QPE_01H` from 6 May 2015, `MultiSensor_QPE_01H_Pass2` (radar adjusted to gauges, with
+  - **Gauge-corrected totals** from IEM's raw MRMS archive (`mtarchive.geol.iastate.edu`, GRIB2 with PNG packing in an
+    8-bit or 16-bit grey image, read in the browser): `GaugeCorr_QPE_01H` from 6 May 2015, `MultiSensor_QPE_01H_Pass2` (radar adjusted to gauges, with
     gauges and climatology where radar is poor) from 14 October 2020. Before May 2015, or for an hour or pixel the
     file lacks, the radar-only total (`RadarOnly_QPE_01H`) stands in; the summary lists those hours and counts those
     pixel-hours, and gives the area total from radar alone beside the one used.
