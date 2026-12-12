@@ -119,7 +119,7 @@ export async function runCase(id, tailwater, { every = 300, log = () => {} } = {
   }
   let chMin = Infinity, chMax = -Infinity; // channel levels at the end (K1)
   for (let j = 0; j < CH; j++) for (let i = 0; i < NX; i++) { const c = k(i, j); if (s.h[c] > 0.01) { const L = S.z[c] + s.h[c]; chMin = Math.min(chMin, L); chMax = Math.max(chMax, L); } }
-  const pipeDepth = cp.state.depth[0], rpt = swmm.finish(), cont = SWMM.continuity(rpt); swmm.dispose?.();
+  const pipeDepth = cp.state.depth[0], rpt = swmm.finish(), cont = SWMM.continuity(rpt, process.env.COMPOUND_SHAFT ? swmm.shaft : null); // COMPOUND_SHAFT: Core EXP-2026-701 A1 swmm.dispose?.();
   if (process.env.COMPOUND_RPT) fs.writeFileSync(path.join(process.env.COMPOUND_RPT, `${id}-${tailwater}.rpt`), rpt); // Core EXP-2026-701: keep the report
   return { case: id, tailwater, hours: K.hours, wallSeconds: (Date.now() - t0) / 1000, series, peakHead, peakHeadT, channel: { min: chMin, max: chMax }, surfaceRel: s.mass.rel,
     swmm: cont, totals: { ...cp.totals }, outVol: cp.outVol[1], riverIn: inflow?.totals.volume ?? 0, pipeDepthEnd: pipeDepth, rainV: K.rain ? RAIN_MM / 1000 * S.hood.length * A : 0 };
@@ -151,6 +151,7 @@ export function score(r, peers = {}) {
   // amendment A1: SWMM's percentage means nothing when almost no water went through the pipe (K1: −26 % of a few litres)
   const routed = 1000 * Math.max(r.swmm.externalInflow ?? 0, r.swmm.externalOutflow ?? 0);
   if (routed >= 10) add('SWMM continuity (≤ 1 %)', Math.abs(r.swmm.errorPct) <= 1, `${r.swmm.errorPct} %`, '≤ 1 %');
+  if (routed >= 10 && r.swmm.correctedPct != null) add('SWMM continuity with shaft water (≤ 1 %, EXP-2026-701)', Math.abs(r.swmm.correctedPct) <= 1, `${r.swmm.correctedPct} % (shaft ${r.swmm.shaftStartM3}→${r.swmm.shaftEndM3} m³)`, '≤ 1 %');
   if (['K3', 'K6', 'K8', 'K10', 'K11', 'K12'].includes(r.case)) {
     // amendment A2: net of the rain the neighborhood kept and of what the outfall gave back (the first form took SWMM's
     // outfall volume off the rain, and SWMM counts backflow in that volume)

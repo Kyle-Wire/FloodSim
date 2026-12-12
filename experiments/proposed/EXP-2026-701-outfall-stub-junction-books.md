@@ -40,3 +40,15 @@ minus start (crowns from the .inp: highest conduit top at the node). Prediction:
 within 1 % after the correction; S3, K7, K14 stay within 1 % (they move by under 0.5 point); the street is untouched
 (the correction changes no water). Pass line for part 2: all 14 K-cases × rule 'local' with the stub have a corrected
 continuity within 1 % where scored; drop the correction if K5 stays over 1 %.
+
+**Part 2 result (A1), 12 Dec ~03:10Z.** `benchmarks/compound/results/exp701-a1-stub2.printed.txt` (the merged JSON was
+lost to a second merge; printed lines kept). Unit check (tests/run-swmm-tests.mjs): a dead-end pipe with no outfall
+stage, SWMM +62.28 % → **+0.05 %** with the shaft water: the correction is exact where nothing is imposed. Sandbox with
+the 2 m stub: K3, K6, K8, K10, K11, K12 all move to within 0.06 % of zero (from +0.1 to +0.29 %); K7, K13, K14 unchanged
+(no shaft water). **K1 −1.8 %, K5 and K9 −3.45 %: A1's pass line is not met.** The sign flipped: what is left is the
+known outfall half-fill (compound B5, negative), now the stub's own 1 m half. Both effects are now named and measured.
+
+**Amendment A2 (written after part 2, before part 3).** The half-fill scales with the length of the pipe that touches
+the outfall. Prediction: a 0.5 m stub with lengthening off (SWMM would otherwise stretch it back to ~2.4 m) cuts K5's
+corrected error to about a quarter, −0.9 % (±0.4), K1 to about −0.5 %, at the cost of a shorter SWMM step. Pass line
+for part 3: K1, K5, K9 corrected within 1 % with no other case leaving 1 %, and the run taking under twice the time.

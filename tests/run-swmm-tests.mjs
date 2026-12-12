@@ -3,7 +3,7 @@
 // Drives the synthetic Eastwick network through the same API the coupler uses: lateral inflow in, stride, heads,
 // overflow and link flows out, then SWMM's own continuity report.
 import { readFileSync } from 'node:fs';
-import { loadSWMM } from '../src/swmm.js';
+import { loadSWMM, SWMM, nodeCrowns } from '../src/swmm.js';
 
 let fails = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  ' + detail : ''}`); if (!ok) fails++; };
@@ -45,6 +45,22 @@ check('outfall stage accepted', Math.abs(swmm.node('HEAD', oi[0]) - 50) < 1e-6, 
 const rpt = swmm.finish();
 const cont = rpt.match(/Continuity Error \(%\)\s*\.+\s*(-?[\d.]+)/g) || [];
 check('report written', /Flow Routing Continuity/.test(rpt), cont.join(' | '));
+
+{ // Core EXP-2026-701: water held above the crown of a surcharged junction is out of SWMM's books; shaftVolume puts it back
+  const inp = ['[OPTIONS]', 'FLOW_UNITS CMS', 'FLOW_ROUTING DYNWAVE', 'LINK_OFFSETS DEPTH', 'START_DATE 01/01/2000', 'START_TIME 00:00:00',
+    'END_DATE 01/01/2000', 'END_TIME 01:00:00', 'REPORT_STEP 00:05:00', 'ROUTING_STEP 1', 'MIN_SURFAREA 1.2', 'SURCHARGE_METHOD SLOT', '',
+    '[JUNCTIONS]', 'J0 0 3 0 30 0', 'J1 -0.2 3 0 30 0', '', '[OUTFALLS]', 'O1 5 FREE NO', '',
+    '[CONDUITS]', 'C0 J0 J1 20 0.013 0 0 0 0', 'C1 J1 O1 20 0.013 0 0 0 0', '',
+    '[XSECTIONS]', 'C0 CIRCULAR 0.3 0 0 0 1', 'C1 CIRCULAR 0.3 0 0 0 1', '', '[COORDINATES]', 'J0 0 0', 'J1 20 0', 'O1 40 0', ''].join('\n');
+  const { crowns, minSurfArea } = nodeCrowns(inp);
+  check('nodeCrowns: highest conduit top at each junction, MIN_SURFAREA read', crowns.get('J0') === 0.3 && crowns.get('J1') === 0.3 && !crowns.has('O1') && minSurfArea === 1.2, JSON.stringify([...crowns]));
+  const s = await loadSWMM(); s.open(inp); const j0 = s.index('NODE', 'J0');
+  s.setLatFlow(j0, 0.01); s.stride(600); s.setLatFlow(j0, 0); s.stride(3000);
+  const rpt = s.finish(), c = SWMM.continuity(rpt, s.shaft), plain = SWMM.continuity(rpt); s.dispose?.();
+  check('shaft water: 6 m³ into a dead-end pipe (its outlet 5 m up) surcharges it; the books close once the shaft water is added',
+    s.shaft.start === 0 && s.shaft.end > 0.5 && Math.abs(c.correctedPct) < Math.abs(c.errorPct) && Math.abs(c.correctedPct) <= 1 && plain.correctedPct === undefined,
+    `SWMM ${c.errorPct} %, with ${c.shaftEndM3} m³ of shaft water ${c.correctedPct} %`);
+}
 
 console.log(fails ? `\n${fails} FAILED` : '\nall passed');
 process.exit(fails ? 1 : 0);

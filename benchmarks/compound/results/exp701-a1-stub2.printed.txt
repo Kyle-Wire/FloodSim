@@ -1,0 +1,17 @@
+EXP-2026-701 part 2 (A1), rule local, COMPOUND_STUB=2 COMPOUND_SHAFT=1, 12 Dec 2026 ~03:10Z. The merged JSON was lost
+(a second --merge overwrote it, the known ops trap); these are the lines the first merge printed, verbatim.
+K1  SWMM 3.8 %      with shaft water -1.805 % (shaft 0→0.841 m³)
+K2  SWMM 0 %        with shaft water 0 %
+K3  SWMM 0.254 %    with shaft water -0.032 % (shaft 0→3.239 m³)
+K5  SWMM 13.294 %   with shaft water -3.447 % (shaft 0→2.511 m³)
+K6  SWMM 0.287 %    with shaft water -0.053 % (shaft 0→3.239 m³)
+K7  SWMM -0.11 %    with shaft water -0.11 %
+K8  SWMM 0.107 %    with shaft water -0.013 % (shaft 0→4.285 m³)
+K9  SWMM 13.271 %   with shaft water -3.47 % (shaft 0→2.511 m³)
+K10 SWMM 0.109 %    with shaft water -0.017 % (shaft 0→4.288 m³)
+K11 SWMM 0.109 %    with shaft water -0.016 % (shaft 0→4.209 m³)
+K12 SWMM 0.254 %    with shaft water -0.032 % (shaft 0→3.239 m³)
+K13 SWMM -0.018 %   with shaft water -0.018 %
+K14 SWMM -0.104 %   with shaft water -0.104 %
+K4  (not scored: under 10 m³ routed)
+local: 10 of 14 cases pass all checks (fails: K1, K5, K9 books; the fourth as before EXP-701, see the file of EXP-503)
