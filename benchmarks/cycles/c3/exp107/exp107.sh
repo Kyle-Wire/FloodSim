@@ -39,7 +39,7 @@ osm_pick() { unset FLOODSIM_OSM_DIR; local st=$(state_of $1) ex; ex=$(extract_fo
 gpu() { nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits | tr -d ' \r'; }
 latest_after_build() { local d="$P/$1"; [ -f "$d/rt1.json" ] || return 1; local b=$(stat -c %Y "$d/rt1.json") r
   r=$(ls -1 "$d/runs" 2>/dev/null | grep '^2' | sort | tail -1); [ -n "$r" ] && [ -f "$d/runs/$r/gauge_cells.json" ] && [ $(stat -c %Y "$d/runs/$r") -ge $b ] && echo $r; }
-gate() { bash "/c/Users/kylew/Desktop/Climate Inspection/tools/gate2/wait_for_gpu.sh" 6 > $L/gate.last 2>&1; local r=$?; [ $r -eq 0 ] && ! tail -1 $L/gate.last | grep -aq "free (" && r=9   # a killed wait_for_gpu must not count as free
+gate() { bash "/c/Users/kylew/Desktop/CHI-runner/tools/gate2/wait_for_gpu.sh" 6 > $L/gate.last 2>&1; local r=$?; [ $r -eq 0 ] && ! tail -1 $L/gate.last | grep -aq "free (" && r=9   # a killed wait_for_gpu must not count as free
   tail -1 $L/gate.last | sed 's/^/    gpu gate: /'; [ $r -eq 0 ] || { say "STOP: GPU gate exit $r: $(grep -a 'REFUSED\|gave up' $L/gate.last | tail -1)"; echo "rc=$r"; exit 3; }; }
 # run one project; 0 filed, 1 build failed, 2 tool failure (rerun allowed), 3 saved without gauge_cells.json (no rerun). A run filed after the last build is kept.
 run1() { local id=$1 proj=$2 dx=$3 log=$4 t0 rc run pid age g1 g2 g3
