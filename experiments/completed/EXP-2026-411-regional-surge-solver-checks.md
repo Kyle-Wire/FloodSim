@@ -19,3 +19,8 @@ Champion commit: main ea6fae7   Candidate branch/commit: claude/project-thread-2
 5. **Cost.** CPU seconds. No GPU, no data.
 
 ## Result (append only, never edit the lines above)
+12 Dec 2026, `node tests/run-regional-surge-tests.mjs` (commit after 9112b89): (a) lake at rest 0 mm; (b) wind setup
+0.0984 vs exact 0.0985 m; (c) inverse barometer 0.4973 vs 0.4973 m (after the test's impulsive start was replaced by a
+2-day ramp: the first form left a free seiche in a near-frictionless 4 km basin, 0.577 m; no solver change);
+(d) volume change 1.2e-15 with 56 land cells wetting and drying; vortex helpers pass. **PASS.** Later speed change
+(h^(7/3) as h*h*cbrt(h)) reran all checks: pass.

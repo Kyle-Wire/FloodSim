@@ -72,7 +72,7 @@ export function step(g, s, dt, forcing, opt = {}) {
       if (pa) acc -= h * (pa[kR] - pa[kL]) / (RHO_W * dx);
       if (tx) acc += 0.5 * (tx[kL] + tx[kR]) / RHO_W;
       const q0 = qx[fi];
-      qx[fi] = (q0 + dt * acc) / (1 + dt * G * n2 * Math.abs(q0) / Math.pow(h, 7 / 3));
+      qx[fi] = (q0 + dt * acc) / (1 + dt * G * n2 * Math.abs(q0) / (h * h * Math.cbrt(h)));
     }
   }
   // y faces: face (i, j) sits between rows j-1 and j, j = 0..ny
@@ -88,7 +88,7 @@ export function step(g, s, dt, forcing, opt = {}) {
       if (pa) acc -= h * (pa[kN] - pa[kS]) / (RHO_W * dy);
       if (ty) acc += 0.5 * (ty[kS] + ty[kN]) / RHO_W;
       const q0 = qy[fi];
-      qy[fi] = (q0 + dt * acc) / (1 + dt * G * n2 * Math.abs(q0) / Math.pow(h, 7 / 3));
+      qy[fi] = (q0 + dt * acc) / (1 + dt * G * n2 * Math.abs(q0) / (h * h * Math.cbrt(h)));
     }
   }
   // open sides: Flather towards the inverse-barometer level (outward discharge = sqrt(g h) (eta - etaExt) h / h)
@@ -203,7 +203,8 @@ export function vortexForcing(g, T, t, out) {
 }
 
 // Run from t0 to t1 (ms). onSample(t, state) every sampleS seconds. Returns the state.
-export function runStorm(g, T, t0, t1, { dt = stableDt(g), forceEveryS = 60, sampleS = 600, onSample, opt = {}, eta0 = 0 } = {}) {
+export function runStorm(g, T, t0, t1, { dt = stableDt(g), forceEveryS = 60, sampleS = 600, onSample, onProgress, opt = {}, eta0 = 0 } = {}) {
+  let nStep = 0;
   const s = makeState(g, eta0), n = g.nx * g.ny;
   const F = { tx: new Float64Array(n), ty: new Float64Array(n), pa: new Float64Array(n), etaOpen: new Float64Array(n) };
   const o = { open: { W: true, E: true, S: true, N: true }, ...opt };
@@ -213,6 +214,7 @@ export function runStorm(g, T, t0, t1, { dt = stableDt(g), forceEveryS = 60, sam
     if (s.t >= nextF) { vortexForcing(g, T, t0 + s.t * 1000, F); nextF += forceEveryS; }
     if (onSample && s.t >= nextS) { onSample(t0 + s.t * 1000, s); nextS += sampleS; }
     step(g, s, Math.min(dt, dur - s.t), F, o);
+    if (onProgress && (++nStep % 2000 === 0)) onProgress(s.t / dur);
   }
   if (onSample) onSample(t0 + s.t * 1000, s);
   return s;

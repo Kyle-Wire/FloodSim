@@ -66,3 +66,30 @@ first failed with an impulsive start (a free seiche left in a near-frictionless 
 the test now deepens the low over 2 days and passes at 0.4973 vs 0.4973 m. No solver change.
 
 ## Result (append only, never edit the lines above)
+12 Dec 2026, commit 9112b89 + A1 (solver as in EXP-411), 1/96 deg grid (624 x 432), dt 3.85 s, 2057 s on one CPU core.
+results/regional/michael-regional-1km.json, chart results/20-surge-412-regional-gauges.png.
+
+| Gauge | model peak | observed | miss | lag h | leave-one-out miss |
+|---|---|---|---|---|---|
+| Cedar Key | 1.087 | 1.717 | -0.63 | +0.2 | +0.90 |
+| Apalachicola | 1.544 | 2.613 | -1.07 | -0.2 | -0.76 |
+| Panama City | 1.132 | 1.856 | -0.72 | +1.1 | -0.42 |
+| Panama City Beach | 0.931 | 1.439 | -0.51 | +3.2 | +0.42 |
+| far: Pensacola / Clearwater / St. Pete | | | -0.22 / -0.55 / -0.26 | | |
+
+Core four: median |miss| 0.677 m, lean -0.677 m, leave-one-out gauge 0.587 m: gain -0.09 m. **FAIL** (line 0.30 m and
++2 in). Prediction missed badly (said 0.15-0.30 m, lean -0.05 to -0.20). Peak timing held (core 0.2-1.1 h, except
+Panama City Beach 3.2 h).
+
+Diagnosis (DEV, after the result): the miss is mostly a slow, coast-wide rise the vortex never makes. Twelve hours
+before landfall (10 Oct 06Z, core ~250 km offshore) the observed residual (observed - predicted tide) was +0.62 to
++0.92 m at all seven gauges over 400 km of coast; the pre-storm anomaly (6-8 Oct) was only +0.17 to +0.31 m and the
+model's surge was +0.03 to +0.07 m. So ~0.35-0.6 m of every miss is a forerunner/background set-up from the large-scale
+wind field (Michael's broad circulation plus the environmental pressure gradient) that a Holland vortex, decaying fast
+outside the core and started 9 Oct 00Z, does not carry. On top of that the core rise (peak minus the 10 Oct 06Z level)
+is also short: Apalachicola 1.17 vs 1.64 m, Panama City 0.65 vs 1.0 m, Cedar Key 0.37 vs 0.55 m (~30 % low).
+Panama City's model series dips to -1.5 m surge at the eye's passage (bay drained by offshore wind through a 1 km-wide
+inlet) while the gauge peaked: H3 (bay inlet resolution) is live there too.
+Hypotheses after this run: H5 (new, dominant) large-scale forcing missing; H3 live at Panama City; H1 not shown;
+H2 not tested (gauges are not wave sites). Next: EXP-414 (background wind and pressure from an open physics
+reanalysis blended with the vortex, spun up from 5 Oct). EXP-413 (TEST look) not run: 412 did not pass.
