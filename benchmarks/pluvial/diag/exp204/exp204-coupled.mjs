@@ -11,7 +11,7 @@
 // against the run's own network.inp).
 import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto'; import { spawnSync } from 'node:child_process';
 import { gridFromLonLatBox, toUTM } from '../../../../src/geo.js'; import { fetchDEM, fetchOSM, fetchNLCD, fetchSoils } from '../../../../src/ingest.js'; import { buildFine, coarsen, roofConnections } from '../../../../src/terrain.js';
-import { breachChannels, bridgeMask } from '../../../../src/channels.js'; import { joinLines } from '../../../../src/crossings.js'; import { synthNetwork, outfallCells, toINP, DESIGN_DEFAULTS } from '../../../../src/drainage.js'; import { networkToLayer, layerInputs, feature } from '../../../../src/infra.js'; import { realNetwork } from '../../../../src/network-real.js'; import { fromUTM } from '../../../../src/geo.js'; import { toCells } from '../../../../src/ingest.js';
+import { breachChannels, bridgeMask } from '../../../../src/channels.js'; import { joinLines } from '../../../../src/crossings.js'; import { synthNetwork, outfallCells, toINP, DESIGN_DEFAULTS } from '../../../../src/drainage.js'; import { networkToLayer, layerInputs, feature } from '../../../../src/infra.js'; import { realNetwork } from '../../../../src/network-real.js'; import { fromUTM } from '../../../../src/geo.js'; import { toCells } from '../../../../src/ingest.js'; import { tidalEdgeCells } from '../../../../src/waterlevels.js';
 import { gaCells } from '../../../../src/soil.js'; import { CPUSolver } from '../../../../src/solver-cpu.js'; import { loadSWMM } from '../../../../src/swmm.js'; import { Coupler } from '../../../../src/coupler.js';
 const [R, out, END = '61200'] = process.argv.slice(2), J = f => JSON.parse(fs.readFileSync(path.join(R, f))), S = J('summary.json'), miss = [], IN = 0.0254;
 const SET = process.env.INLETS || 'assumed'; if (!['assumed', 'real'].includes(SET)) throw new Error('INLETS must be assumed or real');
@@ -59,7 +59,27 @@ if (PIPES !== 1) section('XSECTIONS', l => { const p = l.trim().split(/\s+/); if
 if (OUTHEAD != null) { const gr = new Map(net.nodes.map(n => [n.name, n.ground])); section('OUTFALLS', l => { const p = l.trim().split(/\s+/); const g = gr.get(p[0]) ?? gr.get(p[0].replace(/X$/, '')); if (g == null) throw new Error('outfall ' + p[0] + ': no street ground'); edits.outfalls++; return [p[0], p[1], 'FIXED', (g - OUTHEAD).toFixed(3), p[3] === 'YES' || p[3] === 'NO' ? p[3] : 'NO'].join('  '); }); }
 const swmm = await loadSWMM(); swmm.open(text);
 // ---- surface solver, whole box, free edges (the run's sideEdges: free)
-const s = new CPUSolver({ nx, ny, dx: F, z: c.z, mask: c.mask, manning: c.manning, ga: { psiD: ga.psiD, fmax: ga.fmax, perv: ga.perv }, bc: { west: 'outflow', east: 'outflow', south: 'outflow', north: 'outflow' }, hdry: 1e-5, hfront: 1e-3, dtDry: 2 });
+// STIDE=1 (implies TIDE): the surface side of the tide as the GPU run had it (app/map.js stageEdgeCells + startWater):
+// edge cells on mapped water (NLCD 11/90/95, or within 30 m of an OSM river/stream/canal/tidal line) → tidalEdgeCells at
+// the highest level from 1 h before the storm to 1 h after its tail; the solver holds them at the tide (setStage), and
+// the run's own start_depth.asc is the starting water.
+let stageCells = null, startDepth = null;
+if (process.env.STIDE) {
+  if (!S.tide?.pts?.length) throw new Error('STIDE set but the run has no tide series');
+  const W_ = fine.nx, lines = (osm.waterways || []).filter(w => /river|stream|canal|tidal/.test(w.kind)).map(w => toCells(fine, w.line));
+  const nearW = (fi, fj) => lines.some(l => { for (let q = 0; q + 1 < l.length; q++) { const [ax, ay] = l[q], [bx, by] = l[q + 1], dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy || 1e-9, t = Math.max(0, Math.min(1, ((fi - ax) * dx + (fj - ay) * dy) / L2)); if (Math.hypot(fi - ax - t * dx, fj - ay - t * dy) * fine.dx < 30) return true; } return false; });
+  const water = new Uint8Array(c.nx * c.ny);
+  for (let J = 0; J < c.ny; J++) for (let I = 0; I < c.nx; I++) { if (I && J && I < c.nx - 1 && J < c.ny - 1) continue; const K = J * c.nx + I; if (!c.mask[K]) continue; const fi = I * F + F / 2, fj = J * F + F / 2, cls = nlcd?.[Math.min(fine.ny - 1, fj | 0) * W_ + Math.min(W_ - 1, fi | 0)]; if (cls === 11 || cls === 90 || cls === 95 || nearW(fi, fj)) water[K] = 1; }
+  const P_ = S.tide.pts, t1 = S.storm.durationMin * 60 + Number(S.settings.inputs.tail) * 60, inWin = P_.filter(([t]) => t >= -3600 && t <= t1 + 3600).map(p => p[1]);
+  const lvl0 = (() => { let lo = 0; while (lo + 1 < P_.length && P_[lo + 1][0] <= 0) lo++; const [ta, va] = P_[lo], [tb, vb] = P_[Math.min(lo + 1, P_.length - 1)]; return tb > ta ? va + (vb - va) * (0 - ta) / (tb - ta) : va; })();
+  const top = Math.max(...inWin, lvl0); stageCells = tidalEdgeCells(c, c.mask, water, top);
+  const asc = fs.readFileSync(path.join(R, 'start_depth.asc'), 'utf8').trim().split(/\r?\n/), hdr = Object.fromEntries(asc.slice(0, 6).map(l => l.trim().split(/\s+/)).map(([k, v]) => [k.toLowerCase(), +v]));
+  if (hdr.ncols !== c.nx || hdr.nrows !== c.ny) throw new Error(`start_depth.asc is ${hdr.ncols}x${hdr.nrows}, the grid is ${c.nx}x${c.ny}`);
+  startDepth = new Float64Array(c.nx * c.ny); asc.slice(6).forEach((l, j) => l.trim().split(/\s+/).forEach((v, i) => { const x = +v; startDepth[j * c.nx + i] = x > 0 && x !== hdr.nodata_value ? x : 0; }));
+  console.log('surface tide: water edge cells', water.reduce((a, v) => a + v, 0), 'stage cells', stageCells?.length ?? 0, 'top', top, 'start level', lvl0, 'start water m3', startDepth.reduce((a, v) => a + v, 0) * F * F);
+}
+const s = new CPUSolver({ nx, ny, dx: F, z: c.z, mask: c.mask, manning: c.manning, ga: { psiD: ga.psiD, fmax: ga.fmax, perv: ga.perv }, bc: { west: 'outflow', east: 'outflow', south: 'outflow', north: 'outflow' }, ...(stageCells?.length ? { stageCells } : {}), hdry: 1e-5, hfront: 1e-3, dtDry: 2 });
+if (startDepth) s.setDepth((x, y) => startDepth[Math.floor(y / F) * nx + Math.floor(x / F)]);
 s.hz.cell = () => {}; s.rainField = new Float64Array(s.NX * s.NY); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { s.infil[s.idx(i, j)] = c.infil[j * nx + i]; s.rainField[s.idx(i, j)] = c.rainField[j * nx + i]; }
 // ---- the shim: exchange points = inlets (net order) then outfall-return cells, as the GPU solver's inlet list
 const pts = [...net.inlets.map(g => g.cell), ...returns.map(r => r.cell)].map(k => s.idx(k % nx, (k / nx) | 0)), P = pts.length, rate = new Float64Array(P), vol = new Float64Array(P);
@@ -96,18 +116,21 @@ let SWMM_CONT = null; cp.tNext = 2;
 // given to the coupler as its stage, as app/map.js does (run.coupler.stage = stageAt(storm, t), linear in time, no ramp).
 // The coupler applies it to the outfalls it treats as on the water (toStream or tideGate). The solver's 96 open-water
 // edge cells and the tidal starting water are NOT applied here.
-const TP = process.env.TIDE ? S.tide?.pts : null; if (process.env.TIDE && !TP?.length) throw new Error('TIDE set but the run has no tide series');
-const tideAt = t => { if (t <= TP[0][0]) return TP[0][1]; if (t >= TP.at(-1)[0]) return TP.at(-1)[1]; let lo = 0, hi = TP.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (TP[m][0] <= t) lo = m; else hi = m; } return TP[lo][1] + (TP[hi][1] - TP[lo][1]) * (t - TP[lo][0]) / (TP[hi][0] - TP[lo][0]); };
-const tideTrace = []; let tideNext = 0; if (TP) { info.tide = { station: S.tide.station, peak_m: S.tide.peak, stage_outfalls: cp.streamOutfalls.map(i => net.nodes[i].name), surface_edge_cells_applied: false, trace_every_s: 360, trace: tideTrace }; console.log('tide: stage outfalls', info.tide.stage_outfalls.join(' ')); }
+const TP = (process.env.TIDE || process.env.STIDE) ? S.tide?.pts : null; if (TP == null && process.env.TIDE && !TP?.length) throw new Error('TIDE set but the run has no tide series');
+// STAGE_FIX=<m>: a component check only: the stage held at that level throughout, in place of the series
+const tideAt = process.env.STAGE_FIX != null ? () => Number(process.env.STAGE_FIX) : t => { if (t <= TP[0][0]) return TP[0][1]; if (t >= TP.at(-1)[0]) return TP.at(-1)[1]; let lo = 0, hi = TP.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (TP[m][0] <= t) lo = m; else hi = m; } return TP[lo][1] + (TP[hi][1] - TP[lo][1]) * (t - TP[lo][0]) / (TP[hi][0] - TP[lo][0]); };
+if (stageCells?.length) s.setStage(tideAt(0));
+const edgeLv = () => { if (!stageCells?.length) return []; let wet = 0, dmax = 0, zmin = Infinity; const L = tideAt(s.t); for (const k of stageCells) { const q = s.idx(k % nx, (k / nx) | 0); zmin = Math.min(zmin, c.z[k]); if (s.h[q] > 1e-3) { wet++; dmax = Math.max(dmax, Math.abs(c.z[k] + s.h[q] - L)); } } const below = stageCells.filter(k => c.z[k] < L), dv = below.map(k => Math.abs(c.z[k] + s.h[s.idx(k % nx, (k / nx) | 0)] - L)).sort((x, y) => x - y); return [wet, +dmax.toFixed(3), +zmin.toFixed(3), +s.vol.outflow.toFixed(3), below.length, dv.length ? +dv[dv.length >> 1].toFixed(3) : null, dv.length ? +dv.at(-1).toFixed(3) : null]; };
+const tideTrace = []; let tideNext = 0; if (TP) { info.tide = { station: S.tide.station, peak_m: S.tide.peak, stage_outfalls: cp.streamOutfalls.map(i => net.nodes[i].name), surface_edge_cells_applied: !!stageCells?.length, stage_cells: stageCells?.length ?? 0, start_water_m3: startDepth ? startDepth.reduce((a, v) => a + v, 0) * A : null, trace_columns: ["t_s", "tide_m", ...cp.streamOutfalls.map(i => net.nodes[i].name + "_head_m"), ...(stageCells?.length ? ["edge_cells_wet", "edge_max_abs_level_minus_tide_m", "edge_lowest_ground_m", "solver_outflow_m3", "edge_cells_ground_below_stage", "their_median_abs_level_minus_stage_m", "their_max_abs_level_minus_stage_m"] : [])], trace_every_s: 360, trace: tideTrace }; console.log('tide: stage outfalls', info.tide.stage_outfalls.join(' ')); }
 while (s.t < tEnd - 1e-6) {
   const b = Math.floor(s.t / B + 1e-9), r = (I[b] ?? 0) / 3.6e6; s.rainRate = r; shim.rainRate = r;
   const dt = s.step(Math.max(1e-6, Math.min(2, (b + 1) * B - s.t, cp.tNext - s.t)));
   for (let m = 0; m < P; m++) { const q = rate[m], k = pts[m]; if (q > 0) { const h = s.h[k], take = Math.min(q * dt / A, h); if (take > 0) { const f_ = (h - take) / h; s.h[k] -= take; s.hu[k] *= f_; s.hv[k] *= f_; vol[m] += take * A; } } else if (q < 0) { s.h[k] += -q * dt / A; vol[m] -= -q * dt; } }
   if (s.h[sc] > peak[0]) peak = [s.h[sc], s.t]; s.maxDepth[sc] = Math.max(s.maxDepth[sc], s.h[sc]);
   if (wet == null && s.h[sc] > 0.05) { wet = s.t; info.first_wet_s = wet; } if (wet1 == null && s.h[sc] > 0.01) { wet1 = s.t; info.first_wet_1cm_s = wet1; }
-  if (TP && s.t >= cp.tNext - 1e-6) cp.stage = tideAt(s.t);
+  if (TP && s.t >= cp.tNext - 1e-6) { cp.stage = tideAt(s.t); if (stageCells?.length) s.setStage(cp.stage); }
   if (s.t >= cp.tNext - 1e-6) await cp.exchange();
-  if (TP && s.t >= tideNext - 1e-6) { tideTrace.push([Math.round(s.t), +tideAt(s.t).toFixed(3), ...cp.streamOutfalls.map(i => +cp.state.head[i].toFixed(3))]); tideNext += 360; }
+  if (TP && s.t >= tideNext - 1e-6) { tideTrace.push([Math.round(s.t), +tideAt(s.t).toFixed(3), ...cp.streamOutfalls.map(i => +cp.state.head[i].toFixed(3)), ...edgeLv()]); tideNext += Number(process.env.TRACE_DT || 360); }
   if (s.t >= next - 1e-6) { series.push([Math.round(s.t), s.h[sc], cp.state.head[net.nodes.findIndex(n => n.name === 'J103')] ?? null]); save(); console.log(`t ${(s.t / 3600).toFixed(1)} h  sensor ${(s.h[sc] / IN).toFixed(2)} in  max ${(s.maxDepth[sc] / IN).toFixed(2)} in  to pipes ${cp.totals.toNetwork.toFixed(0)} m3  surcharged ${cp.state.surcharged}  (${((Date.now() - t0) / 1000).toFixed(0)} s)`); next += 1800; }
 }
 { const st = Date.parse(S.storm.startUTC), iso = x => x == null ? null : new Date(st + x * 1000).toISOString(); info.storm_start_utc = S.storm.startUTC; info.first_wet_utc = iso(info.first_wet_s); info.first_wet_1cm_utc = iso(info.first_wet_1cm_s); info.peak_sensor_utc = iso(peak[1]); }
