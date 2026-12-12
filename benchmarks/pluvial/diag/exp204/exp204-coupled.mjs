@@ -57,6 +57,7 @@ let text = SET === 'real' ? mkInp(net) : runInp; const PIPES = Number(process.en
 const section = (name, fn) => { const re = new RegExp(`(\\[${name}\\][^\\n]*\\n)([\\s\\S]*?)(?=\\n\\[|$)`); text = text.replace(re, (_, h, body) => h + body.split('\n').map(l => (!l.trim() || l.trim().startsWith(';')) ? l : fn(l)).join('\n')); };
 if (PIPES !== 1) section('XSECTIONS', l => { const p = l.trim().split(/\s+/); if (p[1] !== 'CIRCULAR') return l; p[2] = (Number(p[2]) * PIPES).toFixed(4); edits.pipes++; return p.join('  '); });
 if (OUTHEAD != null) { const gr = new Map(net.nodes.map(n => [n.name, n.ground])); section('OUTFALLS', l => { const p = l.trim().split(/\s+/); const g = gr.get(p[0]) ?? gr.get(p[0].replace(/X$/, '')); if (g == null) throw new Error('outfall ' + p[0] + ': no street ground'); edits.outfalls++; return [p[0], p[1], 'FIXED', (g - OUTHEAD).toFixed(3), p[3] === 'YES' || p[3] === 'NO' ? p[3] : 'NO'].join('  '); }); }
+fs.writeFileSync(out.replace(/\.json$/, '') + '.inp', text); // the exact SWMM input this run opens, edits included
 const swmm = await loadSWMM(); swmm.open(text);
 // ---- surface solver, whole box, free edges (the run's sideEdges: free)
 // STIDE=1 (implies TIDE): the surface side of the tide as the GPU run had it (app/map.js stageEdgeCells + startWater):
