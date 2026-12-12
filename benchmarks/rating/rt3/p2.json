@@ -1804,8 +1804,9 @@
   {
    "id": "03080000",
    "pass": false,
-   "why": "tool failure twice: hang at step 1→2, model 20.25 h (first try stalled 23:44Z 11 Dec, rerun 01:17Z 12 Dec; both at model 20.3 h, GPU idle); EXP-2026-107",
-   "checked": "2026-12-12T01:26:25.094Z"
+   "why": "P2 fail: no gauge cell read (gauge dropped by app, no gauge_cells.json)",
+   "checked": "2026-12-12T01:36:10.079Z",
+   "note": "both tries ran to the planned end (model time restarts after the fill; 20.25 h = end of step 3) and saved without gauge_cells.json; earlier recorded as a hang/tool failure (corrected 12 Dec, A2 correction)"
   }
  ]
 }

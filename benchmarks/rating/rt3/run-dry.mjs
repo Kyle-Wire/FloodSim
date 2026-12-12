@@ -59,8 +59,12 @@ for (const p of queue) {
     if (fresh) {
       const d = path.join(projectsDir, p, 'runs', fresh), s = path.join(d, 'summary.json');
       if (fs.existsSync(path.join(d, 'gauge_cells.json')) && fs.existsSync(s) && Date.now() - fs.statSync(s).mtimeMs > 15e3) { filed = fresh; break; }
+      // EXP-2026-107 (12 Dec): the app saves a finished run without gauge_cells.json when it drops the steady-test gauge (its cell is a
+      // wall, outside the ring or off the grid); waiting for that file hung forever. Such a run is a failure, not a stall.
+      if (!fs.existsSync(path.join(d, 'gauge_cells.json')) && fs.existsSync(s) && Date.now() - fs.statSync(s).mtimeMs > 60e3) { say(`${p}: FAILED, saved without gauge_cells.json`); break; }
     }
   }
+  if (!filed) continue;
   say(`${p}: filed ${filed}`);
 }
 say('queue done');

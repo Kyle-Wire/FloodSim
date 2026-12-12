@@ -1,4 +1,10 @@
-# 03080000 (Laurel Hill Creek at Ursina, PA): P2 dry run hang, EXP-2026-107 (no level read)
+# 03080000 (Laurel Hill Creek at Ursina, PA): P2 dry run "hang", EXP-2026-107 (no level read)
+
+**Correction (12 Dec ~01:40Z, core thread EXP-2026-700 read the code): not a hang and not an early end.** Model time
+restarts after the fill, so 20.25 h is the planned end of step 3: both runs finished. The app wrote no gauge_cells.json
+because it drops a steady-test gauge whose 4 m cell is a wall, outside the ring or off the grid, and run-dry.mjs waited
+for that file forever. P2 result: fail on RT-3's own rule (no gauge cell read). run-dry.mjs now reports such a run as
+"FAILED, saved without gauge_cells.json" after 60 s (no rerun). The "end of step 1" reading below is wrong; kept as written.
 
 Both P2 tries (rt3/run-dry.mjs, --dx 4, app at main c605000) froze at **model 20.3 h**, the end of step 1
 (13.5 h fill + 405 min hold = 20.25 h). GPU fell to 1-3 %; the page stayed responsive (DevTools evaluate answered).
