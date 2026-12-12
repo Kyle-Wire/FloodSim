@@ -1283,7 +1283,7 @@ reports backflow as positive inflow, so tide water running up the pipes was both
 the cell (F30; compound's Hamilton run, EXP-2026-506, books −0.42 %). With `stageNet` (`Coupler` option
 `stageReturns: 'net'`) the pipes at each returning outfall are read signed: only net outflow goes on the cell, and net
 backflow is booked as water the external level pushed in (`totals.stageBackflow`, an inflow in the combined books;
-`summary.json` `coupling.stageBackflowM3`). Sandbox K3, K6, K12 book the backflow within about 1 %. Test:
+`summary.json` `coupling.stageBackflowM3`, with `stageBackflowGrossM3`, `stageNettedM3` (backflow cancelled against outflow inside one cell's 2 s interval, which books as a loss of that size) and `multiPipeReturns`). Sandbox K3, K6, K12 book the backflow within about 1 %. Test:
 `tests/run-coupler-tests.mjs`.
 
 **Compound flooding and sea-level rise** (Storm → under the design storm; `src/compound.js`, report section
