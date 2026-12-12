@@ -175,9 +175,10 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
 - EXP-507 (T0): 1st St "dry" is the scoring cell (1.397 m) sitting 0.4 m above the street grates (water 15-17 in there);
   grates under capacity. FloodNet lowest_point_height_delta (11.89 in) puts the sensor surface ~1.27 m -> measured level ~1.49.
 - Tidal EXP-2026-303: the delta form fails (1 of 4 known-good sensors within 2 in), so reads keep point lidar; flag "mapped
-  position suspect" (102nd, 161st, 1st St/104th) is printed, never moves a verdict. Compound adopts the same: 1st St/104th leaves
-  compound verdicts from now on (decided 12 Dec before any rescoring; settled only by a curb survey). With three of five Hamilton
-  sensors flagged, a Hamilton verdict rests on Davenport 1 + Russell 1: the next compound GPU test needs a second box.
+  position suspect" (102nd, 161st, 1st St/104th) is printed only and removes no sensor. Compound adopts the same: only 1st
+  St/104th leaves compound verdicts (closed hollow, as tidal A6.2; decided 12 Dec before any rescoring; a curb survey would
+  settle it). A Hamilton verdict rests on 102nd, 161st, Russell 1 and Davenport 1; a second box is still wanted before the
+  next compound GPU test (A10: held-out >= 3 boxes).
 - Next: tidal EXP-2026-303 (sensor surface: point lidar vs local low + delta), Core's fix for tide backflow created at stage
   shore outfalls; then re-read CI/CR under the fixed rule; TR (tidal) re-proposed after Core. No GPU before both land.
 
