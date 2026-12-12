@@ -106,3 +106,12 @@ Wallabout 113.9, Linden 83.1; Bell 3.8). Wallabout manholes J27-J29 sit below th
 pipes surge at t=0. O' not launched. Decision: no further O variant until arm P is scored; any new held-head arm
 needs its own amendment (level from the lowest manhole/grate street, a ramp, a ~90 min no-rain probe) and is NOT
 covered by Kyle's tap (which named 6 runs of P and O). Arm O's partial files moved to diag/exp204/stopped-armO/, unscored.
+
+### Amendment A2 (12 Dec 2026, ~17:10Z): the missing control. Written after Bell P's number, before Wallabout P and Linden P
+Arm P changes two things against the EXP-201 reference (pipes added AND halved), so it needs the control arm C: the same
+coupled replay, real basins, FULL-size pipes, tide as in P, at all three sites. C uses the 3 runs freed by stopping arm O,
+so the run count stays within the 6 Kyle's card named. Forecast for C (sensor cell, in), written now: Bell 0-5,
+Wallabout 0-2, Linden 5-6.5. H4 reading: the halving effect at a site = P minus C. The pass line is applied to P as
+written, and reported beside P - C; a pass with P - C < 2 in at Bell or Wallabout means the coupled pipes, not the
+halving, did the work, and earns no follow-up proposal by itself.
+Disclosure: Bell P (9.84 in) was known when A2 was written; Bell's C forecast was made from EXP-201/step 0, not from it.
