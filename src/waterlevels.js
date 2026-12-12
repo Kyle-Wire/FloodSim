@@ -291,6 +291,29 @@ export function cellAt(fine, c, F, lon, lat) {
   return I >= 0 && J >= 0 && I < c.nx && J < c.ny ? J * c.nx + I : -1;
 }
 
+/** Why a level gauge's own solver cell k (from cellAt) cannot be watched, or null when it can: off the grid, a wall
+ *  cell (over half building at the solver cell size, src/terrain.js coarsen), or outside the model area polygon. A
+ *  gauge with no watch writes no gauge_cells.json; RT-3 03080000 (EXP-2026-700) ran to the end and was never filed. */
+export function gaugeCellWhy(c, k) {
+  if (k < 0) return 'off the grid';
+  if (!c.mask[k]) return 'its cell is a wall (over half building at this cell size)';
+  if (c.inside && !c.inside[k]) return 'its cell is outside the model area';
+  return null;
+}
+
+/** The open cell inside the area nearest cell k (straight-line distance in cells, ties to the lower index) within r
+ *  cells, or −1. → { k, d } (d in cells). */
+export function nearestOpenCell(c, k, r) {
+  if (k < 0 || !(r >= 1)) return { k: -1, d: Infinity };
+  const i0 = k % c.nx, j0 = (k / c.nx) | 0, R = Math.floor(r); let best = -1, bd = Infinity;
+  for (let j = Math.max(0, j0 - R); j <= Math.min(c.ny - 1, j0 + R); j++) for (let i = Math.max(0, i0 - R); i <= Math.min(c.nx - 1, i0 + R); i++) {
+    const q = j * c.nx + i, d = Math.hypot(i - i0, j - j0);
+    if (d > r || !c.mask[q] || (c.inside && !c.inside[q])) continue;
+    if (d < bd || (d === bd && q < best)) { best = q; bd = d; }
+  }
+  return { k: best, d: best < 0 ? Infinity : bd };
+}
+
 /** The n of `cells` nearest cell k, nearest first. */
 export function nearestCells(c, cells, k, n = Infinity) {
   const i0 = k % c.nx, j0 = (k / c.nx) | 0, d = (q) => Math.hypot(q % c.nx - i0, ((q / c.nx) | 0) - j0);

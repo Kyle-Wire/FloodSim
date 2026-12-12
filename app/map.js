@@ -56,7 +56,7 @@ import { markBands, mapBands } from '../src/uncertainty.js';
 import { gaugeScore, hydrographScore, matchEvent } from '../src/validate.js';
 import { findGauges, gaugeFlows, annualPeaks, lp3, designHydrograph, recordedHydrograph, riverEntries, entryCells, entryEdge, InflowLinks, CFS, basinAreaKm2, areaRatioScale } from '../src/inflow.js';
 import { STANDARDS, HazardTracker, WET, VCUT } from '../src/hazard.js';
-import { siteWaterLevel, findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, steadyGaugeCells, sectionGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, overlandSeeds, levelGauge } from '../src/waterlevels.js';
+import { siteWaterLevel, findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, gaugeCellWhy, nearestOpenCell, waterNear, steadyGaugeCells, sectionGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, overlandSeeds, levelGauge } from '../src/waterlevels.js';
 import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection, edgeBC, MAP_SIDE } from '../src/outlet.js';
 import * as FEMA from '../src/fema.js';
 import * as WIN from '../src/window.js';
@@ -2135,16 +2135,28 @@ function gaugeWatchAt(r, levels, t0, steadyRun) {
   const river = steadyRun ? steady() && steadyEntry(steady())?.name : null;
   if (river && ways.some(w => w.name === river)) ways = ways.filter(w => w.name === river);
   const lines = ways.map(w => toCells(fine, w.line));
-  const water = waterCells(c, F, fine, steadyRun ? null : model.nlcd, lines), gauges = [];
+  const water = waterCells(c, F, fine, steadyRun ? null : model.nlcd, lines), gauges = [], skipped = [];
+  // EXP-2026-700: steadyTest.gaugeSnap (m, off by default): a steady-flow test's gauge whose own cell cannot be watched
+  // (a wall, outside the area) is read from the nearest open cell inside the area within that distance instead
+  const snapM = steadyRun ? Number(steady()?.gaugeSnap) || 0 : 0;
   for (const g of levels) {
-    const k = cellAt(fine, c, F, g.lon, g.lat); if (k < 0 || !c.mask[k] || (c.inside && !c.inside[k])) continue;
+    let k = cellAt(fine, c, F, g.lon, g.lat), snap = null;
+    const why = gaugeCellWhy(c, k);
+    if (why) {
+      const q = snapM > 0 ? nearestOpenCell(c, k, snapM / (F * fine.dx)) : { k: -1 };
+      if (q.k < 0) { skipped.push(`${g.site} ${g.name ?? ''}: ${why}`.replace(/ :/, ':')); continue; }
+      snap = { why, fromCell: k, m: Math.round(q.d * F * fine.dx * 100) / 100 }; k = q.k;
+    }
     const near = steadyRun ? steadyGaugeCells(c, water, k, R, Math.ceil(50 / (F * fine.dx))) : waterNear(c, water, k, R);
     // cycle 1 F6 (steadyTest.reader 'section', with steadyTest.stem [[lon, lat], …]): read the gauge's own section across
     // the main stem each minute (src/waterlevels.js sectionGaugeCells) instead of the cells nearest it
     const sdr = steadyRun ? steady() : null, section = sdr?.reader === 'section' && Array.isArray(sdr.stem) && sdr.stem.length > 1
       ? { stem: toCells(fine, sdr.stem).map(([x, y]) => [x / F, y / F]), gauge: [k % c.nx, (k / c.nx) | 0], halfAlong: Math.max(1, Math.ceil(10 / (F * fine.dx))) } : null;
-    gauges.push({ g, cells: nearestCells(c, near, k, 200), series: [], wse: [], ...(section ? { section, spread: [] } : {}) });
+    gauges.push({ g, cells: nearestCells(c, near, k, 200), series: [], wse: [], ...(section ? { section, spread: [] } : {}), ...(snap ? { snap } : {}) });
+    if (snap) log(`Steady-flow test gauge ${g.site}: ${snap.why}; read from the nearest open cell, ${snap.m} m away (steadyTest.gaugeSnap)`, 'warn');
   }
+  // without a watch the run writes no gauge_cells.json and the rating tools never see it as filed (RT-3 03080000): say so
+  if (steadyRun && skipped.length) log(`Steady-flow test gauge not watched (${skipped.join('; ')}): this run will write no gauge_cells.json. steadyTest.gaugeSnap (m) reads it from the nearest open cell`, 'warn');
   return gauges.length ? { t0, gauges, next: 0, steady: steadyRun } : null;
 }
 /** Watch points (src/watch.js): the project's watch_points.json, if it has one, recorded every simulated minute and
@@ -2187,7 +2199,7 @@ function gaugeCellsRecord(r) {
     return { site: gw.g.site, name: gw.g.name, lon: gw.g.lon, lat: gw.g.lat, cellM: s,
       cells: gw.cells.map((k, m) => { const i = k % c.nx, j = (k / c.nx) | 0, x = fine.x0 + (i + 0.5) * s, y = fine.y1 - (j + 0.5) * s, [lon, lat] = fromUTM(x, y, fine.zone);
         return { k, i, j, lon: +lon.toFixed(7), lat: +lat.toFixed(7), x: rd(x), y: rd(y), distM: rd(Math.hypot(x - gx, y - gy)), lidar: rd(zs[k]), bed: rd(c.z[k]), used: gw.use ? gw.use[m] : true }; }),
-      t: gw.series.map(p => p[0]), wse: gw.wse ?? [],
+      t: gw.series.map(p => p[0]), wse: gw.wse ?? [], ...(gw.snap ? { snap: gw.snap } : {}),
       // cycle 1 F6: a section-read gauge keeps no per-cell surfaces; its own level and spread each minute go here instead
       ...(gw.section ? { section: { level: gw.series.map(p => p[1]), spread: gw.spread } } : {}) };
   }) };

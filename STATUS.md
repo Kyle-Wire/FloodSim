@@ -162,9 +162,14 @@ Owner: the sea-level thread (last: "Build and test sea-level rise flooding"). Re
 - Next: rerun L1/L2 only after off-site outlets hold the edge level; rule "settled site depth within 0.05 m of still water".
 
 ## Core (shared solver, ingest, GPU)
-Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` (F1-F34), `benchmarks/physics/`.
+Owner: thread "Fix shared FloodSim solver faults" (from 12 Dec 2026). EXP 700s. Record: `benchmarks/FINDINGS.md` (F1-F34), `benchmarks/physics/`.
 
 - Open: FLD-E2 tide-edge books; coarse 2 m runs lose gutters and kerbs (F22); stage-ghost "stale water" claim checked and not real.
+- EXP-2026-700 (12 Dec, proposed, T0 done): RT-3 03080000 "ends after step 1" is a run that finished all three steps
+  (20.25 h = 3 x 405 min after the fill) and wrote no gauge_cells.json because its gauge got no watch (cell a wall,
+  outside the area or off the grid; dropped silently). Fix on branch claude/core-gauge-watch-12120131:
+  `steadyTest.gaugeSnap` (off), a start-of-run warning, run queues skip unfiled runs. Probe on THE-COW pending.
+- Queue: FLD-E5 books (with Compound EXP-504), BR-4 bridge still water (from Surge, PR 70), exp.py GPU-cap check (CHI).
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads

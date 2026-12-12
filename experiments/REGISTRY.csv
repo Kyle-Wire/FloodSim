@@ -1,1 +1,2 @@
 id,title,model,component,owner,tier,status,proposal,approved_by,approval_ref,gpu_h_est,gpu_h_actual,cpu_h_actual,champion_commit,candidate_commit,result,decision,date_opened,date_closed
+EXP-2026-700,RT-3 03080000 run never filed (gauge with no watch),FloodSim,steady-test gauge watch + rating queues,Core (Fix shared FloodSim solver faults),T2,proposed,experiments/proposed/EXP-2026-700-rt3-unfiled-run.md,,,0,,,bd3ef87,claude/core-gauge-watch-12120131,,,2026-12-12,
