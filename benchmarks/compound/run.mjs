@@ -151,6 +151,7 @@ export function score(r, peers = {}) {
   // amendment A1: SWMM's percentage means nothing when almost no water went through the pipe (K1: −26 % of a few litres)
   const routed = 1000 * Math.max(r.swmm.externalInflow ?? 0, r.swmm.externalOutflow ?? 0);
   if (routed >= 10) add('SWMM continuity (≤ 1 %)', Math.abs(r.swmm.errorPct) <= 1, `${r.swmm.errorPct} %`, '≤ 1 %');
+  if (routed >= 10 && r.swmm.fullyCorrectedPct != null) add('SWMM continuity with shaft water and outfall half (≤ 1 %, EXP-2026-702)', Math.abs(r.swmm.fullyCorrectedPct) <= 1, `${r.swmm.fullyCorrectedPct} % (outfall half ${r.swmm.edgeHalfM3} m³)`, '≤ 1 %');
   if (routed >= 10 && r.swmm.correctedPct != null) add('SWMM continuity with shaft water (≤ 1 %, EXP-2026-701)', Math.abs(r.swmm.correctedPct) <= 1, `${r.swmm.correctedPct} % (shaft ${r.swmm.shaftStartM3}→${r.swmm.shaftEndM3} m³)`, '≤ 1 %');
   if (['K3', 'K6', 'K8', 'K10', 'K11', 'K12'].includes(r.case)) {
     // amendment A2: net of the rain the neighborhood kept and of what the outfall gave back (the first form took SWMM's

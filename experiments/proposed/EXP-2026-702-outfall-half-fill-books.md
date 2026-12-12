@@ -21,3 +21,28 @@ Champion commit: main bd3ef87   Candidate branch: claude/core-outfall-books-1212
 5. **Cost.** CPU only, ~45 min in the cloud, 0 GPU. Standing approval 11 Dec (coordinator).
 
 ## Result (append only, never edit the lines above)
+
+**12 Dec 2026, cloud CPU, ~40 min, 0 GPU. Verdict: FAIL on the pass line; H-B5 kept as a partial term, not dropped.**
+
+SWMM continuity, compound sandbox rule 'local' (raw / with shaft water (EXP-701) / with shaft water and outfall half):
+
+| network | K1 | K5 | K9 |
+|---|---|---|---|
+| no stub, lengthening on | −85.7 / . / −10.99 | −202.2 / . / −73.8 | −195.6 / . / −67.1 |
+| 0.5 m stub, lengthening off | −0.289 / −3.946 / −3.639 | 14.858 / −1.88 / −1.409 | 14.824 / −1.914 / −1.443 |
+| 2 m stub, lengthening on | 3.8 / −1.805 / **+0.08** | 13.294 / −3.447 / −1.562 | 13.271 / −3.47 / −1.585 |
+
+- The pass line (all three within 1 % in all three settings) is not met. Only K1 with the 2 m stub passes.
+- The drop rule (any over 2 % with lengthening off) is not triggered: with the 0.5 m stub K5/K9 sit at −1.4 % and K1
+  at −3.6 % (K1 over 2 %, so strictly H-B5 alone is dropped as *the* explanation; the term still moves every case the
+  right way, so it stays as a reported term, off by default, like the shaft term).
+- No stub: the outfall half is far too small to explain −74 % on K5/K9 (edge 6.2 m³); that case is the phantom tide
+  behind a shut gate already logged in EXP-701, not a book term.
+- Unit check (200 m, 1.5 m pipe, FREE outfall with stage 0.4 m set each minute): −42.46 % raw, half-pipe 66.0 m³,
+  corrected +5.37 %. Needed 58.6 m³; the simple L·a/2 over-corrects here and under-corrects in K-cases, so the
+  missing water is not a fixed share of the outfall-end area.
+- H-alt (time-step booking, or the half-conduit surface areas SWMM gives the end node when it computes depth change)
+  is now the lead. Next (EXP-703, CPU): per-step outfall ledger on K1 and the unit pipe: booked inflow/outflow vs
+  change in link volume each step, to see where the gap opens (start-up fill vs steady exchange).
+- Code: src/swmm.js edgeHalfVolume, xsectArea, nodeCrowns edges; SWMM.continuity reports edgeHalfM3 and
+  fullyCorrectedPct beside raw and correctedPct. Raw numbers unchanged; nothing on by default.

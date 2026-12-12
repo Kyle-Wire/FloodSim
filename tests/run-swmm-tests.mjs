@@ -3,7 +3,7 @@
 // Drives the synthetic Eastwick network through the same API the coupler uses: lateral inflow in, stride, heads,
 // overflow and link flows out, then SWMM's own continuity report.
 import { readFileSync } from 'node:fs';
-import { loadSWMM, SWMM, nodeCrowns } from '../src/swmm.js';
+import { loadSWMM, SWMM, nodeCrowns, xsectArea } from '../src/swmm.js';
 
 let fails = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  ' + detail : ''}`); if (!ok) fails++; };
@@ -60,6 +60,24 @@ check('report written', /Flow Routing Continuity/.test(rpt), cont.join(' | '));
   check('shaft water: 6 m³ into a dead-end pipe (its outlet 5 m up) surcharges it; the books close once the shaft water is added',
     s.shaft.start === 0 && s.shaft.end > 0.5 && Math.abs(c.correctedPct) < Math.abs(c.errorPct) && Math.abs(c.correctedPct) <= 1 && plain.correctedPct === undefined,
     `SWMM ${c.errorPct} %, with ${c.shaftEndM3} m³ of shaft water ${c.correctedPct} %`);
+}
+
+{ // Core EXP-2026-702: a pipe filled only through a FIXED-stage outfall; the outfall half of the last pipe is out of the books
+  check('xsectArea: circle half full, full, rectangle', Math.abs(xsectArea('CIRCULAR', 1, 0, 0.5) - Math.PI / 8) < 1e-12 && Math.abs(xsectArea('CIRCULAR', 1, 0, 2) - Math.PI / 4) < 1e-12 && xsectArea('RECT_CLOSED', 1, 2, 0.5) === 1);
+  const inp = ['[OPTIONS]', 'FLOW_UNITS CMS', 'FLOW_ROUTING DYNWAVE', 'LINK_OFFSETS DEPTH', 'START_DATE 01/01/2000', 'START_TIME 00:00:00',
+    'END_DATE 01/01/2000', 'END_TIME 01:00:00', 'REPORT_STEP 00:05:00', 'ROUTING_STEP 1', 'MIN_SURFAREA 1.2', 'SURCHARGE_METHOD SLOT', 'LENGTHENING_STEP 0', '',
+    '[JUNCTIONS]', 'J0 0 3 0 30 0', '', '[OUTFALLS]', 'O1 -0.2 FREE NO', '',
+    '[CONDUITS]', 'C0 J0 O1 200 0.013 0 0 0 0', '', '[XSECTIONS]', 'C0 CIRCULAR 1.5 0 0 0 1', '', '[COORDINATES]', 'J0 0 0', 'O1 200 0', ''].join('\n');
+  const { edges } = nodeCrowns(inp);
+  check('nodeCrowns: the conduit touching the outfall', edges.length === 1 && edges[0].link === 'C0' && edges[0].L === 200 && edges[0].H === 1.5, JSON.stringify(edges));
+  const s = await loadSWMM(); s.open(inp); const o1 = s.index('NODE', 'O1');
+  for (let m = 0; m < 60; m++) { s.setOutfallStage(o1, 0.4); s.stride(60); } // the tide set each minute, as the coupler does
+  const rpt = s.finish(), c = SWMM.continuity(rpt, s.shaft); s.dispose?.();
+  // EXP-702 found the half-pipe term the right size but not exact (-42.5 % -> +5.4 % here; the pass line of 1 % was
+  // not met, see the proposal's Result). This check pins what was measured: the term shrinks the miss at least fivefold.
+  check('outfall half: the tide fills a pipe through its outlet; the half-pipe term shrinks the miss (not exact, EXP-702)',
+    c.edgeHalfM3 > 1 && Math.abs(c.fullyCorrectedPct) < Math.abs(c.errorPct) / 5,
+    `SWMM ${c.errorPct} %, outfall half ${c.edgeHalfM3} m³, corrected ${c.fullyCorrectedPct} %`);
 }
 
 console.log(fails ? `\n${fails} FAILED` : '\nall passed');

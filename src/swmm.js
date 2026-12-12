@@ -50,15 +50,22 @@ export class SWMM {
     this._check(this._start(0), 'start');
     this.t = 0;
     // Core EXP-2026-701: the water SWMM keeps out of its books in surcharged manhole shafts (see shaftVolume)
-    const { crowns, minSurfArea } = nodeCrowns(inp);
+    const { crowns, minSurfArea, edges } = nodeCrowns(inp);
     this._shaftNodes = [...crowns].map(([name, crown]) => [this.index('NODE', name), crown]).filter(([i]) => i >= 0);
-    this._minSurf = minSurfArea; this.shaft = { start: this.shaftVolume(), end: null };
+    this._edges = edges.map(e => ({ ...e, i: this.index('NODE', e.outfall) })).filter(e => e.i >= 0);
+    this._minSurf = minSurfArea; this.shaft = { start: this.shaftVolume(), end: null, edgeStart: this.edgeHalfVolume(), edgeEnd: null };
   }
   /**
    * Water (m³) standing above the crown in the junctions' shafts. SWMM since 5.1.013 leaves the volume it holds at
    * MIN_SURFAREA out of initial and final storage (massbal.c), and a surcharged junction under SLOT stores its whole rise
    * above the crown that way (dynwave.c setNodeDepth). The books close only with it added (Core EXP-2026-701).
    */
+  /** Core EXP-2026-702: water in the outfall half of each conduit that touches an outfall, L·a/2 at the outfall's depth
+   *  (dynwave stores a conduit as L·(a1 + a2)/2, dwflow.c, and an outfall has no balance of its own, node.c), m³. */
+  edgeHalfVolume() {
+    let v = 0; for (const e of this._edges ?? []) v += 0.5 * e.L * xsectArea(e.shape, e.H, e.W, this.node('DEPTH', e.i) - e.off);
+    return v;
+  }
   shaftVolume() {
     let v = 0; for (const [i, crown] of this._shaftNodes ?? []) v += this._minSurf * Math.max(0, this.node('DEPTH', i) - crown);
     return v;
@@ -98,7 +105,7 @@ export class SWMM {
   }
   /** End the run and return the SWMM report text (continuity tables, node flooding, link surcharge). */
   finish() {
-    if (this.shaft) this.shaft.end = this.shaftVolume();
+    if (this.shaft) { this.shaft.end = this.shaftVolume(); this.shaft.edgeEnd = this.edgeHalfVolume(); }
     this._end(); this._report(); const rpt = this.M.FS.readFile('/m.rpt', { encoding: 'utf8' }); this._close();
     return rpt;
   }
@@ -119,7 +126,9 @@ export class SWMM {
 function shaftCorrection(block, row, shaft) {
   const ins = ['Dry Weather Inflow', 'Wet Weather Inflow', 'Groundwater Inflow', 'RDII Inflow', 'External Inflow', 'Initial Stored Volume'].reduce((a, l) => a + (row(l) ?? 0), 0) * 1000;
   const err = Number(block.match(/Continuity Error \(%\)[ .]+(-?[\d.]+)/)?.[1] ?? NaN), d = (shaft.end ?? 0) - (shaft.start ?? 0);
-  return { shaftStartM3: +(shaft.start ?? 0).toFixed(3), shaftEndM3: +(shaft.end ?? 0).toFixed(3), correctedPct: ins > 0 ? +(err - 100 * d / ins).toFixed(3) : null };
+  const e = (shaft.edgeEnd ?? 0) - (shaft.edgeStart ?? 0); // EXP-2026-702: the outfall half filled by the imposed stage
+  return { shaftStartM3: +(shaft.start ?? 0).toFixed(3), shaftEndM3: +(shaft.end ?? 0).toFixed(3), correctedPct: ins > 0 ? +(err - 100 * d / ins).toFixed(3) : null,
+    edgeHalfM3: +e.toFixed(3), fullyCorrectedPct: ins > 0 ? +(err - 100 * (d - e) / ins).toFixed(3) : null };
 }
 
 /** From .inp text: each junction's crown (m above its invert: the highest conduit top at it, LINK_OFFSETS DEPTH) and
@@ -132,5 +141,18 @@ export function nodeCrowns(inp) {
     const H = h.get(a[0]) ?? 0;
     for (const [node, off] of [[a[1], Number(a[5]) || 0], [a[2], Number(a[6]) || 0]]) if (crowns.has(node)) crowns.set(node, Math.max(crowns.get(node), off + H));
   }
-  return { crowns, minSurfArea };
+  // conduits touching an outfall (EXP-2026-702): the outfall end's offset, the .inp length and the shape
+  const outfalls = new Set(sec('OUTFALLS').map(a => a[0])), shp = new Map(sec('XSECTIONS').map(a => [a[0], { shape: a[1], H: Number(a[2]) || 0, W: Number(a[3]) || 0 }]));
+  const edges = [];
+  for (const a of sec('CONDUITS')) for (const [node, off] of [[a[2], Number(a[6]) || 0], [a[1], Number(a[5]) || 0]]) if (outfalls.has(node)) edges.push({ link: a[0], outfall: node, off, L: Number(a[3]) || 0, ...(shp.get(a[0]) ?? { shape: 'CIRCULAR', H: 0, W: 0 }) });
+  return { crowns, minSurfArea, edges };
+}
+
+/** Flow area (m²) at depth y of a CIRCULAR (H = diameter) or RECT_CLOSED (H × W) section, capped at full; other shapes 0. */
+export function xsectArea(shape, H, W, y) {
+  if (!(y > 0) || !(H > 0)) return 0;
+  const d = Math.min(y, H);
+  if (shape === 'RECT_CLOSED' || shape === 'RECT_OPEN') return d * W;
+  if (shape !== 'CIRCULAR') return 0;
+  const th = 2 * Math.acos(1 - 2 * d / H); return H * H / 8 * (th - Math.sin(th));
 }
