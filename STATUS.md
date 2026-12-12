@@ -55,7 +55,8 @@ Classifications follow Section 14 of the standard; evidence is the climate-home-
   ideal weir discharge at 5 cm head, falling with step height over head (Δz/H 1 → 0.95, 5 → 0.69, 20 → 0.57); the same
   rise ramped over 10 m gives 0.99-1.03 of the hydraulics reference. Halving the cell barely helps. Signature of
   hydrostatic reconstruction at large steps (Morales de Luna et al., arXiv:1210.6265). GPU path uses the same method,
-  not run. Effect: slow fills over lips (SLR L1, tidal onset, ponding spill between hollows) too slow. EXP-2026-602,
+  not run. Effect: shallow spills over sharp steps (curbs, canal and channel banks, embankment edges) run too slow; at the LaPlace
+  L1 rim it costs only ~4 % (EXP-2026-603), so it is not L1's cause. EXP-2026-602,
   `node benchmarks/slr/sandbox/lip.mjs` and `lip-diag.mjs`. Owner: Core (shared numerics), with Sea-level rise.
 - **FLD-E3 Synthetic drains.** Assumed grate positions recall 0.31 of real NYC basins (corner rule 0.63). Owner: Street ponding.
 - **FLD-E4 Unsurveyed river beds.** No gauge-free predictor of bed depth found (P10). Product fallback: a stated ± range. Owner: River.
