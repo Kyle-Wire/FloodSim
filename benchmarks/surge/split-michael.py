@@ -19,8 +19,11 @@ KEEP = ('hwm_id', 'event_name', 'environment', 'state_name', 'county_name', 'wat
 
 
 def cut(x):
-    if 'hwm_id' not in x: return x
+    # every JSON object is cut as it is parsed: a mark row (it has coordinates) keeps only KEEP, any other object
+    # (nested or not) keeps nothing, so no elevation can survive anywhere in the parsed result
+    if 'latitude_dd' not in x: return {}
     m = {k: x.get(k) for k in KEEP}
+    m['hwm_id'] = x.get('hwm_id', x.get('id'))
     m['indoors'] = bool(re.search(r'\b(inside|interior|indoors|basement)\b', x.get('location_description') or '', re.I))
     return m
 
@@ -49,7 +52,9 @@ def bucket(j, i):
 
 
 rows = get(f'{STN}/hwms/filteredhwms/?event={EVENT}')
+rows = [r for r in rows if r]                     # objects without coordinates were cut to {}
 assert all(set(r) <= set(KEEP) | {'indoors'} for r in rows), 'a row kept a field outside KEEP'
+assert all(r['hwm_id'] is not None for r in rows), 'a mark row has no id'
 marks = []
 for r in rows:
     if r['event_name'] != STORM or r['state_name'] != 'Florida' or not re.search('coast', r['environment'] or '', re.I): continue
@@ -59,6 +64,7 @@ for r in rows:
     marks.append({'id': r['hwm_id'], 'lat': r['latitude_dd'], 'lon': r['longitude_dd'], 'cell': [j, i], 'bucket': bucket(j, i),
                   'water': w, 'wave_flag': w == 'open coast (Gulf)', 'indoors': r['indoors'], 'quality': r['hwm_quality_name'] or '',
                   'type': r['hwm_type_name'] or '', 'datum': r['vertical_datum_name'] or '', 'county': r['county_name'] or '', 'waterbody': (r['waterbody'] or '').strip()})
+assert marks, f'no Florida coastal Michael marks among {len(rows)} rows (check the route, not the data)'
 marks.sort(key=lambda m: m['id'])
 cells = {}
 for m in marks: cells.setdefault(tuple(m['cell']), m['bucket'])
