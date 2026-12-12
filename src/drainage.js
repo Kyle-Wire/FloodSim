@@ -52,6 +52,10 @@ export const DESIGN_DEFAULTS = {
  * @param pf     Atlas 14 table (or null)
  * @param sim    {nx, ny, F, mask, z} solver grid (for inlet cells)
  */
+/** Grate guard beside water (shared with street ponding's FLD-E4 guard): a grate may not snap more than `drop` m below the
+ * ground at its mapped point, and searches up to `reach` m for a dry cell. Used with shoreWater (compound EXP-2026-506). */
+export const GRATE_GUARD = { drop: 0.3, reach: 3 };
+
 export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
   const o = { ...DESIGN_DEFAULTS, ...opts }, dx = fine.dx, W = fine.nx, H = fine.ny;
   const inside = (p) => p[0] >= 0 && p[1] >= 0 && p[0] < W && p[1] < H;
@@ -197,7 +201,7 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
   const grateCell = (g, r) => {
     const plain = lowest(g, r); if (!sw) return plain;
     const ci = Math.floor(g[0]), cj = Math.floor(g[1]), k0 = Math.min(H - 1, Math.max(0, cj)) * W + Math.min(W - 1, Math.max(0, ci));
-    const floor = f.z[k0] - (o.grateDrop ?? 0.3), reach = Math.max(r, Math.ceil((o.grateReach ?? 3) / dx));
+    const floor = f.z[k0] - (o.grateDrop ?? GRATE_GUARD.drop), reach = Math.max(r, Math.ceil((o.grateReach ?? GRATE_GUARD.reach) / dx));
     for (let rr = r; rr <= reach; rr++) {
       let best = Infinity, bk = -1;
       for (let j = cj - rr; j <= cj + rr; j++) for (let i = ci - rr; i <= ci + rr; i++) {
