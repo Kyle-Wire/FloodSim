@@ -94,6 +94,8 @@ The verifier adds stageNettedM3 back before judging the +/-0.05 % line and repor
 
 **Re-approval (12 Dec 2026, 17:08Z).** Coordinator re-approved TR with stageNet=true, about 45 min GPU, cap 1 h (gate check: cheaper tests done, not a final exam). PR 78 merged on main. exp.py: --by coordinator --ref "coordinator re-approval 12 Dec 17:08Z", via compound's THE-COW session.
 
+**Closed as stopped (12 Dec 2026, 17:15Z).** exp.py cannot reopen a stopped record; the rerun carries id FloodSim/EXP-2026-304 (experiments/proposed/EXP-2026-304-*.md) with the same text and the 17:08Z re-approval.
+
 ## 11. Results
 ## 12. Decision
 ## 13. Findings
