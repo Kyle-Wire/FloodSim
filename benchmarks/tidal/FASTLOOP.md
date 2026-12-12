@@ -366,3 +366,6 @@ episode's ±1 day) before a date guard was in place (compound EXP-2026-513 A2, a
 used. Rule: Beach 35 St is marked SEEN for the 13 Jan 2024 TEST and 9 Mar 2024 SEALED episodes and is left out of those
 episodes' scores; every other sensor and episode is unaffected. The tidal thread itself read Beach 35 rows only for DEV
 windows (8-10 Jan 2024, 18-20 Aug 2024, 13-16 Nov 2024, 17-20 Apr 2026) on 12 Dec 17:32Z.
+A7.1 (coordinator ruling, 12 Dec 17:36Z): any read of a held-out value is a look. Beach 35 St's rows on the 13 Jan 2024 and
+9 Mar 2024 episodes are SPENT (DEV) and dropped from the final tidal exam; to be logged as spent in the CHI test ledger with
+the next tidal ledger entry.
