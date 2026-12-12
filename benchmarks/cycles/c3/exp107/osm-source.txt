@@ -4,3 +4,5 @@
 2026-12-12 05:53:03Z 01607500 RT-3 01607500 A dry: public Overpass
 2026-12-12 06:22:21Z 06102500 RT-3 06102500 A dry: public Overpass
 2026-12-12 06:54:39Z 03173000 RT-3 03173000 A dry: public Overpass
+2026-12-12 07:26:53Z 06625000 RT-3 06625000 A dry: public Overpass
+2026-12-12 07:27:55Z 06625000 stopped in GPU gate before the dry run (experiment closed); OSM never fetched by a run

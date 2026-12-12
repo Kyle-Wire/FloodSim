@@ -2052,6 +2052,26 @@
     }
    ],
    "checked": "2026-12-12T07:26:50.417Z"
+  },
+  {
+   "id": "06625000",
+   "project": "RT-3 06625000 A dry",
+   "run": null,
+   "pass": null,
+   "why": "not run: experiment closed, no verdict possible",
+   "setup": "not run",
+   "note": "EXP-2026-107 closed by coordinator at 3 of 8 P2 passers (max 5 < 6, A2): stopped while waiting at the GPU gate (07:26:53Z); no dry run started, no run filed. Not a fail.",
+   "checked": "2026-12-12T07:27:55Z"
+  },
+  {
+   "id": "01487000",
+   "project": "RT-3 01487000 A dry",
+   "run": null,
+   "pass": null,
+   "why": "not run: experiment closed, no verdict possible",
+   "setup": "not run",
+   "note": "EXP-2026-107 closed by coordinator at 3 of 8 P2 passers (max 5 < 6, A2): never started. Not a fail.",
+   "checked": "2026-12-12T07:27:55Z"
   }
  ]
 }
