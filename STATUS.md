@@ -162,9 +162,22 @@ Owner: the sea-level thread (last: "Build and test sea-level rise flooding"). Re
 - Next: rerun L1/L2 only after off-site outlets hold the edge level; rule "settled site depth within 0.05 m of still water".
 
 ## Core (shared solver, ingest, GPU)
-Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` (F1-F34), `benchmarks/physics/`.
+Owner: thread "Fix shared FloodSim solver faults" (from 12 Dec 2026). EXP 700s. Record: `benchmarks/FINDINGS.md` (F1-F34), `benchmarks/physics/`.
 
 - Open: FLD-E2 tide-edge books; coarse 2 m runs lose gutters and kerbs (F22); stage-ghost "stale water" claim checked and not real.
+- EXP-2026-700 (12 Dec, done: probe confirmed the gauge cell is a wall at 4 m, open cell 5.7 m away): RT-3 03080000 "ends after step 1" is a run that finished all three steps
+  (20.25 h = 3 x 405 min after the fill) and wrote no gauge_cells.json because its gauge got no watch (cell a wall,
+  outside the area or off the grid; dropped silently). Fix on branch claude/core-gauge-watch-12120131:
+  `steadyTest.gaugeSnap` (off), a start-of-run warning, run queues skip unfiled runs. Probe on THE-COW pending.
+- BR-4 GPU still water (from Surge): not a bridge fault. The same basin drifts 6.28e-6 m/s with no loss and 6.37e-6
+  with K 0.42 (bridge/RESULTS.md, 5 Dec, SwiftShader): the GPU solver's fp32 lake-at-rest floor on that bed sits above
+  the registered 1e-6 rule. The registered fail stands; later bridge rules should be "loss on adds < 1e-6 over off".
+- FLD-E5 SWMM outfall books, EXP-2026-701 (12 Dec, CPU, branch claude/core-outfall-books-*, on top of PR 73): half of
+  it is SWMM's own convention. Water standing above the crown in a surcharged junction is stored at MIN_SURFAREA, which
+  SWMM 5.1.013+ leaves out of its stored volume. `SWMM.continuity(rpt, swmm.shaft)` adds it back (off unless asked). It is
+  exact with no outfall stage (unit test 62 % to 0.05 %) and takes six sandbox cases to within 0.06 %. The other half,
+  the books at an outfall with an imposed stage (K1, K5, K9), is still open as FLD-E5b. No stub variant passes; outfallStub stays off.
+- exp.py GPU-cap check: CHI PR 246 (use / raise verbs, gate refuses a spent cap).
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads
