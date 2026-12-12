@@ -90,7 +90,7 @@ export async function runCase(id, tailwater, { every = 300, log = () => {} } = {
   sim.setDepth((x, y, z) => (tide0 != null && y < CH * DX ? Math.max(0, tide0 - z) : 0));
   if (tide0 != null) sim.setStage(tide0);
   const swmm = await loadSWMM(); const HOT = !!process.env.COMPOUND_HOT, HOLD = !!process.env.COMPOUND_GATEHOLD; // diagnostics (amendment A4): pipes start full at the starting tide; shut-gate stage rule on every gated outfall
-  swmm.open(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: true, hotStage: HOT ? tide0 : null, outfallStub: +(process.env.COMPOUND_STUB ?? 0), ...(process.env.COMPOUND_NOLENGTHEN ? { routing: { lengthen: false } } : {}) })); // COMPOUND_STUB (m): EXP-2026-503
+  swmm.open(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: true, hotStage: HOT ? tide0 : null, outfallStub: +(process.env.COMPOUND_STUB ?? 0), outfallStubNode: process.env.COMPOUND_STUB_NODE ?? 'junction', routing: { ...(process.env.COMPOUND_NOLENGTHEN ? { lengthen: false } : {}), ...JSON.parse(process.env.COMPOUND_ROUTING ?? "{}") } })); // COMPOUND_STUB (m): EXP-2026-503
   const cp = new Coupler(sim, net, swmm, S.z, { interval: 2, twoWay: true, returns, tailwater, stageRamp: process.env.COMPOUND_NORAMP || HOT ? 0 : tailwater === 'local' ? 900 : K.ramp ?? 0, gateHold: HOLD }); // the app sets 900 s with localTail (A3)
   if (tide0 != null) cp.stage = tide0;
   const members = [cp];
@@ -120,6 +120,7 @@ export async function runCase(id, tailwater, { every = 300, log = () => {} } = {
   let chMin = Infinity, chMax = -Infinity; // channel levels at the end (K1)
   for (let j = 0; j < CH; j++) for (let i = 0; i < NX; i++) { const c = k(i, j); if (s.h[c] > 0.01) { const L = S.z[c] + s.h[c]; chMin = Math.min(chMin, L); chMax = Math.max(chMax, L); } }
   const pipeDepth = cp.state.depth[0], rpt = swmm.finish(), cont = SWMM.continuity(rpt); swmm.dispose?.();
+  if (process.env.COMPOUND_RPT) fs.writeFileSync(path.join(process.env.COMPOUND_RPT, `${id}-${tailwater}.rpt`), rpt); // Core EXP-2026-701: keep the report
   return { case: id, tailwater, hours: K.hours, wallSeconds: (Date.now() - t0) / 1000, series, peakHead, peakHeadT, channel: { min: chMin, max: chMax }, surfaceRel: s.mass.rel,
     swmm: cont, totals: { ...cp.totals }, outVol: cp.outVol[1], riverIn: inflow?.totals.volume ?? 0, pipeDepthEnd: pipeDepth, rainV: K.rain ? RAIN_MM / 1000 * S.hood.length * A : 0 };
 }

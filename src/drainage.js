@@ -469,13 +469,18 @@ export const ROUTING_DEFAULTS = Object.freeze({ routingStep: 1, variableStep: 0.
 const ROUTING_CHOICES = { surcharge: ['SLOT', 'EXTRAN'], inertialDamping: ['PARTIAL', 'FULL', 'NONE'], normalFlowLimited: ['BOTH', 'SLOPE', 'FROUDE'] };
 
 /** SWMM 5 .inp for the network, metric (CMS), dynamic wave. Coordinates in the grid's UTM CRS. */
-export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge = 'SLOT', title = 'FloodSim synthetic network', pressurise = false, routing = {}, hotStage = null, outfallStub = 0 } = {}) {
+export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge = 'SLOT', title = 'FloodSim synthetic network', pressurise = false, routing = {}, hotStage = null, outfallStub = 0, outfallStubNode = 'junction' } = {}) {
   const r = { ...ROUTING_DEFAULTS, routingStep, surcharge, ...routing };
   // outfallStub (m, compound EXP-2026-501/502): every conduit that ends at an outfall which can see a stage (toStream or a
   // tideGate outlet) is written as its length minus the stub, a junction, and a stub of that length to the outfall. SWMM
   // books a conduit's volume from its two end depths; the stage imposed at the outfall end fills that pipe's outfall half
   // with no flow booked (sandbox: 3, 7, 13 m³ unbooked on 20, 39.5, 80 m pipes). A short stub leaves only its own half.
   // 0 (the default) writes the network exactly as before. The stubs live in the .inp only (net is not changed).
+  // outfallStubNode (Core EXP-2026-701): 'storage' writes the stub's node as a storage unit with a constant plan area of
+  // minSurfArea. SWMM books a junction's stored water as zero (node.c node_getVolume: a junction's full volume is 0) while
+  // dynwave still raises its depth over minSurfArea, so water held at an always-wet stub junction left the books
+  // (K5 +13 % with a 2 m stub; 1.7 % at 0.12 m², 68 % at 12 m²). 'junction' (default) writes it as before.
+  if (!['junction', 'storage'].includes(outfallStubNode)) throw new Error(`toINP: outfallStubNode must be junction or storage, not ${outfallStubNode}`);
   if (!(Number.isFinite(outfallStub) && outfallStub >= 0)) throw new Error(`toINP: outfallStub must be a number ≥ 0, not ${outfallStub}`);
   const stubs = new Map(); // conduit -> { jn: junction name, inv, depth, p }
   if (outfallStub > 0) for (const q of net.pipes) {
@@ -516,11 +521,15 @@ export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge 
   }
   const init = (n, i) => (hot[i] ? f3(Math.max(0, Math.min(hotStage - n.invert, n.depth))) : '0');
   net.nodes.forEach((n, i) => { if (!n.outfall && !n.storageArea) L.push(`${pad(n.name, 16)} ${pad(f3(n.invert), 10)} ${pad(f3(n.depth), 10)} ${pad(init(n, i), 10)} ${pad(surDepth, 10)} 0`); });
-  for (const [, t] of stubs) L.push(`${pad(t.jn, 16)} ${pad(f3(t.inv), 10)} ${pad(f3(t.depth), 10)} ${pad(hotStage != null && Number.isFinite(hotStage) ? f3(Math.max(0, Math.min(hotStage - t.inv, t.depth))) : '0', 10)} ${pad(surDepth, 10)} 0`);
+  const stubInit = (t) => (hotStage != null && Number.isFinite(hotStage) ? f3(Math.max(0, Math.min(hotStage - t.inv, t.depth))) : '0');
+  if (outfallStubNode === 'junction') for (const [, t] of stubs) L.push(`${pad(t.jn, 16)} ${pad(f3(t.inv), 10)} ${pad(f3(t.depth), 10)} ${pad(stubInit(t), 10)} ${pad(surDepth, 10)} 0`);
+  const stubStore = outfallStubNode === 'storage' && stubs.size > 0;
   if (net.nodes.some(n => n.storageArea)) { // tanks: constant plan area over the manhole depth (FUNCTIONAL A = 0 + 0·d^0 + C)
     L.push('', '[STORAGE]', ';;Name           Elev.      MaxDepth   InitDepth  Shape      Curve/Params                    SurDepth  Fevap');
     for (const n of net.nodes) if (n.storageArea) L.push(`${pad(n.name, 16)} ${pad(f3(n.invert), 10)} ${pad(f3(n.depth), 10)} 0          FUNCTIONAL 0          0          ${pad(f3(n.storageArea), 10)} ${pad(surDepth, 9)} 0`);
   }
+  if (stubStore && !net.nodes.some(n => n.storageArea)) L.push('', '[STORAGE]', ';;Name           Elev.      MaxDepth   InitDepth  Shape      Curve/Params                    SurDepth  Fevap');
+  if (stubStore) for (const [, t] of stubs) L.push(`${pad(t.jn, 16)} ${pad(f3(t.inv), 10)} ${pad(f3(t.depth), 10)} ${pad(stubInit(t), 10)} FUNCTIONAL 0          0          ${pad(f3(r.minSurfArea), 10)} ${pad(surDepth, 9)} 0`);
   L.push('', '[OUTFALLS]', ';;Name           Elevation  Type       Stage Data       Gated');
   for (const n of net.nodes) if (n.outfall) L.push(`${pad(n.name, 16)} ${pad(f3(n.invert), 10)} ${pad(n.outfallType ?? 'FREE', 10)}                  ${n.gated ? 'YES' : 'NO'}`);
   // combined sewers (src/cso.js): dry-weather flow at the manholes on the local-time pattern, the pipes starting with it

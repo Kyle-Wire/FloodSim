@@ -22,3 +22,21 @@ Champion commit: main bd3ef87   Candidate branch: claude/core-outfall-books-* (f
 5. **Cost.** CPU only, about 1 h in the cloud. 0 GPU. Standing approval 11 Dec (coordinator) for CPU T0-T2 under 1 h.
 
 ## Result (append only, never edit the lines above)
+**12 Dec 2026 ~02:40Z, CPU, rule 'local', stub 2 m (part 1).**
+- MIN_SURFAREA on K5: 0.12 m² → +1.68 %, 1.2 → +13.29 %, 12 → +67.6 % (K1: 2.87 / 3.8 / 6.59 %). The loss follows the
+  node area: H-J1 holds in its broad form. H-J2 (EXTRAN) not testable: toINP refuses EXTRAN with two-way exchange (F18).
+- Storage-node stub (`outfallStubNode: 'storage'`): K5 +9.54 %, K9 +9.6 %, K1 +2.57 %. **Fails line 4**; that idea drops.
+- Why (report tables, K5): SWMM 5.1.013+ leaves water held at MIN_SURFAREA out of stored volume (massbal.c change log),
+  and with SLOT every surcharged node stores its rise above the crown at MIN_SURFAREA (dynwave.c setNodeDepth). In K5
+  both J0 (0.90 m above crown) and the stub node (1.20 m) surcharge: 1.2 × 2.09 = 2.5 m³ against the 2.0 m³ miss.
+  So it is not only the stub node, and the water is not lost: it stands in the manhole shafts, unbooked.
+- Also found: without the stub, K5 is **not** a pass. Its routed volume is under the A1 floor (4 m³ in, 13 m³ stored,
+  −202 %), so the check is skipped: 9 m³ of tide water appear behind a shut gate (the outfall half-fill). The stub
+  makes the case scorable; it did not break a passing book.
+
+**Amendment A1 (12 Dec ~02:45Z, written after part 1, before part 2).** New candidate: a book correction, not a model
+change. The books add the shaft storage SWMM leaves out: at each junction, MIN_SURFAREA × (depth above its crown), end
+minus start (crowns from the .inp: highest conduit top at the node). Prediction: with the 2 m stub, K1, K5 and K9 come
+within 1 % after the correction; S3, K7, K14 stay within 1 % (they move by under 0.5 point); the street is untouched
+(the correction changes no water). Pass line for part 2: all 14 K-cases × rule 'local' with the stub have a corrected
+continuity within 1 % where scored; drop the correction if K5 stays over 1 %.

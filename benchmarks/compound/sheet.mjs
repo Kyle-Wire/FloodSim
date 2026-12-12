@@ -63,7 +63,7 @@ export async function runSheet(id, n, { every = 60, log = () => {} } = {}) {
   let swmm = null, cp = null, hub = null;
   if (net) {
     swmm = await loadSWMM();
-    swmm.open(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: !process.env.SHEET_NOSLOT, hotStage: process.env.SHEET_HOT ? z0 : null, outfallStub: +(process.env.SHEET_STUB_INP ?? 0), ...(process.env.SHEET_NOLENGTHEN ? { routing: { lengthen: false } } : {}) }));
+    swmm.open(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: !process.env.SHEET_NOSLOT, hotStage: process.env.SHEET_HOT ? z0 : null, outfallStub: +(process.env.SHEET_STUB_INP ?? 0), outfallStubNode: process.env.SHEET_STUB_NODE ?? 'junction', ...(process.env.SHEET_NOLENGTHEN ? { routing: { lengthen: false } } : {}) }));
     cp = new Coupler(sim, net, swmm, S.z, { interval: 2, twoWay: true, returns, tailwater: 'stage', stageRamp: 0 });
     cp.stage = z0; hub = new LinkHub(sim, [cp], 2);
   }
