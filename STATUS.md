@@ -57,7 +57,8 @@ whether thin-sheet advance over flat streets is too slow (compound path check, s
 | ID | Hypothesis | Stage | Owner | Status |
 |---|---|---|---|---|
 | (none) | All flood work paused 11 Dec 3:44 PM ET. New work starts with an EXP id from this repo's block (rules §1). | | | |
-| FloodSim/EXP-2026-201 | Inlet positions explain the too-deep group; drains-off bound says whether inlets can matter at the too-dry sites | T3 (CPU) | Street ponding | proposed, needs exp.py approval (CPU > 1 h) |
+| FloodSim/EXP-2026-201 | Inlet positions explain the too-deep group; drains-off bound for the too-dry sites | T3 (CPU) | Street ponding | done 12 Dec: P1 fail as written (corner = real at all 3), P2 inlets not ruled out |
+| FloodSim/EXP-2026-202 | Intake per real basin too high (Bell) without undoing Linden | T3 (CPU) | Street ponding | proposed, needs exp.py approval |
 
 ## 6. Approved Experiment Queue
 
@@ -129,6 +130,10 @@ Owner: the ponding thread ("Improve street ponding under the new standard" from 
 - Stage 2 (11 Dec): 12 of 19 rows too deep, 5 too dry; 7 of the 12 too-deep rows rest on unconfirmed sensor zeros. Model
   wets 8-35 min early at 8 of 10 wet-sensor rows (rain only 2-8 min early). Grate law: deep-pond intake high by every
   reference; thin-film references disagree (Sheffield lab vs Xia field fit).
+- EXP-2026-201 (12 Dec, CPU replay, Oct storm): Linden assumed 12.2 -> corner 5.8 / real 5.5 in, and real positions wet it
+  37 min later. Corner rule = real basins at all 3 sites. With real positions Bell (11.1 sensor) and Wallabout (18.1) read
+  dry; drains off gives 16.2 / 15.1. Bell's real grates 67 % full (intake lever); Wallabout's < 20 % full, dip holds 0.5 in
+  on 2 m ground (ground/grid lever). Chart `benchmarks/pluvial/figures/09-exp201-inlet-sets.png`.
 - Hypotheses H1-H7 in STAGES-1-4.md. Next: EXP-2026-201 (CPU replay: assumed vs corner vs real inlets at Linden,
   Wallabout, Bell, plus drains-off bound at the two too-dry sites). EXP-2026-202 (pond intake law) only if 201's bound allows.
 

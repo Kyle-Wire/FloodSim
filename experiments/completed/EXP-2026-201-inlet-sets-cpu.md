@@ -31,3 +31,40 @@ Champion commit: main c605000                    Candidate branch/commit: none (
   (terrain, kerbs, inflow, or the sensor datum), not only that inlets are innocent.
 - Inlets within 60 m, assumed / corner / real: Linden 3/5/8, Wallabout 3/5/9, Bell 7/10/9. Script diag/exp201/exp201-replay.mjs
   (copy of a11-replay.mjs; output, checkpoint and drains-off changes only; 10-min probes of all 11 arms close books to 0.0000 %).
+
+### Result (12 Dec 2026, 03:21Z ALL_DONE rc=0; scored ~03:50Z)
+CPU replay on THE-COW, FloodSim main bd3ef87 (contains c605000), 30 Oct 2025 storm (DEV), open rim, offline. All 11 runs valid;
+water books close to < 1e-11 %. Rows: THE-COW `FloodSim-pluvial/benchmarks/pluvial/diag/exp201-rows.json|csv`.
+Chart: `benchmarks/pluvial/figures/09-exp201-inlet-sets.png`.
+
+| Sensor-cell peak, in (M15) | assumed | corner | real | drains off | sensor |
+|---|---|---|---|---|---|
+| Linden | 12.16 (16.8) | 5.78 (10.4) | 5.48 (10.1) | (GPU Aug 22.5) | 0, unconfirmed |
+| Wallabout | dry (6.2) | dry (3.6) | dry (3.6) | 15.11 (27.6) | 18.1 |
+| Bell | 6.68 (16.2) | dry (9.2) | dry (2.6) | 16.18 (25.7) | 11.1 |
+
+Nearest grate peak fill (1 = orifice-limited), assumed / corner / real: Linden 1 / 1 / 0.16, Wallabout 0.01 / 0.19 / 0.08, Bell 1 / 0.95 / 0.67.
+
+- **P1: FAIL as written.** Linden: corner removes 6.38 of the 6.68 in assumed-to-real fall (96 %, needs >= 50 %): passes.
+  Wallabout: corner no further from the sensor than assumed: passes. Bell: corner moves 6.6 in further from the sensor
+  (needs <= 1 in): fails. **Why:** the real city basins do exactly the same at Bell (dry). The corner rule tracks the city map
+  at all three sites (Linden 5.78 vs 5.48; Wallabout and Bell dry in both). The clause meant to protect the too-dry sites
+  punished matching the map. The rule stands: corner does not earn a GPU set from this experiment. Recorded for its own
+  next proposal: corner reproduces real-basin results in this replay.
+- **P2: inlets and pipes NOT ruled out at either too-dry site.** Bell: drains off reaches 16.2 in, above the 11.1 sensor.
+  Wallabout: drains off 15.11 in, 2.99 below 18.1, which does not meet "> 3 in below" (at the line).
+- **Timing (reported only):** real positions wet Linden's sensor cell 37 min later than assumed (13:48 vs 13:11Z, over 5 cm);
+  corner 4 h 55 min later. As predicted (>= 15 min): positions carry Linden's early wetting.
+- **Forecasts:** Linden real ~6 (5-7.5): held (5.48). Corner 7-10: missed low (5.78, better than forecast). Wallabout
+  assumed ~4: missed (dry; GPU base Oct gave 4.4, unexplained replay-vs-GPU gap). Bell real 6-7: missed (dry). Drains off
+  Wallabout 5-9: missed high (15.1); Bell 10-15: held near top (16.2).
+
+**What was learned.** (1) Positions fix the too-deep site and its early wetting; the corner rule gets there without a city
+map, which matters for cities like Philadelphia that have none we can use. (2) With drains in the right places the too-dry
+sites dry out: Bell's real grates run 67 % full, so less intake per grate (H2) can make Bell wet; Wallabout's grates run
+under 20 % full and its sensor dip holds 0.5 in on the 2 m ground, so intake is not its lever: water is not held at the
+sensor cell (H5 ground/grid, or H7 sensor datum). (3) Linden's real grates run 16 % full, so an intake cut need not undo
+Linden's gain: the two opposite faults may separate.
+
+**Next most informative step:** EXP-2026-202, intake per real basin x0.5 and x0.25 at the same three sites (CPU).
+Wallabout's ground/1 m question goes in a later proposal.
