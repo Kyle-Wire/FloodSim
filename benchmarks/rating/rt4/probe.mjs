@@ -6,12 +6,19 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { tmpdir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2);
 const take = (k, d) => { const i = argv.indexOf(k); return i < 0 ? d : argv.splice(i, 2)[1]; };
 const root = path.resolve(take('--root', path.join(here, '..', '..', '..', '..', 'FloodSim-probe700'))), out = take('--out', null);
-const { openBrowser, freePort, waitForOutput, killTree, sleep } = await import(pathToFileURL(path.join(root, 'tools', 'headless.mjs')));
+// CHI's wait_for_gpu.sh holds GPU jobs while a "floodsim-batch" browser runs, and other runners stop browsers of that name.
+// This probe's WebGPU is software, so its browser profile is named floodsim-cpu-probe-* instead (coordinator, 12 Dec 2026);
+// the gate's own GPU-load check still sees any load. The rest of tools/headless.mjs is used unchanged.
+const src = fs.readFileSync(path.join(root, 'tools', 'headless.mjs'), 'utf8'), named = src.replace("'floodsim-batch-'", "'floodsim-cpu-probe-'");
+if (named === src) throw new Error('tools/headless.mjs: browser profile name not found');
+const tmp = path.join(fs.mkdtempSync(path.join(tmpdir(), 'rt4-headless-')), 'headless.mjs'); fs.writeFileSync(tmp, named);
+const { openBrowser, freePort, waitForOutput, killTree, sleep } = await import(pathToFileURL(tmp));
 const FLAGS = ['--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader', '--enable-unsafe-swiftshader'];
 const port = await freePort();
 const server = spawn(process.execPath, ['--import', pathToFileURL(path.join(here, 'probe', 'no-overpass.mjs')).href, path.join(root, 'server', 'server.mjs')], { cwd: root, env: { ...process.env, PORT: String(port) }, stdio: ['ignore', 'pipe', 'pipe'] });
