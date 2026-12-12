@@ -101,3 +101,8 @@ A1: arm O is stopped and not scored. It is replaced by arm O' plus a control, be
   storm reading becomes O' minus O'-dry at that cell (reported both ways).
 Forecast for O' (in, sensor cell): Bell 0-10, Wallabout 0-12, Linden 5.5-9; O'-dry < 0.5 in everywhere.
 Pass line unchanged (one arm brings Bell and Wallabout within 4 in, Linden <= 8.0 in). Arm P runs as launched.
+A1 outcome (14:15Z, device 5e2ca9e): O' failed its own pre-launch check (no-rain grate return > 5 m3 in 10 min:
+Wallabout 113.9, Linden 83.1; Bell 3.8). Wallabout manholes J27-J29 sit below the lowest outfall street, and empty
+pipes surge at t=0. O' not launched. Decision: no further O variant until arm P is scored; any new held-head arm
+needs its own amendment (level from the lowest manhole/grate street, a ramp, a ~90 min no-rain probe) and is NOT
+covered by Kyle's tap (which named 6 runs of P and O). Arm O's partial files moved to diag/exp204/stopped-armO/, unscored.
