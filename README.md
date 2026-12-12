@@ -846,6 +846,11 @@ within ~15 km. A gauge on the same river whose datum sits above the river where 
 (rivers bend, so direction is no guide; at Ellicott City this picks the Patapsco at Hollofield, not the downstream
 Catonsville and Elkridge gauges).
 - **Historic storm:** the gauge's recorded 15-minute flows (NWIS instantaneous values, about 2007 on).
+- **Dated replays (test input `replayInflow`, off by default; surge fast loop P5):** `recorded` puts every gauged entry
+  on its recorded flows even when the entry was set to a design peak, and `none` leaves every entry dry. With
+  `recorded`, a failed or empty 15-minute fetch falls back to the gauge's daily means (NWIS daily values, each day at
+  noon UTC, labelled "recorded daily means"), and an entry with neither is left dry with a warning (EXP-2026-403 found
+  the earlier code ran silently with no river when the 15-minute service timed out).
 - **Design storm:** a hydrograph peaking at the gauge's 2- to 100-year flow, log-Pearson III with the station skew on its
   annual peaks (the Bulletin 17B moments; 17C's EMA and regional skew are not applied, so these are planning numbers;
   Hollofield: Q100 ≈ 58,800 cfs from 69 peaks), NRCS gamma shape, peaking at the rain's peak plus a lag you set.
