@@ -18,3 +18,18 @@ Champion commit: main c605000   Candidate: claude/project-thread-eyuo30   Flood 
 5. **Cost.** CPU, 6 short runs (~5 min), then one full sandbox (~35 min) if a variant closes.
 
 ## Result (append only, never edit the lines above)
+**12 Dec 2026, CPU, rule 'local'.** Results `results/exp504-{a,b,c}.json`, `results/sheet-exp504-S3a.json`.
+
+| Variant | K1 book | K5 book | S3 book |
+|---|---|---|---|
+| (c) no stub, lengthening off (reference) | pass | pass | – |
+| (a) stub 2 m, lengthening off | +3.17 % | +12.86 % | −0.13 % (level 1.400) |
+| (b) stub 10 m, lengthening on | **−4.35 %** | +0.97 % | – |
+| (EXP-503) stub 2 m, lengthening on | +3.8 % | +13.3 % | +0.03 % |
+
+- **L (lengthening) dropped:** turning it off moves K1/K5 by under 0.7 points.
+- **S partly:** a 10 m stub brings K5 just inside 1 % but flips K1 to −4.35 %, the original B5 sign (the stub's own
+  outfall half now counts). So two effects of opposite sign: the imposed half-fill (negative, grows with stub length)
+  and a loss of fixed size at the stub junction (positive, ≈2 m³ in K5). **J stands**, untested directly.
+- Pass line not met; no variant goes to verification. Per the agreement with Core (12 Dec), the next hypothesis (J: the
+  always-submerged stub junction's surcharge storage, or a book correction instead of a stub) goes to Core.
