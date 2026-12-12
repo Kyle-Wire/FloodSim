@@ -19,3 +19,8 @@ Reports today run rain only (no river inflow, flood-coverage audit 9 Dec), so th
 **Decision for Kyle.** Adopt this 8-in-10 range as the stated river range (A), or wait for a TEST look at unscored RT-2
 gauges first (B, one CPU scoring pass of existing runs if they exist, else GPU). Recommend B before any buyer sees it, A for
 internal use now.
+
+## Decision (Kyle, 12 Dec 2026 13:43Z, card "Use it now, build new set")
+ADOPTED for reports: the 8-in-10 range (−0.36 to +2.13 m, model reads high) is the stated river-level range for unsurveyed
+rivers, labelled as checked on 23 test rivers. The held-out check (EXP-2026-107) gave no verdict (3 of 8 passed the dry-run
+screen); a new held-out pool is built on CPU (EXP-2026-108) and GPU is asked for separately.
