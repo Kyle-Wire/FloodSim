@@ -1,1 +1,2 @@
 id,title,model,component,owner,tier,status,proposal,approved_by,approval_ref,gpu_h_est,gpu_h_actual,cpu_h_actual,champion_commit,candidate_commit,result,decision,date_opened,date_closed
+FloodSim/EXP-2026-303,Sensor surface anchor: point lidar vs FloodNet height above local low,FloodSim,tidal sensor read,Improve tidal flooding under the new standard,T0,done,experiments/completed/EXP-2026-303-sensor-surface-anchor.md,,,0,0,0.01,main,06e3f17,fail (1 of 4 within 2 in; onset median 0.079 vs 0.142 m),keep point lidar; delta = position flag,2026-12-12,2026-12-12
