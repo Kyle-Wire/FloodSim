@@ -238,6 +238,23 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
   check('every exchange cell is unique and every outfall has one link', new Set(net.inlets.map(i => i.cell)).size === net.inlets.length && [...outfallLinks.values()].every(n => n === 1));
 }
 
+// ---- real grates beside shore water (compound EXP-2026-506): with shoreWater a grate does not snap onto the canal wall
+{
+  const { synthNetwork } = await import('../src/drainage.js');
+  const g = new GridRef({ zone: 18, x0: 486000, y0: 4422000, x1: 486200, y1: 4422200, dx: 1 }), N = 200 * 200;
+  const ll = (x, y) => fromUTM(486000 + x, 4422000 + y, 18);
+  const z = new Float32Array(N), bld = new Uint8Array(N), road = new Uint8Array(N), sw = new Uint8Array(N);
+  for (let j = 0; j < 200; j++) for (let i = 0; i < 200; i++) z[j * 200 + i] = 10 + 0.01 * i + 0.005 * (199 - j);
+  for (let j = 0; j < 200; j++) { z[j * 200 + 47] = 5; sw[j * 200 + 47] = 1; } // a canal one cell wide at x = 47
+  const roads = [{ line: [ll(-5, 100), ll(205, 100)], kind: 'residential', width: 8 }, { line: [ll(100, -5), ll(100, 205)], kind: 'residential', width: 8 }];
+  const sim = { nx: 100, ny: 100, F: 2, mask: new Uint8Array(100 * 100).fill(1) };
+  const cellX = (net) => net.nodes.flatMap(n => n.inletFine ?? []).map(k => k % 200);
+  const mk = (o) => synthNetwork(g, { z, bld, road, cls: null }, { roads, waterways: [] }, null, sim, { realInlets: [ll(48.5, 104.5), ll(150, 104)].map(([lon, lat]) => ({ lon, lat })), ...o });
+  const plain = cellX(mk({})), guarded = cellX(mk({ shoreWater: sw }));
+  check('shore grates: plain snap lands on the canal wall; with shoreWater the grate stays on dry ground outside any wet solver cell',
+    plain.includes(47) && guarded.length === 2 && !guarded.includes(47) && guarded.every(x => Math.floor(x / 2) !== Math.floor(47 / 2)) && guarded.includes(plain.find(x => x > 100)), JSON.stringify({ plain, guarded }));
+}
+
 // ---- utility registry: only GIS whose terms allow commercial use, unless asked for all
 {
   const { utilityFor } = await import('../src/utilities.js');

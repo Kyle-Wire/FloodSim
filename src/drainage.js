@@ -186,9 +186,32 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
     if (bk < 0) bk = Math.min(H - 1, Math.max(0, cj)) * W + Math.min(W - 1, Math.max(0, ci));
     return bk;
   };
+  // shoreWater on (compound EXP-2026-506 build check, 12 Dec 2026): a real grate beside a canal snapped to the canal wall
+  // (Hamilton J181: basin ground 1.06 m, snapped cell -0.08 m) or its solver cell straddled the canal edge (J282: 2 m cell
+  // mean -0.19 m), so it took canal water from the first step. With shoreWater, a real grate skips fine cells on shore
+  // water, cells more than `grateDrop` m below the ground at the mapped point, and cells whose solver cell (F x F) holds
+  // any shore water; if none is left within `grateReach` m it stays at its plain snap. Off (no shoreWater): unchanged.
+  const Fs = Math.max(1, sim?.F ?? 1), sw = o.shoreWater;
+  const solverWet = sw ? (k) => { const I = Math.floor((k % W) / Fs) * Fs, J = Math.floor(((k / W) | 0) / Fs) * Fs;
+    for (let j = J; j < Math.min(H, J + Fs); j++) for (let i = I; i < Math.min(W, I + Fs); i++) if (sw[j * W + i]) return true; return false; } : null;
+  const grateCell = (g, r) => {
+    const plain = lowest(g, r); if (!sw) return plain;
+    const ci = Math.floor(g[0]), cj = Math.floor(g[1]), k0 = Math.min(H - 1, Math.max(0, cj)) * W + Math.min(W - 1, Math.max(0, ci));
+    const floor = f.z[k0] - (o.grateDrop ?? 0.3), reach = Math.max(r, Math.ceil((o.grateReach ?? 3) / dx));
+    for (let rr = r; rr <= reach; rr++) {
+      let best = Infinity, bk = -1;
+      for (let j = cj - rr; j <= cj + rr; j++) for (let i = ci - rr; i <= ci + rr; i++) {
+        if (i < 0 || j < 0 || i >= W || j >= H) continue; const k = j * W + i;
+        if (f.bld[k] || sw[k] || f.z[k] < floor || solverWet(k)) continue;
+        if (f.z[k] < best) { best = f.z[k]; bk = k; }
+      }
+      if (bk >= 0) return bk;
+    }
+    return plain;
+  };
   for (const n of nodes) {
     const gutter = lowest(n.p, 3);
-    n.inletFine = real ? n.grates.map(g => lowest(g, Math.max(1, Math.round(1 / dx)))) : [gutter];
+    n.inletFine = real ? n.grates.map(g => grateCell(g, Math.max(1, Math.round(1 / dx)))) : [gutter];
     n.grateOpen = real ? n.grates.map(g => g.open ?? 1) : [1];
     n.grateCrest = real ? n.grates.map(g => g.crest ?? null) : [null];
     n.grateHyd = real ? n.grates.map(g => g.hyd ?? null) : [null];
