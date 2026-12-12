@@ -56,7 +56,6 @@ whether thin-sheet advance over flat streets is too slow (compound path check, s
 
 | ID | Hypothesis | Stage | Owner | Status |
 |---|---|---|---|---|
-| EXP-2026-107 | River level range holds on 8 fresh TEST gauges (>= 6 of 8 inside) | proposed, T5, ~3-4 GPU h | River | awaiting Kyle (GPU > 2 h) |
 
 ## 6. Approved Experiment Queue
 
@@ -121,6 +120,8 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   rivers keep the stated bed range. Open: a gauge-free way to find natural controls; NY unscored (no USGS days on its flight).
   Control research + hypotheses C1-C5: `benchmarks/cycles/c3/CONTROLS-RESEARCH.md`. EXP-2026-106: rating epoch (C3) fails.
   Stated level range for unsurveyed rivers (23 DEV gauges, 8 in 10: -0.36 to +2.13 m, model high): `c3/range/PROPOSAL.md`, awaiting Kyle.
+  EXP-2026-107 (held-out check of that range, 12 Dec): NO VERDICT. Only 3 of 8 fresh gauges passed the dry-run screen
+  (1 gauge cell is a wall at 4 m, 2 no water at the gauge); pool exhausted; no full run, no level read, 5.5 GPU h. The 3 passers stay TEST.
 
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11).

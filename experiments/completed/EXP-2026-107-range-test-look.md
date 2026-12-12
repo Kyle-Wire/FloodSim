@@ -68,3 +68,15 @@ A2 correction (12 Dec ~01:40Z, still before any look): core thread (EXP-2026-700
 Model time restarts after the fill, so 20.25 h is the planned end of step 3. No gauge_cells.json was written because the app
 drops a steady-test gauge whose 4 m cell is a wall / outside the ring / off the grid, and run-dry.mjs waited for that file.
 So 03080000 fails P2 on RT-3's own rule (no gauge cell read), not a tool fault. The A2 count rule is unchanged.
+
+### 11. Results (12 Dec 2026, 07:28Z)
+NO VERDICT. P2 screen (tool fields only) passed 3 of 8: 01408000, 04072076, 06102500. Failed: 03080000 (gauge's 4 m cell is a
+wall, app drops it), 01607500 and 03173000 (no water at the gauge at the top step). With 2 left, at most 5 could pass, below
+A2's minimum of 6, so the run was closed before 06625000 and 01487000 and before any P3 run. No level was read; the 3 passers
+stay TEST. GPU 5.5 h (cap 3.5; Kyle approved 12-16 h). Details: `benchmarks/cycles/c3/exp107/CLOSE.md`.
+### 12. Decision
+The range stays unconfirmed on held-out data. RT-3's reserve pool is exhausted, so a retry needs a new pool (Kyle's call).
+### 13. Findings
+- The 4 m dry-run screen rejects 3 of 6 fresh sites; at that rate a held-out set of 8 needs ~16 candidates.
+- The app silently drops a gauge whose cell is a wall (core EXP-2026-700 adds a warning and an off-by-default gaugeSnap).
+- My GPU estimate (3.5 h) was ~4x low: RT-3 2 m runs take ~1 h typical, up to 7 h. exp.py gate does not check hours against the cap.
