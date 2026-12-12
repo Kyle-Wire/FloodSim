@@ -1,4 +1,4 @@
-"""EXP-2026-410: Michael TEST marks' surveyed height above ground (STN 'height_above_gnd'). Runs on THE-COW. Same cut as
+"""EXP-2026-410: Michael TEST marks' surveyed height above ground (STN 'height_above_ground'). Runs on THE-COW. Same cut as
 fetch-michael-test.py: SEALED and other rows are cut to their id while parsing; nothing is printed but counts.
   py -3 -I -X utf8 benchmarks/surge/fetch-michael-hag.py      -> data/michael-test-hag.json
 """
@@ -9,7 +9,7 @@ TEST = {m['id'] for m in LOC if m['bucket'] == 'TEST'}; SEALED = {m['id'] for m 
 def cut(x):
     if 'latitude_dd' not in x: return {}
     k = x.get('hwm_id', x.get('id'))
-    return {'id': k, 'hag_ft': x.get('height_above_gnd'), 'test': True} if k in TEST else {'id': k}
+    return {'id': k, 'hag_ft': x.get('height_above_ground'), 'test': True} if k in TEST else {'id': k}
 for i in range(4):
     try:
         with urllib.request.urlopen(urllib.request.Request('https://api.waterdata.usgs.gov/stnservices/hwms/filteredhwms/?event=287', headers={'User-Agent': 'floodsim-benchmark/1.0'}), timeout=180) as r:
