@@ -1,5 +1,5 @@
 {
- "made": "2026-12-05T14:01:22.518Z",
+ "made": "2026-12-11T22:52:18.815Z",
  "rule": "rt3/REGISTRATION.md item 4",
  "sites": [
   {
@@ -1701,7 +1701,7 @@
    "role": "reserve",
    "pass": false,
    "why": "build: the planned inflow cut is 118 m above the gauge (at least 150 m needed; the stem reaches 6892 m)",
-   "checked": "2026-12-05T13:48:52.661Z"
+   "checked": "2026-12-11T22:24:12.363Z"
   },
   {
    "id": "06471800",
@@ -1797,7 +1797,7 @@
    },
    "holdMin": 790,
    "totalH": 65.8,
-   "checked": "2026-12-05T13:49:38.913Z"
+   "checked": "2026-12-11T22:25:02.280Z"
   },
   {
    "id": "02294655",
@@ -1845,7 +1845,7 @@
    },
    "holdMin": 3075,
    "totalH": 256.3,
-   "checked": "2026-12-05T13:50:17.747Z"
+   "checked": "2026-12-11T22:25:44.725Z"
   },
   {
    "id": "08078000",
@@ -1893,7 +1893,7 @@
    },
    "holdMin": 1080,
    "totalH": 90,
-   "checked": "2026-12-05T13:50:44.409Z"
+   "checked": "2026-12-11T22:26:20.380Z"
   },
   {
    "id": "042490673",
@@ -1989,7 +1989,7 @@
    },
    "holdMin": 405,
    "totalH": 33.8,
-   "checked": "2026-12-05T13:51:44.163Z"
+   "checked": "2026-12-11T22:27:07.619Z"
   },
   {
    "id": "01408000",
@@ -2037,7 +2037,7 @@
    },
    "holdMin": 555,
    "totalH": 46.3,
-   "checked": "2026-12-05T13:52:18.834Z"
+   "checked": "2026-12-11T22:27:38.482Z"
   },
   {
    "id": "13057500",
@@ -2085,7 +2085,7 @@
    },
    "holdMin": 790,
    "totalH": 65.8,
-   "checked": "2026-12-05T13:52:52.242Z"
+   "checked": "2026-12-11T22:28:02.666Z"
   },
   {
    "id": "12444550",
@@ -2135,7 +2135,7 @@
    },
    "holdMin": 300,
    "totalH": 25,
-   "checked": "2026-12-05T13:53:37.208Z"
+   "checked": "2026-12-11T22:28:43.133Z"
   },
   {
    "id": "04072076",
@@ -2183,7 +2183,7 @@
    },
    "holdMin": 300,
    "totalH": 25,
-   "checked": "2026-12-05T13:54:32.090Z"
+   "checked": "2026-12-11T22:29:00.787Z"
   },
   {
    "id": "03252300",
@@ -2239,7 +2239,7 @@
    },
    "holdMin": 2205,
    "totalH": 183.8,
-   "checked": "2026-12-05T13:55:18.571Z"
+   "checked": "2026-12-11T22:29:27.741Z"
   },
   {
    "id": "05483450",
@@ -2287,7 +2287,7 @@
    },
    "holdMin": 1240,
    "totalH": 103.3,
-   "checked": "2026-12-05T13:56:18.296Z"
+   "checked": "2026-12-11T22:29:47.739Z"
   },
   {
    "id": "07376000",
@@ -2335,7 +2335,7 @@
    },
    "holdMin": 1615,
    "totalH": 134.6,
-   "checked": "2026-12-05T13:56:51.643Z"
+   "checked": "2026-12-11T22:30:09.203Z"
   },
   {
    "id": "01607500",
@@ -2383,7 +2383,7 @@
    },
    "holdMin": 300,
    "totalH": 25,
-   "checked": "2026-12-05T13:57:46.509Z"
+   "checked": "2026-12-11T22:30:35.674Z"
   },
   {
    "id": "02337040",
@@ -2431,7 +2431,7 @@
    },
    "holdMin": 2875,
    "totalH": 239.6,
-   "checked": "2026-12-05T13:58:16.135Z"
+   "checked": "2026-12-11T22:31:19.147Z"
   },
   {
    "id": "06102500",
@@ -2479,7 +2479,7 @@
    },
    "holdMin": 300,
    "totalH": 25,
-   "checked": "2026-12-05T13:58:37.111Z"
+   "checked": "2026-12-11T22:31:49.211Z"
   },
   {
    "id": "06354815",
@@ -2543,14 +2543,14 @@
    },
    "holdMin": 620,
    "totalH": 51.7,
-   "checked": "2026-12-05T13:59:16.719Z"
+   "checked": "2026-12-11T22:32:13.936Z"
   },
   {
    "id": "03588500",
    "role": "reserve",
    "pass": false,
    "why": "build: the main stem reaches only 23 m above the gauge (inflow cut needs at least 150 m + 50 m)",
-   "checked": "2026-12-05T13:59:19.095Z"
+   "checked": "2026-12-11T22:32:17.330Z"
   },
   {
    "id": "03173000",
@@ -2598,7 +2598,7 @@
    },
    "holdMin": 395,
    "totalH": 32.9,
-   "checked": "2026-12-05T13:59:46.167Z"
+   "checked": "2026-12-11T22:32:41.838Z"
   },
   {
    "id": "06625000",
@@ -2646,7 +2646,7 @@
    },
    "holdMin": 370,
    "totalH": 30.8,
-   "checked": "2026-12-05T14:00:28.442Z"
+   "checked": "2026-12-11T22:33:08.500Z"
   },
   {
    "id": "02473500",
@@ -2694,7 +2694,151 @@
    },
    "holdMin": 1070,
    "totalH": 89.2,
-   "checked": "2026-12-05T14:01:22.517Z"
+   "checked": "2026-12-11T22:33:37.732Z"
+  },
+  {
+   "id": "06803000",
+   "role": "reserve",
+   "name": "Salt Creek at Roca, Nebr.",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 39.1,
+   "upM": 1000,
+   "downM": 11293,
+   "entrySide": "south",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     2
+    ]
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -974
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 14,
+    "side": 4503048,
+    "plannedCutInM": 5,
+    "crossings": [
+     {
+      "s": -974,
+      "into": true
+     }
+    ],
+    "crossAtS": -974,
+    "crossFromCutM": 24.1,
+    "backAfter": 0
+   },
+   "holdMin": 1230,
+   "totalH": 102.5,
+   "checked": "2026-12-11T22:51:37.491Z"
+  },
+  {
+   "id": "02172035",
+   "role": "reserve",
+   "name": "TURKEY CREEK ABOVE HUGER, SC",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 23.5,
+   "upM": 1000,
+   "downM": 5380,
+   "entrySide": "east",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     -5
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -962
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 17,
+    "side": 614088,
+    "plannedCutInM": 0.9,
+    "crossings": [
+     {
+      "s": -962,
+      "into": true
+     }
+    ],
+    "crossAtS": -962,
+    "crossFromCutM": 25.2,
+    "backAfter": 0
+   },
+   "holdMin": 640,
+   "totalH": 53.3,
+   "checked": "2026-12-11T22:51:57.472Z"
+  },
+  {
+   "id": "01487000",
+   "role": "reserve",
+   "name": "NANTICOKE RIVER NEAR BRIDGEVILLE, DE",
+   "pass": true,
+   "why": null,
+   "boxMCells": 17.2,
+   "upM": 1000,
+   "downM": 6740,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     5
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -979
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 18,
+    "side": 4287448,
+    "plannedCutInM": 7.5,
+    "crossings": [
+     {
+      "s": -979,
+      "into": true
+     }
+    ],
+    "crossAtS": -979,
+    "crossFromCutM": 47.8,
+    "backAfter": 0
+   },
+   "holdMin": 775,
+   "totalH": 64.6,
+   "checked": "2026-12-11T22:52:18.813Z"
   }
  ]
 }

@@ -1,0 +1,176 @@
+{
+ "R1_four": {
+  "10265150": -0.556,
+  "06402430": -1.433,
+  "05382325": -0.965,
+  "10140700": -0.766
+ },
+ "R1_under_0.30": 0,
+ "detector_NY_VA": {
+  "04276842": [
+   -0.032,
+   -0.17
+  ],
+  "01672500": [
+   -32.359,
+   -32.517
+  ]
+ },
+ "detector_quiet_others": "10 of 12",
+ "diag_n": 21,
+ "diag_rho_depth_man_usgs": 0.79,
+ "diag_rho_depth_man_nwm": 0.68,
+ "diag_depth_usgs_min_max": [
+  0.16,
+  2.41
+ ],
+ "rows": [
+  {
+   "site": "010965852",
+   "depth_usgs": 1.16,
+   "man_usgs": 0.89,
+   "man_nwm": 0.81,
+   "window": false
+  },
+  {
+   "site": "01115276",
+   "depth_usgs": 0.37,
+   "man_usgs": 0.29,
+   "man_nwm": 0.22,
+   "window": false
+  },
+  {
+   "site": "01452000",
+   "depth_usgs": 0.36,
+   "man_usgs": 0.1,
+   "man_nwm": null,
+   "window": true
+  },
+  {
+   "site": "01672500",
+   "depth_usgs": 2.41,
+   "man_usgs": 2.11,
+   "man_nwm": 0.84,
+   "window": false
+  },
+  {
+   "site": "0242354750",
+   "depth_usgs": 0.57,
+   "man_usgs": 0.29,
+   "man_nwm": null,
+   "window": true
+  },
+  {
+   "site": "03202750",
+   "depth_usgs": 1.0,
+   "man_usgs": 0.31,
+   "man_nwm": 0.24,
+   "window": false
+  },
+  {
+   "site": "03307000",
+   "depth_usgs": 1.5,
+   "man_usgs": 0.33,
+   "man_nwm": null,
+   "window": true
+  },
+  {
+   "site": "03431060",
+   "depth_usgs": 0.62,
+   "man_usgs": 0.54,
+   "man_nwm": 0.36,
+   "window": false
+  },
+  {
+   "site": "03565500",
+   "depth_usgs": 1.23,
+   "man_usgs": 1.12,
+   "man_nwm": 1.3,
+   "window": false
+  },
+  {
+   "site": "05063398",
+   "depth_usgs": 0.86,
+   "man_usgs": 0.23,
+   "man_nwm": null,
+   "window": true
+  },
+  {
+   "site": "05382325",
+   "depth_usgs": 1.48,
+   "man_usgs": 1.36,
+   "man_nwm": 1.75,
+   "window": false
+  },
+  {
+   "site": "05454000",
+   "depth_usgs": 0.92,
+   "man_usgs": 0.23,
+   "man_nwm": 0.29,
+   "window": false
+  },
+  {
+   "site": "06342260",
+   "depth_usgs": 0.85,
+   "man_usgs": 0.07,
+   "man_nwm": null,
+   "window": true
+  },
+  {
+   "site": "06402430",
+   "depth_usgs": 0.16,
+   "man_usgs": 0.12,
+   "man_nwm": 0.14,
+   "window": true
+  },
+  {
+   "site": "06836500",
+   "depth_usgs": 0.24,
+   "man_usgs": 0.15,
+   "man_nwm": null,
+   "window": true
+  },
+  {
+   "site": "06923250",
+   "depth_usgs": 0.52,
+   "man_usgs": 0.19,
+   "man_nwm": 0.29,
+   "window": false
+  },
+  {
+   "site": "07326000",
+   "depth_usgs": 0.19,
+   "man_usgs": 0.09,
+   "man_nwm": 0.54,
+   "window": true
+  },
+  {
+   "site": "09143000",
+   "depth_usgs": 0.53,
+   "man_usgs": 0.13,
+   "man_nwm": null,
+   "window": true
+  },
+  {
+   "site": "10140700",
+   "depth_usgs": 1.13,
+   "man_usgs": 0.51,
+   "man_nwm": 0.86,
+   "window": false
+  },
+  {
+   "site": "10265150",
+   "depth_usgs": 0.53,
+   "man_usgs": 0.46,
+   "man_nwm": 0.89,
+   "window": false
+  },
+  {
+   "site": "13047600",
+   "depth_usgs": 0.99,
+   "man_usgs": 0.73,
+   "man_nwm": 0.6,
+   "window": false
+  }
+ ]
+}

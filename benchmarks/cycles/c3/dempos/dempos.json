@@ -1,0 +1,5700 @@
+{
+ "experiment": "EXP-2026-103",
+ "made": "2026-12-11T21:45:07Z",
+ "sites": [
+  {
+   "site": "010965852",
+   "state": "New Hampshire",
+   "lidar_date": "2020-04-11",
+   "lidar_date_how": "flight day from the lidar points' GPS times (EPT)",
+   "lidar_source": "NH_Coastal_1_2019",
+   "r1_kind": "flight day",
+   "r1_dates": "2020-04-11",
+   "q_nwm": 5.603,
+   "n_days_q": 1,
+   "n_days_gh": 0,
+   "q_usgs": 6.5129,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 47.669,
+   "fit_n": 31,
+   "fit_rmse": 0.051,
+   "fit_slope": 0.395,
+   "stage_how": "no gage height; stage = a + b ln(Q) on 31 rt1 measurements within x3 of the USGS flow, RMSE 0.051 m",
+   "lidarLow": 47.6,
+   "D_usgs": -0.069,
+   "ept": "NH_Coastal_1_2019",
+   "half_width_m": 7.36,
+   "gauge_off_stem_m": 50.0,
+   "stem_station_range": [
+    -906,
+    917
+   ],
+   "ept_nodes_read": 29,
+   "ept_url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NH_Coastal_1_2019",
+   "pts_in_strip_all": 33066,
+   "pts_in_strip_2_9": 17792,
+   "n_class9_in_strip": 0,
+   "density_all_per_m2": 10.96,
+   "density_2_9_per_m2": 5.89,
+   "classes_in_strip": {
+    "1": 14631,
+    "2": 17792,
+    "17": 643
+   },
+   "bank_n": 52777,
+   "bank_offset_med_m": -0.001,
+   "bank_offset_iqr_m": [
+    -0.048,
+    0.046
+   ],
+   "stations": [
+    {
+     "s": -100,
+     "n_pts": 76,
+     "low_pt": 47.79,
+     "low_cls": 2,
+     "dem_low": 47.835,
+     "diff": -0.045
+    },
+    {
+     "s": -95,
+     "n_pts": 173,
+     "low_pt": 47.8,
+     "low_cls": 2,
+     "dem_low": 47.816,
+     "diff": -0.016
+    },
+    {
+     "s": -90,
+     "n_pts": 208,
+     "low_pt": 47.77,
+     "low_cls": 2,
+     "dem_low": 47.815,
+     "diff": -0.045
+    },
+    {
+     "s": -85,
+     "n_pts": 220,
+     "low_pt": 47.8,
+     "low_cls": 2,
+     "dem_low": 47.811,
+     "diff": -0.011
+    },
+    {
+     "s": -80,
+     "n_pts": 145,
+     "low_pt": 47.8,
+     "low_cls": 2,
+     "dem_low": 47.811,
+     "diff": -0.011
+    },
+    {
+     "s": -75,
+     "n_pts": 141,
+     "low_pt": 47.79,
+     "low_cls": 2,
+     "dem_low": 47.779,
+     "diff": 0.011
+    },
+    {
+     "s": -70,
+     "n_pts": 199,
+     "low_pt": 47.34,
+     "low_cls": 2,
+     "dem_low": 47.681,
+     "diff": -0.341
+    },
+    {
+     "s": -65,
+     "n_pts": 381,
+     "low_pt": 47.78,
+     "low_cls": 2,
+     "dem_low": 47.809,
+     "diff": -0.029
+    },
+    {
+     "s": -60,
+     "n_pts": 273,
+     "low_pt": 47.38,
+     "low_cls": 2,
+     "dem_low": 47.546,
+     "diff": -0.166
+    },
+    {
+     "s": -55,
+     "n_pts": 359,
+     "low_pt": 47.4,
+     "low_cls": 2,
+     "dem_low": 47.622,
+     "diff": -0.222
+    },
+    {
+     "s": -50,
+     "n_pts": 467,
+     "low_pt": 47.76,
+     "low_cls": 2,
+     "dem_low": 47.787,
+     "diff": -0.027
+    },
+    {
+     "s": -45,
+     "n_pts": 479,
+     "low_pt": 47.77,
+     "low_cls": 2,
+     "dem_low": 47.787,
+     "diff": -0.017
+    },
+    {
+     "s": -40,
+     "n_pts": 450,
+     "low_pt": 47.76,
+     "low_cls": 2,
+     "dem_low": 47.779,
+     "diff": -0.019
+    },
+    {
+     "s": -35,
+     "n_pts": 256,
+     "low_pt": 47.73,
+     "low_cls": 2,
+     "dem_low": 47.736,
+     "diff": -0.006
+    },
+    {
+     "s": -30,
+     "n_pts": 229,
+     "low_pt": 47.51,
+     "low_cls": 2,
+     "dem_low": 47.661,
+     "diff": -0.151
+    },
+    {
+     "s": -25,
+     "n_pts": 351,
+     "low_pt": 47.68,
+     "low_cls": 2,
+     "dem_low": 47.777,
+     "diff": -0.097
+    },
+    {
+     "s": -20,
+     "n_pts": 480,
+     "low_pt": 47.76,
+     "low_cls": 2,
+     "dem_low": 47.782,
+     "diff": -0.022
+    },
+    {
+     "s": -15,
+     "n_pts": 479,
+     "low_pt": 47.75,
+     "low_cls": 2,
+     "dem_low": 47.775,
+     "diff": -0.025
+    },
+    {
+     "s": -10,
+     "n_pts": 305,
+     "low_pt": 47.75,
+     "low_cls": 2,
+     "dem_low": 47.754,
+     "diff": -0.004
+    },
+    {
+     "s": -5,
+     "n_pts": 237,
+     "low_pt": 51.13,
+     "low_cls": 2,
+     "dem_low": 47.743,
+     "diff": 3.387
+    },
+    {
+     "s": 0,
+     "n_pts": 552,
+     "low_pt": 47.62,
+     "low_cls": 2,
+     "dem_low": 47.705,
+     "diff": -0.085
+    },
+    {
+     "s": 5,
+     "n_pts": 522,
+     "low_pt": 47.6,
+     "low_cls": 2,
+     "dem_low": 47.647,
+     "diff": -0.047
+    },
+    {
+     "s": 10,
+     "n_pts": 410,
+     "low_pt": 47.62,
+     "low_cls": 2,
+     "dem_low": 47.647,
+     "diff": -0.027
+    },
+    {
+     "s": 15,
+     "n_pts": 413,
+     "low_pt": 47.59,
+     "low_cls": 2,
+     "dem_low": 47.637,
+     "diff": -0.047
+    },
+    {
+     "s": 20,
+     "n_pts": 581,
+     "low_pt": 47.61,
+     "low_cls": 2,
+     "dem_low": 47.657,
+     "diff": -0.047
+    },
+    {
+     "s": 25,
+     "n_pts": 657,
+     "low_pt": 47.64,
+     "low_cls": 2,
+     "dem_low": 47.657,
+     "diff": -0.017
+    },
+    {
+     "s": 30,
+     "n_pts": 691,
+     "low_pt": 47.61,
+     "low_cls": 2,
+     "dem_low": 47.662,
+     "diff": -0.052
+    },
+    {
+     "s": 35,
+     "n_pts": 660,
+     "low_pt": 47.63,
+     "low_cls": 2,
+     "dem_low": 47.676,
+     "diff": -0.046
+    },
+    {
+     "s": 40,
+     "n_pts": 669,
+     "low_pt": 47.64,
+     "low_cls": 2,
+     "dem_low": 47.676,
+     "diff": -0.036
+    },
+    {
+     "s": 45,
+     "n_pts": 622,
+     "low_pt": 47.65,
+     "low_cls": 2,
+     "dem_low": 47.677,
+     "diff": -0.027
+    },
+    {
+     "s": 50,
+     "n_pts": 413,
+     "low_pt": 47.62,
+     "low_cls": 2,
+     "dem_low": 47.662,
+     "diff": -0.042
+    },
+    {
+     "s": 55,
+     "n_pts": 419,
+     "low_pt": 47.57,
+     "low_cls": 2,
+     "dem_low": 47.609,
+     "diff": -0.039
+    },
+    {
+     "s": 60,
+     "n_pts": 519,
+     "low_pt": 47.55,
+     "low_cls": 2,
+     "dem_low": 47.609,
+     "diff": -0.059
+    },
+    {
+     "s": 65,
+     "n_pts": 472,
+     "low_pt": 47.56,
+     "low_cls": 2,
+     "dem_low": 47.583,
+     "diff": -0.023
+    },
+    {
+     "s": 70,
+     "n_pts": 589,
+     "low_pt": 47.57,
+     "low_cls": 2,
+     "dem_low": 47.583,
+     "diff": -0.013
+    },
+    {
+     "s": 75,
+     "n_pts": 637,
+     "low_pt": 47.54,
+     "low_cls": 2,
+     "dem_low": 47.565,
+     "diff": -0.025
+    },
+    {
+     "s": 80,
+     "n_pts": 504,
+     "low_pt": 47.5,
+     "low_cls": 2,
+     "dem_low": 47.533,
+     "diff": -0.033
+    },
+    {
+     "s": 85,
+     "n_pts": 595,
+     "low_pt": 47.49,
+     "low_cls": 2,
+     "dem_low": 47.525,
+     "diff": -0.035
+    },
+    {
+     "s": 90,
+     "n_pts": 694,
+     "low_pt": 47.49,
+     "low_cls": 2,
+     "dem_low": 47.499,
+     "diff": -0.009
+    },
+    {
+     "s": 95,
+     "n_pts": 665,
+     "low_pt": 47.46,
+     "low_cls": 2,
+     "dem_low": 47.491,
+     "diff": -0.031
+    },
+    {
+     "s": 100,
+     "n_pts": 600,
+     "low_pt": 47.45,
+     "low_cls": 2,
+     "dem_low": 47.491,
+     "diff": -0.041
+    }
+   ],
+   "n_stations": 41,
+   "n_no_return": 0,
+   "n_dem_missing": 0,
+   "diff_median_m": -0.031,
+   "diff_min_m": -0.341,
+   "diff_median_bankcorr_m": -0.03,
+   "diff_min_bankcorr_m": -0.34,
+   "diff_p25_m": -0.047,
+   "diff_p75_m": -0.017,
+   "share_below_-0.30": 0.02,
+   "secs": 7
+  },
+  {
+   "site": "01115276",
+   "state": "Rhode Island",
+   "lidar_date": "2022-03-29",
+   "lidar_date_how": "flight day from the lidar points' GPS times (EPT)",
+   "lidar_source": "RI_Statewide_1_D22",
+   "r1_kind": "flight day",
+   "r1_dates": "2022-03-29",
+   "q_nwm": 0.22,
+   "n_days_q": 1,
+   "n_days_gh": 0,
+   "q_usgs": 0.3596,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 100.138,
+   "fit_n": 51,
+   "fit_rmse": 0.017,
+   "fit_slope": 0.084,
+   "stage_how": "no gage height; stage = a + b ln(Q) on 51 rt1 measurements within x3 of the USGS flow, RMSE 0.017 m",
+   "lidarLow": 98.82,
+   "D_usgs": -1.318,
+   "ept": "RI_Statewide_1_D22",
+   "half_width_m": 3.37,
+   "gauge_off_stem_m": 12.6,
+   "stem_station_range": [
+    -1202,
+    768
+   ],
+   "ept_nodes_read": 56,
+   "ept_url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/RI_Statewide_1_D22",
+   "pts_in_strip_all": 23688,
+   "pts_in_strip_2_9": 6913,
+   "n_class9_in_strip": 0,
+   "density_all_per_m2": 17.16,
+   "density_2_9_per_m2": 5.01,
+   "classes_in_strip": {
+    "1": 16370,
+    "2": 6913,
+    "7": 3,
+    "17": 401,
+    "18": 1
+   },
+   "bank_n": 55910,
+   "bank_offset_med_m": -0.042,
+   "bank_offset_iqr_m": [
+    -0.107,
+    0.019
+   ],
+   "stations": [
+    {
+     "s": -100,
+     "n_pts": 128,
+     "low_pt": 108.54,
+     "low_cls": 2,
+     "dem_low": 108.657,
+     "diff": -0.117
+    },
+    {
+     "s": -95,
+     "n_pts": 174,
+     "low_pt": 108.64,
+     "low_cls": 2,
+     "dem_low": 108.715,
+     "diff": -0.075
+    },
+    {
+     "s": -90,
+     "n_pts": 61,
+     "low_pt": 108.68,
+     "low_cls": 2,
+     "dem_low": 108.733,
+     "diff": -0.053
+    },
+    {
+     "s": -85,
+     "n_pts": 2,
+     "low_pt": 108.89,
+     "low_cls": 2,
+     "dem_low": 108.789,
+     "diff": 0.101
+    },
+    {
+     "s": -80,
+     "n_pts": 0,
+     "low_pt": null,
+     "low_cls": null,
+     "dem_low": 108.942,
+     "diff": null
+    },
+    {
+     "s": -75,
+     "n_pts": 0,
+     "low_pt": null,
+     "low_cls": null,
+     "dem_low": 108.978,
+     "diff": null
+    },
+    {
+     "s": -70,
+     "n_pts": 21,
+     "low_pt": 109.01,
+     "low_cls": 2,
+     "dem_low": 108.957,
+     "diff": 0.053
+    },
+    {
+     "s": -65,
+     "n_pts": 170,
+     "low_pt": 108.75,
+     "low_cls": 2,
+     "dem_low": 108.801,
+     "diff": -0.051
+    },
+    {
+     "s": -60,
+     "n_pts": 204,
+     "low_pt": 107.32,
+     "low_cls": 2,
+     "dem_low": 107.433,
+     "diff": -0.113
+    },
+    {
+     "s": -55,
+     "n_pts": 201,
+     "low_pt": 106.38,
+     "low_cls": 2,
+     "dem_low": 106.405,
+     "diff": -0.025
+    },
+    {
+     "s": -50,
+     "n_pts": 124,
+     "low_pt": 105.93,
+     "low_cls": 2,
+     "dem_low": 105.905,
+     "diff": 0.025
+    },
+    {
+     "s": -45,
+     "n_pts": 119,
+     "low_pt": 105.37,
+     "low_cls": 2,
+     "dem_low": 105.327,
+     "diff": 0.043
+    },
+    {
+     "s": -40,
+     "n_pts": 192,
+     "low_pt": 104.97,
+     "low_cls": 2,
+     "dem_low": 105.055,
+     "diff": -0.085
+    },
+    {
+     "s": -35,
+     "n_pts": 183,
+     "low_pt": 104.8,
+     "low_cls": 2,
+     "dem_low": 104.951,
+     "diff": -0.151
+    },
+    {
+     "s": -30,
+     "n_pts": 202,
+     "low_pt": 104.82,
+     "low_cls": 2,
+     "dem_low": 105.036,
+     "diff": -0.216
+    },
+    {
+     "s": -25,
+     "n_pts": 284,
+     "low_pt": 104.64,
+     "low_cls": 2,
+     "dem_low": 104.69,
+     "diff": -0.05
+    },
+    {
+     "s": -20,
+     "n_pts": 225,
+     "low_pt": 104.12,
+     "low_cls": 2,
+     "dem_low": 104.18,
+     "diff": -0.06
+    },
+    {
+     "s": -15,
+     "n_pts": 165,
+     "low_pt": 103.9,
+     "low_cls": 2,
+     "dem_low": 103.955,
+     "diff": -0.055
+    },
+    {
+     "s": -10,
+     "n_pts": 202,
+     "low_pt": 103.58,
+     "low_cls": 2,
+     "dem_low": 103.615,
+     "diff": -0.035
+    },
+    {
+     "s": -5,
+     "n_pts": 181,
+     "low_pt": 103.23,
+     "low_cls": 2,
+     "dem_low": 103.338,
+     "diff": -0.108
+    },
+    {
+     "s": 0,
+     "n_pts": 182,
+     "low_pt": 103.22,
+     "low_cls": 2,
+     "dem_low": 103.306,
+     "diff": -0.086
+    },
+    {
+     "s": 5,
+     "n_pts": 77,
+     "low_pt": 103.26,
+     "low_cls": 2,
+     "dem_low": 103.222,
+     "diff": 0.038
+    },
+    {
+     "s": 10,
+     "n_pts": 159,
+     "low_pt": 102.99,
+     "low_cls": 2,
+     "dem_low": 103.059,
+     "diff": -0.069
+    },
+    {
+     "s": 15,
+     "n_pts": 238,
+     "low_pt": 102.97,
+     "low_cls": 2,
+     "dem_low": 103.041,
+     "diff": -0.071
+    },
+    {
+     "s": 20,
+     "n_pts": 194,
+     "low_pt": 102.66,
+     "low_cls": 2,
+     "dem_low": 102.861,
+     "diff": -0.201
+    },
+    {
+     "s": 25,
+     "n_pts": 202,
+     "low_pt": 102.46,
+     "low_cls": 2,
+     "dem_low": 102.541,
+     "diff": -0.081
+    },
+    {
+     "s": 30,
+     "n_pts": 230,
+     "low_pt": 102.22,
+     "low_cls": 2,
+     "dem_low": 102.289,
+     "diff": -0.069
+    },
+    {
+     "s": 35,
+     "n_pts": 249,
+     "low_pt": 102.02,
+     "low_cls": 2,
+     "dem_low": 102.105,
+     "diff": -0.085
+    },
+    {
+     "s": 40,
+     "n_pts": 117,
+     "low_pt": 101.3,
+     "low_cls": 2,
+     "dem_low": 101.478,
+     "diff": -0.178
+    },
+    {
+     "s": 45,
+     "n_pts": 212,
+     "low_pt": 100.93,
+     "low_cls": 2,
+     "dem_low": 101.015,
+     "diff": -0.085
+    },
+    {
+     "s": 50,
+     "n_pts": 178,
+     "low_pt": 100.83,
+     "low_cls": 2,
+     "dem_low": 100.899,
+     "diff": -0.069
+    },
+    {
+     "s": 55,
+     "n_pts": 160,
+     "low_pt": 100.53,
+     "low_cls": 2,
+     "dem_low": 100.642,
+     "diff": -0.112
+    },
+    {
+     "s": 60,
+     "n_pts": 206,
+     "low_pt": 100.25,
+     "low_cls": 2,
+     "dem_low": 100.406,
+     "diff": -0.156
+    },
+    {
+     "s": 65,
+     "n_pts": 214,
+     "low_pt": 100.15,
+     "low_cls": 2,
+     "dem_low": 100.227,
+     "diff": -0.077
+    },
+    {
+     "s": 70,
+     "n_pts": 144,
+     "low_pt": 100.08,
+     "low_cls": 2,
+     "dem_low": 100.15,
+     "diff": -0.07
+    },
+    {
+     "s": 75,
+     "n_pts": 219,
+     "low_pt": 100.08,
+     "low_cls": 2,
+     "dem_low": 100.157,
+     "diff": -0.077
+    },
+    {
+     "s": 80,
+     "n_pts": 227,
+     "low_pt": 100.06,
+     "low_cls": 2,
+     "dem_low": 100.143,
+     "diff": -0.083
+    },
+    {
+     "s": 85,
+     "n_pts": 246,
+     "low_pt": 99.97,
+     "low_cls": 2,
+     "dem_low": 100.035,
+     "diff": -0.065
+    },
+    {
+     "s": 90,
+     "n_pts": 249,
+     "low_pt": 99.81,
+     "low_cls": 2,
+     "dem_low": 99.857,
+     "diff": -0.047
+    },
+    {
+     "s": 95,
+     "n_pts": 268,
+     "low_pt": 99.63,
+     "low_cls": 2,
+     "dem_low": 99.726,
+     "diff": -0.096
+    },
+    {
+     "s": 100,
+     "n_pts": 104,
+     "low_pt": 99.57,
+     "low_cls": 2,
+     "dem_low": 99.61,
+     "diff": -0.04
+    }
+   ],
+   "n_stations": 41,
+   "n_no_return": 2,
+   "n_dem_missing": 0,
+   "diff_median_m": -0.071,
+   "diff_min_m": -0.216,
+   "diff_median_bankcorr_m": -0.029,
+   "diff_min_bankcorr_m": -0.174,
+   "diff_p25_m": -0.091,
+   "diff_p75_m": -0.051,
+   "share_below_-0.30": 0.0,
+   "secs": 9
+  },
+  {
+   "site": "01452000",
+   "state": "Pennsylvania",
+   "lidar_date": "2024-11-25..2024-12-07",
+   "lidar_date_how": "collection window (WESM / catalog)",
+   "lidar_source": "PA_AllentownOrthoLidar_1_D24",
+   "r1_kind": "window",
+   "r1_dates": "2024-11-25..2024-12-07",
+   "q_nwm": null,
+   "n_days_q": 13,
+   "n_days_gh": 0,
+   "q_usgs": 0.2322,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 78.803,
+   "fit_n": 15,
+   "fit_rmse": 0.086,
+   "fit_slope": 0.087,
+   "stage_how": "no gage height; stage = a + b ln(Q) on 15 rt1 measurements within x3 of the USGS flow, RMSE 0.086 m",
+   "lidarLow": 78.65,
+   "D_usgs": -0.153,
+   "ept": null,
+   "detector_why": "no USGS EPT cloud for this gauge (c2 bedproxy geo.py found none; date is the WESM collection window)",
+   "secs": 0
+  },
+  {
+   "site": "01672500",
+   "state": "Virginia",
+   "lidar_date": "2014-04-16",
+   "lidar_date_how": "flight day from the lidar points' GPS times (EPT)",
+   "lidar_source": "VA_Sandy_2014",
+   "r1_kind": "flight day",
+   "r1_dates": "2014-04-16",
+   "q_nwm": 8.979,
+   "n_days_q": 1,
+   "n_days_gh": 0,
+   "q_usgs": 41.6258,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 27.322,
+   "fit_n": 19,
+   "fit_rmse": 0.132,
+   "fit_slope": 1.072,
+   "stage_how": "no gage height; stage = a + b ln(Q) on 19 rt1 measurements within x3 of the USGS flow, RMSE 0.132 m",
+   "lidarLow": 26.99,
+   "D_usgs": -0.332,
+   "ept": "USGS_LPC_VA_Sandy_2014_LAS_2015",
+   "half_width_m": 15.48,
+   "gauge_off_stem_m": 25.9,
+   "stem_station_range": [
+    -777,
+    564
+   ],
+   "ept_nodes_read": 29,
+   "ept_url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_VA_Sandy_2014_LAS_2015",
+   "pts_in_strip_all": 26941,
+   "pts_in_strip_2_9": 2689,
+   "n_class9_in_strip": 828,
+   "density_all_per_m2": 4.24,
+   "density_2_9_per_m2": 0.42,
+   "classes_in_strip": {
+    "1": 11986,
+    "2": 1861,
+    "7": 31,
+    "9": 828,
+    "10": 30,
+    "17": 554,
+    "18": 11651
+   },
+   "bank_n": 14054,
+   "bank_offset_med_m": -32.488,
+   "bank_offset_iqr_m": [
+    -32.534,
+    -32.45
+   ],
+   "stations": [
+    {
+     "s": -100,
+     "n_pts": 95,
+     "low_pt": -5.271,
+     "low_cls": 9,
+     "dem_low": 27.038,
+     "diff": -32.309
+    },
+    {
+     "s": -95,
+     "n_pts": 84,
+     "low_pt": -5.234,
+     "low_cls": 9,
+     "dem_low": 27.036,
+     "diff": -32.27
+    },
+    {
+     "s": -90,
+     "n_pts": 85,
+     "low_pt": -5.208,
+     "low_cls": 9,
+     "dem_low": 27.034,
+     "diff": -32.242
+    },
+    {
+     "s": -85,
+     "n_pts": 87,
+     "low_pt": -5.296,
+     "low_cls": 9,
+     "dem_low": 27.032,
+     "diff": -32.328
+    },
+    {
+     "s": -80,
+     "n_pts": 103,
+     "low_pt": -5.305,
+     "low_cls": 9,
+     "dem_low": 27.03,
+     "diff": -32.335
+    },
+    {
+     "s": -75,
+     "n_pts": 44,
+     "low_pt": -5.331,
+     "low_cls": 9,
+     "dem_low": 27.029,
+     "diff": -32.36
+    },
+    {
+     "s": -70,
+     "n_pts": 102,
+     "low_pt": -5.305,
+     "low_cls": 9,
+     "dem_low": 27.027,
+     "diff": -32.332
+    },
+    {
+     "s": -65,
+     "n_pts": 137,
+     "low_pt": -5.451,
+     "low_cls": 9,
+     "dem_low": 27.026,
+     "diff": -32.477
+    },
+    {
+     "s": -60,
+     "n_pts": 123,
+     "low_pt": -5.422,
+     "low_cls": 2,
+     "dem_low": 27.023,
+     "diff": -32.445
+    },
+    {
+     "s": -55,
+     "n_pts": 122,
+     "low_pt": -5.389,
+     "low_cls": 9,
+     "dem_low": 27.022,
+     "diff": -32.411
+    },
+    {
+     "s": -50,
+     "n_pts": 82,
+     "low_pt": -5.397,
+     "low_cls": 9,
+     "dem_low": 27.02,
+     "diff": -32.417
+    },
+    {
+     "s": -45,
+     "n_pts": 97,
+     "low_pt": -5.415,
+     "low_cls": 9,
+     "dem_low": 27.018,
+     "diff": -32.433
+    },
+    {
+     "s": -40,
+     "n_pts": 56,
+     "low_pt": -5.443,
+     "low_cls": 9,
+     "dem_low": 27.016,
+     "diff": -32.459
+    },
+    {
+     "s": -35,
+     "n_pts": 64,
+     "low_pt": -5.401,
+     "low_cls": 9,
+     "dem_low": 27.014,
+     "diff": -32.415
+    },
+    {
+     "s": -30,
+     "n_pts": 68,
+     "low_pt": -5.364,
+     "low_cls": 9,
+     "dem_low": 27.013,
+     "diff": -32.377
+    },
+    {
+     "s": -25,
+     "n_pts": 197,
+     "low_pt": -5.333,
+     "low_cls": 9,
+     "dem_low": 27.011,
+     "diff": -32.344
+    },
+    {
+     "s": -20,
+     "n_pts": 244,
+     "low_pt": -4.596,
+     "low_cls": 2,
+     "dem_low": 27.01,
+     "diff": -31.606
+    },
+    {
+     "s": -15,
+     "n_pts": 170,
+     "low_pt": -5.472,
+     "low_cls": 9,
+     "dem_low": 27.008,
+     "diff": -32.48
+    },
+    {
+     "s": -10,
+     "n_pts": 118,
+     "low_pt": -5.511,
+     "low_cls": 9,
+     "dem_low": 27.006,
+     "diff": -32.517
+    },
+    {
+     "s": -5,
+     "n_pts": 89,
+     "low_pt": -5.435,
+     "low_cls": 9,
+     "dem_low": 27.003,
+     "diff": -32.438
+    },
+    {
+     "s": 0,
+     "n_pts": 60,
+     "low_pt": -5.48,
+     "low_cls": 9,
+     "dem_low": 27.0,
+     "diff": -32.48
+    },
+    {
+     "s": 5,
+     "n_pts": 72,
+     "low_pt": -5.506,
+     "low_cls": 9,
+     "dem_low": 26.997,
+     "diff": -32.503
+    },
+    {
+     "s": 10,
+     "n_pts": 33,
+     "low_pt": -5.447,
+     "low_cls": 9,
+     "dem_low": 26.994,
+     "diff": -32.441
+    },
+    {
+     "s": 15,
+     "n_pts": 41,
+     "low_pt": -5.43,
+     "low_cls": 9,
+     "dem_low": 26.994,
+     "diff": -32.424
+    },
+    {
+     "s": 20,
+     "n_pts": 54,
+     "low_pt": -5.387,
+     "low_cls": 9,
+     "dem_low": 26.991,
+     "diff": -32.378
+    },
+    {
+     "s": 25,
+     "n_pts": 47,
+     "low_pt": -5.25,
+     "low_cls": 9,
+     "dem_low": 26.988,
+     "diff": -32.238
+    },
+    {
+     "s": 30,
+     "n_pts": 43,
+     "low_pt": -5.424,
+     "low_cls": 9,
+     "dem_low": 26.985,
+     "diff": -32.409
+    },
+    {
+     "s": 35,
+     "n_pts": 48,
+     "low_pt": -5.437,
+     "low_cls": 9,
+     "dem_low": 26.982,
+     "diff": -32.419
+    },
+    {
+     "s": 40,
+     "n_pts": 31,
+     "low_pt": -5.378,
+     "low_cls": 9,
+     "dem_low": 26.979,
+     "diff": -32.357
+    },
+    {
+     "s": 45,
+     "n_pts": 16,
+     "low_pt": -5.052,
+     "low_cls": 9,
+     "dem_low": 26.976,
+     "diff": -32.028
+    },
+    {
+     "s": 50,
+     "n_pts": 15,
+     "low_pt": -5.341,
+     "low_cls": 9,
+     "dem_low": 26.973,
+     "diff": -32.314
+    },
+    {
+     "s": 55,
+     "n_pts": 4,
+     "low_pt": -5.388,
+     "low_cls": 9,
+     "dem_low": 26.971,
+     "diff": -32.359
+    },
+    {
+     "s": 60,
+     "n_pts": 12,
+     "low_pt": -5.372,
+     "low_cls": 9,
+     "dem_low": 26.97,
+     "diff": -32.342
+    },
+    {
+     "s": 65,
+     "n_pts": 12,
+     "low_pt": -5.066,
+     "low_cls": 2,
+     "dem_low": 26.968,
+     "diff": -32.034
+    },
+    {
+     "s": 70,
+     "n_pts": 3,
+     "low_pt": -5.285,
+     "low_cls": 9,
+     "dem_low": 26.964,
+     "diff": -32.249
+    },
+    {
+     "s": 75,
+     "n_pts": 7,
+     "low_pt": -5.374,
+     "low_cls": 2,
+     "dem_low": 26.962,
+     "diff": -32.336
+    },
+    {
+     "s": 80,
+     "n_pts": 4,
+     "low_pt": -5.189,
+     "low_cls": 9,
+     "dem_low": 26.958,
+     "diff": -32.147
+    },
+    {
+     "s": 85,
+     "n_pts": 8,
+     "low_pt": -5.414,
+     "low_cls": 2,
+     "dem_low": 26.955,
+     "diff": -32.369
+    },
+    {
+     "s": 90,
+     "n_pts": 4,
+     "low_pt": -4.793,
+     "low_cls": 2,
+     "dem_low": 26.953,
+     "diff": -31.746
+    },
+    {
+     "s": 95,
+     "n_pts": 6,
+     "low_pt": -5.087,
+     "low_cls": 2,
+     "dem_low": 26.95,
+     "diff": -32.037
+    },
+    {
+     "s": 100,
+     "n_pts": 2,
+     "low_pt": -4.086,
+     "low_cls": 2,
+     "dem_low": 26.947,
+     "diff": -31.033
+    }
+   ],
+   "n_stations": 41,
+   "n_no_return": 0,
+   "n_dem_missing": 0,
+   "diff_median_m": -32.359,
+   "diff_min_m": -32.517,
+   "diff_median_bankcorr_m": 0.129,
+   "diff_min_bankcorr_m": -0.029,
+   "diff_p25_m": -32.424,
+   "diff_p75_m": -32.27,
+   "share_below_-0.30": 1.0,
+   "secs": 3
+  },
+  {
+   "site": "0242354750",
+   "state": "Alabama",
+   "lidar_date": "2024-12-12..2025-07-29",
+   "lidar_date_how": "collection window (WESM / catalog)",
+   "lidar_source": "AL_19County_B24",
+   "r1_kind": "window",
+   "r1_dates": "2024-12-12..2025-07-29",
+   "q_nwm": null,
+   "n_days_q": 230,
+   "n_days_gh": 230,
+   "q_usgs": 0.7815,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 131.436,
+   "stage_how": "USGS daily mean gage height (00065) + rt1 datum, median over the window",
+   "lidarLow": 131.33,
+   "D_usgs": -0.106,
+   "ept": null,
+   "detector_why": "no USGS EPT cloud for this gauge (c2 bedproxy geo.py found none; date is the WESM collection window)",
+   "secs": 0
+  },
+  {
+   "site": "03202750",
+   "state": "West Virginia",
+   "lidar_date": "2019-03-26",
+   "lidar_date_how": "flight day from the lidar points' GPS times (EPT)",
+   "lidar_source": "WV_FEMAR3_Southcentral_B4_2018",
+   "r1_kind": "flight day",
+   "r1_dates": "2019-03-26",
+   "q_nwm": 1.569,
+   "n_days_q": 1,
+   "n_days_gh": 0,
+   "q_usgs": 2.4098,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 345.976,
+   "fit_n": 51,
+   "fit_rmse": 0.015,
+   "fit_slope": 0.143,
+   "stage_how": "no gage height; stage = a + b ln(Q) on 51 rt1 measurements within x3 of the USGS flow, RMSE 0.015 m",
+   "lidarLow": 345.67,
+   "D_usgs": -0.306,
+   "ept": "WV_FEMAR3_Southcentral_B4_2018",
+   "half_width_m": 10.35,
+   "gauge_off_stem_m": 30.3,
+   "stem_station_range": [
+    -184,
+    896
+   ],
+   "ept_nodes_read": 42,
+   "ept_url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/WV_FEMAR3_Southcentral_B4_2018",
+   "pts_in_strip_all": 24379,
+   "pts_in_strip_2_9": 6363,
+   "n_class9_in_strip": 0,
+   "density_all_per_m2": 5.74,
+   "density_2_9_per_m2": 1.5,
+   "classes_in_strip": {
+    "1": 17134,
+    "2": 6363,
+    "7": 34,
+    "17": 848
+   },
+   "bank_n": 30377,
+   "bank_offset_med_m": 0.011,
+   "bank_offset_iqr_m": [
+    -0.034,
+    0.066
+   ],
+   "stations": [
+    {
+     "s": -100,
+     "n_pts": 354,
+     "low_pt": 346.02,
+     "low_cls": 2,
+     "dem_low": 346.044,
+     "diff": -0.024
+    },
+    {
+     "s": -95,
+     "n_pts": 287,
+     "low_pt": 345.85,
+     "low_cls": 2,
+     "dem_low": 345.939,
+     "diff": -0.089
+    },
+    {
+     "s": -90,
+     "n_pts": 326,
+     "low_pt": 345.84,
+     "low_cls": 2,
+     "dem_low": 345.913,
+     "diff": -0.073
+    },
+    {
+     "s": -85,
+     "n_pts": 372,
+     "low_pt": 345.86,
+     "low_cls": 2,
+     "dem_low": 345.913,
+     "diff": -0.053
+    },
+    {
+     "s": -80,
+     "n_pts": 95,
+     "low_pt": 345.84,
+     "low_cls": 2,
+     "dem_low": 345.909,
+     "diff": -0.069
+    },
+    {
+     "s": -75,
+     "n_pts": 29,
+     "low_pt": 345.91,
+     "low_cls": 2,
+     "dem_low": 345.904,
+     "diff": 0.006
+    },
+    {
+     "s": -70,
+     "n_pts": 312,
+     "low_pt": 345.85,
+     "low_cls": 2,
+     "dem_low": 345.912,
+     "diff": -0.062
+    },
+    {
+     "s": -65,
+     "n_pts": 361,
+     "low_pt": 345.86,
+     "low_cls": 2,
+     "dem_low": 345.915,
+     "diff": -0.055
+    },
+    {
+     "s": -60,
+     "n_pts": 244,
+     "low_pt": 345.86,
+     "low_cls": 2,
+     "dem_low": 345.903,
+     "diff": -0.043
+    },
+    {
+     "s": -55,
+     "n_pts": 158,
+     "low_pt": 345.83,
+     "low_cls": 2,
+     "dem_low": 345.877,
+     "diff": -0.047
+    },
+    {
+     "s": -50,
+     "n_pts": 290,
+     "low_pt": 345.79,
+     "low_cls": 2,
+     "dem_low": 345.863,
+     "diff": -0.073
+    },
+    {
+     "s": -45,
+     "n_pts": 220,
+     "low_pt": 345.83,
+     "low_cls": 2,
+     "dem_low": 345.881,
+     "diff": -0.051
+    },
+    {
+     "s": -40,
+     "n_pts": 188,
+     "low_pt": 345.85,
+     "low_cls": 2,
+     "dem_low": 345.887,
+     "diff": -0.037
+    },
+    {
+     "s": -35,
+     "n_pts": 82,
+     "low_pt": 345.81,
+     "low_cls": 2,
+     "dem_low": 345.868,
+     "diff": -0.058
+    },
+    {
+     "s": -30,
+     "n_pts": 84,
+     "low_pt": 345.82,
+     "low_cls": 2,
+     "dem_low": 345.868,
+     "diff": -0.048
+    },
+    {
+     "s": -25,
+     "n_pts": 21,
+     "low_pt": 345.78,
+     "low_cls": 2,
+     "dem_low": 345.868,
+     "diff": -0.088
+    },
+    {
+     "s": -20,
+     "n_pts": 65,
+     "low_pt": 345.77,
+     "low_cls": 2,
+     "dem_low": 345.861,
+     "diff": -0.091
+    },
+    {
+     "s": -15,
+     "n_pts": 88,
+     "low_pt": 345.78,
+     "low_cls": 2,
+     "dem_low": 345.856,
+     "diff": -0.076
+    },
+    {
+     "s": -10,
+     "n_pts": 68,
+     "low_pt": 345.83,
+     "low_cls": 2,
+     "dem_low": 345.842,
+     "diff": -0.012
+    },
+    {
+     "s": -5,
+     "n_pts": 63,
+     "low_pt": 345.93,
+     "low_cls": 2,
+     "dem_low": 345.87,
+     "diff": 0.06
+    },
+    {
+     "s": 0,
+     "n_pts": 60,
+     "low_pt": 345.91,
+     "low_cls": 2,
+     "dem_low": 345.947,
+     "diff": -0.037
+    },
+    {
+     "s": 5,
+     "n_pts": 42,
+     "low_pt": 345.88,
+     "low_cls": 2,
+     "dem_low": 345.927,
+     "diff": -0.047
+    },
+    {
+     "s": 10,
+     "n_pts": 28,
+     "low_pt": 345.87,
+     "low_cls": 2,
+     "dem_low": 345.924,
+     "diff": -0.054
+    },
+    {
+     "s": 15,
+     "n_pts": 11,
+     "low_pt": 345.83,
+     "low_cls": 2,
+     "dem_low": 345.876,
+     "diff": -0.046
+    },
+    {
+     "s": 20,
+     "n_pts": 0,
+     "low_pt": null,
+     "low_cls": null,
+     "dem_low": 345.844,
+     "diff": null
+    },
+    {
+     "s": 25,
+     "n_pts": 0,
+     "low_pt": null,
+     "low_cls": null,
+     "dem_low": 345.828,
+     "diff": null
+    },
+    {
+     "s": 30,
+     "n_pts": 5,
+     "low_pt": 345.81,
+     "low_cls": 2,
+     "dem_low": 345.794,
+     "diff": 0.016
+    },
+    {
+     "s": 35,
+     "n_pts": 139,
+     "low_pt": 345.66,
+     "low_cls": 2,
+     "dem_low": 345.728,
+     "diff": -0.068
+    },
+    {
+     "s": 40,
+     "n_pts": 356,
+     "low_pt": 345.68,
+     "low_cls": 2,
+     "dem_low": 345.74,
+     "diff": -0.06
+    },
+    {
+     "s": 45,
+     "n_pts": 375,
+     "low_pt": 345.64,
+     "low_cls": 2,
+     "dem_low": 345.668,
+     "diff": -0.028
+    },
+    {
+     "s": 50,
+     "n_pts": 272,
+     "low_pt": 345.58,
+     "low_cls": 2,
+     "dem_low": 345.641,
+     "diff": -0.061
+    },
+    {
+     "s": 55,
+     "n_pts": 158,
+     "low_pt": 345.56,
+     "low_cls": 2,
+     "dem_low": 345.637,
+     "diff": -0.077
+    },
+    {
+     "s": 60,
+     "n_pts": 190,
+     "low_pt": 345.62,
+     "low_cls": 2,
+     "dem_low": 345.65,
+     "diff": -0.03
+    },
+    {
+     "s": 65,
+     "n_pts": 244,
+     "low_pt": 345.58,
+     "low_cls": 2,
+     "dem_low": 345.65,
+     "diff": -0.07
+    },
+    {
+     "s": 70,
+     "n_pts": 228,
+     "low_pt": 345.6,
+     "low_cls": 2,
+     "dem_low": 345.657,
+     "diff": -0.057
+    },
+    {
+     "s": 75,
+     "n_pts": 155,
+     "low_pt": 345.61,
+     "low_cls": 2,
+     "dem_low": 345.661,
+     "diff": -0.051
+    },
+    {
+     "s": 80,
+     "n_pts": 162,
+     "low_pt": 345.55,
+     "low_cls": 2,
+     "dem_low": 345.624,
+     "diff": -0.074
+    },
+    {
+     "s": 85,
+     "n_pts": 116,
+     "low_pt": 345.64,
+     "low_cls": 2,
+     "dem_low": 345.668,
+     "diff": -0.028
+    },
+    {
+     "s": 90,
+     "n_pts": 94,
+     "low_pt": 345.65,
+     "low_cls": 2,
+     "dem_low": 345.653,
+     "diff": -0.003
+    },
+    {
+     "s": 95,
+     "n_pts": 19,
+     "low_pt": 345.63,
+     "low_cls": 2,
+     "dem_low": 345.653,
+     "diff": -0.023
+    },
+    {
+     "s": 100,
+     "n_pts": 2,
+     "low_pt": 345.72,
+     "low_cls": 2,
+     "dem_low": 345.662,
+     "diff": 0.058
+    }
+   ],
+   "n_stations": 41,
+   "n_no_return": 2,
+   "n_dem_missing": 0,
+   "diff_median_m": -0.051,
+   "diff_min_m": -0.091,
+   "diff_median_bankcorr_m": -0.062,
+   "diff_min_bankcorr_m": -0.102,
+   "diff_p25_m": -0.069,
+   "diff_p75_m": -0.029,
+   "share_below_-0.30": 0.0,
+   "secs": 6
+  },
+  {
+   "site": "03307000",
+   "state": "Kentucky",
+   "lidar_date": "2022-12-12..2024-02-22",
+   "lidar_date_how": "collection window (WESM / catalog)",
+   "lidar_source": "KY_CentralEast_A23",
+   "r1_kind": "window",
+   "r1_dates": "2022-12-12..2024-02-22",
+   "q_nwm": null,
+   "n_days_q": 438,
+   "n_days_gh": 0,
+   "q_usgs": 1.8165,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 185.216,
+   "fit_n": 43,
+   "fit_rmse": 0.072,
+   "fit_slope": 0.199,
+   "stage_how": "no gage height; stage = a + b ln(Q) on 43 rt1 measurements within x3 of the USGS flow, RMSE 0.072 m",
+   "lidarLow": 185.6,
+   "D_usgs": 0.384,
+   "ept": null,
+   "detector_why": "no USGS EPT cloud for this gauge (c2 bedproxy geo.py found none; date is the WESM collection window)",
+   "secs": 0
+  },
+  {
+   "site": "03431060",
+   "state": "Tennessee",
+   "lidar_date": "2022-03-21",
+   "lidar_date_how": "flight day from the lidar points' GPS times (EPT)",
+   "lidar_source": "TN_DavidsonCo_1_2022",
+   "r1_kind": "flight day",
+   "r1_dates": "2022-03-21",
+   "q_nwm": 2.09,
+   "n_days_q": 1,
+   "n_days_gh": 0,
+   "q_usgs": 4.1343,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 132.894,
+   "fit_n": 48,
+   "fit_rmse": 0.027,
+   "fit_slope": 0.19,
+   "stage_how": "no gage height; stage = a + b ln(Q) on 48 rt1 measurements within x3 of the USGS flow, RMSE 0.027 m",
+   "lidarLow": 132.71,
+   "D_usgs": -0.184,
+   "ept": "TN_DavidsonCo_1_2022",
+   "half_width_m": 9.32,
+   "gauge_off_stem_m": 23.2,
+   "stem_station_range": [
+    -835,
+    581
+   ],
+   "ept_nodes_read": 74,
+   "ept_url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/TN_DavidsonCo_1_2022",
+   "pts_in_strip_all": 83028,
+   "pts_in_strip_2_9": 7012,
+   "n_class9_in_strip": 834,
+   "density_all_per_m2": 21.73,
+   "density_2_9_per_m2": 1.84,
+   "classes_in_strip": {
+    "1": 12122,
+    "2": 6178,
+    "3": 3310,
+    "4": 5240,
+    "5": 40500,
+    "6": 782,
+    "7": 616,
+    "9": 834,
+    "17": 13178,
+    "18": 2,
+    "20": 266
+   },
+   "bank_n": 105572,
+   "bank_offset_med_m": 0.006,
+   "bank_offset_iqr_m": [
+    -0.026,
+    0.033
+   ],
+   "stations": [
+    {
+     "s": -100,
+     "n_pts": 54,
+     "low_pt": 132.88,
+     "low_cls": 2,
+     "dem_low": 132.704,
+     "diff": 0.176
+    },
+    {
+     "s": -95,
+     "n_pts": 240,
+     "low_pt": 133.08,
+     "low_cls": 2,
+     "dem_low": 132.704,
+     "diff": 0.376
+    },
+    {
+     "s": -90,
+     "n_pts": 294,
+     "low_pt": 133.39,
+     "low_cls": 2,
+     "dem_low": 132.704,
+     "diff": 0.686
+    },
+    {
+     "s": -85,
+     "n_pts": 360,
+     "low_pt": 132.93,
+     "low_cls": 2,
+     "dem_low": 132.704,
+     "diff": 0.226
+    },
+    {
+     "s": -80,
+     "n_pts": 372,
+     "low_pt": 133.04,
+     "low_cls": 2,
+     "dem_low": 132.704,
+     "diff": 0.336
+    },
+    {
+     "s": -75,
+     "n_pts": 394,
+     "low_pt": 132.97,
+     "low_cls": 2,
+     "dem_low": 132.704,
+     "diff": 0.266
+    },
+    {
+     "s": -70,
+     "n_pts": 218,
+     "low_pt": 133.01,
+     "low_cls": 2,
+     "dem_low": 132.704,
+     "diff": 0.306
+    },
+    {
+     "s": -65,
+     "n_pts": 154,
+     "low_pt": 132.98,
+     "low_cls": 2,
+     "dem_low": 132.704,
+     "diff": 0.276
+    },
+    {
+     "s": -60,
+     "n_pts": 108,
+     "low_pt": 132.99,
+     "low_cls": 2,
+     "dem_low": 132.704,
+     "diff": 0.286
+    },
+    {
+     "s": -55,
+     "n_pts": 18,
+     "low_pt": 133.09,
+     "low_cls": 2,
+     "dem_low": 132.701,
+     "diff": 0.389
+    },
+    {
+     "s": -50,
+     "n_pts": 0,
+     "low_pt": null,
+     "low_cls": null,
+     "dem_low": 132.701,
+     "diff": null
+    },
+    {
+     "s": -45,
+     "n_pts": 0,
+     "low_pt": null,
+     "low_cls": null,
+     "dem_low": 132.701,
+     "diff": null
+    },
+    {
+     "s": -40,
+     "n_pts": 8,
+     "low_pt": 133.96,
+     "low_cls": 2,
+     "dem_low": 132.701,
+     "diff": 1.259
+    },
+    {
+     "s": -35,
+     "n_pts": 54,
+     "low_pt": 133.42,
+     "low_cls": 2,
+     "dem_low": 132.701,
+     "diff": 0.719
+    },
+    {
+     "s": -30,
+     "n_pts": 212,
+     "low_pt": 133.46,
+     "low_cls": 2,
+     "dem_low": 132.701,
+     "diff": 0.759
+    },
+    {
+     "s": -25,
+     "n_pts": 516,
+     "low_pt": 133.1,
+     "low_cls": 2,
+     "dem_low": 132.701,
+     "diff": 0.399
+    },
+    {
+     "s": -20,
+     "n_pts": 312,
+     "low_pt": 133.0,
+     "low_cls": 2,
+     "dem_low": 132.701,
+     "diff": 0.299
+    },
+    {
+     "s": -15,
+     "n_pts": 272,
+     "low_pt": 132.78,
+     "low_cls": 9,
+     "dem_low": 132.701,
+     "diff": 0.079
+    },
+    {
+     "s": -10,
+     "n_pts": 130,
+     "low_pt": 132.83,
+     "low_cls": 9,
+     "dem_low": 132.701,
+     "diff": 0.129
+    },
+    {
+     "s": -5,
+     "n_pts": 0,
+     "low_pt": null,
+     "low_cls": null,
+     "dem_low": 132.701,
+     "diff": null
+    },
+    {
+     "s": 0,
+     "n_pts": 0,
+     "low_pt": null,
+     "low_cls": null,
+     "dem_low": 132.701,
+     "diff": null
+    },
+    {
+     "s": 5,
+     "n_pts": 0,
+     "low_pt": null,
+     "low_cls": null,
+     "dem_low": 132.701,
+     "diff": null
+    },
+    {
+     "s": 10,
+     "n_pts": 142,
+     "low_pt": 132.91,
+     "low_cls": 2,
+     "dem_low": 132.698,
+     "diff": 0.212
+    },
+    {
+     "s": 15,
+     "n_pts": 456,
+     "low_pt": 132.88,
+     "low_cls": 2,
+     "dem_low": 132.698,
+     "diff": 0.182
+    },
+    {
+     "s": 20,
+     "n_pts": 320,
+     "low_pt": 133.67,
+     "low_cls": 2,
+     "dem_low": 132.698,
+     "diff": 0.972
+    },
+    {
+     "s": 25,
+     "n_pts": 200,
+     "low_pt": 133.91,
+     "low_cls": 2,
+     "dem_low": 132.698,
+     "diff": 1.212
+    },
+    {
+     "s": 30,
+     "n_pts": 76,
+     "low_pt": 133.05,
+     "low_cls": 2,
+     "dem_low": 132.698,
+     "diff": 0.352
+    },
+    {
+     "s": 35,
+     "n_pts": 38,
+     "low_pt": 132.9,
+     "low_cls": 2,
+     "dem_low": 132.698,
+     "diff": 0.202
+    },
+    {
+     "s": 40,
+     "n_pts": 12,
+     "low_pt": 132.89,
+     "low_cls": 9,
+     "dem_low": 132.698,
+     "diff": 0.192
+    },
+    {
+     "s": 45,
+     "n_pts": 0,
+     "low_pt": null,
+     "low_cls": null,
+     "dem_low": 132.697,
+     "diff": null
+    },
+    {
+     "s": 50,
+     "n_pts": 0,
+     "low_pt": null,
+     "low_cls": null,
+     "dem_low": 132.697,
+     "diff": null
+    },
+    {
+     "s": 55,
+     "n_pts": 0,
+     "low_pt": null,
+     "low_cls": null,
+     "dem_low": 132.687,
+     "diff": null
+    },
+    {
+     "s": 60,
+     "n_pts": 0,
+     "low_pt": null,
+     "low_cls": null,
+     "dem_low": 132.674,
+     "diff": null
+    },
+    {
+     "s": 65,
+     "n_pts": 2,
+     "low_pt": 133.56,
+     "low_cls": 2,
+     "dem_low": 132.674,
+     "diff": 0.886
+    },
+    {
+     "s": 70,
+     "n_pts": 30,
+     "low_pt": 133.54,
+     "low_cls": 9,
+     "dem_low": 132.674,
+     "diff": 0.866
+    },
+    {
+     "s": 75,
+     "n_pts": 136,
+     "low_pt": 133.02,
+     "low_cls": 2,
+     "dem_low": 132.674,
+     "diff": 0.346
+    },
+    {
+     "s": 80,
+     "n_pts": 268,
+     "low_pt": 132.74,
+     "low_cls": 9,
+     "dem_low": 132.674,
+     "diff": 0.066
+    },
+    {
+     "s": 85,
+     "n_pts": 454,
+     "low_pt": 132.75,
+     "low_cls": 9,
+     "dem_low": 132.674,
+     "diff": 0.076
+    },
+    {
+     "s": 90,
+     "n_pts": 356,
+     "low_pt": 132.73,
+     "low_cls": 9,
+     "dem_low": 132.674,
+     "diff": 0.056
+    },
+    {
+     "s": 95,
+     "n_pts": 434,
+     "low_pt": 132.72,
+     "low_cls": 9,
+     "dem_low": 132.674,
+     "diff": 0.046
+    },
+    {
+     "s": 100,
+     "n_pts": 372,
+     "low_pt": 132.73,
+     "low_cls": 9,
+     "dem_low": 132.674,
+     "diff": 0.056
+    }
+   ],
+   "n_stations": 41,
+   "n_no_return": 9,
+   "n_dem_missing": 0,
+   "diff_median_m": 0.292,
+   "diff_min_m": 0.046,
+   "diff_median_bankcorr_m": 0.286,
+   "diff_min_bankcorr_m": 0.04,
+   "diff_p25_m": 0.18,
+   "diff_p75_m": 0.471,
+   "share_below_-0.30": 0.0,
+   "secs": 13
+  },
+  {
+   "site": "03565500",
+   "state": "Tennessee",
+   "lidar_date": "2016-01-02",
+   "lidar_date_how": "flight day from the lidar points' GPS times (EPT)",
+   "lidar_source": "TN_27County_blk4_2015",
+   "r1_kind": "flight day",
+   "r1_dates": "2016-01-02",
+   "q_nwm": 8.944,
+   "n_days_q": 1,
+   "n_days_gh": 0,
+   "q_usgs": 6.9659,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 219.395,
+   "fit_n": 31,
+   "fit_rmse": 0.021,
+   "fit_slope": 0.261,
+   "stage_how": "no gage height; stage = a + b ln(Q) on 31 rt1 measurements within x3 of the USGS flow, RMSE 0.021 m",
+   "lidarLow": 219.13,
+   "D_usgs": -0.265,
+   "ept": "USGS_LPC_TN_27County_blk4_2015_LAS_2018",
+   "half_width_m": 7.83,
+   "gauge_off_stem_m": 8.5,
+   "stem_station_range": [
+    -1247,
+    821
+   ],
+   "ept_nodes_read": 18,
+   "ept_url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_TN_27County_blk4_2015_LAS_2018",
+   "pts_in_strip_all": 5433,
+   "pts_in_strip_2_9": 1857,
+   "n_class9_in_strip": 0,
+   "density_all_per_m2": 1.69,
+   "density_2_9_per_m2": 0.58,
+   "classes_in_strip": {
+    "1": 3372,
+    "2": 1857,
+    "7": 12,
+    "17": 192
+   },
+   "bank_n": 10992,
+   "bank_offset_med_m": 0.013,
+   "bank_offset_iqr_m": [
+    -0.048,
+    0.083
+   ],
+   "stations": [
+    {
+     "s": -100,
+     "n_pts": 33,
+     "low_pt": 219.347,
+     "low_cls": 2,
+     "dem_low": 219.364,
+     "diff": -0.017
+    },
+    {
+     "s": -95,
+     "n_pts": 35,
+     "low_pt": 219.182,
+     "low_cls": 2,
+     "dem_low": 219.287,
+     "diff": -0.105
+    },
+    {
+     "s": -90,
+     "n_pts": 20,
+     "low_pt": 219.231,
+     "low_cls": 2,
+     "dem_low": 219.325,
+     "diff": -0.094
+    },
+    {
+     "s": -85,
+     "n_pts": 23,
+     "low_pt": 219.325,
+     "low_cls": 2,
+     "dem_low": 219.391,
+     "diff": -0.066
+    },
+    {
+     "s": -80,
+     "n_pts": 26,
+     "low_pt": 219.167,
+     "low_cls": 2,
+     "dem_low": 219.357,
+     "diff": -0.19
+    },
+    {
+     "s": -75,
+     "n_pts": 17,
+     "low_pt": 219.188,
+     "low_cls": 2,
+     "dem_low": 219.35,
+     "diff": -0.162
+    },
+    {
+     "s": -70,
+     "n_pts": 38,
+     "low_pt": 219.231,
+     "low_cls": 2,
+     "dem_low": 219.278,
+     "diff": -0.047
+    },
+    {
+     "s": -65,
+     "n_pts": 31,
+     "low_pt": 219.124,
+     "low_cls": 2,
+     "dem_low": 219.265,
+     "diff": -0.141
+    },
+    {
+     "s": -60,
+     "n_pts": 26,
+     "low_pt": 219.271,
+     "low_cls": 2,
+     "dem_low": 219.34,
+     "diff": -0.069
+    },
+    {
+     "s": -55,
+     "n_pts": 24,
+     "low_pt": 219.249,
+     "low_cls": 2,
+     "dem_low": 219.304,
+     "diff": -0.055
+    },
+    {
+     "s": -50,
+     "n_pts": 13,
+     "low_pt": 219.277,
+     "low_cls": 2,
+     "dem_low": 219.395,
+     "diff": -0.118
+    },
+    {
+     "s": -45,
+     "n_pts": 14,
+     "low_pt": 219.313,
+     "low_cls": 2,
+     "dem_low": 219.432,
+     "diff": -0.119
+    },
+    {
+     "s": -40,
+     "n_pts": 41,
+     "low_pt": 219.295,
+     "low_cls": 2,
+     "dem_low": 219.349,
+     "diff": -0.054
+    },
+    {
+     "s": -35,
+     "n_pts": 33,
+     "low_pt": 219.228,
+     "low_cls": 2,
+     "dem_low": 219.288,
+     "diff": -0.06
+    },
+    {
+     "s": -30,
+     "n_pts": 45,
+     "low_pt": 219.2,
+     "low_cls": 2,
+     "dem_low": 219.262,
+     "diff": -0.062
+    },
+    {
+     "s": -25,
+     "n_pts": 0,
+     "low_pt": null,
+     "low_cls": null,
+     "dem_low": 219.274,
+     "diff": null
+    },
+    {
+     "s": -20,
+     "n_pts": 56,
+     "low_pt": 219.112,
+     "low_cls": 2,
+     "dem_low": 219.3,
+     "diff": -0.188
+    },
+    {
+     "s": -15,
+     "n_pts": 47,
+     "low_pt": 219.142,
+     "low_cls": 2,
+     "dem_low": 219.318,
+     "diff": -0.176
+    },
+    {
+     "s": -10,
+     "n_pts": 45,
+     "low_pt": 219.005,
+     "low_cls": 2,
+     "dem_low": 219.127,
+     "diff": -0.122
+    },
+    {
+     "s": -5,
+     "n_pts": 37,
+     "low_pt": 219.021,
+     "low_cls": 2,
+     "dem_low": 219.107,
+     "diff": -0.086
+    },
+    {
+     "s": 0,
+     "n_pts": 28,
+     "low_pt": 218.886,
+     "low_cls": 2,
+     "dem_low": 219.022,
+     "diff": -0.136
+    },
+    {
+     "s": 5,
+     "n_pts": 40,
+     "low_pt": 218.816,
+     "low_cls": 2,
+     "dem_low": 219.022,
+     "diff": -0.206
+    },
+    {
+     "s": 10,
+     "n_pts": 37,
+     "low_pt": 218.984,
+     "low_cls": 2,
+     "dem_low": 219.055,
+     "diff": -0.071
+    },
+    {
+     "s": 15,
+     "n_pts": 51,
+     "low_pt": 219.014,
+     "low_cls": 2,
+     "dem_low": 219.1,
+     "diff": -0.086
+    },
+    {
+     "s": 20,
+     "n_pts": 66,
+     "low_pt": 218.786,
+     "low_cls": 2,
+     "dem_low": 219.014,
+     "diff": -0.228
+    },
+    {
+     "s": 25,
+     "n_pts": 61,
+     "low_pt": 218.816,
+     "low_cls": 2,
+     "dem_low": 218.971,
+     "diff": -0.155
+    },
+    {
+     "s": 30,
+     "n_pts": 83,
+     "low_pt": 218.935,
+     "low_cls": 2,
+     "dem_low": 219.096,
+     "diff": -0.161
+    },
+    {
+     "s": 35,
+     "n_pts": 71,
+     "low_pt": 219.018,
+     "low_cls": 2,
+     "dem_low": 219.079,
+     "diff": -0.061
+    },
+    {
+     "s": 40,
+     "n_pts": 67,
+     "low_pt": 218.987,
+     "low_cls": 2,
+     "dem_low": 219.066,
+     "diff": -0.079
+    },
+    {
+     "s": 45,
+     "n_pts": 61,
+     "low_pt": 218.987,
+     "low_cls": 2,
+     "dem_low": 218.997,
+     "diff": -0.01
+    },
+    {
+     "s": 50,
+     "n_pts": 71,
+     "low_pt": 218.862,
+     "low_cls": 2,
+     "dem_low": 219.005,
+     "diff": -0.143
+    },
+    {
+     "s": 55,
+     "n_pts": 85,
+     "low_pt": 218.999,
+     "low_cls": 2,
+     "dem_low": 219.019,
+     "diff": -0.02
+    },
+    {
+     "s": 60,
+     "n_pts": 67,
+     "low_pt": 218.902,
+     "low_cls": 2,
+     "dem_low": 219.009,
+     "diff": -0.107
+    },
+    {
+     "s": 65,
+     "n_pts": 70,
+     "low_pt": 218.957,
+     "low_cls": 2,
+     "dem_low": 218.92,
+     "diff": 0.037
+    },
+    {
+     "s": 70,
+     "n_pts": 65,
+     "low_pt": 218.81,
+     "low_cls": 2,
+     "dem_low": 218.944,
+     "diff": -0.134
+    },
+    {
+     "s": 75,
+     "n_pts": 93,
+     "low_pt": 219.008,
+     "low_cls": 2,
+     "dem_low": 219.074,
+     "diff": -0.066
+    },
+    {
+     "s": 80,
+     "n_pts": 79,
+     "low_pt": 218.99,
+     "low_cls": 2,
+     "dem_low": 219.065,
+     "diff": -0.075
+    },
+    {
+     "s": 85,
+     "n_pts": 61,
+     "low_pt": 218.874,
+     "low_cls": 2,
+     "dem_low": 219.049,
+     "diff": -0.175
+    },
+    {
+     "s": 90,
+     "n_pts": 54,
+     "low_pt": 218.969,
+     "low_cls": 2,
+     "dem_low": 218.999,
+     "diff": -0.03
+    },
+    {
+     "s": 95,
+     "n_pts": 24,
+     "low_pt": 218.877,
+     "low_cls": 2,
+     "dem_low": 218.842,
+     "diff": 0.035
+    },
+    {
+     "s": 100,
+     "n_pts": 19,
+     "low_pt": 218.78,
+     "low_cls": 2,
+     "dem_low": 218.844,
+     "diff": -0.064
+    }
+   ],
+   "n_stations": 41,
+   "n_no_return": 1,
+   "n_dem_missing": 0,
+   "diff_median_m": -0.086,
+   "diff_min_m": -0.228,
+   "diff_median_bankcorr_m": -0.099,
+   "diff_min_bankcorr_m": -0.241,
+   "diff_p25_m": -0.141,
+   "diff_p75_m": -0.061,
+   "share_below_-0.30": 0.0,
+   "secs": 3
+  },
+  {
+   "site": "04276842",
+   "state": "New York",
+   "lidar_date": "2015-04-29",
+   "lidar_date_how": "flight day from the lidar points' GPS times (EPT)",
+   "lidar_source": "NY_ClintonEssexLakeChamplain_2014",
+   "r1_kind": "flight day",
+   "r1_dates": "2015-04-29",
+   "q_nwm": 4.315,
+   "n_days_q": 0,
+   "n_days_gh": 0,
+   "q_usgs": null,
+   "stage": null,
+   "stage_how": "no USGS daily discharge for the date(s)",
+   "lidarLow": 67.22,
+   "D_usgs": null,
+   "ept": "USGS_LPC_NY_Cl_Ess_LChamp_P2_2014_LAS_2016",
+   "half_width_m": 7.56,
+   "gauge_off_stem_m": 14.4,
+   "stem_station_range": [
+    -118,
+    796
+   ],
+   "ept_nodes_read": 31,
+   "ept_url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_NY_Cl_Ess_LChamp_P2_2014_LAS_2016",
+   "pts_in_strip_all": 22791,
+   "pts_in_strip_2_9": 5034,
+   "n_class9_in_strip": 0,
+   "density_all_per_m2": 7.35,
+   "density_2_9_per_m2": 1.62,
+   "classes_in_strip": {
+    "1": 7273,
+    "2": 5034,
+    "17": 7362,
+    "18": 3122
+   },
+   "bank_n": 12756,
+   "bank_offset_med_m": -0.011,
+   "bank_offset_iqr_m": [
+    -0.053,
+    0.026
+   ],
+   "stations": [
+    {
+     "s": -100,
+     "n_pts": 97,
+     "low_pt": 68.43,
+     "low_cls": 2,
+     "dem_low": 68.522,
+     "diff": -0.092
+    },
+    {
+     "s": -95,
+     "n_pts": 61,
+     "low_pt": 68.38,
+     "low_cls": 2,
+     "dem_low": 68.414,
+     "diff": -0.034
+    },
+    {
+     "s": -90,
+     "n_pts": 8,
+     "low_pt": 68.31,
+     "low_cls": 2,
+     "dem_low": 68.346,
+     "diff": -0.036
+    },
+    {
+     "s": -85,
+     "n_pts": 70,
+     "low_pt": 68.2,
+     "low_cls": 2,
+     "dem_low": 68.222,
+     "diff": -0.022
+    },
+    {
+     "s": -80,
+     "n_pts": 107,
+     "low_pt": 67.86,
+     "low_cls": 2,
+     "dem_low": 68.03,
+     "diff": -0.17
+    },
+    {
+     "s": -75,
+     "n_pts": 72,
+     "low_pt": 67.77,
+     "low_cls": 2,
+     "dem_low": 67.843,
+     "diff": -0.073
+    },
+    {
+     "s": -70,
+     "n_pts": 104,
+     "low_pt": 67.73,
+     "low_cls": 2,
+     "dem_low": 67.766,
+     "diff": -0.036
+    },
+    {
+     "s": -65,
+     "n_pts": 147,
+     "low_pt": 67.72,
+     "low_cls": 2,
+     "dem_low": 67.739,
+     "diff": -0.019
+    },
+    {
+     "s": -60,
+     "n_pts": 96,
+     "low_pt": 67.68,
+     "low_cls": 2,
+     "dem_low": 67.706,
+     "diff": -0.026
+    },
+    {
+     "s": -55,
+     "n_pts": 134,
+     "low_pt": 67.63,
+     "low_cls": 2,
+     "dem_low": 67.658,
+     "diff": -0.028
+    },
+    {
+     "s": -50,
+     "n_pts": 160,
+     "low_pt": 67.62,
+     "low_cls": 2,
+     "dem_low": 67.631,
+     "diff": -0.011
+    },
+    {
+     "s": -45,
+     "n_pts": 168,
+     "low_pt": 67.58,
+     "low_cls": 2,
+     "dem_low": 67.581,
+     "diff": -0.001
+    },
+    {
+     "s": -40,
+     "n_pts": 166,
+     "low_pt": 67.46,
+     "low_cls": 2,
+     "dem_low": 67.497,
+     "diff": -0.037
+    },
+    {
+     "s": -35,
+     "n_pts": 174,
+     "low_pt": 67.42,
+     "low_cls": 2,
+     "dem_low": 67.446,
+     "diff": -0.026
+    },
+    {
+     "s": -30,
+     "n_pts": 155,
+     "low_pt": 67.32,
+     "low_cls": 2,
+     "dem_low": 67.371,
+     "diff": -0.051
+    },
+    {
+     "s": -25,
+     "n_pts": 170,
+     "low_pt": 67.28,
+     "low_cls": 2,
+     "dem_low": 67.29,
+     "diff": -0.01
+    },
+    {
+     "s": -20,
+     "n_pts": 148,
+     "low_pt": 67.17,
+     "low_cls": 2,
+     "dem_low": 67.204,
+     "diff": -0.034
+    },
+    {
+     "s": -15,
+     "n_pts": 136,
+     "low_pt": 67.07,
+     "low_cls": 2,
+     "dem_low": 67.102,
+     "diff": -0.032
+    },
+    {
+     "s": -10,
+     "n_pts": 128,
+     "low_pt": 66.84,
+     "low_cls": 2,
+     "dem_low": 66.832,
+     "diff": 0.008
+    },
+    {
+     "s": -5,
+     "n_pts": 141,
+     "low_pt": 66.69,
+     "low_cls": 2,
+     "dem_low": 66.69,
+     "diff": -0.0
+    },
+    {
+     "s": 0,
+     "n_pts": 148,
+     "low_pt": 66.47,
+     "low_cls": 2,
+     "dem_low": 66.563,
+     "diff": -0.093
+    },
+    {
+     "s": 5,
+     "n_pts": 157,
+     "low_pt": 66.32,
+     "low_cls": 2,
+     "dem_low": 66.342,
+     "diff": -0.022
+    },
+    {
+     "s": 10,
+     "n_pts": 146,
+     "low_pt": 66.02,
+     "low_cls": 2,
+     "dem_low": 66.038,
+     "diff": -0.018
+    },
+    {
+     "s": 15,
+     "n_pts": 124,
+     "low_pt": 65.91,
+     "low_cls": 2,
+     "dem_low": 65.953,
+     "diff": -0.043
+    },
+    {
+     "s": 20,
+     "n_pts": 133,
+     "low_pt": 65.86,
+     "low_cls": 2,
+     "dem_low": 65.882,
+     "diff": -0.022
+    },
+    {
+     "s": 25,
+     "n_pts": 154,
+     "low_pt": 65.82,
+     "low_cls": 2,
+     "dem_low": 65.862,
+     "diff": -0.042
+    },
+    {
+     "s": 30,
+     "n_pts": 106,
+     "low_pt": 65.81,
+     "low_cls": 2,
+     "dem_low": 65.847,
+     "diff": -0.037
+    },
+    {
+     "s": 35,
+     "n_pts": 116,
+     "low_pt": 65.84,
+     "low_cls": 2,
+     "dem_low": 65.833,
+     "diff": 0.007
+    },
+    {
+     "s": 40,
+     "n_pts": 124,
+     "low_pt": 65.82,
+     "low_cls": 2,
+     "dem_low": 65.854,
+     "diff": -0.034
+    },
+    {
+     "s": 45,
+     "n_pts": 136,
+     "low_pt": 65.77,
+     "low_cls": 2,
+     "dem_low": 65.796,
+     "diff": -0.026
+    },
+    {
+     "s": 50,
+     "n_pts": 130,
+     "low_pt": 65.57,
+     "low_cls": 2,
+     "dem_low": 65.64,
+     "diff": -0.07
+    },
+    {
+     "s": 55,
+     "n_pts": 138,
+     "low_pt": 65.42,
+     "low_cls": 2,
+     "dem_low": 65.427,
+     "diff": -0.007
+    },
+    {
+     "s": 60,
+     "n_pts": 128,
+     "low_pt": 65.11,
+     "low_cls": 2,
+     "dem_low": 65.159,
+     "diff": -0.049
+    },
+    {
+     "s": 65,
+     "n_pts": 168,
+     "low_pt": 65.02,
+     "low_cls": 2,
+     "dem_low": 65.071,
+     "diff": -0.051
+    },
+    {
+     "s": 70,
+     "n_pts": 138,
+     "low_pt": 65.06,
+     "low_cls": 2,
+     "dem_low": 65.07,
+     "diff": -0.01
+    },
+    {
+     "s": 75,
+     "n_pts": 39,
+     "low_pt": 65.07,
+     "low_cls": 2,
+     "dem_low": 65.069,
+     "diff": 0.001
+    },
+    {
+     "s": 80,
+     "n_pts": 67,
+     "low_pt": 65.01,
+     "low_cls": 2,
+     "dem_low": 65.035,
+     "diff": -0.025
+    },
+    {
+     "s": 85,
+     "n_pts": 74,
+     "low_pt": 65.09,
+     "low_cls": 2,
+     "dem_low": 65.033,
+     "diff": 0.057
+    },
+    {
+     "s": 90,
+     "n_pts": 99,
+     "low_pt": 64.99,
+     "low_cls": 2,
+     "dem_low": 65.035,
+     "diff": -0.045
+    },
+    {
+     "s": 95,
+     "n_pts": 140,
+     "low_pt": 64.94,
+     "low_cls": 2,
+     "dem_low": 64.973,
+     "diff": -0.033
+    },
+    {
+     "s": 100,
+     "n_pts": 127,
+     "low_pt": 64.82,
+     "low_cls": 2,
+     "dem_low": 64.896,
+     "diff": -0.076
+    }
+   ],
+   "n_stations": 41,
+   "n_no_return": 0,
+   "n_dem_missing": 0,
+   "diff_median_m": -0.032,
+   "diff_min_m": -0.17,
+   "diff_median_bankcorr_m": -0.021,
+   "diff_min_bankcorr_m": -0.159,
+   "diff_p25_m": -0.043,
+   "diff_p75_m": -0.018,
+   "share_below_-0.30": 0.0,
+   "secs": 2
+  },
+  {
+   "site": "05063398",
+   "state": "Minnesota",
+   "lidar_date": "2024-03-18..2024-05-19",
+   "lidar_date_how": "collection window (WESM / catalog)",
+   "lidar_source": "MN_RedRiver_D23",
+   "r1_kind": "window",
+   "r1_dates": "2024-03-18..2024-05-19",
+   "q_nwm": null,
+   "n_days_q": 63,
+   "n_days_gh": 0,
+   "q_usgs": 0.7872,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 292.892,
+   "fit_n": 39,
+   "fit_rmse": 0.089,
+   "fit_slope": 0.079,
+   "stage_how": "no gage height; stage = a + b ln(Q) on 39 rt1 measurements within x3 of the USGS flow, RMSE 0.089 m",
+   "lidarLow": 293.21,
+   "D_usgs": 0.318,
+   "ept": null,
+   "detector_why": "no USGS EPT cloud for this gauge (c2 bedproxy geo.py found none; date is the WESM collection window)",
+   "secs": 0
+  },
+  {
+   "site": "05382325",
+   "state": "Wisconsin",
+   "lidar_date": "2019-04-19",
+   "lidar_date_how": "flight day from the lidar points' GPS times (EPT)",
+   "lidar_source": "WI_Monroe_2019",
+   "r1_kind": "flight day",
+   "r1_dates": "2019-04-19",
+   "q_nwm": 15.137,
+   "n_days_q": 1,
+   "n_days_gh": 0,
+   "q_usgs": 9.9109,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 233.305,
+   "fit_n": 132,
+   "fit_rmse": 0.079,
+   "fit_slope": 0.485,
+   "stage_how": "no gage height; stage = a + b ln(Q) on 132 rt1 measurements within x3 of the USGS flow, RMSE 0.079 m",
+   "lidarLow": 232.34,
+   "D_usgs": -0.965,
+   "ept": "WI_Monroe_2019",
+   "half_width_m": 11.43,
+   "gauge_off_stem_m": 16.6,
+   "stem_station_range": [
+    -573,
+    1077
+   ],
+   "ept_nodes_read": 19,
+   "ept_url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/WI_Monroe_2019",
+   "pts_in_strip_all": 20539,
+   "pts_in_strip_2_9": 5420,
+   "n_class9_in_strip": 1350,
+   "density_all_per_m2": 4.38,
+   "density_2_9_per_m2": 1.16,
+   "classes_in_strip": {
+    "1": 1229,
+    "2": 4070,
+    "5": 12693,
+    "6": 2,
+    "7": 31,
+    "9": 1350,
+    "17": 778,
+    "20": 386
+   },
+   "bank_n": 23326,
+   "bank_offset_med_m": 0.0,
+   "bank_offset_iqr_m": [
+    -0.022,
+    0.022
+   ],
+   "stations": [
+    {
+     "s": -100,
+     "n_pts": 171,
+     "low_pt": 232.468,
+     "low_cls": 9,
+     "dem_low": 232.454,
+     "diff": 0.014
+    },
+    {
+     "s": -95,
+     "n_pts": 187,
+     "low_pt": 232.487,
+     "low_cls": 9,
+     "dem_low": 232.451,
+     "diff": 0.036
+    },
+    {
+     "s": -90,
+     "n_pts": 167,
+     "low_pt": 232.417,
+     "low_cls": 9,
+     "dem_low": 232.443,
+     "diff": -0.026
+    },
+    {
+     "s": -85,
+     "n_pts": 167,
+     "low_pt": 232.398,
+     "low_cls": 9,
+     "dem_low": 232.437,
+     "diff": -0.039
+    },
+    {
+     "s": -80,
+     "n_pts": 131,
+     "low_pt": 232.398,
+     "low_cls": 9,
+     "dem_low": 232.434,
+     "diff": -0.036
+    },
+    {
+     "s": -75,
+     "n_pts": 152,
+     "low_pt": 232.456,
+     "low_cls": 9,
+     "dem_low": 232.424,
+     "diff": 0.032
+    },
+    {
+     "s": -70,
+     "n_pts": 143,
+     "low_pt": 232.468,
+     "low_cls": 9,
+     "dem_low": 232.42,
+     "diff": 0.048
+    },
+    {
+     "s": -65,
+     "n_pts": 137,
+     "low_pt": 232.487,
+     "low_cls": 9,
+     "dem_low": 232.409,
+     "diff": 0.078
+    },
+    {
+     "s": -60,
+     "n_pts": 132,
+     "low_pt": 232.508,
+     "low_cls": 9,
+     "dem_low": 232.408,
+     "diff": 0.1
+    },
+    {
+     "s": -55,
+     "n_pts": 135,
+     "low_pt": 232.478,
+     "low_cls": 9,
+     "dem_low": 232.397,
+     "diff": 0.081
+    },
+    {
+     "s": -50,
+     "n_pts": 114,
+     "low_pt": 232.609,
+     "low_cls": 2,
+     "dem_low": 232.395,
+     "diff": 0.214
+    },
+    {
+     "s": -45,
+     "n_pts": 137,
+     "low_pt": 232.368,
+     "low_cls": 9,
+     "dem_low": 232.385,
+     "diff": -0.017
+    },
+    {
+     "s": -40,
+     "n_pts": 210,
+     "low_pt": 232.359,
+     "low_cls": 9,
+     "dem_low": 232.382,
+     "diff": -0.023
+    },
+    {
+     "s": -35,
+     "n_pts": 248,
+     "low_pt": 232.346,
+     "low_cls": 9,
+     "dem_low": 232.372,
+     "diff": -0.026
+    },
+    {
+     "s": -30,
+     "n_pts": 234,
+     "low_pt": 232.359,
+     "low_cls": 9,
+     "dem_low": 232.368,
+     "diff": -0.009
+    },
+    {
+     "s": -25,
+     "n_pts": 180,
+     "low_pt": 232.377,
+     "low_cls": 9,
+     "dem_low": 232.358,
+     "diff": 0.019
+    },
+    {
+     "s": -20,
+     "n_pts": 98,
+     "low_pt": 232.346,
+     "low_cls": 9,
+     "dem_low": 232.356,
+     "diff": -0.01
+    },
+    {
+     "s": -15,
+     "n_pts": 81,
+     "low_pt": 232.398,
+     "low_cls": 9,
+     "dem_low": 232.346,
+     "diff": 0.052
+    },
+    {
+     "s": -10,
+     "n_pts": 51,
+     "low_pt": 232.307,
+     "low_cls": 9,
+     "dem_low": 232.344,
+     "diff": -0.037
+    },
+    {
+     "s": -5,
+     "n_pts": 128,
+     "low_pt": 232.337,
+     "low_cls": 9,
+     "dem_low": 232.342,
+     "diff": -0.005
+    },
+    {
+     "s": 0,
+     "n_pts": 102,
+     "low_pt": 232.359,
+     "low_cls": 9,
+     "dem_low": 232.342,
+     "diff": 0.017
+    },
+    {
+     "s": 5,
+     "n_pts": 84,
+     "low_pt": 232.368,
+     "low_cls": 9,
+     "dem_low": 232.34,
+     "diff": 0.028
+    },
+    {
+     "s": 10,
+     "n_pts": 99,
+     "low_pt": 232.298,
+     "low_cls": 9,
+     "dem_low": 232.338,
+     "diff": -0.04
+    },
+    {
+     "s": 15,
+     "n_pts": 137,
+     "low_pt": 232.359,
+     "low_cls": 9,
+     "dem_low": 232.338,
+     "diff": 0.021
+    },
+    {
+     "s": 20,
+     "n_pts": 173,
+     "low_pt": 232.359,
+     "low_cls": 9,
+     "dem_low": 232.336,
+     "diff": 0.023
+    },
+    {
+     "s": 25,
+     "n_pts": 192,
+     "low_pt": 232.478,
+     "low_cls": 9,
+     "dem_low": 232.336,
+     "diff": 0.142
+    },
+    {
+     "s": 30,
+     "n_pts": 180,
+     "low_pt": 232.407,
+     "low_cls": 9,
+     "dem_low": 232.335,
+     "diff": 0.072
+    },
+    {
+     "s": 35,
+     "n_pts": 177,
+     "low_pt": 232.538,
+     "low_cls": 9,
+     "dem_low": 232.333,
+     "diff": 0.205
+    },
+    {
+     "s": 40,
+     "n_pts": 163,
+     "low_pt": 232.468,
+     "low_cls": 9,
+     "dem_low": 232.333,
+     "diff": 0.135
+    },
+    {
+     "s": 45,
+     "n_pts": 152,
+     "low_pt": 232.526,
+     "low_cls": 9,
+     "dem_low": 232.331,
+     "diff": 0.195
+    },
+    {
+     "s": 50,
+     "n_pts": 135,
+     "low_pt": 232.398,
+     "low_cls": 9,
+     "dem_low": 232.329,
+     "diff": 0.069
+    },
+    {
+     "s": 55,
+     "n_pts": 109,
+     "low_pt": 232.487,
+     "low_cls": 9,
+     "dem_low": 232.329,
+     "diff": 0.158
+    },
+    {
+     "s": 60,
+     "n_pts": 89,
+     "low_pt": 232.438,
+     "low_cls": 9,
+     "dem_low": 232.327,
+     "diff": 0.111
+    },
+    {
+     "s": 65,
+     "n_pts": 82,
+     "low_pt": 232.478,
+     "low_cls": 9,
+     "dem_low": 232.325,
+     "diff": 0.153
+    },
+    {
+     "s": 70,
+     "n_pts": 101,
+     "low_pt": 232.517,
+     "low_cls": 9,
+     "dem_low": 232.324,
+     "diff": 0.193
+    },
+    {
+     "s": 75,
+     "n_pts": 104,
+     "low_pt": 232.679,
+     "low_cls": 2,
+     "dem_low": 232.323,
+     "diff": 0.356
+    },
+    {
+     "s": 80,
+     "n_pts": 140,
+     "low_pt": 232.627,
+     "low_cls": 2,
+     "dem_low": 232.321,
+     "diff": 0.306
+    },
+    {
+     "s": 85,
+     "n_pts": 133,
+     "low_pt": 232.557,
+     "low_cls": 9,
+     "dem_low": 232.321,
+     "diff": 0.236
+    },
+    {
+     "s": 90,
+     "n_pts": 62,
+     "low_pt": 232.368,
+     "low_cls": 2,
+     "dem_low": 232.318,
+     "diff": 0.05
+    },
+    {
+     "s": 95,
+     "n_pts": 3,
+     "low_pt": 234.867,
+     "low_cls": 2,
+     "dem_low": 232.318,
+     "diff": 2.549
+    },
+    {
+     "s": 100,
+     "n_pts": 0,
+     "low_pt": null,
+     "low_cls": null,
+     "dem_low": 232.316,
+     "diff": null
+    }
+   ],
+   "n_stations": 41,
+   "n_no_return": 1,
+   "n_dem_missing": 0,
+   "diff_median_m": 0.049,
+   "diff_min_m": -0.04,
+   "diff_median_bankcorr_m": 0.049,
+   "diff_min_bankcorr_m": -0.04,
+   "diff_p25_m": -0.006,
+   "diff_p75_m": 0.145,
+   "share_below_-0.30": 0.0,
+   "secs": 3
+  },
+  {
+   "site": "05454000",
+   "state": "Iowa",
+   "lidar_date": "2020-03-08",
+   "lidar_date_how": "flight day from the lidar points' GPS times (EPT)",
+   "lidar_source": "IA_Eastern_1_2019",
+   "r1_kind": "flight day",
+   "r1_dates": "2020-03-08",
+   "q_nwm": 0.589,
+   "n_days_q": 1,
+   "n_days_gh": 0,
+   "q_usgs": 0.4049,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 206.635,
+   "fit_n": 55,
+   "fit_rmse": 0.022,
+   "fit_slope": 0.124,
+   "stage_how": "no gage height; stage = a + b ln(Q) on 55 rt1 measurements within x3 of the USGS flow, RMSE 0.022 m",
+   "lidarLow": 206.09,
+   "D_usgs": -0.545,
+   "ept": "IA_Eastern_1_2019",
+   "half_width_m": 5.88,
+   "gauge_off_stem_m": 8.4,
+   "stem_station_range": [
+    -680,
+    1488
+   ],
+   "ept_nodes_read": 35,
+   "ept_url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/IA_Eastern_1_2019",
+   "pts_in_strip_all": 37159,
+   "pts_in_strip_2_9": 6362,
+   "n_class9_in_strip": 0,
+   "density_all_per_m2": 15.4,
+   "density_2_9_per_m2": 2.64,
+   "classes_in_strip": {
+    "1": 26731,
+    "2": 6362,
+    "7": 244,
+    "17": 3822
+   },
+   "bank_n": 59989,
+   "bank_offset_med_m": -0.019,
+   "bank_offset_iqr_m": [
+    -0.077,
+    0.019
+   ],
+   "stations": [
+    {
+     "s": -100,
+     "n_pts": 157,
+     "low_pt": 206.44,
+     "low_cls": 2,
+     "dem_low": 206.491,
+     "diff": -0.051
+    },
+    {
+     "s": -95,
+     "n_pts": 133,
+     "low_pt": 206.39,
+     "low_cls": 2,
+     "dem_low": 206.419,
+     "diff": -0.029
+    },
+    {
+     "s": -90,
+     "n_pts": 102,
+     "low_pt": 206.44,
+     "low_cls": 2,
+     "dem_low": 206.426,
+     "diff": 0.014
+    },
+    {
+     "s": -85,
+     "n_pts": 87,
+     "low_pt": 206.4,
+     "low_cls": 2,
+     "dem_low": 206.427,
+     "diff": -0.027
+    },
+    {
+     "s": -80,
+     "n_pts": 163,
+     "low_pt": 206.4,
+     "low_cls": 2,
+     "dem_low": 206.435,
+     "diff": -0.035
+    },
+    {
+     "s": -75,
+     "n_pts": 195,
+     "low_pt": 206.39,
+     "low_cls": 2,
+     "dem_low": 206.456,
+     "diff": -0.066
+    },
+    {
+     "s": -70,
+     "n_pts": 231,
+     "low_pt": 206.43,
+     "low_cls": 2,
+     "dem_low": 206.508,
+     "diff": -0.078
+    },
+    {
+     "s": -65,
+     "n_pts": 159,
+     "low_pt": 206.44,
+     "low_cls": 2,
+     "dem_low": 206.51,
+     "diff": -0.07
+    },
+    {
+     "s": -60,
+     "n_pts": 123,
+     "low_pt": 206.46,
+     "low_cls": 2,
+     "dem_low": 206.49,
+     "diff": -0.03
+    },
+    {
+     "s": -55,
+     "n_pts": 99,
+     "low_pt": 206.42,
+     "low_cls": 2,
+     "dem_low": 206.434,
+     "diff": -0.014
+    },
+    {
+     "s": -50,
+     "n_pts": 81,
+     "low_pt": 206.45,
+     "low_cls": 2,
+     "dem_low": 206.447,
+     "diff": 0.003
+    },
+    {
+     "s": -45,
+     "n_pts": 53,
+     "low_pt": 206.51,
+     "low_cls": 2,
+     "dem_low": 206.469,
+     "diff": 0.041
+    },
+    {
+     "s": -40,
+     "n_pts": 51,
+     "low_pt": 206.37,
+     "low_cls": 2,
+     "dem_low": 206.42,
+     "diff": -0.05
+    },
+    {
+     "s": -35,
+     "n_pts": 60,
+     "low_pt": 206.34,
+     "low_cls": 2,
+     "dem_low": 206.412,
+     "diff": -0.072
+    },
+    {
+     "s": -30,
+     "n_pts": 75,
+     "low_pt": 206.41,
+     "low_cls": 2,
+     "dem_low": 206.425,
+     "diff": -0.015
+    },
+    {
+     "s": -25,
+     "n_pts": 88,
+     "low_pt": 206.44,
+     "low_cls": 2,
+     "dem_low": 206.451,
+     "diff": -0.011
+    },
+    {
+     "s": -20,
+     "n_pts": 96,
+     "low_pt": 206.43,
+     "low_cls": 2,
+     "dem_low": 206.481,
+     "diff": -0.051
+    },
+    {
+     "s": -15,
+     "n_pts": 106,
+     "low_pt": 206.46,
+     "low_cls": 2,
+     "dem_low": 206.515,
+     "diff": -0.055
+    },
+    {
+     "s": -10,
+     "n_pts": 175,
+     "low_pt": 206.37,
+     "low_cls": 2,
+     "dem_low": 206.485,
+     "diff": -0.115
+    },
+    {
+     "s": -5,
+     "n_pts": 172,
+     "low_pt": 206.43,
+     "low_cls": 2,
+     "dem_low": 206.481,
+     "diff": -0.051
+    },
+    {
+     "s": 0,
+     "n_pts": 117,
+     "low_pt": 206.46,
+     "low_cls": 2,
+     "dem_low": 206.465,
+     "diff": -0.005
+    },
+    {
+     "s": 5,
+     "n_pts": 97,
+     "low_pt": 206.6,
+     "low_cls": 2,
+     "dem_low": 206.606,
+     "diff": -0.006
+    },
+    {
+     "s": 10,
+     "n_pts": 202,
+     "low_pt": 206.44,
+     "low_cls": 2,
+     "dem_low": 206.465,
+     "diff": -0.025
+    },
+    {
+     "s": 15,
+     "n_pts": 247,
+     "low_pt": 206.02,
+     "low_cls": 2,
+     "dem_low": 206.12,
+     "diff": -0.1
+    },
+    {
+     "s": 20,
+     "n_pts": 205,
+     "low_pt": 206.03,
+     "low_cls": 2,
+     "dem_low": 206.097,
+     "diff": -0.067
+    },
+    {
+     "s": 25,
+     "n_pts": 32,
+     "low_pt": 206.01,
+     "low_cls": 2,
+     "dem_low": 206.094,
+     "diff": -0.084
+    },
+    {
+     "s": 30,
+     "n_pts": 0,
+     "low_pt": null,
+     "low_cls": null,
+     "dem_low": 206.074,
+     "diff": null
+    },
+    {
+     "s": 35,
+     "n_pts": 0,
+     "low_pt": null,
+     "low_cls": null,
+     "dem_low": 206.011,
+     "diff": null
+    },
+    {
+     "s": 40,
+     "n_pts": 68,
+     "low_pt": 205.81,
+     "low_cls": 2,
+     "dem_low": 205.922,
+     "diff": -0.112
+    },
+    {
+     "s": 45,
+     "n_pts": 273,
+     "low_pt": 205.71,
+     "low_cls": 2,
+     "dem_low": 205.781,
+     "diff": -0.071
+    },
+    {
+     "s": 50,
+     "n_pts": 257,
+     "low_pt": 205.7,
+     "low_cls": 2,
+     "dem_low": 205.776,
+     "diff": -0.076
+    },
+    {
+     "s": 55,
+     "n_pts": 258,
+     "low_pt": 205.7,
+     "low_cls": 2,
+     "dem_low": 205.748,
+     "diff": -0.048
+    },
+    {
+     "s": 60,
+     "n_pts": 260,
+     "low_pt": 205.72,
+     "low_cls": 2,
+     "dem_low": 205.777,
+     "diff": -0.057
+    },
+    {
+     "s": 65,
+     "n_pts": 235,
+     "low_pt": 205.68,
+     "low_cls": 2,
+     "dem_low": 205.769,
+     "diff": -0.089
+    },
+    {
+     "s": 70,
+     "n_pts": 267,
+     "low_pt": 205.75,
+     "low_cls": 2,
+     "dem_low": 205.886,
+     "diff": -0.136
+    },
+    {
+     "s": 75,
+     "n_pts": 183,
+     "low_pt": 205.74,
+     "low_cls": 2,
+     "dem_low": 205.804,
+     "diff": -0.064
+    },
+    {
+     "s": 80,
+     "n_pts": 190,
+     "low_pt": 205.72,
+     "low_cls": 2,
+     "dem_low": 205.775,
+     "diff": -0.055
+    },
+    {
+     "s": 85,
+     "n_pts": 226,
+     "low_pt": 205.65,
+     "low_cls": 2,
+     "dem_low": 205.693,
+     "diff": -0.043
+    },
+    {
+     "s": 90,
+     "n_pts": 279,
+     "low_pt": 205.53,
+     "low_cls": 2,
+     "dem_low": 205.603,
+     "diff": -0.073
+    },
+    {
+     "s": 95,
+     "n_pts": 350,
+     "low_pt": 205.39,
+     "low_cls": 2,
+     "dem_low": 205.46,
+     "diff": -0.07
+    },
+    {
+     "s": 100,
+     "n_pts": 210,
+     "low_pt": 205.4,
+     "low_cls": 2,
+     "dem_low": 205.463,
+     "diff": -0.063
+    }
+   ],
+   "n_stations": 41,
+   "n_no_return": 2,
+   "n_dem_missing": 0,
+   "diff_median_m": -0.055,
+   "diff_min_m": -0.136,
+   "diff_median_bankcorr_m": -0.036,
+   "diff_min_bankcorr_m": -0.117,
+   "diff_p25_m": -0.071,
+   "diff_p75_m": -0.028,
+   "share_below_-0.30": 0.0,
+   "secs": 6
+  },
+  {
+   "site": "06342260",
+   "state": "North Dakota",
+   "lidar_date": "2023-05-04..2024-05-16",
+   "lidar_date_how": "collection window (WESM / catalog)",
+   "lidar_source": "ND_Phase11_C24",
+   "r1_kind": "window",
+   "r1_dates": "2023-05-04..2024-05-16",
+   "q_nwm": null,
+   "n_days_q": 379,
+   "n_days_gh": 342,
+   "q_usgs": 0.0467,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 568.964,
+   "stage_how": "USGS daily mean gage height (00065) + rt1 datum, median over the window",
+   "lidarLow": 569.16,
+   "D_usgs": 0.196,
+   "ept": null,
+   "detector_why": "no USGS EPT cloud for this gauge (c2 bedproxy geo.py found none; date is the WESM collection window)",
+   "secs": 0
+  },
+  {
+   "site": "06402430",
+   "state": "South Dakota",
+   "lidar_date": "2018-04-22..2020-06-12",
+   "lidar_date_how": "collection window (WESM / catalog)",
+   "lidar_source": "SD_Southwest_NRCS_SD_2018_D18",
+   "r1_kind": "window",
+   "r1_dates": "2018-04-22..2020-06-12",
+   "q_nwm": 0.25,
+   "n_days_q": 783,
+   "n_days_gh": 750,
+   "q_usgs": 0.1821,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 1254.993,
+   "stage_how": "USGS daily mean gage height (00065) + rt1 datum, median over the window",
+   "lidarLow": 1253.56,
+   "D_usgs": -1.433,
+   "ept": null,
+   "detector_why": "no USGS EPT cloud for this gauge (c2 bedproxy geo.py found none; date is the WESM collection window)",
+   "secs": 0
+  },
+  {
+   "site": "06836500",
+   "state": "Nebraska",
+   "lidar_date": "2018-03-27..2018-04-19",
+   "lidar_date_how": "collection window (WESM / catalog)",
+   "lidar_source": "NE_NRCS_OrthoLidar_B2_2017",
+   "r1_kind": "window",
+   "r1_dates": "2018-03-27..2018-04-19",
+   "q_nwm": 0.0,
+   "n_days_q": 24,
+   "n_days_gh": 24,
+   "q_usgs": 0.108,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 763.96,
+   "stage_how": "USGS daily mean gage height (00065) + rt1 datum, median over the window",
+   "lidarLow": 764.56,
+   "D_usgs": 0.6,
+   "ept": null,
+   "detector_why": "no USGS EPT cloud for this gauge (c2 bedproxy geo.py found none; date is the WESM collection window)",
+   "secs": 0
+  },
+  {
+   "site": "06923250",
+   "state": "Missouri",
+   "lidar_date": "2017-12-13",
+   "lidar_date_how": "flight day from the lidar points' GPS times (EPT)",
+   "lidar_source": "MO_FEMAR7_North_A4_2017",
+   "r1_kind": "flight day",
+   "r1_dates": "2017-12-13",
+   "q_nwm": 1.96,
+   "n_days_q": 1,
+   "n_days_gh": 0,
+   "q_usgs": 0.9684,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 275.638,
+   "fit_n": 34,
+   "fit_rmse": 0.096,
+   "fit_slope": 0.157,
+   "stage_how": "no gage height; stage = a + b ln(Q) on 34 rt1 measurements within x3 of the USGS flow, RMSE 0.096 m",
+   "lidarLow": 275.34,
+   "D_usgs": -0.298,
+   "ept": "USGS_LPC_MO_FEMAR7_North_A4_2017_LAS_2019",
+   "half_width_m": 15.23,
+   "gauge_off_stem_m": 14.3,
+   "stem_station_range": [
+    -800,
+    829
+   ],
+   "ept_nodes_read": 26,
+   "ept_url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_MO_FEMAR7_North_A4_2017_LAS_2019",
+   "pts_in_strip_all": 25767,
+   "pts_in_strip_2_9": 7187,
+   "n_class9_in_strip": 212,
+   "density_all_per_m2": 4.13,
+   "density_2_9_per_m2": 1.15,
+   "classes_in_strip": {
+    "1": 16405,
+    "2": 6975,
+    "7": 1351,
+    "9": 212,
+    "10": 310,
+    "17": 223,
+    "18": 291
+   },
+   "bank_n": 22665,
+   "bank_offset_med_m": 0.054,
+   "bank_offset_iqr_m": [
+    -0.009,
+    0.122
+   ],
+   "stations": [
+    {
+     "s": -100,
+     "n_pts": 202,
+     "low_pt": 275.55,
+     "low_cls": 9,
+     "dem_low": 275.39,
+     "diff": 0.16
+    },
+    {
+     "s": -95,
+     "n_pts": 155,
+     "low_pt": 275.61,
+     "low_cls": 9,
+     "dem_low": 275.388,
+     "diff": 0.222
+    },
+    {
+     "s": -90,
+     "n_pts": 198,
+     "low_pt": 275.55,
+     "low_cls": 9,
+     "dem_low": 275.386,
+     "diff": 0.164
+    },
+    {
+     "s": -85,
+     "n_pts": 201,
+     "low_pt": 275.86,
+     "low_cls": 2,
+     "dem_low": 275.381,
+     "diff": 0.479
+    },
+    {
+     "s": -80,
+     "n_pts": 203,
+     "low_pt": 275.64,
+     "low_cls": 9,
+     "dem_low": 275.381,
+     "diff": 0.259
+    },
+    {
+     "s": -75,
+     "n_pts": 226,
+     "low_pt": 275.6,
+     "low_cls": 9,
+     "dem_low": 275.381,
+     "diff": 0.219
+    },
+    {
+     "s": -70,
+     "n_pts": 187,
+     "low_pt": 275.6,
+     "low_cls": 9,
+     "dem_low": 275.38,
+     "diff": 0.22
+    },
+    {
+     "s": -65,
+     "n_pts": 212,
+     "low_pt": 275.57,
+     "low_cls": 9,
+     "dem_low": 275.377,
+     "diff": 0.193
+    },
+    {
+     "s": -60,
+     "n_pts": 126,
+     "low_pt": 275.6,
+     "low_cls": 9,
+     "dem_low": 275.371,
+     "diff": 0.229
+    },
+    {
+     "s": -55,
+     "n_pts": 206,
+     "low_pt": 278.01,
+     "low_cls": 2,
+     "dem_low": 275.37,
+     "diff": 2.64
+    },
+    {
+     "s": -50,
+     "n_pts": 239,
+     "low_pt": 279.02,
+     "low_cls": 2,
+     "dem_low": 275.366,
+     "diff": 3.654
+    },
+    {
+     "s": -45,
+     "n_pts": 222,
+     "low_pt": 278.83,
+     "low_cls": 2,
+     "dem_low": 275.364,
+     "diff": 3.466
+    },
+    {
+     "s": -40,
+     "n_pts": 209,
+     "low_pt": 278.19,
+     "low_cls": 2,
+     "dem_low": 275.36,
+     "diff": 2.83
+    },
+    {
+     "s": -35,
+     "n_pts": 202,
+     "low_pt": 278.48,
+     "low_cls": 2,
+     "dem_low": 275.36,
+     "diff": 3.12
+    },
+    {
+     "s": -30,
+     "n_pts": 180,
+     "low_pt": 278.15,
+     "low_cls": 9,
+     "dem_low": 275.36,
+     "diff": 2.79
+    },
+    {
+     "s": -25,
+     "n_pts": 198,
+     "low_pt": 278.14,
+     "low_cls": 2,
+     "dem_low": 275.359,
+     "diff": 2.781
+    },
+    {
+     "s": -20,
+     "n_pts": 212,
+     "low_pt": 277.21,
+     "low_cls": 9,
+     "dem_low": 275.358,
+     "diff": 1.852
+    },
+    {
+     "s": -15,
+     "n_pts": 207,
+     "low_pt": 277.43,
+     "low_cls": 2,
+     "dem_low": 275.351,
+     "diff": 2.079
+    },
+    {
+     "s": -10,
+     "n_pts": 146,
+     "low_pt": 277.85,
+     "low_cls": 2,
+     "dem_low": 275.351,
+     "diff": 2.499
+    },
+    {
+     "s": -5,
+     "n_pts": 3,
+     "low_pt": 278.57,
+     "low_cls": 2,
+     "dem_low": 275.346,
+     "diff": 3.224
+    },
+    {
+     "s": 0,
+     "n_pts": 37,
+     "low_pt": 279.32,
+     "low_cls": 2,
+     "dem_low": 275.341,
+     "diff": 3.979
+    },
+    {
+     "s": 5,
+     "n_pts": 154,
+     "low_pt": 277.4,
+     "low_cls": 2,
+     "dem_low": 275.341,
+     "diff": 2.059
+    },
+    {
+     "s": 10,
+     "n_pts": 191,
+     "low_pt": 276.32,
+     "low_cls": 2,
+     "dem_low": 275.341,
+     "diff": 0.979
+    },
+    {
+     "s": 15,
+     "n_pts": 172,
+     "low_pt": 276.24,
+     "low_cls": 2,
+     "dem_low": 275.34,
+     "diff": 0.9
+    },
+    {
+     "s": 20,
+     "n_pts": 211,
+     "low_pt": 275.58,
+     "low_cls": 9,
+     "dem_low": 275.338,
+     "diff": 0.242
+    },
+    {
+     "s": 25,
+     "n_pts": 243,
+     "low_pt": 275.6,
+     "low_cls": 9,
+     "dem_low": 275.33,
+     "diff": 0.27
+    },
+    {
+     "s": 30,
+     "n_pts": 198,
+     "low_pt": 275.7,
+     "low_cls": 2,
+     "dem_low": 275.329,
+     "diff": 0.371
+    },
+    {
+     "s": 35,
+     "n_pts": 194,
+     "low_pt": 275.58,
+     "low_cls": 9,
+     "dem_low": 275.328,
+     "diff": 0.252
+    },
+    {
+     "s": 40,
+     "n_pts": 203,
+     "low_pt": 276.0,
+     "low_cls": 2,
+     "dem_low": 275.325,
+     "diff": 0.675
+    },
+    {
+     "s": 45,
+     "n_pts": 218,
+     "low_pt": 275.81,
+     "low_cls": 9,
+     "dem_low": 275.325,
+     "diff": 0.485
+    },
+    {
+     "s": 50,
+     "n_pts": 235,
+     "low_pt": 275.64,
+     "low_cls": 9,
+     "dem_low": 275.322,
+     "diff": 0.318
+    },
+    {
+     "s": 55,
+     "n_pts": 225,
+     "low_pt": 275.51,
+     "low_cls": 9,
+     "dem_low": 275.321,
+     "diff": 0.189
+    },
+    {
+     "s": 60,
+     "n_pts": 239,
+     "low_pt": 275.58,
+     "low_cls": 9,
+     "dem_low": 275.319,
+     "diff": 0.261
+    },
+    {
+     "s": 65,
+     "n_pts": 230,
+     "low_pt": 275.74,
+     "low_cls": 2,
+     "dem_low": 275.319,
+     "diff": 0.421
+    },
+    {
+     "s": 70,
+     "n_pts": 176,
+     "low_pt": 275.7,
+     "low_cls": 9,
+     "dem_low": 275.317,
+     "diff": 0.383
+    },
+    {
+     "s": 75,
+     "n_pts": 87,
+     "low_pt": 275.65,
+     "low_cls": 9,
+     "dem_low": 275.315,
+     "diff": 0.335
+    },
+    {
+     "s": 80,
+     "n_pts": 30,
+     "low_pt": 275.67,
+     "low_cls": 9,
+     "dem_low": 275.303,
+     "diff": 0.367
+    },
+    {
+     "s": 85,
+     "n_pts": 21,
+     "low_pt": 275.62,
+     "low_cls": 9,
+     "dem_low": 275.303,
+     "diff": 0.317
+    },
+    {
+     "s": 90,
+     "n_pts": 20,
+     "low_pt": 275.6,
+     "low_cls": 9,
+     "dem_low": 275.292,
+     "diff": 0.308
+    },
+    {
+     "s": 95,
+     "n_pts": 85,
+     "low_pt": 275.63,
+     "low_cls": 9,
+     "dem_low": 275.288,
+     "diff": 0.342
+    },
+    {
+     "s": 100,
+     "n_pts": 284,
+     "low_pt": 275.54,
+     "low_cls": 9,
+     "dem_low": 275.269,
+     "diff": 0.271
+    }
+   ],
+   "n_stations": 41,
+   "n_no_return": 0,
+   "n_dem_missing": 0,
+   "diff_median_m": 0.371,
+   "diff_min_m": 0.16,
+   "diff_median_bankcorr_m": 0.317,
+   "diff_min_bankcorr_m": 0.106,
+   "diff_p25_m": 0.259,
+   "diff_p75_m": 2.079,
+   "share_below_-0.30": 0.0,
+   "secs": 5
+  },
+  {
+   "site": "07326000",
+   "state": "Oklahoma",
+   "lidar_date": "2009-12-04..2010-03-22",
+   "lidar_date_how": "collection window (WESM / catalog)",
+   "lidar_source": "ned19_n35x25_w098x50_ok_washitariverbasin_2009",
+   "r1_kind": "window",
+   "r1_dates": "2009-12-04..2010-03-22",
+   "q_nwm": 1.59,
+   "n_days_q": 109,
+   "n_days_gh": 0,
+   "q_usgs": 0.0872,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 383.619,
+   "fit_n": 69,
+   "fit_rmse": 0.127,
+   "fit_slope": 0.11,
+   "stage_how": "no gage height; stage = a + b ln(Q) on 69 rt1 measurements within x3 of the USGS flow, RMSE 0.127 m",
+   "lidarLow": 383.72,
+   "D_usgs": 0.101,
+   "ept": null,
+   "detector_why": "no USGS EPT cloud for this gauge (c2 bedproxy geo.py found none; date is the WESM collection window)",
+   "secs": 0
+  },
+  {
+   "site": "09143000",
+   "state": "Colorado",
+   "lidar_date": "2024-09-06..2024-10-26",
+   "lidar_date_how": "collection window (WESM / catalog)",
+   "lidar_source": "CO_CONMGaps_D24",
+   "r1_kind": "window",
+   "r1_dates": "2024-09-06..2024-10-26",
+   "q_nwm": null,
+   "n_days_q": 51,
+   "n_days_gh": 0,
+   "q_usgs": 0.7164,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 2512.661,
+   "fit_n": 49,
+   "fit_rmse": 0.009,
+   "fit_slope": 0.098,
+   "stage_how": "no gage height; stage = a + b ln(Q) on 49 rt1 measurements within x3 of the USGS flow, RMSE 0.009 m",
+   "lidarLow": 2510.9,
+   "D_usgs": -1.761,
+   "ept": null,
+   "detector_why": "no USGS EPT cloud for this gauge (c2 bedproxy geo.py found none; date is the WESM collection window)",
+   "secs": 0
+  },
+  {
+   "site": "09258050",
+   "state": "Wyoming",
+   "lidar_date": "2020-08-18",
+   "lidar_date_how": "flight day from the lidar points' GPS times (EPT)",
+   "lidar_source": "WY_SouthCentral_3_2020",
+   "r1_kind": "flight day",
+   "r1_dates": "2020-08-18",
+   "q_nwm": 0.05,
+   "n_days_q": 1,
+   "n_days_gh": 0,
+   "q_usgs": 0.0,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": null,
+   "stage_how": "no gage height; USGS daily flow is 0 (no flow), the ln(Q) fit cannot be read there",
+   "lidarLow": 2085.42,
+   "D_usgs": null,
+   "ept": "WY_SouthCentral_3_2020",
+   "half_width_m": 10.35,
+   "gauge_off_stem_m": 8.5,
+   "stem_station_range": [
+    -1707,
+    1740
+   ],
+   "ept_nodes_read": 22,
+   "ept_url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/WY_SouthCentral_3_2020",
+   "pts_in_strip_all": 17310,
+   "pts_in_strip_2_9": 12396,
+   "n_class9_in_strip": 0,
+   "density_all_per_m2": 4.08,
+   "density_2_9_per_m2": 2.92,
+   "classes_in_strip": {
+    "1": 4539,
+    "2": 12396,
+    "7": 55,
+    "17": 320
+   },
+   "bank_n": 26784,
+   "bank_offset_med_m": -0.005,
+   "bank_offset_iqr_m": [
+    -0.062,
+    0.039
+   ],
+   "stations": [
+    {
+     "s": -100,
+     "n_pts": 187,
+     "low_pt": 2085.28,
+     "low_cls": 2,
+     "dem_low": 2085.387,
+     "diff": -0.107
+    },
+    {
+     "s": -95,
+     "n_pts": 202,
+     "low_pt": 2085.16,
+     "low_cls": 2,
+     "dem_low": 2085.284,
+     "diff": -0.124
+    },
+    {
+     "s": -90,
+     "n_pts": 208,
+     "low_pt": 2085.23,
+     "low_cls": 2,
+     "dem_low": 2085.288,
+     "diff": -0.058
+    },
+    {
+     "s": -85,
+     "n_pts": 213,
+     "low_pt": 2085.24,
+     "low_cls": 2,
+     "dem_low": 2085.31,
+     "diff": -0.07
+    },
+    {
+     "s": -80,
+     "n_pts": 201,
+     "low_pt": 2085.24,
+     "low_cls": 2,
+     "dem_low": 2085.271,
+     "diff": -0.031
+    },
+    {
+     "s": -75,
+     "n_pts": 253,
+     "low_pt": 2085.41,
+     "low_cls": 2,
+     "dem_low": 2085.425,
+     "diff": -0.015
+    },
+    {
+     "s": -70,
+     "n_pts": 232,
+     "low_pt": 2085.44,
+     "low_cls": 2,
+     "dem_low": 2085.463,
+     "diff": -0.023
+    },
+    {
+     "s": -65,
+     "n_pts": 213,
+     "low_pt": 2085.44,
+     "low_cls": 2,
+     "dem_low": 2085.478,
+     "diff": -0.038
+    },
+    {
+     "s": -60,
+     "n_pts": 224,
+     "low_pt": 2085.45,
+     "low_cls": 2,
+     "dem_low": 2085.509,
+     "diff": -0.059
+    },
+    {
+     "s": -55,
+     "n_pts": 204,
+     "low_pt": 2085.33,
+     "low_cls": 2,
+     "dem_low": 2085.388,
+     "diff": -0.058
+    },
+    {
+     "s": -50,
+     "n_pts": 191,
+     "low_pt": 2085.28,
+     "low_cls": 2,
+     "dem_low": 2085.355,
+     "diff": -0.075
+    },
+    {
+     "s": -45,
+     "n_pts": 200,
+     "low_pt": 2085.29,
+     "low_cls": 2,
+     "dem_low": 2085.374,
+     "diff": -0.084
+    },
+    {
+     "s": -40,
+     "n_pts": 206,
+     "low_pt": 2085.28,
+     "low_cls": 2,
+     "dem_low": 2085.296,
+     "diff": -0.016
+    },
+    {
+     "s": -35,
+     "n_pts": 203,
+     "low_pt": 2085.19,
+     "low_cls": 2,
+     "dem_low": 2085.278,
+     "diff": -0.088
+    },
+    {
+     "s": -30,
+     "n_pts": 201,
+     "low_pt": 2085.23,
+     "low_cls": 2,
+     "dem_low": 2085.275,
+     "diff": -0.045
+    },
+    {
+     "s": -25,
+     "n_pts": 219,
+     "low_pt": 2085.3,
+     "low_cls": 2,
+     "dem_low": 2085.344,
+     "diff": -0.044
+    },
+    {
+     "s": -20,
+     "n_pts": 220,
+     "low_pt": 2085.43,
+     "low_cls": 2,
+     "dem_low": 2085.449,
+     "diff": -0.019
+    },
+    {
+     "s": -15,
+     "n_pts": 231,
+     "low_pt": 2085.35,
+     "low_cls": 2,
+     "dem_low": 2085.378,
+     "diff": -0.028
+    },
+    {
+     "s": -10,
+     "n_pts": 164,
+     "low_pt": 2085.35,
+     "low_cls": 2,
+     "dem_low": 2085.387,
+     "diff": -0.037
+    },
+    {
+     "s": -5,
+     "n_pts": 51,
+     "low_pt": 2085.8,
+     "low_cls": 2,
+     "dem_low": 2085.701,
+     "diff": 0.099
+    },
+    {
+     "s": 0,
+     "n_pts": 199,
+     "low_pt": 2085.32,
+     "low_cls": 2,
+     "dem_low": 2085.362,
+     "diff": -0.042
+    },
+    {
+     "s": 5,
+     "n_pts": 247,
+     "low_pt": 2085.3,
+     "low_cls": 2,
+     "dem_low": 2085.31,
+     "diff": -0.01
+    },
+    {
+     "s": 10,
+     "n_pts": 285,
+     "low_pt": 2085.24,
+     "low_cls": 2,
+     "dem_low": 2085.347,
+     "diff": -0.107
+    },
+    {
+     "s": 15,
+     "n_pts": 354,
+     "low_pt": 2085.19,
+     "low_cls": 2,
+     "dem_low": 2085.217,
+     "diff": -0.027
+    },
+    {
+     "s": 20,
+     "n_pts": 470,
+     "low_pt": 2085.27,
+     "low_cls": 2,
+     "dem_low": 2085.264,
+     "diff": 0.006
+    },
+    {
+     "s": 25,
+     "n_pts": 521,
+     "low_pt": 2085.33,
+     "low_cls": 2,
+     "dem_low": 2085.368,
+     "diff": -0.038
+    },
+    {
+     "s": 30,
+     "n_pts": 500,
+     "low_pt": 2085.38,
+     "low_cls": 2,
+     "dem_low": 2085.376,
+     "diff": 0.004
+    },
+    {
+     "s": 35,
+     "n_pts": 435,
+     "low_pt": 2085.31,
+     "low_cls": 2,
+     "dem_low": 2085.34,
+     "diff": -0.03
+    },
+    {
+     "s": 40,
+     "n_pts": 455,
+     "low_pt": 2085.27,
+     "low_cls": 2,
+     "dem_low": 2085.375,
+     "diff": -0.105
+    },
+    {
+     "s": 45,
+     "n_pts": 403,
+     "low_pt": 2085.29,
+     "low_cls": 2,
+     "dem_low": 2085.364,
+     "diff": -0.074
+    },
+    {
+     "s": 50,
+     "n_pts": 385,
+     "low_pt": 2085.38,
+     "low_cls": 2,
+     "dem_low": 2085.458,
+     "diff": -0.078
+    },
+    {
+     "s": 55,
+     "n_pts": 432,
+     "low_pt": 2085.36,
+     "low_cls": 2,
+     "dem_low": 2085.38,
+     "diff": -0.02
+    },
+    {
+     "s": 60,
+     "n_pts": 518,
+     "low_pt": 2085.3,
+     "low_cls": 2,
+     "dem_low": 2085.35,
+     "diff": -0.05
+    },
+    {
+     "s": 65,
+     "n_pts": 387,
+     "low_pt": 2085.3,
+     "low_cls": 2,
+     "dem_low": 2085.378,
+     "diff": -0.078
+    },
+    {
+     "s": 70,
+     "n_pts": 402,
+     "low_pt": 2085.3,
+     "low_cls": 2,
+     "dem_low": 2085.462,
+     "diff": -0.162
+    },
+    {
+     "s": 75,
+     "n_pts": 411,
+     "low_pt": 2085.26,
+     "low_cls": 2,
+     "dem_low": 2085.463,
+     "diff": -0.203
+    },
+    {
+     "s": 80,
+     "n_pts": 392,
+     "low_pt": 2085.4,
+     "low_cls": 2,
+     "dem_low": 2085.736,
+     "diff": -0.336
+    },
+    {
+     "s": 85,
+     "n_pts": 417,
+     "low_pt": 2085.74,
+     "low_cls": 2,
+     "dem_low": 2085.937,
+     "diff": -0.197
+    },
+    {
+     "s": 90,
+     "n_pts": 411,
+     "low_pt": 2085.61,
+     "low_cls": 2,
+     "dem_low": 2085.786,
+     "diff": -0.176
+    },
+    {
+     "s": 95,
+     "n_pts": 389,
+     "low_pt": 2085.52,
+     "low_cls": 2,
+     "dem_low": 2085.882,
+     "diff": -0.362
+    },
+    {
+     "s": 100,
+     "n_pts": 360,
+     "low_pt": 2085.33,
+     "low_cls": 2,
+     "dem_low": 2085.375,
+     "diff": -0.045
+    }
+   ],
+   "n_stations": 41,
+   "n_no_return": 0,
+   "n_dem_missing": 0,
+   "diff_median_m": -0.05,
+   "diff_min_m": -0.362,
+   "diff_median_bankcorr_m": -0.045,
+   "diff_min_bankcorr_m": -0.357,
+   "diff_p25_m": -0.088,
+   "diff_p75_m": -0.028,
+   "share_below_-0.30": 0.05,
+   "secs": 0
+  },
+  {
+   "site": "10140700",
+   "state": "Utah",
+   "lidar_date": "2018-04-26",
+   "lidar_date_how": "flight day from the lidar points' GPS times (EPT)",
+   "lidar_source": "UT_Northern_QL1_2018",
+   "r1_kind": "flight day",
+   "r1_dates": "2018-04-26",
+   "q_nwm": 6.539,
+   "n_days_q": 1,
+   "n_days_gh": 0,
+   "q_usgs": 2.7297,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 1304.726,
+   "fit_n": 66,
+   "fit_rmse": 0.049,
+   "fit_slope": 0.314,
+   "stage_how": "no gage height; stage = a + b ln(Q) on 66 rt1 measurements within x3 of the USGS flow, RMSE 0.049 m",
+   "lidarLow": 1303.96,
+   "D_usgs": -0.766,
+   "ept": "USGS_LPC_UT_Northern_QL1_2018_LAS_2019",
+   "half_width_m": 14.58,
+   "gauge_off_stem_m": 16.3,
+   "stem_station_range": [
+    -769,
+    343
+   ],
+   "ept_nodes_read": 63,
+   "ept_url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_UT_Northern_QL1_2018_LAS_2019",
+   "pts_in_strip_all": 113519,
+   "pts_in_strip_2_9": 31162,
+   "n_class9_in_strip": 0,
+   "density_all_per_m2": 18.99,
+   "density_2_9_per_m2": 5.21,
+   "classes_in_strip": {
+    "1": 80721,
+    "2": 31162,
+    "7": 13,
+    "10": 4,
+    "17": 1619
+   },
+   "bank_n": 82355,
+   "bank_offset_med_m": -0.004,
+   "bank_offset_iqr_m": [
+    -0.033,
+    0.024
+   ],
+   "stations": [
+    {
+     "s": -100,
+     "n_pts": 1103,
+     "low_pt": 1304.76,
+     "low_cls": 2,
+     "dem_low": 1304.858,
+     "diff": -0.098
+    },
+    {
+     "s": -95,
+     "n_pts": 1118,
+     "low_pt": 1304.73,
+     "low_cls": 2,
+     "dem_low": 1304.792,
+     "diff": -0.062
+    },
+    {
+     "s": -90,
+     "n_pts": 1006,
+     "low_pt": 1304.77,
+     "low_cls": 2,
+     "dem_low": 1304.8,
+     "diff": -0.03
+    },
+    {
+     "s": -85,
+     "n_pts": 996,
+     "low_pt": 1304.91,
+     "low_cls": 2,
+     "dem_low": 1304.85,
+     "diff": 0.06
+    },
+    {
+     "s": -80,
+     "n_pts": 1008,
+     "low_pt": 1304.78,
+     "low_cls": 2,
+     "dem_low": 1304.818,
+     "diff": -0.038
+    },
+    {
+     "s": -75,
+     "n_pts": 977,
+     "low_pt": 1304.77,
+     "low_cls": 2,
+     "dem_low": 1304.814,
+     "diff": -0.044
+    },
+    {
+     "s": -70,
+     "n_pts": 798,
+     "low_pt": 1304.79,
+     "low_cls": 2,
+     "dem_low": 1304.859,
+     "diff": -0.069
+    },
+    {
+     "s": -65,
+     "n_pts": 719,
+     "low_pt": 1304.85,
+     "low_cls": 2,
+     "dem_low": 1304.846,
+     "diff": 0.004
+    },
+    {
+     "s": -60,
+     "n_pts": 802,
+     "low_pt": 1304.71,
+     "low_cls": 2,
+     "dem_low": 1304.774,
+     "diff": -0.064
+    },
+    {
+     "s": -55,
+     "n_pts": 947,
+     "low_pt": 1304.63,
+     "low_cls": 2,
+     "dem_low": 1304.735,
+     "diff": -0.105
+    },
+    {
+     "s": -50,
+     "n_pts": 980,
+     "low_pt": 1304.56,
+     "low_cls": 2,
+     "dem_low": 1304.646,
+     "diff": -0.086
+    },
+    {
+     "s": -45,
+     "n_pts": 801,
+     "low_pt": 1304.48,
+     "low_cls": 2,
+     "dem_low": 1304.59,
+     "diff": -0.11
+    },
+    {
+     "s": -40,
+     "n_pts": 686,
+     "low_pt": 1304.47,
+     "low_cls": 2,
+     "dem_low": 1304.561,
+     "diff": -0.091
+    },
+    {
+     "s": -35,
+     "n_pts": 760,
+     "low_pt": 1304.49,
+     "low_cls": 2,
+     "dem_low": 1304.541,
+     "diff": -0.051
+    },
+    {
+     "s": -30,
+     "n_pts": 936,
+     "low_pt": 1304.53,
+     "low_cls": 2,
+     "dem_low": 1304.548,
+     "diff": -0.018
+    },
+    {
+     "s": -25,
+     "n_pts": 710,
+     "low_pt": 1304.49,
+     "low_cls": 2,
+     "dem_low": 1304.562,
+     "diff": -0.072
+    },
+    {
+     "s": -20,
+     "n_pts": 887,
+     "low_pt": 1304.51,
+     "low_cls": 2,
+     "dem_low": 1304.564,
+     "diff": -0.054
+    },
+    {
+     "s": -15,
+     "n_pts": 1128,
+     "low_pt": 1304.47,
+     "low_cls": 2,
+     "dem_low": 1304.526,
+     "diff": -0.056
+    },
+    {
+     "s": -10,
+     "n_pts": 1242,
+     "low_pt": 1304.48,
+     "low_cls": 2,
+     "dem_low": 1304.507,
+     "diff": -0.027
+    },
+    {
+     "s": -5,
+     "n_pts": 1018,
+     "low_pt": 1304.55,
+     "low_cls": 2,
+     "dem_low": 1304.589,
+     "diff": -0.039
+    },
+    {
+     "s": 0,
+     "n_pts": 340,
+     "low_pt": 1304.58,
+     "low_cls": 2,
+     "dem_low": 1304.631,
+     "diff": -0.051
+    },
+    {
+     "s": 5,
+     "n_pts": 870,
+     "low_pt": 1304.48,
+     "low_cls": 2,
+     "dem_low": 1304.563,
+     "diff": -0.083
+    },
+    {
+     "s": 10,
+     "n_pts": 570,
+     "low_pt": 1304.36,
+     "low_cls": 2,
+     "dem_low": 1304.437,
+     "diff": -0.077
+    },
+    {
+     "s": 15,
+     "n_pts": 492,
+     "low_pt": 1304.38,
+     "low_cls": 2,
+     "dem_low": 1304.424,
+     "diff": -0.044
+    },
+    {
+     "s": 20,
+     "n_pts": 520,
+     "low_pt": 1304.38,
+     "low_cls": 2,
+     "dem_low": 1304.402,
+     "diff": -0.022
+    },
+    {
+     "s": 25,
+     "n_pts": 527,
+     "low_pt": 1304.4,
+     "low_cls": 2,
+     "dem_low": 1304.409,
+     "diff": -0.009
+    },
+    {
+     "s": 30,
+     "n_pts": 493,
+     "low_pt": 1304.5,
+     "low_cls": 2,
+     "dem_low": 1304.484,
+     "diff": 0.016
+    },
+    {
+     "s": 35,
+     "n_pts": 513,
+     "low_pt": 1304.4,
+     "low_cls": 2,
+     "dem_low": 1304.438,
+     "diff": -0.038
+    },
+    {
+     "s": 40,
+     "n_pts": 518,
+     "low_pt": 1304.38,
+     "low_cls": 2,
+     "dem_low": 1304.405,
+     "diff": -0.025
+    },
+    {
+     "s": 45,
+     "n_pts": 585,
+     "low_pt": 1304.36,
+     "low_cls": 2,
+     "dem_low": 1304.41,
+     "diff": -0.05
+    },
+    {
+     "s": 50,
+     "n_pts": 428,
+     "low_pt": 1304.5,
+     "low_cls": 2,
+     "dem_low": 1304.549,
+     "diff": -0.049
+    },
+    {
+     "s": 55,
+     "n_pts": 507,
+     "low_pt": 1304.36,
+     "low_cls": 2,
+     "dem_low": 1304.412,
+     "diff": -0.052
+    },
+    {
+     "s": 60,
+     "n_pts": 678,
+     "low_pt": 1304.29,
+     "low_cls": 2,
+     "dem_low": 1304.339,
+     "diff": -0.049
+    },
+    {
+     "s": 65,
+     "n_pts": 740,
+     "low_pt": 1304.23,
+     "low_cls": 2,
+     "dem_low": 1304.266,
+     "diff": -0.036
+    },
+    {
+     "s": 70,
+     "n_pts": 678,
+     "low_pt": 1304.24,
+     "low_cls": 2,
+     "dem_low": 1304.269,
+     "diff": -0.029
+    },
+    {
+     "s": 75,
+     "n_pts": 588,
+     "low_pt": 1304.25,
+     "low_cls": 2,
+     "dem_low": 1304.272,
+     "diff": -0.022
+    },
+    {
+     "s": 80,
+     "n_pts": 682,
+     "low_pt": 1304.24,
+     "low_cls": 2,
+     "dem_low": 1304.283,
+     "diff": -0.043
+    },
+    {
+     "s": 85,
+     "n_pts": 613,
+     "low_pt": 1304.25,
+     "low_cls": 2,
+     "dem_low": 1304.294,
+     "diff": -0.044
+    },
+    {
+     "s": 90,
+     "n_pts": 687,
+     "low_pt": 1304.29,
+     "low_cls": 2,
+     "dem_low": 1304.288,
+     "diff": 0.002
+    },
+    {
+     "s": 95,
+     "n_pts": 753,
+     "low_pt": 1304.3,
+     "low_cls": 2,
+     "dem_low": 1304.354,
+     "diff": -0.054
+    },
+    {
+     "s": 100,
+     "n_pts": 758,
+     "low_pt": 1304.42,
+     "low_cls": 2,
+     "dem_low": 1304.442,
+     "diff": -0.022
+    }
+   ],
+   "n_stations": 41,
+   "n_no_return": 0,
+   "n_dem_missing": 0,
+   "diff_median_m": -0.044,
+   "diff_min_m": -0.11,
+   "diff_median_bankcorr_m": -0.04,
+   "diff_min_bankcorr_m": -0.106,
+   "diff_p25_m": -0.062,
+   "diff_p75_m": -0.027,
+   "share_below_-0.30": 0.0,
+   "secs": 11
+  },
+  {
+   "site": "10265150",
+   "state": "California",
+   "lidar_date": "2022-06-06",
+   "lidar_date_how": "flight day from the lidar points' GPS times (EPT)",
+   "lidar_source": "CA_SierraNevada_13_B22",
+   "r1_kind": "flight day",
+   "r1_dates": "2022-06-06",
+   "q_nwm": 4.032,
+   "n_days_q": 1,
+   "n_days_gh": 0,
+   "q_usgs": 1.3507,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 2119.606,
+   "fit_n": 67,
+   "fit_rmse": 0.017,
+   "fit_slope": 0.23,
+   "stage_how": "no gage height; stage = a + b ln(Q) on 67 rt1 measurements within x3 of the USGS flow, RMSE 0.017 m",
+   "lidarLow": 2119.05,
+   "D_usgs": -0.556,
+   "ept": "CA_SierraNevada_13_B22",
+   "half_width_m": 8.35,
+   "gauge_off_stem_m": 22.7,
+   "stem_station_range": [
+    -856,
+    1111
+   ],
+   "ept_nodes_read": 41,
+   "ept_url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SierraNevada_13_B22",
+   "pts_in_strip_all": 36812,
+   "pts_in_strip_2_9": 16374,
+   "n_class9_in_strip": 0,
+   "density_all_per_m2": 10.76,
+   "density_2_9_per_m2": 4.78,
+   "classes_in_strip": {
+    "1": 20368,
+    "2": 16374,
+    "7": 47,
+    "18": 23
+   },
+   "bank_n": 49722,
+   "bank_offset_med_m": 0.03,
+   "bank_offset_iqr_m": [
+    -0.046,
+    0.137
+   ],
+   "stations": [
+    {
+     "s": -100,
+     "n_pts": 370,
+     "low_pt": 2119.82,
+     "low_cls": 2,
+     "dem_low": 2119.87,
+     "diff": -0.05
+    },
+    {
+     "s": -95,
+     "n_pts": 384,
+     "low_pt": 2119.8,
+     "low_cls": 2,
+     "dem_low": 2119.841,
+     "diff": -0.041
+    },
+    {
+     "s": -90,
+     "n_pts": 353,
+     "low_pt": 2119.76,
+     "low_cls": 2,
+     "dem_low": 2119.844,
+     "diff": -0.084
+    },
+    {
+     "s": -85,
+     "n_pts": 326,
+     "low_pt": 2119.74,
+     "low_cls": 2,
+     "dem_low": 2119.819,
+     "diff": -0.079
+    },
+    {
+     "s": -80,
+     "n_pts": 307,
+     "low_pt": 2119.7,
+     "low_cls": 2,
+     "dem_low": 2119.742,
+     "diff": -0.042
+    },
+    {
+     "s": -75,
+     "n_pts": 381,
+     "low_pt": 2119.65,
+     "low_cls": 2,
+     "dem_low": 2119.752,
+     "diff": -0.102
+    },
+    {
+     "s": -70,
+     "n_pts": 358,
+     "low_pt": 2119.64,
+     "low_cls": 2,
+     "dem_low": 2119.717,
+     "diff": -0.077
+    },
+    {
+     "s": -65,
+     "n_pts": 406,
+     "low_pt": 2119.64,
+     "low_cls": 2,
+     "dem_low": 2119.692,
+     "diff": -0.052
+    },
+    {
+     "s": -60,
+     "n_pts": 474,
+     "low_pt": 2119.64,
+     "low_cls": 2,
+     "dem_low": 2119.683,
+     "diff": -0.043
+    },
+    {
+     "s": -55,
+     "n_pts": 423,
+     "low_pt": 2119.62,
+     "low_cls": 2,
+     "dem_low": 2119.664,
+     "diff": -0.044
+    },
+    {
+     "s": -50,
+     "n_pts": 404,
+     "low_pt": 2119.6,
+     "low_cls": 2,
+     "dem_low": 2119.652,
+     "diff": -0.052
+    },
+    {
+     "s": -45,
+     "n_pts": 419,
+     "low_pt": 2119.58,
+     "low_cls": 2,
+     "dem_low": 2119.639,
+     "diff": -0.059
+    },
+    {
+     "s": -40,
+     "n_pts": 435,
+     "low_pt": 2119.56,
+     "low_cls": 2,
+     "dem_low": 2119.627,
+     "diff": -0.067
+    },
+    {
+     "s": -35,
+     "n_pts": 453,
+     "low_pt": 2119.53,
+     "low_cls": 2,
+     "dem_low": 2119.611,
+     "diff": -0.081
+    },
+    {
+     "s": -30,
+     "n_pts": 457,
+     "low_pt": 2119.55,
+     "low_cls": 2,
+     "dem_low": 2119.615,
+     "diff": -0.065
+    },
+    {
+     "s": -25,
+     "n_pts": 402,
+     "low_pt": 2119.57,
+     "low_cls": 2,
+     "dem_low": 2119.618,
+     "diff": -0.048
+    },
+    {
+     "s": -20,
+     "n_pts": 346,
+     "low_pt": 2119.61,
+     "low_cls": 2,
+     "dem_low": 2119.632,
+     "diff": -0.022
+    },
+    {
+     "s": -15,
+     "n_pts": 291,
+     "low_pt": 2119.52,
+     "low_cls": 2,
+     "dem_low": 2119.524,
+     "diff": -0.004
+    },
+    {
+     "s": -10,
+     "n_pts": 379,
+     "low_pt": 2119.07,
+     "low_cls": 2,
+     "dem_low": 2119.122,
+     "diff": -0.052
+    },
+    {
+     "s": -5,
+     "n_pts": 326,
+     "low_pt": 2118.98,
+     "low_cls": 2,
+     "dem_low": 2119.06,
+     "diff": -0.08
+    },
+    {
+     "s": 0,
+     "n_pts": 383,
+     "low_pt": 2119.12,
+     "low_cls": 2,
+     "dem_low": 2119.141,
+     "diff": -0.021
+    },
+    {
+     "s": 5,
+     "n_pts": 391,
+     "low_pt": 2119.1,
+     "low_cls": 2,
+     "dem_low": 2119.161,
+     "diff": -0.061
+    },
+    {
+     "s": 10,
+     "n_pts": 402,
+     "low_pt": 2119.06,
+     "low_cls": 2,
+     "dem_low": 2119.145,
+     "diff": -0.085
+    },
+    {
+     "s": 15,
+     "n_pts": 376,
+     "low_pt": 2119.12,
+     "low_cls": 2,
+     "dem_low": 2119.166,
+     "diff": -0.046
+    },
+    {
+     "s": 20,
+     "n_pts": 383,
+     "low_pt": 2119.08,
+     "low_cls": 2,
+     "dem_low": 2119.153,
+     "diff": -0.073
+    },
+    {
+     "s": 25,
+     "n_pts": 402,
+     "low_pt": 2119.08,
+     "low_cls": 2,
+     "dem_low": 2119.138,
+     "diff": -0.058
+    },
+    {
+     "s": 30,
+     "n_pts": 397,
+     "low_pt": 2119.03,
+     "low_cls": 2,
+     "dem_low": 2119.088,
+     "diff": -0.058
+    },
+    {
+     "s": 35,
+     "n_pts": 416,
+     "low_pt": 2119.0,
+     "low_cls": 2,
+     "dem_low": 2119.065,
+     "diff": -0.065
+    },
+    {
+     "s": 40,
+     "n_pts": 410,
+     "low_pt": 2118.96,
+     "low_cls": 2,
+     "dem_low": 2119.038,
+     "diff": -0.078
+    },
+    {
+     "s": 45,
+     "n_pts": 418,
+     "low_pt": 2118.94,
+     "low_cls": 2,
+     "dem_low": 2119.001,
+     "diff": -0.061
+    },
+    {
+     "s": 50,
+     "n_pts": 363,
+     "low_pt": 2118.91,
+     "low_cls": 2,
+     "dem_low": 2118.985,
+     "diff": -0.075
+    },
+    {
+     "s": 55,
+     "n_pts": 410,
+     "low_pt": 2118.91,
+     "low_cls": 2,
+     "dem_low": 2118.956,
+     "diff": -0.046
+    },
+    {
+     "s": 60,
+     "n_pts": 432,
+     "low_pt": 2118.88,
+     "low_cls": 2,
+     "dem_low": 2118.925,
+     "diff": -0.045
+    },
+    {
+     "s": 65,
+     "n_pts": 404,
+     "low_pt": 2118.88,
+     "low_cls": 2,
+     "dem_low": 2118.917,
+     "diff": -0.037
+    },
+    {
+     "s": 70,
+     "n_pts": 444,
+     "low_pt": 2118.85,
+     "low_cls": 2,
+     "dem_low": 2118.901,
+     "diff": -0.051
+    },
+    {
+     "s": 75,
+     "n_pts": 415,
+     "low_pt": 2118.79,
+     "low_cls": 2,
+     "dem_low": 2118.875,
+     "diff": -0.085
+    },
+    {
+     "s": 80,
+     "n_pts": 474,
+     "low_pt": 2118.78,
+     "low_cls": 2,
+     "dem_low": 2118.856,
+     "diff": -0.076
+    },
+    {
+     "s": 85,
+     "n_pts": 400,
+     "low_pt": 2118.79,
+     "low_cls": 2,
+     "dem_low": 2118.847,
+     "diff": -0.057
+    },
+    {
+     "s": 90,
+     "n_pts": 476,
+     "low_pt": 2118.77,
+     "low_cls": 2,
+     "dem_low": 2118.819,
+     "diff": -0.049
+    },
+    {
+     "s": 95,
+     "n_pts": 470,
+     "low_pt": 2118.7,
+     "low_cls": 2,
+     "dem_low": 2118.805,
+     "diff": -0.105
+    },
+    {
+     "s": 100,
+     "n_pts": 414,
+     "low_pt": 2118.73,
+     "low_cls": 2,
+     "dem_low": 2118.78,
+     "diff": -0.05
+    }
+   ],
+   "n_stations": 41,
+   "n_no_return": 0,
+   "n_dem_missing": 0,
+   "diff_median_m": -0.058,
+   "diff_min_m": -0.105,
+   "diff_median_bankcorr_m": -0.088,
+   "diff_min_bankcorr_m": -0.135,
+   "diff_p25_m": -0.076,
+   "diff_p75_m": -0.046,
+   "share_below_-0.30": 0.0,
+   "secs": 6
+  },
+  {
+   "site": "13047600",
+   "state": "Idaho",
+   "lidar_date": "2019-11-06",
+   "lidar_date_how": "flight day from the lidar points' GPS times (EPT)",
+   "lidar_source": "ID_SouthernID_14_2018",
+   "r1_kind": "flight day",
+   "r1_dates": "2019-11-06",
+   "q_nwm": 11.222,
+   "n_days_q": 1,
+   "n_days_gh": 0,
+   "q_usgs": 15.4044,
+   "q_usgs_approval": [
+    "Approved"
+   ],
+   "stage": 1627.512,
+   "fit_n": 94,
+   "fit_rmse": 0.023,
+   "fit_slope": 0.319,
+   "stage_how": "no gage height; stage = a + b ln(Q) on 94 rt1 measurements within x3 of the USGS flow, RMSE 0.023 m",
+   "lidarLow": 1627.52,
+   "D_usgs": 0.008,
+   "ept": "ID_SouthernID_14_2018",
+   "half_width_m": 14.64,
+   "gauge_off_stem_m": 17.4,
+   "stem_station_range": [
+    -769,
+    871
+   ],
+   "ept_nodes_read": 61,
+   "ept_url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/ID_SouthernID_14_2018",
+   "pts_in_strip_all": 75057,
+   "pts_in_strip_2_9": 29155,
+   "n_class9_in_strip": 18126,
+   "density_all_per_m2": 12.5,
+   "density_2_9_per_m2": 4.86,
+   "classes_in_strip": {
+    "1": 41558,
+    "2": 11029,
+    "7": 51,
+    "9": 18126,
+    "17": 3904,
+    "18": 22,
+    "20": 367
+   },
+   "bank_n": 39102,
+   "bank_offset_med_m": -0.309,
+   "bank_offset_iqr_m": [
+    -0.655,
+    0.39
+   ],
+   "stations": [
+    {
+     "s": -100,
+     "n_pts": 743,
+     "low_pt": 1627.84,
+     "low_cls": 9,
+     "dem_low": 1627.91,
+     "diff": -0.07
+    },
+    {
+     "s": -95,
+     "n_pts": 818,
+     "low_pt": 1627.81,
+     "low_cls": 9,
+     "dem_low": 1627.85,
+     "diff": -0.04
+    },
+    {
+     "s": -90,
+     "n_pts": 763,
+     "low_pt": 1627.84,
+     "low_cls": 9,
+     "dem_low": 1627.84,
+     "diff": -0.0
+    },
+    {
+     "s": -85,
+     "n_pts": 668,
+     "low_pt": 1627.71,
+     "low_cls": 9,
+     "dem_low": 1627.807,
+     "diff": -0.097
+    },
+    {
+     "s": -80,
+     "n_pts": 468,
+     "low_pt": 1627.74,
+     "low_cls": 9,
+     "dem_low": 1627.731,
+     "diff": 0.009
+    },
+    {
+     "s": -75,
+     "n_pts": 332,
+     "low_pt": 1627.76,
+     "low_cls": 9,
+     "dem_low": 1627.73,
+     "diff": 0.03
+    },
+    {
+     "s": -70,
+     "n_pts": 358,
+     "low_pt": 1627.73,
+     "low_cls": 9,
+     "dem_low": 1627.701,
+     "diff": 0.029
+    },
+    {
+     "s": -65,
+     "n_pts": 475,
+     "low_pt": 1627.65,
+     "low_cls": 9,
+     "dem_low": 1627.7,
+     "diff": -0.05
+    },
+    {
+     "s": -60,
+     "n_pts": 612,
+     "low_pt": 1627.56,
+     "low_cls": 9,
+     "dem_low": 1627.684,
+     "diff": -0.124
+    },
+    {
+     "s": -55,
+     "n_pts": 708,
+     "low_pt": 1627.63,
+     "low_cls": 9,
+     "dem_low": 1627.655,
+     "diff": -0.025
+    },
+    {
+     "s": -50,
+     "n_pts": 775,
+     "low_pt": 1627.54,
+     "low_cls": 9,
+     "dem_low": 1627.62,
+     "diff": -0.08
+    },
+    {
+     "s": -45,
+     "n_pts": 736,
+     "low_pt": 1627.54,
+     "low_cls": 9,
+     "dem_low": 1627.6,
+     "diff": -0.06
+    },
+    {
+     "s": -40,
+     "n_pts": 775,
+     "low_pt": 1627.49,
+     "low_cls": 9,
+     "dem_low": 1627.545,
+     "diff": -0.055
+    },
+    {
+     "s": -35,
+     "n_pts": 801,
+     "low_pt": 1627.52,
+     "low_cls": 9,
+     "dem_low": 1627.52,
+     "diff": -0.0
+    },
+    {
+     "s": -30,
+     "n_pts": 803,
+     "low_pt": 1627.49,
+     "low_cls": 9,
+     "dem_low": 1627.518,
+     "diff": -0.028
+    },
+    {
+     "s": -25,
+     "n_pts": 825,
+     "low_pt": 1627.46,
+     "low_cls": 9,
+     "dem_low": 1627.485,
+     "diff": -0.025
+    },
+    {
+     "s": -20,
+     "n_pts": 829,
+     "low_pt": 1627.41,
+     "low_cls": 9,
+     "dem_low": 1627.46,
+     "diff": -0.05
+    },
+    {
+     "s": -15,
+     "n_pts": 775,
+     "low_pt": 1627.38,
+     "low_cls": 9,
+     "dem_low": 1627.423,
+     "diff": -0.043
+    },
+    {
+     "s": -10,
+     "n_pts": 779,
+     "low_pt": 1627.33,
+     "low_cls": 9,
+     "dem_low": 1627.359,
+     "diff": -0.029
+    },
+    {
+     "s": -5,
+     "n_pts": 697,
+     "low_pt": 1627.32,
+     "low_cls": 9,
+     "dem_low": 1627.342,
+     "diff": -0.022
+    },
+    {
+     "s": 0,
+     "n_pts": 789,
+     "low_pt": 1627.33,
+     "low_cls": 9,
+     "dem_low": 1627.33,
+     "diff": -0.0
+    },
+    {
+     "s": 5,
+     "n_pts": 632,
+     "low_pt": 1627.32,
+     "low_cls": 2,
+     "dem_low": 1627.288,
+     "diff": 0.032
+    },
+    {
+     "s": 10,
+     "n_pts": 664,
+     "low_pt": 1627.32,
+     "low_cls": 9,
+     "dem_low": 1627.223,
+     "diff": 0.097
+    },
+    {
+     "s": 15,
+     "n_pts": 726,
+     "low_pt": 1627.27,
+     "low_cls": 9,
+     "dem_low": 1627.184,
+     "diff": 0.086
+    },
+    {
+     "s": 20,
+     "n_pts": 744,
+     "low_pt": 1627.14,
+     "low_cls": 9,
+     "dem_low": 1627.159,
+     "diff": -0.019
+    },
+    {
+     "s": 25,
+     "n_pts": 764,
+     "low_pt": 1627.12,
+     "low_cls": 9,
+     "dem_low": 1627.138,
+     "diff": -0.018
+    },
+    {
+     "s": 30,
+     "n_pts": 712,
+     "low_pt": 1627.03,
+     "low_cls": 9,
+     "dem_low": 1627.107,
+     "diff": -0.077
+    },
+    {
+     "s": 35,
+     "n_pts": 724,
+     "low_pt": 1626.97,
+     "low_cls": 9,
+     "dem_low": 1627.095,
+     "diff": -0.125
+    },
+    {
+     "s": 40,
+     "n_pts": 789,
+     "low_pt": 1626.95,
+     "low_cls": 9,
+     "dem_low": 1627.052,
+     "diff": -0.102
+    },
+    {
+     "s": 45,
+     "n_pts": 784,
+     "low_pt": 1626.97,
+     "low_cls": 9,
+     "dem_low": 1626.941,
+     "diff": 0.029
+    },
+    {
+     "s": 50,
+     "n_pts": 765,
+     "low_pt": 1626.83,
+     "low_cls": 9,
+     "dem_low": 1626.882,
+     "diff": -0.052
+    },
+    {
+     "s": 55,
+     "n_pts": 709,
+     "low_pt": 1626.77,
+     "low_cls": 9,
+     "dem_low": 1626.822,
+     "diff": -0.052
+    },
+    {
+     "s": 60,
+     "n_pts": 674,
+     "low_pt": 1626.72,
+     "low_cls": 9,
+     "dem_low": 1626.77,
+     "diff": -0.05
+    },
+    {
+     "s": 65,
+     "n_pts": 749,
+     "low_pt": 1626.75,
+     "low_cls": 9,
+     "dem_low": 1626.762,
+     "diff": -0.012
+    },
+    {
+     "s": 70,
+     "n_pts": 684,
+     "low_pt": 1626.71,
+     "low_cls": 9,
+     "dem_low": 1626.756,
+     "diff": -0.046
+    },
+    {
+     "s": 75,
+     "n_pts": 718,
+     "low_pt": 1626.7,
+     "low_cls": 9,
+     "dem_low": 1626.685,
+     "diff": 0.015
+    },
+    {
+     "s": 80,
+     "n_pts": 773,
+     "low_pt": 1626.62,
+     "low_cls": 9,
+     "dem_low": 1626.614,
+     "diff": 0.006
+    },
+    {
+     "s": 85,
+     "n_pts": 731,
+     "low_pt": 1626.59,
+     "low_cls": 9,
+     "dem_low": 1626.61,
+     "diff": -0.02
+    },
+    {
+     "s": 90,
+     "n_pts": 784,
+     "low_pt": 1626.57,
+     "low_cls": 9,
+     "dem_low": 1626.59,
+     "diff": -0.02
+    },
+    {
+     "s": 95,
+     "n_pts": 768,
+     "low_pt": 1626.57,
+     "low_cls": 9,
+     "dem_low": 1626.59,
+     "diff": -0.02
+    },
+    {
+     "s": 100,
+     "n_pts": 732,
+     "low_pt": 1626.61,
+     "low_cls": 9,
+     "dem_low": 1626.59,
+     "diff": 0.02
+    }
+   ],
+   "n_stations": 41,
+   "n_no_return": 0,
+   "n_dem_missing": 0,
+   "diff_median_m": -0.025,
+   "diff_min_m": -0.125,
+   "diff_median_bankcorr_m": 0.284,
+   "diff_min_bankcorr_m": 0.184,
+   "diff_p25_m": -0.052,
+   "diff_p75_m": 0.0,
+   "share_below_-0.30": 0.0,
+   "secs": 11
+  }
+ ]
+}
