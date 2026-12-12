@@ -50,6 +50,13 @@ Classifications follow Section 14 of the standard; evidence is the climate-home-
   in the first 30 min of an overland-tide sandbox, SWMM continuity -15.8 % (83 in, 19 stored, 77 out; EXP-2026-600,
   `node benchmarks/slr/sandbox/run.mjs --cases gated`). Likely the same family as TSH3 (-4 to -13 %) and K7/K14 (-1.2 %).
   Owner: Core (coupler / SWMM gated outfalls), with Tidal and Compound.
+- **FLD-E6 Shallow overflow starved at bed steps.** Where a bed step taller than the flow sits just upstream of a lip
+  (1 m lidar makes curbs, embankment edges and road shoulders steps), the CPU reference solver passes 0.57-0.95 of the
+  ideal weir discharge at 5 cm head, falling with step height over head (Δz/H 1 → 0.95, 5 → 0.69, 20 → 0.57); the same
+  rise ramped over 10 m gives 0.99-1.03 of the hydraulics reference. Halving the cell barely helps. Signature of
+  hydrostatic reconstruction at large steps (Morales de Luna et al., arXiv:1210.6265). GPU path uses the same method,
+  not run. Effect: slow fills over lips (SLR L1, tidal onset, ponding spill between hollows) too slow. EXP-2026-602,
+  `node benchmarks/slr/sandbox/lip.mjs` and `lip-diag.mjs`. Owner: Core (shared numerics), with Sea-level rise.
 - **FLD-E3 Synthetic drains.** Assumed grate positions recall 0.31 of real NYC basins (corner rule 0.63). Owner: Street ponding.
 - **FLD-E4 Unsurveyed river beds.** No gauge-free predictor of bed depth found (P10). Product fallback: a stated ± range. Owner: River.
 
@@ -216,7 +223,15 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
 - Owed: sandbox case for thin-sheet tide advance over a flat street (102nd St).
 
 ## Sea-level rise
-Owner: thread "Improve sea-level rise flooding under the new standard". **Cycle CLOSED 12 Dec 2026 (Kyle).** Record: `benchmarks/slr/FASTLOOP.md` (A1-A7), experiments 600-601.
+Owner: thread "Improve sea-level rise flooding, cycle 2" (from 12 Dec 2026). Cycle 1 ("Improve sea-level rise flooding under the new standard") CLOSED 12 Dec 2026 (Kyle). Record: `benchmarks/slr/FASTLOOP.md` (A1-A7), experiments 600-602.
+
+Cycle 2 (from 12 Dec 2026)
+- EXP-2026-602 (T1/T2 CPU, 0 GPU): is L1's slow fill over a 5 cm lip physics or numerics? Both. FAIL on the short-crest
+  line (0.70-0.83 of the hydraulics reference); the long grass crest passes (0.90-0.92). Physics: a 5 cm overflow across
+  60 m of grass passes about a seventh of a weir's discharge. Numerics: a one-cell bed step before the lip costs up to
+  43 % more, growing with step height over head (FLD-E6, Core). Chart `benchmarks/slr/sandbox/results/lip-result.png`.
+- Next: T0 lip profile at LaPlace on the 1 m DEM (Δz/H on the approach; THE-COW, CPU), to size FLD-E6's share of L1.
+
 
 Final state
 - Tide-gauge still water: passes held-out (slr-test1, 12 gauges; TEST spent, no SEALED set drawn). Report record F8 is gauge-based; the Philadelphia samples are not reached by the tide.
