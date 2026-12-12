@@ -1,0 +1,620 @@
+{
+ "rule": {
+  "cell_deg": [
+   0.03,
+   0.04
+  ],
+  "min_marks": 3,
+  "sensor_km": 5.0,
+  "gauge_km": 100.0,
+  "max_km2": 3.0,
+  "seed": 31,
+  "marks": "outdoors, quality Fair or better",
+  "order": "bay/sound x2, river x1, open coast x1 (wave-flagged)"
+ },
+ "counts": {
+  "test_boxes": 19,
+  "sealed_boxes": 22,
+  "eligible": 4,
+  "picked": 3
+ },
+ "sites": [
+  {
+   "id": "FL-987--2124",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -84.95716,
+    29.61746,
+    -84.93554,
+    29.63034
+   ],
+   "area_km2": 3.0,
+   "marks": 2,
+   "mark_ids": [
+    34480,
+    34481
+   ],
+   "marks_cut_by_box": 3,
+   "water": "open coast (Gulf)",
+   "wave_flag": true,
+   "county": "Franklin County",
+   "sensor": "FLFRA03276",
+   "sensor_km": 11.6,
+   "sensors_within_5_km": 0,
+   "gauge": "8728690",
+   "gauge_name": "Apalachicola",
+   "gauge_km": 11.7,
+   "eligible": false,
+   "fast": false
+  },
+  {
+   "id": "FL-988--2122",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -84.864,
+    29.66166,
+    -84.8422,
+    29.67244
+   ],
+   "area_km2": 2.53,
+   "marks": 6,
+   "mark_ids": [
+    34648,
+    34649,
+    34650,
+    34651,
+    34652,
+    34655
+   ],
+   "marks_cut_by_box": 0,
+   "water": "open coast (Gulf)",
+   "wave_flag": true,
+   "county": "Franklin County",
+   "sensor": "FLFRA26257",
+   "sensor_km": 9.7,
+   "sensors_within_5_km": 0,
+   "gauge": "8728690",
+   "gauge_name": "Apalachicola",
+   "gauge_km": 13.9,
+   "eligible": false,
+   "fast": false
+  },
+  {
+   "id": "FL-989--2135",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -85.3769,
+    29.6801,
+    -85.3641,
+    29.69704
+   ],
+   "area_km2": 2.34,
+   "marks": 3,
+   "mark_ids": [
+    34665,
+    34669,
+    34799
+   ],
+   "marks_cut_by_box": 0,
+   "water": "open coast (Gulf)",
+   "wave_flag": true,
+   "county": "Gulf County",
+   "sensor": "FLGUL26254",
+   "sensor_km": 4.7,
+   "sensors_within_5_km": 1,
+   "gauge": "8728690",
+   "gauge_name": "Apalachicola",
+   "gauge_km": 37.9,
+   "eligible": true,
+   "fast": true
+  },
+  {
+   "id": "FL-989--2133",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -85.31406,
+    29.68105,
+    -85.28392,
+    29.69029
+   ],
+   "area_km2": 3.0,
+   "marks": 2,
+   "mark_ids": [
+    34518,
+    34527
+   ],
+   "marks_cut_by_box": 2,
+   "water": "open coast (Gulf)",
+   "wave_flag": true,
+   "county": "Gulf County",
+   "sensor": "FLGUL26254",
+   "sensor_km": 10.0,
+   "sensors_within_5_km": 0,
+   "gauge": "8728690",
+   "gauge_name": "Apalachicola",
+   "gauge_km": 31.1,
+   "eligible": false,
+   "fast": false
+  },
+  {
+   "id": "FL-989--2132",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -85.27463,
+    29.68272,
+    -85.24944,
+    29.69378
+   ],
+   "area_km2": 3.0,
+   "marks": 5,
+   "mark_ids": [
+    34626,
+    34629,
+    34631,
+    34632,
+    34851
+   ],
+   "marks_cut_by_box": 0,
+   "water": "open coast (Gulf)",
+   "wave_flag": true,
+   "county": "Gulf County",
+   "sensor": "FLGUL26254",
+   "sensor_km": 13.2,
+   "sensors_within_5_km": 0,
+   "gauge": "8728690",
+   "gauge_name": "Apalachicola",
+   "gauge_km": 27.5,
+   "eligible": false,
+   "fast": false
+  },
+  {
+   "id": "FL-990--2133",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -85.31047,
+    29.69903,
+    -85.29806,
+    29.71465
+   ],
+   "area_km2": 2.09,
+   "marks": 4,
+   "mark_ids": [
+    34811,
+    34812,
+    34813,
+    34814
+   ],
+   "marks_cut_by_box": 0,
+   "water": "bay or harbor",
+   "wave_flag": false,
+   "county": "Gulf County",
+   "sensor": "FLGUL26254",
+   "sensor_km": 8.7,
+   "sensors_within_5_km": 0,
+   "gauge": "8728690",
+   "gauge_name": "Apalachicola",
+   "gauge_km": 31.3,
+   "eligible": false,
+   "fast": false
+  },
+  {
+   "id": "FL-991--2133",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -85.30667,
+    29.73547,
+    -85.29426,
+    29.75752
+   ],
+   "area_km2": 2.95,
+   "marks": 3,
+   "mark_ids": [
+    34806,
+    34807,
+    34821
+   ],
+   "marks_cut_by_box": 0,
+   "water": "bay or harbor",
+   "wave_flag": false,
+   "county": "Gulf County",
+   "sensor": "FLGUL26254",
+   "sensor_km": 9.1,
+   "sensors_within_5_km": 0,
+   "gauge": "8728690",
+   "gauge_name": "Apalachicola",
+   "gauge_km": 31.0,
+   "eligible": false,
+   "fast": false
+  },
+  {
+   "id": "FL-991--2122",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -84.88219,
+    29.73485,
+    -84.86052,
+    29.74771
+   ],
+   "area_km2": 3.0,
+   "marks": 6,
+   "mark_ids": [
+    34336,
+    34337,
+    34340,
+    34342,
+    34348,
+    34349
+   ],
+   "marks_cut_by_box": 0,
+   "water": "open coast (Gulf)",
+   "wave_flag": true,
+   "county": "Franklin County",
+   "sensor": "FLFRA03276",
+   "sensor_km": 11.0,
+   "sensors_within_5_km": 0,
+   "gauge": "8728690",
+   "gauge_name": "Apalachicola",
+   "gauge_km": 10.7,
+   "eligible": false,
+   "fast": false
+  },
+  {
+   "id": "FL-994--2134",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -85.32961,
+    29.84116,
+    -85.31718,
+    29.85194
+   ],
+   "area_km2": 1.44,
+   "marks": 4,
+   "mark_ids": [
+    34331,
+    34332,
+    34620,
+    34621
+   ],
+   "marks_cut_by_box": 0,
+   "water": "open coast (Gulf)",
+   "wave_flag": true,
+   "county": "Gulf County",
+   "sensor": "FLGUL26254",
+   "sensor_km": 14.8,
+   "sensors_within_5_km": 0,
+   "gauge": "8728690",
+   "gauge_name": "Apalachicola",
+   "gauge_km": 35.8,
+   "eligible": false,
+   "fast": false
+  },
+  {
+   "id": "FL-994--2133",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -85.31991,
+    29.82487,
+    -85.30749,
+    29.8415
+   ],
+   "area_km2": 2.22,
+   "marks": 4,
+   "mark_ids": [
+    34329,
+    34330,
+    34454,
+    34455
+   ],
+   "marks_cut_by_box": 0,
+   "water": "open coast (Gulf)",
+   "wave_flag": true,
+   "county": "Gulf County",
+   "sensor": "FLGUL26254",
+   "sensor_km": 14.0,
+   "sensors_within_5_km": 0,
+   "gauge": "8728690",
+   "gauge_name": "Apalachicola",
+   "gauge_km": 34.4,
+   "eligible": false,
+   "fast": false
+  },
+  {
+   "id": "FL-994--2118",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -84.70341,
+    29.82431,
+    -84.68129,
+    29.83579
+   ],
+   "area_km2": 2.73,
+   "marks": 3,
+   "mark_ids": [
+    34343,
+    34344,
+    34347
+   ],
+   "marks_cut_by_box": 0,
+   "water": "open coast (Gulf)",
+   "wave_flag": true,
+   "county": "Franklin County",
+   "sensor": "FLFRA26257",
+   "sensor_km": 15.6,
+   "sensors_within_5_km": 0,
+   "gauge": "8728690",
+   "gauge_name": "Apalachicola",
+   "gauge_km": 30.2,
+   "eligible": false,
+   "fast": false
+  },
+  {
+   "id": "FL-994--2117",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -84.66661,
+    29.83961,
+    -84.64709,
+    29.85039
+   ],
+   "area_km2": 2.26,
+   "marks": 5,
+   "mark_ids": [
+    34396,
+    34398,
+    34399,
+    34427,
+    34459
+   ],
+   "marks_cut_by_box": 0,
+   "water": "open coast (Gulf)",
+   "wave_flag": true,
+   "county": "Franklin County",
+   "sensor": "FLFRA26257",
+   "sensor_km": 18.7,
+   "sensors_within_5_km": 0,
+   "gauge": "8728690",
+   "gauge_name": "Apalachicola",
+   "gauge_km": 34.0,
+   "eligible": false,
+   "fast": false
+  },
+  {
+   "id": "FL-996--2134",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -85.36456,
+    29.88851,
+    -85.35212,
+    29.89929
+   ],
+   "area_km2": 1.44,
+   "marks": 3,
+   "mark_ids": [
+    34612,
+    34613,
+    34696
+   ],
+   "marks_cut_by_box": 0,
+   "water": "open coast (Gulf)",
+   "wave_flag": true,
+   "county": "Gulf County",
+   "sensor": "FLBAY03283",
+   "sensor_km": 8.8,
+   "sensors_within_5_km": 0,
+   "gauge": "8729108",
+   "gauge_name": "Panama City",
+   "gauge_km": 41.0,
+   "eligible": false,
+   "fast": false
+  },
+  {
+   "id": "FL-996--2114",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -84.54914,
+    29.901,
+    -84.5367,
+    29.91178
+   ],
+   "area_km2": 1.44,
+   "marks": 3,
+   "mark_ids": [
+    34484,
+    34491,
+    34492
+   ],
+   "marks_cut_by_box": 0,
+   "water": "open coast (Gulf)",
+   "wave_flag": true,
+   "county": "Franklin County",
+   "sensor": "FLFRA26263",
+   "sensor_km": 16.4,
+   "sensors_within_5_km": 0,
+   "gauge": "8728690",
+   "gauge_name": "Apalachicola",
+   "gauge_km": 46.8,
+   "eligible": false,
+   "fast": false
+  },
+  {
+   "id": "FL-996--2109",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -84.35839,
+    29.89596,
+    -84.33807,
+    29.9097
+   ],
+   "area_km2": 3.0,
+   "marks": 6,
+   "mark_ids": [
+    34733,
+    34734,
+    34735,
+    34736,
+    34737,
+    34738
+   ],
+   "marks_cut_by_box": 0,
+   "water": "sound",
+   "wave_flag": false,
+   "county": "Franklin County",
+   "sensor": "FLFRA26263",
+   "sensor_km": 2.6,
+   "sensors_within_5_km": 1,
+   "gauge": "8728690",
+   "gauge_name": "Apalachicola",
+   "gauge_km": 64.1,
+   "eligible": true,
+   "fast": true
+  },
+  {
+   "id": "FL-999--2111",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -84.43113,
+    29.98163,
+    -84.40405,
+    29.99194
+   ],
+   "area_km2": 3.0,
+   "marks": 9,
+   "mark_ids": [
+    34421,
+    34430,
+    34489,
+    34493,
+    34496,
+    34507,
+    34558,
+    34560,
+    34561
+   ],
+   "marks_cut_by_box": 0,
+   "water": "open coast (Gulf)",
+   "wave_flag": true,
+   "county": "Wakulla County",
+   "sensor": "FLWAK03369",
+   "sensor_km": 3.4,
+   "sensors_within_5_km": 1,
+   "gauge": "8728690",
+   "gauge_name": "Apalachicola",
+   "gauge_km": 61.6,
+   "eligible": true,
+   "fast": false
+  },
+  {
+   "id": "FL-1000--2110",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -84.39543,
+    30.01292,
+    -84.38254,
+    30.03197
+   ],
+   "area_km2": 2.64,
+   "marks": 3,
+   "mark_ids": [
+    34364,
+    34381,
+    34400
+   ],
+   "marks_cut_by_box": 0,
+   "water": "open coast (Gulf)",
+   "wave_flag": true,
+   "county": "Wakulla County",
+   "sensor": "FLWAK03369",
+   "sensor_km": 5.1,
+   "sensors_within_5_km": 0,
+   "gauge": "8728690",
+   "gauge_name": "Apalachicola",
+   "gauge_km": 66.0,
+   "eligible": false,
+   "fast": false
+  },
+  {
+   "id": "FL-1002--2109",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -84.33161,
+    30.07559,
+    -84.31915,
+    30.08672
+   ],
+   "area_km2": 1.49,
+   "marks": 9,
+   "mark_ids": [
+    34375,
+    34379,
+    34380,
+    34391,
+    34393,
+    34764,
+    34769,
+    34770,
+    34771
+   ],
+   "marks_cut_by_box": 0,
+   "water": "bay or harbor",
+   "wave_flag": false,
+   "county": "Wakulla County",
+   "sensor": "FLWAK03369",
+   "sensor_km": 12.9,
+   "sensors_within_5_km": 0,
+   "gauge": "8728690",
+   "gauge_name": "Apalachicola",
+   "gauge_km": 74.6,
+   "eligible": false,
+   "fast": false
+  },
+  {
+   "id": "FL-1005--2106",
+   "storm": "2018 Michael",
+   "role": "TEST",
+   "box": [
+    -84.22012,
+    30.14916,
+    -84.19769,
+    30.16164
+   ],
+   "area_km2": 3.0,
+   "marks": 4,
+   "mark_ids": [
+    34294,
+    34772,
+    34773,
+    34774
+   ],
+   "marks_cut_by_box": 0,
+   "water": "river, creek, bayou or lake",
+   "wave_flag": false,
+   "county": "Wakulla County",
+   "sensor": "FLWAK03364",
+   "sensor_km": 0.4,
+   "sensors_within_5_km": 1,
+   "gauge": "8728690",
+   "gauge_name": "Apalachicola",
+   "gauge_km": 88.5,
+   "eligible": true,
+   "fast": true
+  }
+ ]
+}
