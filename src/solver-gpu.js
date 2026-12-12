@@ -42,7 +42,7 @@ export class GPUSolver {
     this.sg = o.subgrid ?? null;
     this.cfl = o.cfl ?? (this.sg ? 0.5 : (o.secondOrder ?? true) ? 0.48 : 0.9);
     this.hdry = o.hdry ?? 1e-5; this.hfront = o.hfront ?? 1e-3;
-    this.implicitFriction = !!o.implicitFriction; this.stepFlux = !!o.stepFlux; // F26, as CPUSolver (default off)
+    this.implicitFriction = !!o.implicitFriction; this.stepFlux = !!o.stepFlux; this.stageHead = !!o.stageHead; // stageHead: surge fast loop P6 (as CPUSolver, default off) // F26, as CPUSolver (default off)
     this.secondOrder = this.sg ? false : o.secondOrder ?? true; // local inertial is a single explicit stage
     this.limiter = o.limiter === 'vanleer' ? 1 : 0;
     this.bc = Object.assign({ west: 'wall', east: 'wall', south: 'wall', north: 'wall' }, o.bc || {});
@@ -315,7 +315,7 @@ export class GPUSolver {
     f[8] = this.cfl; f[9] = this.rainRate; f[10] = tEnd; f[11] = this.dtDry;
     u[12] = this.secondOrder ? 1 : 0; u[13] = this.limiter;
     u[18] = this.nInlets; f[19] = this.stage - this.zref; u[14] = BC[this.bc.west]; u[15] = BC[this.bc.east]; u[16] = BC[this.bc.south]; u[17] = BC[this.bc.north];
-    u[20] = this.tilesX; u[21] = this.tilesY; u[22] = this.tiles; u[23] = this.nBar; u[24] = this.nLine; u[25] = this.lts; u[26] = (this.implicitFriction ? 1 : 0) | (this.stepFlux ? 2 : 0); u[27] = this.nLoss; u[28] = this.nWall;
+    u[20] = this.tilesX; u[21] = this.tilesY; u[22] = this.tiles; u[23] = this.nBar; u[24] = this.nLine; u[25] = this.lts; u[26] = (this.implicitFriction ? 1 : 0) | (this.stepFlux ? 2 : 0) | (this.stageHead ? 4 : 0); u[27] = this.nLoss; u[28] = this.nWall;
     this.device.queue.writeBuffer(this.buf.params, 0, ab);
   }
 

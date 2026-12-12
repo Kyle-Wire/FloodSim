@@ -118,12 +118,12 @@ export class CPUSolver {
     this._fillGhostStatic();
     // water-level boundary (o.stageCells, as GPUSolver: interior edge cells k whose outward ghosts see the stage):
     // [ghost, its edge cell] pairs; setStage sets the level
-    this.stageGhosts = []; this.stage = -1e9;
+    this.stageGhosts = []; this.stage = -1e9; this.stageHead = !!o.stageHead;
     for (const k of o.stageCells || []) {
-      const i = k % this.nx, j = (k / this.nx) | 0, s = nIn(i, j), add = (ii, jj) => this.stageGhosts.push([(jj + GH) * this.NX + ii + GH, s]);
+      const i = k % this.nx, j = (k / this.nx) | 0, s = nIn(i, j), add = (ii, jj, ax, ay) => this.stageGhosts.push([(jj + GH) * this.NX + ii + GH, s, ax, ay]); // ax, ay: the inward normal
       for (let g2 = 1; g2 <= GH; g2++) {
-        if (i === 0) add(-g2, j); if (i === this.nx - 1) add(this.nx - 1 + g2, j);
-        if (j === 0) add(i, -g2); if (j === this.ny - 1) add(i, this.ny - 1 + g2);
+        if (i === 0) add(-g2, j, 1, 0); if (i === this.nx - 1) add(this.nx - 1 + g2, j, -1, 0);
+        if (j === 0) add(i, -g2, 0, 1); if (j === this.ny - 1) add(i, this.ny - 1 + g2, 0, -1);
       }
     }
     // local time stepping: per padded cell its tile (a ghost takes its edge cell's), per tile its level, per cell the
@@ -231,9 +231,13 @@ export class CPUSolver {
       }
     }
     // water-level boundary: ghost surface held at the stage, the edge cell's velocity carried over (zero gradient)
-    for (const [c, s] of this.stageGhosts) {
-      const hs = this.stage - z[c]; if (!(hs > hdry)) continue;
+    // stageHead (surge fast loop P6, off by default): the stage is still water outside, so water entering at speed un
+    // has dropped un²/2g below it (Bernoulli from rest); without that the edge hands the model the stage PLUS the
+    // velocity head and a stagnation point inside stands above the sea. Capped at a third of the depth (critical inflow).
+    for (const [c, s, ax, ay] of this.stageGhosts) {
+      let hs = this.stage - z[c]; if (!(hs > hdry)) continue;
       const u = h[s] > hdry ? hu[s] / h[s] : 0, v = h[s] > hdry ? hv[s] / h[s] : 0;
+      if (this.stageHead) { const un = u * ax + v * ay; if (un > 0) hs -= Math.min(un * un / (2 * this.g), hs / 3); }
       h[c] = hs; hu[c] = hs * u; hv[c] = hs * v;
     }
   }

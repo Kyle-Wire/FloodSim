@@ -91,7 +91,7 @@ export async function runCase(id, tailwater, { every = 300, log = () => {} } = {
   if (tide0 != null) sim.setStage(tide0);
   const swmm = await loadSWMM(); const HOT = !!process.env.COMPOUND_HOT, HOLD = !!process.env.COMPOUND_GATEHOLD; // diagnostics (amendment A4): pipes start full at the starting tide; shut-gate stage rule on every gated outfall
   swmm.open(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: true, hotStage: HOT ? tide0 : null, outfallStub: +(process.env.COMPOUND_STUB ?? 0), ...(process.env.COMPOUND_NOLENGTHEN ? { routing: { lengthen: false } } : {}) })); // COMPOUND_STUB (m): EXP-2026-503
-  const cp = new Coupler(sim, net, swmm, S.z, { interval: 2, twoWay: true, returns, tailwater, stageRamp: process.env.COMPOUND_NORAMP || HOT ? 0 : tailwater === 'local' ? 900 : K.ramp ?? 0, gateHold: HOLD }); // the app sets 900 s with localTail (A3)
+  const cp = new Coupler(sim, net, swmm, S.z, { interval: 2, twoWay: true, returns, tailwater, stageRamp: process.env.COMPOUND_NORAMP || HOT ? 0 : tailwater === 'local' ? 900 : K.ramp ?? 0, gateHold: HOLD, ...(tailwater === 'stage' && process.env.COMPOUND_STAGE_RETURNS ? { stageReturns: process.env.COMPOUND_STAGE_RETURNS } : {}) }); // the app sets 900 s with localTail (A3); COMPOUND_STAGE_RETURNS=net: Core EXP-2026-704
   if (tide0 != null) cp.stage = tide0;
   const members = [cp];
   let inflow = null;
@@ -153,7 +153,7 @@ export function score(r, peers = {}) {
   if (['K3', 'K6', 'K8', 'K10', 'K11', 'K12'].includes(r.case)) {
     // amendment A2: net of the rain the neighborhood kept and of what the outfall gave back (the first form took SWMM's
     // outfall volume off the rain, and SWMM counts backflow in that volume)
-    const pipeV = Math.min(1, r.pipeDepthEnd / 0.6) * 44 * Math.PI * 0.09 + 1.2 * 1.5, gained = end.hoodV + pipeV - r.rainV, drawn = (r.totals.outfallDrawn ?? 0) - (r.totals.outfallDrawn != null ? r.totals.outfallReturned : 0);
+    const pipeV = Math.min(1, r.pipeDepthEnd / 0.6) * 44 * Math.PI * 0.09 + 1.2 * 1.5, gained = end.hoodV + pipeV - r.rainV, drawn = r.totals.stageBackflow != null ? r.totals.stageBackflow - r.totals.outfallReturned : (r.totals.outfallDrawn ?? 0) - (r.totals.outfallDrawn != null ? r.totals.outfallReturned : 0); // stageReturns 'net': what the stage pushed in, net of what came back out (EXP-704)
     add('no water from nowhere (net taken from the outfall cell within 10 %)', gained > 1 && Math.abs(drawn - gained) <= 0.1 * gained, `${drawn.toFixed(0)} m³ taken`, `${gained.toFixed(0)} m³ gained`);
   }
   if (r.case === 'K6' && peers.K2 && peers.K3) { const p = (x) => Math.max(...x.series.map(q => q.sagLevel ?? -Infinity)), m = Math.max(p(peers.K2), p(peers.K3)); add('superposition: peak ≥ rain-only and tide-only peaks', peak >= m - 1e-3, peak.toFixed(3), `≥ ${m.toFixed(3)}`); }

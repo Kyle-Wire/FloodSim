@@ -846,6 +846,11 @@ within ~15 km. A gauge on the same river whose datum sits above the river where 
 (rivers bend, so direction is no guide; at Ellicott City this picks the Patapsco at Hollofield, not the downstream
 Catonsville and Elkridge gauges).
 - **Historic storm:** the gauge's recorded 15-minute flows (NWIS instantaneous values, about 2007 on).
+- **Dated replays (test input `replayInflow`, off by default; surge fast loop P5):** `recorded` puts every gauged entry
+  on its recorded flows even when the entry was set to a design peak, and `none` leaves every entry dry. With
+  `recorded`, a failed or empty 15-minute fetch falls back to the gauge's daily means (NWIS daily values, each day at
+  noon UTC, labelled "recorded daily means"), and an entry with neither is left dry with a warning (EXP-2026-403 found
+  the earlier code ran silently with no river when the 15-minute service timed out).
 - **Design storm:** a hydrograph peaking at the gauge's 2- to 100-year flow, log-Pearson III with the station skew on its
   annual peaks (the Bulletin 17B moments; 17C's EMA and regional skew are not applied, so these are planning numbers;
   Hollofield: Q100 ≈ 58,800 cfs from 69 peaks), NRCS gamma shape, peaking at the rain's peak plus a lag you set.
@@ -1276,6 +1281,15 @@ standing on its own cell and gives up what runs back up its pipe (`Coupler` opti
 F30–F31). `summary.json` now records river entries (`inflow`) and the outfall rule (`coupling`).
 `benchmarks/compound/FASTLOOP.md` registers the real-event loop (rain on a high tide at NYC street sensors; hurricanes
 with Florence 2018 as the exam). No real event has been scored. An outfall that is not on mapped water and whose cell's ground stands above its pipe crown is buried under that cell: it does not feel the water on top of it and keeps the edge rule (case K13, finding F34: given that level, the pipe filled with water nobody supplied). With it on, the level each open outfall sees is ramped up from its invert over the first 15 minutes (`stageRamp`), so pipes that start empty fill without a surge (`benchmarks/FINDINGS.md` F33); gated outfalls are not ramped.
+
+*Outfall backflow booked once* (`stageNet`, off by default, experimental; 12 Dec 2026, `experiments/proposed/EXP-2026-704-*`):
+with local water off, outfalls on the tide or river level put SWMM's outfall "inflow" back on their cell, and SWMM
+reports backflow as positive inflow, so tide water running up the pipes was both given to SWMM by the level and put on
+the cell (F30; compound's Hamilton run, EXP-2026-506, books −0.42 %). With `stageNet` (`Coupler` option
+`stageReturns: 'net'`) the pipes at each returning outfall are read signed: only net outflow goes on the cell, and net
+backflow is booked as water the external level pushed in (`totals.stageBackflow`, an inflow in the combined books;
+`summary.json` `coupling.stageBackflowM3`, with `stageBackflowGrossM3`, `stageNettedM3` (backflow cancelled against outflow inside one cell's 2 s interval, which books as a loss of that size) and `multiPipeReturns`). Sandbox K3, K6, K12 book the backflow within about 1 %. Test:
+`tests/run-coupler-tests.mjs`.
 
 **Compound flooding and sea-level rise** (Storm → under the design storm; `src/compound.js`, report section
 `app/report-compound.js`). Where a tide gauge was found, its NOAA CO-OPS station datums, sea-level rise projections and

@@ -41,7 +41,7 @@ export class Coupler {
    * @param swmm   SWMM engine already opened with the network's .inp
    * @param zs     solver bed elevations (absolute, m) to read the surface level at each inlet cell
    */
-  constructor(solver, net, swmm, zs, { interval = 2, roofArea = null, twoWay = false, returns = [], follow = true, nodeArea = 1.2, tailwater = 'stage', stageRamp = 0, gateHold = false } = {}) {
+  constructor(solver, net, swmm, zs, { interval = 2, roofArea = null, twoWay = false, returns = [], follow = true, nodeArea = 1.2, tailwater = 'stage', stageRamp = 0, gateHold = false, stageReturns = 'gross' } = {}) {
     // stageRamp (s): the level given to an outfall (the edge stage, or with 'local' its return cell's water) rises from
     // the outfall's invert to that level over this long, so empty pipes fill instead of taking the whole head at t = 0
     // (benchmarks/compound K12: 0.42 m overshoot at the manhole without it). 0 = off, as before. Same option and law as
@@ -57,6 +57,15 @@ export class Coupler {
     //                                 pipe from there is taken off that cell (booked in totals.outfallDrawn), not made
     if (tailwater !== 'stage' && tailwater !== 'local') throw new Error(`Coupler: tailwater must be 'stage' or 'local', not ${tailwater}`);
     this.tailwater = tailwater;
+    // stageReturns, under 'stage' only (compound EXP-2026-506 verifier, 12 Dec 2026; FINDINGS F30):
+    //   'gross' (default, as before)  every outfall's INFLOW goes back on its cell, backflow included (F30: tide water
+    //                                 running up a pipe is given to SWMM by the imposed stage AND put on the cell)
+    //   'net'                         the pipes at each returning outfall are read signed, as 'local' does; only the net
+    //                                 outflow goes on the cell, and net backflow is booked as water the external stage
+    //                                 pushed in (totals.stageBackflow, an inflow for the combined books), never drawn from
+    //                                 the cell, which may be dry
+    if (stageReturns !== 'gross' && stageReturns !== 'net') throw new Error(`Coupler: stageReturns must be 'gross' or 'net', not ${stageReturns}`);
+    this.stageReturns = tailwater === 'stage' ? stageReturns : 'gross';
     // follow: with twoWay, a manhole's exchange follows the street level (see the top of this file); false = the
     // orifice law on the head difference of the moment, as before. nodeArea: SWMM's MIN_SURFAREA (m²)
     this.follow = twoWay && follow;
@@ -104,7 +113,9 @@ export class Coupler {
     this.tNext = interval;
     this.stage = null; // observed water level (m) applied to outfalls that discharge to a stream
     this.streamOutfalls = net.nodes.map((n, i) => (n.toStream || n.tideGate ? i : -1)).filter(i => i >= 0); // tideGate: off-site outlets of a shoreline network (drainage.js shoreWater)
-    this.totals = { toNetwork: 0, toSurface: 0, overflowReturned: 0, overflowLost: 0, roofToSewer: 0, backflow: 0, latOut: 0, extra: 0, outfallReturned: 0, ...(tailwater === 'local' ? { outfallDrawn: 0 } : {}) };
+    this.totals = { toNetwork: 0, toSurface: 0, overflowReturned: 0, overflowLost: 0, roofToSewer: 0, backflow: 0, latOut: 0, extra: 0, outfallReturned: 0, ...(tailwater === 'local' ? { outfallDrawn: 0 } : {}), ...(this.stageReturns === 'net' ? { stageBackflow: 0, stageBackflowGross: 0, stageNetted: 0 } : {}) };
+    // diagnostics for 'net' (tidal review of PR 78): return cells with more than one pipe, where opposite flows cancel
+    this.multiPipeReturns = this.stageReturns === 'net' ? this.retPipes.filter(p => p.length > 1).length : 0;
     // lateral inflow (m³/s) other link models add at nodes for the coming interval (pond outlets, underdrains); they
     // step before the coupler in the hub, and it is cleared once given to SWMM
     this.extra = new Float64Array(net.nodes.length);
@@ -166,17 +177,24 @@ export class Coupler {
     // advance SWMM step by step, integrating each node's overflow (flooding) volume exactly as SWMM books it
     const flood = new Float64Array(net.nodes.length), junc = this.junctions ??= net.nodes.map((n, i) => (n.outfall ? -1 : i)).filter(i => i >= 0);
     const into = new Float64Array(net.nodes.length); // m³ into each outfall this interval
-    const drawn = this.tailwater === 'local' ? new Float64Array(this.returns.length) : null; // m³ up the pipes from each return cell
+    const drawn = this.tailwater === 'local' || this.stageReturns === 'net' ? new Float64Array(this.returns.length) : null; // m³ up the pipes from each return cell
     swmm.stepTo(tNext, (dt) => {
       for (const i of junc) { const q = swmm.node('OVERFLOW', this.swIdx[i]); if (q > 0) flood[i] += q * dt; }
       for (const i of this.outNodes) { const v = swmm.node('INFLOW', this.swIdx[i]) * dt; this.outVol[i] += v; into[i] += v; }
       // SWMM reports an outfall's INFLOW as a positive rate whichever way its pipe runs (seen in benchmarks/compound K3:
       // pipe −0.30 m³/s, outfall INFLOW +0.30), so 'local' reads the pipes at each returning outfall, signed
-      if (drawn) for (let k = 0; k < drawn.length; k++) for (const s of this.retPipes[k]) drawn[k] -= Math.sign(s) * swmm.link('FLOW', this.lkIdx[Math.abs(s) - 1]) * dt;
+      if (drawn) for (let k = 0; k < drawn.length; k++) for (const s of this.retPipes[k]) {
+        const v = Math.sign(s) * swmm.link('FLOW', this.lkIdx[Math.abs(s) - 1]) * dt; drawn[k] -= v;
+        if (this.stageReturns === 'net' && v < 0) this.totals.stageBackflowGross += -v; // per pipe, per SWMM step
+      }
     });
     // 'stage': what SWMM calls each outfall's inflow goes back on its cell (so water running up a pipe from its outfall
     // is also put on the cell: FINDINGS F30). 'local': the pipes' net volume, negative when the cell gives water up
-    this.returns.forEach((r, k) => { let v = 0; for (const i of r.nodes) v += Math.max(0, into[i]); this.retQ[k] = (drawn ? -drawn[k] : v) / interval; });
+    // stageNetted: backflow cancelled against outflow inside a cell's interval (two pipes opposite ways, or a flow that
+    // flips sign). It is in SWMM's gross outflow but in neither outfallReturned nor stageBackflow, so it books as a
+    // loss of that size: gross − booked backflow, the first suspect if a 'net' run's combined balance is off
+    if (this.stageReturns === 'net') { const g0 = this.totals.stageBackflowGross - (this._gPrev ?? 0); let b = 0; this.returns.forEach((r, k) => { b += Math.max(0, drawn[k]); this.retQ[k] = Math.max(0, -drawn[k]) / interval; }); this.totals.stageBackflow += b; this.totals.stageNetted += g0 - b; this._gPrev = this.totals.stageBackflowGross; }
+    else this.returns.forEach((r, k) => { let v = 0; for (const i of r.nodes) v += Math.max(0, into[i]); this.retQ[k] = (drawn ? -drawn[k] : v) / interval; });
     // network state → next interval's exchange: flooded volume goes back on the street over the next interval
     let surcharged = 0, flooding = 0;
     const overflow = flood.map(v => v / interval);
