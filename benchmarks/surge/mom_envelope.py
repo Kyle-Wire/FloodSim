@@ -1,0 +1,39 @@
+"""EXP-2026-409: do Sandy's surveyed flood depths sit inside NHC's SLOSH MOM surge risk maps (v4, high tide)?
+Reads data/baseline.json (Sandy marks; 'hag' = surveyed height above ground, ft) and the five category GeoTIFFs.
+  python benchmarks/surge/mom_envelope.py <folder>   -> results/mom-envelope.json, residuals/mom-envelope.csv
+"""
+import csv, glob, json, os, statistics as S, sys
+import rasterio
+HERE = os.path.dirname(os.path.abspath(__file__))
+B = [m for m in json.load(open(os.path.join(HERE, 'data', 'baseline.json')))['marks'] if m.get('hag') is not None and not m['indoors']]
+R = {k: rasterio.open(glob.glob(os.path.join(sys.argv[1], '**', f'us_Category{k}_MOM_Inundation_HIGH.tif'), recursive=True)[0]) for k in range(1, 6)}
+def look(r, lat, lon):
+    row, col = r.index(lon, lat)
+    w = r.read(1, window=((row - 1, row + 2), (col - 1, col + 2)))
+    v = [int(x) for x in w.ravel()]
+    if 99 in v and not any(1 <= x <= 21 for x in v): return 'levee'
+    wet = [x for x in v if 1 <= x <= 21]
+    return max(wet) if wet else 0
+rows = []
+for m in B:
+    d = float(m['hag'])
+    r = dict(id=m['id'], state=m['state'], water=m['water'], lat=m['lat'], lon=m['lon'], depth_ft=d)
+    for k, ras in R.items(): r[f'cat{k}'] = look(ras, m['lat'], m['lon'])
+    rows.append(r)
+num = lambda b: b if isinstance(b, int) else None
+inside5 = [r for r in rows if num(r['cat5'])]
+top = lambda b: 999 if b == 21 else b                 # bin b = b-1 to b ft
+env = lambda k: [r for r in inside5 if num(r[f'cat{k}']) and r['depth_ft'] <= top(r[f'cat{k}'])]
+match = {k: round(S.median(((top(r[f'cat{k}']) - 0.5) if num(r[f'cat{k}']) else 0) - r['depth_ft'] for r in rows), 2) for k in R}
+out = dict(n=len(rows), levee_cat5=sum(r['cat5'] == 'levee' for r in rows), inside_cat5=len(inside5), inside_cat5_share=round(len(inside5) / len(rows), 3),
+           inside_share={k: round(sum(bool(num(r[f'cat{k}'])) for r in rows) / len(rows), 3) for k in R},
+           envelope_share_of_inside5={k: round(len(env(k)) / len(inside5), 3) for k in R},
+           median_mom_minus_sandy_ft=match, best_category=min(match, key=lambda k: abs(match[k])),
+           by_state={s: dict(n=sum(r['state'] == s for r in rows), inside5=sum(r['state'] == s and bool(num(r['cat5'])) for r in rows)) for s in sorted({r['state'] for r in rows})},
+           misses_over_cat5=[{k: r[k] for k in ('id', 'state', 'water', 'depth_ft', 'cat5')} for r in inside5 if r['depth_ft'] > top(r['cat5'])])
+a, b = out['inside_cat5_share'], out['envelope_share_of_inside5'][5]
+out['verdict'] = 'ENVELOPE HOLDS' if a >= 0.90 and b >= 0.95 else 'ENVELOPE FAILS'
+json.dump(out, open(os.path.join(HERE, 'results', 'mom-envelope.json'), 'w'), indent=1)
+with open(os.path.join(HERE, 'residuals', 'mom-envelope.csv'), 'w', newline='') as f:
+    w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+print(json.dumps({k: v for k, v in out.items() if k != 'misses_over_cat5'}, indent=1)); print('misses over cat5:', len(out['misses_over_cat5']))
