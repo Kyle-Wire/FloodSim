@@ -85,6 +85,48 @@ A fail on (b) in L1 with (c) passing points at H2 (slow fill). A fail on (c) poi
 
 ## 11. Results
 
+Approved by the coordinator 12 Dec 13:55Z (`exp.py approve --by coordinator --verifier "independent subagent (SLR thread)"`).
+Run 12 Dec 9:10-10:20 AM ET on THE-COW, FloodSim bd3ef87, twin `POC-Tract-LA-0703-box-drainsoff` (original unchanged),
+0.83 GPU h of 1.5. Drains off was confirmed: source none, no coupling block, 0 m³ exchanged. Raw files are in
+`C:\Users\kylew\sparc-scratch\slr-la\drainsoff\`.
+
+| | L1, 1.91 m | L2, 2.688 m |
+|---|---|---|
+| (a) edge peak | 1.910 m on 3,101 cells: PASS | 2.688 m on 3,180 cells: PASS |
+| (b) settled site depth (mean of last 2 h) | 0.000 m vs 0.31: **FAIL** | 1.087 m vs 1.09: PASS |
+| (c) wet at end vs still water | 62.7 % vs 69.0 % (-6.3 pp): **FAIL** | 99.7 vs 99.7 %: PASS |
+| wet at peak | 67.8 % | 99.8 % |
+| site peak / first water | never wet | 2.744 m at ~543 s / ~238 s |
+| surface books | -7.1e-4 | -7.3e-4 |
+| run time | 1,273 s | 1,673 s |
+
+Independent verifier (subagent spawned by this thread after the runs, given the pass line, the raw outputs and the code,
+not the owner's prediction or reading): **overall FAIL**. L2 passes all three; L1 fails (b) and (c).
+- Code at bd3ef87: `overlandSeeds` seeds the whole edge once the level is at or above the spill, and `tidalEdgeCells`
+  keeps cells at or below level + 0.3 m. The ghost cells hold the stage every step with no ramp, which fits L2's 5.6 cm
+  start-up overshoot. No seed or spill fault found at these levels.
+- Slow fill over a shallow lip is plausible for L1. A 5 cm head over a lip at about 1.86 m passes ~68 m³/h per metre of
+  crest (q ≈ 1.7·h^1.5), roughly 820 m³ in 12 h, against ≥ 9,150 m³ needed (more, since the nearby pool stands at
+  0.567 m). This contradicts the reading written beforehand (a (c) fail = spill or seed problem).
+- Concerns: the wet share falls from 67.8 % to 62.7 % while the lake is held (infiltration? thin-film threshold?);
+  check the pool's level over time, compare cell by cell against still water, and report books in m³ (-7e-4 is small,
+  and it does not compare with drains-on runs whose relative miss was diluted by ~1 million m³ of drained flow).
+
 ## 12. Decision
 
+Rejected as a known-answer pass. The tide edge on land reproduces still water when the head over the lowest lip is large
+(L2, 0.8 m above the 1.86 m lip), but not when it is a few centimetres (L1, 5 cm), within 12 h. Nothing is kept or pinned.
+No change to the engine or the report: sea-level report records are gauge-based (F8) and Philadelphia is not reached.
+
 ## 13. Findings
+
+- With drains off, A7's L1 dry site does not come from the outlet sink alone: the site stays dry. So FLD-E1 was real (L2's
+  settled depth is unchanged) but was not why L1 stayed dry.
+- A dynamic run and a bathtub fill disagree near the spill level. That is expected physics (the fill time over a shallow
+  lip), not necessarily a fault, but this run cannot tell slow fill from loss (infiltration, a receding wet share).
+  Sea-level levels near a box's spill level need either a much longer hold or a statement that bathtub is an upper
+  bound there.
+- Open: the receding wet share in L1; GPU books on tide edges (FLD-E2).
+- Next most informative step (cheap, no new run): from L1's saved outputs, the pool level over time (rising = slow fill,
+  flat = cut off), whether infiltration was on, the volume in m³, and a cell-by-cell compare with still water. Asked of
+  the device session 12 Dec.
