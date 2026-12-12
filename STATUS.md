@@ -148,6 +148,9 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   - EXP-2026-112 (CPU, THE-COW): 22 of 23 DEV gauges have an observed flood-peak stage at >= 2 × Q2 (57 peaks): GO.
   - EXP-2026-113 (CPU): only 3 gauges have such a peak inside the saved runs' flow range: no verdict (the 3 agree within 0.30 m).
     Reading the range at flood flows needs steady steps at the observed peak flows (GPU, proposal next).
+  - EXP-2026-114 (GPU probe, 1.09 h): FAIL, water leaves the RT-3 boxes' sides at flood peaks (PA 30 % lost at 478.6 m³/s).
+    The range keeps its "checked near bankfull flows" label; a flood-flow test needs boxes cut for the peak (more GPU, Kyle-sized).
+    Tool gaps found: `steady` ignores outlet vs inflow; edge counts are whole-run; run-dry.mjs hides "Land cover unavailable".
 
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11).
