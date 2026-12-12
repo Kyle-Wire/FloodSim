@@ -78,6 +78,17 @@ ground instead of 3DEP (A6.1 split-half test failed, ground stays 3DEP).
 **Hold (12 Dec 2026, 16:25Z, before TR ran).** Under Kyle's reminder (cheap tests before GPU), TR waits for Core's CPU
 fix of the shore-outfall backflow balance; it is re-proposed with the fixed commit. No GPU time used.
 
+**Correction (12 Dec 2026, 16:55Z).** "No GPU time used" above is not confirmed: TR had started on THE-COW at about
+16:17Z, and compound asked the device session to stop it. GPU minutes used are to be filled in from the device's report.
+No TR output is read or scored.
+
+**Amendment 2, before any rerun (12 Dec 2026, 16:55Z).** Core's fix is FloodSim PR 78 (EXP-2026-704, switch stageNet =
+Coupler stageReturns 'net', off by default). TR reruns only after Kyle merges PR 78 and THE-COW's worktree has it, with
+SET stageNet=true added to the variant. Everything else stays as written above (build, tide, edge gauge, predictions R1-R3).
+Added written checks: (i) combined balance within +/-0.05 % (Core's prediction; tidal's own line stays 0.1 %); (ii) printed
+beside it, totals.stageBackflow against SWMM's external inflow less the coupler's own inflows, so the verifier can tell
+per-cell netting of opposite outfall flows from a real leak. Re-approval by the coordinator is needed before the rerun.
+
 ## 11. Results
 ## 12. Decision
 ## 13. Findings
