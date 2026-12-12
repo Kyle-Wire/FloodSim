@@ -126,6 +126,19 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   (second held-out look, ~17-24 GPU h) withdrawn by Kyle 12 Dec: range stays in reports labelled 23 test rivers. 13 TEST sites unread.
   EXP-2026-110 (CPU, C2 gauge datum): line met only through the low-ground fallback (circular with the DEM); with real water
   returns only WI shows an offset. All 23 datums surveyed NAVD88. C2 dropped as a general cause.
+  CYCLE 3 CLOSED 12 Dec 2026 (rotation). Final state: champion main c605000 unchanged; bed stays measured-only; unsurveyed
+  rivers carry the adopted stated range (-0.36..+2.13 m, model high, 23 DEV rivers; no held-out support: EXP-107 no verdict,
+  EXP-109 withdrawn by Kyle). Causes tested and dropped: NWM flow (103), mapped controls (105), rating epoch (106), gauge
+  datum (110). Gauge-free Manning carve helps the median but fails worst sites (104).
+  Open leads and what reopens them:
+  - Natural hydraulic controls (riffles/sills) without a gauge: needs USGS station descriptions/manuscripts (not in the Water
+    Data API) or field/drone survey at the 6 negative-D gauges.
+  - Held-out check of the range: 13 unread TEST sites ready (3 EXP-107 P2 passers + 10 EXP-108); reopen only on Kyle's word
+    (~17-24 GPU h); or when MAX_FINE rises, the 13 oversized EXP-108 gauges join.
+  - WI 0.9 m gauge-vs-lidar water offset: needs a USGS level check or a new lidar flight.
+  - NY unscored: needs USGS daily values on a lidar flight day (new lidar or recovered record).
+  - Carve impact on water level never run on GPU: only if a gauge-free bed estimate passes its worst-site rule.
+  - App: a gauge on a wall cell is dropped silently (core EXP-700 warning + gaugeSnap off by default).
 
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11).
