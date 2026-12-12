@@ -89,6 +89,9 @@ Added written checks: (i) combined balance within +/-0.05 % (Core's prediction; 
 beside it, totals.stageBackflow against SWMM's external inflow less the coupler's own inflows, so the verifier can tell
 per-cell netting of opposite outfall flows from a real leak. Re-approval by the coordinator is needed before the rerun.
 
+Check (ii) uses PR 78 b34bbc6 fields in summary.json coupling: stageBackflowGrossM3, stageNettedM3, multiPipeReturns.
+The verifier adds stageNettedM3 back before judging the +/-0.05 % line and reports both.
+
 ## 11. Results
 ## 12. Decision
 ## 13. Findings
