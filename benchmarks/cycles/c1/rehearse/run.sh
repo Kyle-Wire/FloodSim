@@ -4,7 +4,9 @@
 # time. Logs to SPARC Live as Flood--c1-rehearsal.log. Run it detached: nohup bash run.sh > /dev/null 2>&1 &
 #   bash benchmarks/cycles/c1/rehearse/run.sh [--build-only]
 set -euo pipefail
-FS="$(cd "$(dirname "$0")/../../../.." && pwd)"; CHI="${CHI:-$HOME/climate-home-inspection}"
+FS="$(cd "$(dirname "$0")/../../../.." && pwd)"; CHI="${CHI:-}"
+# the gated CHI checkout every FloodSim GPU runner uses (Desktop\CHI-runner, on main); Git Bash or WSL path
+for d in /c /mnt/c; do [[ -z "$CHI" && -d "$d/Users/kylew/Desktop/CHI-runner" ]] && CHI="$d/Users/kylew/Desktop/CHI-runner"; done; CHI="${CHI:-$HOME/climate-home-inspection}"
 LOG="${SPARC_LIVE_LOGS:-/mnt/c/Users/kylew/sparc-live/logs}/Flood--c1-rehearsal.log"; mkdir -p "$(dirname "$LOG")"
 say() { echo "$(date -u +%FT%TZ)  $*" | tee -a "$LOG"; }
 cd "$FS"
