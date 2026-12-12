@@ -5,7 +5,7 @@ Model: FloodSim
 Feature: tide-only twin (TR) of compound's EXP-2026-506 (CR): Hamilton Beach with real NYC basins and outfalls
 Owner: tidal thread ("Improve tidal flooding under the new standard")
 Date: 12 Dec 2026
-Status: Approved by the coordinator 12 Dec 2026 17:08Z (T4, about 45 min GPU, cap 1 GPU h, stageNet=true). Text below is EXP-302 with its amendments, unchanged; amendment 2 and the re-approval apply.
+Status: DONE 12 Dec 2026 ~18:05Z, NOT KEPT (not a clean base). Approved by the coordinator 12 Dec 2026 17:08Z (T4, about 45 min GPU, cap 1 GPU h, stageNet=true). Text below is EXP-302 with its amendments, unchanged; amendment 2 and the re-approval apply.
 
 Flood type (FloodSim only): Tidal (the A10 tide-only component of Compound)
 Champion commit: main bd3ef87, every switch default
@@ -95,5 +95,31 @@ The verifier adds stageNettedM3 back before judging the +/-0.05 % line and repor
 **Re-approval (12 Dec 2026, 17:08Z).** Coordinator re-approved TR with stageNet=true, about 45 min GPU, cap 1 h (gate check: cheaper tests done, not a final exam). PR 78 merged on main. exp.py: --by coordinator --ref "coordinator re-approval 12 Dec 17:08Z", via compound's THE-COW session.
 
 ## 11. Results
+12 Dec 2026. Run 2026-12-12_125132 (THE-COW, build summary commit f0aa648, stageReturns net, 0 mm rain, edge USGS 01311875 peak
+1.585 m 12:06Z), 1,480 s GPU (0.41 h of the 1 h cap). Files: benchmarks/tidal/results/20261212T-TR2*.{json,txt} (device commit
+125560e, cherry-picked c1cce7b); chart project files flood-tidal/13-exp304-real-drains-hamilton.png. Scored by score.py e827420
+(A5). Independent verifier: fresh subagent spawned by the tidal thread (read-only, given the files and this proposal only).
+| Sensor | obs | TR2 | bathtub @01311875 | TI (Inwood) | TR2-obs |
+|---|---|---|---|---|---|
+| 102nd St | 9.21 | 13.10 | 12.93 | 9.72 | +3.89 |
+| 161st Ave | 7.60 | 10.21 | 10.06 | 9.06 | +2.61 |
+| Russell St 1 | 12.83 | 14.75 | 14.60 | 13.66 | +1.92 |
+| Davenport Ct 1 | 19.02 | 23.79 | 23.72 | 22.76 | +4.77 |
+| 1st St/104th (printed) | 12.87 | 7.53 | 7.40 | 6.38 | -5.34 |
+- R1 bathtub leg PASS (max 0.17 in); TI leg FAIL at 102nd (+3.38, +2.44 after the 0.94 in gauge shift; no TI run at Rockaway Inlet).
+- Wet median |miss| FAIL: 3.89 in (3.25 without 1st St) vs 2.0. 102nd within 2 in FAIL (+3.89). R2 not supported (1 sensor rises).
+- R3: combined balance PASS (-0.021 %, both 0.1 % and +/-0.05 %; netted 4 m3, multiPipeReturns 2; SWMM external inflow minus
+  coupler inflow = stageBackflow within 1 m3). SWMM continuity -1.52 % raw, -0.53 % shaft-corrected (PASS at central, FAIL at the
+  upper shaft estimate -1.51 %). Rim in first 15 min NOT MEASURED (no first checkpoint); SWMM flooding 0 over the run.
+- Predictions: bathtub within 1.5 in right; median <= 2.0 wrong; 102nd wrong; SWMM books (raw 1 %, corrected 0.3 %) wrong.
+- Anomaly: summary engine commit f0aa648 is not in the cloud clone; the approved candidate was fd37951 + PR 67. Asked compound.
 ## 12. Decision
+NOT a clean base for CR. Real drains are now neutral (model = bathtub at the edge within 0.2 in at every sensor; the synthetic
+outlet sink at 102nd is gone, and the backflow books close). Every miss comes from the edge level: on this one tide the streets
+stood 1.9-4.8 in below the Rockaway Inlet peak. Real drains are not the lever for open Hamilton streets. No rerun.
 ## 13. Findings
+1. With real drains and stageNet the coupled books close (-0.021 %); PR 78 works on a real network.
+2. At open Hamilton streets the 2D model reduces to the edge-level bathtub, so tidal skill there is an edge-level question
+   (EXP-301 territory, desk tests), not a GPU question.
+3. 102nd St's earlier "right" answer under TI came from the synthetic off-site sink (compound EXP-500), not from physics.
+4. Lesson: build every tidal run with watch_points.json and keep the first checkpoint, or the level-vs-time and rim checks are lost.
