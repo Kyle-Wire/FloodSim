@@ -112,7 +112,7 @@ The verifier adds stageNettedM3 back before judging the +/-0.05 % line and repor
   coupler inflow = stageBackflow within 1 m3). SWMM continuity -1.52 % raw, -0.53 % shaft-corrected (PASS at central, FAIL at the
   upper shaft estimate -1.51 %). Rim in first 15 min NOT MEASURED (no first checkpoint); SWMM flooding 0 over the run.
 - Predictions: bathtub within 1.5 in right; median <= 2.0 wrong; 102nd wrong; SWMM books (raw 1 %, corrected 0.3 %) wrong.
-- Anomaly: summary engine commit f0aa648 is not in the cloud clone; the approved candidate was fd37951 + PR 67. Asked compound.
+- Engine commit f0aa648 = local unpushed merge of fd37951 + 2d9390e (PR 67) in FloodSim-tr302; an independent redo gives the same tree c4299c7 (compound, 18:01Z). Resolved: the approved build.
 ## 12. Decision
 NOT a clean base for CR. Real drains are now neutral (model = bathtub at the edge within 0.2 in at every sensor; the synthetic
 outlet sink at 102nd is gone, and the backflow books close). Every miss comes from the edge level: on this one tide the streets
