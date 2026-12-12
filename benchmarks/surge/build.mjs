@@ -50,7 +50,7 @@ export function michaelLift(site) {
   const [w, s, e, n] = site.box, c = [(s + n) / 2, (w + e) / 2];
   const near = P.map(p => [kmTo(c[0], c[1], p.lat, p.lon), p]).filter(([d]) => d <= 5).sort((a, b) => a[0] - b[0]).slice(0, 3);
   if (!near.length) throw new Error(`no unflagged sensor within 5 km of ${site.id}`);
-  return near.reduce((t, [, p]) => t + p.peak_stage_ft * FT, 0) / near.length - G.peak;
+  return near.reduce((t, [, p]) => t + Number(p.peak_stage_ft) * FT, 0) / near.length - G.peak;
 }
 export function michaelProject(site, variant) {
   const v = MICHAEL.variants[variant]; if (!v) throw new Error(`Michael variant ${variant}? (G or S)`);

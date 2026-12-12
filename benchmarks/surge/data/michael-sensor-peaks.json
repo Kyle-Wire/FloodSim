@@ -10,12 +10,13 @@
    "lon": -84.20905,
    "water": "WAKULLA RIVER",
    "peak_summary": 12778,
-   "peak_stage_ft": "9.380000",
+   "peak_stage_ft": 9.38,
    "peak_date": "2018-10-10T08:48:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9447,
@@ -24,12 +25,13 @@
    "lon": -84.37364,
    "water": "Gulf of America",
    "peak_summary": 12787,
-   "peak_stage_ft": "8.670000",
+   "peak_stage_ft": 8.67,
    "peak_date": "2018-10-10T18:40:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9449,
@@ -38,12 +40,13 @@
    "lon": -86.58439,
    "water": "CHOCTAWHATCHEE BAY",
    "peak_summary": 12776,
-   "peak_stage_ft": "3.310000",
+   "peak_stage_ft": 3.31,
    "peak_date": "2018-10-10T11:57:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9456,
@@ -52,12 +55,13 @@
    "lon": -83.389081,
    "water": "Steinhatchee River",
    "peak_summary": 12793,
-   "peak_stage_ft": "6.780000",
+   "peak_stage_ft": 6.78,
    "peak_date": "2018-10-10T20:27:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9459,
@@ -66,12 +70,13 @@
    "lon": -85.391434,
    "water": "Gulf of America",
    "peak_summary": 12792,
-   "peak_stage_ft": "7.910000",
+   "peak_stage_ft": 7.91,
    "peak_date": "2018-10-10T17:02:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9461,
@@ -80,12 +85,13 @@
    "lon": -84.76186,
    "water": "Gulf of America",
    "peak_summary": 12972,
-   "peak_stage_ft": "8.130000",
+   "peak_stage_ft": 8.13,
    "peak_date": "2018-10-10T17:38:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9462,
@@ -94,12 +100,13 @@
    "lon": -83.390162,
    "water": "Rocky Creek",
    "peak_summary": 12782,
-   "peak_stage_ft": "6.200000",
+   "peak_stage_ft": 6.2,
    "peak_date": "2018-10-10T20:20:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9467,
@@ -108,12 +115,13 @@
    "lon": -83.6704,
    "water": "GULF OF MEXICO",
    "peak_summary": 12790,
-   "peak_stage_ft": "8.260000",
+   "peak_stage_ft": 8.26,
    "peak_date": "2018-10-10T20:19:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9468,
@@ -122,12 +130,13 @@
    "lon": -84.98297,
    "water": "Apalachicola Bay",
    "peak_summary": 12773,
-   "peak_stage_ft": "8.220000",
+   "peak_stage_ft": 8.22,
    "peak_date": "2018-10-10T18:22:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9472,
@@ -136,12 +145,13 @@
    "lon": -83.59493,
    "water": "GULF OF MEXICO",
    "peak_summary": 12771,
-   "peak_stage_ft": "7.710000",
+   "peak_stage_ft": 7.71,
    "peak_date": "2018-10-10T20:58:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9474,
@@ -150,12 +160,13 @@
    "lon": -83.292865,
    "water": "GULF OF MEXICO",
    "peak_summary": 12784,
-   "peak_stage_ft": "6.200000",
+   "peak_stage_ft": 6.2,
    "peak_date": "2018-10-10T19:33:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9477,
@@ -164,12 +175,13 @@
    "lon": -85.74319,
    "water": "Gulf of America",
    "peak_summary": 12786,
-   "peak_stage_ft": "5.160000",
+   "peak_stage_ft": 5.16,
    "peak_date": "2018-10-10T18:31:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9479,
@@ -178,12 +190,13 @@
    "lon": -83.579528,
    "water": "Gulf of America",
    "peak_summary": 12788,
-   "peak_stage_ft": "7.630000",
+   "peak_stage_ft": 7.63,
    "peak_date": "2018-10-10T19:57:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9480,
@@ -192,12 +205,13 @@
    "lon": -84.384,
    "water": "Ochlockonee Bay",
    "peak_summary": 12779,
-   "peak_stage_ft": "8.420000",
+   "peak_stage_ft": 8.42,
    "peak_date": "2018-10-10T19:31:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9482,
@@ -206,12 +220,13 @@
    "lon": -83.062464,
    "water": "McCormick Creek",
    "peak_summary": 12767,
-   "peak_stage_ft": "4.930000",
+   "peak_stage_ft": 4.93,
    "peak_date": "2018-10-10T21:26:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9484,
@@ -220,12 +235,13 @@
    "lon": -83.20546294,
    "water": "Shired Creek",
    "peak_summary": 12769,
-   "peak_stage_ft": "5.930000",
+   "peak_stage_ft": 5.93,
    "peak_date": "2018-10-10T20:14:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9486,
@@ -234,12 +250,13 @@
    "lon": -85.424604,
    "water": "Gulf of America",
    "peak_summary": 12809,
-   "peak_stage_ft": "15.550000",
+   "peak_stage_ft": 15.55,
    "peak_date": "2018-10-10T17:39:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9489,
@@ -248,12 +265,13 @@
    "lon": -83.48648,
    "water": "Dallus Creek",
    "peak_summary": 12770,
-   "peak_stage_ft": "7.300000",
+   "peak_stage_ft": 7.3,
    "peak_date": "2018-10-10T20:19:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9492,
@@ -262,12 +280,13 @@
    "lon": -83.143337,
    "water": "GULF OF MEXICO",
    "peak_summary": 12768,
-   "peak_stage_ft": "5.390000",
+   "peak_stage_ft": 5.39,
    "peak_date": "2018-10-10T20:47:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9495,
@@ -276,12 +295,13 @@
    "lon": -83.373951,
    "water": "Cow Creek",
    "peak_summary": 12783,
-   "peak_stage_ft": "5.900000",
+   "peak_stage_ft": 5.9,
    "peak_date": "2018-10-10T20:44:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   },
   {
    "sensor": 9496,
@@ -290,12 +310,13 @@
    "lon": -83.979546,
    "water": "Aucilla River",
    "peak_summary": 12791,
-   "peak_stage_ft": "9.000000",
+   "peak_stage_ft": 9.0,
    "peak_date": "2018-10-10T20:43:00Z",
    "datum": "NAVD88",
    "time_zone": "UTC",
    "estimated": false,
-   "time_estimated": false
+   "time_estimated": false,
+   "suspect": false
   }
  ]
 }

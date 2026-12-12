@@ -88,7 +88,7 @@ and inlet tiers, no PR), `claude/project-thread-qi310y` (+13, surge probe 5b), p
 2. River: no-survey bed range as product fallback; BO on channel and floodplain n on CPU strips; weir controls at CO/SD/CA.
 3. Tidal: one probe (TD) with drains to shore outfalls, already specified with a forecast.
 4. Compound: components first (tide-only passes dry tides, rain-only inland) before any coupled verdict.
-5. Surge: pin for Michael, then the CPU data check on the TEST half (202 marks).
+5. Surge: an edge level for places no gauge or sensor saw (CORA on Michael's TEST half, CPU).
 6. Sea-level rise: rerun L1/L2 only after off-site outlets can hold the edge level (FLD-E1).
 
 ## 11. Agent Instructions
@@ -161,7 +161,11 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
   The standalone Keyport creek pair is skipped as low-information GPU; the creek box runs with stageHead in later tests.
 - EXP-2026-406 (done 12 Dec, T0): Michael 2018 split by location (TEST 202 / SEALED 278 marks, by 3x4 km cell);
   4 eligible TEST boxes, 3 picked (sites-michael.json). Physics pass line rests on 2 boxes: thin.
-- Next: pin for Michael (commit, builder, scorer), then the CPU data check on the TEST half. BR-4 still-water: Core logged it as the GPU's fp32 lake-at-rest floor (not a fault).
+- Michael pin committed before any level read (benchmarks/surge/PIN-MICHAEL.md).
+- EXP-2026-407 (done 12 Dec, CPU): Michael TEST half, sensor edge DOES NOT HOLD: non-wave marks gauge 16 in vs sensor
+  24 in (11 marks, 5 cells; thin), open coast 19 vs 21 in; both edges read 16-19 in LOW. Michael has 21 sensors ~10 km
+  from the marks (Sandy had 250 close by). No GPU step on Michael. SEALED half unread.
+- Next: Stage 2 again: an edge level where no gauge or sensor stood (CORA reanalysis on Michael's TEST half, CPU). BR-4 still-water: Core logged it as the GPU's fp32 lake-at-rest floor (not a fault).
 
 ## Compound (rain + tide + river) and the one-run interface
 Owner: the compound thread (last: "Build and test compound flooding"). Record: `benchmarks/compound/FASTLOOP.md` (A1-A10), `INTERFACE.md`, open PR 64.

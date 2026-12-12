@@ -17,6 +17,8 @@ LOC = {m['id']: m for m in json.load(open(D('michael-marks-loc.json'), encoding=
 EL = json.load(open(D('michael-test-marks.json'), encoding='utf-8'))['marks']
 G = {k: g for k, g in json.load(open(D('michael-coops-peaks.json'))).items() if g.get('navd') and g.get('complete')}
 SP = json.load(open(D('michael-sensor-peaks.json'), encoding='utf-8'))
+for p in SP['peaks']:                             # STN sends stages as text
+    if p['peak_stage_ft'] is not None: p['peak_stage_ft'] = float(p['peak_stage_ft'])
 P = [p for p in SP['peaks'] if p['peak_stage_ft'] is not None and 'NAVD' in str(p['datum']).upper()]
 
 

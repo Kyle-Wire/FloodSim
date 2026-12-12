@@ -24,3 +24,4 @@ read." This file is that pin. The pinned commit is the one that adds this file (
   /verticaldatums/, `abbreviation`), not `vdatum_id`, so every sensor datum came back empty and step 1 had 0 usable
   sensors. Fixed the two field names in fetch-michael-test.py and kept `time_zone` (peak times may be local);
   the sensor fetch is rerun. Found from the schema keys only; no peak, stage or mark value was printed.
+- 12 Dec: STN sends peak_stage as text; data-check-michael.py casts it to a number on load (the crash showed only the type).
