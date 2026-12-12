@@ -5,7 +5,7 @@ Model: FloodSim
 Feature: tide-only twin (TR) of compound's EXP-2026-506 (CR): Hamilton Beach with real NYC basins and outfalls
 Owner: tidal thread ("Improve tidal flooding under the new standard")
 Date: 12 Dec 2026
-Status: Approved
+Status: Approved, ON HOLD (12 Dec 16:25Z: lighter test first, see below)
 
 Flood type (FloodSim only): Tidal (the A10 tide-only component of Compound)
 Champion commit: main bd3ef87, every switch default
@@ -74,6 +74,9 @@ not drawn from the canal and put back on it (outfall inflow read unsigned; sent 
 balance must be within 0.1 % (CI managed 0.0003 %), else TR's drain-path levels are not trusted and TR is read for its
 surface levels only (edge-held). Also printed beside the verdict, never used for it: each sensor's miss with NYC 2017
 ground instead of 3DEP (A6.1 split-half test failed, ground stays 3DEP).
+
+**Hold (12 Dec 2026, 16:25Z, before TR ran).** Under Kyle's reminder (cheap tests before GPU), TR waits for Core's CPU
+fix of the shore-outfall backflow balance; it is re-proposed with the fixed commit. No GPU time used.
 
 ## 11. Results
 ## 12. Decision
