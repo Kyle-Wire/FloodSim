@@ -1,0 +1,178 @@
+{
+ "all16": {
+  "n": 16,
+  "none": {
+   "median_abs": 0.6,
+   "worst_growth": 0.0,
+   "worst_site": "New Hampshire",
+   "n_grow_over_0_30": 0,
+   "per_site": {
+    "New Hampshir 5852": 1.09,
+    "Rhode Island 5276": -0.95,
+    "Virginia 2500": 2.08,
+    "West Virgini 2750": 0.69,
+    "Tennessee 1060": 0.44,
+    "Tennessee 5500": 0.97,
+    "New York 6842": 2.65,
+    "Wisconsin 2325": 0.51,
+    "Iowa 4000": 0.37,
+    "South Dakota 2430": -1.27,
+    "Missouri 3250": 0.22,
+    "Oklahoma 6000": 0.29,
+    "Wyoming 8050": -0.19,
+    "Utah 0700": 0.36,
+    "California 5150": -0.03,
+    "Idaho 7600": 1.0
+   }
+  },
+  "const0.9": {
+   "median_abs": 0.575,
+   "worst_growth": 0.9,
+   "worst_site": "Rhode Island",
+   "n_grow_over_0_30": 6,
+   "per_site": {
+    "New Hampshir 5852": 0.19,
+    "Rhode Island 5276": -1.85,
+    "Virginia 2500": 1.18,
+    "West Virgini 2750": -0.21,
+    "Tennessee 1060": -0.46,
+    "Tennessee 5500": 0.07,
+    "New York 6842": 1.75,
+    "Wisconsin 2325": -0.39,
+    "Iowa 4000": -0.53,
+    "South Dakota 2430": -2.17,
+    "Missouri 3250": -0.68,
+    "Oklahoma 6000": -0.61,
+    "Wyoming 8050": -1.09,
+    "Utah 0700": -0.54,
+    "California 5150": -0.93,
+    "Idaho 7600": 0.1
+   }
+  },
+  "bed3": {
+   "median_abs": 0.516,
+   "worst_growth": 0.982,
+   "worst_site": "California",
+   "n_grow_over_0_30": 5,
+   "per_site": {
+    "New Hampshir 5852": -0.0,
+    "Rhode Island 5276": -1.41,
+    "Virginia 2500": 0.52,
+    "West Virgini 2750": 0.52,
+    "Tennessee 1060": -0.2,
+    "Tennessee 5500": -0.3,
+    "New York 6842": 1.69,
+    "Wisconsin 2325": -1.33,
+    "Iowa 4000": -0.24,
+    "South Dakota 2430": -2.12,
+    "Missouri 3250": -0.26,
+    "Oklahoma 6000": -0.46,
+    "Wyoming 8050": -0.57,
+    "Utah 0700": -0.6,
+    "California 5150": -1.01,
+    "Idaho 7600": -0.03
+   }
+  },
+  "manning": {
+   "median_abs": 0.424,
+   "worst_growth": 0.894,
+   "worst_site": "California",
+   "n_grow_over_0_30": 2,
+   "per_site": {
+    "New Hampshir 5852": 0.28,
+    "Rhode Island 5276": -1.17,
+    "Virginia 2500": 1.24,
+    "West Virgini 2750": 0.45,
+    "Tennessee 1060": 0.08,
+    "Tennessee 5500": -0.33,
+    "New York 6842": 2.27,
+    "Wisconsin 2325": -1.24,
+    "Iowa 4000": 0.08,
+    "South Dakota 2430": -1.41,
+    "Missouri 3250": -0.07,
+    "Oklahoma 6000": -0.25,
+    "Wyoming 8050": -0.28,
+    "Utah 0700": -0.5,
+    "California 5150": -0.92,
+    "Idaho 7600": 0.4
+   }
+  },
+  "manning_pass": false
+ },
+ "measured_max": {
+  "n": 10,
+  "none": {
+   "median_abs": 0.83,
+   "worst_growth": 0.0,
+   "worst_site": "New Hampshire",
+   "n_grow_over_0_30": 0,
+   "per_site": {
+    "New Hampshir 5852": 1.09,
+    "Virginia 2500": 2.08,
+    "West Virgini 2750": 0.69,
+    "Tennessee 5500": 0.97,
+    "New York 6842": 2.65,
+    "Wisconsin 2325": 0.51,
+    "Iowa 4000": 0.37,
+    "Missouri 3250": 0.22,
+    "Utah 0700": 0.36,
+    "Idaho 7600": 1.0
+   }
+  },
+  "const0.9": {
+   "median_abs": 0.46,
+   "worst_growth": 0.46,
+   "worst_site": "Missouri",
+   "n_grow_over_0_30": 1,
+   "per_site": {
+    "New Hampshir 5852": 0.19,
+    "Virginia 2500": 1.18,
+    "West Virgini 2750": -0.21,
+    "Tennessee 5500": 0.07,
+    "New York 6842": 1.75,
+    "Wisconsin 2325": -0.39,
+    "Iowa 4000": -0.53,
+    "Missouri 3250": -0.68,
+    "Utah 0700": -0.54,
+    "Idaho 7600": 0.1
+   }
+  },
+  "bed3": {
+   "median_abs": 0.41,
+   "worst_growth": 0.821,
+   "worst_site": "Wisconsin",
+   "n_grow_over_0_30": 1,
+   "per_site": {
+    "New Hampshir 5852": -0.0,
+    "Virginia 2500": 0.52,
+    "West Virgini 2750": 0.52,
+    "Tennessee 5500": -0.3,
+    "New York 6842": 1.69,
+    "Wisconsin 2325": -1.33,
+    "Iowa 4000": -0.24,
+    "Missouri 3250": -0.26,
+    "Utah 0700": -0.6,
+    "Idaho 7600": -0.03
+   }
+  },
+  "manning": {
+   "median_abs": 0.424,
+   "worst_growth": 0.734,
+   "worst_site": "Wisconsin",
+   "n_grow_over_0_30": 1,
+   "per_site": {
+    "New Hampshir 5852": 0.28,
+    "Virginia 2500": 1.24,
+    "West Virgini 2750": 0.45,
+    "Tennessee 5500": -0.33,
+    "New York 6842": 2.27,
+    "Wisconsin 2325": -1.24,
+    "Iowa 4000": 0.08,
+    "Missouri 3250": -0.07,
+    "Utah 0700": -0.5,
+    "Idaho 7600": 0.4
+   }
+  },
+  "manning_pass": false
+ }
+}
