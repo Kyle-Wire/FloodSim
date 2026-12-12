@@ -882,7 +882,11 @@ Catonsville and Elkridge gauges).
   named river's mapped cells within 60 m. Where that mapped line passes farther than 60 m from the gauge, it reads the
   200 lowest model cells within 50 m instead, nearest first, keeping those over 10 cm deep as before. Before 4 Dec 2026 such a
   gauge recorded no level at all (RT-2, 01608000: the gauge 75 m off the main stem, the river wet 4 m from it).
-  `npm run test:waterlevels` checks it.
+  A gauge whose own solver cell is a wall (over half building at the cell size), outside the area or off the grid gets
+  no watch, and its run writes no `gauge_cells.json`; since EXP-2026-700 the log says so when the run starts, and the
+  rating run queues skip such a run a minute after it is saved instead of waiting for it. `steadyTest.gaugeSnap` (m, off
+  by default) reads such a gauge from the nearest open cell inside the area within that distance; `gauge_cells.json`
+  then carries `snap: { why, fromCell, m }`. `npm run test:waterlevels` checks it.
 - Check: Ellicott City in the speed mode with the Patapsco's 10-year flow: 1.35 million m³ through the model in 90
   minutes, surface mass error 1.6e-6 of the water that entered. `npm run test:inflow` (`--live` fits Hollofield).
 

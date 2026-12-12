@@ -2,7 +2,7 @@
 // connected low ground only, each water body takes the nearest gauge, gauge datums need to be surveyed, and NGVD29
 // readings shift to NAVD88.
 // Usage: node tests/run-waterlevel-tests.mjs  (--live: reads the Patapsco at Hollofield gauge and the lidar at it through the local server)
-import { startDepths, components, gaugeSurface, waterNear, steadyGaugeCells, nearestCells, surfaceAtGauge, gaugeWater, waterBase, tidalEdgeCells, overlandSeeds } from '../src/waterlevels.js';
+import { startDepths, components, gaugeSurface, waterNear, steadyGaugeCells, nearestCells, surfaceAtGauge, gaugeWater, waterBase, tidalEdgeCells, overlandSeeds, gaugeCellWhy, nearestOpenCell } from '../src/waterlevels.js';
 
 let fails = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  ' + detail : ''}`); if (!ok) fails++; };
@@ -147,6 +147,21 @@ if (process.argv.includes('--live')) {
   const z = new Float64Array(N).fill(5); for (let j = 0; j < ny; j++) for (const i of [26, 27, 28]) z[j * nx + i] = 0;
   const t = steadyGaugeCells({ ...c, z }, water, kFar, 6, 8, 10);
   check('steady gauge cells: the lowest within the read radius, not the dry bank nearest the gauge', t.length === 10 && t.every(q => z[q] === 0));
+}
+
+{ // EXP-2026-700: why a gauge's own cell cannot be watched, and the nearest open cell inside the area (steadyTest.gaugeSnap)
+  const nx = 10, ny = 10, N = nx * ny, mask = new Uint8Array(N).fill(1), inside = new Uint8Array(N).fill(1);
+  mask[5 * nx + 5] = 0; mask[5 * nx + 6] = 0; inside[4 * nx + 5] = 0; // a wall at (5,5),(6,5); (5,4) outside the area
+  const c = { nx, ny, mask, inside };
+  check('gauge cell: off the grid', gaugeCellWhy(c, -1) === 'off the grid');
+  check('gauge cell: a wall', /wall/.test(gaugeCellWhy(c, 5 * nx + 5)));
+  check('gauge cell: outside the area', /outside/.test(gaugeCellWhy(c, 4 * nx + 5)));
+  check('gauge cell: an open cell inside is watched', gaugeCellWhy(c, 0) === null && gaugeCellWhy({ nx, ny, mask }, 4 * nx + 5) === null);
+  const s = nearestOpenCell(c, 5 * nx + 5, 2);
+  check('nearest open cell: one cell away, not the wall or the outside cell, ties to the lower index', s.d === 1 && s.k === 5 * nx + 4);
+  check('nearest open cell: none within a radius under one cell', nearestOpenCell(c, 5 * nx + 5, 0.5).k === -1 && nearestOpenCell(c, -1, 5).k === -1);
+  const walled = { nx, ny, mask: new Uint8Array(N) }; walled.mask[0] = 1;
+  check('nearest open cell: none in reach', nearestOpenCell(walled, 9 * nx + 9, 3).k === -1 && nearestOpenCell(walled, 9 * nx + 9, 13).k === 0);
 }
 
 console.log(fails ? `\n${fails} FAILED` : '\nall water-level tests passed');
