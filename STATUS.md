@@ -154,14 +154,24 @@ Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared
 - Open: PR 67 (NYC basins default on, Kyle approved); branch ponding-stiffness has no PR; CHI decision line + pin move owed.
 
 ## Tidal (sunny-day flooding)
-Owner: the tidal thread (last: "Build and test tidal flooding"). Record: `benchmarks/tidal/FASTLOOP.md` (through A6.1), open PR 53.
+Owner: "Improve tidal flooding under the new standard" (EXP 300s). Record: `benchmarks/tidal/FASTLOOP.md` (through A7.1),
+`benchmarks/tidal/STAGES-1-4.md`, branch claude/project-thread-xqkrke (draft PR 53 is the older branch). Updated 12 Dec 2026.
 
-- 14 tide-driven NYC sensors. Model wet median miss ~5.9 in (5 m read); lidar bathtub 2.4 in. TSH3, TI not kept.
-- Read rule fixed (A5): median water surface on open wet cells within 5 m minus lidar ground at the point.
-- Inputs check: no per-gauge datum offset; 3DEP vs NYC 2017 lidar differ 0.6-3.4 in (split-half test fails, ground stays 3DEP);
-  6 of 13 sensors flood through drains before any land path opens.
-- Specified, not run: probe TD (5 runs, 19 Apr 2026 tide; TI + `shoreOutfalls` at beach84/edgemere, Hamilton control) with forecast.
-- Marsh streets (Snake Rd, Church Rd) lose height across marsh: keep out of drain verdicts.
+- Read rule (A5) kept: median water surface on open wet cells within 5 m minus raw lidar ground at the mapped point.
+  EXP-303: FloodNet "height above local low" fails as an anchor (1 of 4 within 2 in); printed flag only (>0.10 m).
+- Edge level is the lever at open streets. EXP-301 (connected bathtub, 3,932 DEV tides): wet median miss Battery 4.21,
+  Inwood 2.37, Rockaway Inlet 1.64 in at Hamilton; Rockaway Inlet recommended for west Jamaica Bay (not a default).
+- EXP-304 (T4, 0.41 GPU h, real NYC drains + stageNet, 15 Nov 2024): NOT KEPT. Model = bathtub at the edge within 0.2 in at
+  every Hamilton sensor; misses +1.9..+4.8 in, wet median 3.89 in (limit 2.0). Combined books -0.021 % (PR 78 works);
+  SWMM's own corrected continuity undetermined (start state not recorded). Real drains are neutral on open streets.
+- Drain-path sensors (flood before any land path): Beach 84 x2, Beach 59th, Beach 35th, Beach 38th (+ Church Rd, marsh).
+  Compound's build checks: Beach 84 and 59th not fit; Beach 35th fit but its real trunk ROC-651 is beyond the builder's
+  50 m outfall join, so EXP-305 (tide-only twin at Beach 35th, 19 Apr 2026, Inwood) waits for the shared outfall-join fix.
+- Excluded from verdicts: 1st St/104th (closed hollow), Russell St 2 (position), Snake Rd / Church Rd (marsh).
+  Beach 35 St rows on 13 Jan 2024 TEST and 9 Mar 2024 SEALED are spent (A7.1).
+- Next (cheap first): desk test of why street levels sit below the bay gauge on some tides (EXP-301 data); no GPU.
+- Lessons: build every tidal run with watch_points.json and keep its first checkpoint; time 100 steps on the real box
+  before quoting a CPU budget; tideSite has no spike screen (one bad Inwood point found, 30 Oct 2025, none in scored runs).
 
 ## Storm surge
 Owner: "Improve storm surge flooding under the new standard" (11 Dec; before: "Build and test storm surge flooding").
