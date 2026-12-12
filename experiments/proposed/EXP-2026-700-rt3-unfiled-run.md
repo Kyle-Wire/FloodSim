@@ -27,3 +27,9 @@ run queues skip a run saved without gauge_cells.json after 60 s instead of waiti
 rt3/run-dry.mjs needs the same 3 lines on its own branch.
 
 ## Result (append only, never edit the lines above)
+**12 Dec 2026 03:07Z, river thread on THE-COW (probe at 41d0908, no solver, no level read).**
+- RT-3 03080000 A dry: cell 4 m, k 135231, "its cell is a wall (over half building at this cell size)", nearest open
+  cell 5.66 m away, inside the area. Control RT-3 10140700 A dry: watched (why null).
+- **H3 confirmed, pass line met.** The run finished all three steps; the gauge's own 4 m cell is a building wall, so it
+  got no watch and no gauge_cells.json. Fix as built (warning, `steadyTest.gaugeSnap` off, queues skip) stands.
+  River's rt3/run-dry.mjs carries the skip (cvmrwg c7f4c7c); EXP-107 stays on champion code without gaugeSnap.
