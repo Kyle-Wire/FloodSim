@@ -11,4 +11,7 @@ Context: EXP-513 found 30 Oct 2025 (46 mm in ±6 h, 29.5 mm in the hour before a
 4. **Pass line (decision, fixed now).** If the upper-bound added depth is < 1.0 in, rain cannot add a measurable amount here (the sensor's dry-flood scatter is ~0.5 in, and an in-model I = C − T under 1 in is untestable). Beach 35 then stays tide-only for H3, and the second compound box moves on. If the central added depth is ≥ 1.0 in, write a T3 for 30 Oct 2025 (rain + tide, tidal's tide-only twin on the same window), after EXP-2026-304 is scored and with full-window uptime confirmed. Results between the two are reported as undecided, with no T3.
 5. **Cost.** CPU ~20 min, no GPU.
 
+## A1 (12 Dec 2026 17:46Z, tidal): uptime item
+The FloodNet raw feed is not used (licence unknown; open commercial-use data only). For 30 Oct 2025 the logged 10.67 in flood shows the sensor was live through the peak, and no verdict rests on a dry reading, so EXP-513's sensor-live item counts as met for this event. If a later test scores dry tides at Beach 35, it uses the open-data proxy instead: logged floods on neighbouring tides that week, with gaps called "unknown", never "dry".
+
 ## Result (append only, never edit the lines above)
