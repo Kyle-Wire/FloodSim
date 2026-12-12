@@ -375,3 +375,20 @@ export function toLayer(items, { as = 'auto', sizeUnits = 'auto', elevUnits = 'f
   }
   return { features: feats, skipped };
 }
+
+/**
+ * Which catch basins a network gets: the infrastructure layer's, else the linked ones, else the utility's (as before).
+ * add: true (app `infraAddInlets`; Core EXP-2026-705, 12 Dec 2026): inlets drawn in the layer are ADDED to the linked or
+ * utility set instead of replacing it, so drawing one grate in an NYC box no longer drops the city's basins (compound
+ * EXP-2026-510). A drawn inlet within `near` m of a base one stands in for it (the same grate, redrawn or edited).
+ * → { inlets, source: 'layer' | 'linked' | 'utility' | 'layer+linked' | 'layer+utility' | null, replaced }
+ */
+export function pickInlets(layer, linked, util, { add = false, near = 2 } = {}) {
+  const drawn = layer?.length ? layer : null, baseKind = linked?.length ? 'linked' : util?.length ? 'utility' : null, base = baseKind === 'linked' ? linked : baseKind === 'utility' ? util : null;
+  if (!drawn) return { inlets: base ?? util, source: baseKind, replaced: 0 };
+  if (!add || !base) return { inlets: drawn, source: 'layer', replaced: 0 };
+  const m = 111320, cos = Math.cos((drawn[0].lat * Math.PI) / 180);
+  const close = (a, b) => Math.hypot((a.lon - b.lon) * m * cos, (a.lat - b.lat) * m) <= near;
+  const kept = base.filter(b => !drawn.some(d => close(b, d)));
+  return { inlets: [...kept, ...drawn], source: 'layer+' + baseKind, replaced: base.length - kept.length };
+}
