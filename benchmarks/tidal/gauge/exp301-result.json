@@ -1,0 +1,240 @@
+{
+ "n_tides": 3926,
+ "n_rows": 16170,
+ "all": {
+  "battery": {
+   "n_wet": 250,
+   "n_dry": 15920,
+   "wet_median_abs_in": 4.210551181102362,
+   "wet_bias_in": -3.797992125984253,
+   "wet_called_wet": 0.344,
+   "false_wet_share": 0.0023869346733668344
+  },
+  "inwood": {
+   "n_wet": 250,
+   "n_dry": 15920,
+   "wet_median_abs_in": 2.365984251968507,
+   "wet_bias_in": 1.9086220472440953,
+   "wet_called_wet": 0.952,
+   "false_wet_share": 0.02141959798994975
+  },
+  "rockaway": {
+   "n_wet": 250,
+   "n_dry": 15920,
+   "wet_median_abs_in": 1.6378740157480298,
+   "wet_bias_in": 0.393464566929135,
+   "wet_called_wet": 0.908,
+   "false_wet_share": 0.01086683417085427
+  }
+ },
+ "no_1st": {
+  "battery": {
+   "n_wet": 226,
+   "n_dry": 13450,
+   "wet_median_abs_in": 4.019527559055117,
+   "wet_bias_in": -3.5016141732283437,
+   "wet_called_wet": 0.37168141592920356,
+   "false_wet_share": 0.0026765799256505576
+  },
+  "inwood": {
+   "n_wet": 226,
+   "n_dry": 13450,
+   "wet_median_abs_in": 2.1258267716535473,
+   "wet_bias_in": 2.0551968503937,
+   "wet_called_wet": 0.9778761061946902,
+   "false_wet_share": 0.02483271375464684
+  },
+  "rockaway": {
+   "n_wet": 226,
+   "n_dry": 13450,
+   "wet_median_abs_in": 1.5290944881889774,
+   "wet_bias_in": 0.7278346456692932,
+   "wet_called_wet": 0.9424778761061947,
+   "false_wet_share": 0.01241635687732342
+  }
+ },
+ "per_sensor": {
+  "Q - 161st Ave/99th St": {
+   "battery": {
+    "n_wet": 29,
+    "n_dry": 2465,
+    "wet_median_abs_in": 3.27,
+    "wet_bias_in": -3.27,
+    "wet_called_wet": 0.20689655172413793,
+    "false_wet_share": 0.0008113590263691683
+   },
+   "inwood": {
+    "n_wet": 29,
+    "n_dry": 2465,
+    "wet_median_abs_in": 2.38653543307087,
+    "wet_bias_in": 2.38653543307087,
+    "wet_called_wet": 0.9655172413793104,
+    "false_wet_share": 0.009330628803245436
+   },
+   "rockaway": {
+    "n_wet": 29,
+    "n_dry": 2465,
+    "wet_median_abs_in": 1.316377952755909,
+    "wet_bias_in": 0.9455905511811071,
+    "wet_called_wet": 0.896551724137931,
+    "false_wet_share": 0.004056795131845842
+   }
+  },
+  "Q - 102nd St/160th Ave": {
+   "battery": {
+    "n_wet": 43,
+    "n_dry": 2037,
+    "wet_median_abs_in": 2.87,
+    "wet_bias_in": -2.87,
+    "wet_called_wet": 0.3488372093023256,
+    "false_wet_share": 0.0004909180166912126
+   },
+   "inwood": {
+    "n_wet": 43,
+    "n_dry": 2037,
+    "wet_median_abs_in": 3.0297637795275603,
+    "wet_bias_in": 3.0297637795275603,
+    "wet_called_wet": 1.0,
+    "false_wet_share": 0.017673048600883652
+   },
+   "rockaway": {
+    "n_wet": 43,
+    "n_dry": 2037,
+    "wet_median_abs_in": 1.8708661417322832,
+    "wet_bias_in": 1.8708661417322832,
+    "wet_called_wet": 0.9767441860465116,
+    "false_wet_share": 0.008345606283750613
+   }
+  },
+  "Q - Russell St 1": {
+   "battery": {
+    "n_wet": 103,
+    "n_dry": 3823,
+    "wet_median_abs_in": 4.33,
+    "wet_bias_in": -4.33,
+    "wet_called_wet": 0.36893203883495146,
+    "false_wet_share": 0.004708344232278315
+   },
+   "inwood": {
+    "n_wet": 103,
+    "n_dry": 3823,
+    "wet_median_abs_in": 1.413779527559056,
+    "wet_bias_in": 1.3961417322834704,
+    "wet_called_wet": 1.0,
+    "false_wet_share": 0.03452785770337431
+   },
+   "rockaway": {
+    "n_wet": 103,
+    "n_dry": 3823,
+    "wet_median_abs_in": 0.8456692913385808,
+    "wet_bias_in": -0.26606299212598294,
+    "wet_called_wet": 0.9514563106796117,
+    "false_wet_share": 0.014909756735547999
+   }
+  },
+  "Q - 1st St/104th St": {
+   "battery": {
+    "n_wet": 24,
+    "n_dry": 2470,
+    "wet_median_abs_in": 7.58,
+    "wet_bias_in": -7.58,
+    "wet_called_wet": 0.08333333333333333,
+    "false_wet_share": 0.0008097165991902834
+   },
+   "inwood": {
+    "n_wet": 24,
+    "n_dry": 2470,
+    "wet_median_abs_in": 4.534685039370079,
+    "wet_bias_in": -4.534685039370079,
+    "wet_called_wet": 0.7083333333333334,
+    "false_wet_share": 0.002834008097165992
+   },
+   "rockaway": {
+    "n_wet": 24,
+    "n_dry": 2470,
+    "wet_median_abs_in": 5.326181102362204,
+    "wet_bias_in": -5.326181102362204,
+    "wet_called_wet": 0.5833333333333334,
+    "false_wet_share": 0.0024291497975708503
+   }
+  },
+  "Q - Davenport Ct 1": {
+   "battery": {
+    "n_wet": 39,
+    "n_dry": 3887,
+    "wet_median_abs_in": 5.2,
+    "wet_bias_in": -2.32,
+    "wet_called_wet": 0.48717948717948717,
+    "false_wet_share": 0.0030872137895549268
+   },
+   "inwood": {
+    "n_wet": 39,
+    "n_dry": 3887,
+    "wet_median_abs_in": 10.689842519685037,
+    "wet_bias_in": 10.689842519685037,
+    "wet_called_wet": 0.9230769230769231,
+    "false_wet_share": 0.027527656290198096
+   },
+   "rockaway": {
+    "n_wet": 39,
+    "n_dry": 3887,
+    "wet_median_abs_in": 9.488740157480315,
+    "wet_bias_in": 9.488740157480315,
+    "wet_called_wet": 0.9230769230769231,
+    "false_wet_share": 0.01646514021095961
+   }
+  },
+  "Q - Davenport Ct 2": {
+   "battery": {
+    "n_wet": 12,
+    "n_dry": 1238,
+    "wet_median_abs_in": 6.597559055118111,
+    "wet_bias_in": -1.0601574803149596,
+    "wet_called_wet": 0.5,
+    "false_wet_share": 0.0024232633279483036
+   },
+   "inwood": {
+    "n_wet": 12,
+    "n_dry": 1238,
+    "wet_median_abs_in": 14.238031496062995,
+    "wet_bias_in": 14.238031496062995,
+    "wet_called_wet": 0.9166666666666666,
+    "false_wet_share": 0.029079159935379646
+   },
+   "rockaway": {
+    "n_wet": 12,
+    "n_dry": 1238,
+    "wet_median_abs_in": 11.928188976377953,
+    "wet_bias_in": 11.928188976377953,
+    "wet_called_wet": 0.9166666666666666,
+    "false_wet_share": 0.015347334410339256
+   }
+  }
+ },
+ "diff_vs_battery": {
+  "inwood": {
+   "wet_median_abs_in": -1.8445669291338551,
+   "wet_ci90": [
+    -2.202460629921258,
+    -1.4637795275590553
+   ],
+   "false_wet_pts": 1.9032663316582914,
+   "false_wet_ci90_pts": [
+    1.6627634085064575,
+    2.1452994815114934
+   ]
+  },
+  "rockaway": {
+   "wet_median_abs_in": -2.5726771653543326,
+   "wet_ci90": [
+    -2.8425059055118047,
+    -2.023135826771653
+   ],
+   "false_wet_pts": 0.8479899497487435,
+   "false_wet_ci90_pts": [
+    0.6873281679580105,
+    1.0301070726194528
+   ]
+  }
+ }
+}
