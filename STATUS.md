@@ -56,7 +56,6 @@ whether thin-sheet advance over flat streets is too slow (compound path check, s
 
 | ID | Hypothesis | Stage | Owner | Status |
 |---|---|---|---|---|
-| EXP-2026-108 | RT-3 draw at state cap 4 gives >= 16 held-out reserves passing CPU checks | proposed, T2, CPU | River | starting |
 
 ## 6. Approved Experiment Queue
 
@@ -123,6 +122,8 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   Stated level range for unsurveyed rivers (23 DEV gauges, 8 in 10: -0.36 to +2.13 m, model high): `c3/range/PROPOSAL.md`, ADOPTED by Kyle 12 Dec for reports (labelled 23 test rivers).
   EXP-2026-107 (held-out check of that range, 12 Dec): NO VERDICT. Only 3 of 8 fresh gauges passed the dry-run screen
   (1 gauge cell is a wall at 4 m, 2 no water at the gauge); pool exhausted; no full run, no level read, 5.5 GPU h. The 3 passers stay TEST.
+  EXP-2026-108 (CPU): new pool at state cap 4 gives only 10 usable gauges (16 needed; 13 over the 20 M cell limit). EXP-2026-109
+  (second held-out look, ~17-24 GPU h) withdrawn by Kyle 12 Dec: range stays in reports labelled 23 test rivers. 13 TEST sites unread.
 
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11).

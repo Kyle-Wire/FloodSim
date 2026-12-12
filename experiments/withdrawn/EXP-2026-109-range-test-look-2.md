@@ -37,3 +37,7 @@ P2 on 10 sites: ~6.5 GPU h by the RT-3 time/cell relation, ~8.5 h at EXP-107's o
 stage 1 = P2 (Kyle approves); stage 2 = P3, only if >= 6 sites can be scored (asked again with the real count and cost).
 Overnight only, behind short flood jobs, through wait_for_gpu with SPARC_EXP=FloodSim/EXP-2026-109 and SPARC_LIVE_LOG
 Flood--river-exp109.log. Probe browsers must not use the floodsim-batch profile name.
+
+## Withdrawn (12 Dec 2026 16:06Z)
+Kyle chose "Stop the held-out check" on his card. No run started. The range stays in reports, labelled as checked on 23 test
+rivers only. The 13 pool sites (3 EXP-107 P2 passers + 10 EXP-108 passers) were never level-read and stay TEST.
