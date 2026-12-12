@@ -95,6 +95,7 @@ const nodes = [
     return { q: q[1], set, totals: cp.totals };
   };
   const off = run(null, 1.5), on = run('local', 1.5), dry = run('local', 0);
+  const net = run(null, 1.5, { stageReturns: 'net' });
   const rampd = run('local', 1.5, { stageRamp: 8 }), rampG = run('local', 1.5, { stageRamp: 8 }, true);
   check("stageRamp: the level an outfall sees rises from its invert (8 m) to its cell's water (11.5 m) over the ramp (benchmarks/compound K12)", Math.abs(rampd.set[0] - (8 + 3.5 * 2 / 8)) < 1e-6 && Math.abs(rampd.set[1] - (8 + 3.5 * 4 / 8)) < 1e-6, JSON.stringify(rampd.set));
   check('stageRamp: a gated outfall is not ramped (it would drain against a low level)', rampG.set.every(z => Math.abs(z - 11.5) < 1e-6), JSON.stringify(rampG.set));
@@ -102,6 +103,8 @@ const nodes = [
   check("tailwater 'local': the outfall sees its cell's water (bed 10 + 1.5 m)", on.set.length > 0 && on.set.every(z => Math.abs(z - 11.5) < 1e-6), JSON.stringify(on.set));
   check("tailwater 'local': water running up the pipe is taken from the cell and booked", Math.abs(on.q - 0.3) < 1e-6 && Math.abs(on.totals.outfallDrawn - 0.6) < 1e-6 && on.totals.outfallReturned === 0, `${on.q}, drawn ${on.totals.outfallDrawn}`);
   check("tailwater 'local': a dry cell leaves the outfall at its invert (a free fall)", dry.set.every(z => z === 8), JSON.stringify(dry.set));
+  check("stageReturns 'net' (EXP-2026-704): backflow up the pipe is not put on the cell, it is booked as water the stage pushed in (0.3 m³/s over two 2 s intervals)", Math.abs(net.q) < 1e-12 && Math.abs(net.totals.stageBackflow - 1.2) < 1e-6 && !('outfallDrawn' in net.totals), `${net.q}, stage ${net.totals.stageBackflow}`);
+  check("stageReturns: off by default ('gross' keeps F30 as it was; no stageBackflow key)", !('stageBackflow' in off.totals));
   let threw = false; try { new Coupler({ rainRate: 0 }, { nodes: nodesL, pipes: [], inlets: [], opts: DESIGN_DEFAULTS }, { index: () => 0 }, new Float32Array(4), { tailwater: 'tide' }); } catch { threw = true; }
   check('an unknown tailwater rule is refused', threw);
 }

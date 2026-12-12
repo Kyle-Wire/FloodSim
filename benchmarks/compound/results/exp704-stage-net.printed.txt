@@ -1,0 +1,35 @@
+ran K3 stage in 198 s
+ran K6 stage in 238 s
+ran K8 stage in 169 s
+ran K10 stage in 207 s
+ran K11 stage in 162 s
+ran K12 stage in 204 s
+PASS  K3 stage  sag level = tide (1.50 ± 0.03 m): 1.500 (want 1.500)
+PASS  K3 stage  surface books (rel ≤ 1e-6): -3.1e-13 (want ≤ 1e-6)
+PASS  K3 stage  SWMM continuity (≤ 1 %): -0.743 % (want ≤ 1 %)
+PASS  K3 stage  no water from nowhere (net taken from the outfall cell within 10 %): 1125 m³ taken (want 1135 m³ gained)
+PASS  K6 stage  sag level = tide (1.50 ± 0.03 m): 1.500 (want 1.500)
+PASS  K6 stage  peak ≥ 1.47 m: 1.500 (want ≥ 1.470)
+PASS  K6 stage  surface books (rel ≤ 1e-6): -2.6e-13 (want ≤ 1e-6)
+PASS  K6 stage  SWMM continuity (≤ 1 %): -0.927 % (want ≤ 1 %)
+PASS  K6 stage  no water from nowhere (net taken from the outfall cell within 10 %): 902 m³ taken (want 912 m³ gained)
+FAIL  K8 stage  river level at the outfall = sill reference (± 0.08 m): 1.945 (want 1.536)
+FAIL  K8 stage  sag level = river level at the outfall (± 0.05 m): sag dry, river 1.945 (want equal)
+PASS  K8 stage  surface books (rel ≤ 1e-6): -2.4e-13 (want ≤ 1e-6)
+FAIL  K8 stage  SWMM continuity (≤ 1 %): -26 % (want ≤ 1 %)
+FAIL  K8 stage  no water from nowhere (net taken from the outfall cell within 10 %): 4 m³ taken (want 14 m³ gained)
+FAIL  K10 stage  sag level = river level at the outfall (± 0.05 m): sag dry, river 1.945 (want equal)
+PASS  K10 stage  surface books (rel ≤ 1e-6): 1.6e-13 (want ≤ 1e-6)
+FAIL  K10 stage  SWMM continuity (≤ 1 %): -3.703 % (want ≤ 1 %)
+FAIL  K10 stage  no water from nowhere (net taken from the outfall cell within 10 %): -219 m³ taken (want -209 m³ gained)
+FAIL  K11 stage  sag level = river level at the outfall (± 0.05 m): sag dry, river 1.911 (want equal)
+PASS  K11 stage  surface books (rel ≤ 1e-6): 1.6e-12 (want ≤ 1e-6)
+FAIL  K11 stage  no water from nowhere (net taken from the outfall cell within 10 %): 0 m³ taken (want 2 m³ gained)
+PASS  K12 stage  sag level = tide (1.50 ± 0.03 m): 1.500 (want 1.500)
+PASS  K12 stage  manhole head never above tide + 0.05 m: 1.510 at 5898 s (want ≤ 1.550)
+PASS  K12 stage  sag never above 1.53 m: 1.500 (want ≤ 1.530)
+PASS  K12 stage  surface books (rel ≤ 1e-6): -1.4e-14 (want ≤ 1e-6)
+PASS  K12 stage  SWMM continuity (≤ 1 %): -0.49 % (want ≤ 1 %)
+PASS  K12 stage  no water from nowhere (net taken from the outfall cell within 10 %): 1128 m³ taken (want 1135 m³ gained)
+wrote benchmarks/compound/results/2026-12-12T16-22-34-563Z.json
+stage: 3 of 6 cases pass

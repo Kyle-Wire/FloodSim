@@ -19,3 +19,26 @@ Champion commit: main (after PR 77)   Candidate branch: claude/core-stage-backfl
 5. **Cost.** CPU only, ~15 min in the cloud, 0 GPU. Standing approval 11 Dec (coordinator).
 
 ## Result (append only, never edit the lines above)
+
+**12 Dec 2026, cloud CPU, ~20 min, 0 GPU. Verdict: FAIL on the pass line as written (3 of 6 cases); the fix works
+where backflow happens.** Printed results: benchmarks/compound/results/exp704-stage-{gross,net}.printed.txt (both runs
+wrote the same timestamped JSON, so it was dropped; the printed lines are the record).
+
+| case | backflow? | gross: taken / gained (m³) | net: taken / gained (m³) | no-water-from-nowhere |
+|---|---|---|---|---|
+| K3 tide up the drain | yes | 0 / 1135 | 1125 / 1135 | FAIL -> PASS |
+| K6 rain + tide | yes | 0 / 912 | 902 / 912 | FAIL -> PASS |
+| K12 tide, hot start | yes | 0 / 1135 | 1128 / 1135 | FAIL -> PASS |
+| K8 river, sill | ~none | 0 / 14 | 4 / 14 | FAIL -> FAIL |
+| K10 river in flood | net outflow | 0 / −209 | −219 / −209 | FAIL -> FAIL (5 % off; the check's 10 % band is negative here, so it cannot pass) |
+| K11 pond | ~none | 0 / 2 | 0 / 2 | FAIL -> FAIL |
+
+- Every other stage check is unchanged pass/fail (sag levels, peaks, SWMM continuity to 3 decimals, surface books).
+  K8, K10, K11 fail their level checks under 'stage' on main too: outfalls there never see the local water (F31,
+  fixed by 'local'); their volumes are a few m³ and are not this fault.
+- Where tide water runs up the pipes, net books it within 0.6 to 1.1 % of what the street gained; gross put it on
+  the cell as well (F30), which is the doubling compound's verifier saw at Hamilton.
+- Hamilton CR itself not rerun (GPU). Prediction for it stands: combined balance from −0.42 % to within ±0.05 % with
+  stageNet on; tidal's TR can test it.
+- Decision: keep `stageReturns: 'net'` (app `stageNet`) off by default and offer it to the shore-outfall runs
+  (tidal, compound, sea level). Default change only after a real-event run with an independent check.
