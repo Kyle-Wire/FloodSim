@@ -169,7 +169,11 @@ Owner: thread "Fix shared FloodSim solver faults" (from 12 Dec 2026). EXP 700s. 
   (20.25 h = 3 x 405 min after the fill) and wrote no gauge_cells.json because its gauge got no watch (cell a wall,
   outside the area or off the grid; dropped silently). Fix on branch claude/core-gauge-watch-12120131:
   `steadyTest.gaugeSnap` (off), a start-of-run warning, run queues skip unfiled runs. Probe on THE-COW pending.
-- Queue: FLD-E5 books (with Compound EXP-504), BR-4 bridge still water (from Surge, PR 70), exp.py GPU-cap check (CHI).
+- BR-4 GPU still water (from Surge): not a bridge fault. The same basin drifts 6.28e-6 m/s with no loss and 6.37e-6
+  with K 0.42 (bridge/RESULTS.md, 5 Dec, SwiftShader): the GPU solver's fp32 lake-at-rest floor on that bed sits above
+  the registered 1e-6 rule. The registered fail stands; later bridge rules should be "loss on adds < 1e-6 over off".
+- FLD-E5 SWMM outfall books: Compound runs EXP-504; Core verifies a passing variant (K-cases + SLR EXP-600 repro).
+- exp.py GPU-cap check: CHI PR 246 (use / raise verbs, gate refuses a spent cap).
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads
