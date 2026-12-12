@@ -7,6 +7,10 @@ A Geofabrik state extract (ODbL, the same data) on disk answers the one query sr
 Each way comes back whole (as "out geom" gives it) when any of its nodes is in the box or a segment crosses it; a
 building multipolygon comes back with its member ways' geometry when any member touches the box.
 Needs pyosmium (pip install osmium). The answer carries the extract's file name and replication timestamp.
+
+--merge (server: FLOODSIM_OSM_MERGE=1): read EVERY extract whose box covers the area and join the answers by element id.
+Without it the smallest covering extract with any answer wins, which near a state line can be the neighbour's
+(Geofabrik state boxes overlap; river EXP-107, 12 Dec 2026), missing roads and buildings on the home side.
 """
 import argparse, glob, json, os, sys
 import osmium
@@ -68,16 +72,30 @@ def extract(path, w, s, e, n):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--dir", required=True); ap.add_argument("--bbox", required=True)
+    ap.add_argument("--merge", action="store_true", help="join every covering extract (default: the smallest covering one with an answer)")
     ap.add_argument("--compare", help="an Overpass answer for the same box (JSON): print how the extract's answer differs, write nothing else"); a = ap.parse_args()
     w, s, e, n = map(float, a.bbox.split(","))
     files = sorted(f for f in glob.glob(os.path.join(a.dir, "*.osm.pbf")) + glob.glob(os.path.join(a.dir, "*.osm")) if covers(f, w, s, e, n))
     if not files: print(f"no extract in {a.dir} covers {a.bbox}", file=sys.stderr); sys.exit(3)
-    best = None
-    for f in sorted(files, key=os.path.getsize):               # the smallest covering extract first (a city cut before its state)
-        els = extract(f, w, s, e, n)
-        if best is None or len(els) > len(best[1]): best = (f, els)
-        if els: break
-    f, els = best
+    if a.merge:
+        # every covering extract; an element in two of them keeps the copy with more geometry (a way cut at one
+        # extract's edge is left out there, so the whole copy wins)
+        size = lambda x: len(x.get("geometry") or []) + sum(len(m.get("geometry") or []) for m in x.get("members") or [])
+        got, used = {}, []
+        for f in sorted(files, key=os.path.getsize):
+            els = extract(f, w, s, e, n)
+            if els: used.append(f)
+            for x in els:
+                k = (x["type"], x["id"])
+                if k not in got or size(x) > size(got[k]): got[k] = x
+        els = list(got.values()); f = used[0] if used else files[0]; names = [os.path.basename(u) for u in used] or [os.path.basename(f)]
+    else:
+        best = None
+        for f in sorted(files, key=os.path.getsize):               # the smallest covering extract first (a city cut before its state)
+            els = extract(f, w, s, e, n)
+            if best is None or len(els) > len(best[1]): best = (f, els)
+            if els: break
+        f, els = best; names = [os.path.basename(f)]
     if a.compare:
         ref = json.load(open(a.compare, encoding="utf-8"))["elements"]; A = {(e["type"], e["id"]): e for e in ref}; B = {(e["type"], e["id"]): e for e in els}
         kind = lambda e: next((k for k in KEYS if k in e.get("tags", {})), "other")
@@ -90,7 +108,7 @@ def main():
         return
     try: ts = osmium.io.Reader(f).header().get("osmosis_replication_timestamp") or ""
     except Exception: ts = ""
-    json.dump(dict(version=0.6, generator="FloodSim tools/osm_local.py", osm3s=dict(timestamp_osm_base=ts, copyright="OpenStreetMap contributors, ODbL 1.0", extract=os.path.basename(f)), elements=els), sys.stdout)
+    json.dump(dict(version=0.6, generator="FloodSim tools/osm_local.py", osm3s=dict(timestamp_osm_base=ts, copyright="OpenStreetMap contributors, ODbL 1.0", extract=",".join(names)), elements=els), sys.stdout)
 
 
 if __name__ == "__main__":

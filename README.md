@@ -1613,7 +1613,11 @@ segment crosses it, building multipolygons with their members' geometry. `--comp
 how an extract's answer differs from a saved Overpass one. The data is as old as the extract: its replication
 timestamp rides in the answer (`osm3s.timestamp_osm_base`). Why: overpass-api.de banned the build machine's address
 and the mirrors fail for hours; it also keeps the boxes being built off other people's servers. Test:
-`tests/run-osmlocal-tests.mjs`.
+`tests/run-osmlocal-tests.mjs`. Near a state line (12 Dec 2026): Geofabrik state boxes overlap, and by default the
+smallest covering extract with any answer wins, which can be the neighbour state's and miss the home side's roads and
+buildings. `FLOODSIM_OSM_MERGE=1` (`--merge` on the tool, off by default) reads every covering extract and joins them by
+element id, keeping the copy with more geometry; `osm3s.extract` then lists every file used. Answers already in the
+cache are not redone: clear those boxes' cache entries to rebuild them.
 
 **Caching.** `server/server.mjs` proxies an allowlist of open-data hosts and caches responses in `.cache/`, so rebuilding
 an area is instant and works offline. Overpass is the least reliable source (public servers return 429/504 under load). A

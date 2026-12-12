@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osm version="0.6" generator="test">
+ <bounds minlat="40.0" minlon="-74.07" maxlat="40.07" maxlon="-74.03"/>
+ <node id="31" lat="40.0300000" lon="-74.0450000" version="1"/><node id="32" lat="40.0300000" lon="-74.0350000" version="1"/>
+ <way id="300" version="1"><nd ref="31"/><nd ref="32"/><tag k="highway" v="service"/></way>
+</osm>

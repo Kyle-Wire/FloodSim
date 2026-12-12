@@ -78,7 +78,7 @@ function osmLocalBox(body) {
 function osmLocal(body) {
   const box = osmLocalBox(body); if (!box) return Promise.resolve(null);
   return new Promise((ok, fail) => {
-    const py = spawn(process.env.FLOODSIM_PYTHON || 'python', [join(root, 'tools', 'osm_local.py'), '--dir', OSM_DIR, '--bbox=' + box.join(',')], { stdio: ['ignore', 'pipe', 'pipe'] });
+    const py = spawn(process.env.FLOODSIM_PYTHON || 'python', [join(root, 'tools', 'osm_local.py'), '--dir', OSM_DIR, '--bbox=' + box.join(','), ...(process.env.FLOODSIM_OSM_MERGE === '1' ? ['--merge'] : [])], { stdio: ['ignore', 'pipe', 'pipe'] });
     const out = []; let err = '';
     py.stdout.on('data', (c) => out.push(c)); py.stderr.on('data', (c) => { err += c; });
     py.on('error', fail);

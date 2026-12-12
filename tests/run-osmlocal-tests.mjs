@@ -20,6 +20,17 @@ ok(ids === 'relation200 way100 way101', `the box's building, the road that only 
 ok(j.elements?.find(e => e.id === 101)?.geometry.length === 2 && j.elements.find(e => e.id === 200).members.every(m => m.geometry?.length >= 4), 'ways whole with geometry; relation members carry theirs');
 ok(spawnSync(py, [join(root, 'tools', 'osm_local.py'), '--dir', dir, '--bbox=-75,41,-74.9,41.1']).status === 3, 'a box no extract covers exits 3 (the server then tries the public servers)');
 
+// near a state line (river EXP-107, 12 Dec 2026): a smaller neighbour extract whose box also covers the area
+const two = mkdtempSync(join(tmpdir(), 'osm-local-')); copyFileSync(join(here, 'fixtures', 'osm-local.osm'), join(two, 'home.osm'));
+copyFileSync(join(here, 'fixtures', 'osm-local-neighbour.osm'), join(two, 'neighbour.osm'));
+const run2 = (...x) => JSON.parse(spawnSync(py, [join(root, 'tools', 'osm_local.py'), '--dir', two, '--bbox=-74.06,40.005,-74.04,40.06', ...x], { encoding: 'utf8' }).stdout || '{}');
+const ids2 = (j) => (j.elements ?? []).map(e => `${e.type}${e.id}`).sort().join(' ');
+const plain = run2(), merged = run2('--merge');
+ok(ids2(plain) === 'way300', `default unchanged: the smallest covering extract with an answer wins, even the neighbour (${ids2(plain)})`);
+ok(ids2(merged) === 'relation200 way100 way101 way300' && merged.osm3s.extract === 'neighbour.osm,home.osm', `--merge joins every covering extract (${ids2(merged)}; ${merged.osm3s?.extract})`);
+const one = JSON.parse(spawnSync(py, [join(root, 'tools', 'osm_local.py'), '--dir', dir, '--bbox=-74.06,40.005,-74.04,40.06', '--merge'], { encoding: 'utf8' }).stdout || '{}');
+ok(ids2(one) === ids && one.osm3s.extract === 'fixture.osm', '--merge with one extract gives the same answer as without')
+
 // through the server's proxy, with the app's own reader
 const port = 18766 + Math.floor(Math.random() * 500);
 const srv = spawn(process.execPath, [join(root, 'server', 'server.mjs'), String(port)], { env: { ...process.env, FLOODSIM_OSM_DIR: dir, FLOODSIM_PYTHON: py }, stdio: ['ignore', 'pipe', 'pipe'] });
