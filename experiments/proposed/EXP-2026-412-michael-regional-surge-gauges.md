@@ -32,6 +32,10 @@ Champion commit: main ea6fae7   Candidate branch/commit: claude/project-thread-2
    - Bathymetry/topography: NOAA STOFS-3D-Atlantic mesh `hgrid.ll` (NODD, public), node depths averaged into
      1/96 deg cells (~1.1 km) over 88.5-82.0 W, 26.5-31.0 N; cells with no node = land wall. Datum taken as NAVD88
      (mesh is xGEOID20B; difference a few cm, noted).
+   - Clarified 12 Dec before any run (the wind line below was garbled as first written): best-track Vmax is the
+     1-min 10 m wind including motion. Symmetric surface max Vs = Vmax - 0.6 Vt; gradient max Vgm = Vs / 0.9;
+     B = rho_a e Vgm^2 / dP, clamped to [1, 2.5]. Surface 1-min wind = 0.9 Vg(r) rotated 20 deg inward + 0.6 Vt
+     rotated 20 deg to the left of motion; stress uses that x 0.893 (10-min).
    - Track: HURDAT2 AL142018, linear in time between fixes. Holland (1980) profile; B from gradient-level Vmax and
      dP = 1013 hPa - Pc; Vmax at gradient level = (Vmax_1min - 0.6 Vtrans)/0.9 ... applied as: surface wind =
      0.9 x Holland gradient wind, rotated 20 deg inward, + 0.6 x translation rotated 20 deg (Lin & Chavas 2012 form),
