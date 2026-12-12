@@ -10,3 +10,9 @@ Champion: the beach84 probe build (synthetic drains, 11 Dec)   Candidate: CR set
 5. **Cost.** CPU ~15 min, no solver, no GPU. Cheaper: none (needs a build).
 
 ## Result (append only, never edit the lines above)
+12 Dec 2026 (CPU, THE-COW, scratch FloodSim-cr508 = df0c3fe + PR 67 local merge b15c0ea; sparc-scratch\compound-probe\exp508\; not independently checked). FAIL on (b): beach84 drops out for H3.
+- (a) PASS: real build 104 grates, none on the grown mask, none > 0.5 m below its node, 0 of 104 on tide-blind outlets.
+- (b) FAIL: no grate within 50 m of the sensor (nearest real basin 88 m, J119, ground 1.70 m, above the 1.40 tide peak; 243 m of pipe to shore outfall O98X -2.40 m with tide stage). Real build has manhole J98 at nearly the synthetic J91's spot, connected to the tide-fed outfall, but closed (no grate). Synthetic: 98 grates, all to tide-blind outlets; J91 (73 m from the sensor) drained 630 m to off-site O116X (-4.17).
+- (c) PASS: land sill 1.57 m (2 m cells 1.59; tidal's crest 1.72) vs 1.40 Rockaway Inlet; clears Inwood's 1.50 by only ~7 cm.
+- Prediction: right on the synthetic build and the sill, wrong on the real build (I did not read tidal's 11 Dec drainpath result before writing it: no city basin within 88 m).
+- Sensor: FloodNet delta 8.27 in; tidal does not flag its position. It logged five floods 27-30 Sep 2023, about one tide apart, peak 16.65 in on 29 Sep (level ~1.45 m, below the sill): a real opening into the hollow probably exists that the city's basin data does not show (inference). Adding a grate because the sensor needs one is not allowed; only with outside evidence (e.g. a street photo of a basin at the north end of Beach 84 St).
