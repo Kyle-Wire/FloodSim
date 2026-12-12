@@ -52,3 +52,17 @@ known outfall half-fill (compound B5, negative), now the stub's own 1 m half. Bo
 the outfall. Prediction: a 0.5 m stub with lengthening off (SWMM would otherwise stretch it back to ~2.4 m) cuts K5's
 corrected error to about a quarter, −0.9 % (±0.4), K1 to about −0.5 %, at the cost of a shorter SWMM step. Pass line
 for part 3: K1, K5, K9 corrected within 1 % with no other case leaving 1 %, and the run taking under twice the time.
+
+**Part 3 result (A2), 12 Dec ~03:20Z, stub 0.5 m, lengthening off, shaft correction on.** K5 −1.88 %, K9 −1.91 %
+(from −3.45: halved, not quartered), **K1 −3.95 %** (from −1.81: worse; its raw SWMM figure is −0.29 %). Run time
+unchanged. **A2 fails its pass line.** K1 does not follow the half-fill scaling, so the outfall-end error is not one
+simple term: on an open tidal outfall the tide's own flow through the outfall pipe and the shafts it fills are booked
+differently from water that came down from the street, and the correction should not be applied blind there.
+
+**Verdict.** Kept, behind a switch: the shaft-water correction as a *reporting* term (`SWMM.continuity(rpt, swmm.shaft)`,
+off unless asked; the app and every existing caller unchanged). It is exact on a network with no imposed outfall stage
+(unit test) and takes six sandbox cases from +0.1-0.3 % to within 0.06 %. Not kept: the storage-node stub, the
+0.5 m stub. `outfallStub` stays off and unfit for runs. Still open (FLD-E5b, Core): the outfall-end books where a stage
+is imposed (K1, K5, K9 with any stub; K5 without one has 9 m³ of tide behind a shut gate and is only unscored).
+Next most informative step: a T2 ledger at the outfall node on K1 alone (SWMM outfall flow integrated vs. the change in
+the last conduit's volume, per step), to split booked backflow from the boundary half-fill.
