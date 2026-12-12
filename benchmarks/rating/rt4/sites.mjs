@@ -155,7 +155,9 @@ async function main() {
     const o = out.at(-1); console.log(`[${i + 1}/${rows.length}] ${o.drawRank} ${o.id} ${o.state}: ${o.role}${o.why ? ' — ' + o.why : ''}${o.ok ? `, inflow ${o.up} m above` : ''}`);
   }
   const n = (k) => out.filter(o => o.role === k).length;
-  if (!only) fs.writeFileSync(path.join(here, 'sites.json'), JSON.stringify({ made: new Date().toISOString(), rule: 'rt3/sites.mjs rule(), OSM from local extracts', sites: out }, null, 1));
+  // --site merges its row into sites.json; without it every row is written
+  const file = path.join(here, 'sites.json'), prev = only && fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).sites.filter(p => !out.some(o => o.id === p.id)) : [];
+  fs.writeFileSync(file, JSON.stringify({ made: new Date().toISOString(), rule: 'rt3/sites.mjs rule(), OSM from local extracts', sites: [...prev, ...out].sort((p, q) => p.drawRank - q.drawRank) }, null, 1));
   console.log(`${n('reserve')} reserves, ${n('excluded')} excluded, ${n('deferred')} deferred (no OSM extract)`);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

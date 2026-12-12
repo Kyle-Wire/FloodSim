@@ -14,7 +14,7 @@ if not covers(path, w, s, e, n): sys.exit(3)
 NODE = re.compile(r'^(dam|weir|lock_gate|waterfall|rapids)$'); CTRL = re.compile(r'^(dam|weir|lock_gate)$')
 LINE = re.compile(r'^(river|stream|canal|ditch|drain)$'); TUN = re.compile(r'culvert|yes')
 els = []
-for o in osmium.FileProcessor(path, osmium.osm.NODE | osmium.osm.WAY).with_locations():
+for o in osmium.FileProcessor(path, osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter("waterway", "bridge")):
     t = o.tags; ww = t.get('waterway')
     if o.is_node():
         if ww and NODE.match(ww) and o.location.valid() and w <= o.location.lon <= e and s <= o.location.lat <= n:
