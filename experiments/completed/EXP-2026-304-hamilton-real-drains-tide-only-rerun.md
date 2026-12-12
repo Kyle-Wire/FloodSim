@@ -111,7 +111,11 @@ The verifier adds stageNettedM3 back before judging the +/-0.05 % line and repor
 - R3: combined balance PASS (-0.021 %, both 0.1 % and +/-0.05 %; netted 4 m3, multiPipeReturns 2; SWMM external inflow minus
   coupler inflow = stageBackflow within 1 m3). SWMM's own continuity: -1.52 % raw, -0.53 % shaft-corrected, -1.51 % with the second
   correction (field to be confirmed; if fullyCorrectedPct, this is the known FLD-E5b outlet-half term under tide). SWMM's own
-  book is NOT closed under tide; the R3 verdict rests on the combined books (-0.021 %), per Core 18:03Z. Rim in first 15 min NOT MEASURED (no first checkpoint); SWMM flooding 0 over the run.
+  book is NOT closed under tide; the R3 verdict rests on the combined books (-0.021 %), per Core 18:03Z.
+  Pipe exchange: out of the pipes onto the ground 32,839 m3 (toSurface 12,091 + outfallReturned 20,748) vs into the pipes 32,005
+  (stageBackflow 16,000 + toNetwork 16,005 = SWMM external inflow). SWMM out exceeds in by 834 m3 = network storage change +
+  SWMM's own continuity miss (~-480 m3); the combined books carry it (-0.021 %). toNetwork ~= stageBackflow is the tide loop
+  (up the shore pipes, out of grates and return outfalls, back down the inlets), not a shared counter (Core 18:04Z). Rim in first 15 min NOT MEASURED (no first checkpoint); SWMM flooding 0 over the run.
 - Predictions: bathtub within 1.5 in right; median <= 2.0 wrong; 102nd wrong; SWMM books (raw 1 %, corrected 0.3 %) wrong.
 - Engine commit f0aa648 = local unpushed merge of fd37951 + 2d9390e (PR 67) in FloodSim-tr302; an independent redo gives the same tree c4299c7 (compound, 18:01Z). Resolved: the approved build.
 ## 12. Decision
