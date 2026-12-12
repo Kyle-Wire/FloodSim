@@ -1,5 +1,5 @@
 {
- "made": "2026-12-12T06:22:17.996Z",
+ "made": "2026-12-12T06:54:36.306Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -1953,6 +1953,58 @@
     }
    ],
    "checked": "2026-12-12T06:22:17.992Z"
+  },
+  {
+   "id": "06102500",
+   "project": "RT-3 06102500 A dry",
+   "run": "2026-12-12_015329",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Teton River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 1,
+     "wetCells": 32,
+     "deepCells": 32,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 9,
+      "driftMm": 0
+     }
+    },
+    {
+     "step": 2,
+     "gaugeShare": 1.0008,
+     "wetCells": 32,
+     "deepCells": 32,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9999,
+     "wetCells": 31,
+     "deepCells": 31,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 6
+    }
+   ],
+   "checked": "2026-12-12T06:54:36.304Z"
   }
  ]
 }
