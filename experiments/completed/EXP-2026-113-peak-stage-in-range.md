@@ -1,6 +1,6 @@
 # EXP-2026-113: Does the river error at observed flood peaks match the error near bankfull? (short proposal, T1)
 
-Model / component: river level range   Owner: Improve river flooding, cycle 2   Date: 12 Dec 2026   Status: Proposed
+Model / component: river level range   Owner: Improve river flooding, cycle 2   Date: 12 Dec 2026   Status: Done (no verdict)
 Champion commit: main ea6fae7 (saved RT-3 config A runs, c605000)   Candidate: none   Flood type: river
 
 1. **Question.** H3: does the level error carry from ~Q2 (where the range was measured) to flood peaks? Uses only saved runs:
@@ -19,3 +19,10 @@ Champion commit: main ea6fae7 (saved RT-3 config A runs, c605000)   Candidate: n
 5. **Cost.** Seconds of CPU. No GPU. Cheaper test: none left; GPU steps at higher flows only after this.
 
 ## Result (append only, never edit the lines above)
+12 Dec 2026 ~19:15Z, cloud CPU, `benchmarks/cycles/c4/peakerr/peakerr.py` -> peakerr.json, peakerr.png.
+**NO VERDICT: only 3 gauges have a clean ≥ 2 × Q2 peak inside the stepped flow range (needed 6; predicted 8-11, wrong).**
+Most peaks sit just above each run's top step (e.g. VA 207 vs 193, NH 42.8 vs 39.1 m³/s). The three that can be read agree:
+NE 06836500 peak +0.29 vs bankfull +0.43 (4 peaks up to 9.4 × Q2), WY 09258050 +0.65 vs +0.52 (up to 5.6 ×), CA 10265150
+−0.51 vs −0.32. All within 0.30 m, consistent with "the range carries", but 3 gauges decide nothing.
+Learned: the saved runs stop just under the flood peaks; reading the range at flood flows needs new steady steps at the
+observed peak flows (GPU). Lighter tests for H3 are now exhausted.

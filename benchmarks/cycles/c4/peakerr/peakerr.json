@@ -1,0 +1,63 @@
+{
+ "rows": [
+  {
+   "site": "06836500",
+   "n_peaks": 4,
+   "q_over_q2": [
+    2.73,
+    3.65,
+    9.38,
+    5.3
+   ],
+   "peak_errors": [
+    0.441,
+    0.016,
+    0.428,
+    0.161
+   ],
+   "peak_err": 0.294,
+   "bankfull_err": 0.429,
+   "diff": -0.135,
+   "over": false
+  },
+  {
+   "site": "09258050",
+   "n_peaks": 4,
+   "q_over_q2": [
+    5.57,
+    2.46,
+    2.28,
+    2.07
+   ],
+   "peak_errors": [
+    0.816,
+    0.671,
+    0.627,
+    0.637
+   ],
+   "peak_err": 0.654,
+   "bankfull_err": 0.521,
+   "diff": 0.133,
+   "over": false
+  },
+  {
+   "site": "10265150",
+   "n_peaks": 2,
+   "q_over_q2": [
+    2.06,
+    2.09
+   ],
+   "peak_errors": [
+    -0.48,
+    -0.547
+   ],
+   "peak_err": -0.514,
+   "bankfull_err": -0.323,
+   "diff": -0.191,
+   "over": false
+  }
+ ],
+ "n": 3,
+ "n_over": 0,
+ "verdict": "NO VERDICT (< 6 gauges)"
+}

@@ -139,6 +139,15 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   - NY unscored: needs USGS daily values on a lidar flight day (new lidar or recovered record).
   - Carve impact on water level never run on GPU: only if a gauge-free bed estimate passes its worst-site rule.
   - App: a gauge on a wall cell is dropped silently (core EXP-700 warning + gaugeSnap off by default).
+  STANDARD CYCLE 2 (from 12 Dec 2026, thread "Improve river flooding, cycle 2", `benchmarks/cycles/c4/STAGES-1-4.md`):
+  - D1: the low readers CO and SD sit inside the model's own ±50 m level spread (steep: 30 m of gauge position = 2.0 / 0.5 m)
+    and measure in sections 12-25× smaller than the model channel (gauge control sections). CA = flume, RI = structure. The
+    "natural controls" lead is mostly a gauge-site property; demoted. Chart `c4/lowreaders/lowreaders.png`.
+  - D2: the stated range was measured at 0.5-2 × Q2; flood-flow transfer untested. Jarrett n (H5) dropped on paper.
+  - EXP-2026-111 (T2 CPU): 1D backwater forecast of the G36 carve drops FAIL (2 of 4). No 1D forecasts for a reach carve.
+  - EXP-2026-112 (CPU, THE-COW): 22 of 23 DEV gauges have an observed flood-peak stage at >= 2 × Q2 (57 peaks): GO.
+  - EXP-2026-113 (CPU): only 3 gauges have such a peak inside the saved runs' flow range: no verdict (the 3 agree within 0.30 m).
+    Reading the range at flood flows needs steady steps at the observed peak flows (GPU, proposal next).
 
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11).
