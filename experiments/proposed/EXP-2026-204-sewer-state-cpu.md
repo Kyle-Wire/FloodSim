@@ -82,3 +82,7 @@ Caveat: the Linden worst node must be identified before reading any Linden arm f
   setStage every 2 s; starting water 0 m3 as in the run. The first 30 min show nothing (tide -0.54 to -0.58 m, below the
   lowest edge ground -0.01 m; crossing at ~2.2 h). A held-level check at 1.0 m holds 74 cells within 0-1 mm median,
   books close 9e-10 %. A 3 h check of the real crossing follows.
+- Linden 3 h check, real series (device 6777077): tide crosses the lowest edge ground at 7,800 s; wet edge cells 12 at
+  7,920 s rising to 57 of 96 by 3 h (tide 0.466 m); cells below the tide hold it within 0-2 mm median (max 14 mm);
+  edge flow reverses at ~8,800 s, 3,242 m3 net in by 3 h; O73 = tide at every 6-min mark; books close 2e-11 %
+  (SWMM +2.4 % at 3 h). The replay now carries the GPU run's tide boundary.
