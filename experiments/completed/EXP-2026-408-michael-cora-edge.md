@@ -21,3 +21,20 @@ Champion commit: main   Candidate branch/commit: claude/project-thread-f9f6rh   
 5. **Cost.** CPU minutes; one 289 MB public file. No GPU.
 
 ## Result (append only, never edit the lines above)
+12 Dec 2026, `cora-michael.py` on NOAA CORA-GEC daily_max_201810.nc (Oct 9-11), the 81 scorable TEST marks of
+EXP-407 (none dropped for want of a CORA node). results/michael-cora.json, residuals/michael-cora.csv,
+chart results/16-surge-michael-edges.png.
+
+- Non-wave (11 marks, 5 cells): gauge 0.411 m (16 in), CORA-shaped 0.988 m (39 in), both low. Gain -0.58 m.
+  **Verdict: DOES NOT HOLD.** Open coast (70): gauge 19 in, CORA 22 in, both low.
+- CORA's own peak at the gauges is far below the record where the storm hit hardest: Panama City CORA 1.14 m (MSL)
+  vs observed 1.86 m (NAVD88), Apalachicola 2.12 vs 2.61; Cedar Key, far east, CORA 1.93 vs 1.72. The reanalysis
+  does not carry Michael's core surge, so its shape between gauges points the wrong way near landfall.
+- Prediction (8-12 in, gain >= 3 in) MISSED badly. Sandy (10.7 -> 7.6 in) did not carry over: Sandy's surge was
+  broad and slow, which a 500 m reanalysis on reanalysis winds resolves; Michael's was a small, fast core.
+
+**Learned.** No open edge source tried (gauge, storm sensors, CORA) recovers Michael's local peak; all read low by
+16-39 in in the bays. For past storms the only fix is a sea level from a surge model that resolves the storm core.
+For the product, which maps risk rather than replaying storms, the natural open source is NOAA's SLOSH
+maximum-of-maximums surge by hurricane category (not opened yet; a candidate for the next Stage 2 look, not a lead).
+**Decision:** no GPU on Michael; the surge thread's edge-level lead is closed for now; SEALED stays unread.
