@@ -177,6 +177,9 @@ Owner: thread "Fix shared FloodSim solver faults" (from 12 Dec 2026). EXP 700s. 
   SWMM 5.1.013+ leaves out of its stored volume. `SWMM.continuity(rpt, swmm.shaft)` adds it back (off unless asked). It is
   exact with no outfall stage (unit test 62 % to 0.05 %) and takes six sandbox cases to within 0.06 %. The other half,
   the books at an outfall with an imposed stage (K1, K5, K9), is still open as FLD-E5b. No stub variant passes; outfallStub stays off.
+- FLD-E5b, EXP-2026-702 (12 Dec, CPU): taking out the outfall half of the last pipe (L·a/2 at the imposed stage) moves
+  every case the right way but does not close the books: 2 m stub K1 +0.08 %, K5/K9 -1.6 %; 0.5 m stub K1 -3.6 %. Pass
+  line missed; kept as a reported term (`fullyCorrectedPct`, off by default). Next EXP-703: per-step outfall ledger.
 - exp.py GPU-cap check: CHI PR 246 (use / raise verbs, gate refuses a spent cap).
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
