@@ -15,3 +15,28 @@ Context: EXP-516 passed, but its verifier showed it fails if the local tide runs
 5. **Cost.** CPU ~30 min, no GPU.
 
 ## Result (append only, never edit the lines above)
+
+### Result (12 Dec 2026 ~18:55Z, THE-COW via RC, CPU; sparc-scratch\compound-probe\exp517\ exp517.json, outfalls.json, verifier.md, CHOICES.md, exp517-chart.png; fresh verifier with no logged depths redid both parts, 93 % confident)
+
+**(a) MET, (b) NOT MET: by the line, the T3 at Beach 35 waits for the shared outfall-join fix. No workaround here.**
+
+(a) Added depth by local tide shift vs Inwood:
+| shift | ×1 (≥ 1.0) | ×2 (≥ 0.7) | worst continuity |
+|---|---|---|---|
+| −20 min | 3.09 in | 1.54 in | −0.71 % |
+| −10 | 3.54 | 2.49 | −0.77 % |
+| 0 (516) | 3.08 | 2.18 | −0.83 % |
+| +10 | 2.45 | 1.43 | −0.81 % |
+×2 falls below 0.7 in beyond ~28 min early or ~16 min late. The −20 min case was predicted marginal and passed easily.
+
+(b) City outfalls vs the model's O341X (1.2 m pipe):
+| outfall | nearest street node | flow area vs O341X |
+|---|---|---|
+| ROC-651 (MS4, double 12'9" × 6') | 68.9 m | 12.6× (limit 4) |
+| ROC-670 (9' × 4') | 69.5 m | 3.0× |
+| ROC-638 (54") | 92.5 m | 1.3× |
+J225 reaches ROC-651 via J240, J330, J331 at any join reach ≥ ~70 m (today 50 m). The verifier puts ROC-651 at ~70 % as the real outlet (by position; the city data doesn't say which streets drain to it). The invert half can't be tested: the city data has no inverts, and O341X's −3.35 m sits 2.7 m below its exit ground, which isn't realistic (raising it didn't change the unshifted peaks).
+
+Outside the line (verifier, not a result): with ROC-651 joined at an assumed floor, rain adds 2.2-2.9 in (×1) and 1.4-2.2 in (×2), so the street pipes are the bottleneck, not the outlet. Tide gates are the bigger unknown: with gates on every outfall the tide-only street stays dry, yet the sensor logs dry-weather tide floods, so at least one path is open in reality.
+
+For the shared outfall-join fix (Core / ponding): (1) a longer reach alone isn't enough, because the builder would still size its own ~1.05 m pipe; it needs the city's outfall size and an invert (as-builts or survey). (2) Skip abandoned outfalls: ROC-640X (ABND) is nearer (62 m), and the current code would take its location first. (3) This line's (b) needs an invert, which open data lacks. How to handle that is a decision for the fix's own experiment.
