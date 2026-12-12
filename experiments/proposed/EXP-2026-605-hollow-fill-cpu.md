@@ -27,3 +27,12 @@ of its still water (1,316 of 20,338 m³) at 12 h, and the wet share fell from 95
    another readout of L1 (cannot separate the two halves: infiltration inside the hollow was not saved).
 
 ## Result (append only, never edit the lines above)
+
+## Amendment A1 (12 Dec 2026, ~3:00 PM ET, before any result past the first simulated minute was read)
+A timing try ran at ~1 s of wall time per simulated second (12 h would take ~12 h). So the hold is shortened to 2 h and the
+rule is restated on the rate, using L1 as the benchmark: L1 put 1,316 m³ into the hollow in 12 h (~110 m³/h average).
+Domain cut to the hollow plus the held cells within 3 cells of it (all else a wall), for speed. New rule for case A
+(infiltration off) at 2 h: hollow volume ≥ 3,950 m³ (three times L1's whole 12 h) → H-e2 dropped, the solver moves the
+water across the field; ≤ 440 m³ (L1's average rate) → H-e2 stands; between → partial. Case B (1.8 mm/h) run alongside and
+reported against A; B's 12 h outcome is not tested. Prediction for A at 2 h: 3,000-8,000 m³ (from 603's 0.4-0.7 m³/s).
+What was seen before writing this: only the first simulated minute of A (28 m³, wet share 0.92 at 0-2 m behind the rim).
