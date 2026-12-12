@@ -1,0 +1,90 @@
+{
+ "experiment": "EXP-2026-114",
+ "run": "2026-12-12_141317",
+ "project": "RT-3 03202750 A peaks",
+ "site": "03202750",
+ "commit": "5b6cf4d46ade",
+ "steady": "all steps steady",
+ "setup": "ok",
+ "gaugeCellsWithin50m": 43,
+ "stepsAsked": [
+  [
+   255.7,
+   275
+  ]
+ ],
+ "levels": [
+  {
+   "q": 255.5093141999251,
+   "qIn": 255.7,
+   "gaugeShare": 0.9993,
+   "z": 350.324,
+   "spread": [
+    350.309,
+    350.366
+   ],
+   "wetCells": 43,
+   "samples": 9,
+   "driftMm": 0,
+   "qGauge": 255.509,
+   "qOutlet": 250.57,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true
+  }
+ ],
+ "settle": {
+  "settled": true,
+  "fillH": 9.17,
+  "extraH": 0,
+  "changeLimitM": 0.01,
+  "capHours": 25.75,
+  "startLevelM": null,
+  "history": [
+   {
+    "hour": 9,
+    "p95ChangeM": 0,
+    "meanRiseM": 0,
+    "wetHa": 35.38,
+    "volumeInM3": 8440758
+   }
+  ]
+ },
+ "books": {
+  "rain": 0,
+  "inflow": 4218549.471793234,
+  "infil": 0,
+  "outflow": 4218521.163875051,
+  "outfalls": null,
+  "stored": 731616.3410236649,
+  "underdrain": 0,
+  "outletsOffsite": 0,
+  "roofs": 0,
+  "sanitary": 0,
+  "initial": 731616.7223641183,
+  "pipesStart": 0,
+  "pipesEnd": 0,
+  "gapM3": 28.689258636906743,
+  "gapShareOfInflow": 0.00000579561524030617,
+  "surfaceRel": -0.00000579561524030617,
+  "within03pct": true
+ },
+ "edge": {
+  "rimCells": 3343,
+  "wetOver": 0.05,
+  "inflow": 0,
+  "outlet": 16,
+  "side": 24,
+  "sideMaxDepthM": 0.291,
+  "sideNearestGaugeM": 433,
+  "sideDeepest": [
+   437447,
+   4164659
+  ]
+ },
+ "planEdgeLowCount": 0,
+ "buildings": 0,
+ "wallClockS": 373.765,
+ "simulatedS": 16500
+}
