@@ -50,3 +50,16 @@ near the sensor (J74, J29, J96) within 3 mm. Surface books close (Bell 5e-12 %, 
 61,200 s, GPU ran to ~95,000 s, so totals are not like-for-like).
 Reading: the coupled replay reproduces the GPU model at both sites, so arms P and O may run on it once approved.
 Caveat: the Linden worst node must be identified before reading any Linden arm far from the sensor.
+
+### Build notes after step 0 (12 Dec 2026, ~11:30Z; device commits e4f72b5, 57d1307, 5bcda87)
+- Linden's 2.77 m node gap is O73 (outfall, west edge, 317 m from the sensor): the GPU run applied the observed Kings
+  Point (8516945) tide peak 1.639 m at its outfalls; the replay has no tide. Same branch explains J26, J70, J25. Nodes
+  near the sensor agree within 3 mm. The replay gets the observed tide stage at the outfalls before any Linden node far
+  from the sensor is read.
+- Real-basin arm: DEP basins laid onto each run's own network.json (rebuilding the synthetic network in code moved
+  inverts by up to 0.22 m, so it was not used). Each basin joins the nearest pipe within 30 m. Bell 105 attached / 10
+  dropped, Wallabout 146 / 4, Linden 82 / 2. Run nodes kept with inverts within 1 mm (Bell, Wallabout), 95 of 96
+  within 3 cm (Linden).
+- Bell 10-min probe with real basins: surface books close (-4e-11 %). SWMM continuity reads -20 % at 10 min on both
+  arms (tiny volumes, ~3 m3 stored beyond in-out, likely initial node depth); the full assumed runs closed at -0.1 %.
+  Recheck at full length before reading any arm.
