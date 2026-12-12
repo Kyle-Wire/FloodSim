@@ -172,7 +172,10 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
   grate guard. NOT KEPT (median miss 3.13 vs 1.89 in; 1st St rain hollow drained dry by real grates 3-7 m away; 102nd St 6.2 in
   at the storm tide where the sensor logged none). Off-site loss 312,554 -> 68 m³. Combined balance -0.42 %: tide backflow
   through stage shore outfalls is not drawn from the canal (Core). Independent check by a fresh subagent agrees.
-- Next (CPU): outfall backflow books (Core); 1st St grate capture vs inputs; 102nd St storm-tide sensor uptime; read tidal's TR.
+- EXP-507 (T0): 1st St "dry" is the scoring cell (1.397 m) sitting 0.4 m above the street grates (water 15-17 in there);
+  grates under capacity. FloodNet lowest_point_height_delta (11.89 in) puts the sensor surface ~1.27 m -> measured level ~1.49.
+- Next: tidal EXP-2026-303 (sensor surface: point lidar vs local low + delta), Core's fix for tide backflow created at stage
+  shore outfalls; then re-read CI/CR under the fixed rule; TR (tidal) re-proposed after Core. No GPU before both land.
 
 ## Sea-level rise
 Owner: the sea-level thread (last: "Build and test sea-level rise flooding"). Record: `benchmarks/slr/FASTLOOP.md` (A1-A7).
