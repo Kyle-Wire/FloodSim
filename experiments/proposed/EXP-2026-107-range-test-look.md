@@ -62,5 +62,5 @@ Note: the approval must be recorded by Kyle or the coordinator; the owner thread
 Seen: 03080000 failed P2 twice with the same tool fault (app ends after step 1 at model 20.25 h and never writes
 gauge_cells.json; files in `benchmarks/cycles/c3/exp107/hang-03080000/`). 7 candidates remain, no spares.
 Change: one rule for any scorable count n >= 6: pass if the count inside band80 is at least k(n), the largest k with
-P(>= k | 80 % coverage) >= 0.80 (n = 8: 6, P 0.80; n = 7: 5, P 0.85; n = 6: 4, P 0.90). Fewer than 6 scorable: no verdict.
+P(>= k | 80 % coverage) >= 0.79 (n = 8: 6, P 0.797; n = 7: 5, P 0.85; n = 6: 4, P 0.90). Fewer than 6 scorable: no verdict.
 The failed site is reported as a tool fault, not as outside the band. The hang goes to the core section as a finding.
