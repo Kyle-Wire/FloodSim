@@ -6,8 +6,8 @@ Champion commit: main   Candidate branch/commit: claude/project-thread-f9f6rh (p
 1. **Question.** On a second, unseen storm, is the edge sea level still the dominant error, and does the nearest
    USGS storm sensor fix it as it did on Sandy (gauge 10.7 -> sensor 6.6 in)? Kills "sensor edge" as surge's main
    lever (S4/S5) if it does not beat the gauge by 2 in on Michael's non-wave TEST marks.
-2. **Prediction.** Written before reading. Gauge edge: median |miss| 12-24 in, leaning LOW (Michael's peak surge,
-   9-14 ft in Mexico Beach per NHC, sat 40-90 km west of Apalachicola, and the bays east of it funnel). Sensor edge:
+2. **Prediction.** Written before reading. Gauge edge: median |miss| 12-24 in, leaning LOW (the peak surge sat
+   west of Apalachicola, 40-90 km from many marks, and the bays east of it funnel; my expectation, no source opened). Sensor edge:
    5-10 in. Forecast gain >= 4 in, so the line holds. Wave-flagged open-coast marks: sensor edge reads 6-12 in LOW
    (waves and run-up on top of still water, as Sandy's open coast +9 in).
 3. **Test.** T1, CPU: fetch-michael-test.py (THE-COW), fetch-michael-gauges.py (cloud), data-check-michael.py once.
