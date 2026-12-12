@@ -161,8 +161,7 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
   The standalone Keyport creek pair is skipped as low-information GPU; the creek box runs with stageHead in later tests.
 - EXP-2026-406 (done 12 Dec, T0): Michael 2018 split by location (TEST 202 / SEALED 278 marks, by 3x4 km cell);
   4 eligible TEST boxes, 3 picked (sites-michael.json). Physics pass line rests on 2 boxes: thin.
-- Next (was: Keyport creek pair, then pin, Michael
-  location-only split, CPU data check. BR-4 still-water: Core logged it as the GPU's fp32 lake-at-rest floor (not a fault).
+- Next: pin for Michael (commit, builder, scorer), then the CPU data check on the TEST half. BR-4 still-water: Core logged it as the GPU's fp32 lake-at-rest floor (not a fault).
 
 ## Compound (rain + tide + river) and the one-run interface
 Owner: the compound thread (last: "Build and test compound flooding"). Record: `benchmarks/compound/FASTLOOP.md` (A1-A10), `INTERFACE.md`, open PR 64.
