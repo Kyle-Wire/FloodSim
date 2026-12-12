@@ -5,7 +5,7 @@ Model: FloodSim
 Feature: tide-only twin (TR) of compound's EXP-2026-506 (CR): Hamilton Beach with real NYC basins and outfalls
 Owner: tidal thread ("Improve tidal flooding under the new standard")
 Date: 12 Dec 2026
-Status: Proposed
+Status: Approved
 
 Flood type (FloodSim only): Tidal (the A10 tide-only component of Compound)
 Champion commit: main bd3ef87, every switch default
@@ -13,7 +13,7 @@ Candidate branch/commit: compound's build for EXP-2026-506 (branch eyuo30 3c816e
 (JAM-656/635/636 as shore outfalls with stage tailwater), shoreOutfalls, no grate on water; edge gauge = the EXP-2026-301 pick
 Data buckets used: DEV. The 15 Nov 2024 tide (replay date 2024-11-15) is SPENT DEV: it shaped the A5 read and has
 TO, TO-S, TI and TSH3 runs. It is chosen on purpose so TR can be set beside those runs. No TEST or SEALED value read.
-Approval: about 0.75 GPU h; asked together with CR (compound) from the coordinator.
+Approval: APPROVED by the coordinator 12 Dec 2026 14:07Z (paired with CR, about 1.5 GPU h for both, cap 2 GPU h; queue behind ponding and river). exp.py record: --by coordinator once exp.py is on THE-COW.
 Independent verifier: a reviewer who reads the run's summary.json, the build check and score.py output (not this
 thread's summary), named before the result is recorded.
 SPARC Live log or card: Flood--tidal-exp302.log
