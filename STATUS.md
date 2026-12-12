@@ -179,6 +179,8 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
   St/104th leaves compound verdicts (closed hollow, as tidal A6.2; decided 12 Dec before any rescoring; a curb survey would
   settle it). A Hamilton verdict rests on 102nd, 161st, Russell 1 and Davenport 1; a second box is still wanted before the
   next compound GPU test (A10: held-out >= 3 boxes).
+- EXP-508 (T0): beach84 has no real grate within 50 m of the Beach 84 St sensor (nearest 88 m, above the tide); real manhole J98
+  under the pocket is tide-connected but closed. Dropped for H3 unless outside evidence (street photo) shows a basin there.
 - Next: tidal EXP-2026-303 (sensor surface: point lidar vs local low + delta), Core's fix for tide backflow created at stage
   shore outfalls; then re-read CI/CR under the fixed rule; TR (tidal) re-proposed after Core. No GPU before both land.
 
