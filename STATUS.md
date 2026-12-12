@@ -58,7 +58,7 @@ whether thin-sheet advance over flat streets is too slow (compound path check, s
 |---|---|---|---|---|
 | (none) | All flood work paused 11 Dec 3:44 PM ET. New work starts with an EXP id from this repo's block (rules §1). | | | |
 | FloodSim/EXP-2026-201 | Inlet positions explain the too-deep group; drains-off bound for the too-dry sites | T3 (CPU) | Street ponding | done 12 Dec: P1 fail as written (corner = real at all 3), P2 inlets not ruled out |
-| FloodSim/EXP-2026-202 | Intake per real basin too high (Bell) without undoing Linden | T3 (CPU) | Street ponding | proposed, needs exp.py approval |
+| FloodSim/EXP-2026-202 | Intake per real basin too high (Bell) without undoing Linden | T3 (CPU) | Street ponding | done 12 Dec: FAIL (Bell 4.9 in at x0.25, Linden +4.1); intake cut dropped as a global fix |
 
 ## 6. Approved Experiment Queue
 
@@ -134,6 +134,9 @@ Owner: the ponding thread ("Improve street ponding under the new standard" from 
   37 min later. Corner rule = real basins at all 3 sites. With real positions Bell (11.1 sensor) and Wallabout (18.1) read
   dry; drains off gives 16.2 / 15.1. Bell's real grates 67 % full (intake lever); Wallabout's < 20 % full, dip holds 0.5 in
   on 2 m ground (ground/grid lever). Chart `benchmarks/pluvial/figures/09-exp201-inlet-sets.png`.
+- EXP-2026-202 (12 Dec): intake per real basin x0.5/x0.25 FAILS (Bell best 4.9 in vs 11.1; Linden +4.1 in at x0.25;
+  Wallabout dry throughout). Too-dry sites now point at the 2 m ground at the sensor and sensor position (H5, H7).
+  Chart `figures/10-exp202-intake-cut.png`. Next: EXP-2026-203 (1 m vs 2 m ground and sensor datum at Bell, Wallabout).
 - Hypotheses H1-H7 in STAGES-1-4.md. Next: EXP-2026-201 (CPU replay: assumed vs corner vs real inlets at Linden,
   Wallabout, Bell, plus drains-off bound at the two too-dry sites). EXP-2026-202 (pond intake law) only if 201's bound allows.
 
