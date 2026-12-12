@@ -1,5 +1,5 @@
 {
- "made": "2026-12-07T15:44:01.357Z",
+ "made": "2026-12-12T05:14:38.611Z",
  "rule": "rt3/REGISTRATION.md item 5; tool fields only",
  "sites": [
   {
@@ -1807,6 +1807,58 @@
    "why": "P2 fail: no gauge cell read (gauge dropped by app, no gauge_cells.json)",
    "checked": "2026-12-12T01:36:10.079Z",
    "note": "both tries ran to the planned end (model time restarts after the fill; 20.25 h = end of step 3) and saved without gauge_cells.json; earlier recorded as a hang/tool failure (corrected 12 Dec, A2 correction)"
+  },
+  {
+   "id": "01408000",
+   "project": "RT-3 01408000 A dry",
+   "run": "2026-12-12_001401",
+   "pass": true,
+   "why": null,
+   "setup": "ok",
+   "entry": [
+    "Manasquan River"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "gaugeShare": 0.9734,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 2,
+     "gaugeShare": 0.9884,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": 0,
+     "samples": 5
+    },
+    {
+     "step": 3,
+     "gaugeShare": 0.9968,
+     "wetCells": 25,
+     "deepCells": 25,
+     "steadyLevel": true,
+     "steadyFlow": true,
+     "rising": true,
+     "driftMm": null,
+     "samples": 4,
+     "rev2": {
+      "window": "20 min",
+      "samples": 7,
+      "driftMm": 0
+     }
+    }
+   ],
+   "checked": "2026-12-12T05:14:38.607Z"
   }
  ]
 }

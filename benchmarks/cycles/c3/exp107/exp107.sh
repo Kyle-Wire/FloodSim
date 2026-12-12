@@ -64,6 +64,9 @@ run1() { local id=$1 proj=$2 dx=$3 log=$4 t0 rc run pid age g1 g2 g3
         powershell.exe -NoProfile -Command "Get-CimInstance Win32_Process | ?{ \$_.Name -match 'msedge|chrome' -and \$_.CommandLine -match 'floodsim-batch' -and \$_.CreationDate -ge (Get-Date '$(date -d @$t0 '+%F %T')') } | %{ Stop-Process -Id \$_.ProcessId -Force -ErrorAction SilentlyContinue }"
         kill $pid 2>/dev/null; break; fi; fi
   done; wait $pid; rc=$?
+  # run-dry.mjs leaves its browser open when it throws (12 Dec: 01408000's Overpass failure left Edge running, and the next
+  # GPU gate waited on it): close any floodsim-batch browser this job started
+  powershell.exe -NoProfile -Command "Get-CimInstance Win32_Process | ?{ \$_.Name -match 'msedge|chrome' -and \$_.CommandLine -match 'floodsim-batch' -and \$_.CreationDate -ge (Get-Date '$(date -d @$t0 '+%F %T')') } | %{ Stop-Process -Id \$_.ProcessId -Force -ErrorAction SilentlyContinue }"
   if grep -aq "saved without gauge_cells.json" $log; then say "$proj: FAILED, saved without gauge_cells.json (app dropped the gauge; no rerun)"; return 3; fi
   if grep -aq "Overpass unavailable" $log; then touch $L/$id.overpass-failed; say "$proj: Overpass unavailable (no run); deferred, not a failure"; return 4; fi
   if grep -aq "Land cover unavailable" $log; then say "$proj: Land cover unavailable in the log (tool failure)"; return 2; fi
