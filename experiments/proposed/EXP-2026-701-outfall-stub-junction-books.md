@@ -1,7 +1,7 @@
 # EXP-2026-701: where the outfall stub's fixed ~2 m³ loss goes (FLD-E5)  (short proposal, T2)
 
 Model / component: FloodSim / SWMM network written by toINP (shared)   Owner (thread): Core ("Fix shared FloodSim solver faults")   Date: 12 Dec 2026   Status: Proposed
-Champion commit: main bd3ef87   Candidate branch: claude/core-outfall-books-* (from compound's eyuo30 94c4474, PR 73)   Flood type: Core (from Compound EXP-501..504)
+Champion commit: main bd3ef87   Candidate branch: claude/core-outfall-books-12120149 (from compound's eyuo30 94c4474, PR 73)   Flood type: Core (from Compound EXP-501..504)
 
 1. **Question.** With `outfallStub` 2 m, the near-still sandbox cases lose a fixed ~2 m³ in SWMM's own routing
    continuity (K1 +3.8 %, K5/K9 +13.3 %), while the moving-tide cases are fixed. Where does that volume go?
