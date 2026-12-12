@@ -33,3 +33,9 @@ by an empty merge of mine; it was rerun in full, same numbers on every case it p
 - Not wired into the app. The option stays in toINP (off by default, byte-identical) for the next test; it must not be used
   in any run until a variant passes every case.
 - Next: EXP-2026-504, the stub junction's storage (minimum surface area, rim) and lengthening on K1/K5/K9 with a ledger.
+
+**Correction (12 Dec, from Core, EXP-2026-701 / PR 75):** K5 without a stub never truly passed its book. Its routed
+volume is under the A1 floor, so the check was skipped (4 m³ in, 13 m³ stored: 9 m³ of tide appears behind a shut gate).
+The +13 % with the stub is mostly SWMM's own convention: surcharge storage above the crown at MIN_SURFAREA is left out of
+its stored volume (2.5 m³ in K5). Core's shaft correction (`COMPOUND_SHAFT=1`) handles that. The imposed-stage part
+stays open as FLD-E5b. The verdict "not fit for runs" stands.
