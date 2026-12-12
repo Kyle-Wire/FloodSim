@@ -78,3 +78,7 @@ Caveat: the Linden worst node must be identified before reading any Linden arm f
   The surface tide on 96 edge cells is added next for Linden.
 - The -20 % SWMM continuity at 10 min is the replay's start-up (assumed arm -20.2 %, real -19.9 %; tiny volumes, ~all
   roof water); full-length runs closed at -0.1 %.
+- Surface tide (device dbd7305, option STIDE): 96 edge cells picked by tidalEdgeCells as the GPU run did, held through
+  setStage every 2 s; starting water 0 m3 as in the run. The first 30 min show nothing (tide -0.54 to -0.58 m, below the
+  lowest edge ground -0.01 m; crossing at ~2.2 h). A held-level check at 1.0 m holds 74 cells within 0-1 mm median,
+  books close 9e-10 %. A 3 h check of the real crossing follows.
