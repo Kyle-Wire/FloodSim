@@ -1,0 +1,88 @@
+# EXP-2026-204: a full sewer at the too-dry sensors, on the CPU dip replay  (short proposal, T0-T3)
+
+Model / component: FloodSim, pipes and downstream state (shared drain settings)   Owner (thread): Improve street ponding under the new standard   Date: 12 Dec 2026   Status: Proposed
+Champion commit: main bd3ef87   Candidate: inputs only (pipe sizes, outfall head), no source edit   Flood type: Street ponding
+
+1. **Question.** EXP-201 to 203 show surface water cannot reach Bell's and Wallabout's sensors (listed points 15-17 in above
+   the nearest low) while the drains take water, but can with drains off. Was the real sewer full or backing up (H4)? Our
+   synthetic pipes start empty and are sized for a 10-yr design storm. Kills H4 at a site if even a held-full network
+   leaves the sensor cell more than 6 in short.
+2. **Prediction** (Oct storm, real basins x1, sensor-cell peak, in; EXP-201 real in brackets). Arm P (every synthetic pipe
+   diameter x0.5): Bell [dry] 0-6, Wallabout [dry] 0-4, Linden [5.5] 5.5-8. Arm O (every outfall in the window held at a
+   fixed head 0.5 m below the street at that outfall, a trunk already near full): Bell 4-14, Wallabout 2-15, Linden 6-11.
+   Books close < 0.3 %; backflow through grates appears in the grate books (backVol) in arm O.
+3. **Test.** T3, the EXP-201/202 replay, real basins, 6 runs: {Bell, Wallabout, Linden} x {P, O}, DEV storm 30 Oct 2025.
+   Before launch, the device confirms both arms build without editing FloodSim source (SWMM INP pipe sizes; outfall
+   FIXED stage), and probes 10 min that books close and heads are as set. Otherwise it stops and reports.
+4. **Pass line.** H4 earns a full proposal (GPU, 2-3 sites, and a measured-or-stated sewer state) if one arm brings BOTH
+   Bell and Wallabout within 4 in of their sensors (11.1, 18.1) while Linden stays <= 8.0 in. Dropped at a site if neither
+   arm gets it within 6 in. Anything between is reported as partial, with no follow-up without a new proposal.
+5. **Cost.** ~3.5-5 h CPU on THE-COW (6 runs at once), 0 GPU; needs exp.py approval (CPU > 1 h). Cheaper option: none
+   that shows backflow at the sensor; EXP-203 already took the static route.
+
+## Result (append only, never edit the lines above)
+
+### Note before any run (12 Dec 2026, ~08:30Z): the replay must first get pipes
+Prep found the EXP-201 replay has no pipes (free-inflow grates), so arms P and O cannot act there. Before any arm runs:
+step 0 (T2, short CPU, no approval needed) builds a pipe-coupled CPU replay as a diag script, with no FloodSim source edit:
+src/swmm.js + Coupler on each run's own network.inp, plus a shim giving the CPU solver readInlets/setInletRates.
+Its check, fixed now: on the ASSUMED network it must reproduce the GPU run's sensor-cell peak within 1.5 in and the
+surcharge of J103 at Bell (max head within 0.1 m, surcharged >= 1,000 s), and Linden within 1.5 in of 12.2. If it fails,
+204 stops there and the failure is reported. The pass line above is unchanged; real basins attach to synthetic nodes
+by S1's rule.
+
+### Step 0 result (12 Dec 2026, 10:28Z): PASS on all three clauses
+Pipe-coupled CPU replay (diag/exp204/exp204-coupled.mjs on THE-COW: src/swmm.js + Coupler + shim, each GPU run's own
+network.inp, offline, 0-61,200 s), ASSUMED network. ALL_DONE rc=0 (Linden 9,286 s, Bell 9,436 s wall).
+
+| Check | CPU coupled | GPU | Rule | Verdict |
+|---|---|---|---|---|
+| Bell sensor-cell peak | 7.14 in | 7.13 in | within 1.5 in | pass |
+| Bell J103 max head | 17.996 m | 17.994 m | within 0.1 m | pass |
+| Bell J103 surcharged | 2,376 s | 2,366 s | >= 1,000 s | pass |
+| Linden sensor-cell peak | 11.94 in | 12.09 in (ref 12.2) | within 1.5 in of 12.2 | pass |
+
+Also seen (not in the rule): Bell J22 17.911 vs 17.905 m (1,010 vs 956 s), J118 17.835 vs 17.826 m (944 vs 884 s);
+Bell max-head CPU-GPU over 132 nodes mean +0.001 m, RMSE 0.018 m, worst 0.092 m. Linden over 114 nodes mean -0.064 m,
+RMSE 0.37 m, worst 2.77 m at an unidentified node (suspect: culvert links the GPU run had and the replay lacks); nodes
+near the sensor (J74, J29, J96) within 3 mm. Surface books close (Bell 5e-12 %, Linden -1.5e-12 %); SWMM continuity
+-0.09 % / -0.11 %; no flooding, no backflow. Grate intakes near the sensors run 3-13 % below the GPU's (CPU stops at
+61,200 s, GPU ran to ~95,000 s, so totals are not like-for-like).
+Reading: the coupled replay reproduces the GPU model at both sites, so arms P and O may run on it once approved.
+Caveat: the Linden worst node must be identified before reading any Linden arm far from the sensor.
+
+### Build notes after step 0 (12 Dec 2026, ~11:30Z; device commits e4f72b5, 57d1307, 5bcda87)
+- Linden's 2.77 m node gap is O73 (outfall, west edge, 317 m from the sensor): the GPU run applied the observed Kings
+  Point (8516945) tide peak 1.639 m at its outfalls; the replay has no tide. Same branch explains J26, J70, J25. Nodes
+  near the sensor agree within 3 mm. The replay gets the observed tide stage at the outfalls before any Linden node far
+  from the sensor is read.
+- Real-basin arm: DEP basins laid onto each run's own network.json (rebuilding the synthetic network in code moved
+  inverts by up to 0.22 m, so it was not used). Each basin joins the nearest pipe within 30 m. Bell 105 attached / 10
+  dropped, Wallabout 146 / 4, Linden 82 / 2. Run nodes kept with inverts within 1 mm (Bell, Wallabout), 95 of 96
+  within 3 cm (Linden). Unaccounted basins (neither attached nor dropped): Bell 6, Wallabout 7,
+  Linden 10; their fate is not yet traced.
+- Bell 10-min probe with real basins: surface books close (-4e-11 %). SWMM continuity reads -20 % at 10 min on the real arm
+  (tiny volumes, ~3 m3 stored beyond in-out, cause not traced; the assumed arm was not probed at 10 min); the full
+  assumed runs closed at -0.1 %.
+  Recheck at full length before reading any arm.
+
+### Follow-ups (12 Dec 2026, device commit de445d5)
+- Every DEP basin now has a fate (probe/basin-fates.txt). Bell 121 = 2 off the grid + 10 over 30 m + 105 live + 4
+  cleared; Wallabout 157 = 4 + 4 + 146 + 3; Linden 94 = 5 + 2 + 82 + 5. "Cleared" = the basin joined a pipe end that
+  the app then makes an outfall (addOutlets edge continuation, or interior outfall O85 at Linden), and outfalls carry
+  no grates. This is a property of the app's rule (network-real.js, drainage.js addOutlets), so the replay keeps it.
+  Finding for a later drain-settings fix (owner: ponding): a real basin at an outfall-turned end loses its grate.
+  Not changed during 204, so the arms stay identical to what the app would build.
+- Tide: the replay now applies the run's own Kings Point 8516945 series as outfall stage (O73 at Linden only). O73
+  head matches the tide at every 6-min mark; the tide peak 1.639 m at 62,880 s matches the GPU's O73 max head and time.
+  The surface tide on 96 edge cells is added next for Linden.
+- The -20 % SWMM continuity at 10 min is the replay's start-up (assumed arm -20.2 %, real -19.9 %; tiny volumes, ~all
+  roof water); full-length runs closed at -0.1 %.
+- Surface tide (device dbd7305, option STIDE): 96 edge cells picked by tidalEdgeCells as the GPU run did, held through
+  setStage every 2 s; starting water 0 m3 as in the run. The first 30 min show nothing (tide -0.54 to -0.58 m, below the
+  lowest edge ground -0.01 m; crossing at ~2.2 h). A held-level check at 1.0 m holds 74 cells within 0-1 mm median,
+  books close 9e-10 %. A 3 h check of the real crossing follows.
+- Linden 3 h check, real series (device 6777077): tide crosses the lowest edge ground at 7,800 s; wet edge cells 12 at
+  7,920 s rising to 57 of 96 by 3 h (tide 0.466 m); cells below the tide hold it within 0-2 mm median (max 14 mm);
+  edge flow reverses at ~8,800 s, 3,242 m3 net in by 3 h; O73 = tide at every 6-min mark; books close 2e-11 %
+  (SWMM +2.4 % at 3 h). The replay now carries the GPU run's tide boundary.
