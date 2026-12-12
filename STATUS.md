@@ -172,7 +172,11 @@ Owner: thread "Fix shared FloodSim solver faults" (from 12 Dec 2026). EXP 700s. 
 - BR-4 GPU still water (from Surge): not a bridge fault. The same basin drifts 6.28e-6 m/s with no loss and 6.37e-6
   with K 0.42 (bridge/RESULTS.md, 5 Dec, SwiftShader): the GPU solver's fp32 lake-at-rest floor on that bed sits above
   the registered 1e-6 rule. The registered fail stands; later bridge rules should be "loss on adds < 1e-6 over off".
-- FLD-E5 SWMM outfall books: Compound runs EXP-504; Core verifies a passing variant (K-cases + SLR EXP-600 repro).
+- FLD-E5 SWMM outfall books, EXP-2026-701 (12 Dec, CPU, branch claude/core-outfall-books-*, on top of PR 73): half of
+  it is SWMM's own convention. Water standing above the crown in a surcharged junction is stored at MIN_SURFAREA, which
+  SWMM 5.1.013+ leaves out of its stored volume. `SWMM.continuity(rpt, swmm.shaft)` adds it back (off unless asked). It is
+  exact with no outfall stage (unit test 62 % to 0.05 %) and takes six sandbox cases to within 0.06 %. The other half,
+  the books at an outfall with an imposed stage (K1, K5, K9), is still open as FLD-E5b. No stub variant passes; outfallStub stays off.
 - exp.py GPU-cap check: CHI PR 246 (use / raise verbs, gate refuses a spent cap).
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
