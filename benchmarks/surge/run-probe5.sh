@@ -3,14 +3,17 @@
 # suite (the kernel gained stageHead), job 2 "Surge CT-1371--1835 S7" (recorded river flow + stageHead). Started by a hold
 # script once the flood queue ahead is clear. Job 2 runs only if job 1 passes. Before job 2: the site's daily rain list
 # (daily-list.mjs, at most one request, not retried); after it: the rain must match S4's. Job 2 is tried again only if it
-# fails within 10 minutes and the log shows no 429. Always ends with one line "ALL_DONE rc=0" or "ALL_DONE rc=<n> FAILED".
+# fails within 10 minutes and the log shows no 429. Every exit closes the log: "<UTC>  ALL_DONE" and "ALL_DONE rc=0", or
+# "<UTC>  FAILED rc=<n>" and "ALL_DONE rc=<n> FAILED".
 set -uo pipefail
 FS="$(cd "$(dirname "$0")/../.." && pwd)"; CHI="${CHI:-/c/Users/kylew/Desktop/CHI-runner}"; P="Surge CT-1371--1835 S7"
 LOGS="${SPARC_LIVE_LOGS:-/c/Users/kylew/sparc-live/logs}"; LOG="$LOGS/Flood--surge-probe5.log"
 export FLOODSIM_OSM_DIR="${FLOODSIM_OSM_DIR:-C:/Users/kylew/sparc-data/osm}"
 say() { echo "$(date -u +%FT%TZ)  $*" | tee -a "$LOG"; }
 rc=9
-finish() { if [[ "$rc" == 0 ]]; then echo "ALL_DONE rc=0" >> "$LOG"; else echo "ALL_DONE rc=$rc FAILED" >> "$LOG"; fi; }
+# the ponding A9 queue waits for this log to close: "<UTC>  ALL_DONE", or a line with FAILED and rc=
+finish() { if [[ "$rc" == 0 ]]; then say "ALL_DONE"; echo "ALL_DONE rc=0" >> "$LOG"; else say "FAILED rc=$rc"; echo "ALL_DONE rc=$rc FAILED" >> "$LOG"; fi; }
+trap 'rc=143; exit 143' TERM INT HUP
 trap finish EXIT
 cd "$FS"
 say "surge probe 5: FloodSim $(git rev-parse --short HEAD), pid $$, 2 jobs"
