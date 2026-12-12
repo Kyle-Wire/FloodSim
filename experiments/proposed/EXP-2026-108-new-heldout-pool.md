@@ -16,3 +16,25 @@ Champion commit: main c605000   Candidate branch/commit: none (site selection on
 5. **Cost.** CPU only, ~2-4 h wall (network-bound USGS/NLDI calls). P2 dry runs (GPU, ~0.5 h each) are a separate ask to Kyle.
 
 ## Result (append only, never edit the lines above)
+
+### Result, 12 Dec 2026: pass line NOT met (10 of the 16 needed)
+CPU work only: no solver step, no P2 or P3 run, no level read against the model. Files: `benchmarks/rating/rt4/`.
+
+| Step | Count |
+|---|---|
+| New rows (cap 4, drawn to the end of the pool; 60 asked) | 46 (rows 141-186; all 140 RT-2/RT-3 rows came out again, none overlaps) |
+| Structure rule | 25 reserves, 21 excluded |
+| P1 (20 m) | 10 of 25: 13 over 20 M cells, 1 gauge section misses the main stem, 1 stem crosses back over the inflow cut |
+| Gauge-cell probe, 4 m and 2 m | 10 of 10 open at both sizes |
+
+Through all three: 04155500, 01410784, 05345000, 04087070, 06871500, 01031510, 07375000, 06339100, 05502000, 07215500.
+
+- Prediction check: rows 46 (30-45 predicted); the probe removed 0 of 10 (about 1 in 6 predicted). Box size is the main loss.
+- Risk at two passers: the NHD line and the OSM river disagree on the channel's place, by up to 324 m within 560 m of
+  05502000 and up to 1.5 km near 06871500. The rules do not test this. 05502000 also has a dam 1,109 m above the gauge,
+  just outside the rule's 1,000 m.
+- Changes from the plan: OSM came from Geofabrik state extracts, because overpass-api.de has banned THE-COW (reader equal
+  to 4 saved Overpass answers). The probe ran on software WebGPU (SwiftShader); it gave the known answers at 03080000 (wall)
+  and 01408000 (open). Builder and P1 are rt3 copies with only names and paths changed. Four rows first failed on the
+  network and were rerun.
+- By the pass line: stop, no GPU ask.
