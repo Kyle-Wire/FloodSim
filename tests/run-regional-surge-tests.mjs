@@ -64,5 +64,20 @@ const dlon = 1 / 111.195; // ~1 km at the equator
   const mid = trackAt(T, (T[0].t + T[1].t) / 2);
   check('track interpolates linearly between fixes', Math.abs(mid.lat - 29.5) < 1e-9 && Math.abs(mid.pc - 926.5) < 1e-9);
 }
+{ // compound ask (5): K1 fed by a regional file equal to a gauge series matches the gauge path bit for bit
+  const { CASES, runCase } = await import('../benchmarks/compound/run.mjs');
+  const { levelAt } = await import('../src/history.js');
+  const { regionalWaterLevel } = await import('../src/waterlevels.js');
+  const T0 = Date.parse('2018-10-10T00:00Z'), gauge = { t: [], v: [], station: '0000000', datum: 'NAVD88' };
+  for (let m = 0; m <= 240; m += 6) { gauge.t.push(T0 + m * 6e4); gauge.v.push(+(0.3 + 0.6 * Math.sin(Math.PI * m / 480)).toFixed(3)); }
+  const file = { source: 'test', model: 'x', track: 'AL992099', grid: 'none', datum: 'NAVD88', t: gauge.t.map(t => new Date(t).toISOString()), v: gauge.v };
+  const reg = regionalWaterLevel(JSON.parse(JSON.stringify(file)));
+  CASES.K1G = { ...CASES.K1, tide: (t) => levelAt(gauge, T0 + t * 1000) };
+  CASES.K1R = { ...CASES.K1, tide: (t) => levelAt(reg, T0 + t * 1000) };
+  const a = await runCase('K1G', 'stage'), b = await runCase('K1R', 'stage');
+  const same = JSON.stringify(a.series) === JSON.stringify(b.series) && a.peakHead === b.peakHead;
+  check('K1 with a regional level file equal to a gauge series matches the gauge path bit for bit', same && JSON.stringify(reg.t) === JSON.stringify(gauge.t) && JSON.stringify(reg.v) === JSON.stringify(gauge.v), `peak head ${a.peakHead} vs ${b.peakHead}, ${a.series.length} samples`);
+  delete CASES.K1G; delete CASES.K1R;
+}
 console.log(fails ? `${fails} FAILED` : 'all passed');
 process.exit(fails ? 1 : 0);

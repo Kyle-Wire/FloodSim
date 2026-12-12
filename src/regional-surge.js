@@ -197,13 +197,14 @@ export function vortexForcing(g, T, t, out) {
       we *= 0.893; wn *= 0.893;
       const w = Math.hypot(we, wn), cd = garrattCd(w);
       out.tx[k] = RHO_A * cd * w * we; out.ty[k] = RHO_A * cd * w * wn;
+      if (out.we) { out.we[k] = we; out.wn[k] = wn; out.r[k] = r; }
     }
   }
   return p;
 }
 
 // Run from t0 to t1 (ms). onSample(t, state) every sampleS seconds. Returns the state.
-export function runStorm(g, T, t0, t1, { dt = stableDt(g), forceEveryS = 60, sampleS = 600, onSample, onProgress, opt = {}, eta0 = 0 } = {}) {
+export function runStorm(g, T, t0, t1, { dt = stableDt(g), forceEveryS = 60, sampleS = 600, onSample, onProgress, opt = {}, eta0 = 0, forceFn } = {}) {
   let nStep = 0;
   const s = makeState(g, eta0), n = g.nx * g.ny;
   const F = { tx: new Float64Array(n), ty: new Float64Array(n), pa: new Float64Array(n), etaOpen: new Float64Array(n) };
@@ -211,7 +212,7 @@ export function runStorm(g, T, t0, t1, { dt = stableDt(g), forceEveryS = 60, sam
   let nextF = 0, nextS = 0;
   s.t = 0; const dur = (t1 - t0) / 1000;
   while (s.t < dur - 1e-9) {
-    if (s.t >= nextF) { vortexForcing(g, T, t0 + s.t * 1000, F); nextF += forceEveryS; }
+    if (s.t >= nextF) { (forceFn ?? ((t, out) => vortexForcing(g, T, t, out)))(t0 + s.t * 1000, F); nextF += forceEveryS; }
     if (onSample && s.t >= nextS) { onSample(t0 + s.t * 1000, s); nextS += sampleS; }
     step(g, s, Math.min(dt, dur - s.t), F, o);
     if (onProgress && (++nStep % 2000 === 0)) onProgress(s.t / dur);
@@ -234,4 +235,41 @@ export function parseHurdat2(text, id) {
       vmax: +c[6], pc: +c[7], r34: rad(8), r50: rad(12), r64: rad(16), rmw: c[20] !== undefined && +c[20] > 0 ? +c[20] : null });
   }
   return out;
+}
+
+// ---------- large-scale background (EXP-2026-414) ----------
+// bg: { t0 (ms), dtH, nt, lat0, lon0, ny, nx, d, u10, v10, msl: Float32Array [t][lat][lon], lat ascending }.
+// ERA5 10 m winds are taken as 10-min winds. Returns a forcing function (t, out) for runStorm.
+// mode 'E' background only, 'V' vortex only, 'H' vortex weight w(r) = 1 at r <= r1 * Rmax, 0 at r >= r2 * Rmax.
+export function hybridForcing(g, T, bg, mode = 'H', { r1 = 3, r2 = 10 } = {}) {
+  const n = g.nx * g.ny, i0 = new Int32Array(n), j0 = new Int32Array(n), wx = new Float64Array(n), wy = new Float64Array(n);
+  for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) {
+    const k = j * g.nx + i, fx = (g.lon[i] - bg.lon0) / bg.d, fy = (g.lat[j] - bg.lat0) / bg.d;
+    i0[k] = Math.min(bg.nx - 2, Math.max(0, Math.floor(fx))); j0[k] = Math.min(bg.ny - 2, Math.max(0, Math.floor(fy)));
+    wx[k] = Math.min(1, Math.max(0, fx - i0[k])); wy[k] = Math.min(1, Math.max(0, fy - j0[k]));
+  }
+  const V = { tx: new Float64Array(n), ty: new Float64Array(n), pa: new Float64Array(n), etaOpen: new Float64Array(n), we: new Float64Array(n), wn: new Float64Array(n), r: new Float64Array(n) };
+  const tFirst = T[0].t, tLast = T[T.length - 1].t, plane = bg.ny * bg.nx;
+  const sample = (arr, ti, k) => { const b = ti * plane + j0[k] * bg.nx + i0[k], a = wx[k], c = wy[k];
+    return (1 - c) * ((1 - a) * arr[b] + a * arr[b + 1]) + c * ((1 - a) * arr[b + bg.nx] + a * arr[b + bg.nx + 1]); };
+  return (t, out) => {
+    const hasV = mode !== 'E' && t >= tFirst && t <= tLast;
+    let rm = 0;
+    if (hasV) { const p = vortexForcing(g, T, t, V); rm = p.rm; }
+    const ft = Math.min(bg.nt - 1.000001, Math.max(0, (t - bg.t0) / 3.6e6 / bg.dtH)), ta = Math.floor(ft), tw = ft - ta;
+    for (let k = 0; k < n; k++) {
+      let w = 0;
+      if (hasV) { const rr = V.r[k] / rm; w = mode === 'V' ? 1 : rr <= r1 ? 1 : rr >= r2 ? 0 : (r2 - rr) / (r2 - r1); }
+      let ue = 0, vn = 0, P = PN;
+      if (mode !== 'V' || !hasV) {
+        ue = (1 - tw) * sample(bg.u10, ta, k) + tw * sample(bg.u10, ta + 1, k);
+        vn = (1 - tw) * sample(bg.v10, ta, k) + tw * sample(bg.v10, ta + 1, k);
+        P = (1 - tw) * sample(bg.msl, ta, k) + tw * sample(bg.msl, ta + 1, k);
+      }
+      if (mode === 'V' && !hasV) { ue = 0; vn = 0; P = PN; }
+      if (w > 0) { ue = w * V.we[k] + (1 - w) * ue; vn = w * V.wn[k] + (1 - w) * vn; P = w * V.pa[k] + (1 - w) * P; }
+      const sp = Math.hypot(ue, vn), cd = garrattCd(sp);
+      out.tx[k] = RHO_A * cd * sp * ue; out.ty[k] = RHO_A * cd * sp * vn; out.pa[k] = P; out.etaOpen[k] = (PN - P) / (RHO_W * G);
+    }
+  };
 }
