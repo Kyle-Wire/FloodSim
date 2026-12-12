@@ -88,7 +88,7 @@ and inlet tiers, no PR), `claude/project-thread-qi310y` (+13, surge probe 5b), p
 2. River: no-survey bed range as product fallback; BO on channel and floodplain n on CPU strips; weir controls at CO/SD/CA.
 3. Tidal: one probe (TD) with drains to shore outfalls, already specified with a forecast.
 4. Compound: components first (tide-only passes dry tides, rain-only inland) before any coupled verdict.
-5. Surge: Keyport no-change check for stageHead, replayInflow fallback, then pin and the Michael marks split.
+5. Surge: stageHead outer-ghost check and Keyport creek pair, then pin and the Michael marks split.
 6. Sea-level rise: rerun L1/L2 only after off-site outlets can hold the edge level (FLD-E1).
 
 ## 11. Agent Instructions
@@ -151,8 +151,11 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
   +0.01 m (forecast held); the design river inflow was not a material cause. `stageHead` stays off by default (candidate).
 - Found and fixed (11 Dec, CPU tests): `replayInflow:'recorded'` ran silently with no river when the USGS 15-minute
   service timed out; it now falls back to daily means (`dailyFlows`) and warns. Not yet run in the app.
-- Next: Keyport no-change check for stageHead (2 runs), then pin, Michael location-only
-  split, CPU data check. The GPU suite's BR-4 still-water failure is Core's (stageHead code not involved).
+- EXP-2026-404 (done 12 Dec, verifier PASS WITH CAVEATS): at the Keyport bay box stageHead changes nothing (every mark
+  <= 0.1 mm, whole map <= 1 mm). Not yet default: the Keyport creek pair (P6 said both sites) and the outer-ghost
+  CPU/GPU difference (verifier, 403) come first.
+- Next: outer-ghost CPU/GPU check (CPU + short test:gpu), Keyport creek no-change pair, then pin, Michael
+  location-only split, CPU data check. BR-4 still-water: Core logged it as the GPU's fp32 lake-at-rest floor (not a fault).
 
 ## Compound (rain + tide + river) and the one-run interface
 Owner: the compound thread (last: "Build and test compound flooding"). Record: `benchmarks/compound/FASTLOOP.md` (A1-A10), `INTERFACE.md`, open PR 64.

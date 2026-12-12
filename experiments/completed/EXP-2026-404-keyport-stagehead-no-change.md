@@ -62,5 +62,37 @@ stageHead can be proposed as default in the pin, with Westport (403) and this as
 outer-ghost CPU/GPU difference. On FAIL, stageHead stays a switch and the cause is diagnosed before any Michael run.
 
 ## 11. Results
+12 Dec 2026 (UTC), THE-COW, FloodSim 5399275 for both runs, log `Flood--surge-exp404.log` ALL_DONE rc=0.
+S5b (stageHead off) 01:31-02:16 UTC, 2690 s GPU; S8 (on) 02:20-03:02 UTC, 2528 s GPU. 1.45 GPU h in all; the
+coordinator raised the cap from 1.4 to 1.7 GPU h at 02:16 UTC (relay; the ledger tool has no raise command).
+Rain 32.766 mm in both (= S4). S5b reproduces the old S5 run (def2fd7) to the mm on every mark and in the books.
+
+| Mark | observed | S5b (off) | S8 (on) | S8 - S5b |
+|---|---|---|---|---|
+| 6162 (wet) | 3.962 | 4.135 (+0.173) | 4.135 | -0.0001 |
+| 6160 (wet, behind wall) | 4.420 | 2.660 (-1.760) | 2.660 | +0.0001 |
+| 6159 (wet, behind wall) | 4.420 | 2.724 (-1.695) | 2.724 | 0.0000 |
+| 6173, 6116 (cannot be wet) | 3.962 | 4.134 | 4.134 | 0.0000 |
+
+Edge peak 4.133 m on 2062 held cells, gaps identical. Whole map max depth S8 - S5b over 372,315 wet cells: max |diff|
+1.0 mm. Books close to -0.006 % in both; S8 takes 1,335 m3 (0.13 % of storage) less in over the edge.
+- Forecast (every scored mark within ±0.03 m): **HELD**.
+
+**Independent verifier (subagent; read the proposal, build.mjs, the stageHead diff, score.mjs and the raw extracts):
+PASS WITH CAVEATS.** Like-for-like apart from stageHead; criterion met, mass recomputed; physically plausible (map
+change ≤ 1 mm means edge speeds ≈ 0.15 m/s or less) and stageHead did act (edge inflow and storage both down 1,335 m3).
+Caveats: (1) FASTLOOP P6's keep rule says "neither Keyport site"; only the bay box ran, the creek box NJ-1348--1857
+(tidal river, where the low-reading risk and the still-sea limit bite) is untested; (2) this null says nothing about
+fast-inflow boxes (H-low); (3) the outer-ghost CPU/GPU difference from 403 is still open; (4) one storm, one box, DEV.
+
+Confirmed after the note (device read, 12 Dec): S8 summary `tide.stageHead` true and `settings.inputs.stageHead` true;
+infiltration 43,623.9 vs 43,624.5 m3; log "rain matches S4 ... 32.766 mm against ... 32.766 mm". Verifier gap (2) closed.
+
 ## 12. Decision
+Criterion met. **Not yet enough to propose `stageHead` as the default.** Before a pin: the Keyport creek no-change pair
+(S5 vs S8 on NJ-1348--1857, completes P6 as written), a fix or `test:gpu` bound for the outer-ghost difference, and a
+per-box note on the still-sea limit at tidal river mouths; better, one fast-inflow box with a mark away from the edge.
+
 ## 13. Findings
+- At a slow, wide bay edge, stageHead changes nothing measurable (≤ 1 mm anywhere).
+- Nothing merged between def2fd7 and 5399275 changed Keyport with stageHead off.
