@@ -1,0 +1,838 @@
+[
+ {
+  "project": "Surge CT-1371--1835 S4",
+  "site": "CT-1371--1835",
+  "variant": "S4",
+  "run": "2026-12-10_183420_Surge-Existing-conditions",
+  "commit": "673b101764e8",
+  "role": "DEV",
+  "water": "tidal river or creek",
+  "expected": 3,
+  "scored": 3,
+  "notScored": [],
+  "missing": [],
+  "tide": {
+   "station": "8467150",
+   "name": "Bridgeport",
+   "edgeCells": 95,
+   "edges": true,
+   "peak": 3.118,
+   "blend": null,
+   "guard": null
+  },
+  "faults": [],
+  "model": {
+   "n": 2,
+   "medianAbs": 0.15147564081192044,
+   "bias": 0.15147564081192044,
+   "within1ft": 1
+  },
+  "modelAll": {
+   "n": 3,
+   "medianAbs": 0.15115300086975125,
+   "bias": 0.15115300086975125,
+   "within1ft": 1
+  },
+  "wet": 0.6666666666666666,
+  "dry": [
+   {
+    "id": 5967,
+    "observed": 3.1394400000000005,
+    "ground": 3.252,
+    "aboveGround": -0.11255999999999933
+   }
+  ],
+  "baselineApp": {
+   "n": 3,
+   "medianAbs": 0.273,
+   "bias": -0.273,
+   "within1ft": 1
+  },
+  "baselineGuard": {
+   "n": 3,
+   "medianAbs": 0.273,
+   "bias": -0.273,
+   "within1ft": 1
+  },
+  "baselineAppWet": {
+   "n": 2,
+   "medianAbs": 0.273,
+   "bias": -0.273,
+   "within1ft": 1
+  },
+  "baselineGuardWet": {
+   "n": 2,
+   "medianAbs": 0.273,
+   "bias": -0.273,
+   "within1ft": 1
+  },
+  "marks": [
+   {
+    "id": 5966,
+    "observed": 3.1089599999999997,
+    "model": 3.260113000869751,
+    "error": 0.15115300086975125,
+    "call": "right",
+    "wet": true,
+    "ground": 2.944,
+    "baseApp": -0.273,
+    "baseGuard": -0.273,
+    "type": "Seed line",
+    "water": "tidal river or creek"
+   },
+   {
+    "id": 5967,
+    "observed": 3.1394400000000005,
+    "model": 3.2596180140972137,
+    "error": 0.12017801409721329,
+    "call": "missed",
+    "wet": false,
+    "ground": 3.252,
+    "aboveGround": -0.11255999999999933,
+    "baseApp": -0.303,
+    "baseGuard": -0.303,
+    "type": "Seed line",
+    "water": "tidal river or creek"
+   },
+   {
+    "id": 5968,
+    "observed": 3.1089599999999997,
+    "model": 3.2607582807540894,
+    "error": 0.15179828075408963,
+    "call": "right",
+    "wet": true,
+    "ground": 2.024,
+    "baseApp": -0.273,
+    "baseGuard": -0.273,
+    "type": "Seed line",
+    "water": "tidal river or creek"
+   }
+  ]
+ },
+ {
+  "project": "Surge NJ-1348--1856 S1",
+  "site": "NJ-1348--1856",
+  "variant": "S1",
+  "run": "2026-12-09_223937_Surge-Existing-conditions",
+  "commit": "b60fed7693ee",
+  "role": "DEV",
+  "water": "bay or harbor",
+  "expected": 6,
+  "scored": 5,
+  "notScored": [
+   {
+    "id": 6161,
+    "why": "1.9 m below the lidar ground there (under a bridge or deck): not scored"
+   }
+  ],
+  "missing": [],
+  "tide": {
+   "station": "8518750",
+   "name": "The Battery",
+   "edgeCells": 2015,
+   "edges": true,
+   "peak": 3.438,
+   "blend": null,
+   "guard": {
+    "from": "8531680",
+    "to": "8518750",
+    "why": "run used another station than the site gauge"
+   }
+  },
+  "faults": [],
+  "model": {
+   "n": 3,
+   "medianAbs": 1.695295912539959,
+   "bias": -1.695295912539959,
+   "within1ft": 0
+  },
+  "modelAll": {
+   "n": 5,
+   "medianAbs": 0.37938209304809556,
+   "bias": -0.33486358394622817,
+   "within1ft": 0
+  },
+  "wet": 0.6,
+  "dry": [
+   {
+    "id": 6173,
+    "observed": 3.9624,
+    "ground": 4.342,
+    "aboveGround": -0.3795999999999995
+   },
+   {
+    "id": 6116,
+    "observed": 3.9624,
+    "ground": 4.342,
+    "aboveGround": -0.3795999999999995
+   }
+  ],
+  "baselineApp": {
+   "n": 5,
+   "medianAbs": 0.787,
+   "bias": -0.787,
+   "within1ft": 0
+  },
+  "baselineGuard": {
+   "n": 5,
+   "medianAbs": 0.524,
+   "bias": -0.524,
+   "within1ft": 0
+  },
+  "baselineAppWet": {
+   "n": 3,
+   "medianAbs": 1.245,
+   "bias": -1.245,
+   "within1ft": 0
+  },
+  "baselineGuardWet": {
+   "n": 3,
+   "medianAbs": 0.982,
+   "bias": -0.982,
+   "within1ft": 0
+  },
+  "marks": [
+   {
+    "id": 6162,
+    "observed": 3.9624,
+    "model": 3.627536416053772,
+    "error": -0.33486358394622817,
+    "call": "right",
+    "wet": true,
+    "ground": 3.541,
+    "baseApp": -0.787,
+    "baseGuard": -0.524,
+    "type": "Seed line",
+    "water": "bay or harbor"
+   },
+   {
+    "id": 6173,
+    "observed": 3.9624,
+    "model": 4.341782093048096,
+    "error": 0.37938209304809556,
+    "call": "missed",
+    "wet": false,
+    "ground": 4.342,
+    "aboveGround": -0.3795999999999995,
+    "baseApp": -0.787,
+    "baseGuard": -0.524,
+    "type": "Debris",
+    "water": "bay or harbor"
+   },
+   {
+    "id": 6116,
+    "observed": 3.9624,
+    "model": 4.341782093048096,
+    "error": 0.37938209304809556,
+    "call": "missed",
+    "wet": false,
+    "ground": 4.342,
+    "aboveGround": -0.3795999999999995,
+    "baseApp": -0.787,
+    "baseGuard": -0.524,
+    "type": "Debris",
+    "water": "tidal river or creek"
+   },
+   {
+    "id": 6160,
+    "observed": 4.4196,
+    "model": 2.30195015668869,
+    "error": -2.11764984331131,
+    "call": "right",
+    "wet": true,
+    "ground": 2.001,
+    "baseApp": -1.245,
+    "baseGuard": -0.982,
+    "type": "Seed line",
+    "water": "bay or harbor"
+   },
+   {
+    "id": 6159,
+    "observed": 4.4196,
+    "model": 2.724304087460041,
+    "error": -1.695295912539959,
+    "call": "right",
+    "wet": true,
+    "ground": 2.595,
+    "baseApp": -1.245,
+    "baseGuard": -0.982,
+    "type": "Seed line",
+    "water": "bay or harbor"
+   },
+   {
+    "id": 6161,
+    "observed": 4.08432,
+    "model": null,
+    "error": null,
+    "call": "1.9 m below the lidar ground there (under a bridge or deck): not scored",
+    "wet": false,
+    "ground": 5.956,
+    "baseApp": -0.909,
+    "baseGuard": -0.646,
+    "type": "Seed line",
+    "water": "bay or harbor"
+   }
+  ]
+ },
+ {
+  "project": "Surge NJ-1348--1856 S4",
+  "site": "NJ-1348--1856",
+  "variant": "S4",
+  "run": "2026-12-10_194913_Surge-Existing-conditions",
+  "commit": "673b101764e8",
+  "role": "DEV",
+  "water": "bay or harbor",
+  "expected": 6,
+  "scored": 5,
+  "notScored": [
+   {
+    "id": 6161,
+    "why": "1.9 m below the lidar ground there (under a bridge or deck): not scored"
+   }
+  ],
+  "missing": [],
+  "tide": {
+   "station": "8518750",
+   "name": "The Battery",
+   "edgeCells": 2047,
+   "edges": true,
+   "peak": 3.851,
+   "blend": null,
+   "guard": {
+    "from": "8531680",
+    "fromName": "Sandy Hook",
+    "why": "the record stops at 2012-10-29 23:36 UTC on its highest reading (3.17 m): the peak was not recorded",
+    "km": 33.4
+   }
+  },
+  "faults": [],
+  "model": {
+   "n": 3,
+   "medianAbs": 1.6952969854235649,
+   "bias": -1.6952969854235649,
+   "within1ft": 0.3333333333333333
+  },
+  "modelAll": {
+   "n": 5,
+   "medianAbs": 0.37938209304809556,
+   "bias": -0.11276594867706313,
+   "within1ft": 0.2
+  },
+  "wet": 0.6,
+  "dry": [
+   {
+    "id": 6173,
+    "observed": 3.9624,
+    "ground": 4.342,
+    "aboveGround": -0.3795999999999995
+   },
+   {
+    "id": 6116,
+    "observed": 3.9624,
+    "ground": 4.342,
+    "aboveGround": -0.3795999999999995
+   }
+  ],
+  "baselineApp": {
+   "n": 5,
+   "medianAbs": 0.787,
+   "bias": -0.787,
+   "within1ft": 0
+  },
+  "baselineGuard": {
+   "n": 5,
+   "medianAbs": 0.524,
+   "bias": -0.524,
+   "within1ft": 0
+  },
+  "baselineAppWet": {
+   "n": 3,
+   "medianAbs": 1.245,
+   "bias": -1.245,
+   "within1ft": 0
+  },
+  "baselineGuardWet": {
+   "n": 3,
+   "medianAbs": 0.982,
+   "bias": -0.982,
+   "within1ft": 0
+  },
+  "marks": [
+   {
+    "id": 6162,
+    "observed": 3.9624,
+    "model": 3.849634051322937,
+    "error": -0.11276594867706313,
+    "call": "right",
+    "wet": true,
+    "ground": 3.541,
+    "baseApp": -0.787,
+    "baseGuard": -0.524,
+    "type": "Seed line",
+    "water": "bay or harbor"
+   },
+   {
+    "id": 6173,
+    "observed": 3.9624,
+    "model": 4.341782093048096,
+    "error": 0.37938209304809556,
+    "call": "missed",
+    "wet": false,
+    "ground": 4.342,
+    "aboveGround": -0.3795999999999995,
+    "baseApp": -0.787,
+    "baseGuard": -0.524,
+    "type": "Debris",
+    "water": "bay or harbor"
+   },
+   {
+    "id": 6116,
+    "observed": 3.9624,
+    "model": 4.341782093048096,
+    "error": 0.37938209304809556,
+    "call": "missed",
+    "wet": false,
+    "ground": 4.342,
+    "aboveGround": -0.3795999999999995,
+    "baseApp": -0.787,
+    "baseGuard": -0.524,
+    "type": "Debris",
+    "water": "tidal river or creek"
+   },
+   {
+    "id": 6160,
+    "observed": 4.4196,
+    "model": 2.3019543290138245,
+    "error": -2.1176456709861755,
+    "call": "right",
+    "wet": true,
+    "ground": 2.001,
+    "baseApp": -1.245,
+    "baseGuard": -0.982,
+    "type": "Seed line",
+    "water": "bay or harbor"
+   },
+   {
+    "id": 6159,
+    "observed": 4.4196,
+    "model": 2.724303014576435,
+    "error": -1.6952969854235649,
+    "call": "right",
+    "wet": true,
+    "ground": 2.595,
+    "baseApp": -1.245,
+    "baseGuard": -0.982,
+    "type": "Seed line",
+    "water": "bay or harbor"
+   },
+   {
+    "id": 6161,
+    "observed": 4.08432,
+    "model": null,
+    "error": null,
+    "call": "1.9 m below the lidar ground there (under a bridge or deck): not scored",
+    "wet": false,
+    "ground": 5.956,
+    "baseApp": -0.909,
+    "baseGuard": -0.646,
+    "type": "Seed line",
+    "water": "bay or harbor"
+   }
+  ]
+ },
+ {
+  "project": "Surge NJ-1348--1856 S5",
+  "site": "NJ-1348--1856",
+  "variant": "S5",
+  "run": "2026-12-11_103115_Surge-Existing-conditions",
+  "commit": "def2fd785d63",
+  "role": "DEV",
+  "water": "bay or harbor",
+  "expected": 6,
+  "scored": 5,
+  "notScored": [
+   {
+    "id": 6161,
+    "why": "1.9 m below the lidar ground there (under a bridge or deck): not scored"
+   }
+  ],
+  "missing": [],
+  "tide": {
+   "station": "8518750",
+   "name": "The Battery",
+   "edgeCells": 2062,
+   "edges": true,
+   "peak": 4.133,
+   "blend": null,
+   "guard": {
+    "from": "8531680",
+    "fromName": "Sandy Hook",
+    "why": "the record stops at 2012-10-29 23:36 UTC on its highest reading (3.17 m): the peak was not recorded",
+    "km": 33.4
+   }
+  },
+  "faults": [],
+  "model": {
+   "n": 3,
+   "medianAbs": 1.6952991907954216,
+   "bias": -1.6952991907954216,
+   "within1ft": 0.3333333333333333
+  },
+  "modelAll": {
+   "n": 5,
+   "medianAbs": 0.17276533374786363,
+   "bias": 0.1711670948028563,
+   "within1ft": 0.6
+  },
+  "wet": 0.6,
+  "dry": [
+   {
+    "id": 6173,
+    "observed": 3.9624,
+    "ground": 4.342,
+    "aboveGround": -0.3795999999999995
+   },
+   {
+    "id": 6116,
+    "observed": 3.9624,
+    "ground": 4.342,
+    "aboveGround": -0.3795999999999995
+   }
+  ],
+  "baselineApp": {
+   "n": 5,
+   "medianAbs": 0.787,
+   "bias": -0.787,
+   "within1ft": 0
+  },
+  "baselineGuard": {
+   "n": 5,
+   "medianAbs": 0.524,
+   "bias": -0.524,
+   "within1ft": 0
+  },
+  "baselineAppWet": {
+   "n": 3,
+   "medianAbs": 1.245,
+   "bias": -1.245,
+   "within1ft": 0
+  },
+  "baselineGuardWet": {
+   "n": 3,
+   "medianAbs": 0.982,
+   "bias": -0.982,
+   "within1ft": 0
+  },
+  "marks": [
+   {
+    "id": 6162,
+    "observed": 3.9624,
+    "model": 4.135165333747864,
+    "error": 0.17276533374786363,
+    "call": "right",
+    "wet": true,
+    "ground": 3.541,
+    "baseApp": -0.787,
+    "baseGuard": -0.524,
+    "type": "Seed line",
+    "water": "bay or harbor"
+   },
+   {
+    "id": 6173,
+    "observed": 3.9624,
+    "model": 4.1335670948028564,
+    "error": 0.1711670948028563,
+    "call": "missed",
+    "wet": false,
+    "ground": 4.342,
+    "aboveGround": -0.3795999999999995,
+    "baseApp": -0.787,
+    "baseGuard": -0.524,
+    "type": "Debris",
+    "water": "bay or harbor"
+   },
+   {
+    "id": 6116,
+    "observed": 3.9624,
+    "model": 4.1335670948028564,
+    "error": 0.1711670948028563,
+    "call": "missed",
+    "wet": false,
+    "ground": 4.342,
+    "aboveGround": -0.3795999999999995,
+    "baseApp": -0.787,
+    "baseGuard": -0.524,
+    "type": "Debris",
+    "water": "tidal river or creek"
+   },
+   {
+    "id": 6160,
+    "observed": 4.4196,
+    "model": 2.6595295071601868,
+    "error": -1.7600704928398132,
+    "call": "right",
+    "wet": true,
+    "ground": 2.001,
+    "baseApp": -1.245,
+    "baseGuard": -0.982,
+    "type": "Seed line",
+    "water": "bay or harbor"
+   },
+   {
+    "id": 6159,
+    "observed": 4.4196,
+    "model": 2.7243008092045784,
+    "error": -1.6952991907954216,
+    "call": "right",
+    "wet": true,
+    "ground": 2.595,
+    "baseApp": -1.245,
+    "baseGuard": -0.982,
+    "type": "Seed line",
+    "water": "bay or harbor"
+   },
+   {
+    "id": 6161,
+    "observed": 4.08432,
+    "model": null,
+    "error": null,
+    "call": "1.9 m below the lidar ground there (under a bridge or deck): not scored",
+    "wet": false,
+    "ground": 5.956,
+    "baseApp": -0.909,
+    "baseGuard": -0.646,
+    "type": "Seed line",
+    "water": "bay or harbor"
+   }
+  ]
+ },
+ {
+  "project": "Surge NJ-1348--1857 S4",
+  "site": "NJ-1348--1857",
+  "variant": "S4",
+  "run": "2026-12-10_191009_Surge-Existing-conditions",
+  "commit": "673b101764e8",
+  "role": "DEV",
+  "water": "tidal river or creek",
+  "expected": 3,
+  "scored": 3,
+  "notScored": [],
+  "missing": [],
+  "tide": {
+   "station": "8518750",
+   "name": "The Battery",
+   "edgeCells": 2526,
+   "edges": true,
+   "peak": 3.929,
+   "blend": null,
+   "guard": {
+    "from": "8531680",
+    "fromName": "Sandy Hook",
+    "why": "the record stops at 2012-10-29 23:36 UTC on its highest reading (3.17 m): the peak was not recorded",
+    "km": 33.6
+   }
+  },
+  "faults": [],
+  "model": {
+   "n": 1,
+   "medianAbs": 0.21488344314575247,
+   "bias": -0.21488344314575247,
+   "within1ft": 1
+  },
+  "modelAll": {
+   "n": 3,
+   "medianAbs": 0.06195354295253752,
+   "bias": -0.06195354295253752,
+   "within1ft": 1
+  },
+  "wet": 0.3333333333333333,
+  "dry": [
+   {
+    "id": 6098,
+    "observed": 3.9319200000000003,
+    "ground": 3.947,
+    "aboveGround": -0.01507999999999976
+   },
+   {
+    "id": 6113,
+    "observed": 3.99288,
+    "ground": 3.887,
+    "aboveGround": 0.10587999999999997
+   }
+  ],
+  "baselineApp": {
+   "n": 3,
+   "medianAbs": 0.818,
+   "bias": -0.818,
+   "within1ft": 0
+  },
+  "baselineGuard": {
+   "n": 3,
+   "medianAbs": 0.555,
+   "bias": -0.555,
+   "within1ft": 0
+  },
+  "baselineAppWet": {
+   "n": 1,
+   "medianAbs": 0.97,
+   "bias": -0.97,
+   "within1ft": 0
+  },
+  "baselineGuardWet": {
+   "n": 1,
+   "medianAbs": 0.707,
+   "bias": -0.707,
+   "within1ft": 0
+  },
+  "marks": [
+   {
+    "id": 6114,
+    "observed": 4.1452800000000005,
+    "model": 3.930396556854248,
+    "error": -0.21488344314575247,
+    "call": "right",
+    "wet": true,
+    "ground": 1.962,
+    "baseApp": -0.97,
+    "baseGuard": -0.707,
+    "type": "Seed line",
+    "water": "bay or harbor"
+   },
+   {
+    "id": 6098,
+    "observed": 3.9319200000000003,
+    "model": 3.9305879324674606,
+    "error": -0.0013320675325396714,
+    "call": "missed",
+    "wet": false,
+    "ground": 3.947,
+    "aboveGround": -0.01507999999999976,
+    "baseApp": -0.757,
+    "baseGuard": -0.494,
+    "type": "Debris",
+    "water": "tidal river or creek"
+   },
+   {
+    "id": 6113,
+    "observed": 3.99288,
+    "model": 3.9309264570474625,
+    "error": -0.06195354295253752,
+    "call": "missed",
+    "wet": false,
+    "ground": 3.887,
+    "aboveGround": 0.10587999999999997,
+    "baseApp": -0.818,
+    "baseGuard": -0.555,
+    "type": "Debris",
+    "water": "tidal river or creek"
+   }
+  ]
+ },
+ {
+  "project": "Surge NJ-1348--1857 S5",
+  "site": "NJ-1348--1857",
+  "variant": "S5",
+  "run": "2026-12-11_111613_Surge-Existing-conditions",
+  "commit": "def2fd785d63",
+  "role": "DEV",
+  "water": "tidal river or creek",
+  "expected": 3,
+  "scored": 3,
+  "notScored": [],
+  "missing": [],
+  "tide": {
+   "station": "8518750",
+   "name": "The Battery",
+   "edgeCells": 2544,
+   "edges": true,
+   "peak": 4.108,
+   "blend": null,
+   "guard": {
+    "from": "8531680",
+    "fromName": "Sandy Hook",
+    "why": "the record stops at 2012-10-29 23:36 UTC on its highest reading (3.17 m): the peak was not recorded",
+    "km": 33.6
+   }
+  },
+  "faults": [],
+  "model": {
+   "n": 3,
+   "medianAbs": 0.11754389273643495,
+   "bias": 0.11754389273643495,
+   "within1ft": 1
+  },
+  "modelAll": {
+   "n": 3,
+   "medianAbs": 0.11754389273643495,
+   "bias": 0.11754389273643495,
+   "within1ft": 1
+  },
+  "wet": 1,
+  "dry": [],
+  "baselineApp": {
+   "n": 3,
+   "medianAbs": 0.818,
+   "bias": -0.818,
+   "within1ft": 0
+  },
+  "baselineGuard": {
+   "n": 3,
+   "medianAbs": 0.555,
+   "bias": -0.555,
+   "within1ft": 0
+  },
+  "baselineAppWet": {
+   "n": 3,
+   "medianAbs": 0.818,
+   "bias": -0.818,
+   "within1ft": 0
+  },
+  "baselineGuardWet": {
+   "n": 3,
+   "medianAbs": 0.555,
+   "bias": -0.555,
+   "within1ft": 0
+  },
+  "marks": [
+   {
+    "id": 6114,
+    "observed": 4.1452800000000005,
+    "model": 4.111676573753357,
+    "error": -0.033603426246643586,
+    "call": "right",
+    "wet": true,
+    "ground": 1.962,
+    "baseApp": -0.97,
+    "baseGuard": -0.707,
+    "type": "Seed line",
+    "water": "bay or harbor"
+   },
+   {
+    "id": 6098,
+    "observed": 3.9319200000000003,
+    "model": 4.110316634178162,
+    "error": 0.17839663417816132,
+    "call": "right",
+    "wet": true,
+    "ground": 3.947,
+    "baseApp": -0.757,
+    "baseGuard": -0.494,
+    "type": "Debris",
+    "water": "tidal river or creek"
+   },
+   {
+    "id": 6113,
+    "observed": 3.99288,
+    "model": 4.110423892736435,
+    "error": 0.11754389273643495,
+    "call": "right",
+    "wet": true,
+    "ground": 3.887,
+    "baseApp": -0.818,
+    "baseGuard": -0.555,
+    "type": "Debris",
+    "water": "tidal river or creek"
+   }
+  ]
+ }
+]

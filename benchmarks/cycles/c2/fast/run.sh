@@ -35,6 +35,7 @@ Q=(); if [[ "${PROBE:-}" == 1 ]]; then for s in "${PROBE_SITES[@]}"; do Q+=("C2 
 else for s in "${SITES[@]}"; do Q+=("C2 $s G1"); done; Q+=("C2 09143000 main"); for s in "${BRIDGE[@]}"; do Q+=("C2 $s G12"); done; fi
 for attempt in 1 2 3; do
   bash "$CHI/tools/gate2/wait_for_gpu.sh" 48 2>&1 | tee -a "$LOG"
+  { g=$?; [[ "$g" == 0 ]] || { echo "$(date -u +%FT%TZ)  GPU gate refused or gave up (rc=$g): not starting (rule 8)" | tee -a "$LOG"; exit "$g"; }; }
   node benchmarks/cycles/c2/fast/run-queue.mjs "${Q[@]}" 2>&1 | tee -a "$LOG"; rc=${PIPESTATUS[0]}
   if [[ "$rc" == 0 ]]; then node benchmarks/cycles/c2/fast/report.mjs 2>&1 | tee -a "$LOG"; say "ALL_DONE"; say "rc=0"; exit 0; fi
   say "queue FAILED (attempt $attempt of 3, rc=$rc); scored jobs are kept, retrying in 10 min"

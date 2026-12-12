@@ -14,7 +14,10 @@ node benchmarks/tidal/build.mjs --sensors $D/floodnet-sensors.csv --box "$BOXES"
 Q=(); IFS=, read -ra BB <<< "$BOXES"; IFS=, read -ra DD <<< "$DATES"
 for d in "${DD[@]}"; do for b in "${BB[@]}"; do Q+=("TIDE-$b-$d${TAG:+-$TAG}"); done; done
 for attempt in 1 2 3; do
-  [[ "${SKIP_WAIT:-}" == 1 ]] || bash "$CHI/tools/gate2/wait_for_gpu.sh" 48 2>&1 | tee -a "$LOG"
+  # SKIP_WAIT=1 skips the GPU wait, never the rule-8 approval (CHI GPU_GATE_ONLY, 12 Dec 2026; refused = exit 2, the guard below stops the run)
+  if [[ "${SKIP_WAIT:-}" == 1 ]]; then GPU_GATE_ONLY=1 bash "$CHI/tools/gate2/wait_for_gpu.sh" 0 2>&1 | tee -a "$LOG"
+  else bash "$CHI/tools/gate2/wait_for_gpu.sh" 48 2>&1 | tee -a "$LOG"; fi
+  { g=$?; [[ "$g" == 0 ]] || { echo "$(date -u +%FT%TZ)  GPU gate refused or gave up (rc=$g): not starting (rule 8)" | tee -a "$LOG"; exit "$g"; }; }
   node benchmarks/tidal/run.mjs "${Q[@]}" 2>&1 | tee -a "$LOG"; rc=${PIPESTATUS[0]}
   [[ "$rc" == 0 ]] && break
   say "queue had failures (attempt $attempt of 3, rc=$rc); finished runs are kept, retrying in 5 min"; sleep 300
