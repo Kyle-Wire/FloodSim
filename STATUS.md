@@ -168,8 +168,11 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
   drain to off-site free outlets (0 feel the tide; box 19/19 off-site, all below 1.40 m), while real basins sit 7-93 m from
   MS4 JAM-656 into Hawtree Basin. Two model inlets (J255, J257) have rims at the canal bed (-1.62 m) and took 56 % of all
   inlet capture in the CI run: synthetic inlets placed on water drain the canal.
-- Next: CPU check of how much the canal-bed inlets lower the canal and the 102nd St sheet; then one proposal for C with real
-  drains + mapped outfalls on water + no inlets on water, agreed with tidal and ponding. No GPU before it.
+- EXP-506 (12 Dec, T3, 0.68 GPU h): CR = CI + real NYC drains + shoreOutfalls + shoreLow -0.5 (canals as shore water) + shore
+  grate guard. NOT KEPT (median miss 3.13 vs 1.89 in; 1st St rain hollow drained dry by real grates 3-7 m away; 102nd St 6.2 in
+  at the storm tide where the sensor logged none). Off-site loss 312,554 -> 68 m³. Combined balance -0.42 %: tide backflow
+  through stage shore outfalls is not drawn from the canal (Core). Independent check by a fresh subagent agrees.
+- Next (CPU): outfall backflow books (Core); 1st St grate capture vs inputs; 102nd St storm-tide sensor uptime; read tidal's TR.
 
 ## Sea-level rise
 Owner: the sea-level thread (last: "Build and test sea-level rise flooding"). Record: `benchmarks/slr/FASTLOOP.md` (A1-A7).
