@@ -110,3 +110,21 @@ index); it is not in the pass line and was not used. Open, not a stepEnergy ques
 the from-rest ideal at dz/H <= 1 with stepEnergy off too (approach-flow numerics or the stageHead cap), worth a T1 look.
 Next (cycle 4): GPU port of stepEnergy (src/kernels.wgsl.js) + test:gpu parity on THE-COW + an independent check of the
 port; sea level's FLD-E6 boxes only after that.
+
+## A3 (16 Dec 2026, Core cycle 4, written before the port is built or run): GPU port
+- What. Port `stepEnergy` line for line to `src/kernels.wgsl.js` (Params.flags bit 8; `onStep` in fp32 with the same
+  Newton and critical branch; first order beside a step taller than the thinner column in `recon`; the step state and the
+  step force in `face`), `GPUSolver` option `stepEnergy` (default false). CPU untouched.
+- Where it runs. Cloud container, Chromium WebGPU on SwiftShader (CPU, fp32, the real WGSL through Dawn), CPU only, under
+  1 h: standing approval. A real-GPU `test:gpu` on THE-COW repeats it later; until then the port is "SwiftShader only".
+- Cases (all spent for tuning: nothing in stepEnergy changes). GPU against CPU on the A2 scene (stageHead, ramp 1 m):
+  H 0.05 / dz 0.5, H 0.05 / dz 2.0, H 0.1 / dz 0.5, H 0.2 / dz 0.1, H 0.2 / dz 2.0, and one 10 m ramp (H 0.05 / dz 0.5),
+  each on and off; still water over steps (the CPU atRest scene) on the GPU; option absent vs false on the GPU.
+- Pass line: every case GPU q within 1 % of CPU q with stepEnergy on (and off, as the control); on/off GPU ratio within
+  2 % of the CPU's; still water on the GPU no more than 1e-6 m/s above its own drift with stepEnergy off; absent vs false
+  bit-identical; GPU books |rel| < 1e-5 (fp32); the whole GPU suite passes on SwiftShader; npm test passes. Any miss =
+  FAIL as built.
+- Prediction: GPU/CPU 0.995-1.005 on and off; still-water drift on = off (the state at rest is untouched); fp32 Newton
+  converges in under 10 steps.
+- Independent check: a one-off reviewer reads the WGSL against the CPU code with no access to this result, and a second
+  path, CPU `stepEnergy` on a 2D scene (step at 45 degrees to the grid), is compared with the GPU.
