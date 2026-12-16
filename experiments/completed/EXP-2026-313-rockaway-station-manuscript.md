@@ -17,3 +17,15 @@ Champion: Inwood edge for Beach 35 (unaffected); Rockaway Inlet edge for west Ja
 5. **Cost.** Minutes, 0 GPU h, no data download.
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~17:05Z, read in the built-in browser on Kyle's computer (waterdata.usgs.gov monitoring-location page,
+"Location details and information" > "Location manuscript information"; map data note dated 4 Sep 2026).
+- GAGE: water-stage recorder at the MTA Marine Parkway (Gil Hodges) bridge. REMARKS: pressure transducer Oct 2002 to
+  Mar 2019; from March 2019 a radar sensor, "not corrected for changes in water density"; gaps filled with estimated
+  data from 01311850 (Inwood). No entry names a move, sensor swap, datum or reference-mark change in 2023.
+- **Verdict against line 4: answered, no named change within +-30 days of 2 Oct 2023: stays UNEXPLAINED** (the 55 %
+  branch). FASTLOOP A8 both-ways reporting stays; no correction.
+- Leads left (not tested, not cited): the radar hangs from a bridge, so a change in the radar's mount height (bridge
+  work) would step the record without any note in the manuscript; checking that needs USGS's level notes (by request)
+  or an independent gauge in the inlet (NOAA's in-bay stations are historic only: 8517137, 8517201, 8517756, checked
+  in mdapi). Estimated (Inwood-filled) gaps would carry an "e" code, and EXP-309 found none in Aug-Nov 2023.
+- Next: stop spending on this step; Rockaway-edge replays after 2 Oct 2023 keep the A8 flag.
