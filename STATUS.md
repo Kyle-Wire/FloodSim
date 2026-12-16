@@ -264,6 +264,22 @@ Owner: the ponding thread ("Improve street ponding under the new standard" from 
   - Next (cycle 4): CSO discharge record for Wallabout's regulator on 30 Oct 2025 (NYC Open Data 9pyh-i7a4), T0, as a
     measurement of the sewer state; EXP-212 stability test; then, only if the CSO record says the sewer was full within
     minutes, a rain-timed trunk head proposal. Cycle 3 CLOSED 16 Dec.
+- Cycle 4 (16 Dec, thread "Explain the Wallabout street flooding", EXP-212 to 214, all DEV, no model runs; branch
+  claude/project-thread-s9kw4t). Chart `figures/18-exp213-214-harbor-recession.png`.
+  - EXP-213 (T0): no open measured sewer-overflow record exists for that night (NYS DEC 2025 CSO report: NYC's CSO
+    volumes are modelled and "the exact number of CSO events across NYC is unknown"; the "9pyh-i7a4" id in the cycle-3
+    note does not exist). Likely outfall NCB-014 Kent Ave (Reg B-4, Wallabout Channel), not confirmed. NO VERDICT.
+    A1: the harbor (The Battery) peaked at 1.49 m NAVD88 at 19:06Z, a minor coastal flood (~0.94 m surge), the minute
+    Wallabout's sensor wet (19:05Z). Too low to set the needed ~4.0 m head directly.
+  - EXP-214 (T1): Wallabout's water held 11.4 in at 20:15Z and drained at 20:34Z, so the pre-set "tide lead kept" line was
+    met by 4 min; but the test had no power: Halsey/Throop on a 14.6 m hill drains on the same clock, and the sensors
+    nearest the outfall (Wythe, Kent) drained 35-60 min before Wallabout. Tide-gate cause: unlikely. The deep slow ponds
+    (Wallabout 18.1, Lee/Middleton 16.2, Walton/Marcy 12.4 in) line the low Wallabout valley floor 1.4-1.9 km inland.
+  - EXP-212 stability (T1): z_low within 15 m agrees within 2 in between the model's 3DEP 2013-14 ground and the city's
+    2017 lidar at only 4 of 10 sensors (model ~2 in lower at 8 of 10; W 125th reaches a waterfront cell). DROPPED by its
+    own rule: the listed-cell read stays official, the low-point read second.
+  - Next (cycle 5): one model box over the Wallabout valley floor covering Wallabout, Lee/Middleton and Walton/Marcy with
+    real basins (do all three read ~0 like Wallabout? T0/T2) before any trunk or tide run. Cycle 4 CLOSED 16 Dec.
 
 ## Tidal (sunny-day flooding)
 Owner: the tidal thread (last: "Build and test tidal flooding"). Record: `benchmarks/tidal/FASTLOOP.md` (through A6.1), open PR 53.
