@@ -25,3 +25,11 @@ Moves: Gate C/D of philadelphia-pa.flood-river and camden-nj.flood-river: the fi
    Over the cap -> stop and report. Cheaper test considered: none left on CPU (EXP-116-119 exhausted the screens).
 
 ## Result (append only, never edit the lines above)
+
+**16 Dec 2026, closed. NO VERDICT (1 of 2 sites run). 1.46 GPU h of 2.0.** Runner branch `claude/project-thread-9tf52h` (THE-COW, worktree FloodSim-c5); scoring by an independent verifier with fresh Python (`benchmarks/cycles/c5/exp120/01467048/verify/VERIFY.md`), once.
+- Before any good run: the first two Pennypack P2 tries were stopped (0.35 GPU h, included above): a 502 from NLCD ("Land cover unavailable") and a model with 0 buildings / 0 roads. Cause of the second: `tools/osm_local.py` took the smallest state extract that answered (New Jersey) for a Philadelphia box. Fixed in a2f857c (reads every covering extract, keeps the fullest; test in `tests/run-osmlocal-tests.mjs`; `npm test` 63/63 CPU). Good run: 2,421 buildings, 259 roads, NLCD 2021.
+- Pennypack 01467048: P2 (4 m) PASS. P3 (2 m, run 2026-12-16_004508): all steps steady, books -0.00004 %, gauge not a wall (45 wet cells). Outlet share per step 0.920 / 0.986 / 1.002, so the top step (227.4 m³/s) is **not scored** by the 5 % rule (side loss, as EXP-114, weaker) and is not used to interpolate.
+- Readable range = steps 3-2 gauge flows, 63.5-118.4 m³/s (linear in ln q). Direct measurements >= Q2/2: 0 of 1 readable (63.43, 0.17 % below step 3), no median. Clean annual peaks (rating-based flows): 13 of 27 readable, **median e = +1.43 m** (range +1.38..+1.67): **inside band80, outside band50** (all 13 above +1.22). Prediction for Pennypack (+0.3..+1.5) hit by 0.07 m; "at least one site in band50" not testable with one site. Sensitivity with steps at inflow: 14 readable, median +1.42.
+- Great Egg Harbor near Sicklerville 01410784: not run. Measured costs (14.4 s per M cell-h at 4 m, 26.1 at 2 m) put the filed plan at ~3.9 GPU h (`c5/exp120/sicklerville-sizing.md`), over the cap.
+- Reading: Pennypack's model is high by a steady ~1.4 m across 63-118 m³/s, the same sign and size as the PA DEV gauge's bed deficit (cycle 2-3). Consistent with the range, not with its middle. Two sites decide nothing; the release test needs the TEST gauges.
+- Next: EXP-2026-121 (cheaper Sicklerville box).

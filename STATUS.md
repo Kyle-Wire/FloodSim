@@ -173,6 +173,14 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   test, the 7 in-region TEST gauges need the same peak route (EXP-118/119 rules) and a Kyle-approved look. Open rule question: whether
   URBAN / UNKNOWNREGULATION peak qualifiers should drop a peak (new proposal). Philadelphia's big river (Schuylkill 01474500) sits on
   Fairmount Dam's pool: river flooding there is a dam-and-tide case, not an RT-3 reach.
+  PROBE CYCLE (16 Dec 2026, thread "Run the Northeast river level probe", branch 0znil8 on top of 9tf52h/jylcro):
+  - EXP-2026-120 (T3 GPU, 1.46 h): NO VERDICT, one site. Pennypack 01467048: top step (227.4 m³/s) loses 8 % out the side (not scored);
+    13 of 27 clean peaks readable (63-118 m³/s), median e +1.43 m: inside band80, outside band50 (model high, like the PA bed deficit).
+    Sicklerville not run (filed plan ~3.9 GPU h). Scored by an independent verifier (`c5/exp120/01467048/verify/`).
+  - Tool bug found and fixed: `tools/osm_local.py` took the smallest covering state extract (NJ for a Philadelphia box: 0 buildings,
+    0 roads). a2f857c reads every covering extract. Border builds made with local OSM before this may lack buildings and roads.
+  - Measured GPU rate: 14.4 s per M cell per simulated hour at 4 m, 26.1 at 2 m (P1 estimates were 2-3x low).
+  - EXP-2026-121 PROPOSED: Sicklerville on a 3 D/S box, 2 steps, single 2 m run with P2 rules checked first, ~1.1 GPU h, cap 2.0.
 
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11).
