@@ -7,17 +7,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CPUSolver } from '../../../src/solver-cpu.js';
+import { weirScene } from './scene.mjs';
+export { weirScene };
 
 const g = 9.81, here = path.dirname(fileURLToPath(import.meta.url));
 export function run({ H, dz, ramp = 1, dx = 1, Lc = 3, stepEnergy = false, T = 3600, extra = {} }) {
-  const ny = 3, lake = 12, drop = 4, pool = 10, nx = Math.round((lake + ramp + Lc + drop + pool) / dx);
-  const z = new Float64Array(nx * ny);
-  for (let i = 0; i < nx; i++) { const x = (i + 0.5) * dx; let zz;
-    if (x < lake) zz = -dz; else if (x < lake + ramp) zz = -dz + dz * (x - lake) / ramp; else if (x < lake + ramp + Lc) zz = 0;
-    else if (x < lake + ramp + Lc + drop) zz = -0.5 * (x - lake - ramp - Lc); else zz = -2;
-    for (let j = 0; j < ny; j++) z[j * nx + i] = zz; }
-  const s = new CPUSolver({ nx, ny, dx, z, manning: 0, bc: { west: 'wall', east: 'outflow', south: 'wall', north: 'wall' }, hdry: 1e-5, hfront: 1e-3, dtDry: 2, stageCells: [0, nx, 2 * nx], stepEnergy, ...extra });
-  s.setDepth((x, y, zz) => (x < lake ? H - zz : 0)); s.setStage(H); s.run(T);
+  const sc = weirScene({ H, dz, ramp, dx, Lc }), { nx, z } = sc, lake = 12;
+  const s = new CPUSolver({ ...sc.opts, stepEnergy, ...extra });
+  s.setDepth(sc.depth); s.setStage(H); s.run(T);
   const ref = Math.sqrt(g) * (2 * H / 3) ** 1.5, q = s.hu[s.idx(2, 1)], refE = weirTotalHead(H, dz);
   // A2: the head the model carries mid-lake (x = 6 m), eta + u^2/2g above the crest, and the weir on that head
   const m = s.idx(Math.round(6 / dx - 0.5), 1), hm = s.h[m], um = hm > 0 ? s.hu[m] / hm : 0, Em = hm + z[m] + um * um / (2 * g), refM = Math.sqrt(g) * (2 * Em / 3) ** 1.5;

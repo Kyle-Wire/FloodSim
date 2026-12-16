@@ -128,3 +128,17 @@ port; sea level's FLD-E6 boxes only after that.
   converges in under 10 steps.
 - Independent check: a one-off reviewer reads the WGSL against the CPU code with no access to this result, and a second
   path, CPU `stepEnergy` on a 2D scene (step at 45 degrees to the grid), is compared with the GPU.
+
+## A4 (16 Dec 2026, Core cycle 4, written before the run): sea level's FLD-E6 boxes with stepEnergy (CPU)
+- What. Sea level's EXP-2026-602 line as registered (lip scene: lake bed 0.5 m below a crest, one-cell 1 m step, crest S
+  3 m n 0.03 and L 60 m n 0.035, heads 0.02 / 0.05 / 0.1 / 0.2 m, dx 1, the held stage as in 602 with NO stageHead,
+  steady when q changes <= 0.2 % over 10 min, max 3 h), its gradually-varied-flow reference and its tolerances
+  (S 10 %, L 15 %, books 1e-9), run off (must reproduce 602: S 0.70-0.83, L 0.90-0.92) and on. The scene and reference
+  are re-written in `benchmarks/core/exp707/slr-boxes.mjs` from 602's `lip.mjs` (branch cs2476, not merged); a check
+  that off reproduces 602's numbers within 0.5 % guards the copy.
+- Pass line: with stepEnergy on, all 8 cases pass 602's own verdict; off reproduces 602 (else the copy is wrong and
+  nothing is scored). Any miss = FAIL.
+- Prediction: S 0.93-1.05 on (the step starvation gone; friction left), L 0.95-1.02 on. Risk: the held stage carries
+  the edge speed (A1), which may lift S above 1 at H 0.2.
+- Not tested here: the LaPlace hollow (EXP-605/606, ~1 h CPU per case on real lidar). 603 says FLD-E6 costs ~4 % there,
+  so a hollow run with stepEnergy is predicted to move the 2 h fill by under 5 %; it is left for the sea-level owner.
