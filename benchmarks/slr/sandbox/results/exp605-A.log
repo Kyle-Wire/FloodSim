@@ -1,0 +1,10 @@
+t 0.00 h  hollow 0 m3 (0.0 % of 20391)  wet by band 0 0 0 0 0 0 0  infil 0  books 0.0e+0  0 s
+t 0.25 h  hollow 68 m3 (0.3 % of 20391)  wet by band 0.918 0.705 0.631 0.264 0.183 0.057 0.003  infil 0  books 5.2e-14  438 s
+t 0.50 h  hollow 107 m3 (0.5 % of 20391)  wet by band 0.92 0.702 0.623 0.309 0.228 0.09 0.015  infil 0  books 3.6e-14  825 s
+t 0.75 h  hollow 146 m3 (0.7 % of 20391)  wet by band 0.92 0.705 0.628 0.347 0.262 0.114 0.025  infil 0  books 3.2e-13  1210 s
+t 1.00 h  hollow 186 m3 (0.9 % of 20391)  wet by band 0.92 0.705 0.631 0.356 0.266 0.129 0.037  infil 0  books 1.7e-13  1597 s
+t 1.25 h  hollow 225 m3 (1.1 % of 20391)  wet by band 0.92 0.702 0.637 0.37 0.281 0.141 0.059  infil 0  books -1.2e-12  1988 s
+t 1.50 h  hollow 264 m3 (1.3 % of 20391)  wet by band 0.918 0.699 0.626 0.384 0.29 0.151 0.072  infil 0  books -2.8e-12  2382 s
+t 1.75 h  hollow 303 m3 (1.5 % of 20391)  wet by band 0.918 0.699 0.628 0.384 0.291 0.156 0.091  infil 0  books -1.0e-12  2781 s
+t 2.00 h  hollow 341 m3 (1.7 % of 20391)  wet by band 0.918 0.699 0.628 0.384 0.291 0.161 0.122  infil 0  books 5.2e-13  3184 s
+wrote benchmarks\slr\sandbox\results\hollow-A-n0.035-2026-12-12T21-03-06-720Z.json

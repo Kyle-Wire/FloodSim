@@ -1,0 +1,1380 @@
+{
+ "box": "phl-camden",
+ "tiles": [
+  "n40w075",
+  "n40w076",
+  "n41w075",
+  "n41w076"
+ ],
+ "shape": [
+  5940,
+  6588
+ ],
+ "gauges": [
+  "8545240"
+ ],
+ "levels": {
+  "today-2026": {
+   "8545240": 1.261
+  },
+  "Intermediate-2050": {
+   "8545240": 1.504
+  },
+  "Intermediate-Low-2100": {
+   "8545240": 1.834
+  },
+  "Intermediate-2100": {
+   "8545240": 2.284
+  },
+  "Intermediate-High-2100": {
+   "8545240": 2.664
+  },
+  "High-2100": {
+   "8545240": 3.114
+  }
+ },
+ "regions": {
+  "camden-nj": {
+   "land_km2": 610.1026209005232,
+   "today-2026": {
+    "reached_km2": 0.5113323637122248,
+    "behind_km2": 0.001955713292362131,
+    "bathtub_only_km2": 0.24249312621446675,
+    "bathtub_km2": 0.7538254899266914
+   },
+   "Intermediate-2050": {
+    "reached_km2": 1.253126111979249,
+    "behind_km2": 0.039196397398843404,
+    "bathtub_only_km2": 0.6303480909137437,
+    "bathtub_km2": 1.8834742028929927
+   },
+   "Intermediate-Low-2100": {
+    "reached_km2": 2.406803990789282,
+    "behind_km2": 0.19615322005827768,
+    "bathtub_only_km2": 1.1977952141941697,
+    "bathtub_km2": 3.604599204983452
+   },
+   "Intermediate-2100": {
+    "reached_km2": 5.239211463178843,
+    "behind_km2": 0.8496262728318419,
+    "bathtub_only_km2": 1.8519011448709797,
+    "bathtub_km2": 7.091112608049822
+   },
+   "Intermediate-High-2100": {
+    "reached_km2": 9.308639145061328,
+    "behind_km2": 1.9854475501056132,
+    "bathtub_only_km2": 1.488438532108706,
+    "bathtub_km2": 10.797077677170032
+   },
+   "High-2100": {
+    "reached_km2": 13.235829508504528,
+    "behind_km2": 2.420620350174342,
+    "bathtub_only_km2": 1.715622534641789,
+    "bathtub_km2": 14.951452043146316
+   }
+  },
+  "philadelphia-pa": {
+   "land_km2": 371.8830517272124,
+   "today-2026": {
+    "reached_km2": 0.1331595169355986,
+    "behind_km2": 0.0006517794665382564,
+    "bathtub_only_km2": 0.3521652440303418,
+    "bathtub_km2": 0.48532476096594035
+   },
+   "Intermediate-2050": {
+    "reached_km2": 0.4245754640072116,
+    "behind_km2": 0.022406421115547775,
+    "bathtub_only_km2": 1.0928388079774165,
+    "bathtub_km2": 1.5174142719846284
+   },
+   "Intermediate-Low-2100": {
+    "reached_km2": 1.3311603549055093,
+    "behind_km2": 0.24270956557041087,
+    "bathtub_only_km2": 2.7300584618228565,
+    "bathtub_km2": 4.061218816728367
+   },
+   "Intermediate-2100": {
+    "reached_km2": 6.750884249432268,
+    "behind_km2": 2.7409066473354238,
+    "bathtub_only_km2": 2.4729735777699435,
+    "bathtub_km2": 9.22385782720221
+   },
+   "Intermediate-High-2100": {
+    "reached_km2": 13.11288527728992,
+    "behind_km2": 4.678060527739811,
+    "bathtub_only_km2": 1.3468351885206238,
+    "bathtub_km2": 14.459720465810543
+   },
+   "High-2100": {
+    "reached_km2": 20.452555016928024,
+    "behind_km2": 6.0227962453438435,
+    "bathtub_only_km2": 0.8498259045405142,
+    "bathtub_km2": 21.302380921468536
+   }
+  }
+ },
+ "hollows_2100_int": [
+  {
+   "rank_area": 1,
+   "lon": -75.24248,
+   "lat": 39.89752,
+   "region": "philadelphia-pa",
+   "area_km2": 1.0436,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 451248,
+   "floor_m": 1.095,
+   "bbox": [
+    -75.25333,
+    39.88222,
+    -75.22843,
+    39.90861
+   ]
+  },
+  {
+   "rank_area": 2,
+   "lon": -74.86093,
+   "lat": 40.07187,
+   "region": "outside",
+   "area_km2": 0.8437,
+   "spill_m": 2.211,
+   "W_m": 2.284,
+   "head_m": 0.073,
+   "vol_at_spill_m3": 451227,
+   "floor_m": 1.094,
+   "bbox": [
+    -74.87583,
+    40.06602,
+    -74.85009,
+    40.0763
+   ]
+  },
+  {
+   "rank_area": 3,
+   "lon": -75.28173,
+   "lat": 39.80418,
+   "region": "outside",
+   "area_km2": 0.1671,
+   "spill_m": 2.281,
+   "W_m": 2.284,
+   "head_m": 0.003,
+   "vol_at_spill_m3": 94327,
+   "floor_m": 1.095,
+   "bbox": [
+    -75.28639,
+    39.7938,
+    -75.27731,
+    39.80917
+   ]
+  },
+  {
+   "rank_area": 4,
+   "lon": -75.1039,
+   "lat": 39.94888,
+   "region": "camden-nj",
+   "area_km2": 0.1453,
+   "spill_m": 2.097,
+   "W_m": 2.284,
+   "head_m": 0.187,
+   "vol_at_spill_m3": 51355,
+   "floor_m": 1.126,
+   "bbox": [
+    -75.10843,
+    39.94602,
+    -75.09796,
+    39.95287
+   ]
+  },
+  {
+   "rank_area": 5,
+   "lon": -75.28786,
+   "lat": 39.80351,
+   "region": "outside",
+   "area_km2": 0.1334,
+   "spill_m": 2.281,
+   "W_m": 2.284,
+   "head_m": 0.003,
+   "vol_at_spill_m3": 88666,
+   "floor_m": 1.096,
+   "bbox": [
+    -75.29,
+    39.79861,
+    -75.28398,
+    39.80657
+   ]
+  },
+  {
+   "rank_area": 6,
+   "lon": -75.27949,
+   "lat": 39.86892,
+   "region": "outside",
+   "area_km2": 0.1213,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 58814,
+   "floor_m": 1.094,
+   "bbox": [
+    -75.28333,
+    39.86343,
+    -75.27657,
+    39.87343
+   ]
+  },
+  {
+   "rank_area": 7,
+   "lon": -75.12728,
+   "lat": 39.92973,
+   "region": "philadelphia-pa",
+   "area_km2": 0.1,
+   "spill_m": 1.911,
+   "W_m": 2.284,
+   "head_m": 0.373,
+   "vol_at_spill_m3": 28490,
+   "floor_m": 1.103,
+   "bbox": [
+    -75.1313,
+    39.92528,
+    -75.12306,
+    39.93426
+   ]
+  },
+  {
+   "rank_area": 8,
+   "lon": -75.22523,
+   "lat": 39.87758,
+   "region": "philadelphia-pa",
+   "area_km2": 0.0954,
+   "spill_m": 2.279,
+   "W_m": 2.284,
+   "head_m": 0.005,
+   "vol_at_spill_m3": 37855,
+   "floor_m": 1.192,
+   "bbox": [
+    -75.22935,
+    39.87574,
+    -75.22074,
+    39.87917
+   ]
+  },
+  {
+   "rank_area": 9,
+   "lon": -75.27391,
+   "lat": 39.80947,
+   "region": "outside",
+   "area_km2": 0.0908,
+   "spill_m": 2.281,
+   "W_m": 2.284,
+   "head_m": 0.003,
+   "vol_at_spill_m3": 48852,
+   "floor_m": 1.095,
+   "bbox": [
+    -75.27778,
+    39.80685,
+    -75.27102,
+    39.8112
+   ]
+  },
+  {
+   "rank_area": 10,
+   "lon": -75.2981,
+   "lat": 39.87442,
+   "region": "outside",
+   "area_km2": 0.0835,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 48813,
+   "floor_m": 1.095,
+   "bbox": [
+    -75.3,
+    39.87241,
+    -75.295,
+    39.87704
+   ]
+  },
+  {
+   "rank_area": 11,
+   "lon": -75.01531,
+   "lat": 39.94943,
+   "region": "camden-nj",
+   "area_km2": 0.0786,
+   "spill_m": 2.275,
+   "W_m": 2.284,
+   "head_m": 0.009,
+   "vol_at_spill_m3": 39779,
+   "floor_m": 1.094,
+   "bbox": [
+    -75.01694,
+    39.94435,
+    -75.01231,
+    39.95407
+   ]
+  },
+  {
+   "rank_area": 12,
+   "lon": -74.79137,
+   "lat": 39.98773,
+   "region": "outside",
+   "area_km2": 0.0767,
+   "spill_m": 2.269,
+   "W_m": 2.284,
+   "head_m": 0.015,
+   "vol_at_spill_m3": 42216,
+   "floor_m": 1.095,
+   "bbox": [
+    -74.79343,
+    39.98481,
+    -74.78907,
+    39.99056
+   ]
+  },
+  {
+   "rank_area": 13,
+   "lon": -75.22264,
+   "lat": 39.8858,
+   "region": "philadelphia-pa",
+   "area_km2": 0.0732,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 32915,
+   "floor_m": 1.101,
+   "bbox": [
+    -75.22509,
+    39.88426,
+    -75.21954,
+    39.88787
+   ]
+  },
+  {
+   "rank_area": 14,
+   "lon": -75.28781,
+   "lat": 39.86088,
+   "region": "outside",
+   "area_km2": 0.0719,
+   "spill_m": 1.541,
+   "W_m": 2.284,
+   "head_m": 0.743,
+   "vol_at_spill_m3": 26130,
+   "floor_m": 1.094,
+   "bbox": [
+    -75.29102,
+    39.85981,
+    -75.28481,
+    39.86231
+   ]
+  },
+  {
+   "rank_area": 15,
+   "lon": -75.27579,
+   "lat": 39.88595,
+   "region": "outside",
+   "area_km2": 0.069,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 46187,
+   "floor_m": 1.095,
+   "bbox": [
+    -75.28287,
+    39.88324,
+    -75.2713,
+    39.88833
+   ]
+  },
+  {
+   "rank_area": 16,
+   "lon": -75.07146,
+   "lat": 39.98953,
+   "region": "philadelphia-pa",
+   "area_km2": 0.0663,
+   "spill_m": 2.278,
+   "W_m": 2.284,
+   "head_m": 0.006,
+   "vol_at_spill_m3": 40563,
+   "floor_m": 1.096,
+   "bbox": [
+    -75.07454,
+    39.98759,
+    -75.06907,
+    39.99333
+   ]
+  },
+  {
+   "rank_area": 17,
+   "lon": -75.26205,
+   "lat": 39.83743,
+   "region": "outside",
+   "area_km2": 0.0617,
+   "spill_m": 2.049,
+   "W_m": 2.284,
+   "head_m": 0.235,
+   "vol_at_spill_m3": 34721,
+   "floor_m": 1.094,
+   "bbox": [
+    -75.26444,
+    39.83583,
+    -75.25972,
+    39.83917
+   ]
+  },
+  {
+   "rank_area": 18,
+   "lon": -75.12811,
+   "lat": 39.94728,
+   "region": "philadelphia-pa",
+   "area_km2": 0.0569,
+   "spill_m": 2.107,
+   "W_m": 2.284,
+   "head_m": 0.177,
+   "vol_at_spill_m3": 18987,
+   "floor_m": 1.336,
+   "bbox": [
+    -75.12954,
+    39.9438,
+    -75.12602,
+    39.95194
+   ]
+  },
+  {
+   "rank_area": 19,
+   "lon": -75.21152,
+   "lat": 39.90668,
+   "region": "philadelphia-pa",
+   "area_km2": 0.0547,
+   "spill_m": 1.725,
+   "W_m": 2.284,
+   "head_m": 0.559,
+   "vol_at_spill_m3": 13323,
+   "floor_m": 1.331,
+   "bbox": [
+    -75.21287,
+    39.90417,
+    -75.21,
+    39.90917
+   ]
+  },
+  {
+   "rank_area": 20,
+   "lon": -75.29647,
+   "lat": 39.80446,
+   "region": "outside",
+   "area_km2": 0.0526,
+   "spill_m": 2.281,
+   "W_m": 2.284,
+   "head_m": 0.003,
+   "vol_at_spill_m3": 31334,
+   "floor_m": 1.096,
+   "bbox": [
+    -75.29796,
+    39.80102,
+    -75.29463,
+    39.80657
+   ]
+  },
+  {
+   "rank_area": 21,
+   "lon": -75.2809,
+   "lat": 39.87821,
+   "region": "outside",
+   "area_km2": 0.0514,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 42987,
+   "floor_m": 1.096,
+   "bbox": [
+    -75.28315,
+    39.87694,
+    -75.27898,
+    39.87963
+   ]
+  },
+  {
+   "rank_area": 22,
+   "lon": -75.26691,
+   "lat": 39.8597,
+   "region": "outside",
+   "area_km2": 0.0471,
+   "spill_m": 2.026,
+   "W_m": 2.284,
+   "head_m": 0.258,
+   "vol_at_spill_m3": 23352,
+   "floor_m": 1.094,
+   "bbox": [
+    -75.27111,
+    39.85889,
+    -75.26463,
+    39.86074
+   ]
+  },
+  {
+   "rank_area": 23,
+   "lon": -75.26485,
+   "lat": 39.87944,
+   "region": "outside",
+   "area_km2": 0.0456,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 28864,
+   "floor_m": 1.094,
+   "bbox": [
+    -75.26704,
+    39.87731,
+    -75.26306,
+    39.88093
+   ]
+  },
+  {
+   "rank_area": 24,
+   "lon": -75.05222,
+   "lat": 39.98625,
+   "region": "camden-nj",
+   "area_km2": 0.0431,
+   "spill_m": 2.07,
+   "W_m": 2.284,
+   "head_m": 0.214,
+   "vol_at_spill_m3": 25582,
+   "floor_m": 1.094,
+   "bbox": [
+    -75.05537,
+    39.98343,
+    -75.05,
+    39.98954
+   ]
+  },
+  {
+   "rank_area": 25,
+   "lon": -75.16589,
+   "lat": 39.86657,
+   "region": "outside",
+   "area_km2": 0.0428,
+   "spill_m": 1.839,
+   "W_m": 2.284,
+   "head_m": 0.445,
+   "vol_at_spill_m3": 16466,
+   "floor_m": 1.095,
+   "bbox": [
+    -75.16889,
+    39.86296,
+    -75.16407,
+    39.86981
+   ]
+  },
+  {
+   "rank_area": 26,
+   "lon": -75.26374,
+   "lat": 39.88504,
+   "region": "outside",
+   "area_km2": 0.0406,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 27021,
+   "floor_m": 1.094,
+   "bbox": [
+    -75.26565,
+    39.88083,
+    -75.26139,
+    39.88824
+   ]
+  },
+  {
+   "rank_area": 27,
+   "lon": -75.21311,
+   "lat": 39.88634,
+   "region": "philadelphia-pa",
+   "area_km2": 0.0402,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 20723,
+   "floor_m": 1.095,
+   "bbox": [
+    -75.21537,
+    39.88269,
+    -75.21176,
+    39.89259
+   ]
+  },
+  {
+   "rank_area": 28,
+   "lon": -75.25976,
+   "lat": 39.89383,
+   "region": "philadelphia-pa",
+   "area_km2": 0.0395,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 21328,
+   "floor_m": 1.094,
+   "bbox": [
+    -75.26231,
+    39.89194,
+    -75.25694,
+    39.89556
+   ]
+  },
+  {
+   "rank_area": 29,
+   "lon": -75.21496,
+   "lat": 39.89005,
+   "region": "philadelphia-pa",
+   "area_km2": 0.0389,
+   "spill_m": 2.163,
+   "W_m": 2.284,
+   "head_m": 0.121,
+   "vol_at_spill_m3": 4771,
+   "floor_m": 2.04,
+   "bbox": [
+    -75.21769,
+    39.88917,
+    -75.21231,
+    39.89093
+   ]
+  },
+  {
+   "rank_area": 30,
+   "lon": -74.86743,
+   "lat": 40.08452,
+   "region": "outside",
+   "area_km2": 0.0383,
+   "spill_m": 2.212,
+   "W_m": 2.284,
+   "head_m": 0.072,
+   "vol_at_spill_m3": 13797,
+   "floor_m": 1.262,
+   "bbox": [
+    -74.8712,
+    40.08352,
+    -74.86343,
+    40.08565
+   ]
+  },
+  {
+   "rank_area": 31,
+   "lon": -75.2711,
+   "lat": 39.8667,
+   "region": "outside",
+   "area_km2": 0.0382,
+   "spill_m": 1.741,
+   "W_m": 2.284,
+   "head_m": 0.543,
+   "vol_at_spill_m3": 13846,
+   "floor_m": 1.094,
+   "bbox": [
+    -75.27306,
+    39.86519,
+    -75.26972,
+    39.8687
+   ]
+  },
+  {
+   "rank_area": 32,
+   "lon": -75.08291,
+   "lat": 39.93556,
+   "region": "camden-nj",
+   "area_km2": 0.0373,
+   "spill_m": 2.099,
+   "W_m": 2.284,
+   "head_m": 0.185,
+   "vol_at_spill_m3": 16146,
+   "floor_m": 1.096,
+   "bbox": [
+    -75.08537,
+    39.93472,
+    -75.08,
+    39.93667
+   ]
+  },
+  {
+   "rank_area": 33,
+   "lon": -75.2944,
+   "lat": 39.87932,
+   "region": "outside",
+   "area_km2": 0.037,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 20218,
+   "floor_m": 1.098,
+   "bbox": [
+    -75.3,
+    39.87815,
+    -75.28898,
+    39.8813
+   ]
+  },
+  {
+   "rank_area": 34,
+   "lon": -75.09956,
+   "lat": 39.96723,
+   "region": "philadelphia-pa",
+   "area_km2": 0.0366,
+   "spill_m": 1.767,
+   "W_m": 2.284,
+   "head_m": 0.517,
+   "vol_at_spill_m3": 9432,
+   "floor_m": 1.381,
+   "bbox": [
+    -75.1013,
+    39.96565,
+    -75.09769,
+    39.96833
+   ]
+  },
+  {
+   "rank_area": 35,
+   "lon": -75.2522,
+   "lat": 39.81972,
+   "region": "outside",
+   "area_km2": 0.0362,
+   "spill_m": 2.012,
+   "W_m": 2.284,
+   "head_m": 0.272,
+   "vol_at_spill_m3": 15928,
+   "floor_m": 1.097,
+   "bbox": [
+    -75.25435,
+    39.81731,
+    -75.25009,
+    39.82222
+   ]
+  },
+  {
+   "rank_area": 36,
+   "lon": -75.21452,
+   "lat": 39.88913,
+   "region": "philadelphia-pa",
+   "area_km2": 0.0318,
+   "spill_m": 2.163,
+   "W_m": 2.284,
+   "head_m": 0.121,
+   "vol_at_spill_m3": 5699,
+   "floor_m": 1.98,
+   "bbox": [
+    -75.21667,
+    39.88843,
+    -75.21259,
+    39.88991
+   ]
+  },
+  {
+   "rank_area": 37,
+   "lon": -75.2598,
+   "lat": 39.83864,
+   "region": "outside",
+   "area_km2": 0.0315,
+   "spill_m": 2.162,
+   "W_m": 2.284,
+   "head_m": 0.122,
+   "vol_at_spill_m3": 15546,
+   "floor_m": 1.097,
+   "bbox": [
+    -75.26185,
+    39.8375,
+    -75.25787,
+    39.84028
+   ]
+  },
+  {
+   "rank_area": 38,
+   "lon": -75.11693,
+   "lat": 39.92553,
+   "region": "camden-nj",
+   "area_km2": 0.0313,
+   "spill_m": 2.193,
+   "W_m": 2.284,
+   "head_m": 0.091,
+   "vol_at_spill_m3": 9937,
+   "floor_m": 1.203,
+   "bbox": [
+    -75.11824,
+    39.92324,
+    -75.11565,
+    39.92769
+   ]
+  },
+  {
+   "rank_area": 39,
+   "lon": -75.26949,
+   "lat": 39.88356,
+   "region": "outside",
+   "area_km2": 0.0302,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 22196,
+   "floor_m": 1.095,
+   "bbox": [
+    -75.27157,
+    39.88056,
+    -75.26704,
+    39.88685
+   ]
+  },
+  {
+   "rank_area": 40,
+   "lon": -75.27483,
+   "lat": 39.87145,
+   "region": "outside",
+   "area_km2": 0.029,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 17524,
+   "floor_m": 1.098,
+   "bbox": [
+    -75.27667,
+    39.86889,
+    -75.27148,
+    39.87324
+   ]
+  },
+  {
+   "rank_area": 41,
+   "lon": -75.27677,
+   "lat": 39.85944,
+   "region": "outside",
+   "area_km2": 0.0259,
+   "spill_m": 1.849,
+   "W_m": 2.284,
+   "head_m": 0.435,
+   "vol_at_spill_m3": 7713,
+   "floor_m": 1.194,
+   "bbox": [
+    -75.27889,
+    39.85889,
+    -75.27463,
+    39.86009
+   ]
+  },
+  {
+   "rank_area": 42,
+   "lon": -75.12594,
+   "lat": 39.88982,
+   "region": "camden-nj",
+   "area_km2": 0.0254,
+   "spill_m": 1.797,
+   "W_m": 2.284,
+   "head_m": 0.487,
+   "vol_at_spill_m3": 7899,
+   "floor_m": 1.099,
+   "bbox": [
+    -75.12704,
+    39.88787,
+    -75.12435,
+    39.89083
+   ]
+  },
+  {
+   "rank_area": 43,
+   "lon": -75.29246,
+   "lat": 39.80387,
+   "region": "outside",
+   "area_km2": 0.0254,
+   "spill_m": 2.281,
+   "W_m": 2.284,
+   "head_m": 0.003,
+   "vol_at_spill_m3": 15906,
+   "floor_m": 1.112,
+   "bbox": [
+    -75.29426,
+    39.80194,
+    -75.29093,
+    39.80537
+   ]
+  },
+  {
+   "rank_area": 44,
+   "lon": -75.26121,
+   "lat": 39.87515,
+   "region": "outside",
+   "area_km2": 0.0248,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 12510,
+   "floor_m": 1.096,
+   "bbox": [
+    -75.26343,
+    39.87435,
+    -75.25843,
+    39.87657
+   ]
+  },
+  {
+   "rank_area": 45,
+   "lon": -75.01488,
+   "lat": 39.95796,
+   "region": "outside",
+   "area_km2": 0.0247,
+   "spill_m": 2.275,
+   "W_m": 2.284,
+   "head_m": 0.009,
+   "vol_at_spill_m3": 22462,
+   "floor_m": 1.095,
+   "bbox": [
+    -75.01806,
+    39.95648,
+    -75.01241,
+    39.96083
+   ]
+  },
+  {
+   "rank_area": 46,
+   "lon": -75.21375,
+   "lat": 39.88798,
+   "region": "philadelphia-pa",
+   "area_km2": 0.0245,
+   "spill_m": 2.163,
+   "W_m": 2.284,
+   "head_m": 0.121,
+   "vol_at_spill_m3": 2537,
+   "floor_m": 2.06,
+   "bbox": [
+    -75.21546,
+    39.88713,
+    -75.21278,
+    39.8888
+   ]
+  },
+  {
+   "rank_area": 47,
+   "lon": -74.8041,
+   "lat": 39.99478,
+   "region": "outside",
+   "area_km2": 0.0242,
+   "spill_m": 1.517,
+   "W_m": 2.284,
+   "head_m": 0.767,
+   "vol_at_spill_m3": 4493,
+   "floor_m": 1.139,
+   "bbox": [
+    -74.80593,
+    39.99389,
+    -74.80213,
+    39.99574
+   ]
+  },
+  {
+   "rank_area": 48,
+   "lon": -75.25832,
+   "lat": 39.78982,
+   "region": "outside",
+   "area_km2": 0.0234,
+   "spill_m": 2.281,
+   "W_m": 2.284,
+   "head_m": 0.003,
+   "vol_at_spill_m3": 17903,
+   "floor_m": 1.097,
+   "bbox": [
+    -75.26046,
+    39.78852,
+    -75.25667,
+    39.79167
+   ]
+  },
+  {
+   "rank_area": 49,
+   "lon": -75.29032,
+   "lat": 39.87351,
+   "region": "outside",
+   "area_km2": 0.0233,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 10402,
+   "floor_m": 1.099,
+   "bbox": [
+    -75.29417,
+    39.87259,
+    -75.28667,
+    39.87472
+   ]
+  },
+  {
+   "rank_area": 50,
+   "lon": -75.25679,
+   "lat": 39.90446,
+   "region": "philadelphia-pa",
+   "area_km2": 0.0231,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 7274,
+   "floor_m": 1.233,
+   "bbox": [
+    -75.25806,
+    39.90324,
+    -75.25574,
+    39.90546
+   ]
+  },
+  {
+   "rank_area": 51,
+   "lon": -75.07915,
+   "lat": 39.93527,
+   "region": "camden-nj",
+   "area_km2": 0.0231,
+   "spill_m": 2.219,
+   "W_m": 2.284,
+   "head_m": 0.065,
+   "vol_at_spill_m3": 8005,
+   "floor_m": 1.298,
+   "bbox": [
+    -75.0813,
+    39.93454,
+    -75.07704,
+    39.93611
+   ]
+  },
+  {
+   "rank_area": 52,
+   "lon": -75.12773,
+   "lat": 39.89152,
+   "region": "camden-nj",
+   "area_km2": 0.0226,
+   "spill_m": 1.78,
+   "W_m": 2.284,
+   "head_m": 0.504,
+   "vol_at_spill_m3": 6410,
+   "floor_m": 1.109,
+   "bbox": [
+    -75.12889,
+    39.88926,
+    -75.12639,
+    39.89389
+   ]
+  },
+  {
+   "rank_area": 53,
+   "lon": -74.81038,
+   "lat": 39.95919,
+   "region": "outside",
+   "area_km2": 0.0225,
+   "spill_m": 2.225,
+   "W_m": 2.284,
+   "head_m": 0.059,
+   "vol_at_spill_m3": 6846,
+   "floor_m": 1.415,
+   "bbox": [
+    -74.81213,
+    39.95824,
+    -74.80861,
+    39.95991
+   ]
+  },
+  {
+   "rank_area": 54,
+   "lon": -75.27638,
+   "lat": 39.873,
+   "region": "outside",
+   "area_km2": 0.0223,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 12451,
+   "floor_m": 1.099,
+   "bbox": [
+    -75.27815,
+    39.87194,
+    -75.27398,
+    39.87398
+   ]
+  },
+  {
+   "rank_area": 55,
+   "lon": -75.27255,
+   "lat": 39.87516,
+   "region": "outside",
+   "area_km2": 0.022,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 11690,
+   "floor_m": 1.097,
+   "bbox": [
+    -75.2762,
+    39.87426,
+    -75.26769,
+    39.87593
+   ]
+  },
+  {
+   "rank_area": 56,
+   "lon": -75.14144,
+   "lat": 39.89911,
+   "region": "camden-nj",
+   "area_km2": 0.0213,
+   "spill_m": 2.222,
+   "W_m": 2.284,
+   "head_m": 0.062,
+   "vol_at_spill_m3": 14162,
+   "floor_m": 1.096,
+   "bbox": [
+    -75.14352,
+    39.89787,
+    -75.14009,
+    39.90111
+   ]
+  },
+  {
+   "rank_area": 57,
+   "lon": -75.2799,
+   "lat": 39.86193,
+   "region": "outside",
+   "area_km2": 0.0208,
+   "spill_m": 1.561,
+   "W_m": 2.284,
+   "head_m": 0.723,
+   "vol_at_spill_m3": 5131,
+   "floor_m": 1.099,
+   "bbox": [
+    -75.2812,
+    39.86056,
+    -75.27843,
+    39.86296
+   ]
+  },
+  {
+   "rank_area": 58,
+   "lon": -75.09961,
+   "lat": 39.95627,
+   "region": "philadelphia-pa",
+   "area_km2": 0.0205,
+   "spill_m": 2.195,
+   "W_m": 2.284,
+   "head_m": 0.089,
+   "vol_at_spill_m3": 6181,
+   "floor_m": 1.203,
+   "bbox": [
+    -75.10074,
+    39.95491,
+    -75.09806,
+    39.95778
+   ]
+  },
+  {
+   "rank_area": 59,
+   "lon": -74.90634,
+   "lat": 40.0788,
+   "region": "outside",
+   "area_km2": 0.0202,
+   "spill_m": 1.971,
+   "W_m": 2.284,
+   "head_m": 0.313,
+   "vol_at_spill_m3": 5959,
+   "floor_m": 1.374,
+   "bbox": [
+    -74.90796,
+    40.07787,
+    -74.90463,
+    40.07963
+   ]
+  },
+  {
+   "rank_area": 60,
+   "lon": -75.14022,
+   "lat": 39.9029,
+   "region": "camden-nj",
+   "area_km2": 0.0197,
+   "spill_m": 2.276,
+   "W_m": 2.284,
+   "head_m": 0.008,
+   "vol_at_spill_m3": 5610,
+   "floor_m": 1.54,
+   "bbox": [
+    -75.14157,
+    39.90111,
+    -75.13935,
+    39.90556
+   ]
+  }
+ ],
+ "open_patches_2100_int": [
+  {
+   "lon": -75.28613,
+   "lat": 39.82625,
+   "region": "outside",
+   "area_km2": 0.9852
+  },
+  {
+   "lon": -75.12853,
+   "lat": 39.88884,
+   "region": "camden-nj",
+   "area_km2": 0.4295
+  },
+  {
+   "lon": -75.25202,
+   "lat": 39.83062,
+   "region": "outside",
+   "area_km2": 0.4119
+  },
+  {
+   "lon": -75.20717,
+   "lat": 39.90038,
+   "region": "philadelphia-pa",
+   "area_km2": 0.3555
+  },
+  {
+   "lon": -75.232,
+   "lat": 39.83664,
+   "region": "outside",
+   "area_km2": 0.2512
+  },
+  {
+   "lon": -75.0985,
+   "lat": 39.94138,
+   "region": "camden-nj",
+   "area_km2": 0.2221
+  },
+  {
+   "lon": -75.28533,
+   "lat": 39.83795,
+   "region": "outside",
+   "area_km2": 0.2137
+  },
+  {
+   "lon": -75.27491,
+   "lat": 39.8148,
+   "region": "outside",
+   "area_km2": 0.2108
+  },
+  {
+   "lon": -75.20201,
+   "lat": 39.84457,
+   "region": "outside",
+   "area_km2": 0.2022
+  },
+  {
+   "lon": -75.19024,
+   "lat": 39.9708,
+   "region": "philadelphia-pa",
+   "area_km2": 0.1959
+  },
+  {
+   "lon": -74.93382,
+   "lat": 40.03619,
+   "region": "outside",
+   "area_km2": 0.1921
+  },
+  {
+   "lon": -74.95083,
+   "lat": 40.04106,
+   "region": "outside",
+   "area_km2": 0.1831
+  },
+  {
+   "lon": -75.11688,
+   "lat": 39.86857,
+   "region": "camden-nj",
+   "area_km2": 0.1753
+  },
+  {
+   "lon": -75.01906,
+   "lat": 39.99041,
+   "region": "outside",
+   "area_km2": 0.1748
+  },
+  {
+   "lon": -75.12346,
+   "lat": 39.92701,
+   "region": "camden-nj",
+   "area_km2": 0.1689
+  },
+  {
+   "lon": -75.18168,
+   "lat": 39.87481,
+   "region": "outside",
+   "area_km2": 0.1648
+  },
+  {
+   "lon": -74.95998,
+   "lat": 40.04205,
+   "region": "outside",
+   "area_km2": 0.1565
+  },
+  {
+   "lon": -75.17422,
+   "lat": 39.85483,
+   "region": "outside",
+   "area_km2": 0.1552
+  },
+  {
+   "lon": -75.28055,
+   "lat": 39.86128,
+   "region": "outside",
+   "area_km2": 0.1496
+  },
+  {
+   "lon": -75.23574,
+   "lat": 39.84101,
+   "region": "outside",
+   "area_km2": 0.1493
+  },
+  {
+   "lon": -75.12648,
+   "lat": 39.93358,
+   "region": "philadelphia-pa",
+   "area_km2": 0.1389
+  },
+  {
+   "lon": -74.80688,
+   "lat": 40.07383,
+   "region": "outside",
+   "area_km2": 0.1382
+  },
+  {
+   "lon": -75.20442,
+   "lat": 39.79162,
+   "region": "outside",
+   "area_km2": 0.1352
+  },
+  {
+   "lon": -75.26696,
+   "lat": 39.83684,
+   "region": "outside",
+   "area_km2": 0.1329
+  },
+  {
+   "lon": -75.20638,
+   "lat": 39.87924,
+   "region": "philadelphia-pa",
+   "area_km2": 0.1314
+  },
+  {
+   "lon": -75.29,
+   "lat": 39.8536,
+   "region": "outside",
+   "area_km2": 0.1306
+  },
+  {
+   "lon": -75.099,
+   "lat": 39.96785,
+   "region": "philadelphia-pa",
+   "area_km2": 0.1305
+  },
+  {
+   "lon": -75.21394,
+   "lat": 39.84217,
+   "region": "outside",
+   "area_km2": 0.1273
+  },
+  {
+   "lon": -75.13806,
+   "lat": 39.9182,
+   "region": "camden-nj",
+   "area_km2": 0.1204
+  },
+  {
+   "lon": -75.21823,
+   "lat": 39.87576,
+   "region": "philadelphia-pa",
+   "area_km2": 0.1203
+  }
+ ]
+}

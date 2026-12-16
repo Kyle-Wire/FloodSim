@@ -1,0 +1,7 @@
+{"t":60,"front":13.802,"volPerWidth":0.4801,"wall":0.542}
+{"t":300,"front":41.55,"volPerWidth":1.4948,"wall":1.795}
+{"t":600,"front":66.537,"volPerWidth":2.4146,"wall":3.364}
+{"t":1800,"front":139.846,"volPerWidth":5.1276,"wall":9.845}
+{"t":3600,"front":223.167,"volPerWidth":8.2201,"wall":19.608}
+{"t":7200,"front":355.792,"volPerWidth":13.1527,"wall":41.677}
+{"solver":"CPUSolver fp64","h0":0.05,"n":0.035,"ny":3,"relief":0,"thin":false}
