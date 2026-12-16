@@ -22,3 +22,13 @@ Region: moves `nyc-ny.flood-surge`, `camden-nj.flood-surge` (Sandy) with Michael
 5. **Cost.** CPU ~55 min (one Sandy ~35 min, one Michael ~17 min). No GPU.
 
 ## Result (append only, never edit the lines above)
+
+## Amendment A1 (16 Dec 2026 21:35Z, before any run; only the HURDAT2 track was read, no levels)
+- Implemented as `blendDx` (m) in `hybridForcing` / `--blend-dx 28000` in run-regional.mjs; 0 = EXP-414 blend, bit-identical.
+- s from the prepared track (Rmax as the model uses it): Sandy s = 0 from 27 Oct 00Z to 29 Oct 21Z (Rmax 90-223 km),
+  but 0.51-0.63 from landfall (29 Oct 23Z, Rmax 59-69 km). So Sandy's landfall core is only cut to ~0.6 weight: the
+  Atlantic City prediction is revised to "+0.6 to +0.9 m" (from "within 0.3 m"); NYC peaks (28-29 Oct, s = 0) should
+  move to ERA5's values (Battery ~-0.5, Kings Point ~-0.65). Michael: s ~ 1 through the scoring window (9 Oct 12Z on),
+  0-0.9 on 8 Oct (forerunner): prediction "unchanged within 2 in, forerunner slightly lower".
+- Expected verdict: FAIL on both storms (Sandy core > 0.3, Michael 0.51). Run anyway: it is the cheap check of whether
+  the vortex weight, not the wind level, is what sets the Sandy miss pattern; cost unchanged.

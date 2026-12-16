@@ -3,7 +3,7 @@
 // background = mean(observed - predicted - model surge) over a pre-storm window; peak in the scoring window; core
 // median |miss| against the leave-one-out gauge (nearest other core gauge's observed peak).
 //   node benchmarks/surge/regional/run-regional.mjs <grid.bin> <hurdat2.txt> <era5.bin> <outDir> --storm michael|sandy
-//        [--forcing H|E|V] [--tag x] [--workers 4] [--wind-scale 1] [--cd-cap 0.0025] [--coast-series]
+//        [--forcing H|E|V] [--tag x] [--workers 4] [--wind-scale 1] [--cd-cap 0.0025] [--blend-dx 0 (m, EXP-418)] [--coast-series]
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { makeGrid, prepareTrack, parseHurdat2, stableDt } from '../../../src/regional-surge.js';
 import { runStormParallel } from '../../../src/regional-surge-parallel.js';
@@ -11,7 +11,7 @@ import { runStormParallel } from '../../../src/regional-surge-parallel.js';
 const [, , gridPath, hurdatPath, era5Path, outDir, ...rest] = process.argv;
 const arg = (k, d) => (rest.includes(k) ? rest[rest.indexOf(k) + 1] : d);
 const storm = arg('--storm', 'michael'), mode = arg('--forcing', 'H'), tag = arg('--tag', `${storm}-${mode}`);
-const workers = +arg('--workers', 4), windScale = +arg('--wind-scale', 1), cdCap = +arg('--cd-cap', 0.0025);
+const workers = +arg('--workers', 4), windScale = +arg('--wind-scale', 1), cdCap = +arg('--cd-cap', 0.0025), blendDx = +arg('--blend-dx', 0);
 
 // Storm set-ups. Michael = EXP-2026-414 exactly. Sandy = EXP-2026-416 (frozen in its proposal before any run).
 const STORMS = {
@@ -51,7 +51,7 @@ const b = readFileSync(era5Path), n = b.readUInt32LE(0), h = JSON.parse(b.subarr
 const all = new Float32Array(b.buffer.slice(b.byteOffset + 4 + n, b.byteOffset + 4 + n + 3 * plane * 4));
 const bg = { ...h, t0: Date.parse(h.t0), dtH: h.dt_h, u10: all.subarray(0, plane), v10: all.subarray(plane, 2 * plane), msl: all.subarray(2 * plane) };
 const wall0 = Date.now();
-const st = await runStormParallel(g, T, t0, t1, { dt, workers, sampleS: 360, forcing: { kind: 'hybrid', mode, bg, windScale, cdCap },
+const st = await runStormParallel(g, T, t0, t1, { dt, workers, sampleS: 360, forcing: { kind: 'hybrid', mode, bg, windScale, cdCap, blendDx },
   onProgress: (f) => console.log(`progress ${(100 * f).toFixed(1)} %  ${((Date.now() - wall0) / 1000).toFixed(0)} s`),
   onSample: (t, s) => { for (const G of Object.values(gauge)) G.series.push([t, s.eta[G.k]]); if (band) { bandT.push(t); const r = new Float32Array(band.length); for (let q = 0; q < band.length; q++) r[q] = s.eta[band[q]]; bandRows.push(r); } } });
 const wallS = (Date.now() - wall0) / 1000;

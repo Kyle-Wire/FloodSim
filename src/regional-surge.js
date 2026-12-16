@@ -265,9 +265,10 @@ export function parseHurdat2(text, id) {
 // bg: { t0 (ms), dtH, nt, lat0, lon0, ny, nx, d, u10, v10, msl: Float32Array [t][lat][lon], lat ascending }.
 // ERA5 10 m winds are taken as 10-min winds. Returns a forcing function (t, out) for runStorm.
 // mode 'E' background only, 'V' vortex only, 'H' vortex weight w(r) = 1 at r <= r1 * Rmax, 0 at r >= r2 * Rmax.
+// blendDx (m) turns on EXP-418's resolution-aware blend (see below).
 // windScale multiplies the background (ERA5) 10 m wind only; cdCap is the drag cap (EXP-415 a, b). The returned
 // function takes optional rows (j0, j1) so the parallel runner can fill one band per worker.
-export function hybridForcing(g, T, bg, mode = 'H', { r1 = 3, r2 = 10, windScale = 1, cdCap = 0.0025 } = {}) {
+export function hybridForcing(g, T, bg, mode = 'H', { r1 = 3, r2 = 10, windScale = 1, cdCap = 0.0025, blendDx = 0 } = {}) {
   const n = g.nx * g.ny, i0 = new Int32Array(n), j0 = new Int32Array(n), wx = new Float64Array(n), wy = new Float64Array(n);
   for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) {
     const k = j * g.nx + i, fx = (g.lon[i] - bg.lon0) / bg.d, fy = (g.lat[j] - bg.lat0) / bg.d;
@@ -282,10 +283,13 @@ export function hybridForcing(g, T, bg, mode = 'H', { r1 = 3, r2 = 10, windScale
     const hasV = mode !== 'E' && t >= tFirst && t <= tLast;
     let rm = 0;
     if (hasV) { const p = vortexForcing(g, T, t, V, jA, jB, cdCap); rm = p.rm; }
+    // EXP-2026-418 rule R: scale the vortex weight by how narrow the core is on the background grid (blendDx, m):
+    // s = 1 for Rmax <= blendDx, 0 for Rmax >= 4 blendDx, linear between. blendDx = 0 keeps the EXP-414 blend.
+    const sR = blendDx > 0 && hasV ? Math.min(1, Math.max(0, (4 * blendDx - rm) / (3 * blendDx))) : 1;
     const ft = Math.min(bg.nt - 1.000001, Math.max(0, (t - bg.t0) / 3.6e6 / bg.dtH)), ta = Math.floor(ft), tw = ft - ta;
     for (let k = jA * g.nx, kEnd = jB * g.nx; k < kEnd; k++) {
       let w = 0;
-      if (hasV) { const rr = V.r[k] / rm; w = mode === 'V' ? 1 : rr <= r1 ? 1 : rr >= r2 ? 0 : (r2 - rr) / (r2 - r1); }
+      if (hasV) { const rr = V.r[k] / rm; w = mode === 'V' ? 1 : rr <= r1 ? 1 : rr >= r2 ? 0 : (r2 - rr) / (r2 - r1); if (mode === 'H') w *= sR; }
       let ue = 0, vn = 0, P = PN;
       if (mode !== 'V' || !hasV) {
         ue = (1 - tw) * sample(bg.u10, ta, k) + tw * sample(bg.u10, ta + 1, k);

@@ -9,7 +9,7 @@
 //
 // forcing spec (plain data, since functions cannot cross threads):
 //   { kind: 'vortex', cdCap }                                   vortexForcing (EXP-412 recipe)
-//   { kind: 'hybrid', mode: 'E'|'V'|'H', bg, r1, r2, windScale, cdCap }   hybridForcing (EXP-414 recipe)
+//   { kind: 'hybrid', mode: 'E'|'V'|'H', bg, r1, r2, windScale, cdCap, blendDx }   hybridForcing (EXP-414 recipe)
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { makeState, stableDt, stepX, stepY, stepLimit, stepContinuity, vortexForcing, hybridForcing } from './regional-surge.js';
 import { availableParallelism } from 'node:os';
@@ -73,7 +73,7 @@ if (!isMainThread) {
   const { g, T, t0, dur, dt, forceEveryS, sampleS, wantSamples, opt, S, F, fs, B, W, j0, j1 } = workerData;
   const s = { eta: S.eta, qx: S.qx, qy: S.qy, etaMax: S.etaMax, tMax: S.tMax, t: 0 };
   let force;
-  if (fs.kind === 'hybrid') { const bg = fs.bg, h = hybridForcing(g, T, bg, fs.mode, { r1: fs.r1 ?? 3, r2: fs.r2 ?? 10, windScale: fs.windScale ?? 1, cdCap: fs.cdCap ?? 0.0025 }); force = (t) => h(t, F, j0, j1); }
+  if (fs.kind === 'hybrid') { const bg = fs.bg, h = hybridForcing(g, T, bg, fs.mode, { r1: fs.r1 ?? 3, r2: fs.r2 ?? 10, windScale: fs.windScale ?? 1, cdCap: fs.cdCap ?? 0.0025, blendDx: fs.blendDx ?? 0 }); force = (t) => h(t, F, j0, j1); }
   else force = (t) => vortexForcing(g, T, t, F, j0, j1, fs.cdCap ?? 0.0025);
   for (const ev of schedule(dur, dt, forceEveryS, sampleS, wantSamples)) {
     if (ev.kind === 'force') { force(t0 + ev.t * 1000); continue; }   // own rows only; the x phase reads own rows only
