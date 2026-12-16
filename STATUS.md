@@ -180,7 +180,9 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   - Tool bug found and fixed: `tools/osm_local.py` took the smallest covering state extract (NJ for a Philadelphia box: 0 buildings,
     0 roads). a2f857c reads every covering extract. Border builds made with local OSM before this may lack buildings and roads.
   - Measured GPU rate: 14.4 s per M cell per simulated hour at 4 m, 26.1 at 2 m (P1 estimates were 2-3x low).
-  - EXP-2026-121 PROPOSED: Sicklerville on a 3 D/S box, 2 steps, single 2 m run with P2 rules checked first, ~1.1 GPU h, cap 2.0.
+  - EXP-2026-121 (0.76 GPU h): NOT SCORED. Short box held water (no side loss), but the falling step 3.5 m³/s never settled in
+    300 min: the flat floodplain wetted at 14.6 was still draining. Lesson: falling steps on Coastal Plain floodplains need drain time.
+  - EXP-2026-122 PROPOSED: same box, steps in rising order (3.5 then 14.6), ~0.95 GPU h, cap 2.0; last Sicklerville try this cycle.
 
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11).

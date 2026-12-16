@@ -30,3 +30,9 @@ Moves: Gate C/D of camden-nj.flood-river. Second site of EXP-120's consistency p
    filed 5 D/S plan (~3.9 GPU h, Kyle) and a 1-step run (no rating slope, one point) — rejected.
 
 ## Result (append only, never edit the lines above)
+
+**16 Dec 2026, closed. NOT SCORED -> NO VERDICT. 0.76 GPU h of 2.0** (run FLOOD-CAM-20261216-0001, THE-COW, outputs `benchmarks/cycles/c5/exp121/01410784/`, bf1767e on 9tf52h).
+- P1 on the new box PASS: 6.92 M cells (rt3/build.mjs keeps its registered 2000 m downstream minimum, so 2000 m, not 1838 m), edgeLow 0, 20.0 h simulated. Opt-in `RT_BACKWATER_DS`; unset = byte-identical (`exp121/switchoff.json`).
+- Data OK (NJ extract, 133 buildings, 93 roads, NLCD, no 429s), gauge not a wall (48 deep cells), books 0.00017 %.
+- Step 1 (14.6 m³/s): steady, outlet share 0.999. **Step 2 (3.5 m³/s): not steady** after its 300 min hold (level still falling 3 mm per 10 min; outlet 237 % and gauge section 119 % of inflow): the floodplain wetted at the top step was still draining. P2 rule fails -> not scored. No side loss (0 wet side-rim cells): the shorter box held water.
+- Reading: the cost changes worked (0.76 h vs 1.17 estimated); the fixed 6-travel-time hold is too short for a falling step on a flat, wide floodplain. Next: EXP-2026-122 (steps in rising order).
