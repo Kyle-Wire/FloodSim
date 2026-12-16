@@ -1,6 +1,6 @@
 # EXP-2026-123: A missing-frames rule tied to the read windows (short proposal, T1 CPU, standing approval)
 
-Model / component: river level test tools (not-scored triggers)   Owner: Score the Sicklerville river test   Date: 16 Dec 2026   Status: Proposed
+Model / component: river level test tools (not-scored triggers)   Owner: Score the Sicklerville river test   Date: 16 Dec 2026   Status: Done
 Champion commit: main 226a38b   Candidate: tool rule only, `benchmarks/cycles/c6/frames.mjs` (no app or solver change)   Flood type: river
 Region: camden-nj (01410784, DEV). Approval: standing approval 12 Dec (T1, CPU only, < 1 h, DEV).
 
@@ -34,3 +34,19 @@ clock jumping), so gaps outside the windows are expected on long runs and say no
 5. **Cost.** Seconds on the cloud CPU. Cheaper test considered: none (this is the cheap test). No GPU.
 
 ## Result (append only, never edit the lines above)
+
+**16 Dec 2026, PASS (adopted for EXP-2026-124). Cloud CPU, seconds, no GPU.** Rule `benchmarks/cycles/c6/frames.mjs` as registered
+in 68f535e (no constant changed after). Planted: `c6/exp123/test-frames.mjs` -> `planted.json`; filed runs: `c6/exp123/filed-runs.mjs` -> `filed-runs.json`.
+- Planted, 8 of 8 as predicted: both controls pass (clean 90 s; three 540 s gaps mid-hold, the EXP-122-r2 shape, which the old rule
+  fails); all six spoiling faults fail (540 s gap in a read window, 540 s gap in a 20 min window before the read, 4 readings in a last
+  10 min, a 2000 s hole, 600 s gaps adding to > 5 % missing time, 9 readings). The new rule also catches the sparse read window,
+  which the old rule passes.
+- Window equivalence: 50 planted gaps (271-1500 s) inside read windows, the new rule is looser than the old on 0.
+- Disclosure: two planted cases were built wrong on the first run and planted nothing (the "< 5 readings" case removed one reading,
+  then left the reading on the window edge that the scorer counts; the "many gaps" case summed to 4.0 % missing, under the cap).
+  Both cases were rebuilt to plant what their names say; the rule and its constants were not touched. Both MISS lines are in this
+  commit's history.
+- Filed runs (reading times only, no level read): EXP-120 Pennypack (850 readings, median 76 s) and EXP-121 Sicklerville (417, 82 s)
+  pass both rules, as predicted. EXP-122-r2 (776, 89 s) fails the old rule and passes the new one (gaps 356/540/394 s, none in a
+  window), as predicted. EXP-122-r2 stays NOT SCORED: the rule was written after its gaps were seen.
+- Next: EXP-2026-124, the rerun under this rule (proposal filed).
