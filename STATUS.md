@@ -164,7 +164,7 @@ Owner: the tidal thread (last: "Build and test tidal flooding"). Record: `benchm
 - Marsh streets (Snake Rd, Church Rd) lose height across marsh: keep out of drain verdicts.
 
 ## Storm surge
-Owner: "Improve storm surge flooding under the new standard" (11 Dec; before: "Build and test storm surge flooding").
+Owner: "Run storm surge with our own model" (cycle 2, 12-16 Dec); before: "Improve storm surge flooding under the new standard" (11-12 Dec), "Build and test storm surge flooding".
 Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; experiments FloodSim/EXP-2026-401 on.
 
 - Sandy (DEV): split of each miss (chart `benchmarks/surge/results/11-surge-error-split.png`): gauge edge, edge error
@@ -214,6 +214,24 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
      and Michael TEST.
   4. Waves on open coast (Sandy +9 in, Michael open coast 19-21 in): no wave setup in FloodSim; reopen only with a
      wave term proposal.
+
+- CYCLE 2 (12-16 Dec, "Run storm surge with our own model"; Kyle: "i'd rather our model be able to run for storm
+  surge ... I don't want to default to just reported levels"). Built our own regional surge solve
+  (`src/regional-surge.js`, ~1 km lon/lat, local inertial shallow water + Coriolis, wind stress, pressure gradient,
+  wet/dry, Flather sides; Holland vortex from HURDAT2, optional ERA5 background; bed from NOAA STOFS-3D-Atlantic mesh,
+  all open and reachable from the cloud) and the coast-block hook (`tCoastSrc 'regional'` + `tCoastFile`, agreed with
+  compound; bit-identical K1 check). Records: `experiments/completed/EXP-2026-411`, `-412`, `-414`; charts
+  `benchmarks/surge/results/20-`, `21-`.
+  - EXP-411 (T1): textbook checks PASS (lake at rest 0 mm, wind setup and inverse barometer to <0.2 %, mass 1e-15).
+  - EXP-412 (T2, DEV gauges): vortex alone 0.68 m LOW at Michael's four core gauges (line 0.30 m): FAIL. Cause: a
+    coast-wide forerunner of +0.6-0.9 m twelve hours before landfall that a vortex does not make.
+  - EXP-414 (T2, DEV): ERA5 background blended with the vortex: 0.51 m low (vortex 0.70, ERA5 alone 0.58,
+    leave-one-out gauge 0.59): FAIL, but beats the gauge by 3 in and fixes the open shelf (Cedar Key -0.65 -> +0.06 m).
+    Still short: the forerunner by 0.2-0.4 m everywhere, and the panhandle bay peaks (Panama City, Apalachicola) by
+    0.6-0.7 m, with a vortex drawdown at Panama City's eye passage the gauge did not see (bay resolution or track).
+  - Not ready for any box or GPU run; Michael TEST (EXP-413) and SEALED stay unread. Report keeps NHC's envelope.
+  - Next (proposed, CPU): EXP-415 inputs before physics: ERA5 wind x1.1/x1.2, drag cap, 1/192 deg grid (needs the
+    solver split across worker threads first: one core runs a 6-day 1 km case in ~40 min).
 
 ## Compound (rain + tide + river) and the one-run interface
 Owner: the compound thread (last: "Build and test compound flooding"). Record: `benchmarks/compound/FASTLOOP.md` (A1-A10), `INTERFACE.md`, open PR 64.
