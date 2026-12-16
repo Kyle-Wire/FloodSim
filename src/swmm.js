@@ -51,7 +51,7 @@ export class SWMM {
    * conduit to the tide unbooked (A3: 1,070 m³ of a 1,155 m³ gap). Set here, SWMM's own start uses the stage.
    */
   open(inp, { outfallStages = null } = {}) {
-    this.M.FS.writeFile('/m.inp', inp);
+    this.M.FS.writeFile('/m.inp', inp); this.lastInp = inp;
     this._check(this._open('/m.inp', '/m.rpt', '/m.out'), 'open');
     if (outfallStages) for (const [k, z] of outfallStages) {
       const i = typeof k === 'number' ? k : this.index('NODE', k);

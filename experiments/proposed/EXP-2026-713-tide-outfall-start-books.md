@@ -95,3 +95,23 @@ On gated outfalls: SWMM holds a shut-flap outfall node at the stage and fills it
 (EXP-708), so starting those halves at the tide matches what SWMM does at step 1; leaving them out would bring back
 550 m3 of unbooked start water. That is a bookkeeping answer, not a physics one; the physics (should water stand
 behind a shut flap) is EXP-708's open question.
+
+## A2 (16 Dec 2026 ~13:30Z): replay the SWMM side alone from an exchange log
+Compound (boska2 d9d9648): TB's SWMM inflow side reconciles with the coupler (External Inflow 5,918 m3 = inlets 2,632
++ stage backflow 3,287), so the ~390 m3 is in SWMM's outflow and storage or in how the 2,413 m3 grate backflow is
+booked; the saved run has no time series to tell which.
+1. **Tool (built before any TB look).** Coupler option `exchangeLog` (s; app URL param `exchangeLog`, e.g.
+   `tools/batch.mjs <project> --param exchangeLog=60`; compound sandbox `COMPOUND_XLOG=<dir>`): every so often each
+   node's cumulative lateral volume into SWMM and each outfall's level as set; `exchange.json` in the run folder.
+   `benchmarks/core/exp713/replay.mjs <network.inp> <exchange.json> [coupled .rpt] [--start-stage]` runs SWMM alone
+   on it. Off: nothing logged, runs unchanged (outfall stages now go through one setter, same calls).
+   Tool check (sandbox K7 stage, startStage, hot): replay books 1.573 % at a 2 s log = coupled 1.573 % exactly; 1.501 %
+   at a 60 s log (in/out/final storage equal to 3 decimals).
+2. **Prediction.** TB522 rerun with `--param exchangeLog=60` (compound's EXP-523, ~0.25 GPU h, theirs to approve):
+   (H1) SWMM alone on the log books the same ~+4.6 % -> the loss is inside SWMM (next: native per-node books on that
+   replay to find the nodes); (H2) replay closes within 1 % -> the loss is in the coupled exchange books (what the
+   coupler hands SWMM vs what SWMM can deliver at a draining node, e.g. backflow asked of an empty node).
+   No lean (50/50). Ruled out on sign: SWMM booking a negative lateral flow in full at a node that cannot supply it
+   (routing.c books it before the depth is clipped at 0) would read as water MADE, and TB loses water.
+3. **Pass line.** The replay of TB reproduces the coupled TB books within 0.5 % (else the tool is not good enough to
+   decide), and then H1 or H2 is decided by whether the replay error is within 1 % of the coupled one.
