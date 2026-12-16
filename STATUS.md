@@ -296,6 +296,19 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
 - Next: the Beach 35th T3 (30 Oct 2025, rain + tide with tidal's twin) waits for the shared outfall-join fix (Core/ponding:
   join city outfalls beyond 50 m, use city size, skip abandoned ones; inverts are not in open data). No compound GPU before it.
 
+- Cycle 2 (16 Dec, closed early: Kyle's operating-system pause). Core's EXP-706 T0 (PR 81) FAILED its own line (DIRECT
+  1-12 in pipes joined, nodes lost, one outfall at several nodes); Core writes A1 and reruns it. At edgemere PR 81 joins
+  ROC-651 at J331 (68.9 m, on J225's tree) as 2 x 3.89 x 1.83 m, invert -3.08, crown -1.25 m, ROC-640X skipped.
+  EXP-2026-518 (Beach 35 SWMM-only rain share on the city-trunk network) written, then HELD (withdrawn in exp.py) until
+  A1's edgemere build; no part (b) run. FASTLOOP A11: a cold-cache build in a new worktree silently lost the NYC drains
+  (synthetic fallback, 263 vs 384 nodes); warm rebuild matched CR bit for bit. New `verify.mjs --want cityDrains`.
+  PR 81 conflicts with PR 73 in app/map.js / map.html (union resolves it; keep shoreMask()). Sandbox --check on that
+  merge was cut off after K7 (no verdict). Inputs from others: Rockaway 01311875 steps +0.04 m on 2 Oct 2023 (tidal
+  EXP-307; Beach 35 uses Inwood, unaffected); ponding EXP-205/207 (PR 88): synthetic grates > 0.3 m below their node take
+  56-99 % of capture in Hamilton tide runs, gutterDrop 0.3 fixes them (CI's 1.89 in carries this).
+- Next (fresh agent, under the new rules): after A1 T0, re-propose EXP-518 on its edgemere build (warm-up build, utility
+  hashes, cityDrains), then the Beach 35 T3 with tidal's twin (cap 1 GPU h); consider a CPU look at CI with gutterDrop.
+
 ## Sea-level rise
 Owner: the sea-level thread (last: "Build and test sea-level rise flooding"). Record: `benchmarks/slr/FASTLOOP.md` (A1-A7).
 
