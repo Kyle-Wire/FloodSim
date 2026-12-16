@@ -1,0 +1,28 @@
+11:34:41 PM  RT-3 01467048 A dry: opening
+11:39:41 PM    layer: DEM 1,920 × 1,256 at 1 mnative # m lidar · DE_DelawareValley_HD_2015, PA_17County_D24
+11:39:41 PM    layer: 2,421 buildings, 259 road segmentsOpenStreetMap contributors, ODbL
+11:39:41 PM    layer: NLCD 2021 land cover → Manning’s n, impervious %
+11:39:41 PM    layer: 38 soil map units → infiltrationB/D, B, C, urban/none
+11:39:41 PM    layer: Terrain conditioned20.89 ha buildings as walls · 19.52 ha streets (lidar curbs kept as surveyed) · 1 mapped culverts linked · 1 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments, 0 
+11:39:41 PM  RT-3 01467048 A dry: Run clicked
+11:42:43 PM    Opened project RT-3 01467048 A drysaved 
+11:42:43 PM    River inflow: steady-flow test at Pennypack Creek: 227.38 m³/s for 350 min, 120.09 m³/s for 350 min, 63.43 m³/s for 350 minbenchmarks/rating
+11:42:43 PM    Fill: 1 of 11.67 h at 227.384 m³/s (818,128 m³ in)
+11:43:13 PM    Fill: 2 of 11.67 h at 227.384 m³/s (1,636,714 m³ in)
+11:44:13 PM    Fill: 3 of 11.67 h at 227.384 m³/s (2,455,297 m³ in)
+11:44:43 PM    Fill: 4 of 11.67 h at 227.384 m³/s (3,273,943 m³ in)
+11:45:43 PM    Fill: 5 of 11.67 h at 227.384 m³/s (4,092,625 m³ in)
+11:46:43 PM    Fill: 6 of 11.67 h at 227.384 m³/s (4,911,303 m³ in)
+11:47:43 PM    Fill: 7 of 11.67 h at 227.384 m³/s (5,729,981 m³ in)
+11:48:13 PM    Fill: 8 of 11.67 h at 227.384 m³/s (6,548,659 m³ in)
+11:49:13 PM    Fill: 9 of 11.67 h at 227.384 m³/s (7,367,337 m³ in)
+11:50:13 PM    Fill: 10 of 11.67 h at 227.384 m³/s (8,186,015 m³ in)
+11:50:43 PM    Fill: 11 of 11.67 h at 227.384 m³/s (9,004,693 m³ in)
+11:51:43 PM    Settled after 11.67 h of fill
+11:51:43 PM    Fill: 11.67 h at 227.384 m³/s before the steps (9,553,207 m³ in, 600.4 s)
+11:58:43 PM    model time 14.3 h
+11:59:13 PM    model time 15.2 h
+11:59:43 PM    model time 16.2 h
+12:00:13 AM    model time 17.1 h
+12:01:13 AM  RT-3 01467048 A dry: filed 2026-12-16_000031
+12:01:13 AM  queue done
