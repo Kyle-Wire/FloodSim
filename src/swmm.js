@@ -2,7 +2,7 @@
 // Files live in the module's in-memory filesystem; units follow the .inp (FloodSim writes CMS / metres).
 
 const OBJ = { GAGE: 0, SUBCATCH: 1, NODE: 2, LINK: 3 };
-const P = { NODE_DEPTH: 303, NODE_HEAD: 304, NODE_VOLUME: 305, NODE_LATFLOW: 306, NODE_INFLOW: 307, NODE_OVERFLOW: 308, LINK_FLOW: 410, LINK_DEPTH: 411, LINK_VELOCITY: 412, LINK_FULLDEPTH: 405 };
+const P = { NODE_DEPTH: 303, NODE_HEAD: 304, NODE_VOLUME: 305, NODE_LATFLOW: 306, NODE_INFLOW: 307, NODE_OVERFLOW: 308, NODE_GATEFLOW: 310 /* Core EXP-2026-708 A9: patched SWMM builds only (vendored 5.2.4 returns 0) */, LINK_FLOW: 410, LINK_DEPTH: 411, LINK_VELOCITY: 412, LINK_FULLDEPTH: 405 };
 
 export async function loadSWMM(url = new URL('../vendor/swmm-wasm/swmm.mjs', import.meta.url).href) {
   const { default: create } = await import(url);
