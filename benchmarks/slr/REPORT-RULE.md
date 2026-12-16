@@ -42,6 +42,26 @@ the validation domain with the known answer.
 4. **Label.** A terrain screen plus a cheap independent model, both modelled; no levees, tide gates, flap valves,
    pumps or storm drains unless they are in the bare-earth lidar or mapped; the 1 m lidar's date is printed.
 
+## Cycle 6 proposed changes (16 Dec 2026, not in force; with the rest of the rule, for Kyle)
+
+The first measured test of clause 1 (EXP-2026-616: 14 NYC FloodNet sensors that flood on dry-weather high tides, DEV
+days only) splits in two. At Hamilton Beach (6 sensors) the 1 m land spill level gives the tide that floods the street
+within 0.08 m. On the Rockaway bay side (6) streets flood at a tide 0.3-0.6 m below their land spill; their hollows are
+the street grids themselves with broad inland rims (EXP-621), so the water comes from below (pipes or the sand's water
+table), and mapped catch basins do not mark which streets do it (EXP-620). At all 12, the measured onset lies between
+the street's own ground (bathtub) and its land spill. Mapped NHD culverts change reach by under 3 % (EXP-618) and map
+nothing at Eastwick's channel end (EXP-617).
+
+- **A. Clause 1, unconnected low ground.** Replace "never shown as tidal flooding" with a range class: "low ground the
+  tide does not reach over the land surface; it may still flood from below (storm drains, the water table) once the tide
+  is above its ground; the over-land answer is the lower bound, bathtub the upper bound". Cost on 172 never-wet NYC
+  sensors: bathtub calls 6 (3.5 %), the land spill 2. Found on the same 12 sensors it fits, so it needs sensors not used
+  to find it before it is more than a candidate.
+- **B. Tide level by water path in NYC** (EXP-619): each cell takes the gauge nearest along water and low ground, with
+  NOAA's Jamaica Bay datum station North Channel (8517201, MHHW 0.83 m NAVD88). The straight-line rule had put most of
+  Jamaica Bay and the Rockaways on the Battery's lower tide (0.695 m). Jamaica Bay reach at 2100 Intermediate +13.8 %,
+  NYC 26.8 → 28.1 km². `GAUGE_BY=water` in `northeast/screen.py` and `reach1m.py`; default unchanged until the rule moves.
+
 ## What it changes in a report
 
 Nothing yet. No northeast-1 sample house is reached by the tide (Philadelphia samples, F8). The first report that needs

@@ -462,7 +462,31 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
   hashes, cityDrains), then the Beach 35 T3 with tidal's twin (cap 1 GPU h); consider a CPU look at CI with gutterDrop.
 
 ## Sea-level rise
-Owner: the sea-level rise thread of the current cycle. Cycles 1-4 CLOSED (12-16 Dec 2026). **Cycle 5 ("Improve sea-level rise flooding for Northeast reports", 16 Dec 2026)**: EXP 613-615, region northeast-1. Record: `benchmarks/slr/FASTLOOP.md` (A1-A7), `benchmarks/slr/northeast/`, `benchmarks/slr/REPORT-RULE.md` (proposed, clause 1 revised), experiments 600-615.
+Owner: the sea-level rise thread of the current cycle. Cycles 1-5 CLOSED (12-16 Dec 2026). **Cycle 6 ("Improve sea-level rise flooding, cycle 6", 16 Dec 2026)**: EXP 616-621, first measured test of the report rule. **Cycle 5 ("Improve sea-level rise flooding for Northeast reports", 16 Dec 2026)**: EXP 613-615, region northeast-1. Record: `benchmarks/slr/FASTLOOP.md` (A1-A7), `benchmarks/slr/northeast/`, `benchmarks/slr/REPORT-RULE.md` (proposed, clause 1 revised), experiments 600-615.
+
+Cycle 6 (16 Dec 2026, northeast-1; branch claude/project-thread-825n73, built on cycle 5's 4zkgoz)
+- EXP-2026-616 (T1, cloud CPU, DEV): FloodNet dry-weather tide onsets (tidal triage onset.csv) vs the 1 m spill level at
+  each street low point. FAIL by the line, 6 of 14 within 0.15 m. Two kinds: Hamilton Beach 6/6 within 0.08 m (land path
+  right); Rockaway bay side 6/6 flood 0.29-0.58 m early. Bathtub baseline 4/14. Never-wet sensors: screen 2 of 172
+  alarms, bathtub 6. Chart `benchmarks/slr/northeast/results/exp616-floodnet-onset.png`. Gate (gridzip-lab Protocol 54S):
+  no lead, 6 groups, planted power 0.33.
+- EXP-2026-620 (T0): DEP catch basins (2w2g-fk3i) do not split the two kinds (9/12, need 11): Hamilton Beach has basins
+  and the most outfalls.
+- EXP-2026-621 (T0): the Rockaway hollows are street grids with broad inland rims, no bulkhead line: no over-land path
+  reaches them at the flooding tide; water comes from below. At all 12 the onset lies between bathtub and spill.
+  Chart `results/exp621-rockaway-spill-cells.png`.
+- EXP-2026-619 (T0): tide level by water path + North Channel 8517201 (Jamaica Bay). PASS: Jamaica Bay reach +13.8 %,
+  NYC 2100 Int 26.8 → 28.1 km² (the old rule gave the bay the Battery's lower tide); 616 alarms 2 → 1. Default unchanged.
+- EXP-2026-617 (T0): NHD maps no conduit within 300 m of Eastwick's spill cell (nearest flowline ~1 km). FAIL; the
+  channel-end flag rests on terrain.
+- EXP-2026-618 (T0): NHD connectors/pipelines burned open: reach changes < 3 % in every region; spot spills unchanged.
+- Report rule: Kyle chose (card, 16 Dec 17:56Z) to wait for these checks. Proposed amendments A (unconnected low ground
+  = a range, bathtub upper bound) and B (gauge by water path in NYC) in `benchmarks/slr/REPORT-RULE.md`.
+- Nothing kept or pinned; no engine code changed (benchmark scripts only: `exp616_floodnet.py`, `exp619_*.py`,
+  `exp620_basins.py`, `exp621_spill_cells.py`, `exp618_lines.py`, `reach1m.py BURN`, `GAUGE_BY=water`).
+- Next: check amendment A on sensors not used to find it (FloodNet's 44 other tide-flagged sensors with fewer floods, or
+  a second city's sensors); a Jamaica Bay tide that varies across the bay (NOAA's other bay stations); the per-address
+  class lookup from the 1 m map once the rule is in force.
 
 Cycle 5 (16 Dec 2026, northeast-1)
 - EXP-2026-613 (T0, cloud CPU): NYC tide reach on 1 m lidar, whole mosaic (`northeast/reach1m.py` + `pflood.cpp`,
