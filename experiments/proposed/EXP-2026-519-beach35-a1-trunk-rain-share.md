@@ -12,3 +12,20 @@ Follows EXP-518 (closed: part (a) failed as worded on A1's build because A1 also
 5. **Cost.** CPU ~30 min (six SWMM runs, no build, no 2D solver), no GPU.
 
 ## Result (append only, never edit the lines above)
+
+**16 Dec 2026, compound (CPU, THE-COW, scratch C:/Users/kylew/sparc-scratch/compound-probe/exp519/).** Input `edgemere-B.inp` sha256 fe923cc1...c76 checked before any run. Method EXP-516 unchanged; build B keeps the same 349 junction names, positions and per-node inlet counts as the EXP-514 network, so the grid, grates and runoff split are reused (runoff 5,003 m3, sill 1.5503 m, same two tide points dropped: 12:12Z and 12:18Z, filled linearly). Outfalls from build B: O331X (ROC-651, new), O341X (ROC-670), O343X open tide; O157X gated. Choices in `benchmarks/compound/results/exp519/CHOICES.md`. No run id: CHI tools/os is not on THE-COW, done by hand. Logged depths never opened.
+
+| Case | Tide-only pocket peak (m) | Tide + rain peak (m) | Added (in) | Continuity dry / wet (%) |
+|---|---|---|---|---|
+| x1 | 1.5314 | 1.6036 | **2.84** | -0.684 / -0.385 |
+| x0.8 | 1.5210 | 1.6033 | 3.24 | -0.708 / -0.355 |
+| x2 | 1.5491 | 1.6046 | **2.19** | -0.418 / -0.316 |
+| x1 + flap on O331X (reported only) | 1.5059 | 1.6020 | 3.78 | -0.773 / -0.399 |
+
+- **Pass line: PASS.** Not void (largest |continuity| 0.708 %). x1 2.84 >= 1.0 and x2 2.19 >= 0.7: rain is testable; EXP-2026-520 may queue once the coordinator approves it.
+- Prediction: x1 2.2-2.9 in, met (2.84); x2 1.4-2.2 in, met at the top (2.19); tide-only peak up <= 2 cm, met (+0.58 cm against EXP-516's 1.5256 m).
+- Printed only: J331 and J341 are in the kept part and in the component holding the pocket grates (111 nodes, outfalls O331X, O341X, O343X, O157X). J17 (and O17X) is not. Grates more than 0.3 m below their node rim: 0 (of 67 modelled grate inlets and of all 129 grate inlets / 133 grates on kept nodes).
+- Independent check (fresh agent, own .inp builder and driver, blind to depths and to the team's numbers until it had written its own): x1 2.88 in, x2 2.23 in, x0.8 3.27, flap 3.81; tide-only peaks identical; continuities within 0.007 %; largest gap 0.04 in (it holds each 15-min rain block flat; the team script ramps over the last minute). Same membership and grate answers. Found no fault that changes the outcome. Note: "x2" scales geom1, so the two new box culverts double in height only; the verifier reran with widths doubled too and x2 stays 2.23 in. Rain-run peaks (1.60 m) sit above the 1.55 m sill, so the answer leans on the storage curves and runoff split from prep.json, which the verifier reused, not rebuilt. Verifier confidence 95/100 (arithmetic), 93/100 (literal outcome).
+- Caveats carried from EXP-516/517: generated network layout, unknown outfall gates, Inwood tide unshifted, rain timing; this is a modelled, not observed, added depth.
+- Cost: CPU about 0.3 h including the verifier; no GPU.
+- Files: `benchmarks/compound/results/exp519/` (chart, exp519.json, CHOICES.md, verifier.md, scripts); full runs in the scratch folder.
