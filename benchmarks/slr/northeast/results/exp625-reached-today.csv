@@ -1,0 +1,11 @@
+sid,nta,tidal_flag,gauge,mhhw_today,z_low,S,dev_years,floods,per_yr,region_cells,seeds_touched,seed_dist_min_m,seed_dist_med_m,seed_z_med,seed_land_share,seed_low_water_share,seed_on_region_edge,land_seeds_above_straight_mhhw
+Q-160th-ave-101st-st-2vfj80,QN1003,No,northchannel,1.007,-1.62,-1.62,0.61,6,9.9,46141.0,44954.0,0.0,283.6,-1.62,0.0,1.0,True,0.0
+Q-norton-dr-westbourne-ave-1-2wif1c,QN1401,Yes,northchannel,1.007,0.68,0.68,0.55,30,54.5,,,,,,,,,
+Q-w-16th-rd-cross-bay-blvd-2wikyo,QN1403,Yes,northchannel,1.007,0.95,0.95,0.55,0,0.0,761007.0,643905.0,3.6,439.0,-1.62,0.0,1.0,True,0.0
+Q-chandler-st-battery-rd-2v3enc,QN1401,Yes,northchannel,1.007,0.57,0.57,0.63,0,0.0,149491.0,132618.0,38.6,337.7,-1.62,0.0,1.0,True,0.0
+Q-brookville-blvd-149th-ave-3-23nfdo,QN1307,Yes,northchannel,1.007,0.68,0.74,2.06,73,35.5,320464.0,57156.0,513.3,669.8,-1.5,0.0,1.0,True,0.0
+BK-w-st-kent-st-31i7yc,BK0101,No,battery,0.862,-1.62,-1.62,0.29,6,20.5,700025.0,698194.0,0.0,486.1,-1.62,0.0,1.0,True,0.0
+Q-craft-ave-huxley-st-3-2wiemc,QN1307,No,northchannel,1.007,0.23,0.23,0.55,6,10.9,230040.0,78126.0,281.3,497.1,-1.5,0.0,1.0,True,0.0
+Q-brookville-blvd-rockaway-blvd-1-23ndo0,QN1307,Yes,northchannel,1.007,0.58,0.95,2.06,112,54.4,,,,,,,,,
+BX-ditmars-st-hunter-ave-1kwrk0,BX1003,Yes,kingspt,1.262,1.16,1.16,3.02,367,121.4,,,,,,,,,
+Q-brookville-blvd-rockaway-blvd-2-23nei0,QN1307,Yes,northchannel,1.007,0.48,0.95,2.06,51,24.8,569966.0,136271.0,295.7,490.7,-1.5,0.0,1.0,True,0.0

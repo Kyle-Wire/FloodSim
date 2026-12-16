@@ -289,7 +289,10 @@ def main(box, outdir, workers):
             zb = np.where(D, np.minimum(zb, CAP), CAP)
             sl = (slice(bi * B, (bi + 1) * B), slice(bj * B, (bj + 1) * B))
             ZM[sl] = np.rint(zb * 100).astype(np.int16)
-            SM[sl] = (D & w10 & ((zb <= mhhw0) | ~have)).astype(np.uint8)
+            if os.environ.get('SEEDS') == 'open':   # EXP-2026-625: seeds only from open water; land is reached through the 1 m fill
+                SM[sl] = (D & w10 & (~have | (zb <= 0.0))).astype(np.uint8)
+            else:
+                SM[sl] = (D & w10 & ((zb <= mhhw0) | ~have)).astype(np.uint8)
             AUX[(bi, bj)] = dict(e0=e0, n1=n1, have=np.packbits(have & D), dom=np.packbits(D), near=near_c,
                                  reg=creg[ic, jc], s10=sp10[ic, jc].astype(np.float32), z10=z10[ic, jc].astype(np.float32))
     ZM.flush(); SM.flush(); del ZM, SM

@@ -18,3 +18,15 @@ Region: northeast-1, `nyc-ny`.   Champion: reach1m.py as in EXP-613/619 (1 m see
 5. **Cost.** ~5 min rebuild (tiles on disk). 0 GPU h.
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~20:25Z, cloud CPU, `SEEDS=open GAUGE_BY=water reach1m.py --box nyc` (272 s) -> `results/exp625-nyc-1m-openseeds.json`,
+reached-today check `results/exp625-reached-today-result.json` / `.csv`, 616 sensors `results/exp625-616-sensors.csv`,
+chart `results/exp624-625-reached-today.png`. **PASS on all three parts.** Davenport Ct 1 and 2: S 0.92 -> 1.31 m (= 616's,
+and their measured onset 1.33 / 1.34 m is back within 0.03 m of the land path). NYC land reached at 2100 Intermediate
+28.082 -> 28.071 km² (−0.04 %); 2050 Int −0.9 %; today 3.42 -> 3.11 km² (−8.9 %: the leak mattered most at today's tide).
+EXP-616's 14 primary sensors: no S fell, 12 identical to the water-path build, 13 identical to 616's. Reached-today
+sensors 12 -> 10, < 25 a year 8 -> 6 (as predicted): the six left have a real 1 m water path and still rarely flood
+(see 624), so the open-water seed fixes the leak, not the whole class.
+Not in force: the report map under D97 A2 uses the old seed rule. Proposed to Kyle: report maps built with SEEDS=open, and
+the reached-today class carries the label "the 2013-14 lidar may predate raised streets, bulkheads or tide gates"
+until 624's six are explained. Next (cycle 8): explain the six (post-Sandy street raising records, NYC open data; sensor
+uptime from FloodNet's own records), and a lidar-void rule for sensors at the water's edge (160th Ave, Kent St).
