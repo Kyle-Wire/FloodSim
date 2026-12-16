@@ -154,7 +154,7 @@ Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared
 - Open: PR 67 (NYC basins default on, Kyle approved); branch ponding-stiffness has no PR; CHI decision line + pin move owed.
 
 ## Tidal (sunny-day flooding)
-Owner: "Improve tidal flooding, cycle 2" (EXP 300s; cycle 1 was "... under the new standard"). Record: `benchmarks/tidal/FASTLOOP.md` (through A7.1),
+Owner: "Improve tidal flooding for the Northeast" (cycle 3, from 16 Dec; EXP 300s; cycle 2 was "Improve tidal flooding, cycle 2"). Record: `benchmarks/tidal/FASTLOOP.md` (through A7.1),
 `benchmarks/tidal/STAGES-1-4.md`, branches claude/project-thread-xqkrke (PR 85) and claude/project-thread-727kyj (cycle 2). Updated 16 Dec 2026.
 
 - Read rule (A5) kept: median water surface on open wet cells within 5 m minus raw lidar ground at the mapped point.
@@ -176,6 +176,8 @@ Owner: "Improve tidal flooding, cycle 2" (EXP 300s; cycle 1 was "... under the n
   that the streets show at most +0.016 m of (no verdict by the rule, by a hair; FASTLOOP A8 flags replays after that
   date). EXP-308: wind set-up term on the edge DROPPED as recorded (held-out gain 0.08 in, interval through 0); with the
   step removed it would buy 0.17 in (0.07-0.34). Next: USGS site record for 01311875 (THE-COW), then EXP-305.
+- Cycle 3 (16 Dec, region new-york-city-ny, branch claude/project-thread-c3zw4v = PR 87 + PR 90): proposed EXP-309
+  (USGS site record, T0), EXP-310 (edgemere build check incl. gutterDrop, T0), then EXP-305 (Beach 35 tide-only twin, GPU cap 1 h).
 - Lessons: build every tidal run with watch_points.json and keep its first checkpoint; time 100 steps on the real box
   before quoting a CPU budget; tideSite has no spike screen (one bad Inwood point found, 30 Oct 2025, none in scored runs).
 
