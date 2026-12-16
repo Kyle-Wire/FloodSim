@@ -24,3 +24,21 @@ one numerics fix; this tests the champion against an independent reference on a 
 5. **Cost.** < 10 min CPU, 0 GPU. Standing approval (T0-T2 CPU < 1 h, DEV, rule 12); proposal pushed before the run.
 
 ## Result (append only, never edit the lines above)
+Run 16 Dec 2026 ~01:40-02:00Z, cloud CPU, commit after 27b6339; files `benchmarks/slr/sandbox/results/exp607/`.
+Disclosure: the reference was built and its grid convergence checked (dx 0.25 vs 0.125 m: fronts within 0.5 m) before the
+solver ran; the first reference runs on an 80 m strip hit the strip end within 10 min, which is how it became plain that
+the proposal's 10-30 m prediction was wrong (my scaling had the wrong exponent: a fed sheet on a flat Manning bed goes as
+x_f ∝ (h0^(7/6) t / n)^(2/3), and the reference confirms the 2/3).
+
+| h0 | t | reference front | champion | ratio | champion + thinFilm |
+|---|---|---|---|---|---|
+| 0.09 m | 1 h | 365.9 m | 356.0 m | 0.973 | 0.973 |
+| 0.09 m | 2 h | 580.5 m | 567.9 m | 0.978 | 0.978 |
+| 0.05 m | 1 h | 228.6 m | 223.2 m | 0.976 | 0.976 |
+| 0.05 m | 2 h | 362.7 m | 355.8 m | 0.981 | 0.981 |
+
+(0.89-0.95 at 1-10 min, inertia start-up the reference leaves out.) **Verdict: PASS** (all within ±15 %, worst −2.7 %).
+Prediction: solver-vs-reference part held; front distance (10-30 m) missed by ~20×. `thinFilm` identical to 4 digits.
+Reported, not judged (ny 20, planted uniform ±a per 1 m cell, h0 0.09): ±2 cm front 0.82× smooth at 30 min (189 m), ±5 cm
+0.57× (127 m). So smooth or rough, a flat field is crossed in tens of minutes, not weeks: flat ground alone is not what
+keeps the LaPlace hollow slow, in the solver or in the physics.
