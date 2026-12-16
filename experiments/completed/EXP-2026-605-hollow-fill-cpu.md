@@ -36,3 +36,25 @@ Domain cut to the hollow plus the held cells within 3 cells of it (all else a wa
 water across the field; ≤ 440 m³ (L1's average rate) → H-e2 stands; between → partial. Case B (1.8 mm/h) run alongside and
 reported against A; B's 12 h outcome is not tested. Prediction for A at 2 h: 3,000-8,000 m³ (from 603's 0.4-0.7 m³/s).
 What was seen before writing this: only the first simulated minute of A (28 m³, wet share 0.92 at 0-2 m behind the rim).
+Run 12 Dec 2026 20:10-21:03Z on THE-COW CPU (Remote Control; both cases in parallel, 53 min wall, SPARC Live card
+slr-605 ALL_DONE), commit 115c097; results `benchmarks/slr/sandbox/results/hollow-{A,B}-n0.035-2026-12-12T21-03-*.json`.
+Write-up delayed to 16 Dec by a usage limit (results unread until then).
+
+| time | A, no infiltration | B, 1.8 mm/h |
+|---|---|---|
+| 0.5 h | 107 m³ (0.5 %) | 106 m³ |
+| 1 h | 186 m³ (0.9 %) | 182 m³ |
+| 2 h | **341 m³ (1.7 %)** | 328 m³ (1.6 %) |
+
+Wet share at 2 h by distance behind the rim (A): 0-2 m 0.92, 2-5 m 0.70, 5-10 m 0.63, 10-20 m 0.38, 20-30 m 0.29, 30-60 m 0.16,
+60+ m 0.12 (B within 0.01). Books ≤ 3.4e-12. B lost 20 m³ to infiltration in 2 h.
+
+**Verdict against A1: H-e2 STANDS** (A 341 m³ ≤ 440 m³ at 2 h). Prediction 3,000-8,000 m³ missed by 10-20×.
+What was learned: with the rim held at 1.91 m and no infiltration, the CPU reference (fp64, all switches default) moves
+water into the real hollow at ~170 m³/h, the same order as L1 on the GPU (~110 m³/h average over 12 h), and with the same
+wet-share pattern behind the rim. So L1's slow fill is reproduced by the champion solver without infiltration and
+without the GPU: H-e1 (infiltration) is not the cause (B ≈ A), and the GPU path is not either. What is left is either
+(i) physics: a 1-5 cm sheet across 100+ m of rough, nearly flat lidar ground really is this slow and 603's estimate was
+too generous, or (ii) the solver's thin-film flow over 1 m lidar micro-relief (a film running down small steps taller
+than itself, the known F26 case; the fix `thinFilm` = implicitFriction + stepFlux exists but is off by default and was
+not on here). Next: EXP-2026-606, the same case A with `thinFilm`.

@@ -224,9 +224,9 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
 - Owed: sandbox case for thin-sheet tide advance over a flat street (102nd St).
 
 ## Sea-level rise
-Owner: thread "Improve sea-level rise flooding, cycle 2" (from 12 Dec 2026). Cycle 1 ("Improve sea-level rise flooding under the new standard") CLOSED 12 Dec 2026 (Kyle). Record: `benchmarks/slr/FASTLOOP.md` (A1-A7), experiments 600-602.
+Owner: the sea-level rise thread of the current cycle. Cycle 1 CLOSED 12 Dec 2026; **cycle 2 ("Improve sea-level rise flooding, cycle 2") CLOSED 16 Dec 2026** after EXP 602-605. Record: `benchmarks/slr/FASTLOOP.md` (A1-A7), experiments 600-606.
 
-Cycle 2 (from 12 Dec 2026)
+Cycle 2 (12-16 Dec 2026)
 - EXP-2026-602 (T1/T2 CPU, 0 GPU): is L1's slow fill over a 5 cm lip physics or numerics? Both. FAIL on the short-crest
   line (0.70-0.83 of the hydraulics reference); the long grass crest passes (0.90-0.92). Physics: a 5 cm overflow across
   60 m of grass passes about a seventh of a weir's discharge. Numerics: a one-cell bed step before the lip costs up to
@@ -239,6 +239,15 @@ Cycle 2 (from 12 Dec 2026)
   it held 1.89-1.91 m all run; same hollow (20,338 m³). At 12 h the hollow held 6 % of still water, and the wet share falls
   from 95 % just behind the rim to 17 % at 30-60 m: the fill is lost or slowed on the flat field behind the rim (H-e).
 - EXP-2026-601 closed in exp.py (THE-COW, 12 Dec).
+- EXP-2026-605 (T2, THE-COW CPU, 53 min): the real hollow on the champion CPU solver, rim held at 1.91 m, fills at
+  ~170 m³/h with no infiltration (341 m³ in 2 h; 1.8 mm/h infiltration: 328 m³), the same order and pattern as L1 on the
+  GPU. So infiltration (H-e1) and the GPU path are ruled out; H-e2 stands: shallow sheet flow across the flat field is
+  what is slow, either physics or the thin-film numerics (F26 `thinFilm`, off by default, not tested here).
+- Cycle 2 in one line: L1's dry site is a slow fill on the flat field behind the rim, reproduced by the champion; not the
+  outlets (cycle 1), not the lip shape or FLD-E6 (602-603), not missing head (604), not infiltration or the GPU (605).
+- NEXT (top lead for cycle 3): EXP-2026-606 proposed, case A with `thinFilm` (CPU ~1 h, standing approval). Pass ≥ 2×
+  → recommend `thinFilm` for tide-on-land runs + GPU parity (Core); < 1.3× → treat as physics and write the report rule
+  (bathtub = upper bound for holds shorter than the fill time) with a fill-time estimate per hollow.
 
 
 Final state
@@ -250,7 +259,9 @@ Final state
 Open leads (owner if not this type)
 - FLD-E5 gated outfall: start-up forward leak (Core) and SWMM books on tide outfalls (Core EXP-70x; no stub variant fit for runs).
 - FLD-E2 tide-edge surface books, GPU only so far (Core).
-- Infiltration under a held tide (8.7k m³ in L1) and the start-up wave (5.6 cm overshoot, no surface `stageRamp`).
+- Start-up wave (5.6 cm overshoot, no surface `stageRamp`). Infiltration under a held tide: small for the fill (605).
+- FLD-E6 shallow overflow starved at bed steps (Core): matters where 1 m lidar puts steps several times the head before a spill.
+- EXP-2026-606 thin-film fill (above).
 
 What would reopen it
 - A place with tide edge cells (edgeCells > 0) entering a report (Louisiana tract, any coastal order), or a buyer-facing sea-level claim needing a SEALED gauge read.
