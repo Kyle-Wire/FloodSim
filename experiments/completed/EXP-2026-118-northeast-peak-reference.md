@@ -1,6 +1,6 @@
 # EXP-2026-118: Can annual-peak stages stand in for near-bankfull measurements on Northeast rivers? (short proposal, T1, CPU)
 
-Model / component: river level range (test reference)   Owner: Improve river flooding for the Northeast   Date: 16 Dec 2026   Status: Active
+Model / component: river level range (test reference)   Owner: Improve river flooding for the Northeast   Date: 16 Dec 2026   Status: Done (NO-GO)
 Champion commit: main ea6fae7   Candidate: none   Flood type: river   Region: northeast-1 + vd-river-ne
 Moves: Gate B/C of philadelphia-pa.flood-river and camden-nj.flood-river. Approval: standing (T1, CPU, DEV, < 1 h).
 
@@ -24,3 +24,14 @@ Moves: Gate B/C of philadelphia-pa.flood-river and camden-nj.flood-river. Approv
 5. **Cost.** CPU, ~5-15 min on THE-COW. Cheaper test: none (peaks and NLDI need the USGS API).
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~03:30Z, THE-COW CPU (~1 min), commit 5769bd4 (`c5/screen/peakref.*`; screen.mjs refactored to export structuresAndP1(),
+EXP-117 rerun byte-identical apart from its timestamp). **NO-GO: >= 3 high-flow points 3 of 5, structures 1, P1 0 (needed 2).**
+- Cobbs 15 peaks -> fails (c) weir 2.3 km below. Saddle at Paramus 12 peaks + 2 direct -> fails (c) dam 62 m below.
+- Pennypack 27 of 33 peaks + 1 direct = 28 points, passes (c); fails (d) inside planSite itself, which sizes and steps the reach from
+  direct measurements only ("1 direct at or above Q2/2, 3 needed"). Peaks cannot get a site through P1 without a builder option.
+- Neshaminy and Rahway: 0 usable peaks: every peak carries a flow qualifier (UNKNOWNREGULATION 30 of 34; URBAN 33 of 37). Those code
+  the basin, not the reading; whether to keep them is a rule question for a new proposal, not changed after seeing this.
+Prediction: "all 5 reach 3 points" wrong (3); structures dropped 2 as predicted but not the ones named (Neshaminy never got there);
+"P1 2-3 with Pennypack" wrong (0), for a reason the proposal missed (the builder reads direct measurements itself).
+Learned: Pennypack is the one Philadelphia river that survives every rule except the builder's direct-measurement step. Next: EXP-2026-119,
+an opt-in builder option that steps and sizes from the peak reference, P1 for Pennypack only.
