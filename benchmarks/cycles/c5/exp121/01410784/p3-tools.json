@@ -1,0 +1,98 @@
+{
+ "experiment": "FloodSim/EXP-2026-121",
+ "stage": "p3",
+ "run": "2026-12-16_020349",
+ "project": "RT-3 01410784 A peaks",
+ "site": "01410784",
+ "commit": "1a265df0d85d",
+ "gaugeCellsFile": true,
+ "gaugeCellsWithin50m": 57,
+ "usedGaugeCellsWithin50m": 57,
+ "steady": "1 of 2 steps not steady",
+ "setup": "ok",
+ "entry": [
+  ""
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "qIn": 14.611,
+   "qGauge": 14.607,
+   "qOutlet": 14.595,
+   "outletShareOfInflow": 0.9989,
+   "gaugeShare": 0.9997,
+   "wetCells": 48,
+   "deepCells": 48,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 6
+  },
+  {
+   "step": 2,
+   "qIn": 3.511,
+   "qGauge": 4.187,
+   "qOutlet": 8.31,
+   "outletShareOfInflow": 2.3668,
+   "gaugeShare": 1.1924,
+   "wetCells": 43,
+   "deepCells": 43,
+   "steady": false,
+   "steadyLevel": false,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 3,
+   "samples": 8
+  }
+ ],
+ "frames": {
+  "readings": 417,
+  "firstIntervalS": 152,
+  "medianSpacingS": 82,
+  "maxGapS": 160,
+  "ok": true
+ },
+ "books": {
+  "rain": 0,
+  "inflow": 329514.65753961285,
+  "infil": 0,
+  "outflow": 493964.53177484707,
+  "outfalls": null,
+  "stored": 336296.4612816169,
+  "underdrain": 0,
+  "outletsOffsite": 0,
+  "roofs": 0,
+  "sanitary": 0,
+  "initial": 500747.7211171594,
+  "pipesStart": 0,
+  "pipesEnd": 0,
+  "gapM3": 1.3856003082473762,
+  "gapShareOfInflow": 0.0000016688704003294107,
+  "surfaceRel": -0.0000016688704003995183,
+  "within03pct": true,
+  "outflowShareOfWaterIn": 0.5949499151990969
+ },
+ "edge": {
+  "rimCells": 6526,
+  "wetOver": 0.05,
+  "inflow": 0,
+  "outlet": 134,
+  "side": 0,
+  "sideMaxDepthM": 0,
+  "sideNearestGaugeM": null,
+  "sideDeepest": null
+ },
+ "planEdgeLowCount": 0,
+ "p2RuleOnThisRun": {
+  "pass": false,
+  "why": "not steady at step 2L"
+ },
+ "notScored": [
+  "step 2 (3.511 m3/s): outlet section passes 236.7 % of the inflow (5 % allowed)",
+  "P2 rule on this run: not steady at step 2L"
+ ],
+ "wallClockS": 725.574,
+ "simulatedS": 36000
+}
