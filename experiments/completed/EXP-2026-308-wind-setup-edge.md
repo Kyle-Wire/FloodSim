@@ -1,6 +1,6 @@
 # EXP-2026-308: does a wind set-up term on the Rockaway Inlet edge level cut the open-street miss at Hamilton?  (short proposal, T0-T3)
 
-Model / component: FloodSim tidal edge level   Owner (thread): "Improve tidal flooding, cycle 2"   Date: 16 Dec 2026   Status: Proposed
+Model / component: FloodSim tidal edge level   Owner (thread): "Improve tidal flooding, cycle 2"   Date: 16 Dec 2026   Status: Done (16 Dec 2026)
 Champion commit: main ea6fae7 (no model change)   Candidate branch/commit: none yet (bathtub score of a candidate edge), claude/project-thread-727kyj
 Flood type (FloodSim only): Tidal
 Approval: CPU only, minutes, DEV only, proposal pushed first: standing approval 12 Dec.
@@ -29,3 +29,17 @@ wind set-up over the ~9 km from the inlet to Hamilton in ~4 m of water gives the
 5. **Cost.** Cloud CPU, ~15 gaugechoice runs of ~1 min. Cheaper test: none.
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~02:20Z (`benchmarks/tidal/edge/wind_edge.py`, `wind_edge.json`; gaugechoice.py unchanged, 3,928 DEV tides,
+reproduces EXP-301's Rockaway Inlet 1.638 in exactly). Leave-one-year-out k (m per m/s): 2021 0.003, 2022 0.004, 2023
+0.004, 2024 0.007, 2025 0.004, 2026 0.004 (predicted 0.002-0.006: right except 2024). Open-street base wet median miss is
+1.00 in, not the 1.29 in written in line 2 (that pooled per-sensor medians wrongly).
+- As recorded (the verdict): held-out wet median 1.00 -> 0.91 in, gain 0.08 in (90 % -0.06 to +0.29); false wet
+  +0.06 points. Pass line: gain below 0.10 and interval spans 0: **DROP** as a switch now.
+- Secondary (EXP-307 step removed, earlier period as reference; not for the verdict): k 0.005-0.006 in every fold;
+  1.01 -> 0.83 in, gain 0.17 in (90 % +0.07 to +0.34); false wet -0.08 points. Apart sensors unchanged or worse
+  (Davenport 1 8.3 -> 8.5, Davenport 2 11.9 -> 12.6, 1st St 6.8 -> 6.8).
+- Against the forecast (gate: 0.14 in, 0.05-0.30): as recorded 0.08 (low end, interval through 0); step removed 0.17
+  (inside). The wind term only pays once the Rockaway Inlet record is made consistent, which says the step and the wind
+  were fighting in the as-recorded fit (2024, the year after the step, wants the largest k).
+- Next: settle the Rockaway Inlet step from the USGS site record first (THE-COW). Only then re-propose the wind term,
+  noting these DEV tides were already used here (a new test needs new tides or a second box).

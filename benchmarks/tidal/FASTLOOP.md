@@ -369,3 +369,12 @@ windows (8-10 Jan 2024, 18-20 Aug 2024, 13-16 Nov 2024, 17-20 Apr 2026) on 12 De
 A7.1 (coordinator ruling, 12 Dec 17:36Z): any read of a held-out value is a look. Beach 35 St's rows on the 13 Jan 2024 and
 9 Mar 2024 episodes are SPENT (DEV) and dropped from the final tidal exam; to be logged as spent in the CHI test ledger with
 the next tidal ledger entry.
+
+**A8 (16 Dec 2026, cycle 2; no held-out value read): the Rockaway Inlet edge record has a step.** EXP-2026-306/307 found that
+USGS 01311875 high waters rise about 0.040 m against The Battery (and about 0.06 m against Inwood) at a break on
+2 Oct 2023, while the Hamilton open streets rise at most about 0.016 m against the Battery. Until the USGS site record
+settles it: (a) any tidal or compound replay with tideSite=01311875 after 2 Oct 2023 carries the flag "edge may be up to
+1.6 in high" in its result; (b) a verdict that turns on less than 1.6 in at such a replay is reported both ways (as
+recorded, and with the step removed taking the earlier period as reference); (c) no default, pass rule or past verdict
+changes. The wind set-up term (EXP-2026-308) is dropped for now and may be re-proposed only after the step is settled,
+on tides or a box not used in EXP-308. The CHI test ledger holds EXP-301/303/304 and the Beach 35 St spent rows (A7.1).

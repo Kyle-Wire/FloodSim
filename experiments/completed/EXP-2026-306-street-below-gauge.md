@@ -1,6 +1,6 @@
 # EXP-2026-306: why do Hamilton street levels sit below (or above) the Rockaway Inlet high water on some tides?  (short proposal, T0-T3)
 
-Model / component: FloodSim tidal edge level    Owner (thread): "Improve tidal flooding, cycle 2"    Date: 16 Dec 2026    Status: Proposed
+Model / component: FloodSim tidal edge level    Owner (thread): "Improve tidal flooding, cycle 2"    Date: 16 Dec 2026    Status: Done (16 Dec 2026)
 Champion commit: main ea6fae7 (no model change)   Candidate branch/commit: none (desk test), scripts on claude/project-thread-727kyj
 Flood type (FloodSim only): Tidal
 Approval: CPU only, under 1 h, DEV only, proposal pushed first: standing approval 12 Dec (rule 12), recorded as

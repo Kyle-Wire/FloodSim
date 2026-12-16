@@ -1,6 +1,6 @@
 # EXP-2026-307: is the October 2023 step in the Rockaway Inlet high waters a gauge artefact or a real change in the bay?  (short proposal, T0-T3)
 
-Model / component: FloodSim tidal edge level (input: USGS 01311875)   Owner (thread): "Improve tidal flooding, cycle 2"   Date: 16 Dec 2026   Status: Proposed
+Model / component: FloodSim tidal edge level (input: USGS 01311875)   Owner (thread): "Improve tidal flooding, cycle 2"   Date: 16 Dec 2026   Status: Done (16 Dec 2026)
 Champion commit: main ea6fae7 (no model change)   Candidate branch/commit: none (input check), claude/project-thread-727kyj
 Flood type (FloodSim only): Tidal
 Approval: CPU only, minutes, DEV only, proposal pushed before the street split is computed: standing approval 12 Dec.

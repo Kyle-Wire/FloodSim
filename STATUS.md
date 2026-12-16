@@ -154,8 +154,8 @@ Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared
 - Open: PR 67 (NYC basins default on, Kyle approved); branch ponding-stiffness has no PR; CHI decision line + pin move owed.
 
 ## Tidal (sunny-day flooding)
-Owner: "Improve tidal flooding under the new standard" (EXP 300s). Record: `benchmarks/tidal/FASTLOOP.md` (through A7.1),
-`benchmarks/tidal/STAGES-1-4.md`, branch claude/project-thread-xqkrke (draft PR 53 is the older branch). Updated 12 Dec 2026.
+Owner: "Improve tidal flooding, cycle 2" (EXP 300s; cycle 1 was "... under the new standard"). Record: `benchmarks/tidal/FASTLOOP.md` (through A7.1),
+`benchmarks/tidal/STAGES-1-4.md`, branches claude/project-thread-xqkrke (PR 85) and claude/project-thread-727kyj (cycle 2). Updated 16 Dec 2026.
 
 - Read rule (A5) kept: median water surface on open wet cells within 5 m minus raw lidar ground at the mapped point.
   EXP-303: FloodNet "height above local low" fails as an anchor (1 of 4 within 2 in); printed flag only (>0.10 m).
@@ -169,7 +169,13 @@ Owner: "Improve tidal flooding under the new standard" (EXP 300s). Record: `benc
   50 m outfall join, so EXP-305 (tide-only twin at Beach 35th, 19 Apr 2026, Inwood) waits for the shared outfall-join fix.
 - Excluded from verdicts: 1st St/104th (closed hollow), Russell St 2 (position), Snake Rd / Church Rd (marsh).
   Beach 35 St rows on 13 Jan 2024 TEST and 9 Mar 2024 SEALED are spent (A7.1).
-- Next (cheap first): desk test of why street levels sit below the bay gauge on some tides (EXP-301 data); no GPU.
+- Cycle 2 (16 Dec, desk tests, no GPU; chart project files flood-tidal/14-exp306-307-street-below-gauge.png):
+  EXP-306: at open streets the leftover miss is ~1.0 in typical and 84 % of its tide-to-tide part is shared by every
+  sensor on the tide (edge level, not ground). Gate leads: along-bay wind (forecast 0.14 in) and the Inwood-Rockaway
+  gradient. EXP-307: the gradient lead is a STEP in the Rockaway Inlet record, +0.040 m against the Battery on 2 Oct 2023,
+  that the streets show at most +0.016 m of (no verdict by the rule, by a hair; FASTLOOP A8 flags replays after that
+  date). EXP-308: wind set-up term on the edge DROPPED as recorded (held-out gain 0.08 in, interval through 0); with the
+  step removed it would buy 0.17 in (0.07-0.34). Next: USGS site record for 01311875 (THE-COW), then EXP-305.
 - Lessons: build every tidal run with watch_points.json and keep its first checkpoint; time 100 steps on the real box
   before quoting a CPU budget; tideSite has no spike screen (one bad Inwood point found, 30 Oct 2025, none in scored runs).
 
