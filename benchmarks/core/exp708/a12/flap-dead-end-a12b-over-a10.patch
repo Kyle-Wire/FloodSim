@@ -1,0 +1,68 @@
+diff -ruN pat/dynwave.c pat12/dynwave.c
+--- pat/dynwave.c	2026-12-16 21:28:34.981418228 +0000
++++ pat12/dynwave.c	2026-12-16 21:35:33.465216343 +0000
+@@ -94,7 +94,8 @@
+ static double* FdeQ    = NULL;         // gate discharge to the receiving water this iteration (cfs)
+ static double* FdeNet  = NULL;         // net inflow to the end node this iteration (cfs)
+ static double* FdeOldNet = NULL;       // net inflow at the end of the last step (cfs)
+-static double* FdeOldQ = NULL;         // unused spare
++static double* FdeOldQ = NULL;         // A12: gate discharge at the end of the last step (cfs)
++static char*   FdeOpen = NULL;         // A12: rule the end used last step (1 = gate discharging, A9's area above the crown)
+ static double* FdeClipS = NULL;
+ static double* FdeClip = NULL;         // volume made by clipping y at 0 (ft3, diagnostic)
+ double dynwave_flapClip(void){ double v=0; int i; if(!FdeClip) return 0; for(i=0;i<Nobjects[NODE];i++) v+=FdeClip[i]; return v; }
+@@ -151,6 +152,7 @@
+     FdeNet  = (double *) calloc(Nobjects[NODE], sizeof(double));
+     FdeOldNet = (double *) calloc(Nobjects[NODE], sizeof(double));
+     FdeOldQ = (double *) calloc(Nobjects[NODE], sizeof(double));
++    FdeOpen = (char *) calloc(Nobjects[NODE], sizeof(char));
+     FdeClip = (double *) calloc(Nobjects[NODE], sizeof(double));
+     FdeClipS = (double *) calloc(Nobjects[NODE], sizeof(double));
+ #endif
+@@ -198,7 +200,7 @@
+ //
+ {
+ #ifdef FLAP_DEAD_END
+-    FREE(FdeShut); FREE(FdeNew); FREE(FdeY0); FREE(FdeQ); FREE(FdeNet); FREE(FdeOldNet); FREE(FdeOldQ);
++    FREE(FdeShut); FREE(FdeNew); FREE(FdeY0); FREE(FdeQ); FREE(FdeNet); FREE(FdeOldNet); FREE(FdeOldQ); FREE(FdeOpen);
+ #endif
+     FREE(Xnode);
+ }
+@@ -322,7 +324,7 @@
+     // --- a2 preserves conduit area from solution at last time step
+     for ( i = 0; i < Nlinks[CONDUIT]; i++) Conduit[i].a2 = Conduit[i].a1;
+ #ifdef FLAP_DEAD_END
+-    for ( i = 0; i < Nobjects[NODE]; i++ ) { FdeNew[i] = 0; FdeOldNet[i] = FdeShut[i] ? FdeNet[i] : 0.0; FdeClip[i] += FdeClipS[i]; FdeClipS[i] = 0.0; }
++    for ( i = 0; i < Nobjects[NODE]; i++ ) { FdeNew[i] = 0; FdeOldNet[i] = FdeShut[i] ? FdeNet[i] : 0.0; FdeOldQ[i] = FdeShut[i] ? FdeQ[i] : 0.0; FdeClip[i] += FdeClipS[i]; FdeClipS[i] = 0.0; }
+ #endif
+ }
+ 
+@@ -985,7 +987,7 @@
+             // --- enter (A6): whenever the stage is the control of the outfall's depth
+             if ( !FdeStageCtl(i, yT) ) continue;
+             FdeShut[i] = 1; FdeNew[i] = 1; FdeY0[i] = MAX(0.0, MIN(Node[i].oldDepth, yT));
+-            FdeOldQ[i] = 0.0;
++            FdeOldQ[i] = 0.0; FdeOpen[i] = 0;
+         }
+         // --- balanced end node
+         ag = 0.0;
+@@ -999,6 +1001,10 @@
+         aB = Xnode[i].newSurfArea + MinSurfArea;
+         aA = MAX(Xnode[i].newSurfArea, 1.0e-4);
+         y = FdeNew[i] ? FdeY0[i] : Node[i].oldDepth;
++        // A12 (b): while the pipe water at the end stands above the tide at the start of the step (the gate discharges)
++        // the end is an open outlet: its own column is not capped (A9's area above the crown); no depth conversion
++        FdeOpen[i] = (char) ( y > yT );
++        if ( FdeOpen[i] ) aA = aB;
+         dQ = Node[i].inflow - Node[i].outflow;
+         qg = 0.0;
+         if ( y > yT && ag > 0.0 )
+@@ -1015,7 +1021,7 @@
+         y = ( v <= aB * yC ) ? v / aB : yC + (v - aB * yC) / aA;
+         if ( FdeOmega > 0.0 && Steps > 0 && y > yC ) y = (1.0 - FdeOmega) * Node[i].newDepth + FdeOmega * y;
+         Node[i].newDepth = y;
+-        Node[i].newVolume = MinSurfArea * MIN(y, yC);       // A10: the end's own booked column stops at the crown
++        Node[i].newVolume = MinSurfArea * ( FdeOpen[i] ? y : MIN(y, yC) );   // A10 cap while shut; A12 open = A9
+         FdeQ[i] = qg;
+         FdeNet[i] = dQ;
+         // --- leave: the stage is no longer the control and the end sits on SWMM's own depth

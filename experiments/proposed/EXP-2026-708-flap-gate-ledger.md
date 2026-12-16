@@ -491,3 +491,24 @@ Question: which drain-out is right? Neither patch can be its own reference, so A
    m3, case checks); single pipe, falling tide, TB523, window, npm unchanged from A10's passes.
 4. **Cost.** Cloud CPU < 1 h (replays seconds; W1-W6 coupled ~40 min only if step 3 builds). No GPU. Standing approval
    12 Dec (T1, DEV). Forecast: gridzip-lab Protocol 53F (A3 already there covers the gate; no new forecast line).
+
+## A12 result (append only; 16 Dec 2026 ~22:20Z, cloud CPU ~15 min; `benchmarks/core/exp708/a12/`)
+**H1 CONFIRMED by the control; candidate FAIL (two builds, both rejected on V4 books); W1-W6 not run.**
+- Control (vendored SWMM, `out/v4-control.inp`: O1 a junction + 0.6 m side orifice to an ungated outfall, rule opens it
+  when the pipe head beats the tide), V4 exchange-log replay (`../a8/k5-trace.mjs`, SWMM alone). Over the reopening
+  (8400-10800 s) control J0 follows A9 within 0.03 m (9600 s: 0.762 vs 0.789; 10500 s: 0.481 vs 0.511) and sits 0.37-0.45
+  m below A10 (1.129 / 0.927). On the held tide before it the control holds J0 at 1.117 m, near A10's 1.196 (A9 0.608,
+  wrong, as A10 and A11 found). So A10 is right while shut and throttles the reopening: its slot-only end column above
+  the crown caps the gate discharge at the end's tiny stored volume, and the upstream manhole drains ~20 min late.
+  Control's own limits: books -3.5 %, 6 m3 back through the orifice while heads sit equal (rule lag) - a head reference,
+  not a books reference.
+- A12a (cap released while the gate discharged last step, volume-preserving depth switch): books +30.7 %; the mode
+  flips every step and the depth switch scales the slot column by aB/aA (~100x), so it makes and deletes water.
+  A12b (`flap-dead-end-a12b-over-a10.patch`: open while the start-of-step end depth beats the tide, no depth switch):
+  J0 drains like the control after 9600 s but books -97.7 % (the booked column jumps by MIN_SURFAREA x the head over the
+  crown at every switch). Both rejected by the pass line before any W1-W6 run.
+- What this settles for D102: A10 is the build that holds a shut gate right; it overstates drain backup by ~0.4 m for
+  ~20 min while a falling tide reopens a surcharged gate (on the safe side for a flood screen, not right). A fix has to
+  keep one storage rule across the opening (no switch): next lead A13 = A10's storage everywhere, gate discharge capped
+  by the conduit inflow plus the end's volume above the tide counted on aB (the cap only, storage unchanged). Proposal
+  first; stop there if A13 also fails (information gain is falling).
