@@ -1,0 +1,35 @@
+# EXP-2026-211: can a combined-sewer trunk backing up from outside the box give Wallabout its 18 in?  (short proposal, T2)
+
+Model / component: downstream sewer state at the box edge (H4-offbox)   Owner (thread): Improve street ponding for the Northeast (cycle 3)   Date: 16 Dec 2026   Status: Proposed (needs coordinator approval: CPU > 1 h)
+Champion commit: main ea6fae7   Candidate: inputs only (outlet stage hydrograph), diag script only, no source edit   Flood type: Street ponding   Region: new-york-city-ny (northeast-1)
+
+1. **Question.** Wallabout St/Throop Ave read 18.1 in on 30 Oct 2025 (a real hydrograph: onset 25 min, drain 64 min;
+   neighbours 6-17 in). On FloodNet's datum our model holds 6.7 in (EXP-206); the catchment is inside the box (EXP-208); the
+   box has no city outfall, so it drains to free edge outlets; DEP's full-sewer model floods the corner 1 ft+ (EXP-209).
+   Static bound (hand, from EXP-206): 18.1 in on the datum = water at the 15 m low + 0.69 m (H 9.13 in + 18.11 in). A full
+   trunk can only put it there if its head at the dip manholes reaches about low + 0.69 m. This test asks whether a trunk
+   head that rises and falls with the storm, imposed at the box's outlets, gives (a) the peak AND (b) the sensor's shape,
+   for a head no higher than that bound. Kills H4-offbox at Wallabout if the shape fails at every level (then the water is
+   rain volume or timing, H6), or if only a head above the street at the box's outlets works.
+2. **Prediction (before any run).** Coupled CPU replay (EXP-204's exp204-coupled.mjs), real basins, full-size pipes, 30 Oct 2025.
+   Outlet stage hydrograph at every off-site outlet: = its invert until rain onset, rises linearly to L at the end of the
+   peak rain hour + 30 min, holds 30 min, falls linearly to its invert over 2 h; never above the outlet's own street.
+   L = dip low + a. Sensor read on FloodNet's datum (max depth at the 15 m low - H), in; trace onset and drain time, min.
+   - a = 0.35 m: 4-9 in. a = 0.70 m: 14-22 in, drain time 90-180 min (slower than 64: the trunk recession, not the rain,
+     sets the fall). a = 1.00 m: 22-34 in.
+   - Control N (a = 0.70, no rain on ground or roofs): 10-18 in, so backflow alone carries most of it.
+   - Linden (sensor 0 in) with its own a = 0.70: rises >= 6 in above its real-basin replay (5.5 in): the rule is not one
+     that can be applied blind across boxes (reported, not scored).
+3. **Test.** T2, THE-COW CPU, DEV storm 2025-10-30 only. Real basins from the EXP-210-verified build (if EXP-210 fails its
+   pass line, this waits). 5 runs at once: Wallabout a = 0.35 / 0.70 / 1.00, N, and Linden a = 0.70. Diag change only:
+   `TRUNK=a` in exp204-coupled.mjs sets the hydrograph above through the coupler's outfall stage (the tide path, setStage
+   every 2 s). Step 0 (10 min, before the 5 runs): the stage at each outlet matches the hydrograph within 1 cm, books close
+   < 0.3 %, and no manhole surges at t = 0 (EXP-204 A1's fault).
+4. **Pass line (fixed now).** H4-offbox EXPLAINS Wallabout if an arm with a <= 0.70 m gives the datum reading within
+   max(4 in, 25 %) of 18.1 in AND a drain time within a factor 2 of 64 min AND no outlet street floods. DROPPED as the
+   lead if no a <= 1.00 m meets the peak, or every arm that meets the peak misses the drain time by more than a factor 2.
+   Either way the head needed (a) is reported beside DEP's map; it is never tuned to the sensor.
+5. **Cost.** ~2-3 h CPU wall on THE-COW (5 replays at once; EXP-204 ran 6 in 8.3 h with tide, this has no tide), 0 GPU.
+   Cheaper test considered: the static bound in line 1 (done, hand); it cannot test the shape.
+
+## Result (append only, never edit the lines above)
