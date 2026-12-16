@@ -1127,6 +1127,7 @@ Checked in the app on a 2 m model of 520 × 456 cells (10-yr 1-h storm, 158 inle
   15 cm, final depth, hazard), the inlet and pipe results, and SWMM's books. The surface infiltration book differs
   at 1e-7, the same as between two uninterrupted runs: it depends on when the page reads the GPU totals back.
 - **Headless:** the same job run headless by `tools/batch.mjs` matches the in-app run cell for cell.
+- **Check builds stay off the GPU:** `node tools/batch.mjs "<project>" --check` opens and builds the project and loads its storm without running it. Its browser starts with `--disable-gpu` (16 Dec 2026), so a check may run before the GPU gate, beside a running job, without sharing the card or touching the GPU queue.
 - **Peak-depth fix:** the test found that peak depth at an inlet giving water back (a surcharged manhole) depended on
   when frames were read back: a frame is read right after the inlet exchange, when the cell still holds that step's
   lump of returned water, before the next step's flux spreads it. The peak grid now comes from the solver's own peak,

@@ -15,11 +15,12 @@
 //              (utilities=all implies utilities). A failed layer is retried like a failed build (a service may be down).
 //   --check    open and build the project and load its storm, run nothing: exit 0 when the storm can run, 3 when it
 //              cannot (no storm: a data fetch failed) or a --require layer is missing, 1 when the project did not open. Run it before the GPU gate.
+//              Its browser starts with --disable-gpu (16 Dec 2026), so it never touches the card or the GPU queue.
 // Exit code 0 when every job is done, 1 when any failed or the study could not finish.
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { openBrowser, freePort, waitForOutput, killTree, sleep } from './headless.mjs';
+import { openBrowser, freePort, waitForOutput, killTree, sleep, GPU_FLAGS, NO_GPU_FLAGS } from './headless.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const argv = process.argv.slice(2);
@@ -53,7 +54,8 @@ console.log(`${stamp()}  project "${folder}" on ${base}${server ? ' (server star
 const t0 = Date.now();
 for (let attempt = 0; attempt <= retries; attempt++) {
   if (attempt) console.log(`${stamp()}  relaunching the browser (${attempt} of ${retries}): the job under way resumes from its checkpoint`);
-  page = await openBrowser({ headed, onConsole: (line, type) => { if (/^\[batch\]/.test(line) || type === 'error' || type === 'exception' || /GPU error|device lost/i.test(line)) console.log(`${stamp()}  ${line}`); } });
+  // --check runs nothing, so it stays off the card (--disable-gpu): it may run before the GPU gate, beside a running job
+  page = await openBrowser({ headed, flags: check ? NO_GPU_FLAGS : GPU_FLAGS, onConsole: (line, type) => { if (/^\[batch\]/.test(line) || type === 'error' || type === 'exception' || /GPU error|device lost/i.test(line)) console.log(`${stamp()}  ${line}`); } });
   await page.navigate(`${base}/app/map.html?project=${encodeURIComponent(folder)}&batch=${check ? 'check' : 'run'}${extraQS}`);
   let done = null;
   while (!done && !page.crashed()) {

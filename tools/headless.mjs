@@ -10,6 +10,11 @@ import { join } from 'node:path';
 export const sleep = (ms) => new Promise(ok => setTimeout(ok, ms));
 // Headless Chrome/Edge on Windows gets the real GPU (D3D12) without flags; these keep it so on blocklisted drivers or Linux
 export const GPU_FLAGS = ['--enable-unsafe-webgpu', '--ignore-gpu-blocklist'];
+// A browser that must stay off the graphics card (batch.mjs --check builds, which run nothing). CHI's wait_for_gpu.sh skips
+// browsers launched with --disable-gpu and every process sharing their profile, so a check build never holds the GPU queue,
+// never ends another job's start claim and never shares the card with a running job (16 Dec 2026: --check builds opened
+// with GPU_FLAGS outside the GPU queue while river EXP-124 ran). The app builds without a GPU device (initGPU tolerates it).
+export const NO_GPU_FLAGS = ['--disable-gpu'];
 
 /** CHROME_PATH, else Chrome, else Edge. → path or null */
 export function findBrowser() {
