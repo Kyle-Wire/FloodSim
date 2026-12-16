@@ -1,0 +1,1700 @@
+{
+ "made": "2026-12-16T02:24:57.211Z",
+ "passLine": {
+  "warm10of10": true,
+  "nocityAllFail": true,
+  "inletsWithin5": true,
+  "baselineExists": true
+ },
+ "rows": [
+  {
+   "box": "ocean",
+   "project": "PLUV-BK-ocean-pkwy-avenue-w-20rtn-2025-10-30",
+   "warm": {
+    "cityDrains": "PASS",
+    "why": "134 city inlets, 0 city outfalls, inlet hash 108d36b0",
+    "cityInlets": 134,
+    "inletHash": "108d36b0",
+    "cityOutfalls": 0,
+    "realInlets": true,
+    "grates": 127,
+    "inletStructures": 127,
+    "junctions": 122,
+    "outfalls": 22,
+    "offsiteOutlets": 22,
+    "realOutfalls": 0,
+    "outfallJoins": 0,
+    "outfallJoinsOf": 0,
+    "skippedOutfalls": 0,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.593/-73.964/json",
+     "GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.98801,40.57040,-73.94064,40.61601&siteType=ST,LK,ES&parameterCd=62614,6261",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=JFK&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 22,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 17,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 5,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "nocity": {
+    "cityDrains": "FAIL",
+    "why": "summary has no utilityData record",
+    "cityInlets": 0,
+    "inletHash": null,
+    "cityOutfalls": 0,
+    "realInlets": false,
+    "grates": 92,
+    "inletStructures": 92,
+    "junctions": 114,
+    "outfalls": 22,
+    "offsiteOutlets": 22,
+    "realOutfalls": 0,
+    "outfallJoins": 0,
+    "outfallJoinsOf": 0,
+    "skippedOutfalls": 0,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.59601220184344%2C-73.96800593883371%2C40.59039",
+     "GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.59751220184344%2C-73.9695059388337%2C40.588898",
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.593/-73.964/json",
+     "GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.98801,40.57040,-73.94064,40.61601&siteType=ST,LK,ES&parameterCd=62614,6261",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=JFK&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 0,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 0,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 0,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "boxBasins": 134,
+   "inletDiffPct": 0,
+   "within5pct": true,
+   "joinsDetail": [],
+   "exp706B": 0,
+   "joinsEqualExp706": true
+  },
+  {
+   "box": "bell",
+   "project": "PLUV-Q-bell-blvd-northern-blvd-2k-2025-10-30",
+   "warm": {
+    "cityDrains": "PASS",
+    "why": "121 city inlets, 0 city outfalls, inlet hash 354c9768",
+    "cityInlets": 121,
+    "inletHash": "354c9768",
+    "cityOutfalls": 0,
+    "realInlets": true,
+    "grates": 115,
+    "inletStructures": 114,
+    "junctions": 137,
+    "outfalls": 17,
+    "offsiteOutlets": 17,
+    "realOutfalls": 0,
+    "outfallJoins": 0,
+    "outfallJoinsOf": 0,
+    "skippedOutfalls": 0,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.760/-73.769/json",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=LGA&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 20,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 17,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 3,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "nocity": {
+    "cityDrains": "FAIL",
+    "why": "summary has no utilityData record",
+    "cityInlets": 0,
+    "inletHash": null,
+    "cityOutfalls": 0,
+    "realInlets": false,
+    "grates": 104,
+    "inletStructures": 104,
+    "junctions": 118,
+    "outfalls": 14,
+    "offsiteOutlets": 14,
+    "realOutfalls": 0,
+    "outfallJoins": 0,
+    "outfallJoinsOf": 0,
+    "skippedOutfalls": 0,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.7632473896811%2C-73.77303243239786%2C40.757620",
+     "GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.7647473896811%2C-73.77453243239785%2C40.756120",
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.760/-73.769/json",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=LGA&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 0,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 0,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 0,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "boxBasins": 121,
+   "inletDiffPct": 0,
+   "within5pct": true,
+   "joinsDetail": [],
+   "exp706B": 0,
+   "joinsEqualExp706": true
+  },
+  {
+   "box": "utica",
+   "project": "PLUV-BK-utica-ave-rutland-rd-215z-2025-10-30",
+   "warm": {
+    "cityDrains": "PASS",
+    "why": "89 city inlets, 0 city outfalls, inlet hash 2707bca7",
+    "cityInlets": 89,
+    "inletHash": "2707bca7",
+    "cityOutfalls": 0,
+    "realInlets": true,
+    "grates": 89,
+    "inletStructures": 89,
+    "junctions": 91,
+    "outfalls": 15,
+    "offsiteOutlets": 15,
+    "realOutfalls": 0,
+    "outfallJoins": 0,
+    "outfallJoinsOf": 0,
+    "skippedOutfalls": 0,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.661/-73.931/json",
+     "GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.95479,40.63784,-73.90742,40.68346&siteType=ST,LK,ES&parameterCd=62614,6261",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=NYC&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 18,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 15,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 3,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "nocity": {
+    "cityDrains": "FAIL",
+    "why": "summary has no utilityData record",
+    "cityInlets": 0,
+    "inletHash": null,
+    "cityOutfalls": 0,
+    "realInlets": false,
+    "grates": 74,
+    "inletStructures": 74,
+    "junctions": 88,
+    "outfalls": 14,
+    "offsiteOutlets": 14,
+    "realOutfalls": 0,
+    "outfallJoins": 0,
+    "outfallJoinsOf": 0,
+    "skippedOutfalls": 0,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.66345511765527%2C-73.93479201553852%2C40.65783",
+     "GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.66495511765527%2C-73.93629201553851%2C40.65633",
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.661/-73.931/json",
+     "GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.95479,40.63784,-73.90742,40.68346&siteType=ST,LK,ES&parameterCd=62614,6261",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=NYC&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 0,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 0,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 0,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "boxBasins": 89,
+   "inletDiffPct": 0,
+   "within5pct": true,
+   "joinsDetail": [],
+   "exp706B": 0,
+   "joinsEqualExp706": true
+  },
+  {
+   "box": "q133",
+   "project": "PLUV-Q-133rd-st-97th-ave-21vxbc-2025-10-30",
+   "warm": {
+    "cityDrains": "PASS",
+    "why": "124 city inlets, 0 city outfalls, inlet hash 9d333be5",
+    "cityInlets": 124,
+    "inletHash": "9d333be5",
+    "cityOutfalls": 0,
+    "realInlets": true,
+    "grates": 119,
+    "inletStructures": 118,
+    "junctions": 133,
+    "outfalls": 25,
+    "offsiteOutlets": 25,
+    "realOutfalls": 0,
+    "outfallJoins": 0,
+    "outfallJoinsOf": 0,
+    "skippedOutfalls": 0,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.695/-73.815/json",
+     "GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.83903,40.67173,-73.79154,40.71728&siteType=ST,LK,ES&parameterCd=62614,6261",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=JFK&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 20,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 15,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 5,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "nocity": {
+    "cityDrains": "FAIL",
+    "why": "summary has no utilityData record",
+    "cityInlets": 0,
+    "inletHash": null,
+    "cityOutfalls": 0,
+    "realInlets": false,
+    "grates": 105,
+    "inletStructures": 105,
+    "junctions": 129,
+    "outfalls": 24,
+    "offsiteOutlets": 24,
+    "realOutfalls": 0,
+    "outfallJoins": 0,
+    "outfallJoinsOf": 0,
+    "skippedOutfalls": 0,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.6972816055075%2C-73.81902590604724%2C40.691729",
+     "GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.6987816055075%2C-73.82052590604724%2C40.690229",
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.695/-73.815/json",
+     "GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.83903,40.67173,-73.79154,40.71728&siteType=ST,LK,ES&parameterCd=62614,6261",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=JFK&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 0,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 0,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 0,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "boxBasins": 124,
+   "inletDiffPct": 0,
+   "within5pct": true,
+   "joinsDetail": [],
+   "exp706B": 0,
+   "joinsEqualExp706": true
+  },
+  {
+   "box": "wallabout",
+   "project": "PLUV-BK-wallabout-st-throop-ave-1-2025-10-30",
+   "warm": {
+    "cityDrains": "PASS",
+    "why": "157 city inlets, 0 city outfalls, inlet hash 3964dffa",
+    "cityInlets": 157,
+    "inletHash": "3964dffa",
+    "cityOutfalls": 0,
+    "realInlets": true,
+    "grates": 153,
+    "inletStructures": 153,
+    "junctions": 141,
+    "outfalls": 21,
+    "offsiteOutlets": 21,
+    "realOutfalls": 0,
+    "outfallJoins": 0,
+    "outfallJoinsOf": 0,
+    "skippedOutfalls": 0,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.703/-73.947/json",
+     "GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.97060,40.67986,-73.92322,40.72547&siteType=ST,LK,ES&parameterCd=62614,6261",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=NYC&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 0,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 0,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 0,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "nocity": {
+    "cityDrains": "FAIL",
+    "why": "summary has no utilityData record",
+    "cityInlets": 0,
+    "inletHash": null,
+    "cityOutfalls": 0,
+    "realInlets": false,
+    "grates": 96,
+    "inletStructures": 96,
+    "junctions": 117,
+    "outfalls": 21,
+    "offsiteOutlets": 21,
+    "realOutfalls": 0,
+    "outfallJoins": 0,
+    "outfallJoinsOf": 0,
+    "skippedOutfalls": 0,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.70547142244054%2C-73.95059942840568%2C40.69985",
+     "GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.70697142244054%2C-73.95209942840567%2C40.69835",
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.703/-73.947/json",
+     "GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.97060,40.67986,-73.92322,40.72547&siteType=ST,LK,ES&parameterCd=62614,6261",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=NYC&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 0,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 0,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 0,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "boxBasins": 157,
+   "inletDiffPct": 0,
+   "within5pct": true,
+   "joinsDetail": [],
+   "exp706B": 0,
+   "joinsEqualExp706": true
+  },
+  {
+   "box": "q51",
+   "project": "PLUV-Q-51st-ave-jacobus-st-20q7k0-2025-10-30",
+   "warm": {
+    "cityDrains": "PASS",
+    "why": "109 city inlets, 0 city outfalls, inlet hash 542fbf35",
+    "cityInlets": 109,
+    "inletHash": "542fbf35",
+    "cityOutfalls": 0,
+    "realInlets": true,
+    "grates": 106,
+    "inletStructures": 104,
+    "junctions": 125,
+    "outfalls": 20,
+    "offsiteOutlets": 20,
+    "realOutfalls": 0,
+    "outfallJoins": 0,
+    "outfallJoinsOf": 0,
+    "skippedOutfalls": 0,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.737/-73.888/json",
+     "GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.91142,40.71389,-73.86403,40.75944&siteType=ST,LK,ES&parameterCd=62614,6261",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=LGA&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 22,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 17,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 5,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "nocity": {
+    "cityDrains": "FAIL",
+    "why": "summary has no utilityData record",
+    "cityInlets": 0,
+    "inletHash": null,
+    "cityOutfalls": 0,
+    "realInlets": false,
+    "grates": 80,
+    "inletStructures": 80,
+    "junctions": 100,
+    "outfalls": 20,
+    "offsiteOutlets": 20,
+    "realOutfalls": 0,
+    "outfallJoins": 0,
+    "outfallJoinsOf": 0,
+    "skippedOutfalls": 0,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.739438427573866%2C-73.89142026055663%2C40.7338",
+     "GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.740938427573866%2C-73.89292026055662%2C40.7323",
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.737/-73.888/json",
+     "GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.91142,40.71389,-73.86403,40.75944&siteType=ST,LK,ES&parameterCd=62614,6261",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=LGA&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 0,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 0,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 0,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "boxBasins": 109,
+   "inletDiffPct": 0,
+   "within5pct": true,
+   "joinsDetail": [],
+   "exp706B": 0,
+   "joinsEqualExp706": true
+  },
+  {
+   "box": "linden",
+   "project": "PLUV-Q-whitestone-expressway-lind-2025-10-30",
+   "warm": {
+    "cityDrains": "PASS",
+    "why": "94 city inlets, 14 city outfalls, inlet hash ace8ad16",
+    "cityInlets": 94,
+    "inletHash": "ace8ad16",
+    "cityOutfalls": 14,
+    "realInlets": true,
+    "grates": 89,
+    "inletStructures": 88,
+    "junctions": 99,
+    "outfalls": 16,
+    "offsiteOutlets": 15,
+    "realOutfalls": 1,
+    "outfallJoins": 1,
+    "outfallJoinsOf": 1,
+    "skippedOutfalls": 13,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.772/-73.834/json",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=LGA&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 25,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 22,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 3,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "nocity": {
+    "cityDrains": "FAIL",
+    "why": "summary has no utilityData record",
+    "cityInlets": 0,
+    "inletHash": null,
+    "cityOutfalls": 0,
+    "realInlets": false,
+    "grates": 77,
+    "inletStructures": 77,
+    "junctions": 95,
+    "outfalls": 19,
+    "offsiteOutlets": 18,
+    "realOutfalls": 0,
+    "outfallJoins": 0,
+    "outfallJoinsOf": 0,
+    "skippedOutfalls": 0,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.774796694112275%2C-73.83746566862222%2C40.7692",
+     "GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.776296694112276%2C-73.83896566862221%2C40.7677",
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.772/-73.834/json",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=LGA&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 0,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 0,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 0,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "boxBasins": 94,
+   "inletDiffPct": 0,
+   "within5pct": true,
+   "joinsDetail": [
+    {
+     "id": "TI-2702",
+     "type": "MS4",
+     "size": null,
+     "node": "J59",
+     "dist": 42.3,
+     "rule": "50 m",
+     "outletInvert": null,
+     "outletCrown": null
+    }
+   ],
+   "exp706B": 2,
+   "joinsEqualExp706": false
+  },
+  {
+   "box": "gunhill",
+   "project": "PLUV-BX-allerton-ave-e-gun-hill-r-2025-10-30",
+   "warm": {
+    "cityDrains": "PASS",
+    "why": "77 city inlets, 1 city outfalls, inlet hash 2a380032",
+    "cityInlets": 77,
+    "inletHash": "2a380032",
+    "cityOutfalls": 1,
+    "realInlets": true,
+    "grates": 70,
+    "inletStructures": 69,
+    "junctions": 97,
+    "outfalls": 22,
+    "offsiteOutlets": 21,
+    "realOutfalls": 1,
+    "outfallJoins": 1,
+    "outfallJoinsOf": 1,
+    "skippedOutfalls": 0,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.864/-73.834/json",
+     "GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.85794,40.84142,-73.81054,40.88705&siteType=ST,LK,ES&parameterCd=62614,6261",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=LGA&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 20,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 17,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 3,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "nocity": {
+    "cityDrains": "FAIL",
+    "why": "summary has no utilityData record",
+    "cityInlets": 0,
+    "inletHash": null,
+    "cityOutfalls": 0,
+    "realInlets": false,
+    "grates": 61,
+    "inletStructures": 61,
+    "junctions": 84,
+    "outfalls": 23,
+    "offsiteOutlets": 23,
+    "realOutfalls": 0,
+    "outfallJoins": 0,
+    "outfallJoinsOf": 0,
+    "skippedOutfalls": 0,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.86704593708553%2C-73.83794356084296%2C40.86142",
+     "GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.86854593708553%2C-73.83944356084295%2C40.85992",
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.864/-73.834/json",
+     "GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.85794,40.84142,-73.81054,40.88705&siteType=ST,LK,ES&parameterCd=62614,6261",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=LGA&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 0,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 0,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 0,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "boxBasins": 77,
+   "inletDiffPct": 0,
+   "within5pct": true,
+   "joinsDetail": [
+    {
+     "id": "HP-1954",
+     "type": "CLVT",
+     "size": null,
+     "node": "J19",
+     "dist": 10.1,
+     "rule": "50 m",
+     "outletInvert": null,
+     "outletCrown": null
+    }
+   ],
+   "exp706B": 1,
+   "joinsEqualExp706": true
+  },
+  {
+   "box": "w125",
+   "project": "PLUV-M-w-125th-st-12th-ave-1yji80-2025-10-30",
+   "warm": {
+    "cityDrains": "PASS",
+    "why": "99 city inlets, 22 city outfalls, inlet hash 185fce67",
+    "cityInlets": 99,
+    "inletHash": "185fce67",
+    "cityOutfalls": 22,
+    "realInlets": true,
+    "grates": 97,
+    "inletStructures": 97,
+    "junctions": 107,
+    "outfalls": 18,
+    "offsiteOutlets": 15,
+    "realOutfalls": 3,
+    "outfallJoins": 3,
+    "outfallJoinsOf": 3,
+    "skippedOutfalls": 19,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.818/-73.960/json",
+     "GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.98358,40.79528,-73.93619,40.84082&siteType=ST,LK,ES&parameterCd=62614,6261",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=NYC&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 21,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 16,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 5,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "nocity": {
+    "cityDrains": "FAIL",
+    "why": "summary has no utilityData record",
+    "cityInlets": 0,
+    "inletHash": null,
+    "cityOutfalls": 0,
+    "realInlets": false,
+    "grates": 83,
+    "inletStructures": 83,
+    "junctions": 98,
+    "outfalls": 14,
+    "offsiteOutlets": 14,
+    "realOutfalls": 0,
+    "outfallJoins": 0,
+    "outfallJoinsOf": 0,
+    "skippedOutfalls": 0,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.82082405152626%2C-73.96358021005155%2C40.81528",
+     "GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.82232405152626%2C-73.96508021005154%2C40.81378",
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.818/-73.960/json",
+     "GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.98358,40.79528,-73.93619,40.84082&siteType=ST,LK,ES&parameterCd=62614,6261",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=NYC&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 0,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 0,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 0,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "boxBasins": 99,
+   "inletDiffPct": 0,
+   "within5pct": true,
+   "joinsDetail": [
+    {
+     "id": "NR-043",
+     "type": "CSO",
+     "size": "DBL 8' 8\" X 7'",
+     "node": "J4",
+     "dist": 20.9,
+     "rule": "50 m",
+     "outletInvert": -1.143,
+     "outletCrown": 0.991
+    },
+    {
+     "id": "NR-824",
+     "type": "HIGHWAY",
+     "size": "12\" DIA",
+     "node": "J68",
+     "dist": 42.1,
+     "rule": "50 m",
+     "outletInvert": -0.006,
+     "outletCrown": 0.299
+    },
+    {
+     "id": "NR-808",
+     "type": "HIGHWAY",
+     "size": "12\" DIA",
+     "node": "J7",
+     "dist": 22.4,
+     "rule": "50 m",
+     "outletInvert": -0.785,
+     "outletCrown": -0.48
+    }
+   ],
+   "exp706B": 4,
+   "joinsEqualExp706": false
+  },
+  {
+   "box": "e108",
+   "project": "PLUV-M-e-108th-st-1st-ave-1vrco0-2025-10-30",
+   "warm": {
+    "cityDrains": "PASS",
+    "why": "94 city inlets, 12 city outfalls, inlet hash 305cf434",
+    "cityInlets": 94,
+    "inletHash": "305cf434",
+    "cityOutfalls": 12,
+    "realInlets": true,
+    "grates": 94,
+    "inletStructures": 94,
+    "junctions": 87,
+    "outfalls": 16,
+    "offsiteOutlets": 11,
+    "realOutfalls": 5,
+    "outfallJoins": 5,
+    "outfallJoinsOf": 7,
+    "skippedOutfalls": 5,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.791/-73.939/json",
+     "GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.96314,40.76814,-73.91575,40.81376&siteType=ST,LK,ES&parameterCd=62614,6261",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=NYC&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 23,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 20,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 3,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "nocity": {
+    "cityDrains": "FAIL",
+    "why": "summary has no utilityData record",
+    "cityInlets": 0,
+    "inletHash": null,
+    "cityOutfalls": 0,
+    "realInlets": false,
+    "grates": 62,
+    "inletStructures": 62,
+    "junctions": 77,
+    "outfalls": 15,
+    "offsiteOutlets": 15,
+    "realOutfalls": 0,
+    "outfallJoins": 0,
+    "outfallJoinsOf": 0,
+    "skippedOutfalls": 0,
+    "solver": false,
+    "settings": {
+     "outfallCity": true,
+     "outfallReach": "75",
+     "downspout": "100",
+     "designAri": "10",
+     "spacing": "60",
+     "csoOn": false,
+     "dxSel": "2",
+     "utilitiesAll": true
+    },
+    "utilLog": [],
+    "cacheMisses": [
+     "GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.793757778101984%2C-73.943142364608%2C40.788142",
+     "GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.795257778101984%2C-73.94464236460799%2C40.7866",
+     "GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.791/-73.939/json",
+     "GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.96314,40.76814,-73.91575,40.81376&siteType=ST,LK,ES&parameterCd=62614,6261",
+     "GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=NYC&year1=1995&month1=1&day1=1&year2=2026&month2=12&"
+    ],
+    "copiedEntries": 0,
+    "copiedFrom": {
+     "C:/Users/kylew/FloodSim-pluvial/.cache": 0,
+     "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 0,
+     "C:/Users/kylew/FloodSim/.cache": 0
+    }
+   },
+   "boxBasins": 94,
+   "inletDiffPct": 0,
+   "within5pct": true,
+   "joinsDetail": [
+    {
+     "id": "WIM-979",
+     "type": "HIGHWAY",
+     "size": "4' X 2' 4\" EGG",
+     "node": "J84",
+     "dist": 58.9,
+     "rule": "reach",
+     "outletInvert": -0.802,
+     "outletCrown": 0.417
+    },
+    {
+     "id": "WIM-024",
+     "type": "CSO",
+     "size": "DBL 8' 6\" X 7' 6\"",
+     "node": "J91",
+     "dist": 22.3,
+     "rule": "50 m",
+     "outletInvert": -0.152,
+     "outletCrown": 2.134
+    },
+    {
+     "id": "WIM-023",
+     "type": "CSO",
+     "size": "DBL 6' X 7' 6\"",
+     "node": "J43",
+     "dist": 39.1,
+     "rule": "50 m",
+     "outletInvert": -0.853,
+     "outletCrown": 1.433
+    },
+    {
+     "id": "WIM-022",
+     "type": "CSO",
+     "size": "4' X 2' 4\" EGG",
+     "node": "J87",
+     "dist": 41.4,
+     "rule": "50 m",
+     "outletInvert": -0.342,
+     "outletCrown": 0.877
+    },
+    {
+     "id": "WIM-825",
+     "type": "HIGHWAY",
+     "size": "6\" DIA",
+     "node": "J11",
+     "dist": 47.4,
+     "rule": "50 m",
+     "outletInvert": -0.317,
+     "outletCrown": -0.164
+    }
+   ],
+   "exp706B": 3,
+   "joinsEqualExp706": false
+  }
+ ],
+ "wallabout": {
+  "sensor": {
+   "lon": -73.946878,
+   "lat": 40.702661,
+   "cell": [
+    310.8,
+    308.3
+   ],
+   "ground_m": 3.457,
+   "road": false
+  },
+  "dip_low_15m": {
+   "z": 3.116,
+   "cell": [
+    309,
+    301
+   ],
+   "dist": 6.9
+  },
+  "box_lowest_street_m": 2.838,
+  "box_lowest_street_cell": [
+   131,
+   451
+  ],
+  "box_lowest_street_dist_to_sensor_m": 229.4,
+  "box_lowest_street_edge": {
+   "side": "W",
+   "m": 131
+  },
+  "dip_low_is_box_lowest_street": false,
+  "outlets": [
+   {
+    "name": "O67X",
+    "street_node": "J67",
+    "street_ground_m": 3.494,
+    "invert_m": 1.447,
+    "D_m": 0.3,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "S",
+     "m": 0
+    },
+    "dist_to_sensor_m": 396.6
+   },
+   {
+    "name": "O6X",
+    "street_node": "J6",
+    "street_ground_m": 3.569,
+    "invert_m": 0.532,
+    "D_m": 0.75,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "W",
+     "m": 0
+    },
+    "dist_to_sensor_m": 343.2
+   },
+   {
+    "name": "O148X",
+    "street_node": "J148",
+    "street_ground_m": 3.615,
+    "invert_m": 0.63,
+    "D_m": 0.45,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "S",
+     "m": 0
+    },
+    "dist_to_sensor_m": 353.2
+   },
+   {
+    "name": "O65X",
+    "street_node": "J65",
+    "street_ground_m": 3.615,
+    "invert_m": 0.559,
+    "D_m": 0.525,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "S",
+     "m": 0
+    },
+    "dist_to_sensor_m": 389.1
+   },
+   {
+    "name": "O85X",
+    "street_node": "J85",
+    "street_ground_m": 3.814,
+    "invert_m": -0.692,
+    "D_m": 0.75,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "W",
+     "m": 0
+    },
+    "dist_to_sensor_m": 397.2
+   },
+   {
+    "name": "O121X",
+    "street_node": "J121",
+    "street_ground_m": 3.877,
+    "invert_m": 0.038,
+    "D_m": 0.9,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "S",
+     "m": 0
+    },
+    "dist_to_sensor_m": 308.6
+   },
+   {
+    "name": "O142X",
+    "street_node": "J142",
+    "street_ground_m": 4.232,
+    "invert_m": 1.997,
+    "D_m": 0.375,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "N",
+     "m": 0
+    },
+    "dist_to_sensor_m": 325
+   },
+   {
+    "name": "O147X",
+    "street_node": "J147",
+    "street_ground_m": 4.244,
+    "invert_m": -0.366,
+    "D_m": 0.9,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "N",
+     "m": 0
+    },
+    "dist_to_sensor_m": 323.2
+   },
+   {
+    "name": "O68X",
+    "street_node": "J68",
+    "street_ground_m": 4.347,
+    "invert_m": 1.412,
+    "D_m": 0.6,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "W",
+     "m": 0
+    },
+    "dist_to_sensor_m": 312.9
+   },
+   {
+    "name": "O107X",
+    "street_node": "J107",
+    "street_ground_m": 4.446,
+    "invert_m": 0.843,
+    "D_m": 0.675,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "N",
+     "m": 0
+    },
+    "dist_to_sensor_m": 420.7
+   },
+   {
+    "name": "O132X",
+    "street_node": "J132",
+    "street_ground_m": 4.468,
+    "invert_m": 0.801,
+    "D_m": 0.675,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "W",
+     "m": 0
+    },
+    "dist_to_sensor_m": 319.1
+   },
+   {
+    "name": "O101X",
+    "street_node": "J101",
+    "street_ground_m": 4.592,
+    "invert_m": 1.715,
+    "D_m": 0.3,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "W",
+     "m": 0
+    },
+    "dist_to_sensor_m": 315.9
+   },
+   {
+    "name": "O144X",
+    "street_node": "J144",
+    "street_ground_m": 4.63,
+    "invert_m": 2.115,
+    "D_m": 0.45,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "W",
+     "m": 0
+    },
+    "dist_to_sensor_m": 360
+   },
+   {
+    "name": "O135X",
+    "street_node": "J135",
+    "street_ground_m": 4.997,
+    "invert_m": -0.96,
+    "D_m": 0.9,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "N",
+     "m": 0
+    },
+    "dist_to_sensor_m": 312.4
+   },
+   {
+    "name": "O139X",
+    "street_node": "J139",
+    "street_ground_m": 5.193,
+    "invert_m": 0.505,
+    "D_m": 0.675,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "E",
+     "m": 0
+    },
+    "dist_to_sensor_m": 327.5
+   },
+   {
+    "name": "O62X",
+    "street_node": "J62",
+    "street_ground_m": 5.237,
+    "invert_m": 1.72,
+    "D_m": 0.6,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "E",
+     "m": 0
+    },
+    "dist_to_sensor_m": 364.7
+   },
+   {
+    "name": "O38X",
+    "street_node": "J38",
+    "street_ground_m": 5.463,
+    "invert_m": 2.188,
+    "D_m": 0.45,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "E",
+     "m": 0
+    },
+    "dist_to_sensor_m": 307.8
+   },
+   {
+    "name": "O122X",
+    "street_node": "J122",
+    "street_ground_m": 5.664,
+    "invert_m": -0.141,
+    "D_m": 0.9,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "E",
+     "m": 0
+    },
+    "dist_to_sensor_m": 307.9
+   },
+   {
+    "name": "O84X",
+    "street_node": "J84",
+    "street_ground_m": 5.773,
+    "invert_m": 2.591,
+    "D_m": 0.525,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "E",
+     "m": 0
+    },
+    "dist_to_sensor_m": 327.8
+   },
+   {
+    "name": "O32X",
+    "street_node": "J32",
+    "street_ground_m": 6.172,
+    "invert_m": 1.366,
+    "D_m": 0.75,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "S",
+     "m": 0
+    },
+    "dist_to_sensor_m": 380.1
+   },
+   {
+    "name": "O80X",
+    "street_node": "J80",
+    "street_ground_m": 6.904,
+    "invert_m": 3.623,
+    "D_m": 0.525,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "N",
+     "m": 0
+    },
+    "dist_to_sensor_m": 360.2
+   }
+  ],
+  "lowest_outlet_street": {
+   "name": "O67X",
+   "street_ground_m": 3.494
+  },
+  "lowest_outlet_invert_m": -0.96,
+  "manholes_ground_below_lowest_outlet_street": [
+   {
+    "name": "J14",
+    "ground_m": 2.793,
+    "invert_m": 0.918,
+    "dist_to_sensor_m": 197.5,
+    "edge": {
+     "side": "W",
+     "m": 154.2
+    }
+   },
+   {
+    "name": "J29",
+    "ground_m": 2.794,
+    "invert_m": 1.069,
+    "dist_to_sensor_m": 188.9,
+    "edge": {
+     "side": "W",
+     "m": 160.6
+    }
+   },
+   {
+    "name": "J30",
+    "ground_m": 2.889,
+    "invert_m": 1.389,
+    "dist_to_sensor_m": 197.2,
+    "edge": {
+     "side": "W",
+     "m": 158.5
+    }
+   },
+   {
+    "name": "J18",
+    "ground_m": 3.015,
+    "invert_m": 1.215,
+    "dist_to_sensor_m": 13.9,
+    "edge": {
+     "side": "N",
+     "m": 294.7
+    }
+   },
+   {
+    "name": "J27",
+    "ground_m": 3.103,
+    "invert_m": 1.603,
+    "dist_to_sensor_m": 8.5,
+    "edge": {
+     "side": "N",
+     "m": 300.1
+    }
+   },
+   {
+    "name": "J28",
+    "ground_m": 3.148,
+    "invert_m": 1.573,
+    "dist_to_sensor_m": 12,
+    "edge": {
+     "side": "N",
+     "m": 299.7
+    }
+   },
+   {
+    "name": "J26",
+    "ground_m": 3.15,
+    "invert_m": 1.176,
+    "dist_to_sensor_m": 19.1,
+    "edge": {
+     "side": "N",
+     "m": 289.5
+    }
+   },
+   {
+    "name": "J31",
+    "ground_m": 3.165,
+    "invert_m": 0.135,
+    "dist_to_sensor_m": 353.8,
+    "edge": {
+     "side": "W",
+     "m": 36.4
+    }
+   },
+   {
+    "name": "J56",
+    "ground_m": 3.24,
+    "invert_m": 1.426,
+    "dist_to_sensor_m": 319.5,
+    "edge": {
+     "side": "S",
+     "m": 9.6
+    }
+   },
+   {
+    "name": "J81",
+    "ground_m": 3.278,
+    "invert_m": 1.403,
+    "dist_to_sensor_m": 209.2,
+    "edge": {
+     "side": "S",
+     "m": 125.3
+    }
+   },
+   {
+    "name": "J39",
+    "ground_m": 3.347,
+    "invert_m": 1.472,
+    "dist_to_sensor_m": 275.7,
+    "edge": {
+     "side": "S",
+     "m": 36.7
+    }
+   },
+   {
+    "name": "J58",
+    "ground_m": 3.356,
+    "invert_m": -0.109,
+    "dist_to_sensor_m": 381.6,
+    "edge": {
+     "side": "W",
+     "m": 15.4
+    }
+   },
+   {
+    "name": "J17",
+    "ground_m": 3.367,
+    "invert_m": 1.867,
+    "dist_to_sensor_m": 95.8,
+    "edge": {
+     "side": "N",
+     "m": 227.1
+    }
+   },
+   {
+    "name": "J19",
+    "ground_m": 3.418,
+    "invert_m": 1.618,
+    "dist_to_sensor_m": 103.7,
+    "edge": {
+     "side": "N",
+     "m": 225.7
+    }
+   },
+   {
+    "name": "J53",
+    "ground_m": 3.425,
+    "invert_m": 1.85,
+    "dist_to_sensor_m": 299.3,
+    "edge": {
+     "side": "S",
+     "m": 22.6
+    }
+   },
+   {
+    "name": "J48",
+    "ground_m": 3.435,
+    "invert_m": 0.991,
+    "dist_to_sensor_m": 249.2,
+    "edge": {
+     "side": "S",
+     "m": 63.2
+    }
+   },
+   {
+    "name": "J126",
+    "ground_m": 3.479,
+    "invert_m": 1.29,
+    "dist_to_sensor_m": 169.1,
+    "edge": {
+     "side": "N",
+     "m": 176.7
+    }
+   },
+   {
+    "name": "J12",
+    "ground_m": 3.493,
+    "invert_m": 1.768,
+    "dist_to_sensor_m": 218.5,
+    "edge": {
+     "side": "W",
+     "m": 100.1
+    }
+   }
+  ],
+  "manholes_invert_below_lowest_outlet_street": 133,
+  "manholes_invert_below_lowest_outlet_invert": [],
+  "within30": {
+   "manholes": 4,
+   "manhole_list": [
+    {
+     "name": "J27",
+     "ground_m": 3.103,
+     "invert_m": 1.603,
+     "dist_to_sensor_m": 8.5,
+     "edge": {
+      "side": "N",
+      "m": 300.1
+     }
+    },
+    {
+     "name": "J28",
+     "ground_m": 3.148,
+     "invert_m": 1.573,
+     "dist_to_sensor_m": 12,
+     "edge": {
+      "side": "N",
+      "m": 299.7
+     }
+    },
+    {
+     "name": "J18",
+     "ground_m": 3.015,
+     "invert_m": 1.215,
+     "dist_to_sensor_m": 13.9,
+     "edge": {
+      "side": "N",
+      "m": 294.7
+     }
+    },
+    {
+     "name": "J26",
+     "ground_m": 3.15,
+     "invert_m": 1.176,
+     "dist_to_sensor_m": 19.1,
+     "edge": {
+      "side": "N",
+      "m": 289.5
+     }
+    }
+   ],
+   "inlet_structures": 10,
+   "grates": 10,
+   "real_inlets": 10,
+   "grate_list": [
+    {
+     "grates": 1,
+     "real": true,
+     "dist": 5,
+     "z": 3.103
+    },
+    {
+     "grates": 1,
+     "real": true,
+     "dist": 6.7,
+     "z": 3.015
+    },
+    {
+     "grates": 1,
+     "real": true,
+     "dist": 7.1,
+     "z": 3.148
+    },
+    {
+     "grates": 1,
+     "real": true,
+     "dist": 12.7,
+     "z": 3.179
+    },
+    {
+     "grates": 1,
+     "real": true,
+     "dist": 13.1,
+     "z": 3.217
+    },
+    {
+     "grates": 1,
+     "real": true,
+     "dist": 18.6,
+     "z": 3.066
+    },
+    {
+     "grates": 1,
+     "real": true,
+     "dist": 19.9,
+     "z": 3.257
+    },
+    {
+     "grates": 1,
+     "real": true,
+     "dist": 21.2,
+     "z": 3.15
+    },
+    {
+     "grates": 1,
+     "real": true,
+     "dist": 24.2,
+     "z": 3.215
+    },
+    {
+     "grates": 1,
+     "real": true,
+     "dist": 24.9,
+     "z": 3.245
+    }
+   ]
+  },
+  "manholes_total": 141
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "n_sensors": 351,
+ "n_nontidal": 302,
+ "n_tiles": 202,
+ "n_event_rows_oct30": 126,
+ "inside_n": 175,
+ "outside_n": 127,
+ "inside_median_in": 0.0,
+ "outside_median_in": 0.0,
+ "inside_wet_share": 0.24,
+ "outside_wet_share": 0.14960629921259844,
+ "diff_median_in": 0.0,
+ "diff_90ci": [
+  0.0,
+  0.0
+ ],
+ "dev10": [
+  {
+   "name": "BX - E Gun Hill Rd/ Gunther Ave",
+   "peak_oct30_in": 0.0,
+   "moderate_15m": 2,
+   "moderate_30m": 2,
+   "moderate_nearest_m": 0.0,
+   "extreme_15m": 2,
+   "extreme_nearest_m": 0.0
+  },
+  {
+   "name": "M - W 125th St/12th Ave",
+   "peak_oct30_in": 0.0,
+   "moderate_15m": 2,
+   "moderate_30m": 2,
+   "moderate_nearest_m": 0.0,
+   "extreme_15m": 2,
+   "extreme_nearest_m": 0.0
+  },
+  {
+   "name": "BK - Wallabout St/Throop Ave",
+   "peak_oct30_in": 18.11,
+   "moderate_15m": 2,
+   "moderate_30m": 2,
+   "moderate_nearest_m": 0.0,
+   "extreme_15m": 2,
+   "extreme_nearest_m": 0.0
+  },
+  {
+   "name": "Q - 51st Ave/Jacobus St",
+   "peak_oct30_in": 1.14,
+   "moderate_15m": 2,
+   "moderate_30m": 2,
+   "moderate_nearest_m": 0.0,
+   "extreme_15m": 2,
+   "extreme_nearest_m": 0.0
+  },
+  {
+   "name": "BK - Ocean Pkwy/Avenue W",
+   "peak_oct30_in": 4.45,
+   "moderate_15m": 2,
+   "moderate_30m": 2,
+   "moderate_nearest_m": 0.0,
+   "extreme_15m": 2,
+   "extreme_nearest_m": 0.0
+  },
+  {
+   "name": "Q - Bell Blvd / Northern Blvd",
+   "peak_oct30_in": 11.06,
+   "moderate_15m": 2,
+   "moderate_30m": 2,
+   "moderate_nearest_m": 0.0,
+   "extreme_15m": 2,
+   "extreme_nearest_m": 0.0
+  },
+  {
+   "name": "BK - Utica Ave/Rutland Rd",
+   "peak_oct30_in": 5.04,
+   "moderate_15m": 0,
+   "moderate_30m": 0,
+   "moderate_nearest_m": 128.7,
+   "extreme_15m": 2,
+   "extreme_nearest_m": 0.0
+  },
+  {
+   "name": "Q - Linden Pl/ 28th Ave",
+   "peak_oct30_in": 0.0,
+   "moderate_15m": 2,
+   "moderate_30m": 2,
+   "moderate_nearest_m": 0.0,
+   "extreme_15m": 2,
+   "extreme_nearest_m": 0.0
+  },
+  {
+   "name": "M - E 108th St/1st Ave",
+   "peak_oct30_in": 0.0,
+   "moderate_15m": 0,
+   "moderate_30m": 0,
+   "moderate_nearest_m": 419.8,
+   "extreme_15m": 2,
+   "extreme_nearest_m": 0.0
+  },
+  {
+   "name": "Q - 133rd St/97th Ave",
+   "peak_oct30_in": 0.0,
+   "moderate_15m": 2,
+   "moderate_30m": 2,
+   "moderate_nearest_m": 0.0,
+   "extreme_15m": 2,
+   "extreme_nearest_m": 0.0
+  }
+ ]
+}

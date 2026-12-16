@@ -1,0 +1,3798 @@
+{
+ "info": {
+  "inlets": "assumed",
+  "real_stats": null,
+  "inp_check": {
+   "lines_run": 458,
+   "lines_toINP": 458,
+   "differing": 106,
+   "first_diff": [
+    "J16              0.851      1.650      0          30         0",
+    "J16              0.776      1.725      0          30         0"
+   ]
+  },
+  "capture_approach": true,
+  "project": "PLUV-Q-whitestone-expressway-lind-2025-10-30",
+  "run": "2026-12-10_172544_2025-10-30-Existing-conditions",
+  "pipes_x": 1,
+  "outfall_head_below_street_m": null,
+  "inp_edits": {
+   "pipes": 0,
+   "outfalls": 0
+  },
+  "returns": 1,
+  "first_wet_s": null,
+  "first_wet_1cm_s": null,
+  "tide": {
+   "station": "8516945",
+   "peak_m": 1.639,
+   "stage_outfalls": [
+    "O73"
+   ],
+   "surface_edge_cells_applied": true,
+   "stage_cells": 96,
+   "start_water_m3": 0,
+   "trace_columns": [
+    "t_s",
+    "tide_m",
+    "O73_head_m",
+    "edge_cells_wet",
+    "edge_max_abs_level_minus_tide_m",
+    "edge_lowest_ground_m",
+    "solver_outflow_m3",
+    "edge_cells_ground_below_stage",
+    "their_median_abs_level_minus_stage_m",
+    "their_max_abs_level_minus_stage_m"
+   ],
+   "trace_every_s": 360,
+   "trace": [
+    [
+     2,
+     1,
+     1,
+     55,
+     0.989,
+     -0.01,
+     -203.19,
+     74,
+     0.469,
+     1.01
+    ],
+    [
+     60,
+     1,
+     1,
+     75,
+     1.141,
+     -0.01,
+     -7512.064,
+     74,
+     0.001,
+     0.009
+    ],
+    [
+     120,
+     1,
+     1,
+     75,
+     1.018,
+     -0.01,
+     -11065.693,
+     74,
+     0.001,
+     0.006
+    ],
+    [
+     180,
+     1,
+     1,
+     75,
+     0.957,
+     -0.01,
+     -13424.436,
+     74,
+     0.001,
+     0.005
+    ],
+    [
+     240,
+     1,
+     1,
+     76,
+     0.929,
+     -0.01,
+     -13784.18,
+     74,
+     0.001,
+     0.014
+    ],
+    [
+     300,
+     1,
+     1,
+     75,
+     0.908,
+     -0.01,
+     -12587.588,
+     74,
+     0.001,
+     0.003
+    ],
+    [
+     360,
+     1,
+     1,
+     75,
+     0.906,
+     -0.01,
+     -12382.989,
+     74,
+     0,
+     0.001
+    ],
+    [
+     420,
+     1,
+     1,
+     75,
+     0.901,
+     -0.01,
+     -13148.293,
+     74,
+     0.001,
+     0.002
+    ],
+    [
+     480,
+     1,
+     1,
+     75,
+     0.901,
+     -0.01,
+     -13235.856,
+     74,
+     0,
+     0.001
+    ],
+    [
+     540,
+     1,
+     1,
+     75,
+     0.897,
+     -0.01,
+     -12676.076,
+     74,
+     0.001,
+     0.002
+    ],
+    [
+     600,
+     1,
+     1,
+     75,
+     0.895,
+     -0.01,
+     -12664.843,
+     74,
+     0,
+     0.001
+    ]
+   ]
+  },
+  "storm_start_utc": "2025-10-30T04:14:00.000Z",
+  "first_wet_utc": null,
+  "first_wet_1cm_utc": null,
+  "peak_sensor_utc": "2025-10-30T04:14:00.000Z",
+  "t_s": 600,
+  "max_sensor_in": 0,
+  "peak_sensor_t_s": 0,
+  "M15_in": 0.02146274189362912,
+  "M15_dist_m": 10.77032961426901,
+  "nodes_near_sensor": [
+   {
+    "name": "J74",
+    "ground_m": 1.6131149530410767,
+    "cpu_maxHead_m": -0.11137326643423164,
+    "cpu_surchargedS": 0,
+    "cpu_tMax_s": 600,
+    "gpu_maxHead_m": 0.2620760177928974,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56504
+   },
+   {
+    "name": "J29",
+    "ground_m": 1.808656096458435,
+    "cpu_maxHead_m": 0.08458443298109856,
+    "cpu_surchargedS": 0,
+    "cpu_tMax_s": 600,
+    "gpu_maxHead_m": 0.2693915871686298,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56530
+   },
+   {
+    "name": "J96",
+    "ground_m": 2.48060941696167,
+    "cpu_maxHead_m": 0.9810239683878283,
+    "cpu_surchargedS": 0,
+    "cpu_tMax_s": 600,
+    "gpu_maxHead_m": 0.9937260890888573,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 55596
+   }
+  ],
+  "J103": null,
+  "all_nodes_maxHead_cpu_minus_gpu_m": {
+   "n": 114,
+   "mean": -0.14733885037945327,
+   "rmse": 0.21223740337602617,
+   "max_abs": 0.9454373257317308
+  },
+  "grates_within_60m": [
+   {
+    "node": "J74",
+    "dist_m": 17.9,
+    "intake_m3": 0.0010386557960323222,
+    "peak_m3s": 0.0000064574628595436466,
+    "max_depth_in": 0.005075498106243842,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": 1581.9159058995408,
+    "gpu_maxDepth_in": 9.903912469158023,
+    "gpu_backVol_m3": 0
+   },
+   {
+    "node": "J29",
+    "dist_m": 47.7,
+    "intake_m3": 0.0007334376323292202,
+    "peak_m3s": 0.000005214301381783953,
+    "max_depth_in": 0.004413205498241359,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": 110.81195601061353,
+    "gpu_maxDepth_in": 2.04300009242193,
+    "gpu_backVol_m3": 0
+   },
+   {
+    "node": "J96",
+    "dist_m": 59.1,
+    "intake_m3": 0.00003630868455502739,
+    "peak_m3s": 6.952814146643406e-7,
+    "max_depth_in": 0.00115878934732787,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": 0.8591025420642812,
+    "gpu_maxDepth_in": 0.03992981831066487,
+    "gpu_backVol_m3": 0
+   }
+  ],
+  "surface_books_m3": {
+   "rain_in": 39.08360193659672,
+   "infiltrated": 85.44211871559162,
+   "to_pipes_net": -128.43988001429528,
+   "out_over_edge": -12664.843218421864,
+   "clipped": 3.552713678800501e-15,
+   "standing": 12746.924581656811,
+   "closing_error_m3": 3.5288394428789616e-10,
+   "closing_error_pct": 9.02895144772893e-10
+  },
+  "coupler_totals_m3": {
+   "toNetwork": 1.8419440456092848,
+   "toSurface": 2.847618699073819,
+   "overflowReturned": 0,
+   "overflowLost": 0,
+   "roofToSewer": 4.796583400135328,
+   "backflow": 2.8476187054154143,
+   "latOut": 2.847618699073819,
+   "extra": 0,
+   "outfallReturned": 127.43420536082704
+  },
+  "gpu": {
+   "sensor_cell_max_in": null,
+   "network": {
+    "externalInflow": 9.257,
+    "dryWeatherInflow": 0,
+    "externalOutflow": 9.22,
+    "flooding": 0,
+    "initialStored": 0,
+    "finalStored": 0.045,
+    "errorPct": -0.089,
+    "combinedRel": -0.009096141219818832
+   },
+   "exchange": {
+    "toNetwork": 6872.141972721825,
+    "toSurface": 0,
+    "overflowReturned": 0,
+    "overflowLost": 0,
+    "roofToSewer": 2197.857922995073,
+    "backflow": 0,
+    "latOut": 0,
+    "extra": 0,
+    "outfallReturned": 1061.2865794167797
+   }
+  },
+  "swmm_continuity": {
+   "externalInflow": 0.117,
+   "dryWeatherInflow": 0,
+   "externalOutflow": 0.021,
+   "flooding": 0,
+   "initialStored": 0,
+   "finalStored": 0.105,
+   "errorPct": -7.91
+  }
+ },
+ "series": [],
+ "swmm_report": {
+  "nodes": [
+   {
+    "maxHead": -0.23088407445651177,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.5784376265322808,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.2670000000000001,
+    "tMax": 2,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.019818140921644075,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.5309902828624361,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.5648585808525863,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.8035149567641807,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.5026589501813731,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.885982181494437,
+    "tMax": 568,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.8604873885515212,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.19052571831473258,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.22842037061457834,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.7985284437874153,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.0785367777515449,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.2000142984257216,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.7126370904120966,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.7958907737504454,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.47913182514372854,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.15386816864492395,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.10515720477001803,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -1.0279168857334087,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -1.419,
+    "tMax": 2,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -1.567,
+    "tMax": 2,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.4122393682502274,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.5130326725614802,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.1667025341526291,
+    "tMax": 64,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.8669030770330235,
+    "tMax": 36,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 2.1043718768779676,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.6009903424279349,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.08458443298109856,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.8313291504781101,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.1496264743792484,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.9090189600391317,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.5668110774236135,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.3363327323615292,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.4967920539010763,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.7682939251498303,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.4751265417281242,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.279,
+    "tMax": 2,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.248,
+    "tMax": 2,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.1864734076859824,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.8724267330466734,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.14384585703683264,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.9164360037622727,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.36660157289461975,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.6660962137075646,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.0353271623808868,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 2.0861322023509072,
+    "tMax": 518,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.1899786104425583,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.26770205779789263,
+    "tMax": 564,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -1.2272029118760526,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.9188326929383713,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.44060660436532567,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.2836263353195093,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -1.2790416776733995,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.5628620221199185,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.8156495017093124,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.8700515942054196,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 2.3702826510363253,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.2559945569524482,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 2.360726615883781,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.24296181658169844,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.05983624053262851,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.4385462757320826,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.5187994930446338,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 2.5870195843360344,
+    "tMax": 88,
+    "surchargedS": 20,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.10770670177985266,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.4131671476451924,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1,
+    "tMax": 2,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.11137326643423164,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.2624407613605642,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -1.6257405171702615,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.2860186618080426,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.5954650748823759,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.735615530831042,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 4.018613433229121,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 4.313316773772191,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 3.9983376067653253,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 3.682605566267702,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 2.4844161136317795,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.565542268636592,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.0167021356469186,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.8450972318065788,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.6613564056991292,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.6981941563374002,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.39262055200618123,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.27402983712303547,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.04273978197354203,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.8018168845905891,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.6734021626759843,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.9810239683878283,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.104,
+    "tMax": 2,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.45711825435537784,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.7623314295110338,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.96124500127313,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 3.5513058222100073,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -2.124914014020411,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.396,
+    "tMax": 2,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.9387334784037726,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.21399999999999997,
+    "tMax": 2,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -1.3021966817434227,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.767,
+    "tMax": 2,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.4573151101490247,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -1.6056645764805095,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.345,
+    "tMax": 2,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -2.067,
+    "tMax": 2,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.226,
+    "tMax": 2,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.30165717056255775,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -1.77857737738332,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 0.36048755184607834,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -0.038,
+    "tMax": 2,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -1.3068937052955318,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": 1.8606930999560247,
+    "tMax": 600,
+    "surchargedS": 0,
+    "floodVol": 0
+   },
+   {
+    "maxHead": -1.322,
+    "tMax": 2,
+    "surchargedS": 0,
+    "floodVol": 0
+   }
+  ],
+  "pipes": [
+   {
+    "maxQ": 7.869154744624254e-7,
+    "tMaxQ": 600,
+    "maxRatio": 0.002425105286223012,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.0007210720895994646,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.00000281694804313305,
+    "tMaxQ": 600,
+    "maxRatio": 0.002068105813158363,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0000021630461105485843,
+    "tMaxQ": 600,
+    "maxRatio": 0.0014129897372467106,
+    "maxV": 0
+   },
+   {
+    "maxQ": 8.685575543987811e-7,
+    "tMaxQ": 600,
+    "maxRatio": 0.0015927099253225344,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.000002288423748886584,
+    "tMaxQ": 600,
+    "maxRatio": 0.03562802548654296,
+    "maxV": 0.001175077347987331
+   },
+   {
+    "maxQ": 0.000002015072844930097,
+    "tMaxQ": 600,
+    "maxRatio": 0.0010645508825076978,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0000027363291761194146,
+    "tMaxQ": 600,
+    "maxRatio": 0.0016217714451846913,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0000013024660344917239,
+    "tMaxQ": 600,
+    "maxRatio": 0.0011152635091775322,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.03973593548473976,
+    "maxV": 0
+   },
+   {
+    "maxQ": 5.746579712824896e-7,
+    "tMaxQ": 600,
+    "maxRatio": 0.0015719565937096364,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.0009180391385619801,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0000016119114716416041,
+    "tMaxQ": 600,
+    "maxRatio": 0.000548500432525216,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.00261599566014916,
+    "tMaxQ": 600,
+    "maxRatio": 0.05709412356564799,
+    "maxV": 0.5502720292987086
+   },
+   {
+    "maxQ": 0.000004176800022119992,
+    "tMaxQ": 600,
+    "maxRatio": 0.0019860748493090033,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.000001212253966502566,
+    "tMaxQ": 600,
+    "maxRatio": 0.0011534366720704465,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.00029983138914185597,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.000004051978269341795,
+    "tMaxQ": 600,
+    "maxRatio": 0.0008091431938061075,
+    "maxV": 0
+   },
+   {
+    "maxQ": 5.75385679465179e-7,
+    "tMaxQ": 600,
+    "maxRatio": 0.0015503478910344486,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0000030895144334122403,
+    "tMaxQ": 600,
+    "maxRatio": 0.001608259621991891,
+    "maxV": 0
+   },
+   {
+    "maxQ": 8.141723414216567e-7,
+    "tMaxQ": 600,
+    "maxRatio": 0.001393267195090271,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.5470733302233756,
+    "tMaxQ": 70,
+    "maxRatio": 1.1111111111111112,
+    "maxV": 1.238182821273178
+   },
+   {
+    "maxQ": 0.0000015211458359988675,
+    "tMaxQ": 600,
+    "maxRatio": 0.000730531626604621,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0000016505391415357658,
+    "tMaxQ": 600,
+    "maxRatio": 0.0011328719822817916,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.00045913545521625337,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0000014564606771346288,
+    "tMaxQ": 600,
+    "maxRatio": 0.000804843220164265,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0000026824708898244755,
+    "tMaxQ": 600,
+    "maxRatio": 0.000978777472204563,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0010515427803804809,
+    "tMaxQ": 600,
+    "maxRatio": 0.06285841946242003,
+    "maxV": 0.3620040122861317
+   },
+   {
+    "maxQ": 0.0000023862093612818224,
+    "tMaxQ": 600,
+    "maxRatio": 0.0012009289381422173,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.002126679909522913,
+    "tMaxQ": 600,
+    "maxRatio": 0.04241227245367833,
+    "maxV": 0.4838765349911426
+   },
+   {
+    "maxQ": 0.0000015485083925015003,
+    "tMaxQ": 600,
+    "maxRatio": 0.0002973483411471747,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0002279771968532966,
+    "tMaxQ": 600,
+    "maxRatio": 0.04380376699738066,
+    "maxV": 0.08626340290380861
+   },
+   {
+    "maxQ": 0.000002391373559542403,
+    "tMaxQ": 600,
+    "maxRatio": 0.012967259226640004,
+    "maxV": 0.002998299666373679
+   },
+   {
+    "maxQ": 2.1756915720265226e-7,
+    "tMaxQ": 600,
+    "maxRatio": 0.25092350063938146,
+    "maxV": 0.0000073144415940709785
+   },
+   {
+    "maxQ": 8.561541807852014e-7,
+    "tMaxQ": 600,
+    "maxRatio": 0.00024815089658232644,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.0007443211809685243,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0009911000312555333,
+    "tMaxQ": 600,
+    "maxRatio": 0.05505950536885132,
+    "maxV": 0.3844561211547758
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.0006448094985485446,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.0005995784885487709,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0006483700606298876,
+    "tMaxQ": 600,
+    "maxRatio": 0.04458405174934482,
+    "maxV": 0.23903581396910284
+   },
+   {
+    "maxQ": 0.0008074977876372074,
+    "tMaxQ": 600,
+    "maxRatio": 0.04780290155227318,
+    "maxV": 0.2951364168000277
+   },
+   {
+    "maxQ": 0.000002243363377776742,
+    "tMaxQ": 600,
+    "maxRatio": 0.0011458978660203684,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.001037506899298868,
+    "tMaxQ": 600,
+    "maxRatio": 0.025789265980016927,
+    "maxV": 0.39490621115316865
+   },
+   {
+    "maxQ": 0.002086891310099591,
+    "tMaxQ": 562,
+    "maxRatio": 0.051185388268237555,
+    "maxV": 0.6805891997278312
+   },
+   {
+    "maxQ": 5.837185621531798e-7,
+    "tMaxQ": 600,
+    "maxRatio": 0.0008398136868312025,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.00007572730294136438,
+    "maxV": 0
+   },
+   {
+    "maxQ": 6.6021643817683e-7,
+    "tMaxQ": 600,
+    "maxRatio": 0.00824121873709097,
+    "maxV": 0.0012646655327054137
+   },
+   {
+    "maxQ": 0.0000011229368375571423,
+    "tMaxQ": 600,
+    "maxRatio": 0.0006363886396469082,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.000002663309281822663,
+    "tMaxQ": 600,
+    "maxRatio": 0.002419612474165041,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.00016526039486423568,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0009098745048709184,
+    "tMaxQ": 600,
+    "maxRatio": 0.02884792307337175,
+    "maxV": 0.38936714596509914
+   },
+   {
+    "maxQ": 0.0011132168056827295,
+    "tMaxQ": 600,
+    "maxRatio": 0.040952384645215126,
+    "maxV": 0.34547241442411214
+   },
+   {
+    "maxQ": 0.0004892902505106598,
+    "tMaxQ": 600,
+    "maxRatio": 0.020714382470515654,
+    "maxV": 0.2596765650571272
+   },
+   {
+    "maxQ": 7.631343533415398e-7,
+    "tMaxQ": 600,
+    "maxRatio": 0.0005506156616406281,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0003161331185316391,
+    "tMaxQ": 600,
+    "maxRatio": 0.011217537405130549,
+    "maxV": 0.2912414675482345
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.0007801775538014026,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0000011692511885487689,
+    "tMaxQ": 600,
+    "maxRatio": 0.0012066460844294825,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.00024179147529866522,
+    "tMaxQ": 600,
+    "maxRatio": 0.026660307456543877,
+    "maxV": 0.46583382365338893
+   },
+   {
+    "maxQ": 0.00208194446722709,
+    "tMaxQ": 600,
+    "maxRatio": 0.04224236746608224,
+    "maxV": 0.894150233194924
+   },
+   {
+    "maxQ": 0.0007164941096926606,
+    "tMaxQ": 600,
+    "maxRatio": 0.06432433246325509,
+    "maxV": 0.3287799958658761
+   },
+   {
+    "maxQ": 0.0018183546919795152,
+    "tMaxQ": 600,
+    "maxRatio": 0.046148962012844644,
+    "maxV": 0.38285131038605663
+   },
+   {
+    "maxQ": 0.0002728623531682191,
+    "tMaxQ": 600,
+    "maxRatio": 0.015667512318673714,
+    "maxV": 0.21256146803397247
+   },
+   {
+    "maxQ": 0.000002748316748234717,
+    "tMaxQ": 600,
+    "maxRatio": 0.002317134494757888,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.00307498364885326,
+    "tMaxQ": 600,
+    "maxRatio": 0.05445093246473967,
+    "maxV": 0.5166772154208343
+   },
+   {
+    "maxQ": 0.000261684400576157,
+    "tMaxQ": 600,
+    "maxRatio": 0.012381265071793667,
+    "maxV": 0.2779201291997259
+   },
+   {
+    "maxQ": 0.0000016413971124817138,
+    "tMaxQ": 600,
+    "maxRatio": 0.0008881847937859285,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.000040640000000000004,
+    "maxV": 0
+   },
+   {
+    "maxQ": 1.4131089431202166,
+    "tMaxQ": 40,
+    "maxRatio": 0.7757476553215037,
+    "maxV": 8.264267415989952
+   },
+   {
+    "maxQ": 7.760719948827378e-7,
+    "tMaxQ": 600,
+    "maxRatio": 0.0008680392476432625,
+    "maxV": 0
+   },
+   {
+    "maxQ": 2.2182926683349704,
+    "tMaxQ": 26,
+    "maxRatio": 1.0000000000000002,
+    "maxV": 5.020628355922805
+   },
+   {
+    "maxQ": 0.001696486240937386,
+    "tMaxQ": 600,
+    "maxRatio": 0.03989043952925838,
+    "maxV": 0.4248146552460052
+   },
+   {
+    "maxQ": 0.0003373624120490438,
+    "tMaxQ": 600,
+    "maxRatio": 0.014503636424590962,
+    "maxV": 0.25291287510332594
+   },
+   {
+    "maxQ": 0.0007419761974220702,
+    "tMaxQ": 442,
+    "maxRatio": 0.04272993463475223,
+    "maxV": 0.39755814739833856
+   },
+   {
+    "maxQ": 0.0000019754166657580347,
+    "tMaxQ": 600,
+    "maxRatio": 0.0010206609408265593,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0013988192893249136,
+    "tMaxQ": 600,
+    "maxRatio": 0.035262282112854114,
+    "maxV": 0.5415807602540075
+   },
+   {
+    "maxQ": 0.0004410097017111938,
+    "tMaxQ": 600,
+    "maxRatio": 0.05168214710812717,
+    "maxV": 0.3766166059863566
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.00010160000000000002,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0000018110327010269937,
+    "tMaxQ": 600,
+    "maxRatio": 0.000995342327893108,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.00006773333333333334,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0003059634251421285,
+    "tMaxQ": 600,
+    "maxRatio": 0.020589074189648154,
+    "maxV": 0.2193720056155575
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.00006773333333333334,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.00007467916496305318,
+    "tMaxQ": 600,
+    "maxRatio": 0.0068489741727830135,
+    "maxV": 0.12509619008306708
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.00010160000000000002,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0021699949080923498,
+    "tMaxQ": 600,
+    "maxRatio": 0.04951172788642626,
+    "maxV": 0.38830422598574005
+   },
+   {
+    "maxQ": 0.00013694350890943233,
+    "tMaxQ": 600,
+    "maxRatio": 0.010297685404618988,
+    "maxV": 0.1836410634928137
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.00014189918315587568,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.000040640000000000004,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.00008128000000000001,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.000997530691358907,
+    "tMaxQ": 600,
+    "maxRatio": 0.034549989043339786,
+    "maxV": 0.3072749070655783
+   },
+   {
+    "maxQ": 0.00019411036977935777,
+    "tMaxQ": 600,
+    "maxRatio": 0.012246663621422378,
+    "maxV": 0.1821648495362834
+   },
+   {
+    "maxQ": 0.0006362323415931888,
+    "tMaxQ": 600,
+    "maxRatio": 0.04107946872016246,
+    "maxV": 0.28578710201810387
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.00017446530769793276,
+    "maxV": 0
+   },
+   {
+    "maxQ": 0.0010516851509015115,
+    "tMaxQ": 600,
+    "maxRatio": 0.032627960263892045,
+    "maxV": 0.45709936931343315
+   },
+   {
+    "maxQ": 0.0003534958078885406,
+    "tMaxQ": 600,
+    "maxRatio": 0.04902705761478678,
+    "maxV": 0.24583728506860697
+   },
+   {
+    "maxQ": 0,
+    "tMaxQ": null,
+    "maxRatio": 0.00010160000000000002,
+    "maxV": 0
+   }
+  ],
+  "inlets": [
+   {
+    "volume": 0.00025922307230027953,
+    "peakQ": 0.0000010006947377405455,
+    "tPeakQ": 600,
+    "maxDepth": 0.00003710272231178381,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0005434518112060469,
+    "peakQ": 0.000002707701696635884,
+    "tPeakQ": 600,
+    "maxDepth": 0.00007214829774082282,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0.00010101602581108593,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.000021301301167059575,
+    "peakQ": 1.888004987904397e-7,
+    "tPeakQ": 600,
+    "maxDepth": 0.000012256689614881793,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0008974238692281692,
+    "peakQ": 0.000004887159775535041,
+    "tPeakQ": 600,
+    "maxDepth": 0.0001069556293726017,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0017668756622362936,
+    "peakQ": 0.000010724291314545402,
+    "tPeakQ": 600,
+    "maxDepth": 0.00018072732350327654,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0.0001506608853459583,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0010367252295771785,
+    "peakQ": 0.0000053719422794528475,
+    "tPeakQ": 600,
+    "maxDepth": 0.00011387325931269969,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0005425661028460588,
+    "peakQ": 0.0000024472451514156654,
+    "tPeakQ": 600,
+    "maxDepth": 0.00006737554122133114,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0007442579906843097,
+    "peakQ": 0.0000034670333661778804,
+    "tPeakQ": 600,
+    "maxDepth": 0.00008499366026746739,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0005068237043651387,
+    "peakQ": 0.0000024256937649624545,
+    "tPeakQ": 600,
+    "maxDepth": 0.00006700643531851111,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0004633402218792988,
+    "peakQ": 0.0000022615720354224005,
+    "tPeakQ": 600,
+    "maxDepth": 0.00006395744638251283,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.001507711018769646,
+    "peakQ": 0.00000911025290406529,
+    "tPeakQ": 600,
+    "maxDepth": 0.0001621259412437632,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0014234112932121888,
+    "peakQ": 0.000008021026587812118,
+    "tPeakQ": 600,
+    "maxDepth": 0.0001488474496202702,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.00048684749645597187,
+    "peakQ": 0.0000026042478111775926,
+    "tPeakQ": 600,
+    "maxDepth": 0.00007031708543346877,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0003853510903958076,
+    "peakQ": 0.0000017614829630474312,
+    "tPeakQ": 600,
+    "maxDepth": 0.00005412346117029382,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0012746819341436777,
+    "peakQ": 0.000007004223789408471,
+    "tPeakQ": 600,
+    "maxDepth": 0.0001359604610854025,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0.0001262039363378389,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0.00009986363570278519,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0003065115847767638,
+    "peakQ": 0.0000012867230907431622,
+    "tPeakQ": 600,
+    "maxDepth": 0.000043885657857095083,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0005519720446279514,
+    "peakQ": 0.0000025319691303593212,
+    "tPeakQ": 600,
+    "maxDepth": 0.00006892735890494931,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.00015127319156525625,
+    "peakQ": 0.0000013100531077725277,
+    "tPeakQ": 600,
+    "maxDepth": 0.00004450708141322631,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0003642757164857564,
+    "peakQ": 0.000001621082219571667,
+    "tPeakQ": 600,
+    "maxDepth": 0.00005120202766079416,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0005065666153661603,
+    "peakQ": 0.00000242775081460419,
+    "tPeakQ": 600,
+    "maxDepth": 0.00006706018067005094,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.001347011436204276,
+    "peakQ": 0.00001015787256619646,
+    "tPeakQ": 600,
+    "maxDepth": 0.00017489544863500474,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0007334376323292202,
+    "peakQ": 0.000005214301381783953,
+    "tPeakQ": 600,
+    "maxDepth": 0.0001120954196553305,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.00038001899652045625,
+    "peakQ": 0.0000033041712867997815,
+    "tPeakQ": 600,
+    "maxDepth": 0.00008259219849800785,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0008165191316983059,
+    "peakQ": 0.000004396106305648511,
+    "tPeakQ": 600,
+    "maxDepth": 0.00009966543711859738,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.000051816241057802774,
+    "peakQ": 6.610221703340264e-7,
+    "tPeakQ": 600,
+    "maxDepth": 0.000028325974418654493,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0017185520349819175,
+    "peakQ": 0.00001184417124022713,
+    "tPeakQ": 600,
+    "maxDepth": 0.0001935279628965926,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.00048049740797248525,
+    "peakQ": 0.0000026244758828397235,
+    "tPeakQ": 600,
+    "maxDepth": 0.00007070662326429773,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0010101009298132118,
+    "peakQ": 0.0000061705295593127676,
+    "tPeakQ": 600,
+    "maxDepth": 0.0001250910261706867,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.00047109550710397447,
+    "peakQ": 0.0000026658512979338034,
+    "tPeakQ": 600,
+    "maxDepth": 0.00007147496650315504,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0.00033080782697240415,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0005989011363517199,
+    "peakQ": 0.000003080739588767712,
+    "tPeakQ": 600,
+    "maxDepth": 0.00007863691410280641,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0.0002885855280815239,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0009262424576895462,
+    "peakQ": 0.000005351510026230169,
+    "tPeakQ": 600,
+    "maxDepth": 0.00011370323799477168,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0005543516179592195,
+    "peakQ": 0.000002665488409547796,
+    "tPeakQ": 600,
+    "maxDepth": 0.00007135295971096214,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0009265147799858146,
+    "peakQ": 0.000004841018380829996,
+    "tPeakQ": 600,
+    "maxDepth": 0.00010626261863961064,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0003404650899006819,
+    "peakQ": 0.0000013937524272477989,
+    "tPeakQ": 600,
+    "maxDepth": 0.000046278476191077855,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0002295408880378101,
+    "peakQ": 8.50582523526088e-7,
+    "tPeakQ": 600,
+    "maxDepth": 0.000033289614539832345,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0008113247341106903,
+    "peakQ": 0.00000429376405008946,
+    "tPeakQ": 600,
+    "maxDepth": 0.00009809755069855114,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0007052783275816873,
+    "peakQ": 0.000004255146905052183,
+    "tPeakQ": 600,
+    "maxDepth": 0.00009773697507402219,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0006000374913760208,
+    "peakQ": 0.000003909915449185009,
+    "tPeakQ": 600,
+    "maxDepth": 0.0000924413501221094,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0004957315085739318,
+    "peakQ": 0.0000025861088488454333,
+    "tPeakQ": 600,
+    "maxDepth": 0.00006997023243048966,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.000599186144876945,
+    "peakQ": 0.0000030036558200662998,
+    "tPeakQ": 600,
+    "maxDepth": 0.00007727877314004623,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0012583155216197837,
+    "peakQ": 0.000006867244337627103,
+    "tPeakQ": 600,
+    "maxDepth": 0.00013416986696302536,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.00039122215096151747,
+    "peakQ": 0.0000018397662415736444,
+    "tPeakQ": 600,
+    "maxDepth": 0.00005573425580840114,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0.0003885463767978477,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.000674425427528241,
+    "peakQ": 0.000004261803951521809,
+    "tPeakQ": 600,
+    "maxDepth": 0.00009779181687633076,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0005308951984467066,
+    "peakQ": 0.0000024060336727415804,
+    "tPeakQ": 600,
+    "maxDepth": 0.00006662034140461177,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0005666715073238953,
+    "peakQ": 0.0000028466060939535558,
+    "tPeakQ": 600,
+    "maxDepth": 0.00007457984192651445,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.00034404422747011366,
+    "peakQ": 0.0000016655127410558402,
+    "tPeakQ": 600,
+    "maxDepth": 0.000052250314006001766,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0.0005363059700591301,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0002908748087640797,
+    "peakQ": 0.0000011879698149641457,
+    "tPeakQ": 600,
+    "maxDepth": 0.00004160613512446053,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.00041651332672140685,
+    "peakQ": 0.0000019718436305992957,
+    "tPeakQ": 600,
+    "maxDepth": 0.000058362233073355105,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0.00006077354802064952,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.001020222976558876,
+    "peakQ": 0.000006119569661677729,
+    "tPeakQ": 600,
+    "maxDepth": 0.00012442384199363776,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 1.7934505673173233,
+    "peakQ": 0.030166620388627555,
+    "tPeakQ": 120,
+    "maxDepth": 0.12859833793327663,
+    "backVol": 2.8476187054154143,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0024290961509997027,
+    "peakQ": 0.000016553667592233744,
+    "tPeakQ": 600,
+    "maxDepth": 0.0002415642797623939,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0008703458554698275,
+    "peakQ": 0.000004273887952876916,
+    "tPeakQ": 600,
+    "maxDepth": 0.00009773885816099157,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0010386557960323222,
+    "peakQ": 0.0000064574628595436466,
+    "tPeakQ": 600,
+    "maxDepth": 0.00012891765189859358,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0006181843947622163,
+    "peakQ": 0.0000031299912279791452,
+    "tPeakQ": 600,
+    "maxDepth": 0.00007947335102570326,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0.00006214255674635312,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0.00014612246094584946,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0005012316776265843,
+    "peakQ": 0.0000028461161036829756,
+    "tPeakQ": 600,
+    "maxDepth": 0.00007467025284547676,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0007950035823490468,
+    "peakQ": 0.00000527531574334709,
+    "tPeakQ": 600,
+    "maxDepth": 0.00011288801213495409,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0007801677356929773,
+    "peakQ": 0.000005434080321720026,
+    "tPeakQ": 600,
+    "maxDepth": 0.00011528928414690353,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0004358390532054053,
+    "peakQ": 0.000002126512981703824,
+    "tPeakQ": 600,
+    "maxDepth": 0.00006138439166345596,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0004624642113192075,
+    "peakQ": 0.0000023603874979016502,
+    "tPeakQ": 600,
+    "maxDepth": 0.00006582681223454071,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0007511020273603671,
+    "peakQ": 0.000004146768787904817,
+    "tPeakQ": 600,
+    "maxDepth": 0.00009589610249352474,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0004749920627865331,
+    "peakQ": 0.000002601218056952311,
+    "tPeakQ": 600,
+    "maxDepth": 0.00007029995628423975,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0007386827532037399,
+    "peakQ": 0.000004315209025662564,
+    "tPeakQ": 600,
+    "maxDepth": 0.00009856311219190904,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0009088287181050201,
+    "peakQ": 0.000005687397788278678,
+    "tPeakQ": 600,
+    "maxDepth": 0.00011850305524531803,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0.000578478615826907,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.00044709586493704674,
+    "peakQ": 0.000002329806193301887,
+    "tPeakQ": 600,
+    "maxDepth": 0.0000652918990274656,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.001680475388392415,
+    "peakQ": 0.00001040586630551828,
+    "tPeakQ": 600,
+    "maxDepth": 0.00017719529391270188,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0005705967467498344,
+    "peakQ": 0.000002739101091719892,
+    "tPeakQ": 600,
+    "maxDepth": 0.00007266992873662936,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0.00006751851764579846,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0.00008204660112092518,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0.000053115249027872104,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.000634825072206218,
+    "peakQ": 0.000003114642822765701,
+    "tPeakQ": 600,
+    "maxDepth": 0.00007916193119520028,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.00003630868455502739,
+    "peakQ": 6.952814146643406e-7,
+    "tPeakQ": 600,
+    "maxDepth": 0.000029433249422127894,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0,
+    "peakQ": 0,
+    "tPeakQ": null,
+    "maxDepth": 0.00004216778654113962,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.00017270455848925067,
+    "peakQ": 9.256793873646399e-7,
+    "tPeakQ": 600,
+    "maxDepth": 0.000025602977909035565,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0004170754641513449,
+    "peakQ": 0.000002330848246856443,
+    "tPeakQ": 600,
+    "maxDepth": 0.00006538847340386378,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.00031329876943639285,
+    "peakQ": 0.0000014384090718521999,
+    "tPeakQ": 600,
+    "maxDepth": 0.0000473197881154436,
+    "backVol": 0,
+    "retVol": 0
+   },
+   {
+    "volume": 0.0003861041333216017,
+    "peakQ": 0.0000017526824649394013,
+    "tPeakQ": 600,
+    "maxDepth": 0.00005394004320953496,
+    "backVol": 0,
+    "retVol": 0
+   }
+  ],
+  "outfalls": [
+   68,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113
+  ],
+  "series": [
+   [
+    2,
+    2.0393560326780102,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    12,
+    1.8002269992694024,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    22,
+    2.113656864249255,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    32,
+    2.051194603247019,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    42,
+    0.7254604306868987,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.0000014927750255856943,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.0000015936570774288038,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    52,
+    0.7786277464075546,
+    0,
+    0,
+    2.3300601767292823e-7,
+    0,
+    0,
+    0,
+    0.000001848875629029337,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.000001943747391147424,
+    0,
+    0,
+    0.0000029924689039499327,
+    0,
+    0
+   ],
+   [
+    62,
+    0.48908414636431485,
+    0,
+    0,
+    0.0000017442903169001669,
+    0,
+    0,
+    0,
+    0.0000022691711843353665,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.0000023376164478584585,
+    0,
+    0,
+    0.0000045482240231321925,
+    0,
+    0
+   ],
+   [
+    72,
+    0.4104797298210582,
+    0,
+    0,
+    0.000002263662947532061,
+    0,
+    0,
+    0,
+    0.0000027521789333325166,
+    0,
+    0,
+    0,
+    0,
+    0.0000014056548899089658,
+    0.0000027555076133873453,
+    0.0000016781735607281604,
+    0,
+    0.000006517466630320251,
+    0,
+    0
+   ],
+   [
+    82,
+    0.2570063387193811,
+    0,
+    0,
+    0.000002814788170771556,
+    0,
+    0,
+    0,
+    0.0000033709180616823274,
+    0,
+    0,
+    0,
+    0,
+    0.0000016981494613550968,
+    0.000003216875214176808,
+    0.000002932406237214919,
+    0,
+    0.000009049669273046184,
+    0,
+    0
+   ],
+   [
+    92,
+    0.136369838547251,
+    0,
+    0,
+    0.000003331020576827982,
+    0,
+    0,
+    0,
+    0.0000040801021750729084,
+    0,
+    0,
+    0,
+    0,
+    0.0000020159148042457877,
+    0.000003657501724814557,
+    0.0000044580610972863255,
+    0,
+    0.000011700873797711358,
+    0,
+    0
+   ],
+   [
+    102,
+    0.1914538319926463,
+    0,
+    0,
+    0.000003904404833788264,
+    0,
+    0,
+    0,
+    0.000004968455266579997,
+    0,
+    0,
+    0,
+    0,
+    0.0000024200472116605616,
+    0.0000041483986269076016,
+    0.000006266042711092758,
+    0,
+    0.000014522691207999153,
+    0.0000012830608626612225,
+    0
+   ],
+   [
+    112,
+    0.1908491505842671,
+    0,
+    0,
+    0.000004536516864815586,
+    0,
+    0,
+    0,
+    0.0000060118629468190385,
+    0,
+    0,
+    0,
+    0,
+    0.0000029396183465591756,
+    0.000004694919693934004,
+    0.000008225226170848682,
+    0,
+    0.000017468382234454784,
+    0.0000019064752327840324,
+    0
+   ],
+   [
+    122,
+    0.2597991571999139,
+    0,
+    0,
+    0.000005145442342645836,
+    0,
+    0,
+    0,
+    0.000007122329376190299,
+    0,
+    0,
+    0,
+    0,
+    0.0000035260849901665724,
+    0.000005230502779995326,
+    0.000010090674936501665,
+    0,
+    0.000020177172845447597,
+    0.0000026153017688071646,
+    0
+   ],
+   [
+    132,
+    0.1223542784118503,
+    0,
+    0,
+    0.000005813963726226246,
+    0,
+    0,
+    0,
+    0.000008511513632378295,
+    0,
+    0,
+    0,
+    0,
+    0.000004276686901482612,
+    0.000005832365671389109,
+    0.00001211891699187653,
+    0,
+    0.0000230420188808083,
+    0.0000035162139306971545,
+    0
+   ],
+   [
+    142,
+    0.11078120821330517,
+    0,
+    0,
+    0.000006513656572642105,
+    0,
+    0,
+    0,
+    0.000010185578489704627,
+    0,
+    0,
+    0,
+    0,
+    0.000005188089813704756,
+    0.000006483009115451798,
+    0.000014211862250210495,
+    0,
+    0.000025933968144420065,
+    0.000004539051692106642,
+    0
+   ],
+   [
+    152,
+    0.022671161762918734,
+    0,
+    0,
+    0.000007243915297433362,
+    0,
+    0,
+    0,
+    0.000012206871771650214,
+    0,
+    0,
+    0,
+    0,
+    0.0000062862787498209,
+    0.000007189274311401429,
+    0.00001635780911561735,
+    0,
+    0.00002885392061443577,
+    0.000005585051506682049,
+    0
+   ],
+   [
+    162,
+    0.06828133986541676,
+    0,
+    0,
+    0.000008003780514284814,
+    0,
+    0,
+    0,
+    0.000014643592741379177,
+    0.0000019121149425385085,
+    0,
+    0,
+    0,
+    0.000007522975663419269,
+    0.00000795042111827195,
+    0.000018543050913612317,
+    0,
+    0.00003179977064851902,
+    0.000006654715219065546,
+    0
+   ],
+   [
+    172,
+    0.06923763635518292,
+    0,
+    0,
+    0.000008821849885621983,
+    0,
+    0,
+    0,
+    0.00001767190888530599,
+    0.000002275689078368443,
+    0,
+    0,
+    0,
+    0.000008922772704244655,
+    0.000008758076270837788,
+    0.000020835635941203526,
+    0,
+    0.0000348781491751724,
+    0.00000778773297432271,
+    0
+   ],
+   [
+    182,
+    0.14977233486714495,
+    0,
+    0,
+    0.000009606401137029281,
+    0,
+    0,
+    0,
+    0.00002095287652137944,
+    0.0000026656494068105074,
+    0,
+    0,
+    0,
+    0.000010338264737708169,
+    0.000009517167677665776,
+    0.000022972076677347004,
+    0,
+    0.00003774863787425713,
+    0.000008856891413429653,
+    0
+   ],
+   [
+    192,
+    0.0904988234659782,
+    0,
+    0,
+    0.000010448159120069403,
+    0,
+    0,
+    0,
+    0.000024677999432619757,
+    0.0000031306459063495222,
+    0,
+    0,
+    0,
+    0.000011944747198489775,
+    0.000010320578796027504,
+    0.000025196788953098263,
+    0,
+    0.00004075538884067116,
+    0.000009986597109309063,
+    0
+   ],
+   [
+    202,
+    0.011258076782339277,
+    0,
+    0,
+    0.000011335510725087292,
+    0,
+    0,
+    0,
+    0.00002875515591342114,
+    0.000003676512214062607,
+    0,
+    0,
+    0,
+    0.00001373579305926915,
+    0.00001115794522051216,
+    0.00002746284937310713,
+    0,
+    0.00004384369488532215,
+    0.000011154899156036335,
+    0
+   ],
+   [
+    212,
+    0.05225547111768587,
+    0,
+    0,
+    0.000012203647410669198,
+    0,
+    0,
+    0,
+    0.000032901422239749365,
+    0.000004267268260673859,
+    0,
+    0,
+    0,
+    0.000015590626598754916,
+    0.000011971309783913197,
+    0.0000296033448894291,
+    0,
+    0.00004679842386743834,
+    0.000012276273081592482,
+    0
+   ],
+   [
+    222,
+    0.006674667794733598,
+    0,
+    0,
+    0.00001311641942860949,
+    0,
+    0,
+    0,
+    0.00003742040517284073,
+    0.0000049514137171016925,
+    0,
+    0,
+    0,
+    0.00001764785674579981,
+    0.000012822420560261406,
+    0.00003177056428683036,
+    0,
+    0.000049837412185577076,
+    0.000013430487885625131,
+    0
+   ],
+   [
+    232,
+    0.012971155023295535,
+    0,
+    0,
+    0.000014050772171113584,
+    0,
+    0,
+    0,
+    0.00004220863896633546,
+    0.000005720306647834631,
+    0,
+    0,
+    0,
+    0.000019864697679880087,
+    0.000013691307512159713,
+    0.000033864660046919484,
+    0,
+    0.00005288177015668193,
+    0.000014584706760213597,
+    0
+   ],
+   [
+    242,
+    0.030341707089829372,
+    0,
+    0,
+    0.000015011358570608248,
+    0,
+    0,
+    0,
+    0.00004735490910821736,
+    0.000006560408945375912,
+    0,
+    0,
+    0,
+    0.000022299721237300153,
+    0.000014742967257882385,
+    0.00003587454016075265,
+    0,
+    0.000055931464476143254,
+    0.00001573644764405632,
+    0
+   ],
+   [
+    252,
+    0.09033742038748047,
+    0,
+    0,
+    0.000016196399164324687,
+    0,
+    0.000001773744672643031,
+    0,
+    0.00005389484616257235,
+    0.000007463564283579095,
+    0,
+    0,
+    0,
+    0.000025539489272428762,
+    0.0000173109815756879,
+    0.00003933768774208533,
+    0,
+    0.00005980644547715279,
+    0.000017429452757557464,
+    0
+   ],
+   [
+    262,
+    0.06286097790957682,
+    0,
+    0,
+    0.000017568004155314712,
+    0,
+    0.000002063953389335658,
+    0,
+    0.00006032750696003197,
+    0.000008337031162937085,
+    0,
+    0,
+    0,
+    0.000028665473007362395,
+    0.000019575715981389304,
+    0.000045437704120115416,
+    0,
+    0.00006454337273742259,
+    0.00002012787605435306,
+    0
+   ],
+   [
+    272,
+    0.05874904301331623,
+    0,
+    0,
+    0.0000194793526510914,
+    0,
+    0.0000024302391469883354,
+    0,
+    0.00006824445248294283,
+    0.000009388750013495433,
+    0,
+    0,
+    0,
+    0.000032375126408681375,
+    0.000022005930055959402,
+    0.000055146957898742155,
+    0,
+    0.00007096588646491116,
+    0.000024434474028203937,
+    0
+   ],
+   [
+    282,
+    0.08980504918721054,
+    0,
+    0,
+    0.00002159859576677769,
+    0,
+    0.0000028123597859915534,
+    0,
+    0.00007664044049951901,
+    0.000010476429769537899,
+    0,
+    0,
+    0,
+    0.00003614172507747831,
+    0.000024208131156111612,
+    0.00006633650351109767,
+    0,
+    0.0000779129050915652,
+    0.00002951512933845048,
+    0
+   ],
+   [
+    292,
+    0.026177666092140475,
+    0,
+    0,
+    0.000024054085288297706,
+    0,
+    0.0000032625333515129395,
+    0,
+    0.0000870074959776044,
+    0.000011781310413998174,
+    0,
+    0,
+    0,
+    0.0000406010562032781,
+    0.000026514020244388228,
+    0.00007967168042072011,
+    0,
+    0.00008622686938774024,
+    0.00003582390989458174,
+    0
+   ],
+   [
+    302,
+    0.011109241439927859,
+    0,
+    0,
+    0.000026739997386186715,
+    0,
+    0.0000037679742608963057,
+    0,
+    0.00009927902013027414,
+    0.000013278710433642903,
+    0,
+    0,
+    0,
+    0.00004575075164544164,
+    0.00002883625577165861,
+    0.00009355621527453275,
+    0,
+    0.00009554916406048692,
+    0.00004289574275252592,
+    0
+   ],
+   [
+    312,
+    0.039402305583533116,
+    0,
+    0,
+    0.000029654687325000796,
+    0,
+    0.000004333151098752481,
+    0,
+    0.00011371306694242692,
+    0.000014979913880301677,
+    0,
+    0,
+    0,
+    0.00005173539301147404,
+    0.000031190936077108924,
+    0.000107845465422206,
+    0,
+    0.00010583512043668441,
+    0.000050493640304160875,
+    0
+   ],
+   [
+    322,
+    0.07261179053787982,
+    0,
+    0,
+    0.00003279713524268183,
+    0,
+    0.000004963445760657531,
+    0,
+    0.00013056410529557478,
+    0.00001689150892232525,
+    0,
+    0,
+    0,
+    0.00005844581265423408,
+    0.00003359278346610055,
+    0.0001225445775658684,
+    0,
+    0.00011704553380333622,
+    0.00005823411520082214,
+    0
+   ],
+   [
+    332,
+    0.030580681451051535,
+    0,
+    0,
+    0.000036162241901676055,
+    0,
+    0.000005655695616265342,
+    0,
+    0.00015009221556366758,
+    0.00001901047328380759,
+    0,
+    0,
+    0,
+    0.00006590433317981896,
+    0.00003605180236953104,
+    0.0001382430882778861,
+    0,
+    0.0001291170683422903,
+    0.000065953199956586,
+    0
+   ],
+   [
+    342,
+    0.01069047068739896,
+    0,
+    0,
+    0.00003975931466356796,
+    0,
+    0.000006369789076090017,
+    0,
+    0.00017270353027228384,
+    0.000021342890555816472,
+    0,
+    0,
+    0,
+    0.00007423023002103714,
+    0.000038588221144715527,
+    0.00015543061162953304,
+    0,
+    0.00014207548478457197,
+    0.0000736674293633464,
+    0
+   ],
+   [
+    352,
+    0.07129130005284949,
+    0,
+    0,
+    0.00004357883634629233,
+    0,
+    0.000007102106159160166,
+    0,
+    0.00019850812344682803,
+    0.000023869608525617423,
+    0,
+    0,
+    0,
+    0.00008347444838357866,
+    0.00004120671330389121,
+    0.00017290496648857863,
+    0,
+    0.0001558295479348778,
+    0.00008164534326295254,
+    0
+   ],
+   [
+    362,
+    0.013441126558443074,
+    0,
+    0,
+    0.00004763591391819201,
+    0,
+    0.000007861340385552252,
+    0,
+    0.00022738343838607977,
+    0.00002658938727855831,
+    0,
+    0,
+    0,
+    0.0000937980597912267,
+    0.00004401734230248919,
+    0.00018910022781324525,
+    0,
+    0.00017042101518207988,
+    0.00009055114977544073,
+    0
+   ],
+   [
+    372,
+    0.01494845619645527,
+    0,
+    0,
+    0.000052060638852320925,
+    0,
+    0.00000865153082070746,
+    0,
+    0.000258897215741813,
+    0.000029483369875559355,
+    0,
+    0,
+    0,
+    0.00010560595656548127,
+    0.00004773619369369007,
+    0.00020734058783590073,
+    0,
+    0.00018632577975226389,
+    0.00010054292123507214,
+    0
+   ],
+   [
+    382,
+    0.04308850720973204,
+    0,
+    0,
+    0.00005696013007252416,
+    0,
+    0.000009478310650492068,
+    0,
+    0.00029385306731518826,
+    0.00003256107234431149,
+    0,
+    0,
+    0,
+    0.00011878393279019153,
+    0.00005154886413276074,
+    0.0002305528595863934,
+    0,
+    0.0002042172320812199,
+    0.0001128160598677879,
+    0
+   ],
+   [
+    392,
+    0.04465539471172139,
+    0,
+    0,
+    0.00006234431815889064,
+    0,
+    0.00001034758413971997,
+    0,
+    0.00033331382857900186,
+    0.000035842933609055834,
+    0,
+    0,
+    0,
+    0.0001335551042692303,
+    0.00005547954314919757,
+    0.0002569652041306723,
+    0,
+    0.0002242217608718832,
+    0.00012681605056663733,
+    0
+   ],
+   [
+    402,
+    0.057160529682226895,
+    0,
+    0,
+    0.00006844053222717314,
+    0,
+    0.000011300189833750922,
+    0,
+    0.0003811257681386224,
+    0.000039432150239135075,
+    0,
+    0,
+    0,
+    0.0001507689707586366,
+    0.000059702518021159976,
+    0.00028648698962517713,
+    0,
+    0.0002470698486726897,
+    0.00014278927046661744,
+    0
+   ],
+   [
+    412,
+    0.002442552227333554,
+    0,
+    0,
+    0.00007457829355321263,
+    0,
+    0.000012240176972147762,
+    0,
+    0.00043385891867163157,
+    0.00004293239448316387,
+    0,
+    0,
+    0,
+    0.00016871286990929472,
+    0.00006378346313341768,
+    0.00031206542964811666,
+    0,
+    0.0002702614003012394,
+    0.0001568286426680795,
+    0
+   ],
+   [
+    422,
+    0.0645228465651961,
+    0,
+    0,
+    0.00008162060127662252,
+    0,
+    0.000013316831806441145,
+    0,
+    0.0005023793752791242,
+    0.0000468390059718769,
+    0,
+    0,
+    0,
+    0.00019005930271355276,
+    0.00006831811071873915,
+    0.0003401067650571518,
+    0,
+    0.00029677875512008136,
+    0.000172560537652842,
+    0
+   ],
+   [
+    432,
+    0.026472059911681934,
+    0,
+    0,
+    0.00008881732309238767,
+    0,
+    0.000014428741394626048,
+    0,
+    0.000571115391501439,
+    0.00005073393604197923,
+    0,
+    0,
+    0,
+    0.0002127701258699889,
+    0.00007283649558498172,
+    0.0003647832949198026,
+    0,
+    0.00032433166716599294,
+    0.00018652826952294196,
+    0
+   ],
+   [
+    442,
+    0.034224466113523096,
+    0,
+    0,
+    0.00009671292377414761,
+    0,
+    0.00001567293145903275,
+    0,
+    0.0006486047142753189,
+    0.00005491047552092172,
+    0,
+    0,
+    0,
+    0.000238296246799199,
+    0.00007769978435731399,
+    0.0003894309723972605,
+    0,
+    0.0003545017028789506,
+    0.00020072382938054044,
+    0
+   ],
+   [
+    452,
+    0.023497225124880484,
+    0,
+    0,
+    0.00010513667823942745,
+    0,
+    0.000017039233223709236,
+    0,
+    0.0007320173311099823,
+    0.00005926502975165659,
+    0,
+    0,
+    0,
+    0.00026536793113730964,
+    0.0000828119427039196,
+    0.00041297640013884714,
+    0,
+    0.0003868294091141218,
+    0.00021443478588533896,
+    0
+   ],
+   [
+    462,
+    0.016456285791472514,
+    0,
+    0,
+    0.00011410381961157353,
+    0,
+    0.00001854911270061931,
+    0,
+    0.0008205050477243262,
+    0.00006379133175333422,
+    0,
+    0,
+    0,
+    0.0002949089627963614,
+    0.00008819084303796875,
+    0.00043529954065020304,
+    0,
+    0.0004212102835008683,
+    0.00022759209828742102,
+    0
+   ],
+   [
+    472,
+    0.05443503773686732,
+    0,
+    0,
+    0.0001239075922987284,
+    0,
+    0.000020270325236209106,
+    0,
+    0.0009148279301955823,
+    0.00006859977221675325,
+    0,
+    0,
+    0,
+    0.00032795196910712684,
+    0.00009399766219902855,
+    0.00045674409508191394,
+    0,
+    0.00045776248545065413,
+    0.00024041952964933512,
+    0
+   ],
+   [
+    482,
+    0.006081601198160885,
+    0,
+    0,
+    0.0001338283344583874,
+    0,
+    0.00002209184402053186,
+    0,
+    0.0010106874748411511,
+    0.00007331775817232816,
+    0,
+    0,
+    0,
+    0.00036271316001656767,
+    0.00009980592121735981,
+    0.00047641555172444136,
+    0,
+    0.0004972216647800576,
+    0.0002522490230054056,
+    0
+   ],
+   [
+    492,
+    0.05091644573551114,
+    0,
+    0,
+    0.00014505417798767338,
+    0,
+    0.00002425861200191221,
+    0,
+    0.0011114939377784645,
+    0.0000784891245293797,
+    0,
+    0,
+    0,
+    0.0004032107613486633,
+    0.00010631396845805442,
+    0.0004954260877617557,
+    0,
+    0.0005426229398254152,
+    0.0002639558550031441,
+    0
+   ],
+   [
+    502,
+    0.030008688812405534,
+    0,
+    0,
+    0.000156093287642003,
+    0,
+    0.000026506680461498874,
+    0,
+    0.001211999115084346,
+    0.00008340344181307747,
+    0,
+    0,
+    0,
+    0.000449473989111326,
+    0.00011265173167481145,
+    0.0005124982546513317,
+    0,
+    0.000588483540763969,
+    0.0002745728496646777,
+    0
+   ],
+   [
+    512,
+    0.031038364454362054,
+    0,
+    0,
+    0.00016824050746669272,
+    0,
+    0.000029127151124049724,
+    0,
+    0.0013134308431570277,
+    0.00008862570779136168,
+    0,
+    0,
+    0,
+    0.0004991602093772435,
+    0.00011956270494609189,
+    0.0005284806320942538,
+    0,
+    0.0006355465297244729,
+    0.00028480512240358364,
+    0
+   ],
+   [
+    522,
+    0.017840456892465675,
+    0,
+    0,
+    0.0001810944498130767,
+    0,
+    0.00003208159724981754,
+    0,
+    0.001416303498641457,
+    0.0000939450103422873,
+    0,
+    0,
+    0,
+    0.0005514972740906402,
+    0.00012680245263809622,
+    0.0005436282115483301,
+    0,
+    0.0006833010301837965,
+    0.00029454334746373295,
+    0
+   ],
+   [
+    532,
+    0.022246626597178572,
+    0,
+    0,
+    0.0001944959325947237,
+    0,
+    0.00003542780493766303,
+    0,
+    0.0015186114860096128,
+    0.00009934538708413606,
+    0,
+    0,
+    0,
+    0.0006057242639492522,
+    0.00013437189495701322,
+    0.0005578677920416998,
+    0,
+    0.0007314461819398386,
+    0.000303623936198861,
+    0
+   ],
+   [
+    542,
+    0.05738127036522086,
+    0,
+    0,
+    0.00020822757119749475,
+    0,
+    0.00003923476503129689,
+    0,
+    0.0016193963220840892,
+    0.00010481051984672037,
+    0,
+    0,
+    0,
+    0.0006614931111741055,
+    0.00014226901276428886,
+    0.0005712311362734448,
+    0,
+    0.000779744856314855,
+    0.00031214002819431215,
+    0
+   ],
+   [
+    552,
+    0.028462960846761916,
+    0,
+    0,
+    0.0002228118651530045,
+    0,
+    0.00004357966575493577,
+    0,
+    0.0017197229607632861,
+    0.00011032022405643165,
+    0,
+    0,
+    0,
+    0.000719583395293899,
+    0.00015048326315028477,
+    0.000583980631844058,
+    0,
+    0.0008281898513194155,
+    0.000320348571016985,
+    0
+   ],
+   [
+    562,
+    0.018122017087325554,
+    0,
+    0,
+    0.00023772808720058414,
+    0,
+    0.000048563644423030206,
+    0,
+    0.0018181297987012305,
+    0.0001158656042954488,
+    0,
+    0,
+    0,
+    0.0007762734232012345,
+    0.00015901840013266528,
+    0.0005954512854928772,
+    0,
+    0.0008758533246348421,
+    0.00032786247570465194,
+    0
+   ],
+   [
+    572,
+    0.038475152198265423,
+    0.0000014607852618544852,
+    0,
+    0.0002539591272603539,
+    0,
+    0.00005428277721706632,
+    0,
+    0.001920121471552471,
+    0.00012142157659582026,
+    0,
+    0,
+    0,
+    0.0008355307161604709,
+    0.0001678500105651606,
+    0.0006072012922660472,
+    0,
+    0.0009234006825545213,
+    0.000335241936916889,
+    0
+   ],
+   [
+    582,
+    0.025855097025470685,
+    0.0000015825740764014007,
+    0,
+    0.0002706491829426182,
+    0,
+    0.000060871657888713275,
+    0,
+    0.0020135089848598423,
+    0.0001269825823955251,
+    0,
+    0,
+    0,
+    0.0008929481694852758,
+    0.00017698258917685637,
+    0.0006182040102185173,
+    0,
+    0.0009699307101925126,
+    0.00034202081584813065,
+    0
+   ],
+   [
+    592,
+    0.005633890368634831,
+    0.0000017095056063607174,
+    0,
+    0.0002887193330170213,
+    0,
+    0.00006826505079502011,
+    0,
+    0.0021026933495411366,
+    0.00013252811184035854,
+    0,
+    0,
+    0,
+    0.0009511917123873014,
+    0.00018639287513476737,
+    0.0006285485105359474,
+    0,
+    0.0010157622216943674,
+    0.0003485388353174712,
+    0
+   ]
+  ],
+  "outVol": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   127.44977810045772,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.000057015579619639925,
+   0,
+   0.03994326060544659,
+   0,
+   0.007147060954343125,
+   0,
+   0.2719541244318837,
+   0.02020140618880571,
+   0,
+   0,
+   0,
+   0.11059097610170647,
+   0.030257413435259124,
+   0.1222199472286072,
+   0,
+   0.14647877406567203,
+   0.06376069198187308,
+   0
+  ]
+ }
+}

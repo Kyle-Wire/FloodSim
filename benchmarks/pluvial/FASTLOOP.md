@@ -380,3 +380,194 @@ Test: October has been read three ways and is reported only. The verdict is on t
 way: the low-point score becomes the official score if wet/dry is right at 7 or more of 10 and its median miss is not
 above A4's on the same rows. If it fails, A4 stays and the datum is a documented caveat.
 If it passes, every earlier verdict (RS, CB, real basins) is rescored and restated, whichever way it goes.
+
+### A7 (11 Dec 2026, ~10:00 AM ET): the second storm, and why the model is stiff. Rules before the CPU checks
+
+Probe 4 (storm 2026-08-20, RS setup): 9 of 10 runs valid, Ocean Pkwy pending (rerun from saved rain). Official A4
+score: wet/dry right at 3 of 9, median miss 3.5 in. A5 question (does each miss repeat): the residual keeps its sign
+at 6 of the 6 common sensors in, so site-fixed by the compressor thread's declared test. The larger fact: the MODEL
+barely changes between storms (under 1 in at 7 of 9 sites) while sensors swing (133rd 0 to 13.0, Utica 5.0 to 0).
+Rows: project files flood-pluvial/two-storms-rows.csv; chart 07-two-storms-10-sensors.png.
+Compressor thread's scored tests (gridzip-lab PR 61): dips at spill level in both storms at 5 of 9 (needed 6: not
+met); flooded storm has the higher peak rain at 4 of 6 (needed 6 of 7: not met). Post hoc, family chance about 0.05:
+the change in sensor depth follows the change in peak 5-minute rain (rank correlation +0.74); sensors move about
+0.19 in per mm/h, the model 0.05. The model is too stiff: depth is set by ground shape and barely answers rain.
+
+Inputs-first checks, CPU, no keep or drop, expected answers written now:
+- **R1, Linden, October storm, rain x0.5 and x1.5 on the CPU catchment replay** (it matched the GPU run: 11.6 vs
+  11.4 in). If the sensor-cell depth at x0.5 stays within 1 in of x1.0, the dip is oversupplied at any intensity and
+  the lever is what reaches the dip (upstream interception, roof and yard routing); if it falls 3 in or more, the
+  model does answer rain there and stiffness is a brim effect only above some rain. My expectation: stays within 1 in.
+- **R2, Wallabout, August:** the dip got 5 m3 where the sensor read 9.6 in. Map the catchment to the sensor's dip and
+  where the street flow goes instead. Expectation: the flow path bypasses the sensor's corner on the 2 m grid.
+- **R3, 133rd St:** check the sensor's own record (0 in October, 13.0 in August, first-wet time, shape of the rise)
+  before treating it as model error. Expectation: none written; this is a data check.
+
+### A5.4 (11 Dec 2026, ~10:20 AM ET): which zeros are measured. Written after learning which sites lack records
+
+FloodNet's open data (NYC Open Data aq7i-eu5q) lists flood EVENTS only; a sensor with no event in a storm reads 0
+here whether it was dry or not working. 133rd St logged nothing from 13 Aug 2025 to 12 Mar 2026 (the whole October
+storm); E 108th has logged no flood since installed (May 2024), W 125th none since Feb 2025, Linden's first was May
+2026 (installed Sept 2025), Gun Hill none Aug 2025 to July 2026. Neither open dataset gives uptime (kb2e-tjy3 has
+install and removal dates only), so nothing new is fetched.
+
+Rule, applied the same way to every row of both storms, and decided on data availability only (not on the model):
+a sensor "0" is **confirmed** only if that sensor logged at least one flood event within 90 days before AND within
+90 days after the storm. Rows with an unconfirmed 0 stay in the official tables but every summary is also given
+over confirmed rows only. Wet readings are always kept. No earlier verdict is changed by this; it is a disclosed
+sensitivity. This is written after the device listed which sites lack events, so it is labelled as such.
+
+### A8 (11 Dec 2026, ~10:30 AM ET, before any run): Wallabout inlet capacity
+
+R2 showed Wallabout's water reaches the sensor's dip and the model's three dip grates take it easily in August (881 m3,
+none full, 154 L/s peak; no surcharge) while the sensor read 9.6 in. Lead: the street's real inlets take far less than
+the model's nominal grates (clogging, debris, a full combined sewer). Existing knob, no source edit: the calibration
+clogging fraction `clog` (share of every grate's opening blocked; app calClog), which applies to all grates in the box.
+
+Runs (Wallabout, RS setup, saved rain, guard on), three GPU runs about 13 min each:
+- **W0: October 2025 with RS** (so the between-storm comparison uses one setup; October so far is the base setup).
+- **W1: August, clog 0.5** (half capacity). Compressor forecast (gridzip-lab 2edec3f): A4 1.4 -> about 1.8 in (1.4 to
+  3.5), 15 % chance of a 1 in gain. A weak test by its own reading: half capacity still exceeds the August peak supply.
+- **W2: August, clog 0.75** (a quarter). Compressor forecast: about 4 in fall in the miss (range 1 to 8).
+Reading, fixed now: if W2 brings the A4 depth within 3 in of the sensor (9.6) and W1 does not, "effective inlet capacity
+is about a quarter of nominal at this site" is a lead, to be tested next on October (W0's storm) at the same clog with
+no refit, and then at one site where the model is already too deep (where clogging must make it worse) before any
+wider use. If W2 moves the depth less than 2 in, inlet capacity is not the lever here. One site: no keep or drop.
+Combined-sewer tailwater (full sewer at the dip's outlet) is the other half of this lead; not run until W1/W2 are read.
+
+### Exposure log (11 Dec 2026, ~10:45 AM ET): held-out readings seen at one sensor
+
+While checking 133rd St's record for A7 R3, the device printed that sensor's whole FloodNet event history, which
+showed its depths on the TEST storms of 20 May and 23 Aug 2026 and the SEALED storms of 18 Jul and 12 Nov 2026. It
+also showed that Linden, Utica and Ocean Pkwy logged a flood on 20 May 2026 (no depths). Nothing was saved or used,
+and no depth was passed on; one message mentioned Linden's first logged flood was in May 2026.
+Decision, before any exam: **133rd St is removed from the exams of all four of those storms**, and **Linden, Utica and
+Ocean Pkwy are removed from the 20 May 2026 exam**. Every exam report states this. From now on any look at a sensor's
+history is filtered to DEV storms (30 Oct 2025, 20 Aug 2026) before it is printed.
+
+A5.4 result (disclosed sensitivity, no score changed): only 1 of the 10 zeros is confirmed (51st Ave, August). The rule
+cannot confirm any October zero, because none of the 10 sensors logged a flood in the 90 days after that storm,
+including the five that were clearly working during it; so for October it says nothing about broken sensors. The
+low-point score beats A4 on the confirmed rows too, on 5 and 6 rows only.
+
+A8 amendment (11 Dec 2026, ~11:00 AM ET, before W0 to W2 run): the app's clogging input stops at 0.70 and silently turns
+0.75 into 0.70 (checked in a browser on THE-COW). W2 therefore runs clog 0.5 with the street grate halved (opening
+0.1 m2, weir 1 m, from 0.2 and 2): a quarter of nominal capacity, equal to clog 0.75 in the model's grate formula at
+every depth checked (three dip grates together, pipe not full: 13 / 37 / 75 / 195 L/s at 1.0 / 2.0 / 3.1 / 9.4 in of
+water, against 53 / 149 / 301 / 781 nominal; August's peak intake was 154 L/s). W2's summary shows clog 0.5 and the
+halved grate. Forecast and reading rule unchanged. Separate note: a silent clamp on an input is worth a visible
+warning in the app (not changed here).
+
+### A9 (11 Dec 2026, ~11:30 AM ET): reorder after an outside review. Separate input, structure and calibration error
+
+An outside review (Kyle, 11 Dec) said the misses mix three kinds of error and that tuning one hides another. Checked
+against the code: the synthetic network is an unknown (NYC publishes basins and outfalls, not pipes); `coarsen` sets a
+2 m cell to the mean of its open 1 m cells, so gutters, kerbs and crowns are averaged away (F22 already found street
+detail survives only at 1 m); the rain area-shape fallback in `shapeHour` applies only to radar pixels with bad frames,
+but a ~1 km pixel against a point sensor still smooths bursts. So, before any calibration knob:
+- **A8 (Wallabout clogging) is HELD**; W0 to W2 are not run until the steps below are read.
+- **Step 1, rain QA (CPU):** peak 5/10/15/30-minute rain from the model's cells at each sensor against NOAA 1-minute
+  airport gauges (LGA, JFK, Central Park) for both storms, plus each run's count of pixel-hours on the fallback shape.
+  Reading: if the model's peak 15-minute rain at the sensors is under 0.7 of the nearest 1-minute gauge's in most
+  rows, rain input is a named error and is fixed before anything else.
+- **Step 2, drains A/B/C (GPU, storm 2026-08-20, all 10 sensors):** A = drains off, B = synthetic (probe 4, done),
+  C = city basin positions on the synthetic pipes. Reading: the spread A to B bounds what any drain model can do at a
+  sensor; C against B is what basin position alone does. Sensors where A, B and C differ by under 1 in are
+  terrain-and-rain controlled and are not used to judge drain changes.
+- **Step 3, resolution (GPU):** B at 1 m solver (the app's existing option) at Linden, Utica, E 108th, August. Reading:
+  a change of 2 in or more at the sensor means 2 m is a structural error at that site and street hydraulics come
+  before drains there.
+- **Scoring for every run from now on:** hit rate, false alarm rate, critical success index, depth bias, timing of
+  first wet (model vs sensor), plus A4 and low-point depths; zeros flagged as confirmed or not (A5.4).
+Forecasts for steps 2 and 3 come from the compressor thread before the runs.
+
+A9 amendment (11 Dec 2026, ~11:45 AM ET, before any A9 run): compressor forecasts on record (gridzip-lab 6b13090).
+Set A (drains off) also sends roof water to the ground, since there is no sewer to take it: A against B measures drains
+and roof routing together, and is read that way. Set C runs at all 10 sensors (the queued Gun Hill / E 108th basin runs
+are the October storm). C adds city grates within 60 m at every sensor (B -> C: 3->8, 7->9, 5->12, 7->15, 3->10, 5->11,
+3->10, 6->9, 2->3, 2->7), so it is expected to lower depth where the model is already too shallow as well.
+Rain QA, model side (no gauges yet): fallback shapes are at most 11 % of wet pixel-hours in October and almost none in
+August; no missing frames except Ocean's known one. Timing: wherever model and sensor both pass 2 in, the model is
+wet first (3 to 57 minutes early; Linden and Gun Hill about 50 minutes early in August).
+
+### A5.3 result (11 Dec 2026, 2:05 PM ET, after the Ocean Pkwy rerun)
+
+Ocean Pkwy, 20 Aug 2026 (clean, 764 s, MRMS Pass 2, 44.4 mm; only the one known missing frame, 03:24Z 21 Aug, timing only): sensor 0 (not confirmed), A4 2.96 in, street 0.00, low-point 2.03 in (deepest road cell within 15 m 8.01 in minus H 5.98). The low-point score needed less than 8.0 in there; it missed by 0.01 in. The rule is applied as written.
+
+Verdict over the 10 August rows: **not official**. Wet/dry 6 of 10 (needs 7): fail. Median miss 2.23 in vs A4's 3.34: pass. Earlier verdicts are not rescored. Low-point stays a reported second score: August hit rate 0.60 / false-alarm rate 0.40 / CSI 0.43 / bias +0.24 in, against A4 at 0.60 / 1.00 / 0.30 / +1.45 in; both storms, CSI 0.43 vs 0.32.
+
+### A10: where do inlets come from in a city with no inlet map? (11 Dec 2026, 2:25 PM ET, CPU only, written before any numbers)
+
+Kyle shared three ideas: vision-detected inlets, a physics-guided GNN, and BUSN graph rules (Chegini & Li 2022, HESS 26:4279). Here is where each stands:
+- BUSN derives pipe topology from streets, DEM and land cover (59-76 % of real pipe length matched in 4 cities). It **does not place inlets**. Our evidence says inlet *positions and capture* set the depth (Linden: real positions carry 6.3 of 6.5 in; probe 1: pipe size by design era changed nothing). So BUSN is not tested now. Its sizing rules are an idea for the surcharging sites (Utica, Bell, Ocean) later.
+- The GNN is parked until after launch: it needs training data we don't have outside NYC.
+- Inlet *positions* without a city map are the lever, so A10 compares position sources against the NYC DEP catch-basin map (2w2g-fk3i, used as test truth only) at the 10 DEV sensors:
+  1. **assumed**: today's synthNetwork grates (street vertices);
+  2. **rule**: grates at every 2 m-grid sag (local low along the street centreline, filled-dip spill points) plus corners, at about 1.8x today's density (`grate placement rule` idea, needs no data);
+  3. **mapillary**: `object--catch-basin` detections (Mapillary API; 9 Dec coverage was 0-50 per 600 m box);
+  4. **union** of rule and mapillary.
+- Scores per source and sensor: recall = share of real basins within 100 m that have a placed inlet within 8 m; precision = share of placed inlets with a real basin within 8 m; and the height of the nearest inlet above the dip low point, against the real one (A6 step 1's measure, read on the 2 m cells).
+- **Pass rule (one line):** a source is worth a GPU arm in the next drain probe if its median recall across the 10 sensors is >= 0.5 AND at >= 6 of 10 sensors its in-dip inlet is within 2 in of the real one's height. Aerial-photo detection waits: at 6 in imagery a grate is about 4 x 6 pixels (9 Dec drain brief), and image licences must allow commercial use (no Google imagery).
+- Expectation written first: rule recall 0.4-0.6, mapillary 0.1-0.3 (patchy), union about 0.5-0.65; rule passes the height test at more sites than mapillary.
+
+### A10 result (11 Dec 2026, ~2:50 PM ET, CPU, no network; THE-COW diag/a10/: a10-scores.csv, a10-maps.png, a10.py, METHOD.md)
+
+| Source | median recall | median precision | in-dip height within 2 in | pass |
+|---|---|---|---|---|
+| assumed (today) | 0.58 | 0.53 | 6 of 10 | yes (only set to clear the bar, on the median) |
+| rule (sags, dip lows, corners) | 0.40 | 0.38 | 7 of 10 | no (recall) |
+| mapillary (9 Dec saved files) | 0.00 | 0.50 | 1 of 10 | no |
+| union | 0.40 | 0.38 | 7 of 10 | no (recall) |
+
+Neither new source earns a GPU arm. Against the expectations: rule at the floor of its range, Mapillary below it (14 catch-basin detections within 100 m of all 10 sensors; 6 sensors have none; mostly manholes there). Today's grates miss badly exactly where the model misses (recall Linden 0.08, W125 0.08, E108 0.17, Gun Hill 0). Reading: the rule finds the right heights but the wrong places. NYC basins sit at kerbs near corners, in groups; the centreline points don't reach them. Choices fixed before scoring (METHOD.md): no inlet in the dip in both truth and source = height match; snap to the lowest street 2 m cell within 2 m; rule capped at 1.8x today's count. An after-the-fact network-streets-only variant (recall 0.38, heights 7 of 10) is disclosed and not part of the verdict.
+Next idea (not run): kerb-corner groups (inlets at the kerbs of each corner). Score it on NYC blocks AWAY from the 10 DEV sensors (a random draw of DEP-mapped blocks, seed fixed first) so the rule isn't tuned to its own test.
+
+### A10.1: kerb-corner groups, scored away from the DEV sensors (11 Dec 2026, ~2:55 PM ET, CPU, written before running)
+
+Rule "corner": at every street intersection (an OSM street-network node of degree >= 3), place one inlet on each kerb line entering it, 6 m back from the kerb-line crossing, on the uphill side of the crossing's lowest kerb point (the side water flows from). Add one inlet at each 2 m-grid sag along a kerb line more than 40 m from any corner. Snap each inlet to the lowest street 2 m cell within 2 m. No cap on the count; the count ratio to real basins is reported.
+Test set: 30 boxes of 200 m x 200 m drawn with seed 41 from NYC DEP-mapped street area in the five boroughs, each box centre at least 500 m from all 10 DEV sensors and all 4 held-out exam sensors' listed points. Ground: the same 3DEP source the model uses (1 m resampled to 2 m).
+Scores per box: recall and precision within 8 m (as in A10), and the count ratio. Pass (one line): median recall >= 0.6 AND median precision >= 0.4 across the 30 boxes, AND it beats "assumed" on recall at >= 20 of 30 boxes. If it passes, it is a candidate drain source for cities with no inlet map, and its first model test is a GPU arm at the 4 sensors where today's grates miss (Linden, W 125th, E 108th, Gun Hill), forecast first.
+Expectation: recall 0.55-0.75, precision 0.35-0.55, count ratio 1.0-1.5.
+
+### A6.6 step 1 result (11 Dec 2026, ~2:30 PM ET; October, real basins on RS pipes; THE-COW diag/b5-rows.json)
+
+Both runs are valid (rain 55.11 / 48.57 mm, same as RS; real basins 68 / 92 in the boxes). The A4 sensor peak went RS -> real basins: Gun Hill 5.12 -> 4.57 in (forecast 3.0, range 1 to 4.8), E 108th 2.52 -> 2.13 in (forecast 1.5, range 0.3 to 2.5). Both sensors read 0, unconfirmed. By A6.6's rule (written first, scored on the official A4 because A5.3 did not become official), neither fell >= 1 in, so real basins are **not** shown to be the right input for the dry-sensor sites. Gun Hill's fall (0.55 in) is not under the 0.5 in stop line. Both landed in the upper part of their forecast ranges. The remaining A6.6 sites are covered by A9 set C (all 10, August).
+Note for set C: at E 108th the two nearest city basins (13.5 and 16 m) took 0 and 7 m³, yet the street got shallower. Unchecked reading: the city basins sit where the water does not collect, and water leaves by another route.
+
+### A10.2: a published kerb-line rule as a second arm on A10.1's 30 boxes (11 Dec 2026, ~2:45 PM ET, written before A10.1's scores are seen)
+
+Rule "kerbline" follows Bertsch, Glenis and Kilsby (2017, Water 9:925, opened): take the road polygons (OSM highway areas or carriageway buffered by OSM width/lanes), dissolve them, and draw a reference line 0.25 m inside the road edge. Place inlets every 20 m along it (their adapted spacing), and move each to the lowest 2 m street cell within 4.5 m. Add 2 inlets in each filled-dip ponding area deeper than 5 cm that has none within 10 m. Their 50 m-to-pipe filter is dropped (our pipes are synthetic).
+Scored exactly as A10.1 (same 30 boxes, seed 41, same metrics). Pass line: same as A10.1. Expectation: recall 0.6-0.8 (dense), precision 0.25-0.45, count ratio 1.3-2.0. If both rules pass, the one with the higher median CSI (hit / (hit + miss + false), within 8 m) goes forward.
+Reading list check (Kyle's, from an outside AI): opened and real = Bertsch et al. 2017; SWMManywhere (Dobson et al., EMS 186:106358, 2025: manhole locations, outfalls and the street network are the most sensitive parameters); Swiss Territorial Data Lab proj-streetview (manholes on street panoramas, YOLO about 93 % precision / 92 % recall; manholes only, not grates). "SSDGen (JFRM 2026)" was not found by search: unverified, not used.
+
+### A10.1 / A10.2 result (11 Dec 2026, ~3:45 PM ET, all 30 boxes; THE-COW diag/a10/a10_1-scores.csv, a10_1-maps.png, METHOD-a10_1.md written before scoring)
+
+USGS 3DEP returned 502 (an outage) on box 23. One retry per remaining box at 20:30Z was allowed and got all 7 (21 requests, all 200).
+
+| 30 boxes, medians | assumed | corner | kerbline (Bertsch 2017) |
+|---|---|---|---|
+| recall within 8 m | 0.31 | **0.63** | 0.90 |
+| precision within 8 m | 0.30 | **0.42** | 0.15 |
+| placed per real basin | 0.70 | 1.26 | 5.5 |
+| CSI | 0.18 | **0.35** | 0.16 |
+| boxes beating assumed on recall | | 26 of 30 | 30 of 30 |
+
+**Corner: PASS** (recall >= 0.6, precision >= 0.4, >= 20 of 30), by thin margins (0.03, 0.02), so it is called a pass, not a big win. All three numbers sit inside the expectation written first. **Kerbline: FAIL** on precision (0.15); its expectation of 0.25-0.45 did not hold here. Corner becomes the candidate inlet source for cities with no inlet map. Its first model test (GPU at Linden, W 125th, E 108th, Gun Hill, forecast first) is held under Kyle's 11 Dec "lighter testing" call. In NYC, real DEP basins are the default (FloodSim PR 67).
+
+### A11: CPU sandbox, three inlet sets on the dip-catchment replay (11 Dec 2026, ~3:40 PM ET, written before running)
+
+Kyle's semi-restart (11 Dec 3:34 PM ET): light tests first, GPU only after a CPU signal, at 2-3 sites picked for the problem. A9 is held after its first job (Linden drains-off).
+Sandbox: the CPU dip-catchment replay used for R1 (October storm, open rim). Three sites: Linden (too deep), Wallabout and Bell (too dry). Three inlet sets on the same synthetic pipes: assumed (today's), corner (A10.1's rule), real (NYC DEP basins). Outputs: sensor-cell peak, deepest street cell within 15 m (M15), grate intake totals, the nearest grate's fullness.
+Expected first (sensor peak, in; sensor reading in brackets): Linden assumed 12.2 (0), real about 6 (S1 on GPU gave 5.2, and the replay ran about 0.6 in high), corner 7-10. Wallabout assumed about 4 (18.1), real 2-4, corner 2-5: no inlet set makes it wet enough, because its fault is capacity (A8), not position. Bell assumed about 7 (11.1), real 6-7, corner 5-8.
+Pass line (one line): corner earns the small GPU set (Linden, Wallabout, Bell) if at Linden it removes >= 50 % of the assumed-to-real fall AND at neither too-dry site does it move the model more than 1 in further from the sensor than assumed. If real moves Linden >= 3 in on the CPU but corner doesn't, the GPU set runs real only, and the corner rule goes back to the drawing board for dips.
+
+### PAUSE (11 Dec 2026, 3:45 PM ET, Kyle: pause everything except fire; research pipeline rules to be rewritten)
+
+State at pause:
+- **A9:** held after job 1 (Linden drains-off, August: A4 22.5 in against 12.2 with drains, sensor 2.7; compressor forecast 13.5 missed by 9 in). 16 builds kept, nothing queued, resume line commented out.
+- **A10.1:** corner rule passes on 30 boxes. It is not built into FloodSim.
+- **A11:** CPU sandbox written but not run.
+- **Tier 3 step 0** (Mapillary coverage): stopped partway, and the partial result is marked as such.
+- **FloodSim PR 67** (NYC real basins on by default, plus `?utilities=none`) is open and its check is green.
+- No ponding job is running on THE-COW.
+- **Correction:** tier 3 step 0 had already finished all 2,000 basins before the pause (3:44 PM ET). Result: **FAIL**. Covered (a photo within 15 m facing the basin, or a panorama): Manhattan 68 %, Brooklyn 39 %, Queens 36 %, Bronx 24 %, Staten Island 22 %; citywide 38 %, against a pass needing 50 % and >= 40 % in every borough. Seen by 2+ images 31 %, from 2+ capture sequences 22 %. Most images are from 2018-21; about a third of covered basins have a 2022+ image. A street-photo detector is not worth training citywide on Mapillary coverage; Manhattan alone might support one. THE-COW diag/a10/tier3-coverage.csv/.png.

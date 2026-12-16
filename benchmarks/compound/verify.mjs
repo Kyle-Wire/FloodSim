@@ -57,6 +57,7 @@ export function verify(sm, want, ctx = {}) {
     // cityDrains (compound EXP-518 control, 16 Dec 2026): a utility fetch that fails is caught in the app and the build
     // falls back to synthetic inlets with only a warning line ("Utility inlets unavailable"), so a cold-cache rebuild
     // can pass as a real-drains run. Fails unless the run's utility data holds city inlets (and outfalls, where mapped).
+    case 'cityDrains': { const u = sm.utilityData, ni = u?.utilityInlets?.n ?? u?.inlets?.n ?? 0, no = u?.utilityOutfalls?.n ?? u?.outfalls?.n ?? 0;
     // Core EXP-2026-711 (ponding EXP-210): city basins can also arrive through the drawer layer (the run folder's
     // infrastructure.geojson), which utilityData does not record. Then the layer's inlets pass only if their hash, in
     // the city form, equals a city build's inlet hash for the same box (ctx.cityHash / ctx.citySortedHash, CLI --city).

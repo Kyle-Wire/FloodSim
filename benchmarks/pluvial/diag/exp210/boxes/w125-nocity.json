@@ -1,0 +1,91 @@
+{
+ "box": "w125",
+ "mode": "nocity",
+ "sensor": "M-w-125th-st-12th-ave-1yji80",
+ "name": "M - W 125th St/12th Ave",
+ "lat": 40.818058,
+ "lon": -73.959927,
+ "src": "PLUV-M-w-125th-st-12th-ave-1yji80-2025-10-30",
+ "area": [
+  -73.963488,
+  40.815363,
+  -73.956366,
+  40.820753
+ ],
+ "drainSrc": "network",
+ "dxSel": "2",
+ "spacing": "60",
+ "designAri": "10",
+ "csoOn": false,
+ "shoreOutfalls": false,
+ "downspout": "100",
+ "built": "2026-12-16T02:24:46.210Z",
+ "seconds": 3,
+ "cityDrains": {
+  "ok": false,
+  "why": "summary has no utilityData record"
+ },
+ "copiedEntries": 0,
+ "copiedBytes": 0,
+ "copiedHosts": [],
+ "copiedFrom": {
+  "C:/Users/kylew/FloodSim-pluvial/.cache": 0,
+  "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 0,
+  "C:/Users/kylew/FloodSim/.cache": 0
+ },
+ "cacheMisses": [
+  "[offline] cache only, nothing sent, for: all hosts",
+  "[exp210] cache miss ad00baf4a6c45efb111237685c51d2ce28e3d7e1 GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.82082405152626%2C-73.96358021005155%2C40.815281928608684%2C-73.9561914405379%29&%24limit=50000&%24offset=0&%24",
+  "[offline] not in the cache, not sent: GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.82082405152626%2C-73.96358021005155%2C40.815281928608684%2C-73.9561914405379%29&%24limit=50000&%24offset=0&%24",
+  "[exp210] cache miss c2b0810743439a58101c0b466dab4c0c09ba57e4 GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.82232405152626%2C-73.96508021005154%2C40.813781928608684%2C-73.95469144053791%29&%24limit=50000&%24offset=0&%2",
+  "[offline] not in the cache, not sent: GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.82232405152626%2C-73.96508021005154%2C40.813781928608684%2C-73.95469144053791%29&%24limit=50000&%24offset=0&%2",
+  "[exp210] cache miss 55523d97efe6ab02116066b0bb4cd2ebecb33a1b GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.818/-73.960/json",
+  "[offline] not in the cache, not sent: GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.818/-73.960/json",
+  "[exp210] cache miss 950f2483ca1bb3606ecc5c4fdd2d468f24fd28ab GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.98358,40.79528,-73.93619,40.84082&siteType=ST,LK,ES&parameterCd=62614,62615,62620,63160,00065&hasDataTypeCd=iv&siteOutput=expanded",
+  "[offline] not in the cache, not sent: GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.98358,40.79528,-73.93619,40.84082&siteType=ST,LK,ES&parameterCd=62614,62615,62620,63160,00065&hasDataTypeCd=iv&siteOutput=expanded",
+  "[exp210] cache miss 0903e5913c694bf5ec002063148e389e542b7f2a GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=NYC&year1=1995&month1=1&day1=1&year2=2026&month2=12&day2=14&var=precip_in&na=blank&format=csv",
+  "[offline] not in the cache, not sent: GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=NYC&year1=1995&month1=1&day1=1&year2=2026&month2=12&day2=14&var=precip_in&na=blank&format=csv"
+ ],
+ "solver": false,
+ "settings": {
+  "outfallCity": true,
+  "outfallReach": "75",
+  "downspout": "100",
+  "designAri": "10",
+  "spacing": "60",
+  "csoOn": false,
+  "dxSel": "2",
+  "utilitiesAll": true
+ },
+ "fine": {
+  "nx": 616,
+  "ny": 608,
+  "dx": 1,
+  "zone": 18
+ },
+ "utility": null,
+ "utilityData": null,
+ "stats": {
+  "junctions": 98,
+  "outfalls": 14,
+  "pipes": 98,
+  "inlets": 83,
+  "grates": 83,
+  "lids": 14,
+  "realInlets": false,
+  "unconnectedGrates": 0,
+  "realOutfalls": 0,
+  "offsiteOutlets": 14,
+  "outfallJoins": [],
+  "skippedOutfalls": 0,
+  "pipeLength": 3905.4412534469016,
+  "streetLength": 6475.229410032407,
+  "drainedFraction": 1,
+  "minD": 0.3,
+  "maxD": 1.2,
+  "served": 338160
+ },
+ "rebuildSame": true,
+ "netKind": "synth",
+ "utilLog": []
+}

@@ -1,0 +1,81 @@
+{
+ "experiment": "FloodSim/EXP-2026-208",
+ "dem": "USGS 3DEP 1/3 arc-second, USGS_13_n41w074 (current)",
+ "rows": [
+  {
+   "site": "Wallabout",
+   "sensor": "BK-wallabout-st-throop-ave-19qu40",
+   "box": [
+    -73.950433,
+    40.699966,
+    -73.943323,
+    40.705356
+   ],
+   "cell_m": [
+    7.8,
+    10.2
+   ],
+   "catchment_km2": 0.0012,
+   "inside_box_km2": 0.0012,
+   "box_share": 1.0,
+   "outside_sides": {
+    "west": false,
+    "east": false,
+    "south": false,
+    "north": false
+   },
+   "reaches_window_edge": false,
+   "target_z_m": 3.96
+  },
+  {
+   "site": "Bell",
+   "sensor": "Q-bell-blvd-northern-blvd-2kxsno",
+   "box": [
+    -73.772842,
+    40.757737,
+    -73.765726,
+    40.763127
+   ],
+   "cell_m": [
+    7.8,
+    10.2
+   ],
+   "catchment_km2": 0.0044,
+   "inside_box_km2": 0.0044,
+   "box_share": 1.0,
+   "outside_sides": {
+    "west": false,
+    "east": false,
+    "south": false,
+    "north": false
+   },
+   "reaches_window_edge": false,
+   "target_z_m": 20.03
+  },
+  {
+   "site": "Linden",
+   "sensor": "Q-whitestone-expressway-linden-pl-2kxrqc",
+   "box": [
+    -73.837351,
+    40.769324,
+    -73.830233,
+    40.774714
+   ],
+   "cell_m": [
+    7.8,
+    10.2
+   ],
+   "catchment_km2": 0.0006,
+   "inside_box_km2": 0.0006,
+   "box_share": 1.0,
+   "outside_sides": {
+    "west": false,
+    "east": false,
+    "south": false,
+    "north": false
+   },
+   "reaches_window_edge": false,
+   "target_z_m": 2.77
+  }
+ ]
+}
