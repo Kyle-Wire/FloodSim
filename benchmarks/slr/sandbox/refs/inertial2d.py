@@ -5,17 +5,27 @@ Bates, Horritt & Fewtrell (2010, J. Hydrol. 387:33-45):
   y_new = y + dt/dx (sum of face fluxes in),  dt = alpha dx / sqrt(g h_max), alpha 0.7.
   python3 refs/inertial2d.py --case hollow [--hours 2] [--n 0.035]      (the hollow.mjs case A domain)
   python3 refs/inertial2d.py --case strip  [--h0 0.09]                  (planted check against refs/zeroinertia.mjs)
+  --coarsen 2 --agg mean|max   (EXP-2026-611: the same model on 2 m cells; the 1 m DEM in 2x2 blocks, mean or max;
+                                masks by block majority; default 1 leaves 609 unchanged)
 """
 import argparse, json, pathlib, time, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument("--case", default="hollow"); ap.add_argument("--hours", type=float, default=2)
 ap.add_argument("--n", type=float, default=0.035); ap.add_argument("--h0", type=float, default=0.09); ap.add_argument("--alpha", type=float, default=0.7)
-A = ap.parse_args(); g, dx, here = 9.81, 1.0, pathlib.Path(__file__).parent.parent
+ap.add_argument("--coarsen", type=int, default=1); ap.add_argument("--agg", default="mean", choices=["mean", "max"])
+A = ap.parse_args(); g, dx, here = 9.81, float(A.coarsen), pathlib.Path(__file__).parent.parent
+def block(a, k, how):
+    ny, nx = a.shape[0] // k * k, a.shape[1] // k * k
+    b = a[:ny, :nx].reshape(ny // k, k, nx // k, k)
+    return b.max(axis=(1, 3)) if how == "max" else b.mean(axis=(1, 3))
 LAKE = 1.91
 
 def setup_hollow():
     T = json.load(open(here / "../results/lip-profile-crop.json")); ny, nx = T["ny"], T["nx"]
     z = np.array(T["z"], float).reshape(ny, nx); z[z > 50] = 5.0
     hol = np.array(T["hollow"], bool).reshape(ny, nx); lake = np.array(T["lake"], bool).reshape(ny, nx)
+    if A.coarsen > 1:
+        k = A.coarsen; z = block(z, k, A.agg)
+        hol = block(hol.astype(float), k, "mean") >= 0.5; lake = (block(lake.astype(float), k, "mean") >= 0.5) & ~hol
     dom = hol.copy(); fr = hol.copy()
     for _ in range(3):
         gg = np.zeros_like(fr); gg[1:] |= fr[:-1]; gg[:-1] |= fr[1:]; gg[:, 1:] |= fr[:, :-1]; gg[:, :-1] |= fr[:, 1:]
@@ -24,7 +34,7 @@ def setup_hollow():
     return z, dom, hol, held, hd
 
 def setup_strip():
-    nx, ny = 801, 3; z = np.zeros((ny, nx)); dom = np.ones((ny, nx), bool); held = np.zeros_like(dom); held[:, 0] = True
+    nx, ny = int(800 / dx) + 1, 3; z = np.zeros((ny, nx)); dom = np.ones((ny, nx), bool); held = np.zeros_like(dom); held[:, 0] = True
     return z, dom, ~held, held, np.where(held, A.h0, 0.0)
 
 z, dom, hol, held, hd = setup_hollow() if A.case == "hollow" else setup_strip()
@@ -52,7 +62,7 @@ if A.case == "hollow":
             u, v = j + a, i + b
             if 0 <= u < ny and 0 <= v < nx and hol[u, v] and dist[u, v] < 0: dist[u, v] = dist[j, i] + 1; dq.append((u, v))
     bands = [(0, 2), (2, 5), (5, 10), (10, 20), (20, 30), (30, 60), (60, 10**9)]
-    still = float(np.maximum(0, LAKE - z[hol]).sum()); marks = [600, 1800, 3600, 5400, 7200][: int(A.hours * 2) + 3]
+    still = float(np.maximum(0, LAKE - z[hol]).sum()) * dx * dx; marks = [600, 1800, 3600, 5400, 7200][: int(A.hours * 2) + 3]
     marks = [m for m in [600, 1800, 3600, 5400, 7200, 10800, 14400] if m <= A.hours * 3600 + 1]
 else:
     marks = [60, 300, 600, 1800, 3600]
@@ -72,17 +82,17 @@ for T in marks:
         h = np.maximum(0.0, h + dt / dx * dh)
         injected += float((hd[held] - h[held]).sum()); h[held] = hd[held]; t += dt
     if A.case == "hollow":
-        V = float(h[hol].sum()); wb = []
+        V = float(h[hol].sum()) * dx * dx; wb = []
         for a, b in bands:
-            m = hol & (dist >= a) & (dist < b); wb.append(round(float((h[m] > 0.01).mean()), 3) if m.any() else None)
+            m = hol & (dist * dx >= a) & (dist * dx < b); wb.append(round(float((h[m] > 0.01).mean()), 3) if m.any() else None)
         books = (float(h[dom].sum()) - V0 - injected) / max(1.0, float(h[dom].sum()))
         r = dict(t=T, hollowV=round(V, 1), frac=round(V / still, 4), wetByBand=wb, books=books, wall=round(time.time() - t0, 1))
     else:
         m = h.mean(0); wetc = np.nonzero(m[1:] > 0.01)[0]
         if len(wetc): i = wetc.max() + 1; hn = m[i + 1] if i + 1 < nx else 0; fr_ = i - 0.5 + (m[i] - 0.01) / max(1e-12, m[i] - hn)
         else: fr_ = 0
-        r = dict(t=T, front=round(float(fr_), 2), wall=round(time.time() - t0, 1))
+        r = dict(t=T, front=round(float(fr_) * dx, 2), wall=round(time.time() - t0, 1))
     out.append(r); print(json.dumps(r), flush=True)
-res = here / "results" / f"exp609-inertial-{A.case}-n{A.n}.json"
+res = here / "results" / (f"exp609-inertial-{A.case}-n{A.n}.json" if A.coarsen == 1 else f"exp611-inertial-{A.case}-n{A.n}-dx{A.coarsen}-{A.agg}.json")
 json.dump(dict(exp="FloodSim/EXP-2026-609", case=A.case, n=A.n, alpha=A.alpha, ref="local inertial (de Almeida 2012 eq. 23), numpy", series=out), open(res, "w"))
 print("wrote", res)
