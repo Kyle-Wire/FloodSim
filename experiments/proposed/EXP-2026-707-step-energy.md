@@ -71,3 +71,28 @@ lake's own speed), the same 18 cases plus 9 new ones with dz/H < 1; then the GPU
 - Prediction. H 0.2 / dz 0.1: q*/q0 about 1.05, so 1.072 -> about 1.02 (pass). New dz/H < 1 cases: 0.98-1.03 on,
   off 0.97-1.05 (a small step starves little). Risk: the shallowest new steps (dz 0.0125 m) sit near the first-order
   switch (step taller than the thinner column), where on and off may differ by the reconstruction alone.
+
+## A1 result (16 Dec 2026 ~02:05Z, cloud CPU, `step-weir.mjs --a1`, results/step-weir-*-a1.json)
+**FAIL against the A1 pass line**, and the miss is the reference, not stepEnergy. Ratio to q* (total head), off -> on:
+
+| Step cases (ramp 1 m) | dz/H 0.25 | 0.5 | 0.75 | 1 | >= 2.5 |
+|---|---|---|---|---|---|
+| on | 0.933-0.934 | 0.944-0.952 | 0.948-0.957 | 0.945 | 1.000 (all six) |
+| off | 0.919-0.920 | 0.914-0.925 | 0.908-0.917 | 0.892 | 0.534-0.782 |
+
+Ramp cases (10 m): off and on agree within 0.2 % at every dz/H <= 1 (0.905-0.949 of q*), so a smooth 10 m ramp, where
+stepEnergy does nothing, also sits 5-10 % under q*. Still water 2.1e-17; books <= 2.5e-12. 12 of 18 step cases miss
+0.95 (all with dz/H <= 1). Prediction for H 0.2 / dz 0.1 (1.072 -> ~1.02) was wrong: q*/q0 there is 1.13, not 1.05.
+Why: the held stage ghost carries the edge cell's speed (src/solver-cpu.js stage ghosts, zero-gradient velocity), so the
+head the model feeds in is neither H (from rest, q0) nor H + u^2/2g (q*), but between; at dz/H >= 2.5 u is tiny and both
+references agree, which is where on gives 1.000. The existing switch `stageHead` (surge P6) makes the stage still water
+outside (Bernoulli from rest), which makes q0 the exact reference.
+
+## A2 (16 Dec 2026, Core, written before the A2 run; candidate unchanged)
+- Same 36 cases (18 spent held-out + 18 A1 cases, all now spent for tuning nothing; stepEnergy is not changed), each run
+  with `stageHead: true` on both sides, scored against q0 (from rest, the reservoir the boundary now is). Also printed:
+  the head the model carries mid-lake (eta + u^2/2g at x = 6 m) and q against the weir on that measured head.
+- Pass line: every step case (ramp 1 m) within 0.95-1.05 of q0; every ramp case (10 m) within 2 % of off or closer to 1;
+  still water max |hu| < 1e-12; |books| < 1e-10. Any miss = FAIL as built.
+- Prediction: on 0.98-1.02 at every dz/H; off 0.53-0.80 at dz/H >= 2.5 as before, 0.90-1.00 at dz/H <= 1; mid-lake head
+  within 1 % of H.
