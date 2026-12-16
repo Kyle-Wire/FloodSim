@@ -42,3 +42,4 @@ The run itself completed (52 mm rain, Inwood 01311850 peak 1.59 m, 362 edge cell
 - Fix: this branch merges FloodSim PR 67 (304701b): `nycdep.commercial` = true on Kyle's 11 Dec licence decision (NYC Open Data FAQ: no restrictions on use; credit NYC DEP / NYC Open Data), so batch runs load the city layer by default. phase 1 tests pass in the cloud.
 - Identity check is now done the way the run is made: a batch-runner `--check` build (no URL flag) must give .inp fe923cc1...c76 and cityDrains OK before the gate.
 - GPU: 0.37 GPU h spent on the void attempt. Rerun CB + TB each with the 0.5 GPU h stop; total cap requested from the coordinator: 1.4 GPU h (0.37 + 2 x 0.5).
+- Coordinator raised the total cap to 1.4 GPU h (cmsg_013HE6sc1CeGVyUp17zsv9Um9HnPbq1oK16q1iwy4GiDJb, 06:17Z), on condition of a CPU check that the city layer loads through batch.mjs before the rerun.
