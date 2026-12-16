@@ -147,7 +147,7 @@ export async function runGpuSuite(device, log = console.log, { only } = {}) {
   // on than off; absent vs false bit-identical; a 45-degree step (2D) on the GPU against the CPU
   async function stepEnergy() {
     const T = 900, rows = [], bad = [];
-    async function gpuRun(o, sc, H, t = T) { const g = new GPUSolver(device, { ...sc.opts, stageHead: true, stageEdge: true, ...o }); // stageEdge: EXP-2026-710 (707 A5) g.setDepth(sc.depth); g.setStage(H); await g.advance(t); const st = await g.readState(); g.destroy(); return st; }
+    async function gpuRun(o, sc, H, t = T) { const g = new GPUSolver(device, { ...sc.opts, stageHead: true, stageEdge: true, ...o }); g.setDepth(sc.depth); g.setStage(H); await g.advance(t); const st = await g.readState(); g.destroy(); return st; }
     function cpuRun(o, sc, H, t = T) { const c = new CPUSolver({ ...sc.opts, stageHead: true, ...o }); c.setDepth(sc.depth); c.setStage(H); c.run(t); return c; }
     for (const [H, dz, ramp] of [[0.05, 0.5, 1], [0.05, 2.0, 1], [0.1, 0.5, 1], [0.2, 0.1, 1], [0.2, 2.0, 1], [0.05, 0.5, 10]]) {
       const sc = weirScene({ H, dz, ramp }), r = { H, dz, ramp };
