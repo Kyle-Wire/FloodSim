@@ -22,15 +22,14 @@ say "[0/3] EXP-2026-305-r2 (retry after NWIS 502): FloodSim $(git rev-parse --sh
 ls "$PD/runs/"2*/summary.json > /dev/null 2>&1 && { say "a finished run exists: nothing to do"; say "ALL_DONE"; exit 0; }
 [ -e "$STOP" ] && { say "stopped by its STOP file before start"; say "rc=3"; exit 3; }
 ahead() { python -I -c "
-import json,os
+import json,glob,re
 D='C:/Users/kylew/sparc-live/experiments/'
 o=[]
-for k in ('FloodSim__EXP-2026-120','FloodSim__EXP-2026-520'):
-  f=D+k+'.json'
-  if os.path.exists(f):
-    s=json.load(open(f,encoding='utf-8'))['state']
-    if s in ('proposed','approved','running'): o.append(k[10:]+' '+s)
-print('; '.join(o))" | tr -d '\r'; }
+for f in glob.glob(D+'FloodSim__EXP-2026-*.json'):
+  r=json.load(open(f,encoding='utf-8')); m=re.search(r'EXP-2026-(\d{3})',r['key']); n=int(m[1]); h=float(r.get('gpu_h_cap',r.get('gpu_h_est')) or 0)
+  # river 120 (coordinator 03:50Z), and any compound 5xx run or rerun with GPU hours (coordinator 06:17Z)
+  if r['state'] in ('proposed','approved','running') and (n==120 or (500<=n<600 and h>0)): o.append(r['key'][9:]+' '+r['state'])
+print('; '.join(sorted(o)))" | tr -d '\r'; }
 i=0; while a=$(ahead); [ -n "$a" ]; do [ -e "$STOP" ] && { say "stopped by its STOP file before start"; say "rc=3"; exit 3; }; [ $((i%15)) = 0 ] && say "queued behind: $a"; i=$((i+1)); sleep 60; done
 # Core storm check (e61bd3d, coordinator 04:02Z): open the project with NWIS cache-only, load the storm, run nothing.
 # Must exit 0 and show the Inwood water level; exit 3 (no storm) or 1 (did not open) = stop, no GPU.
@@ -41,6 +40,15 @@ say "storm check OK: $(grep 'storm (' "$CO" | tail -1 | sed 's/^[^ ]*  //')"; rm
 # OSM guard (river 04:18Z): refuse if the box's extract gives 0 buildings or 0 roads (osm_local.py smallest-extract pick).
 og=$(python -I /c/Users/kylew/sparc-scratch/tidal-c3/tools/osmguard305.py "$FS" "$FLOODSIM_OSM_DIR" "$PD/project.json" 2>&1); c=$?; say "$og"
 [ "$c" != 0 ] && { say "OSM guard REFUSED (0 buildings or 0 roads, or no extract): not starting, no GPU used"; say "rc=5"; exit 5; }
+# City-drains check (coordinator 06:17Z: compound CB520's batch build fell back to the synthetic net). Open the project with
+# no URL flag (as the batch path does), GPU off, NWIS cache-only, on the same commit; want sha fe923cc1, 472 city inlets, 12 outfalls.
+dc=$(cd /c/Users/kylew/sparc-scratch/tidal-c3/tools && FLOODSIM_OFFLINE=waterservices.usgs.gov node check305.mjs > /dev/null 2>&1; python -I -c "
+import json,sys
+j=json.load(open('C:/Users/kylew/sparc-scratch/tidal-c3/exp305/check305.json')); u=j['util']
+ok=j['sha'].startswith('fe923cc1') and j['sha2']==j['sha'] and u['utilityInlets']['n']==472 and u['utilityOutfalls']['n']==12
+print(('OK' if ok else 'MISMATCH')+f\" sha {j['sha'][:8]} rebuild {j['sha2'][:8]}, {j['nodes']} nodes {j['pipes']} pipes, city inlets {u['utilityInlets']['n']}, outfalls {u['utilityOutfalls']['n']}\")
+sys.exit(0 if ok else 5)" 2>&1); c=$?; say "drains check: $dc"
+[ "$c" != 0 ] && { say "drains check REFUSED (not build B with city drains): not starting, no GPU used"; say "rc=5"; exit 5; }
 y=0
 while :; do
   while [ "$(others)" != 0 ] || [ "$(busy)" != 0 ]; do [ $y = 0 ] && { y=1; say "yields: another flood job is at the gate or running"; }; sleep 60; done
