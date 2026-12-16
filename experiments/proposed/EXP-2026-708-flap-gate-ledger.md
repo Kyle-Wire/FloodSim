@@ -523,3 +523,11 @@ gate draws leaves the end's balance and is booked as outfall outflow).
    0.10 m3, case checks pass); single pipe, falling tide (a4-falling), npm 65/65 as A10. Any miss = FAIL and the loop
    stops for this cycle (low information gain; the A10 limit is written up for D102 instead).
 3. **Cost.** Cloud CPU < 1 h. No GPU. Standing approval 12 Dec (T1, DEV).
+
+## A13 result (append only; 16 Dec 2026 ~22:30Z, seconds; `benchmarks/core/exp708/a12/flap-dead-end-a13-over-a10.patch`, `out/v4-a13.tsv`)
+**FAIL at the first check; loop stopped for this cycle as fixed.** V4 replay: books +20.4 %, J0 falls BELOW the tide
+(8700 s: -0.14 m against a 1.02 m tide) and C0 runs back 31.6 m3: the cap on aB lets the gate draw more than A10's
+slot-only column holds, the end empties under the sea and refills from the pipe. The risk named in the proposal.
+Nothing else run. Standing state for D102: A10 = best build (held tides at SWMM's floor, A11), with a known
+reopening fault (J0 0.37-0.45 m high for ~20 min on V4, A12). A fix needs the gate's flow solved with the conduit
+(a link-level gate, not an end-node cap); that is a design question, not a next amendment.

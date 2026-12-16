@@ -1,0 +1,12 @@
+diff -ruN pat/dynwave.c pat13/dynwave.c
+--- pat/dynwave.c	2026-12-16 21:28:34.981418228 +0000
++++ pat13/dynwave.c	2026-12-16 21:36:58.728494330 +0000
+@@ -1004,7 +1004,7 @@
+         if ( y > yT && ag > 0.0 )
+         {
+             qg = ag * sqrt(2.0 * GRAVITY * (y - yT));
+-            qMax = (fde_vol(y, yC, aB, aA) - fde_vol(yT, yC, aB, aA)) / dt + dQ;
++            qMax = aB * (y - yT) / dt + dQ;   // A13: cap counted on aB; storage below stays A10's
+             qg = MAX(0.0, MIN(qg, qMax));
+         }
+         dQ -= qg;

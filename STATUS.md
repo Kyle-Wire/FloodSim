@@ -534,6 +534,18 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
     minus its L (a1 + a2) / 2 storage), R2 0.999, signs agree at every fill; raw -15 % to +6 %. A geometric reading term
     of SWMM, several per cent on short sloped pipes: the sandbox's 1 % absolute line on its 44 m pipe is below SWMM's
     own floor. Chart: project files flood-core/10-exp708a10-exp718.png.
+- **Cycle 11 (16 Dec, thread "Fix shared FloodSim solver faults, cycle 11", branch ac4h93 on gbbmk3 = PR 118).**
+  - EXP-2026-708 A12 (pass line pushed first): an UNPATCHED control (vendored SWMM: junction end + side orifice to an
+    ungated outfall, opened by a control rule when the pipe head beats the tide), replaying V4's coupled exchange log.
+    H1 confirmed: over the falling-tide reopening the control's upstream manhole follows A9 within 0.03 m and sits
+    0.37-0.45 m below A10; on the held tide it agrees with A10 (1.12 vs 1.20 m; A9 0.61, wrong). So A10 is right while
+    shut and throttles the reopening (~20 min late, upstream head ~0.4 m high). Candidates A12a/A12b (cap released
+    while open) rejected on V4 books (+30.7 %, -97.7 %: a storage-rule switch makes or deletes water).
+  - EXP-2026-708 A13 FAIL: gate cap counted on the bigger area, storage unchanged: books +20.4 %, the end empties under
+    the sea. Loop stopped as the proposal fixed. Chart: project files flood-core/12-exp708a12-reopening.png.
+  - For D102: A10 is the best build (held tides at SWMM's own floor, A11) with one known fault, the reopening. Fixing it
+    needs the gate solved with the conduit flow (link level), a design question for the next cycle, not another end-node
+    amendment. EXP-721 A1 (node-area reading on the candidate config) not started; waits on which build ships.
   - Next (proposals first): EXP-720 surcharged gate-free fills (shaft term vs near-crown MIN_SURFAREA floor, the
     held-tide 0.37 m3); a `wedgeM3` reading in SWMM.continuity (reading only); EXP-708 A11 held-tide gated cases scored
     against a dead-end control in the same coupled scene. Patch stays out of vendor/ (CHI D102); stage-0 -1.70 % open.
