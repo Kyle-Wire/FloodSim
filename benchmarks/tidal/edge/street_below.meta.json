@@ -1,0 +1,57 @@
+{
+ "schema": "physlib-residual-table/1",
+ "engine": "FloodSim (connected bathtub at the Rockaway Inlet edge; EXP-304: = 2D model on open Hamilton streets)",
+ "commit": "4efbd35",
+ "run": "EXP-2026-306 on EXP-2026-301 rows",
+ "bucket": "DEV",
+ "y": "y",
+ "y_def": "model (gauge high water minus point lidar ground) minus observed FloodNet peak; positive = street below the gauge",
+ "unit": "in",
+ "obs": "obs_in",
+ "pred": "pred",
+ "groups": "tide",
+ "inputs": {
+  "wind_axis": {
+   "unit": "m/s",
+   "meaning": "Sandy Hook wind along the bay axis (from 205 deg positive), mean of 3 h before HW",
+   "uses_obs": false,
+   "cap": null
+  },
+  "wind_axis_12h": {
+   "unit": "m/s",
+   "meaning": "same, 12 h mean",
+   "uses_obs": false,
+   "cap": null
+  },
+  "wind_cross": {
+   "unit": "m/s",
+   "meaning": "Sandy Hook wind across the bay axis, 3 h mean",
+   "uses_obs": false,
+   "cap": null
+  },
+  "grad_in": {
+   "unit": "m",
+   "meaning": "Inwood minus Rockaway Inlet high water",
+   "uses_obs": false,
+   "cap": null
+  },
+  "amp": {
+   "unit": "m",
+   "meaning": "Rockaway Inlet minus Battery high water",
+   "uses_obs": false,
+   "cap": null
+  },
+  "excess": {
+   "unit": "m",
+   "meaning": "Rockaway Inlet high water above the sensor land-path crest (fill-time proxy)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "year": {
+   "unit": "yr",
+   "meaning": "date (sensor drift)",
+   "uses_obs": false,
+   "cap": null
+  }
+ }
+}
