@@ -42,4 +42,19 @@ before. Control N and Linden as written. Step 0 adds: with a = 0 (L = dip low, b
 the free-outlet real-basin replay within 0.5 in at the sensor low (marking toStream alone changes nothing). The real-basin
 network is the EXP-210-verified one (same basin file as EXP-204 C). Predictions and pass line unchanged.
 
+## Amendment A2 (16 Dec 2026 ~04:00Z, after step 0 probes of 600 s, before any long run; no sensor-time water read)
+Step 0 (commit 9dc0e4c, STEP0.txt): (a) stage tracks the hydrograph within 8 mm PASS; (c) no t = 0 surge PASS; surface books
+1e-11 % PASS. Three faults in my design, corrected before the runs:
+1. **Rain onset.** "First rain" is t = 0 (drizzle), which makes a 15.9 h ramp. Fixed rule, from rain only: the head starts
+   rising at the start of the peak rain hour minus 60 min (Wallabout 48,240 s, Linden 49,200 s), peaks at the end of the
+   peak hour + 30 min, holds 30 min, falls to invert over 2 h. Runs end at 72,000 s (EXP-204's 61,200 s would cut the fall).
+2. **Books.** SWMM does not book water that a set outfall stage pushes into its pipe (compound found the same, EXP-501/502;
+   the outfallStub note in src/drainage.js). Books rule now: surface books < 0.3 % (the sensor reading and grate backflow
+   are surface quantities); SWMM continuity is reported with the pipe volume stored beyond booked inflow on its own line,
+   and is not a pass condition.
+3. **Check (d).** a = 0 is not "toStream only": L = dip low 3.116 m is up to ~4 m above most outlet inverts. (d) is
+   replaced by a sixth full run S: outlets marked toStream with the stage held at each outlet's invert all run; it must equal
+   the free-outlet real-basin replay within 0.5 in at the low, or the arms are not read.
+Cost now ~4-5 h CPU wall for 6 runs at once (was 2-3 h), 0 GPU; coordinator told. Predictions and pass line unchanged.
+
 ## Result (append only, never edit the lines above)
