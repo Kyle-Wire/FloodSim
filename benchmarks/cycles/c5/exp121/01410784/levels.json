@@ -1,0 +1,49 @@
+{
+ "experiment": "FloodSim/EXP-2026-121",
+ "run": "2026-12-16_020349",
+ "note": "rt2/score.mjs levels per step, measurements left out; model levels for the independent verifier (not compared here)",
+ "steady": "1 of 2 steps not steady",
+ "setup": "ok",
+ "levels": [
+  {
+   "q": 14.60694445915302,
+   "qIn": 14.611,
+   "gaugeShare": 0.9997,
+   "z": 36.279,
+   "spread": [
+    36.272,
+    36.881
+   ],
+   "wetCells": 48,
+   "samples": 6,
+   "driftMm": 0,
+   "qGauge": 14.607,
+   "qOutlet": 14.595,
+   "outletShare": 0.9989,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true
+  },
+  {
+   "q": 4.186644124584273,
+   "qIn": 3.511,
+   "gaugeShare": 1.1924,
+   "z": 36.058,
+   "spread": [
+    36.054,
+    36.758
+   ],
+   "wetCells": 43,
+   "samples": 8,
+   "driftMm": 3,
+   "qGauge": 4.187,
+   "qOutlet": 8.31,
+   "outletShare": 2.3667,
+   "steady": false,
+   "steadyLevel": false,
+   "steadyFlow": true,
+   "rising": true
+  }
+ ]
+}

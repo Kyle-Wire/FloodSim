@@ -1,0 +1,53 @@
+2026-12-16T02:14:19Z  EXP-2026-117 Northeast P1 screen (CPU, no GPU), worktree FloodSim-c5 rc-c5; no CHI tools/os/runs.py on this machine, so no run id
+2026-12-16T02:14:19Z  EXP-2026-117: 22 DEV gauges: 01302020 01389492 01475548 01389890 01411000 01301500 01465500 01388700 01391500 01389500 01465880 01378500 01391102 01467000 01467048 01395000 01389010 01394500 01410784 01392170 01465850 01389534
+2026-12-16T02:14:19Z  rc=1
+2026-12-16T02:14:33Z  restart after a line-ending fix in the driver (nothing screened yet)
+2026-12-16T02:14:33Z  EXP-2026-117: 22 DEV gauges: 01302020 01389492 01475548 01389890 01411000 01301500 01465500 01388700 01391500 01389500 01465880 01378500 01391102 01467000 01467048 01395000 01389010 01394500 01410784 01392170 01465850 01389534
+2026-12-16T02:14:34Z  [1/22] 01302020 passed (a)
+2026-12-16T02:14:34Z  [1/22] 01302020 passed (b): direct 91, >=Q2/2 4, peaks 19
+2026-12-16T02:14:53Z  [1/22] 01302020 failed (c): waterfall at 48 m; weir at 48 m; weir at 1123 m (Bronx Zoo Twin Dams); weir at 1125 m (Bronx Zoo Twin Dams); weir at 2387 m; dam at 2388 m (182nd Street Dam); culvert at 2392 m (182nd Street Dam Fish Passage); NID dam at 2396 m (Bronx River Dam (North) (NY01500, Bronx River, 18 ft, Recreation, 10 m off)); weir at 3734 m
+2026-12-16T02:14:53Z  [2/22] 01389492 failed (a): drainage area 762 mi² (5-400)
+2026-12-16T02:14:53Z  [3/22] 01475548 passed (a)
+2026-12-16T02:14:54Z  [3/22] 01475548 failed (b): fewer than 3 at or above Q2/2 (0)
+2026-12-16T02:14:54Z  [4/22] 01389890 failed (a): drainage area 805 mi² (5-400)
+2026-12-16T02:14:54Z  [5/22] 01411000 passed (a)
+2026-12-16T02:14:55Z  [5/22] 01411000 passed (b): direct 120, >=Q2/2 11, peaks 35
+2026-12-16T02:15:01Z  [5/22] 01411000 passed (c): inflow 1000 m above
+2026-12-16T02:15:14Z  [5/22] 01411000 passed (d): 16.8 M cells, 38.8 h simulated, est 2.41 GPU h (1.75-3.88)
+2026-12-16T02:15:14Z  [6/22] 01301500 failed (a): datum NGVD29 (NAVD88 needed)
+2026-12-16T02:15:14Z  [7/22] 01465500 passed (a)
+2026-12-16T02:15:15Z  [7/22] 01465500 failed (b): fewer than 3 at or above Q2/2 (1)
+2026-12-16T02:15:15Z  [8/22] 01388700 passed (a)
+2026-12-16T02:15:15Z  [8/22] 01388700 failed (b): fewer than 10 direct (0)
+2026-12-16T02:15:16Z  [9/22] 01391500 failed (a): datum NGVD29 (NAVD88 needed)
+2026-12-16T02:15:16Z  [10/22] 01389500 failed (a): drainage area 762 mi² (5-400)
+2026-12-16T02:15:17Z  [11/22] 01465880 passed (a)
+2026-12-16T02:15:18Z  [11/22] 01465880 passed (b): direct 45, >=Q2/2 9, peaks 47
+2026-12-16T02:15:23Z  [11/22] 01465880 failed (c): culvert at 1681 m (Southwest Branch South Branch Rancocas Creek); culvert at 3410 m
+2026-12-16T02:15:23Z  [12/22] 01378500 passed (a)
+2026-12-16T02:15:24Z  [12/22] 01378500 passed (b): direct 102, >=Q2/2 6, peaks 34
+2026-12-16T02:15:29Z  [12/22] 01378500 failed (c): weir at -139 m; weir at 0 m; weir at 237 m; culvert at 241 m (Hackensack River)
+2026-12-16T02:15:30Z  [13/22] 01391102 passed (a)
+2026-12-16T02:15:30Z  [13/22] 01391102 failed (b): fewer than 3 at or above Q2/2 (2)
+2026-12-16T02:15:30Z  [14/22] 01467000 passed (a)
+2026-12-16T02:15:31Z  [14/22] 01467000 passed (b): direct 105, >=Q2/2 13, peaks 35
+2026-12-16T02:15:36Z  [14/22] 01467000 failed (c): weir at 21 m; dam at 24 m; dam at 92 m
+2026-12-16T02:15:37Z  [15/22] 01467048 passed (a)
+2026-12-16T02:15:38Z  [15/22] 01467048 failed (b): fewer than 3 at or above Q2/2 (1)
+2026-12-16T02:15:38Z  [16/22] 01395000 passed (a)
+2026-12-16T02:15:38Z  [16/22] 01395000 failed (b): fewer than 3 at or above Q2/2 (2)
+2026-12-16T02:15:39Z  [17/22] 01389010 failed (a): drainage area 740 mi² (5-400)
+2026-12-16T02:15:39Z  [18/22] 01394500 failed (a): datum NGVD29 (NAVD88 needed)
+2026-12-16T02:15:39Z  [19/22] 01410784 passed (a)
+2026-12-16T02:15:40Z  [19/22] 01410784 passed (b): direct 110, >=Q2/2 7, peaks 16
+2026-12-16T02:15:46Z  [19/22] 01410784 passed (c): inflow 1000 m above
+2026-12-16T02:16:10Z  [19/22] 01410784 passed (d): 9.3 M cells, 34.2 h simulated, est 1.17 GPU h (0.85-1.89)
+2026-12-16T02:16:10Z  [20/22] 01392170 passed (a)
+2026-12-16T02:16:11Z  [20/22] 01392170 failed (b): fewer than 10 direct (9)
+2026-12-16T02:16:12Z  [21/22] 01465850 passed (a)
+2026-12-16T02:16:12Z  [21/22] 01465850 passed (b): direct 116, >=Q2/2 6, peaks 32
+2026-12-16T02:16:18Z  [21/22] 01465850 passed (c): inflow 444 m above
+2026-12-16T02:16:39Z  [21/22] 01465850 failed (d): over 20 M cells
+2026-12-16T02:16:40Z  [22/22] 01389534 failed (a): drainage area 4.45 mi² (5-400)
+2026-12-16T02:16:40Z  counts: (a) 14, (b) 7, (c) 3, (d) 2; deferred none
+2026-12-16T02:16:40Z  ALL_DONE

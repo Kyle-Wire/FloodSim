@@ -1,0 +1,2424 @@
+{
+ "experiment": "FloodSim/EXP-2026-117",
+ "made": "2026-12-16T02:14:33.485Z",
+ "list": [
+  "01302020",
+  "01389492",
+  "01475548",
+  "01389890",
+  "01411000",
+  "01301500",
+  "01465500",
+  "01388700",
+  "01391500",
+  "01389500",
+  "01465880",
+  "01378500",
+  "01391102",
+  "01467000",
+  "01467048",
+  "01395000",
+  "01389010",
+  "01394500",
+  "01410784",
+  "01392170",
+  "01465850",
+  "01389534"
+ ],
+ "gpuRate": {
+  "source": "c4/sizing/sizing.json old (RT-3 P3 filed runs)",
+  "n": 14,
+  "medianSPerCellH": 0.00001329773867313871,
+  "minSPerCellH": 0.000009645711769189249,
+  "maxSPerCellH": 0.000021436684571223557
+ },
+ "sites": [
+  {
+   "id": "01302020",
+   "name": "Bronx River at Bronx Botanical Gardens",
+   "state": "NY",
+   "region": "nyc-ny",
+   "kmToRegion": 0,
+   "stage": "c",
+   "reached": "b",
+   "reason": "waterfall at 48 m; weir at 48 m; weir at 1123 m (Bronx Zoo Twin Dams); weir at 1125 m (Bronx Zoo Twin Dams); weir at 2387 m; dam at 2388 m (182nd Street Dam); culvert at 2392 m (182nd Street Dam Fish Passage); NID dam at 2396 m (Bronx River Dam (North) (NY01500, Bronx River, 18 ft, Recreation, 10 m off)); weir at 3734 m",
+   "meta": {
+    "areaMi2": 38.4,
+    "datum": "NAVD88",
+    "acyFt": 0.08,
+    "method": "X",
+    "siteType": "ST",
+    "lon": -73.8743888888889,
+    "lat": 40.8623055555556
+   },
+   "screen": {
+    "direct": 91,
+    "nPeaks": 19,
+    "aboveHalfQ2": 4,
+    "q2Cfs": 1520,
+    "scatterM": 0.042
+   },
+   "structures": {
+    "comid": 6241423,
+    "lineKm": [
+     -9.65,
+     7.06
+    ],
+    "found": [
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -9542
+     },
+     {
+      "kind": "bridge",
+      "name": "DeWitt Avenue",
+      "what": "tertiary",
+      "s": -9537
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -9531
+     },
+     {
+      "kind": "bridge",
+      "name": "Parkway Road",
+      "what": "tertiary",
+      "s": -9383
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -9374
+     },
+     {
+      "kind": "bridge",
+      "name": "Harlem Line",
+      "what": "rail",
+      "s": -9319
+     },
+     {
+      "kind": "bridge",
+      "name": "Harlem Line",
+      "what": "rail",
+      "s": -9315
+     },
+     {
+      "kind": "bridge",
+      "name": "Harlem Line",
+      "what": "rail",
+      "s": -9312
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -9196
+     },
+     {
+      "kind": "bridge",
+      "name": "Midland Avenue",
+      "what": "tertiary",
+      "s": -9190
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -9016
+     },
+     {
+      "kind": "bridge",
+      "name": "Bronx River Pathway",
+      "what": "path",
+      "s": -8905
+     },
+     {
+      "kind": "joins",
+      "name": "Laurel Brook",
+      "what": "stream",
+      "s": -8874
+     },
+     {
+      "kind": "bridge",
+      "name": "Harlem Line",
+      "what": "rail",
+      "s": -8608
+     },
+     {
+      "kind": "bridge",
+      "name": "Harlem Line",
+      "what": "rail",
+      "s": -8603
+     },
+     {
+      "kind": "bridge",
+      "name": "Harlem Line",
+      "what": "rail",
+      "s": -8595
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "motorway_link",
+      "s": -8286
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "motorway_link",
+      "s": -8247
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "motorway_link",
+      "s": -8240
+     },
+     {
+      "kind": "bridge",
+      "name": "Cross County Parkway",
+      "what": "motorway",
+      "s": -8183
+     },
+     {
+      "kind": "bridge",
+      "name": "Cross County Parkway (local lanes)",
+      "what": "motorway",
+      "s": -8148
+     },
+     {
+      "kind": "bridge",
+      "name": "Cross County Parkway (local lanes)",
+      "what": "motorway",
+      "s": -8148
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "motorway_link",
+      "s": -8148
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -8108
+     },
+     {
+      "kind": "bridge",
+      "name": "West Broad Street",
+      "what": "secondary",
+      "s": -8103
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -8100
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -8093
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "steps",
+      "s": -8066
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "steps",
+      "s": -8066
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "motorway_link",
+      "s": -7809
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "motorway_link",
+      "s": -7801
+     },
+     {
+      "kind": "bridge",
+      "name": "Bronx River Pathway",
+      "what": "cycleway",
+      "s": -7612
+     },
+     {
+      "kind": "culvert",
+      "name": "Bronx River",
+      "what": "",
+      "s": -7575
+     },
+     {
+      "kind": "bridge",
+      "name": "Bronx River Pathway",
+      "what": "cycleway",
+      "s": -6757
+     },
+     {
+      "kind": "bridge",
+      "name": "Sherwood Avenue",
+      "what": "tertiary",
+      "s": -6527
+     },
+     {
+      "kind": "bridge",
+      "name": "Sherwood Avenue",
+      "what": "tertiary",
+      "s": -6526
+     },
+     {
+      "kind": "bridge",
+      "name": "Harlem Line",
+      "what": "rail",
+      "s": -6517
+     },
+     {
+      "kind": "bridge",
+      "name": "Harlem Line",
+      "what": "rail",
+      "s": -6517
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "rail",
+      "s": -6517
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "rail",
+      "s": -6516
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "rail",
+      "s": -6516
+     },
+     {
+      "kind": "bridge",
+      "name": "Harlem Line",
+      "what": "rail",
+      "s": -6516
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -6351
+     },
+     {
+      "kind": "bridge",
+      "name": "Yonkers Avenue",
+      "what": "primary",
+      "s": -6346
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "motorway_link",
+      "s": -6346
+     },
+     {
+      "kind": "bridge",
+      "name": "Mount Vernon Avenue",
+      "what": "primary",
+      "s": -6342
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -6336
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -6334
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -6332
+     },
+     {
+      "kind": "bridge",
+      "name": "Harlem Line",
+      "what": "rail",
+      "s": -6325
+     },
+     {
+      "kind": "bridge",
+      "name": "Harlem Line",
+      "what": "rail",
+      "s": -6323
+     },
+     {
+      "kind": "bridge",
+      "name": "Harlem Line",
+      "what": "rail",
+      "s": -6323
+     },
+     {
+      "kind": "bridge",
+      "name": "Harlem Line",
+      "what": "rail",
+      "s": -6320
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "motorway_link",
+      "s": -6296
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -5353
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -5353
+     },
+     {
+      "kind": "bridge",
+      "name": "East 241st Street",
+      "what": "tertiary",
+      "s": -5349
+     },
+     {
+      "kind": "bridge",
+      "name": "Wakefield Avenue",
+      "what": "tertiary",
+      "s": -5349
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -5346
+     },
+     {
+      "kind": "bridge",
+      "name": "Bronx River Greenway",
+      "what": "cycleway",
+      "s": -5036
+     },
+     {
+      "kind": "bridge",
+      "name": "Bronx River Parkway",
+      "what": "motorway",
+      "s": -4431
+     },
+     {
+      "kind": "bridge",
+      "name": "Bronx River Parkway",
+      "what": "motorway",
+      "s": -4411
+     },
+     {
+      "kind": "bridge",
+      "name": "Harlem Line",
+      "what": "rail",
+      "s": -4218
+     },
+     {
+      "kind": "bridge",
+      "name": "Harlem Line",
+      "what": "rail",
+      "s": -4214
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "rail",
+      "s": -4214
+     },
+     {
+      "kind": "bridge",
+      "name": "Harlem Line",
+      "what": "rail",
+      "s": -4210
+     },
+     {
+      "kind": "bridge",
+      "name": "Harlem Line",
+      "what": "rail",
+      "s": -4207
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -4006
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -4006
+     },
+     {
+      "kind": "bridge",
+      "name": "East 233rd Street",
+      "what": "primary",
+      "s": -3986
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -3978
+     },
+     {
+      "kind": "bridge",
+      "name": "East 233rd Street",
+      "what": "primary",
+      "s": -3976
+     },
+     {
+      "kind": "bridge",
+      "name": "East 233rd Street",
+      "what": "primary",
+      "s": -3976
+     },
+     {
+      "kind": "bridge",
+      "name": "Bronx River Parkway",
+      "what": "motorway",
+      "s": -3896
+     },
+     {
+      "kind": "bridge",
+      "name": "Bronx River Parkway",
+      "what": "motorway",
+      "s": -3890
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "motorway_link",
+      "s": -3856
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "motorway_link",
+      "s": -3797
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -3792
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "cycleway",
+      "s": -2063
+     },
+     {
+      "kind": "bridge",
+      "name": "Bronx Boulevard",
+      "what": "residential",
+      "s": -2060
+     },
+     {
+      "kind": "bridge",
+      "name": "Bronx Boulevard",
+      "what": "residential",
+      "s": -2048
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -2044
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -2025
+     },
+     {
+      "kind": "bridge",
+      "name": "East Gun Hill Road",
+      "what": "primary",
+      "s": -2015
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -1986
+     },
+     {
+      "kind": "bridge",
+      "name": "East Gun Hill Road",
+      "what": "primary",
+      "s": -1976
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -1965
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -1773
+     },
+     {
+      "kind": "bridge",
+      "name": "Bronx Boulevard",
+      "what": "residential",
+      "s": -1768
+     },
+     {
+      "kind": "bridge",
+      "name": "Bronx Boulevard",
+      "what": "residential",
+      "s": -1757
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "cycleway",
+      "s": -1752
+     },
+     {
+      "kind": "bridge",
+      "name": "Bronx River Parkway",
+      "what": "motorway",
+      "s": -1716
+     },
+     {
+      "kind": "bridge",
+      "name": "Bronx River Parkway",
+      "what": "motorway",
+      "s": -1708
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "motorway_link",
+      "s": -1698
+     },
+     {
+      "kind": "bridge",
+      "name": "Bronx River Greenway",
+      "what": "cycleway",
+      "s": -1125
+     },
+     {
+      "kind": "bridge",
+      "name": "Mosholu Parkway Greenway",
+      "what": "cycleway",
+      "s": -566
+     },
+     {
+      "kind": "bridge",
+      "name": "Southern Boulevard",
+      "what": "primary",
+      "s": -561
+     },
+     {
+      "kind": "bridge",
+      "name": "Southern Boulevard",
+      "what": "primary",
+      "s": -555
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -451
+     },
+     {
+      "kind": "bridge",
+      "name": "Magnolia Way",
+      "what": "service",
+      "s": -437
+     },
+     {
+      "kind": "waterfall",
+      "name": "",
+      "what": "",
+      "s": 48
+     },
+     {
+      "kind": "weir",
+      "name": "",
+      "what": "",
+      "s": 48
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "service",
+      "s": 140
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 287
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 419
+     },
+     {
+      "kind": "bridge",
+      "name": "Stone Mill Road",
+      "what": "service",
+      "s": 422
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 814
+     },
+     {
+      "kind": "bridge",
+      "name": "East Fordham Road",
+      "what": "primary",
+      "s": 820
+     },
+     {
+      "kind": "bridge",
+      "name": "East Fordham Road",
+      "what": "primary",
+      "s": 830
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 837
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 1099
+     },
+     {
+      "kind": "weir",
+      "name": "Bronx Zoo Twin Dams",
+      "what": "",
+      "s": 1123
+     },
+     {
+      "kind": "weir",
+      "name": "Bronx Zoo Twin Dams",
+      "what": "",
+      "s": 1125
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 1265
+     },
+     {
+      "kind": "bridge",
+      "name": "Jungleworld Road",
+      "what": "service",
+      "s": 1273
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 1278
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "monorail",
+      "s": 1851
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "monorail",
+      "s": 2209
+     },
+     {
+      "kind": "weir",
+      "name": "",
+      "what": "",
+      "s": 2387
+     },
+     {
+      "kind": "dam",
+      "name": "182nd Street Dam",
+      "what": "",
+      "s": 2388
+     },
+     {
+      "kind": "culvert",
+      "name": "182nd Street Dam Fish Passage",
+      "what": "",
+      "s": 2392
+     },
+     {
+      "kind": "NID dam",
+      "name": "Bronx River Dam (North) (NY01500, Bronx River, 18 ft, Recreation, 10 m off)",
+      "what": "",
+      "s": 2396
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 2501
+     },
+     {
+      "kind": "bridge",
+      "name": "East 180th Street",
+      "what": "tertiary",
+      "s": 2511
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 2520
+     },
+     {
+      "kind": "bridge",
+      "name": "IRT White Plains Road Line",
+      "what": "subway",
+      "s": 2675
+     },
+     {
+      "kind": "bridge",
+      "name": "IRT White Plains Road Line",
+      "what": "subway",
+      "s": 2680
+     },
+     {
+      "kind": "bridge",
+      "name": "IRT White Plains Road Line",
+      "what": "subway",
+      "s": 2680
+     },
+     {
+      "kind": "bridge",
+      "name": "IRT White Plains Road Line",
+      "what": "subway",
+      "s": 2684
+     },
+     {
+      "kind": "bridge",
+      "name": "IRT White Plains Road Line",
+      "what": "subway",
+      "s": 2684
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 2782
+     },
+     {
+      "kind": "bridge",
+      "name": "East Tremont Avenue",
+      "what": "secondary",
+      "s": 2795
+     },
+     {
+      "kind": "bridge",
+      "name": "East Tremont Avenue",
+      "what": "secondary",
+      "s": 2813
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 2822
+     },
+     {
+      "kind": "bridge",
+      "name": "Sheridan Boulevard",
+      "what": "primary",
+      "s": 2944
+     },
+     {
+      "kind": "bridge",
+      "name": "Sheridan Boulevard",
+      "what": "primary",
+      "s": 2954
+     },
+     {
+      "kind": "bridge",
+      "name": "Sheridan Boulevard",
+      "what": "primary",
+      "s": 2954
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "motorway_link",
+      "s": 3126
+     },
+     {
+      "kind": "bridge",
+      "name": "Cross Bronx Expressway",
+      "what": "motorway",
+      "s": 3129
+     },
+     {
+      "kind": "bridge",
+      "name": "Cross Bronx Expressway",
+      "what": "motorway",
+      "s": 3142
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "cycleway",
+      "s": 3324
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 3384
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 3388
+     },
+     {
+      "kind": "bridge",
+      "name": "East 174th Street",
+      "what": "secondary",
+      "s": 3395
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 3402
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 3402
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "cycleway",
+      "s": 3717
+     },
+     {
+      "kind": "weir",
+      "name": "",
+      "what": "",
+      "s": 3734
+     },
+     {
+      "kind": "bridge",
+      "name": "Northeast Corridor",
+      "what": "rail",
+      "s": 4089
+     },
+     {
+      "kind": "bridge",
+      "name": "Northeast Corridor",
+      "what": "rail",
+      "s": 4092
+     },
+     {
+      "kind": "bridge",
+      "name": "Northeast Corridor",
+      "what": "construction",
+      "s": 4103
+     },
+     {
+      "kind": "bridge",
+      "name": "Market Running Track",
+      "what": "rail",
+      "s": 4110
+     },
+     {
+      "kind": "bridge",
+      "name": "Starlight Park Greenway",
+      "what": "cycleway",
+      "s": 4119
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 4232
+     },
+     {
+      "kind": "bridge",
+      "name": "Westchester Avenue",
+      "what": "secondary",
+      "s": 4242
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "cycleway",
+      "s": 4254
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "secondary_link",
+      "s": 4258
+     },
+     {
+      "kind": "bridge",
+      "name": "IRT Pelham Line",
+      "what": "subway",
+      "s": 4258
+     },
+     {
+      "kind": "bridge",
+      "name": "IRT Pelham Line",
+      "what": "subway",
+      "s": 4258
+     },
+     {
+      "kind": "bridge",
+      "name": "IRT Pelham Line",
+      "what": "subway",
+      "s": 4258
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 4275
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 4849
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 4850
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 4853
+     },
+     {
+      "kind": "bridge",
+      "name": "Bruckner Boulevard",
+      "what": "secondary",
+      "s": 4853
+     },
+     {
+      "kind": "bridge",
+      "name": "Bruckner Boulevard",
+      "what": "secondary",
+      "s": 4854
+     },
+     {
+      "kind": "bridge",
+      "name": "Bruckner Boulevard",
+      "what": "secondary",
+      "s": 4858
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "motorway_link",
+      "s": 4860
+     },
+     {
+      "kind": "bridge",
+      "name": "Bruckner Expressway",
+      "what": "motorway",
+      "s": 4865
+     },
+     {
+      "kind": "bridge",
+      "name": "Bruckner Expressway",
+      "what": "motorway",
+      "s": 4865
+     },
+     {
+      "kind": "bridge",
+      "name": "Bruckner Expressway",
+      "what": "motorway",
+      "s": 4867
+     },
+     {
+      "kind": "bridge",
+      "name": "Bruckner Expressway",
+      "what": "motorway",
+      "s": 4882
+     },
+     {
+      "kind": "bridge",
+      "name": "Bruckner Expressway",
+      "what": "motorway",
+      "s": 4885
+     },
+     {
+      "kind": "bridge",
+      "name": "Bruckner Boulevard",
+      "what": "secondary",
+      "s": 4891
+     },
+     {
+      "kind": "bridge",
+      "name": "Bruckner Expressway",
+      "what": "motorway",
+      "s": 4893
+     },
+     {
+      "kind": "bridge",
+      "name": "Bruckner Boulevard",
+      "what": "secondary",
+      "s": 4893
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 4895
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 4897
+     },
+     {
+      "kind": "bridge",
+      "name": "Bruckner Boulevard",
+      "what": "secondary",
+      "s": 4902
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "motorway_link",
+      "s": 4902
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 4905
+     },
+     {
+      "kind": "joins",
+      "name": "Bronx River",
+      "what": "river",
+      "s": 6857
+     }
+    ],
+    "error": null,
+    "ok": false,
+    "why": "waterfall at 48 m; weir at 48 m; weir at 1123 m (Bronx Zoo Twin Dams); weir at 1125 m (Bronx Zoo Twin Dams); weir at 2387 m; dam at 2388 m (182nd Street Dam); culvert at 2392 m (182nd Street Dam Fish Passage); NID dam at 2396 m (Bronx River Dam (North) (NY01500, Bronx River, 18 ft, Recreation, 10 m off)); weir at 3734 m",
+    "up": null,
+    "joinM": null
+   },
+   "deferred": false
+  },
+  {
+   "id": "01389492",
+   "name": "Passaic River above Beatties Dam",
+   "state": "NJ",
+   "region": "vd-river-ne",
+   "kmToRegion": 0,
+   "stage": "a",
+   "reached": null,
+   "reason": "drainage area 762 mi² (5-400)",
+   "meta": {
+    "areaMi2": 762,
+    "datum": "NAVD88",
+    "acyFt": 0.05,
+    "method": "X",
+    "siteType": "ST",
+    "lon": -74.2344444444444,
+    "lat": 40.8844444444444
+   },
+   "deferred": false
+  },
+  {
+   "id": "01475548",
+   "name": "Cobbs Creek at Mt. Moriah Cemetery",
+   "state": "PA",
+   "region": "vd-river-ne",
+   "kmToRegion": 0,
+   "stage": "b",
+   "reached": "a",
+   "reason": "fewer than 3 at or above Q2/2 (0)",
+   "meta": {
+    "areaMi2": 19.9,
+    "datum": "NAVD88",
+    "acyFt": 0.18,
+    "method": "X",
+    "siteType": "ST",
+    "lon": -75.23763611111112,
+    "lat": 39.932786111111106
+   },
+   "screen": {
+    "direct": 106,
+    "nPeaks": 17,
+    "aboveHalfQ2": 0,
+    "q2Cfs": 2150
+   },
+   "deferred": false
+  },
+  {
+   "id": "01389890",
+   "name": "Passaic River at Clifton (Dundee Dam)",
+   "state": "NJ",
+   "region": "vd-river-ne",
+   "kmToRegion": 0,
+   "stage": "a",
+   "reached": null,
+   "reason": "drainage area 805 mi² (5-400)",
+   "meta": {
+    "areaMi2": 805,
+    "datum": "NAVD88",
+    "acyFt": 0.05,
+    "method": "X",
+    "siteType": "ST",
+    "lon": -74.12833333333333,
+    "lat": 40.88583333333333
+   },
+   "deferred": false
+  },
+  {
+   "id": "01411000",
+   "name": "Great Egg Harbor River at Folsom",
+   "state": "NJ",
+   "region": "vd-river-ne",
+   "kmToRegion": 2.8,
+   "stage": "passed",
+   "reached": "d",
+   "reason": null,
+   "meta": {
+    "areaMi2": 57.1,
+    "datum": "NAVD88",
+    "acyFt": 0.05,
+    "method": "X",
+    "siteType": "ST",
+    "lon": -74.8516666666667,
+    "lat": 39.5947222222222
+   },
+   "screen": {
+    "direct": 120,
+    "nPeaks": 35,
+    "aboveHalfQ2": 11,
+    "q2Cfs": 365,
+    "scatterM": 0.013
+   },
+   "structures": {
+    "comid": 9434145,
+    "lineKm": [
+     -2.67,
+     4.27
+    ],
+    "found": [
+     {
+      "kind": "bridge",
+      "name": "14th Street",
+      "what": "residential",
+      "s": -2072
+     },
+     {
+      "kind": "bridge",
+      "name": "Beesleys Point Secondary",
+      "what": "rail",
+      "s": -574
+     },
+     {
+      "kind": "bridge",
+      "name": "12th Street",
+      "what": "trunk",
+      "s": -26
+     },
+     {
+      "kind": "bridge",
+      "name": "Mays Landing Road",
+      "what": "primary",
+      "s": 2448
+     },
+     {
+      "kind": "bridge",
+      "name": "8th Street",
+      "what": "tertiary",
+      "s": 3977
+     },
+     {
+      "kind": "joins",
+      "name": "Great Egg Harbor River",
+      "what": "river",
+      "s": 4028
+     }
+    ],
+    "error": null,
+    "ok": true,
+    "why": null,
+    "up": 1000,
+    "joinM": null
+   },
+   "p1": {
+    "pass": true,
+    "why": null,
+    "boxCells": 16831840,
+    "maxHalfWidthM": 1534,
+    "edgeLow": 981,
+    "widened": 1059,
+    "corridorM2": 7538538,
+    "upM": 1000,
+    "downM": 3623,
+    "entrySide": "north",
+    "crossBack": 0,
+    "ringCross": 0,
+    "sectionCheck": {
+     "gauge": [
+      -5
+     ],
+     "outlet": [
+      2
+     ]
+    },
+    "edge": {
+     "side": "north",
+     "inflowInFromSideM": 0,
+     "crossing": {
+      "offFromInflowM": 0,
+      "chainageM": -967
+     },
+     "inflowInRing": true,
+     "ok": true
+    },
+    "holdMin": 465,
+    "totalH": 38.75,
+    "steps": 3,
+    "nMeasurements": 120,
+    "hTop": 17.791176,
+    "ghRange": [
+     16.925544000000002,
+     17.791176
+    ],
+    "gpuH": {
+     "est": 2.41,
+     "lo": 1.75,
+     "hi": 3.88
+    }
+   }
+  },
+  {
+   "id": "01301500",
+   "name": "Hutchinson River at Pelham",
+   "state": "NY",
+   "region": "vd-river-ne",
+   "kmToRegion": 0,
+   "stage": "a",
+   "reached": null,
+   "reason": "datum NGVD29 (NAVD88 needed)",
+   "meta": {
+    "areaMi2": 5.78,
+    "datum": "NGVD29",
+    "acyFt": 0.01,
+    "method": "L",
+    "siteType": "ST",
+    "lon": -73.813333,
+    "lat": 40.911111
+   },
+   "deferred": false
+  },
+  {
+   "id": "01465500",
+   "name": "Neshaminy Creek near Langhorne",
+   "state": "PA",
+   "region": "vd-river-ne",
+   "kmToRegion": 4,
+   "stage": "b",
+   "reached": "a",
+   "reason": "fewer than 3 at or above Q2/2 (1)",
+   "meta": {
+    "areaMi2": 210,
+    "datum": "NAVD88",
+    "acyFt": 0.01,
+    "method": "L",
+    "siteType": "ST",
+    "lon": -74.9568342438357,
+    "lat": 40.1739982391441
+   },
+   "screen": {
+    "direct": 113,
+    "nPeaks": 33,
+    "aboveHalfQ2": 1,
+    "q2Cfs": 10600
+   },
+   "deferred": false
+  },
+  {
+   "id": "01388700",
+   "name": "Beaver Dam Brook at Lincoln Park",
+   "state": "NJ",
+   "region": "vd-river-ne",
+   "kmToRegion": 3.6,
+   "stage": "b",
+   "reached": "a",
+   "reason": "fewer than 10 direct (0)",
+   "meta": {
+    "areaMi2": 12.3,
+    "datum": "NAVD88",
+    "acyFt": 0.05,
+    "method": "X",
+    "siteType": "ST",
+    "lon": -74.3025,
+    "lat": 40.9247222222222
+   },
+   "screen": {
+    "direct": 0,
+    "nPeaks": null,
+    "aboveHalfQ2": null,
+    "q2Cfs": null
+   },
+   "deferred": false
+  },
+  {
+   "id": "01391500",
+   "name": "Saddle River at Lodi",
+   "state": "NJ",
+   "region": "vd-river-ne",
+   "kmToRegion": 0,
+   "stage": "a",
+   "reached": null,
+   "reason": "datum NGVD29 (NAVD88 needed)",
+   "meta": {
+    "areaMi2": 54.6,
+    "datum": "NGVD29",
+    "acyFt": 0.01,
+    "method": "L",
+    "siteType": "ST",
+    "lon": -74.0805555555555,
+    "lat": 40.8902777777778
+   },
+   "deferred": false
+  },
+  {
+   "id": "01389500",
+   "name": "Passaic River at Little Falls",
+   "state": "NJ",
+   "region": "vd-river-ne",
+   "kmToRegion": 0,
+   "stage": "a",
+   "reached": null,
+   "reason": "drainage area 762 mi² (5-400)",
+   "meta": {
+    "areaMi2": 762,
+    "datum": "NAVD88",
+    "acyFt": 0.05,
+    "method": "X",
+    "siteType": "ST",
+    "lon": -74.2261111111111,
+    "lat": 40.8847222222222
+   },
+   "deferred": false
+  },
+  {
+   "id": "01465880",
+   "name": "Southwest Branch Rancocas Creek at Medford",
+   "state": "NJ",
+   "region": "vd-river-ne",
+   "kmToRegion": 0,
+   "stage": "c",
+   "reached": "b",
+   "reason": "culvert at 1681 m (Southwest Branch South Branch Rancocas Creek); culvert at 3410 m",
+   "meta": {
+    "areaMi2": 47.2,
+    "datum": "NAVD88",
+    "acyFt": 0.05,
+    "method": "X",
+    "siteType": "ST",
+    "lon": -74.8236111111111,
+    "lat": 39.8952777777778
+   },
+   "screen": {
+    "direct": 45,
+    "nPeaks": 47,
+    "aboveHalfQ2": 9,
+    "q2Cfs": 885,
+    "scatterM": 0.093
+   },
+   "structures": {
+    "comid": 4491268,
+    "lineKm": [
+     -1.23,
+     8.08
+    ],
+    "found": [
+     {
+      "kind": "joins",
+      "name": "Haynes Creek",
+      "what": "stream",
+      "s": -1187
+     },
+     {
+      "kind": "joins",
+      "name": "Haynes Creek",
+      "what": "stream",
+      "s": -1187
+     },
+     {
+      "kind": "joins",
+      "name": "Southwest Branch South Branch Rancocas Creek",
+      "what": "stream",
+      "s": -1160
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -980
+     },
+     {
+      "kind": "joins",
+      "name": "Southwest Branch South Branch Rancocas Creek",
+      "what": "stream",
+      "s": -952
+     },
+     {
+      "kind": "joins",
+      "name": "Haynes Creek",
+      "what": "stream",
+      "s": -926
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -918
+     },
+     {
+      "kind": "joins",
+      "name": "Southwest Branch South Branch Rancocas Creek",
+      "what": "stream",
+      "s": -592
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -592
+     },
+     {
+      "kind": "bridge",
+      "name": "South Main Street",
+      "what": "primary",
+      "s": -51
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 462
+     },
+     {
+      "kind": "bridge",
+      "name": "Chairville Road",
+      "what": "tertiary",
+      "s": 1007
+     },
+     {
+      "kind": "culvert",
+      "name": "Southwest Branch South Branch Rancocas Creek",
+      "what": "",
+      "s": 1681
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 1996
+     },
+     {
+      "kind": "joins",
+      "name": "Sharps Run",
+      "what": "stream",
+      "s": 2049
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 2104
+     },
+     {
+      "kind": "bridge",
+      "name": "New Freedom Road",
+      "what": "residential",
+      "s": 2929
+     },
+     {
+      "kind": "bridge",
+      "name": "Church Road",
+      "what": "secondary",
+      "s": 3382
+     },
+     {
+      "kind": "culvert",
+      "name": "",
+      "what": "",
+      "s": 3410
+     },
+     {
+      "kind": "joins",
+      "name": "Southwest Branch South Branch Rancocas Creek",
+      "what": "stream",
+      "s": 3782
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 4395
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 4660
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 5203
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 6378
+     },
+     {
+      "kind": "joins",
+      "name": "Little Creek",
+      "what": "stream",
+      "s": 8078
+     },
+     {
+      "kind": "joins",
+      "name": "Southwest Branch South Branch Rancocas Creek",
+      "what": "stream",
+      "s": 8078
+     }
+    ],
+    "error": null,
+    "ok": false,
+    "why": "culvert at 1681 m (Southwest Branch South Branch Rancocas Creek); culvert at 3410 m",
+    "up": null,
+    "joinM": null
+   },
+   "deferred": false
+  },
+  {
+   "id": "01378500",
+   "name": "Hackensack River at New Milford",
+   "state": "NJ",
+   "region": "vd-river-ne",
+   "kmToRegion": 3.1,
+   "stage": "c",
+   "reached": "b",
+   "reason": "weir at -139 m; weir at 0 m; weir at 237 m; culvert at 241 m (Hackensack River)",
+   "meta": {
+    "areaMi2": 113,
+    "datum": "NAVD88",
+    "acyFt": 0.05,
+    "method": "X",
+    "siteType": "ST",
+    "lon": -74.0266666666667,
+    "lat": 40.9483333333333
+   },
+   "screen": {
+    "direct": 102,
+    "nPeaks": 34,
+    "aboveHalfQ2": 6,
+    "q2Cfs": 2355,
+    "scatterM": 0.038
+   },
+   "structures": {
+    "comid": 6249558,
+    "lineKm": [
+     -0.26,
+     5.3
+    ],
+    "found": [
+     {
+      "kind": "joins",
+      "name": "Hackensack River",
+      "what": "river",
+      "s": -254
+     },
+     {
+      "kind": "weir",
+      "name": "",
+      "what": "",
+      "s": -139
+     },
+     {
+      "kind": "joins",
+      "name": "Hackensack River",
+      "what": "river",
+      "s": 0
+     },
+     {
+      "kind": "weir",
+      "name": "",
+      "what": "",
+      "s": 0
+     },
+     {
+      "kind": "joins",
+      "name": "Hackensack River",
+      "what": "river",
+      "s": 227
+     },
+     {
+      "kind": "weir",
+      "name": "",
+      "what": "",
+      "s": 237
+     },
+     {
+      "kind": "culvert",
+      "name": "Hackensack River",
+      "what": "",
+      "s": 241
+     },
+     {
+      "kind": "joins",
+      "name": "Hackensack River",
+      "what": "river",
+      "s": 315
+     },
+     {
+      "kind": "joins",
+      "name": "Hackensack River",
+      "what": "river",
+      "s": 315
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 1734
+     },
+     {
+      "kind": "bridge",
+      "name": "River Edge Road",
+      "what": "primary",
+      "s": 1739
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 1746
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 4488
+     },
+     {
+      "kind": "bridge",
+      "name": "New Bridge Road",
+      "what": "primary",
+      "s": 4498
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 4507
+     },
+     {
+      "kind": "bridge",
+      "name": "Main Street",
+      "what": "service",
+      "s": 4599
+     }
+    ],
+    "error": null,
+    "ok": false,
+    "why": "weir at -139 m; weir at 0 m; weir at 237 m; culvert at 241 m (Hackensack River)",
+    "up": null,
+    "joinM": null
+   },
+   "deferred": false
+  },
+  {
+   "id": "01391102",
+   "name": "Saddle River at Paramus",
+   "state": "NJ",
+   "region": "vd-river-ne",
+   "kmToRegion": 3.9,
+   "stage": "b",
+   "reached": "a",
+   "reason": "fewer than 3 at or above Q2/2 (2)",
+   "meta": {
+    "areaMi2": 43.3,
+    "datum": "NAVD88",
+    "acyFt": 0.05,
+    "method": "X",
+    "siteType": "ST",
+    "lon": -74.0997222222222,
+    "lat": 40.9552777777778
+   },
+   "screen": {
+    "direct": 102,
+    "nPeaks": 12,
+    "aboveHalfQ2": 2,
+    "q2Cfs": 2230
+   },
+   "deferred": false
+  },
+  {
+   "id": "01467000",
+   "name": "North Branch Rancocas Creek at Pemberton",
+   "state": "NJ",
+   "region": "vd-river-ne",
+   "kmToRegion": 3.9,
+   "stage": "c",
+   "reached": "b",
+   "reason": "weir at 21 m; dam at 24 m; dam at 92 m",
+   "meta": {
+    "areaMi2": 118,
+    "datum": "NAVD88",
+    "acyFt": 0.01,
+    "method": "L",
+    "siteType": "ST",
+    "lon": -74.6844444444445,
+    "lat": 39.97
+   },
+   "screen": {
+    "direct": 105,
+    "nPeaks": 35,
+    "aboveHalfQ2": 13,
+    "q2Cfs": 747,
+    "scatterM": 0.024
+   },
+   "structures": {
+    "comid": 4491898,
+    "lineKm": [
+     -1.15,
+     4.69
+    ],
+    "found": [
+     {
+      "kind": "joins",
+      "name": "North Branch Rancocas Creek",
+      "what": "stream",
+      "s": -1145
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -1145
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -715
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -637
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -480
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -242
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -52
+     },
+     {
+      "kind": "bridge",
+      "name": "Hanover Street",
+      "what": "primary",
+      "s": -46
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -40
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -19
+     },
+     {
+      "kind": "weir",
+      "name": "",
+      "what": "",
+      "s": 21
+     },
+     {
+      "kind": "dam",
+      "name": "",
+      "what": "",
+      "s": 24
+     },
+     {
+      "kind": "dam",
+      "name": "",
+      "what": "",
+      "s": 92
+     },
+     {
+      "kind": "joins",
+      "name": "Budd Run",
+      "what": "stream",
+      "s": 1296
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "cycleway",
+      "s": 1589
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 2162
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 2377
+     },
+     {
+      "kind": "bridge",
+      "name": "Birmingham Road",
+      "what": "residential",
+      "s": 3856
+     },
+     {
+      "kind": "bridge",
+      "name": "Birmingham Road",
+      "what": "residential",
+      "s": 4071
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 4356
+     },
+     {
+      "kind": "joins",
+      "name": "North Branch Rancocas Creek",
+      "what": "stream",
+      "s": 4692
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 4692
+     }
+    ],
+    "error": null,
+    "ok": false,
+    "why": "weir at 21 m; dam at 24 m; dam at 92 m",
+    "up": null,
+    "joinM": null
+   },
+   "deferred": false
+  },
+  {
+   "id": "01467048",
+   "name": "Pennypack Creek at Philadelphia",
+   "state": "PA",
+   "region": "philadelphia-pa",
+   "kmToRegion": 0,
+   "stage": "b",
+   "reached": "a",
+   "reason": "fewer than 3 at or above Q2/2 (1)",
+   "meta": {
+    "areaMi2": 49.8,
+    "datum": "NAVD88",
+    "acyFt": 0.07,
+    "method": "X",
+    "siteType": "ST",
+    "lon": -75.03266187380927,
+    "lat": 40.05001153037398
+   },
+   "screen": {
+    "direct": 104,
+    "nPeaks": 34,
+    "aboveHalfQ2": 1,
+    "q2Cfs": 4275
+   },
+   "deferred": false
+  },
+  {
+   "id": "01395000",
+   "name": "Rahway River at Rahway",
+   "state": "NJ",
+   "region": "vd-river-ne",
+   "kmToRegion": 2,
+   "stage": "b",
+   "reached": "a",
+   "reason": "fewer than 3 at or above Q2/2 (2)",
+   "meta": {
+    "areaMi2": 40.9,
+    "datum": "NAVD88",
+    "acyFt": 0.01,
+    "method": "L",
+    "siteType": "ST",
+    "lon": -74.2833333333333,
+    "lat": 40.6188888888889
+   },
+   "screen": {
+    "direct": 120,
+    "nPeaks": 36,
+    "aboveHalfQ2": 2,
+    "q2Cfs": 1540
+   },
+   "deferred": false
+  },
+  {
+   "id": "01389010",
+   "name": "Passaic River at Singac",
+   "state": "NJ",
+   "region": "vd-river-ne",
+   "kmToRegion": 0.5,
+   "stage": "a",
+   "reached": null,
+   "reason": "drainage area 740 mi² (5-400)",
+   "meta": {
+    "areaMi2": 740,
+    "datum": "NAVD88",
+    "acyFt": 0.05,
+    "method": "X",
+    "siteType": "ST",
+    "lon": -74.2661111111111,
+    "lat": 40.8944444444444
+   },
+   "deferred": false
+  },
+  {
+   "id": "01394500",
+   "name": "Rahway River at Springfield",
+   "state": "NJ",
+   "region": "vd-river-ne",
+   "kmToRegion": 4.4,
+   "stage": "a",
+   "reached": null,
+   "reason": "datum NGVD29 (NAVD88 needed)",
+   "meta": {
+    "areaMi2": 25.5,
+    "datum": "NGVD29",
+    "acyFt": 0.02,
+    "method": "L",
+    "siteType": "ST",
+    "lon": -74.3116666666667,
+    "lat": 40.6875
+   },
+   "deferred": false
+  },
+  {
+   "id": "01410784",
+   "name": "Great Egg Harbor River near Sicklerville",
+   "state": "NJ",
+   "region": "camden-nj",
+   "kmToRegion": 0,
+   "stage": "passed",
+   "reached": "d",
+   "reason": null,
+   "meta": {
+    "areaMi2": 15.1,
+    "datum": "NAVD88",
+    "acyFt": 0.05,
+    "method": "X",
+    "siteType": "ST",
+    "lon": -74.9511111111111,
+    "lat": 39.7336111111111
+   },
+   "screen": {
+    "direct": 110,
+    "nPeaks": 16,
+    "aboveHalfQ2": 7,
+    "q2Cfs": 223,
+    "scatterM": 0.08
+   },
+   "structures": {
+    "comid": 9433571,
+    "lineKm": [
+     -2.53,
+     3.96
+    ],
+    "found": [
+     {
+      "kind": "bridge",
+      "name": "Williamstown Road",
+      "what": "primary",
+      "s": 8
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "river",
+      "s": 3807
+     }
+    ],
+    "error": null,
+    "ok": true,
+    "why": null,
+    "up": 1000,
+    "joinM": null
+   },
+   "p1": {
+    "pass": true,
+    "why": null,
+    "boxCells": 9289228,
+    "maxHalfWidthM": 1198,
+    "edgeLow": 0,
+    "widened": 119,
+    "corridorM2": 5752678,
+    "upM": 1000,
+    "downM": 3063,
+    "entrySide": "north",
+    "crossBack": 0,
+    "ringCross": 0,
+    "sectionCheck": {
+     "gauge": [
+      -5
+     ],
+     "outlet": [
+      2
+     ]
+    },
+    "edge": {
+     "side": "north",
+     "inflowInFromSideM": 0.1,
+     "crossing": {
+      "offFromInflowM": 0.1,
+      "chainageM": -947
+     },
+     "inflowInRing": true,
+     "ok": true
+    },
+    "holdMin": 410,
+    "totalH": 34.17,
+    "steps": 3,
+    "nMeasurements": 110,
+    "hTop": 36.447984000000005,
+    "ghRange": [
+     35.219640000000005,
+     36.447984000000005
+    ],
+    "gpuH": {
+     "est": 1.17,
+     "lo": 0.85,
+     "hi": 1.89
+    }
+   }
+  },
+  {
+   "id": "01392170",
+   "name": "Third River at Bloomfield",
+   "state": "NJ",
+   "region": "vd-river-ne",
+   "kmToRegion": 0,
+   "stage": "b",
+   "reached": "a",
+   "reason": "fewer than 10 direct (9)",
+   "meta": {
+    "areaMi2": 7.71,
+    "datum": "NAVD88",
+    "acyFt": 0.05,
+    "method": "X",
+    "siteType": "ST",
+    "lon": -74.1877777777778,
+    "lat": 40.8
+   },
+   "screen": {
+    "direct": 9,
+    "nPeaks": null,
+    "aboveHalfQ2": null,
+    "q2Cfs": null
+   },
+   "deferred": false
+  },
+  {
+   "id": "01465850",
+   "name": "South Branch Rancocas Creek at Vincentown",
+   "state": "NJ",
+   "region": "vd-river-ne",
+   "kmToRegion": 0,
+   "stage": "d",
+   "reached": "c",
+   "reason": "over 20 M cells",
+   "meta": {
+    "areaMi2": 64.5,
+    "datum": "NAVD88",
+    "acyFt": 0.05,
+    "method": "X",
+    "siteType": "ST",
+    "lon": -74.763056,
+    "lat": 39.94
+   },
+   "screen": {
+    "direct": 116,
+    "nPeaks": 32,
+    "aboveHalfQ2": 6,
+    "q2Cfs": 741,
+    "scatterM": 0.111
+   },
+   "structures": {
+    "comid": 4492122,
+    "lineKm": [
+     -1.64,
+     4.44
+    ],
+    "found": [
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -1612
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -1572
+     },
+     {
+      "kind": "joins",
+      "name": "South Branch Rancocas Creek",
+      "what": "stream",
+      "s": -1065
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -627
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -494
+     },
+     {
+      "kind": "bridge",
+      "name": "Landing Street",
+      "what": "secondary",
+      "s": -23
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 144
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 349
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 365
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 1534
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 2037
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 2168
+     },
+     {
+      "kind": "bridge",
+      "name": "Eayrestown Newbolds Road",
+      "what": "tertiary",
+      "s": 3875
+     },
+     {
+      "kind": "joins",
+      "name": "South Branch Rancocas Creek",
+      "what": "stream",
+      "s": 3929
+     },
+     {
+      "kind": "joins",
+      "name": "Southwest Branch South Branch Rancocas Creek",
+      "what": "stream",
+      "s": 4403
+     }
+    ],
+    "error": null,
+    "ok": true,
+    "why": null,
+    "up": 444,
+    "joinM": 494
+   },
+   "p1": {
+    "pass": false,
+    "why": "over 20 M cells",
+    "boxCells": 23433476,
+    "maxHalfWidthM": 1534,
+    "edgeLow": 2277,
+    "widened": 1441,
+    "corridorM2": 11162113,
+    "upM": 444,
+    "downM": 7301,
+    "entrySide": "east",
+    "crossBack": 0,
+    "ringCross": 0,
+    "sectionCheck": {
+     "gauge": [
+      1
+     ],
+     "outlet": [
+      0
+     ]
+    },
+    "edge": {
+     "side": "east",
+     "inflowInFromSideM": 0,
+     "crossing": {
+      "offFromInflowM": 0,
+      "chainageM": -395
+     },
+     "inflowInRing": true,
+     "ok": true
+    },
+    "holdMin": 775,
+    "totalH": 64.58,
+    "steps": 3,
+    "nMeasurements": 116,
+    "hTop": 6.327648,
+    "ghRange": [
+     3.4625280000000003,
+     6.327648
+    ],
+    "gpuH": {
+     "est": 5.59,
+     "lo": 4.05,
+     "hi": 9.01
+    }
+   },
+   "deferred": false
+  },
+  {
+   "id": "01389534",
+   "name": "Peckman River at Verona",
+   "state": "NJ",
+   "region": "vd-river-ne",
+   "kmToRegion": 0,
+   "stage": "a",
+   "reached": null,
+   "reason": "drainage area 4.45 mi² (5-400)",
+   "meta": {
+    "areaMi2": 4.45,
+    "datum": "NAVD88",
+    "acyFt": 0.05,
+    "method": "X",
+    "siteType": "ST",
+    "lon": -74.2355555555555,
+    "lat": 40.845
+   },
+   "deferred": false
+  }
+ ],
+ "counts": {
+  "list": 22,
+  "a": 14,
+  "b": 7,
+  "c": 3,
+  "d": 2,
+  "deferred": []
+ }
+}

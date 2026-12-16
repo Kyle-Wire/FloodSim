@@ -20,6 +20,21 @@ into the runner checkout by fast-forward on 5 Dec 2026. A later app change is re
   - Also fixed: the error message for a planned cut under 150 m now gives the cut, not the stem length (01581920).
   - `SHA256SUMS` was regenerated after these changes.
 
+- EXP-2026-120, 16 Dec 2026 about 02:55 UTC, before any EXP-120 run (its runner was still queued behind EXP-520, no GPU job
+  started): `benchmarks/rating/score.mjs`, `rt3/p2.mjs`, `rt3/run-dry.mjs` and `rating/run-queue.mjs` taken from FloodSim PR 93
+  (42f7324, Core EXP-2026-709): per-step `outletShare` and a `sideLoss` flag, and the runners print "Land cover unavailable". A flag
+  only; no rule, threshold or verdict changes. Note: `rt3/p2.mjs` scores with `rt2/score.mjs`, which has no `outletShare`, so its
+  new field is empty there; EXP-120's own check (`cycles/c5/exp120/check.mjs`) computes the same share (outlet section flow /
+  step inflow) and does not score a step outside 0.95-1.05.
+
+- EXP-2026-120, 16 Dec 2026 about 03:22 UTC, before any EXP-120 run (runner queued behind EXP-305, no GPU job started):
+  `rt2/score.mjs` taken from FloodSim eb8ec63 (Core): `outletShare` per step, a reported field only; no steady, threshold or
+  verdict change. EXP-120's check loads the scorer in its own process after each run, so the queued runner was not restarted.
+
+- EXP-2026-121, 16 Dec 2026 about 06:00 UTC, before its run: `rt3/build.mjs` gains opt-in `RT_BACKWATER_DS` (downstream length in
+  D/S; unset = 5, the build byte-identical: `cycles/c5/exp121/switchoff.json`). The 2000 m minimum is kept, so 3 D/S (1838 m)
+  builds 2000 m at Sicklerville 01410784.
+
 ## The draw (registration item 3)
 
 - `rt3/draw.mjs` is `rt2/screen.mjs` with the per-state cap at 3. It excludes RT-1 rows and

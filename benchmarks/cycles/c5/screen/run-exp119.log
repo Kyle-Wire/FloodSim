@@ -1,0 +1,7 @@
+2026-12-16T02:24:07Z  EXP-2026-119 Pennypack peak-stepped plan (CPU, plan only), worktree FloodSim-c5 rc-c5; no CHI tools/os/runs.py on this machine, so no run id; switch-off check (Sicklerville, RT_PEAKREF unset) identical to 5769bd4
+2026-12-16T02:24:07Z  EXP-2026-119: 01467048 with RT_PEAKREF
+2026-12-16T02:24:07Z  [1/1] 01467048 peaks counted 27, direct at or above Q2/2 1
+2026-12-16T02:24:07Z  [1/1] 01467048 passed (c): inflow 1000 m above
+2026-12-16T02:24:07Z  [1/1] 01467048 passed (d): 2.4 M cells, 29.2 h simulated, est 0.26 GPU h (0.19-0.41)
+2026-12-16T02:24:07Z  01467048: P1 pass; 2.4 M cells; widest half 340 m; edgeLow 0; widened 15; steps 227.4/120.1/63.4 m3/s; 29.2 h; est 0.26 GPU h
+2026-12-16T02:24:07Z  ALL_DONE

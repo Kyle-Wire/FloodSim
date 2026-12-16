@@ -1,0 +1,98 @@
+{
+ "experiment": "FloodSim/EXP-2026-122-r2",
+ "stage": "p3",
+ "run": "2026-12-16_050501",
+ "project": "RT-3 01410784 A peaks rising",
+ "site": "01410784",
+ "commit": "9a6fae622394",
+ "gaugeCellsFile": true,
+ "gaugeCellsWithin50m": 57,
+ "usedGaugeCellsWithin50m": 57,
+ "steady": "all steps steady",
+ "setup": "ok",
+ "entry": [
+  ""
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "qIn": 3.511,
+   "qGauge": 3.508,
+   "qOutlet": 3.444,
+   "outletShareOfInflow": 0.9809,
+   "gaugeShare": 0.999,
+   "wetCells": 42,
+   "deepCells": 42,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 6
+  },
+  {
+   "step": 2,
+   "qIn": 14.611,
+   "qGauge": 14.593,
+   "qOutlet": 14.587,
+   "outletShareOfInflow": 0.9984,
+   "gaugeShare": 0.9988,
+   "wetCells": 48,
+   "deepCells": 48,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 7
+  }
+ ],
+ "frames": {
+  "readings": 776,
+  "firstIntervalS": 300,
+  "medianSpacingS": 89,
+  "maxGapS": 540,
+  "ok": false
+ },
+ "books": {
+  "rain": 0,
+  "inflow": 848979.3043034631,
+  "infil": 0,
+  "outflow": 622295.6559034904,
+  "outfalls": null,
+  "stored": 502604.60864491796,
+  "underdrain": 0,
+  "outletsOffsite": 0,
+  "roofs": 0,
+  "sanitary": 0,
+  "initial": 275926.2980977146,
+  "pipesStart": 0,
+  "pipesEnd": 0,
+  "gapM3": 5.337852769298479,
+  "gapShareOfInflow": 0.000004745156178353558,
+  "surfaceRel": -0.000004745156178405303,
+  "within03pct": true,
+  "outflowShareOfWaterIn": 0.5531981124239789
+ },
+ "edge": {
+  "rimCells": 6526,
+  "wetOver": 0.05,
+  "inflow": 0,
+  "outlet": 134,
+  "side": 0,
+  "sideMaxDepthM": 0,
+  "sideNearestGaugeM": null,
+  "sideDeepest": null
+ },
+ "planEdgeLowCount": 0,
+ "p2RuleOnThisRun": {
+  "pass": false,
+  "why": "missing frames (largest gap 540 s, median 89 s, 776 readings)"
+ },
+ "notScored": [
+  "missing frames (largest gap 540 s, median 89 s, 776 readings)",
+  "P2 rule on this run: missing frames (largest gap 540 s, median 89 s, 776 readings)"
+ ],
+ "wallClockS": 1275.163699999988,
+ "simulatedS": 72000
+}

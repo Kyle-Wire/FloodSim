@@ -1,0 +1,8 @@
+{
+ "experiment": "FloodSim/EXP-2026-121",
+ "made": "2026-12-16T05:53:59Z",
+ "check": "RT_BACKWATER_DS unset: exp120/build.mjs --site 01410784 --dx 4 into a scratch projects folder, compared with the RT-3 01410784 A dry project built at 02:35Z before the change",
+ "rt1JsonIdenticalExceptMade": true,
+ "projectJsonIdentical": true,
+ "analysisGeojsonIdentical": true
+}

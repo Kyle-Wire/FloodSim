@@ -148,6 +148,55 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   - NY unscored: needs USGS daily values on a lidar flight day (new lidar or recovered record).
   - Carve impact on water level never run on GPU: only if a gauge-free bed estimate passes its worst-site rule.
   - App: a gauge on a wall cell is dropped silently (core EXP-700 warning + gaugeSnap off by default).
+  STANDARD CYCLE 2 (from 12 Dec 2026, thread "Improve river flooding, cycle 2", `benchmarks/cycles/c4/STAGES-1-4.md`):
+  - D1: the low readers CO and SD sit inside the model's own ±50 m level spread (steep: 30 m of gauge position = 2.0 / 0.5 m)
+    and measure in sections 12-25× smaller than the model channel (gauge control sections). CA = flume, RI = structure. The
+    "natural controls" lead is mostly a gauge-site property; demoted. Chart `c4/lowreaders/lowreaders.png`.
+  - D2: the stated range was measured at 0.5-2 × Q2; flood-flow transfer untested. Jarrett n (H5) dropped on paper.
+  - EXP-2026-111 (T2 CPU): 1D backwater forecast of the G36 carve drops FAIL (2 of 4). No 1D forecasts for a reach carve.
+  - EXP-2026-112 (CPU, THE-COW): 22 of 23 DEV gauges have an observed flood-peak stage at >= 2 × Q2 (57 peaks): GO.
+  - EXP-2026-113 (CPU): only 3 gauges have such a peak inside the saved runs' flow range: no verdict (the 3 agree within 0.30 m).
+    Reading the range at flood flows needs steady steps at the observed peak flows (GPU, proposal next).
+  - EXP-2026-114 (GPU probe, 1.09 h): FAIL, water leaves the RT-3 boxes' sides at flood peaks (PA 30 % lost at 478.6 m³/s).
+    The range keeps its "checked near bankfull flows" label; a flood-flow test needs boxes cut for the peak (more GPU, Kyle-sized).
+    Tool gaps found: `steady` ignores outlet vs inflow; edge counts are whole-run; run-dry.mjs hides "Land cover unavailable".
+  - EXP-2026-115 (CPU sizing, 16 Dec): only 3 of 14 gauges hold a flood peak inside a box (PA, WV, CA); 11 fill the valley past
+    the 1,500 m half-width cap. No flood-flow T4 (needs >= 6). Reopens only with valley-wide boxes (4 m cells or a higher cell limit).
+  STANDARD CYCLE 2 PAUSED 16 Dec 2026 (coordinator: company operating system rollout, PA/NJ focus). Champion unchanged (main);
+  no model switch added. Open for a new river agent: (1) valley-wide boxes for the flood-peak check (4 m cells or higher MAX_FINE);
+  PA 01452000, WV 03202750, CA 10265150 already fit (1.15 GPU h); (2) tool gaps for Core (steady ignores outlet vs inflow, edge
+  check whole-run, run-dry hides land-cover failures); (3) reach-long gauge-free carve (H1) has no CPU forecast tool (EXP-111).
+  PA 01452000 and the NJ/PA DEV gauges are the natural start for the regional focus. Work in FloodSim PR 84.
+  NORTHEAST CYCLE (16 Dec 2026, thread "Improve river flooding for the Northeast", `benchmarks/cycles/c5/`, branch jylcro, includes PR 84):
+  - EXP-2026-116 (T0, NWPS metadata): 10 non-tidal in-region gauges (Philadelphia 5, Camden 4, NYC 1: Bronx; other NYC gauges tidal).
+    Bucket file `c5/inventory/gauges.json` fixed before any level read: DEV Pennypack 01467048, GEH Sicklerville 01410784, Bronx 01302020;
+    the other 7 in-region gauges are TEST (never read). 01474501 and Darby at Eastwick are tide-affected (unfit for a steady test).
+  - EXP-2026-117 (T1, RT-3 rules on 22 DEV sites): only 2 pass, both Great Egg Harbor (Sicklerville in Camden; Folsom, edgeLow 981).
+    The region's limit is the record: urban gauges are rarely measured near bankfull (Pennypack 1, Cobbs 0 at >= Q2/2); dams/weirs drop
+    Bronx, Hackensack, Rancocas.
+  - EXP-2026-118: clean annual peaks rescue Pennypack (27 peaks) up to the builder; URBAN/UNKNOWNREGULATION qualifiers drop every peak at
+    Rahway and Neshaminy (a rule question, not changed).
+  - EXP-2026-119: opt-in `RT_PEAKREF` in rt3/build.mjs (off = byte-identical). Pennypack passes P1: 2.4 M cells, edgeLow 0, ~0.26 GPU h.
+  - EXP-2026-120 PROPOSED (T3 GPU probe, ~1.4 GPU h, coordinator): P2 + P3 at Pennypack and Sicklerville, read against band80.
+  CYCLE CLOSED 16 Dec 2026 after 4 experiments. Champion unchanged. Next river agent: run EXP-120 once approved; then, for the release
+  test, the 7 in-region TEST gauges need the same peak route (EXP-118/119 rules) and a Kyle-approved look. Open rule question: whether
+  URBAN / UNKNOWNREGULATION peak qualifiers should drop a peak (new proposal). Philadelphia's big river (Schuylkill 01474500) sits on
+  Fairmount Dam's pool: river flooding there is a dam-and-tide case, not an RT-3 reach.
+  PROBE CYCLE (16 Dec 2026, thread "Run the Northeast river level probe", branch 0znil8 on top of 9tf52h/jylcro):
+  - EXP-2026-120 (T3 GPU, 1.46 h): NO VERDICT, one site. Pennypack 01467048: top step (227.4 m³/s) loses 8 % out the side (not scored);
+    13 of 27 clean peaks readable (63-118 m³/s), median e +1.43 m: inside band80, outside band50 (model high, like the PA bed deficit).
+    Sicklerville not run (filed plan ~3.9 GPU h). Scored by an independent verifier (`c5/exp120/01467048/verify/`).
+  - Tool bug found and fixed: `tools/osm_local.py` took the smallest covering state extract (NJ for a Philadelphia box: 0 buildings,
+    0 roads). a2f857c reads every covering extract. Border builds made with local OSM before this may lack buildings and roads.
+  - Measured GPU rate: 14.4 s per M cell per simulated hour at 4 m, 26.1 at 2 m (P1 estimates were 2-3x low).
+  - EXP-2026-121 (0.76 GPU h): NOT SCORED. Short box held water (no side loss), but the falling step 3.5 m³/s never settled in
+    300 min: the flat floodplain wetted at 14.6 was still draining. Lesson: falling steps on Coastal Plain floodplains need drain time.
+  - EXP-2026-122 (ran as 122-r2, 1.07 GPU h): rising steps both settled (outlet 98-100 %), but a registered not-scored trigger fired
+    (gauge-reading gap 540 s > 3 x median 89 s, inside the long hold, not in a read window). Not scored; Sicklerville dropped this cycle.
+  PROBE CYCLE CLOSED 16 Dec 2026 after 3 experiments (3.29 GPU h). Champion unchanged. The range has one in-region read: Pennypack
+  +1.43 m (in band80, outside band50). Next river agent: (1) register, before any run, a frames rule tied to the read windows and the
+  rising-step order for flat floodplains, then one Sicklerville run (~1.1 GPU h on the EXP-121 box); (2) the 7 in-region TEST gauges
+  for the release test need the peak route + Kyle's look; (3) queue: use only CHI PR 251's gpu_queue, no queue_ahead scripts.
 
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread ("Improve street ponding under the new standard" from 11 Dec; before: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11), Stages 1-4 in `benchmarks/pluvial/STAGES-1-4.md`.

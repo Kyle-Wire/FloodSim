@@ -1,0 +1,136 @@
+{
+ "experiment": "EXP-2026-114",
+ "run": "2026-12-12_150004",
+ "project": "RT-3 01452000 A peaks",
+ "site": "01452000",
+ "commit": "59860fdd6937",
+ "steady": "all steps steady",
+ "setup": "ok",
+ "gaugeCellsWithin50m": 47,
+ "stepsAsked": [
+  [
+   478.6,
+   330
+  ],
+  [
+   376.6,
+   330
+  ],
+  [
+   174.4,
+   330
+  ]
+ ],
+ "levels": [
+  {
+   "q": 431.49684057150967,
+   "qIn": 478.6,
+   "gaugeShare": 0.9016,
+   "z": 82.571,
+   "spread": [
+    82.442,
+    82.75
+   ],
+   "wetCells": 47,
+   "samples": 8,
+   "driftMm": 0,
+   "qGauge": 431.497,
+   "qOutlet": 336.093,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true
+  },
+  {
+   "q": 359.51801207265817,
+   "qIn": 376.6,
+   "gaugeShare": 0.9546,
+   "z": 82.307,
+   "spread": [
+    82.182,
+    82.471
+   ],
+   "wetCells": 47,
+   "samples": 8,
+   "driftMm": 0,
+   "qGauge": 359.518,
+   "qOutlet": 307.851,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true
+  },
+  {
+   "q": 174.24528649028392,
+   "qIn": 174.4,
+   "gaugeShare": 0.9991,
+   "z": 81.29,
+   "spread": [
+    81.148,
+    81.432
+   ],
+   "wetCells": 47,
+   "samples": 11,
+   "driftMm": 0,
+   "qGauge": 174.245,
+   "qOutlet": 174.259,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true
+  }
+ ],
+ "settle": {
+  "settled": true,
+  "fillH": 11,
+  "extraH": 0,
+  "changeLimitM": 0.01,
+  "capHours": 39.5,
+  "startLevelM": null,
+  "history": [
+   {
+    "hour": 11,
+    "p95ChangeM": 0,
+    "meanRiseM": 0,
+    "wetHa": 40.41,
+    "volumeInM3": 18951413
+   }
+  ]
+ },
+ "books": {
+  "rain": 0,
+  "inflow": 20477589.35382366,
+  "infil": 0,
+  "outflow": 20946404.413847685,
+  "outfalls": null,
+  "stored": 533079.5584844959,
+  "underdrain": 0,
+  "outletsOffsite": 0,
+  "roofs": 0,
+  "sanitary": 0,
+  "initial": 1001837.3087045895,
+  "pipesStart": 0,
+  "pipesEnd": 0,
+  "gapM3": -57.30980393034406,
+  "gapShareOfInflow": -0.0000026681254034737987,
+  "surfaceRel": 0.0000026681254034737987,
+  "within03pct": true
+ },
+ "edge": {
+  "rimCells": 3719,
+  "wetOver": 0.05,
+  "inflow": 32,
+  "outlet": 25,
+  "side": 166,
+  "sideMaxDepthM": 0.666,
+  "sideNearestGaugeM": 137,
+  "sideDeepest": [
+   459651,
+   4496427
+  ]
+ },
+ "planEdgeLowCount": 0,
+ "buildings": 0,
+ "wallClockS": 1346.598899999976,
+ "simulatedS": 59400
+}

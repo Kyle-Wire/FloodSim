@@ -1,0 +1,34 @@
+{
+ "vd-river-ne": {
+  "all": 176,
+  "tidal": 33,
+  "nontidal_usgs": 134,
+  "nontidal_usgs_cats": 117,
+  "DEV": 121,
+  "TEST": 13
+ },
+ "camden-nj": {
+  "all": 4,
+  "tidal": 0,
+  "nontidal_usgs": 4,
+  "nontidal_usgs_cats": 2,
+  "DEV": 1,
+  "TEST": 3
+ },
+ "nyc-ny": {
+  "all": 6,
+  "tidal": 5,
+  "nontidal_usgs": 1,
+  "nontidal_usgs_cats": 1,
+  "DEV": 1,
+  "TEST": 0
+ },
+ "philadelphia-pa": {
+  "all": 8,
+  "tidal": 3,
+  "nontidal_usgs": 5,
+  "nontidal_usgs_cats": 5,
+  "DEV": 1,
+  "TEST": 4
+ }
+}
