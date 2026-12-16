@@ -1172,7 +1172,8 @@ deck clear of the water, 0.42 for a deck in the water (pressure flow), since the
 changed, so the books are untouched, and with no bridges the run is bit-identical to one without the option. Refused
 with local time stepping and the subgrid speed mode (the app says so and runs without it). Its sandbox (CASES.md,
 results in `benchmarks/physics/bridge/results/`) is in the PR that added it; `tests/run-bridge-tests.mjs` holds the
-quick checks.
+quick checks. On the GPU (fp32) the still-water check compares the band against the same bed with no band:
+that bed drifts ~5-6e-6 m/s on fp32 with or without a band (EXP-2026-714), so an absolute 1e-6 m/s limit cannot pass there.
 
 **Green infrastructure** (`src/gi.js`, Drainage → Green infrastructure and storage). Per solver cell, an extra
 infiltration path into a store of fixed capacity that drains to the native soil (SSURGO soil-group rate). Permeable
