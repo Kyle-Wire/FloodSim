@@ -58,3 +58,12 @@ the low-point read stays second only).
 
 ## Cost
 Planted test and stability test: minutes of CPU, 0 GPU, standing approval once the coordinator accepts the design.
+
+## Result (append only, never edit the lines above)
+### Step 1, planted test (16 Dec 2026 ~02:40Z, cloud; no measured data read)
+`benchmarks/pluvial/floodnet-read.mjs` (pure function) and `tests/run-floodnetread-tests.mjs`: 60 x 20 m street, 0.4 m dip,
+flat pond 0.30 m over the low, H = 9 in, houses along one kerb. The read returns 2.81 in (the planted depth) to 0.01 in with
+the listed point on the sensor, 3, 6 and 10 m off in four directions, and inside a building cell; the listed-cell read
+differs by > 0.5 in; dry low, pond below the sensor surface, a separate deeper patch and a missing H all behave.
+**Planted test PASSES.** Stability test (two ground sources at the 10 DEV sensors) needs THE-COW's ground caches: not run.
+The read is not official and no saved run has been scored under it.
