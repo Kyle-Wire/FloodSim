@@ -6,7 +6,7 @@
 #include "headers.h"
 #include "swmm5.h"
 extern double *DbgA1,*DbgA2; double *DbgDV=0; extern TRoutingTotals FlowTotals;
-__attribute__((weak)) int dynwave_flapShut(int i){return 0;} __attribute__((weak)) double dynwave_flapNet(int i){return 0;}
+int dynwave_flapShut(int i); double dynwave_flapNet(int i);
 static double stor(void){double v=0;for(int i=0;i<Nobjects[NODE];i++)v+=Node[i].newVolume;for(int j=0;j<Nobjects[LINK];j++)v+=Link[j].newVolume;return v;}
 int main(int argc,char**argv){ const double F3=0.3048*0.3048*0.3048, FT=0.3048;
   FILE*f=fopen("stages.txt","r"); int n; if(fscanf(f,"%d",&n)!=1) return 1;

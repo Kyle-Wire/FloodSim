@@ -6,7 +6,7 @@
 #include "headers.h"
 #include "swmm5.h"
 extern double *DbgA1,*DbgA2; double *DbgDV=0; extern TRoutingTotals FlowTotals;
-__attribute__((weak)) int dynwave_flapShut(int i){return 0;} __attribute__((weak)) double dynwave_flapNet(int i){return 0;}
+__attribute__((weak)) double dynwave_flapClip(void){return 0;} __attribute__((weak)) int dynwave_flapShut(int i){return 0;} __attribute__((weak)) double dynwave_flapNet(int i){return 0;}
 static double stor(void){double v=0;for(int i=0;i<Nobjects[NODE];i++)v+=Node[i].newVolume;for(int j=0;j<Nobjects[LINK];j++)v+=Link[j].newVolume;return v;}
 int main(int argc,char**argv){ const double F3=0.3048*0.3048*0.3048, FT=0.3048;
   FILE*f=fopen("stages.txt","r"); int n; if(fscanf(f,"%d",&n)!=1) return 1;
@@ -29,5 +29,5 @@ int main(int argc,char**argv){ const double F3=0.3048*0.3048*0.3048, FT=0.3048;
     if((m+1)%60==0){ double si=0,se=0; for(int i=0;i<NN;i++) if(Node[i].type==OUTFALL){si+=in[i];se+=ends[i];}
       printf("h%2d  dStor %+8.1f booked %+8.1f | shut-end net inflow %+8.1f  end-area change %+8.1f m3\n",(m+1)/60,(stor()-S0)*F3,(FlowTotals.exInflow-FlowTotals.outflow-FlowTotals.flooding-b0)*F3,si*F3,se*F3); }
   }
-  printf("unbooked after step 1: %+.1f m3 of %.1f m3 inflow\n",(stor()-S0-(FlowTotals.exInflow-FlowTotals.outflow-FlowTotals.flooding-b0))*F3,(FlowTotals.exInflow)*F3); if(0) printf("worst ends (net in vs end change, m3):\n"); for(int i=0;i<NN;i++) if(Node[i].type==OUTFALL&&fabs((in[i]-ends[i])*F3)>3) printf("  %s in %+.1f end %+.1f\n",Node[i].ID,in[i]*F3,ends[i]*F3);
+  printf("clip %.1f m3; ",dynwave_flapClip()*F3); printf("unbooked after step 1: %+.1f m3 of %.1f m3 inflow\n",(stor()-S0-(FlowTotals.exInflow-FlowTotals.outflow-FlowTotals.flooding-b0))*F3,(FlowTotals.exInflow)*F3); printf("worst ends (net in vs end change, m3):\n"); for(int i=0;i<NN;i++) if(Node[i].type==OUTFALL&&fabs((in[i]-ends[i])*F3)>3) printf("  %s in %+.1f end %+.1f\n",Node[i].ID,in[i]*F3,ends[i]*F3);
   swmm_end(); swmm_close(); return 0; }

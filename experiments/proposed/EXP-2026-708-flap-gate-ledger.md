@@ -281,3 +281,20 @@ water). Competing hypotheses for the patch:
    suites identical. Then the unseen check: compound K4/K5/K7/K9/K14, every passing check passes, K5/K7/K9 raw <= 1 %.
 3. **Pass line.** As above; any miss = FAIL. If A7 fails, the loop stops here for this cycle (four looks) and the
    result goes to the next Core cycle with the best build documented.
+
+## A7 result (append only; 16 Dec 2026 ~20:05Z; `flap-dead-end-a7.patch`, `exp312-a7.json`)
+**FAIL; the loop stops here for this cycle (four looks), as written.** A3 S raw -5.7 % (A6 -4.9, off -2.1); after
+step 1 +127.7 m3 (A6 +128.0): booking the end's own area changed nothing, so the A6 reading (shaft term) was wrong.
+Best build: A6 (`flap-dead-end-a6.patch`; A7 is A6 + an inert change).
+- Post hoc diagnosis (not a candidate; native `drvW` trace at O188X, S mode): startStage starts O188X's end SURCHARGED
+  with sea water (invert -2.51 m, start tide -0.96 m, 1.2 m pipe), the gate is shut, and that sea water runs up the
+  dry pipe at ~0.9 m3/s. SWMM gives the end node the "up-dry" half-conduit area (mid-depth width x L/2, ~30 m2) while the
+  conduit, still full at that end, cannot lose that volume: water is made. 24 of the 32 gated outfalls lie below the
+  start tide. This start state is physically wrong (a shut gate keeps the sea out), as EXP-522's reviewer said.
+- Post hoc look (native, SWMM-alone A3, raw continuity): start state G = startStage on the 4 ungated outfalls only,
+  gated ones dry: patched A6 **-1.01 %** (after step 1 +10.1 m3), off -17.4 % (+31.6 m3). S (all 36 filled): A6 -4.9,
+  off -2.1. R: A6 -23.0, off -40.9.
+- Forecast 53F score: partial (single pipe met, falling tide met, real network not).
+- **Next lead (A8, next Core cycle, proposal first):** A6 patch + `startStage` leaving flap-gated outfalls at their
+  invert (a coupler change, src/coupler.js startStages, with the patch only). Pass line to be written before the run:
+  A3 G raw |error| <= 1 %, then the compound K4/K5/K7/K9/K14 boxes (still unseen by any A4-A7 build) and the suites.
