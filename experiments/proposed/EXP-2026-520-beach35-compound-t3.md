@@ -1,6 +1,6 @@
 # EXP-2026-520: Beach 35 St, 30 Oct 2025: rain + tide coupled run with real city trunks, paired with tidal's tide-only twin  (short proposal, T3)
 
-Model / component: FloodSim coupled 2D + SWMM   Owner: compound (cycle 3)   Date: 16 Dec 2026   Status: Proposed (queue only after EXP-2026-519 passes and coordinator approval)
+Model / component: FloodSim coupled 2D + SWMM   Owner: compound (cycle 3)   Date: 16 Dec 2026   Status: Approved (coordinator 16 Dec 02:08Z, ref "coordinator approval 16 Dec, <=1 GPU h"; queues only after EXP-2026-519 passes its line and that result is reported, else withdrawn)
 Champion: tide-only twin TB on the same build (tidal owns it; bathtub at Inwood printed)   Candidate: CB = CR settings + stageNet + `outfallReach` 75 + `outfallCity` on the edgemere box   Flood type: compound (H3 second box)   Bucket: DEV (30 Oct 2025 is DEV in compound FASTLOOP; not within +-1 day of any tidal or compound TEST/SEALED day)   Region: new-york-ny, capability `new-york-ny.flood-compound` (gate D, T3)
 
 Why this and not a lighter test: EXP-516/517/519 answer rain share in the network alone, the outfall join is checked (Core EXP-706 A1 T0), and timing is checked (517). What is left is the coupled answer (2D street + pipes + tide edge) at a second box. No CPU test gives that. Not a final exam.
