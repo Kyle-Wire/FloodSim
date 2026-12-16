@@ -44,3 +44,22 @@ The run itself completed (52 mm rain, Inwood 01311850 peak 1.59 m, 362 edge cell
 - GPU: 0.37 GPU h spent on the void attempt. Rerun CB + TB each with the 0.5 GPU h stop; total cap requested from the coordinator: 1.4 GPU h (0.37 + 2 x 0.5).
 - Coordinator raised the total cap to 1.4 GPU h (cmsg_013HE6sc1CeGVyUp17zsv9Um9HnPbq1oK16q1iwy4GiDJb, 06:17Z), on condition of a CPU check that the city layer loads through batch.mjs before the rerun.
 - exp.py amend-cap (CHI PR 251 d4b51f2) was blocked by THE-COW's permission check (06:3xZ); the record still shows cap 1.0. The 1.4 cap stands by the coordinator message above; coordinator may record it via the inbox fallback.
+
+### Attempt 2 result (16 Dec 2026; CB520R 07:44-08:06Z, TB520 08:20-08:41Z; scored by a fresh blind verifier)
+Runs: FloodSim boska2 e0054b5, build B (.inp fe923cc1...c76; checked through `tools/batch.mjs --check --require utilities` with no URL flag and a stub-GPU build on the batch page; the negative test with `--param utilities=none` refused, rc 3). Both runs verify OK on rain (CB 51.96 mm), coast (362 edge cells, Inwood 01311850 peak 1.591 m), drains and cityDrains (472 city inlets, 12 city outfalls, faec1a20). GPU: void 1,349 s + CB520R 1,288 s + TB520 1,244 s = 3,881 s = 1.078 GPU h (cap 1.4; exp.py record still shows 1.0, amend-cap blocked). Neither run reached the 0.5 GPU h stop. Files: benchmarks/compound/results/exp520/.
+
+A5 read (median wet water surface on the 19 open cells within 5 m minus lidar 1.212 m, floored at 0), modelled: CB onset 18:39:02Z, peak 15.28 in at 19:58Z; TB onset 18:42:20Z, peak 14.41 in at 20:01Z. Logged (EXP-513, 30 Oct 2025 row, UTC): onset 18:59, peak 10.67 in (no peak time logged).
+
+| Line | Figure | Result |
+|---|---|---|
+| (a) CB onset within +-20 min | -19.97 min | PASS (by 2 s; fragile) |
+| (b) abs CB miss <= abs TB miss - 1.0 in | 4.61 vs 3.74 (limit 2.74) | FAIL |
+| (c) off-site free-outlet loss < 5 % of tide inflow | 0 m3 both (0 %) | PASS |
+| (d) combined balance abs raw <= 0.1 % | CB -0.260 %, TB -0.166 % | FAIL |
+| (e) I = CB - TB >= -0.2 in | +0.87 in at peak (+1.02 at Inwood HW) | PASS |
+
+Verdict (proposal rule): fails (b), so rain-on-tide coupling adds no skill at this box; (d) also fails and goes to Core as a books fault (the residual is SWMM's own continuity, -3.97 % CB / -10.4 % TB, network making water; stageBackflowGrossM3 1,232 / 3,287, stageNettedM3 0.3 / 0.4, multiPipeReturns 0 / 0). Both runs overshoot the logged peak because street water at the sensor follows the bay level (TB 1.578 m at peak vs tide 1.591 m; logged 10.67 in is about 1.48 m); rain adds 0.87 in on top, the wrong way. Prediction (CB - TB 1.5-3.0 in, CB closes the gap) was wrong.
+
+Printed: A3 J216 + J303 share of grate exchange within 100 m: CB 6.2 %, TB 1.5 % (not grate-placement-sensitive). A5 O157X: CB gate open 22.5 % of the time, mostly 20:16Z-01:49Z, 540 m3; J157 max head 1.512 m at 19:52Z, below TB street water near the sensor then (1.533 m), but only max head is saved, so the test is inconclusive: label not applied, not ruled out. TB: gate shut, J157 max -0.85 m. Stage-edge cells: nearest 753 m from the sensor (north edge; no ocean-side edge cells). Verifier confidence 80/100.
+
+Process notes: the verifier wrote the A5 series before opening EXP-513, but read that file whole, so it also saw other dates' rows at this sensor; only the 30 Oct row was used. I (run thread) saw the 30 Oct row's onset and peak in a grep while finding the file, after both runs had finished and before scoring; I computed nothing from it.
