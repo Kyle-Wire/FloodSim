@@ -28,3 +28,6 @@ formLoss 6.05e-6 / 6.47e-6 (identical to absent); CPU fp64 with the band 1.39e-1
 device; it was never run on one before 712 (tracked results-gpu.json predates the section). Prediction (within x1.5,
 difference < 1e-6) held. As written in line 4, the BR-4 check now follows the wall-friction form (band drift <= no-band
 drift + 1e-6 m/s), recorded as 712 A1: a check change after a fail, disclosed here. Real-GPU confirmation = EXP-2026-715.
+- 16 Dec ~16:05Z: `--only bridge` on SwiftShader with the 712 A1 check PASS (2,072 s): afflux GPU 0.0774 = CPU 0.0774 m,
+  still vmax 6.4e-6 vs no band 6.3e-6 m/s, off identical, refusals true, mass 4.2e-6. Real GPU = EXP-2026-715 (run
+  FLOOD-NEUTRAL-20261216-0002, queued 16 Dec ~15:55Z at aaaf246).
