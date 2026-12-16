@@ -34,3 +34,22 @@ gradient was held. The street rows have NOT yet been split at the break.
 5. **Cost.** Cloud CPU, seconds. Cheaper test: none.
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~01:55Z (`benchmarks/tidal/edge/gauge_step.py`, `gauge_step.json`). Gauge only, one year each side of the
+break (706/704 tides): Rockaway Inlet minus Battery +0.040 m, Inwood minus Battery -0.024 m, Inwood minus Rockaway
+-0.058 m. Russell St 1 (54 floods before, 49 after): street minus Battery +0.016 m (90 % -0.008 to +0.029), minus Inwood
++0.015 (+0.009 to +0.023), minus Rockaway -0.024 (-0.031 to -0.013). Pooled from June 2023, sensor-centred (36/103):
+minus Battery -0.001 (-0.030 to +0.036), minus Rockaway -0.030 (-0.056 to -0.013).
+- Pass line: NO VERDICT. Both halves of "artefact" miss by a hair (Battery change 0.0156 against <= 0.015; Rockaway change
+  -0.0244 against < -0.025); "real" fails (Battery change below 0.025 with the interval spanning 0). Against the
+  predictions: street vs Battery and Inwood |change| <= 0.015: right for the pooled set, just over for Russell St 1;
+  vs Rockaway -0.03..-0.05: Russell -0.024 just short, pooled -0.030 inside.
+- What it says: the Rockaway Inlet record rose about 4 cm against both neighbours; the Hamilton streets rose about 1.5 cm
+  at most. So roughly 60 % or more of the step is not in the streets. A gauge change (datum, sensor or site, perhaps
+  after the 29 Sep 2023 storm) is the likelier reading, but a part-real change cannot be ruled out from one sensor.
+- Rescore of EXP-301 with the step removed: wet median 1.64 -> 1.57 in (earlier period as reference; bias +0.39 ->
+  -0.45 in) or 1.76 in (later period as reference). The earlier period fits the streets better. EXP-306 gate with the
+  step removed: gradient no longer a lead (gain 0.07), year not found, wind still a LEAD (0.14 in).
+- Consequence (flag, not a fix): every replay with tideSite=01311875 after 2 Oct 2023 may carry an edge up to ~1.6 in
+  high; EXP-304 (15 Nov 2024, misses +1.9..+4.8 in, model too deep) is one. Next: the USGS site record for 01311875
+  (datum or gauge change notes around Oct 2023), which needs THE-COW (waterdata.usgs.gov is not reachable from the
+  cloud). No default changes.

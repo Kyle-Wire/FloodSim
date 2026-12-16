@@ -40,3 +40,22 @@ Approval: CPU only, under 1 h, DEV only, proposal pushed first: standing approva
 5. **Cost.** Cloud CPU, minutes; six CO-OPS hourly wind pulls. Cheaper test considered: none (this reuses EXP-301 rows).
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~01:45Z, commit 6723c22 (`benchmarks/tidal/edge/street_below.py`, table `street_below.csv` + sidecar, numbers
+`street_below.json`; gridzip-lab 6724c9b `physlib.residuals.gate`, 1,999 group-aware permutations, sidecar check clean).
+175 rows, 114 tides. Typical |y| 1.00 in (predicted 1.5-2: wrong, smaller); median y +0.19 in (in range). Per sensor
+median y: 161st +0.95, 102nd +1.87, Russell St 1 -0.27 in. Apart: Davenport 1 +9.5, Davenport 2 +11.9 (bowl: the
+bathtub overfills), 1st St/104th -5.4 in.
+- Shared within a tide: 0.84 (90 % 0.74-0.92; 42 tides with 2+ sensors wet). Predicted 0.4-0.7: wrong, higher. The
+  tide-to-tide part is almost all edge level, not ground or read.
+- Gate (bar 0.10 in, planted power 1.0): LEADS along-bay wind 3 h (rho -0.51, p 0.001, gain 0.14 in, 0.05-0.30) and
+  in-bay gradient Inwood-Rockaway (rho -0.73, p 0.001, gain 0.26 in). Real but small: 12 h wind, height above crest
+  (rho +0.49, NOT the fill-time sign: higher tides leave the street further below the gauge), year (+0.35).
+  Not found: cross wind, amplification over the Battery. Wind and gradient signs match line 2; magnitudes were larger
+  than predicted (wind -0.15..-0.40 predicted; gradient -0.1..-0.3 predicted).
+- Pass line: two leads. Before building anything, the inputs-first check: the date and gradient effects pointed at the
+  gauge, and a scan of the hw files (written up as EXP-2026-307 before the street rows were split) finds a +0.04 m step in
+  Rockaway Inlet against the Battery on 2 Oct 2023. With that step removed the gradient lead falls to "real but small"
+  (gain 0.07 in), year to "not found", and wind stays a LEAD (gain 0.14 in). The wind lead goes to EXP-2026-308.
+- Learned: the street sits below the Rockaway Inlet gauge mostly on tides after Oct 2023 (the gauge reads higher than
+  before against its neighbours) and on north-east wind tides (water pushed out of the bay toward the inlet). Chart:
+  project files flood-tidal/14-exp306-307-street-below-gauge.png.
