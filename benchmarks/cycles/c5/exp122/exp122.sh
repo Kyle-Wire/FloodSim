@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # FloodSim/EXP-2026-122 (coordinator approval relayed 16 Dec 07:41Z, cap 1.5 GPU h, DEV; run FLOOD-CAM-20261216-0002):
+# Re-proposed as FloodSim/EXP-2026-122-r2 (exp.py refused the withdrawn id), run FLOOD-CAM-20261216-0003 (coordinator 08:52Z).
 # Great Egg Harbor near Sicklerville 01410784, EXP-121's box (RT_BACKWATER_DS=3) with the 2 steps in rising order
 # (RT_STEP_ORDER=rising: fill 10 h + hold 5 h at 3.5 m3/s, then 10 h + 5 h at 14.6 m3/s; 30 h simulated), ONE 2 m run, checked
 # on the P2 rules from tool fields (check.mjs), NOT SCORED here; outputs filed under exp122/01410784/ for the independent verifier.
 # exp121/exp121.sh with: new run id, cap 5400 s, estimate from EXP-121's measured 2740 s per 20 h (x 30/20), and at the cap the
 # run is stopped (its runs/_checkpoint kept) and filed as a paused partial. Queue: CHI wait_for_gpu.sh's gpu_queue only (08:15Z).
-export SPARC_EXP=FloodSim/EXP-2026-122 SPARC_RUN_ID=FLOOD-CAM-20261216-0002 SPARC_LIVE_LOG=/c/Users/kylew/sparc-live/logs/Flood--FLOOD-CAM-20261216-0002.log
+export SPARC_EXP=FloodSim/EXP-2026-122-r2 SPARC_RUN_ID=FLOOD-CAM-20261216-0003 SPARC_LIVE_LOG=/c/Users/kylew/sparc-live/logs/Flood--FLOOD-CAM-20261216-0003.log
 export SPARC_PYTHON=/c/Python314/python.exe FLOODSIM_PYTHON=C:/Python314/python.exe FLOODSIM_OSM_DIR=C:/Users/kylew/sparc-data/osm
 [ -n "$USGS_API_KEY" ] || . /c/Users/kylew/rt2-runner/key.sh
 FS=/c/Users/kylew/FloodSim-c5; cd $FS || exit 9
@@ -21,9 +22,9 @@ commit() { git add $X; git commit -q -m "$1
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && push; }
 c520() { powershell.exe -NoProfile -Command "@(Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | ?{ \$_.CommandLine -match 'probe-run\.mjs' }).Count" | tr -dc '0-9'; }
-echo "$(date -u +%FT%TZ)  EXP-2026-122 runs as FLOOD-CAM-20261216-0002: Live log Flood--FLOOD-CAM-20261216-0002.log (rule 4 name)" >> /c/Users/kylew/sparc-live/logs/Flood--river-exp122.log
+echo "$(date -u +%FT%TZ)  EXP-2026-122 runs as FLOOD-CAM-20261216-0003 (EXP-2026-122-r2): Live log Flood--FLOOD-CAM-20261216-0003.log (rule 4 name)" >> /c/Users/kylew/sparc-live/logs/Flood--river-exp122.log
 say "EXP-2026-122 start: FloodSim-c5 $(git rev-parse --short HEAD) on $BR; Sicklerville $id short box (3 D/S), 2 steps rising, one 2 m run; cap $CAP s"
-say "queue: CHI gpu_queue only (coordinator 08:15Z); the 305-r2 hold is kept outside this runner (yield-wait.sh)"
+say "queue: CHI gpu_queue only (coordinator 08:15Z); 305-r2 hold lifted by the coordinator 08:52Z (GPU free, 305-r2 on a CPU check)"
 [ -f $D/p3-tools.json ] && { say "[1/1] already filed"; say "ALL_DONE"; exit 0; }
 # Queue (coordinator 08:15Z): no queue-ahead logic of our own; CHI wait_for_gpu.sh's one gpu_queue (c8bfff4+) decides the order.
 need=$(awk 'BEGIN{ printf "%d", 2740*30/20 }')

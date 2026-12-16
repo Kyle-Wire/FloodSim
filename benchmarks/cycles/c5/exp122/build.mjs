@@ -46,6 +46,6 @@ const { name, project, lines } = projectFor(pl, 'A'), dir = path.join(projectsDi
 fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(path.join(dir, 'project.json'), JSON.stringify(project, null, 1));
 fs.writeFileSync(path.join(dir, 'analysis.geojson'), JSON.stringify(lines));
-fs.writeFileSync(path.join(dir, 'rt1.json'), JSON.stringify({ made: new Date().toISOString(), config: 'A', experiment: 'FloodSim/EXP-2026-122', rtBackwaterDs: 3, rtStepOrder: 'rising', rtRiseFillMin: 600, ...pl, ring: undefined }, null, 1));
+fs.writeFileSync(path.join(dir, 'rt1.json'), JSON.stringify({ made: new Date().toISOString(), config: 'A', experiment: 'FloodSim/EXP-2026-122-r2', rtBackwaterDs: 3, rtStepOrder: 'rising', rtRiseFillMin: 600, ...pl, ring: undefined }, null, 1));
 console.log(`${id}: wrote "${name}" (dxSel ${dx}; plan = filed P1 plan: ${(pl.boxCells / 1e6).toFixed(2)} M cells, steps ${pl.steps.map(q => q[0].toFixed(1) + ' x ' + q[1] + ' min').join(' then ')} (fill ${pl.fill.q} m3/s ${pl.fill.hours} h), hold ${pl.holdMin} min, ${pl.totalH.toFixed(1)} h${S.peakref ? ', RT_PEAKREF' : ''})`);
 console.log(`PROJECT ${name}`);

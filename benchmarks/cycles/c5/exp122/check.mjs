@@ -27,7 +27,7 @@ fs.mkdirSync(outDir, { recursive: true });
 const triggers = [];
 if (!hasGC) {
   triggers.push('gauge dropped by the app (no gauge_cells.json: gauge cell a wall, outside the ring or off the grid)');
-  const out = { experiment: 'FloodSim/EXP-2026-122', stage, run, project: argv[0], site: rt1.site.id, gaugeCellsFile: false, notScored: triggers, p2: stage === 'p2' ? { pass: false, why: triggers[0] } : undefined };
+  const out = { experiment: 'FloodSim/EXP-2026-122-r2', stage, run, project: argv[0], site: rt1.site.id, gaugeCellsFile: false, notScored: triggers, p2: stage === 'p2' ? { pass: false, why: triggers[0] } : undefined };
   fs.writeFileSync(path.join(outDir, `${stage}-tools.json`), JSON.stringify(out, null, 1)); console.log(`${rt1.site.id} ${stage}: NOT SCORABLE: ${triggers[0]}`); process.exit(0);
 }
 const gc = J(gcFile), lines = fs.existsSync(path.join(rd, 'lines.json')) ? J(path.join(rd, 'lines.json')) : [];
@@ -78,11 +78,11 @@ if (!frames.ok) triggers.push(why.at(-1));
 if (stage === 'p3' && why.length) triggers.push('P2 rule on this run: ' + why.join('; '));
 { const up = [...sc.levels].sort((p, q) => p.qIn - q.qIn); for (let i = 1; i < up.length; i++) if (!(up[i].z > up[i - 1].z)) triggers.push(`level does not rise with flow from ${up[i - 1].qIn} to ${up[i].qIn} m3/s (EXP-122 rule in place of Revision 4's falls rule)`); }
 if (!(usedNear > 0)) triggers.push('no used gauge cell within 50 m (gauge cell a wall or dry ground)');
-const out = { experiment: 'FloodSim/EXP-2026-122', stage, run, project: argv[0], site: rt1.site.id, commit: summary.commit, gaugeCellsFile: true, gaugeCellsWithin50m: sc.gaugeCellsWithin50m, usedGaugeCellsWithin50m: usedNear,
+const out = { experiment: 'FloodSim/EXP-2026-122-r2', stage, run, project: argv[0], site: rt1.site.id, commit: summary.commit, gaugeCellsFile: true, gaugeCellsWithin50m: sc.gaugeCellsWithin50m, usedGaugeCellsWithin50m: usedNear,
   steady: sc.steady, setup: sc.setup, entry: inf.map(f => f.name), steps, frames, books, edge, planEdgeLowCount: rt1.edgeLow?.length ?? null,
   p2: stage === 'p2' ? { pass: why.length === 0, why: why.join('; ') || null, rule: 'rt3/REGISTRATION.md item 5 + Revision 2' } : undefined, p2RuleOnThisRun: stage === 'p3' ? { pass: why.length === 0, why: why.join('; ') || null } : undefined,
   notScored: triggers, wallClockS: summary.results?.wallClockS, simulatedS: summary.results?.simulatedS };
 fs.writeFileSync(path.join(outDir, `${stage}-tools.json`), JSON.stringify(out, null, 1));
-if (stage === 'p3') fs.writeFileSync(path.join(outDir, 'levels.json'), JSON.stringify({ experiment: 'FloodSim/EXP-2026-122', run, note: 'rt2/score.mjs levels per step, measurements left out; model levels for the independent verifier (not compared here)', steady: sc.steady, setup: sc.setup, levels: sc.levels }, null, 1));
+if (stage === 'p3') fs.writeFileSync(path.join(outDir, 'levels.json'), JSON.stringify({ experiment: 'FloodSim/EXP-2026-122-r2', run, note: 'rt2/score.mjs levels per step, measurements left out; model levels for the independent verifier (not compared here)', steady: sc.steady, setup: sc.setup, levels: sc.levels }, null, 1));
 console.log(`${rt1.site.id} ${stage}: ${sc.steady}; setup ${sc.setup}; ${stage === 'p2' ? `P2 ${why.length ? 'FAIL: ' + why.join('; ') : 'PASS'}; ` : ''}books gap ${(100 * books.gapShareOfInflow).toFixed(5)} % of water in; frames ${frames.ok ? 'ok' : 'MISSING'} (${frames.readings} readings); rim wet > 5 cm: inflow ${edge.inflow}, outlet ${edge.outlet}, side ${edge.side}; not-scored triggers: ${triggers.length ? triggers.join('; ') : 'none'}`);
 for (const s of steps) console.log(`  step ${s.step}: q in ${s.qIn} m3/s, outlet ${s.qOutlet} (${(100 * s.outletShareOfInflow).toFixed(1)} %), gaugeShare ${s.gaugeShare}, steady ${s.steadyLevel && s.steadyFlow && s.rising}, deep cells ${s.deepCells}, samples ${s.samples}`);
