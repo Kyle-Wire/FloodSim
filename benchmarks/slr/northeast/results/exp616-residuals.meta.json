@@ -1,0 +1,67 @@
+{
+ "schema": "physlib-residual-table/1",
+ "engine": "FloodSim tide-reach screen (benchmarks/slr/northeast/reach1m.py, 1 m 3DEP)",
+ "commit": "d9cd96c",
+ "run": "EXP-2026-616 (cloud CPU, 16 Dec 2026)",
+ "bucket": "DEV",
+ "y": "y",
+ "unit": "m",
+ "y_def": "model minus observed: 1 m connected spill level at the sensor's street low point minus the gauge level at which FloodNet logs dry-weather tidal floods (tidal triage onset.csv, DEV days only); positive = the screen needs a higher tide than the one that floods the street (a missed flood)",
+ "obs": "z0",
+ "pred": "S",
+ "groups": "nta",
+ "coords": null,
+ "order": null,
+ "inputs": {
+  "bath_gap": {
+   "unit": "m",
+   "meaning": "spill level minus ground at the low point (depth of the hollow)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "behind": {
+   "unit": "0/1",
+   "meaning": "low point lies >= 0.10 m below its spill level",
+   "uses_obs": false,
+   "cap": null
+  },
+  "z_low": {
+   "unit": "m NAVD88",
+   "meaning": "lowest 1 m lidar ground within 10 m of the sensor",
+   "uses_obs": false,
+   "cap": null
+  },
+  "dist_water_m": {
+   "unit": "m",
+   "meaning": "distance from the low point to the nearest tidal-water seed cell",
+   "uses_obs": false,
+   "cap": null
+  },
+  "gauge_km": {
+   "unit": "km",
+   "meaning": "distance to the gauge the onset is referred to",
+   "uses_obs": false,
+   "cap": null
+  },
+  "gauge_code": {
+   "unit": "code",
+   "meaning": "onset gauge 0 Battery 1 Kings Point 2 Sandy Hook",
+   "uses_obs": true,
+   "cap": null
+  },
+  "offset_in": {
+   "unit": "in",
+   "meaning": "FloodNet sensor ground height above the local low point (metadata)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "csi": {
+   "unit": "-",
+   "meaning": "critical success index of the one-threshold onset (built from the flood record)",
+   "uses_obs": true,
+   "cap": null
+  }
+ },
+ "bar": null,
+ "note": "gauge_code is the gauge the tidal thread picked by best fit to the floods, so it is marked uses_obs. Protocol 54S."
+}

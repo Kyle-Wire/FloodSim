@@ -1,0 +1,101 @@
+{
+ "exp": "EXP-2026-613",
+ "box": "nyc",
+ "lidar": [
+  "NY_CMPG_2013",
+  "NY_LongIsland_Z18_2014"
+ ],
+ "blocks": 263,
+ "mosaic": [
+  52000,
+  46000
+ ],
+ "utm_box": [
+  562000,
+  4480000,
+  608000,
+  4532000
+ ],
+ "cap_m": 4.5,
+ "levels": {
+  "today-2026": {
+   "8518750": 0.862,
+   "8516945": 1.262,
+   "8531680": 0.912,
+   "8517201": 1.007
+  },
+  "Intermediate-2050": {
+   "8518750": 1.105,
+   "8516945": 1.495,
+   "8531680": 1.185,
+   "8517201": 1.28
+  },
+  "Intermediate-2100": {
+   "8518750": 1.895,
+   "8516945": 2.265,
+   "8531680": 2.025,
+   "8517201": 2.12
+  },
+  "High-2100": {
+   "8518750": 2.705,
+   "8516945": 3.075,
+   "8531680": 2.835,
+   "8517201": 2.93
+  }
+ },
+ "regions": {
+  "nyc-ny": {
+   "today-2026": {
+    "reached_km2": 3.114,
+    "behind_km2": 0.043,
+    "bath_only_km2": 1.264,
+    "bathtub_km2": 4.378
+   },
+   "Intermediate-2050": {
+    "reached_km2": 7.231,
+    "behind_km2": 0.402,
+    "bath_only_km2": 2.457,
+    "bathtub_km2": 9.688
+   },
+   "Intermediate-2100": {
+    "reached_km2": 28.071,
+    "behind_km2": 4.505,
+    "bath_only_km2": 6.376,
+    "bathtub_km2": 34.446
+   },
+   "High-2100": {
+    "reached_km2": 71.801,
+    "behind_km2": 13.346,
+    "bath_only_km2": 11.588,
+    "bathtub_km2": 83.389
+   }
+  }
+ },
+ "coverage": {
+  "nyc-ny": {
+   "reached_hi_10m_land_m2": 87441300,
+   "with_1m_m2": 87438600,
+   "share": 1.0,
+   "domain_km2": 476.45,
+   "domain_with_1m_km2": 393.48,
+   "land_in_domain_km2": 195.45
+  },
+  "gaps": []
+ },
+ "spot": {
+  "nyc-staten-east-shore": {
+   "spill_10m": 1.778,
+   "spill_1m_crop_610": 1.96,
+   "spill_1m_mosaic": 1.96,
+   "diff_vs_610_crop": 0.0,
+   "behind_cells": 156402
+  },
+  "nyc-broad-channel": {
+   "spill_10m": 1.266,
+   "spill_1m_crop_610": 1.83,
+   "spill_1m_mosaic": 1.83,
+   "diff_vs_610_crop": 0.0,
+   "behind_cells": 378053
+  }
+ }
+}

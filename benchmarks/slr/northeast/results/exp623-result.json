@@ -1,0 +1,48 @@
+{
+ "exp": "EXP-2026-623",
+ "tol_m": 0.15,
+ "zmax": 2.0,
+ "top_q": 0.9,
+ "top_hw": {
+  "battery": 1.043,
+  "kingspt": 1.458,
+  "sandyhook": 1.094,
+  "northchannel": 1.189
+ },
+ "n_candidates": 65,
+ "planted": {
+  "n": 6,
+  "PASS": true
+ },
+ "U": {
+  "n": 7,
+  "inside": 3,
+  "below_range": 3,
+  "above_range": 1,
+  "from_below": 6,
+  "overland_within": 0,
+  "bathtub_within": 1,
+  "shuffle_inside": 0.5,
+  "inside_share": 0.429,
+  "boot90": [
+   0.143,
+   0.8
+  ],
+  "loo_nta": {
+   "QN1003": 0.6,
+   "SI0202": 0.333,
+   "SI0191": 0.333,
+   "BK0601": 0.4,
+   "BK1302": 0.5
+  },
+  "n_nta": 5
+ },
+ "readout": {
+  "bathtub_says_floods": 37,
+  "bathtub_says_floods_and_none": 32,
+  "overland_says_floods": 8,
+  "overland_says_floods_and_none": 7,
+  "floods_overland_missed": 6
+ },
+ "verdict": "FAIL"
+}

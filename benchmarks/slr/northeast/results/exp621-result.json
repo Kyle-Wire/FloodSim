@@ -1,0 +1,103 @@
+{
+ "exp": "EXP-2026-621",
+ "rows": [
+  {
+   "name": "Q - Beach Channel Dr/Beach 38th St",
+   "S": 1.65,
+   "z_low": 1.16,
+   "hollow_km2": 0.0337,
+   "hollow_hits_window_edge": false,
+   "n_spill": 4,
+   "narrow": 0,
+   "spill_dist_min_m": 73.0,
+   "spill_dist_med_m": 74.0,
+   "verdict": "BROAD",
+   "nearest_spill_lonlat": [
+    -73.77137,
+    40.59571
+   ]
+  },
+  {
+   "name": "Q - Beach 35 St/Beach Channel Dr",
+   "S": 1.65,
+   "z_low": 1.12,
+   "hollow_km2": 0.0337,
+   "hollow_hits_window_edge": false,
+   "n_spill": 4,
+   "narrow": 0,
+   "spill_dist_min_m": 311.0,
+   "spill_dist_med_m": 315.0,
+   "verdict": "BROAD",
+   "nearest_spill_lonlat": [
+    -73.77138,
+    40.59585
+   ]
+  },
+  {
+   "name": "Q - Beach 84 St (2)",
+   "S": 1.57,
+   "z_low": 0.81,
+   "hollow_km2": 0.0073,
+   "hollow_hits_window_edge": false,
+   "n_spill": 1,
+   "narrow": 0,
+   "spill_dist_min_m": 40.0,
+   "spill_dist_med_m": 40.0,
+   "verdict": "BROAD",
+   "nearest_spill_lonlat": [
+    -73.80977,
+    40.59213
+   ]
+  },
+  {
+   "name": "Q - Beach 84 St",
+   "S": 1.57,
+   "z_low": 0.87,
+   "hollow_km2": 0.0073,
+   "hollow_hits_window_edge": false,
+   "n_spill": 1,
+   "narrow": 0,
+   "spill_dist_min_m": 81.0,
+   "spill_dist_med_m": 81.0,
+   "verdict": "BROAD",
+   "nearest_spill_lonlat": [
+    -73.80977,
+    40.59213
+   ]
+  },
+  {
+   "name": "Q - Church Rd/E 6th Rd",
+   "S": 1.54,
+   "z_low": 0.63,
+   "hollow_km2": 0.1135,
+   "hollow_hits_window_edge": false,
+   "n_spill": 2,
+   "narrow": 0,
+   "spill_dist_min_m": 220.0,
+   "spill_dist_med_m": 221.0,
+   "verdict": "BROAD",
+   "nearest_spill_lonlat": [
+    -73.81832,
+    40.60725
+   ]
+  },
+  {
+   "name": "Q - Beach Chn Dr/ Beach 59th St",
+   "S": 1.69,
+   "z_low": 1.15,
+   "hollow_km2": 0.0101,
+   "hollow_hits_window_edge": false,
+   "n_spill": 2,
+   "narrow": 0,
+   "spill_dist_min_m": 43.0,
+   "spill_dist_med_m": 44.0,
+   "verdict": "BROAD",
+   "nearest_spill_lonlat": [
+    -73.78976,
+    40.59397
+   ]
+  }
+ ],
+ "narrow_sites": 0,
+ "verdict": "FAIL"
+}

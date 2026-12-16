@@ -1,0 +1,1 @@
+{"ref":"zero-inertia 1D","h0":0.09,"n":0.035,"dx":0.125,"dt":0.5,"out":[{"t":60,"front":24.385,"volPerWidth":1.606},{"t":300,"front":70.243,"volPerWidth":4.6606},{"t":600,"front":111.185,"volPerWidth":7.3866},{"t":1800,"front":230.69,"volPerWidth":15.3427},{"t":3600,"front":365.884,"volPerWidth":24.3427},{"t":7200,"front":580.494,"volPerWidth":38.6293}]}

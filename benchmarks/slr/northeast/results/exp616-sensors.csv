@@ -1,0 +1,24 @@
+sid,name,gauge,z0,csi,per_yr,nta,offset_in,gauge_km,lat,lon,z_low,S,z_at,wall,dist_water_m,lowpt_off_m,y,y_bathtub,behind,bath_gap,primary,gauge_code
+Q-161st-ave-99th-st-1a5q80,Q - 161st Ave/99th St,sandyhook,1.283,0.783,11.2,QN1003,22.95,25.8,40.656567,-73.833553,1.11,1.28,1.3,False,42.4,5.8,-0.003,-0.173,1,0.17,1,2
+Q-beach-channel-dr-beach-38th-st-1zduho,Q - Beach Channel Dr/Beach 38th St,battery,1.235,0.75,4.4,QN1401,6.5,23.7,40.595733,-73.770498,1.16,1.65,1.43,False,259.0,4.1,0.415,-0.075,1,0.49,1,0
+Q-102nd-st-160th-ave-1a5ng0,Q - 102nd St/160th Ave,sandyhook,1.257,0.717,17.6,QN1003,11.77,26.1,40.658779,-73.831185,1.07,1.23,1.31,False,46.0,7.3,-0.027,-0.187,1,0.16,1,2
+Q-beach-35-st-beach-channel-dr-1oeug0,Q - Beach 35 St/Beach Channel Dr,sandyhook,1.212,0.714,15.0,QN1401,6.97,25.0,40.596618,-73.767808,1.12,1.65,1.22,False,129.4,9.0,0.438,-0.092,1,0.53,1,2
+Q-beach-84th-st-beach-channel-dr-2nf0xc,Q - Beach 84 St (2),sandyhook,0.992,0.674,103.3,QN1402,5.39,21.8,40.591699,-73.809929,0.85,1.57,0.91,False,57.0,10.0,0.578,-0.142,1,0.72,1,2
+Q-beach-84-st-0me680,Q - Beach 84 St,sandyhook,1.036,0.67,88.7,QN1402,8.27,21.8,40.59136,-73.80996,0.87,1.57,1.03,False,82.3,8.1,0.534,-0.166,1,0.7,1,2
+Q-church-rd-e-6th-rd-2jvgso,Q - Church Rd/E 6th Rd,sandyhook,1.247,0.667,8.1,QN1403,10.35,22.6,40.60918,-73.817947,0.63,1.54,0.82,False,158.8,3.2,0.293,-0.617,1,0.91,1,2
+Q-1st-st-104th-st-1a5t00,Q - 1st St/104th St,sandyhook,1.305,0.632,8.1,QN1003,11.89,26.0,40.655908,-73.828642,0.87,1.38,1.31,False,31.3,6.4,0.075,-0.435,1,0.51,1,2
+Q-davenport-ct-2-07znk0,Q - Davenport Ct 2,sandyhook,1.326,0.625,6.8,QN1003,9.25,25.7,40.653387,-73.830559,0.88,1.31,1.06,False,55.0,6.7,-0.016,-0.446,1,0.43,1,2
+BX-ditmars-st-hunter-ave-1kwrk0,BX - Ditmars St/Hunter Ave 2,kingspt,1.336,0.619,108.1,BX1003,0.94,4.8,40.849297,-73.789528,1.16,1.16,1.38,False,13.6,9.0,-0.176,-0.176,0,0.0,1,1
+Q-brookville-blvd-rockaway-blvd-1-23ndo0,Q - Brookville Blvd/ Snake Rd 1,sandyhook,1.084,0.612,49.4,QN1307,12.24,29.8,40.6439,-73.74448,0.58,0.58,0.99,False,0.0,4.2,-0.504,-0.504,0,0.0,1,2
+Q-russell-st-1-07zqc0,Q - Russell St 1,sandyhook,1.201,0.548,19.6,QN1003,6.1,25.7,40.654312,-73.831566,1.04,1.2,1.22,False,19.9,6.3,-0.001,-0.161,1,0.16,1,2
+Q-davenport-ct-1-07zks0,Q - Davenport Ct 1,sandyhook,1.342,0.509,8.3,QN1003,6.97,25.7,40.653387,-73.830559,0.88,1.31,1.06,False,55.0,6.7,-0.032,-0.462,1,0.43,1,2
+Q-beach-59th-st-beach-channel-dr-1zbc0d,Q - Beach Chn Dr/ Beach 59th St,sandyhook,1.146,0.48,24.8,QN1402,0.59,23.4,40.59408,-73.78921,1.15,1.69,1.2,False,84.4,4.5,0.544,0.004,1,0.54,1,2
+Q-norton-dr-westbourne-ave-1-2wif1c,Q - Norton Dr/ Westbourne Ave,kingspt,1.662,0.2,19.9,QN1401,1.3,22.4,40.608866,-73.768734,0.68,0.68,1.23,False,4.2,10.0,-0.982,-0.982,0,0.0,0,1
+Q-russell-st-2-07zt40,Q - Russell St 2,battery,1.332,0.167,21.5,QN1003,30.87,16.2,40.654254,-73.831736,1.01,1.2,1.2,False,23.4,4.1,-0.132,-0.322,1,0.19,0,0
+SI-bedford-ave-kiswick-st-1j3pw0,SI - Bedford Ave/Kiswick St,kingspt,2.178,0.125,2.7,SI0202,9.13,38.2,40.575318,-74.095266,0.64,2.56,1.11,False,956.9,5.7,0.382,-1.538,1,1.92,0,1
+BX-cross-st-minnieford-ave-1kwos0,BX - Cross St/Minnieford Ave,sandyhook,1.488,0.105,6.5,BX1003,7.2,46.8,40.853159,-73.788843,3.1,3.79,4.5,False,83.3,9.2,2.302,1.612,1,0.69,0,2
+SI-baden-pl-mapleton-ave-1dejs0,SI - Baden Pl/ Mapleton Ave,kingspt,2.178,0.1,3.0,SI0202,10.43,38.1,40.573189,-74.090386,0.46,2.56,0.55,False,485.0,9.2,0.382,-1.718,1,2.1,0,1
+SI-grimsby-st-mapleton-ave-1de5w0,SI - Grimsby St/ Mapleton Ave,kingspt,2.178,0.077,3.9,SI0202,7.68,38.1,40.574836,-74.093448,0.3,2.56,0.45,False,801.6,6.7,0.382,-1.878,1,2.26,0,1
+Q-brookville-blvd-149th-ave-3-23nfdo,Q - Brookville Blvd/ Snake Rd 3,kingspt,1.878,0.077,12.4,QN1307,13.82,18.0,40.649528,-73.74561,0.68,0.68,0.92,False,0.0,10.0,-1.198,-1.198,0,0.0,0,1
+SI-quincy-ave-iona-st-1deh00,SI - Quincy Ave/Iona St,kingspt,2.178,0.019,16.1,SI0202,3.7,37.5,40.576402,-74.084275,0.26,2.56,0.45,False,328.8,9.5,0.382,-1.918,1,2.3,0,1
+Q-brookville-blvd-rockaway-blvd-2-23nei0,Q - Brookville Blvd/ Snake Rd 2,battery,1.401,0.0,25.9,QN1307,12.83,23.7,40.6437,-73.7442,0.48,0.48,0.92,False,0.0,9.9,-0.921,-0.921,0,0.0,0,0

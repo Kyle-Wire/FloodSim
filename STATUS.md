@@ -41,10 +41,24 @@ Classifications follow Section 14 of the standard; evidence is the climate-home-
 ## 3. Known Errors (cross-type)
 
 - **FLD-E1 Free off-site outlets drain tide boxes.** LaPlace runs lost 0.84-1.12 million m3 in 12 h through 16 outlets
-  below the tide; Hamilton tide-only lost 0.30 million m3. Fix exists behind `shoreOutfalls` (tidal); not default.
+  below the tide; Hamilton tide-only lost 0.30 million m3. Fix exists behind `shoreOutfalls` (tidal); not default. It holds an overland tide at still water but leaks at
+  start-up (FLD-E5; EXP-2026-600).
   Owner: Compound (interface), with Tidal and Sea-level rise.
-- **FLD-E2 Tide-edge surface books** 2e-6 to 2e-4. Cause unknown. Owner: Core.
+- **FLD-E2 Tide-edge surface books** 2e-6 to 2e-4 on GPU. Cause unknown; the CPU reference closes to ≤ 3e-12 on 40 tide-edge
+  sandbox runs, so suspect the GPU path. Owner: Core.
 - **FLD-E4 Synthetic grate in the water (from compound EXP-2026-505, 12 Dec; EXP-205/207 16 Dec: 56-99 % of capture in tidal boxes, guard `gutterDrop` built off by default, Hamilton T3 owed by tidal/compound).** src/drainage.js puts a synthetic grate on the lowest non-building cell within 3 cells of its street node (`lowest(n.p, 3)`), with no water-mask or height guard. At Hamilton Beach two such grates sat on the canal bed (-1.62 m) and took 56 % of all inlet capture in a tide run. Owner: Street ponding (drain settings). Guard to be proposed and tested before any change.
+- **FLD-E5 Gated outfall leaks and SWMM books miss.** A tide-gated off-site outlet shut from t=0 passed 77 m³ (3.4 % of inflow)
+  in the first 30 min of an overland-tide sandbox, SWMM continuity -15.8 % (83 in, 19 stored, 77 out; EXP-2026-600,
+  `node benchmarks/slr/sandbox/run.mjs --cases gated`). Likely the same family as TSH3 (-4 to -13 %) and K7/K14 (-1.2 %).
+  Owner: Core (coupler / SWMM gated outfalls), with Tidal and Compound.
+- **FLD-E6 Shallow overflow starved at bed steps.** Where a bed step taller than the flow sits just upstream of a lip
+  (1 m lidar makes curbs, embankment edges and road shoulders steps), the CPU reference solver passes 0.57-0.95 of the
+  ideal weir discharge at 5 cm head, falling with step height over head (Δz/H 1 → 0.95, 5 → 0.69, 20 → 0.57); the same
+  rise ramped over 10 m gives 0.99-1.03 of the hydraulics reference. Halving the cell barely helps. Signature of
+  hydrostatic reconstruction at large steps (Morales de Luna et al., arXiv:1210.6265). GPU path uses the same method,
+  not run. Effect: shallow spills over sharp steps (curbs, canal and channel banks, embankment edges) run too slow; at the LaPlace
+  L1 rim it costs only ~4 % (EXP-2026-603), so it is not L1's cause. EXP-2026-602,
+  `node benchmarks/slr/sandbox/lip.mjs` and `lip-diag.mjs`. Owner: Core (shared numerics), with Sea-level rise.
 - **FLD-E3 Synthetic drains.** Assumed grate positions recall 0.31 of real NYC basins (corner rule 0.63). Owner: Street ponding.
 - **FLD-E4 Unsurveyed river beds.** No gauge-free predictor of bed depth found (P10). Product fallback: a stated ± range. Owner: River.
 
@@ -448,16 +462,141 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
   hashes, cityDrains), then the Beach 35 T3 with tidal's twin (cap 1 GPU h); consider a CPU look at CI with gutterDrop.
 
 ## Sea-level rise
-Owner: the sea-level thread (last: "Build and test sea-level rise flooding"). Record: `benchmarks/slr/FASTLOOP.md` (A1-A7).
+Owner: the sea-level rise thread of the current cycle. Cycles 1-5 CLOSED (12-16 Dec 2026). **Cycle 7 ("Improve sea-level rise flooding, cycle 7", 16 Dec 2026)**: EXP 622-625, held-out check of fix A, seed leak under fix B. **Cycle 6 ("Improve sea-level rise flooding, cycle 6", 16 Dec 2026)**: EXP 616-621, first measured test of the report rule. **Cycle 5 ("Improve sea-level rise flooding for Northeast reports", 16 Dec 2026)**: EXP 613-615, region northeast-1. Record: `benchmarks/slr/FASTLOOP.md` (A1-A7), `benchmarks/slr/northeast/`, `benchmarks/slr/REPORT-RULE.md` (proposed, clause 1 revised), experiments 600-615.
 
-- Tide-gauge method passes held-out (slr-test1: 12 gauges). Philadelphia samples are not reached by the tide (report record F8).
-- LaPlace box A7 FAIL: free outlets drained the box (FLD-E1), books 1.3e-4 / 2.0e-4, start-up wave 6 mm over.
-- Next: rerun L1/L2 only after off-site outlets hold the edge level; rule "settled site depth within 0.05 m of still water".
+Cycle 7 (16 Dec 2026, northeast-1; branch claude/project-thread-vyo1oi, includes cycle 6's 825n73 = PR 112)
+- EXP-2026-622 (T1, DEV): fix A's range [z_low, S] on 17 tidally-flagged FloodNet sensors never used by 616-621. FAIL,
+  5/17 inside, shuffled ranges 36.5 % vs 29.4 %. 11/17 "flood" below their own ground: shallow events at ordinary tides
+  (median 56th pct), not tide floods; at big-tide events 20/23 inside (post hoc). Chart `northeast/results/exp622-heldout-range.png`.
+- EXP-2026-623 (T1): untagged sensors, tide flood defined first (dry, top-decile high water). FAIL, 3/7, shuffle 50 %;
+  storms slip past the rain proxy. Bathtub calls 37 low untagged sensors, 32 never log a tide flood. FloodNet events
+  cannot carry a clean held-out test of A as built; A unconfirmed (still in force as a stated range).
+- EXP-2026-624 (T0): fix B's reached-by-today class at FloodNet sensors. FAIL: 12 classed, 3 flood >= 50/yr, 8 < 25.
+  Davenport Ct (Hamilton Beach) = seed leak: 1 m land cells inside a 10 m seed became seeds once Jamaica Bay took
+  North Channel's MHHW. Six others have a real 1 m path yet rarely flood (lidar 2013-14 vintage? structures?).
+- EXP-2026-625 (T0): `reach1m.py SEEDS=open` (seeds only no-lidar or z <= 0 inside the 10 m seed). PASS: Davenport S
+  0.92 -> 1.31 m (onset 1.33-1.34), NYC 2100 Int reach -0.04 %, today -8.9 %, no 616 primary S fell. Default unchanged;
+  proposed change C in `REPORT-RULE.md` (Kyle's, the rule is in force). Chart `results/exp624-625-reached-today.png`.
+- Next (cycle 8): explain the six real-path dry streets (post-Sandy street raising, bulkheads; FloodNet uptime), a
+  lidar-void rule for sensors at the water's edge (160th Ave, Kent St pick z = -1.62 m), per-address class lookup with C.
 
+Cycle 6 (16 Dec 2026, northeast-1; branch claude/project-thread-825n73, built on cycle 5's 4zkgoz)
+- EXP-2026-616 (T1, cloud CPU, DEV): FloodNet dry-weather tide onsets (tidal triage onset.csv) vs the 1 m spill level at
+  each street low point. FAIL by the line, 6 of 14 within 0.15 m. Two kinds: Hamilton Beach 6/6 within 0.08 m (land path
+  right); Rockaway bay side 6/6 flood 0.29-0.58 m early. Bathtub baseline 4/14. Never-wet sensors: screen 2 of 172
+  alarms, bathtub 6. Chart `benchmarks/slr/northeast/results/exp616-floodnet-onset.png`. Gate (gridzip-lab Protocol 54S):
+  no lead, 6 groups, planted power 0.33.
+- EXP-2026-620 (T0): DEP catch basins (2w2g-fk3i) do not split the two kinds (9/12, need 11): Hamilton Beach has basins
+  and the most outfalls.
+- EXP-2026-621 (T0): the Rockaway hollows are street grids with broad inland rims, no bulkhead line: no over-land path
+  reaches them at the flooding tide; water comes from below. At all 12 the onset lies between bathtub and spill.
+  Chart `results/exp621-rockaway-spill-cells.png`.
+- EXP-2026-619 (T0): tide level by water path + North Channel 8517201 (Jamaica Bay). PASS: Jamaica Bay reach +13.8 %,
+  NYC 2100 Int 26.8 → 28.1 km² (the old rule gave the bay the Battery's lower tide); 616 alarms 2 → 1. Default unchanged.
+- EXP-2026-617 (T0): NHD maps no conduit within 300 m of Eastwick's spill cell (nearest flowline ~1 km). FAIL; the
+  channel-end flag rests on terrain.
+- EXP-2026-618 (T0): NHD connectors/pipelines burned open: reach changes < 3 % in every region; spot spills unchanged.
+- Report rule IN FORCE (Kyle's card 16 Dec 18:37Z, "Yes, with both fixes"; CHI D97 A2) with fixes A (unconnected low
+  ground = a range, bathtub upper bound) and B (gauge by water path in NYC), `benchmarks/slr/REPORT-RULE.md`. Owed: A on new sensors.
+- Nothing kept or pinned; no engine code changed (benchmark scripts only: `exp616_floodnet.py`, `exp619_*.py`,
+  `exp620_basins.py`, `exp621_spill_cells.py`, `exp618_lines.py`, `reach1m.py BURN`, `GAUGE_BY=water`).
+- Next: check amendment A on sensors not used to find it (FloodNet's 44 other tide-flagged sensors with fewer floods, or
+  a second city's sensors); a Jamaica Bay tide that varies across the bay (NOAA's other bay stations); the per-address
+  class lookup from the 1 m map once the rule is in force.
+
+Cycle 5 (16 Dec 2026, northeast-1)
+- EXP-2026-613 (T0, cloud CPU): NYC tide reach on 1 m lidar, whole mosaic (`northeast/reach1m.py` + `pflood.cpp`,
+  priority flood, 3.5 min). PASS after A1 (NY_CMPG_2013 leaves the east Rockaways empty; filled from
+  NY_LongIsland_Z18_2014): coverage 100 %, 610 spot checks exact. Land reached at 2100 Int 26.8 km² (10 m: 35.5), behind a
+  spill 4.0, bathtub-only 6.2; 2050 Int 7.5 (11.0).
+- EXP-2026-615 (T0): the same for Philadelphia / Camden. PASS by the line (coverage 100 %; 2100 Int 5.26 vs 6.75 km²,
+  −22 %; Camden 4.96 vs 5.24). Eastwick / Tinicum's spill is 2.33 m on the whole mosaic, not 2.08: EXP-610's 1 m crop
+  check held crop edges at the 10 m level and echoed the 10 m answer (finding; the other three places hold). At 2100 Int
+  (W 2.28 m) Eastwick is not reached over land; its spill cell is a channel end (culvert / tide gate question).
+  Report rule clause 1 now: 1 m everywhere, 10 m never classes an address; channel-end flag.
+- EXP-2026-614 (T2, cloud SwiftShader WebGPU): sea level's walled tide boxes (EXP-602 lips, EXP-600 one-cell plain), GPU
+  `stageEdge` off/on vs CPU: PASS, on within 0.01 % everywhere, and off is the same (these boxes have no step or corner
+  jet at the edge). Sea level's stageEdge rerun for the default flip is done: no change on its cases.
+- Nothing kept or pinned; no engine code changed. CHI: SEA-LEVEL-RISE.md + ledger row `flood/slr-ne-tide-reach-1m`
+  on the CHI cycle 5 branch (includes CHI PR 252).
+
+Cycle 4 (16 Dec 2026, northeast-1)
+- EXP-2026-610 (T0, cloud): where the daily high tide reaches land, connected fill on the 3DEP 10 m DEM, NOAA MHHW +
+  2022 Interagency rise. Land reached at 2100 Intermediate: Philadelphia 6.8 km², Camden County 5.2, NYC 35.5 (bathtub
+  would add 2.5 / 1.9 / 4.9 km² of unconnected low ground). Top hollows re-measured on 1 m lidar: Philadelphia (Eastwick /
+  Tinicum, S 2.08 m, ~2 M m³; south Delaware front) and Camden (Cooper River mouth, Pennsauken) hold within 0.12 m;
+  NYC (Staten Island east shore +0.18 m, Broad Channel +0.56 m) do not. PASS PA/NJ, FAIL NYC on the 1 m line: in NYC
+  spill levels must come from 1 m lidar. Chart `benchmarks/slr/northeast/results/exp610-northeast-screen.png`.
+- EXP-2026-611 (T1): the independent inertial reference on 2 m mean cells is within 11 % of 1 m at LaPlace (1.01× with
+  θ 0.7), ~10× cheaper: the fill-time estimator. 2×2 max cells fail (4× slow).
+- EXP-2026-612 (T2): Staten Island east-shore hollow (S 1.96 m, 126k m³) under July 2025 tides + 2100 Int rise. Planted
+  check first FAILED at θ 1 (the reference sloshes in deep ponds; A1: θ 0.7, de Almeida 2012, passes). Typical tides put in
+  0.6-2.9 %, spring tides ~34 % each; intake ∝ head^3.3; full in ~3 weeks of a summer month with no drains. FAIL by the
+  letter on peak wet surface (2.32 m after the ebb: steep-cell overshoot of the reference, above even the highest tide);
+  volume level stays 0.22 m below S. Chart `benchmarks/slr/northeast/results/exp612-staten-island-tides.png`.
+- Report rule written, PROPOSED (`benchmarks/slr/REPORT-RULE.md`): reach by connected fill on 1 m lidar; open ground =
+  bathtub; behind a spill, bathtub at W is an upper bound and the long-run level is the spill level, filled at a rate set
+  by the spring tides; estimate per place with the 2 m reference (volumes only). Needs a CHI D97 amendment and Kyle's OK.
+- Nothing kept or pinned; no engine code changed. Next: locate the 612 overshoot cells (cheap); Philadelphia Eastwick
+  hollow under tides (2.0 M m³, 280k 2 m cells: ~6 h CPU on THE-COW, not cloud); a measured tide-on-land fill in NYC
+  (FloodNet, with the tidal thread) to test the rule; Core's GPU `stageEdge` (EXP-710) recheck on a saved tide-on-land
+  case (LaPlace L1) before tide-on-land GPU runs.
+
+Cycle 3 (16 Dec 2026, closed early for the operating-system rollout; written up here by cycle 4)
+- EXP-2026-607 (T1): the champion's sheet front on a flat Manning strip is within 3 % of an independent zero-inertia
+  reference (`sandbox/refs/zeroinertia.mjs`): flat ground is crossed in minutes, not weeks.
+- EXP-2026-608 (T0): no internal sills; 98 % of the 20,391 m³ LaPlace hollow lies behind ~127 m of rim at 1.866 m
+  (4.4 cm head). A weir estimate (~2 m³/s) is wrong: friction across the plateau behind the rim controls.
+- EXP-2026-609 (T2): an independent local-inertial model (`sandbox/refs/inertial2d.py`) on the same hollow: 431 m³ in 2 h
+  vs the champion's 341 (1.26×), same wet bands. VERDICT: the slow fill is the physics (fill ~4 days, n 0.02-0.07 gives
+  2-7). Cycle 4 re-check with the stable θ 0.7 form: 279 m³ (champion 1.22× faster); the verdict holds either way.
+- EXP-2026-606 (thinFilm on the real hollow): result not filed on any branch; superseded by 609 (withdrawn).
+
+Cycle 2 (12-16 Dec 2026)
+- EXP-2026-602 (T1/T2 CPU, 0 GPU): is L1's slow fill over a 5 cm lip physics or numerics? Both. FAIL on the short-crest
+  line (0.70-0.83 of the hydraulics reference); the long grass crest passes (0.90-0.92). Physics: a 5 cm overflow across
+  60 m of grass passes about a seventh of a weir's discharge. Numerics: a one-cell bed step before the lip costs up to
+  43 % more, growing with step height over head (FLD-E6, Core). Chart `benchmarks/slr/sandbox/results/lip-result.png`.
+- EXP-2026-603 (T0, cloud, 3DEP 1 m): the LaPlace lip is a long flat rim (355 faces at 1.86-1.91 m, lowest 1.866 m),
+  not a notch, with gentle approaches (Δz/H median 0.7): FLD-E6 costs ~4 % there, so it is not what kept L1 dry. Physics
+  allows ~0.4-0.7 m³/s into the hollow (fill in ~8-14 h); L1 managed ~0.03. Open (H-d): the ring's canals on the lake side
+  of the rim had not reached ~1.87 m for most of the run, so there was no head. Chart `benchmarks/slr/results/lip-profile.png`.
+- EXP-2026-604 (T0 readout of L1's saved grids, THE-COW): H-d dropped. The rim was wet within minutes and the water beside
+  it held 1.89-1.91 m all run; same hollow (20,338 m³). At 12 h the hollow held 6 % of still water, and the wet share falls
+  from 95 % just behind the rim to 17 % at 30-60 m: the fill is lost or slowed on the flat field behind the rim (H-e).
+- EXP-2026-601 closed in exp.py (THE-COW, 12 Dec).
+- EXP-2026-605 (T2, THE-COW CPU, 53 min): the real hollow on the champion CPU solver, rim held at 1.91 m, fills at
+  ~170 m³/h with no infiltration (341 m³ in 2 h; 1.8 mm/h infiltration: 328 m³), the same order and pattern as L1 on the
+  GPU. So infiltration (H-e1) and the GPU path are ruled out; H-e2 stands: shallow sheet flow across the flat field is
+  what is slow, either physics or the thin-film numerics (F26 `thinFilm`, off by default, not tested here).
+- Cycle 2 in one line: L1's dry site is a slow fill on the flat field behind the rim, reproduced by the champion; not the
+  outlets (cycle 1), not the lip shape or FLD-E6 (602-603), not missing head (604), not infiltration or the GPU (605).
+- NEXT (top lead for cycle 3): EXP-2026-606 proposed, case A with `thinFilm` (CPU ~1 h, standing approval). Pass ≥ 2×
+  → recommend `thinFilm` for tide-on-land runs + GPU parity (Core); < 1.3× → treat as physics and write the report rule
+  (bathtub = upper bound for holds shorter than the fill time) with a fill-time estimate per hollow.
+
+
+Final state
+- Tide-gauge still water: passes held-out (slr-test1, 12 gauges; TEST spent, no SEALED set drawn). Report record F8 is gauge-based; the Philadelphia samples are not reached by the tide.
+- Tide on land (LaPlace box, `coastSpill` 1.76): EXP-2026-601 (drains off, verified) passes at a lake 0.8 m above the lowest way in (L2: site 1.087 vs 1.09 m still water) and fails within 12 h at 5 cm above it (L1). The site hollow was still filling at ~1.2 cm/h, so roughly a week to still water. Elsewhere the run matches the fill (81 % of the mismatch is one patch at the site). Near a spill level, bathtub is the upper bound for a finite hold.
+- Free off-site outlets below the tide are a sink (FLD-E1): the `shoreOutfalls` gate holds level but leaks at start-up (FLD-E5, EXP-2026-600). Tide-on-land runs use drains off until FLD-E5 is fixed.
+- Nothing kept or pinned from this cycle. No engine code changed (sandbox `benchmarks/slr/sandbox/run.mjs` added).
+
+Open leads (owner if not this type)
+- FLD-E5 gated outfall: start-up forward leak (Core) and SWMM books on tide outfalls (Core EXP-70x; no stub variant fit for runs).
+- FLD-E2 tide-edge surface books, GPU only so far (Core).
+- Start-up wave (5.6 cm overshoot, no surface `stageRamp`). Infiltration under a held tide: small for the fill (605).
+- FLD-E6 shallow overflow starved at bed steps (Core): matters where 1 m lidar puts steps several times the head before a spill.
+- EXP-2026-606 thin-film fill: withdrawn (superseded by 609).
+
+What would reopen it
+- A place with tide edge cells (edgeCells > 0) entering a report (Louisiana tract, any coastal order), or a buyer-facing sea-level claim needing a SEALED gauge read.
+- A fix to FLD-E5, so drains can stay on in tide-on-land runs, or storm surge / compound needing long holds near a spill level.
+- A new NOAA sea-level scenario release or a tide-gauge datum change.
 ## Core (shared solver, ingest, GPU)
 Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` (F1-F34), `benchmarks/physics/`.
 
-- Open: FLD-E2 tide-edge books; coarse 2 m runs lose gutters and kerbs (F22); stage-ghost "stale water" claim checked and not real.
+- Open: FLD-E2 tide-edge books (GPU only?); FLD-E5 gated-outfall leak and SWMM books (EXP-2026-600); FLD-E6 bed-step starvation (EXP-2026-602); coarse 2 m runs lose gutters and kerbs (F22); stage-ghost "stale water" claim checked and not real.
 - EXP-2026-513 side finding (compound, 12 Dec): `decodeWindow` refused gauge-corrected GRIB2 hours packed as 8-bit grey PNG (40 of 836 hours over Beach 35 St, 2023-2026), which would stop a historic build. Fixed: 8-bit grey accepted; every file that read before reads the same.
 - EXP-2026-706 T0 FAIL (12 Dec, THE-COW): ROC-651 joins Beach 35th as built, defaults identical, but DIRECT pipes joined, Linden drops nodes, WIM-024 built 3 times. A1 written (DEP types only, one node per outfall, no dropped nodes). Options stay off.
 - EXP-2026-706 (was proposed, T0): city outfalls beyond 50 m (`outfallReach`) and published sizes, ABND/INLT skipped (`outfallCity`), both off by default. Asked by compound (Beach 35th ROC-651 at 68.9 m); street ponding's conditions: downhill, never across a block, every join logged, static before/after join list on its 10 sensor boxes before any default flips.
@@ -482,3 +621,6 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
 
 ## Notes from other threads
 (dated one-liners; the section owner folds them in)
+- 11 Dec 2026 (sea-level rise thread, for Core): surface books with a tide edge close on the CPU reference (compound sandbox, 40 runs, 8e-16 to 3e-12) but miss on every GPU tide-edge run (35 runs, 2e-6 to 2e-4). Suggests the GPU path (fp32 sums or edge accounting there), not the stage-edge method. A small GPU-vs-CPU tide box in `test:gpu` would separate the two. Chart: project files flood-sea-level/stage2-diagnosis.png.
+- 11 Dec 2026 (sea-level rise thread, for tidal + compound): EXP-2026-600: a tide-gated off-site outlet (`shoreOutfalls` form) whose gate is shut from t=0 still passes 77 m³ in the first 30 min of an overland-tide sandbox, with SWMM continuity -15.8 % (83 in, 19 stored, 77 out). Same family as the TSH3 / K7 / K14 pipe books? Case: `node benchmarks/slr/sandbox/run.mjs --cases gated` (~2 min).
+- 11 Dec 2026 (sea-level rise thread, FLD-E5 follow-up with compound's stub lead, PR 73): on the gated repro a 1-2 m outfall stub takes SWMM books from -15.8 % to +1.4/+1.7 %, but the start-up leak through the shut gate stays (77 to 93 m³). Neither outfall depth nor a FIXED stage in the .inp changes it. So FLD-E5 is two items: (i) books from the last pipe's half-volume (compound fix), (ii) forward flow through a shut gate while the sag fills (open). Switches SLR_STUB / SLR_FIXED / SLR_OUTDEPTH in `benchmarks/slr/sandbox/run.mjs`.

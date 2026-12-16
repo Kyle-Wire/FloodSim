@@ -1,0 +1,14 @@
+{
+ "sign": "resid_S_m = flooding big tide minus 1 m land spill (negative = floods before the over-land path is topped, from below); resid_low_m = flooding tide minus street ground",
+ "unit": "m NAVD88",
+ "group": "nta",
+ "measured_inputs": [
+  "h (NOAA gauge high water)",
+  "flood events (FloodNet)"
+ ],
+ "model_inputs": [
+  "z_low, S (3DEP 1 m, connected fill)"
+ ],
+ "bucket": "DEV",
+ "exp": "FloodSim/EXP-2026-623"
+}

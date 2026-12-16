@@ -1,0 +1,137 @@
+{
+ "exp": "EXP-2026-615",
+ "box": "phl-camden",
+ "lidar": [
+  "PA_17County_D24",
+  "DE_DelawareValley_HD_2015"
+ ],
+ "blocks": 105,
+ "mosaic": [
+  32000,
+  28000
+ ],
+ "utm_box": [
+  476000,
+  4404000,
+  504000,
+  4436000
+ ],
+ "cap_m": 4.5,
+ "levels": {
+  "today-2026": {
+   "8545240": 1.261
+  },
+  "Intermediate-2050": {
+   "8545240": 1.504
+  },
+  "Intermediate-2100": {
+   "8545240": 2.284
+  },
+  "High-2100": {
+   "8545240": 3.114
+  }
+ },
+ "regions": {
+  "camden-nj": {
+   "today-2026": {
+    "reached_km2": 0.445,
+    "behind_km2": 0.003,
+    "bath_only_km2": 0.314,
+    "bathtub_km2": 0.76
+   },
+   "Intermediate-2050": {
+    "reached_km2": 1.151,
+    "behind_km2": 0.041,
+    "bath_only_km2": 0.714,
+    "bathtub_km2": 1.864
+   },
+   "Intermediate-2100": {
+    "reached_km2": 4.961,
+    "behind_km2": 0.868,
+    "bath_only_km2": 2.093,
+    "bathtub_km2": 7.054
+   },
+   "High-2100": {
+    "reached_km2": 12.952,
+    "behind_km2": 2.651,
+    "bath_only_km2": 1.952,
+    "bathtub_km2": 14.904
+   }
+  },
+  "philadelphia-pa": {
+   "today-2026": {
+    "reached_km2": 0.111,
+    "behind_km2": 0.001,
+    "bath_only_km2": 0.373,
+    "bathtub_km2": 0.484
+   },
+   "Intermediate-2050": {
+    "reached_km2": 0.35,
+    "behind_km2": 0.029,
+    "bath_only_km2": 1.151,
+    "bathtub_km2": 1.5
+   },
+   "Intermediate-2100": {
+    "reached_km2": 5.263,
+    "behind_km2": 2.263,
+    "bath_only_km2": 3.834,
+    "bathtub_km2": 9.097
+   },
+   "High-2100": {
+    "reached_km2": 20.226,
+    "behind_km2": 7.083,
+    "bath_only_km2": 1.034,
+    "bathtub_km2": 21.259
+   }
+  }
+ },
+ "coverage": {
+  "camden-nj": {
+   "reached_hi_10m_land_m2": 13210500,
+   "with_1m_m2": 13210500,
+   "share": 1.0,
+   "domain_km2": 47.59,
+   "domain_with_1m_km2": 47.59,
+   "land_in_domain_km2": 34.61
+  },
+  "philadelphia-pa": {
+   "reached_hi_10m_land_m2": 20409600,
+   "with_1m_m2": 20409600,
+   "share": 1.0,
+   "domain_km2": 70.47,
+   "domain_with_1m_km2": 70.47,
+   "land_in_domain_km2": 45.94
+  },
+  "gaps": []
+ },
+ "spot": {
+  "phl-eastwick": {
+   "spill_10m": 2.083,
+   "spill_1m_crop_610": 2.083,
+   "spill_1m_mosaic": 2.33,
+   "diff_vs_610_crop": 0.247,
+   "behind_cells": 1315022
+  },
+  "phl-south-delaware": {
+   "spill_10m": 1.911,
+   "spill_1m_crop_610": 1.924,
+   "spill_1m_mosaic": 1.92,
+   "diff_vs_610_crop": -0.004,
+   "behind_cells": 104284
+  },
+  "camden-cooper-mouth": {
+   "spill_10m": 2.097,
+   "spill_1m_crop_610": 2.043,
+   "spill_1m_mosaic": 2.04,
+   "diff_vs_610_crop": -0.003,
+   "behind_cells": 125082
+  },
+  "camden-pennsauken": {
+   "spill_10m": 2.07,
+   "spill_1m_crop_610": 2.185,
+   "spill_1m_mosaic": 2.19,
+   "diff_vs_610_crop": 0.005,
+   "behind_cells": 145676
+  }
+ }
+}
