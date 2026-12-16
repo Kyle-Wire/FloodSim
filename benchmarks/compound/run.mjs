@@ -41,6 +41,7 @@ function network(z, gated, deep = 0, shore = false) { // shore: the outfall is a
   const nodes = [node('J0', SAG, { invert: -0.30 - deep, depth: z[k(...SAG)] + 0.30 + deep, outfall: false }),
     node('O1', OUT, { invert: -0.60 - deep, depth: 0.6, outfall: true, ...(shore ? { offsite: true, tideGate: true } : deep ? { placed: true } : { toStream: true }), // K13: an outfall drawn on dry ground, not on mapped water
       outfallType: 'FREE', gated })];
+  if (process.env.COMPOUND_TWIN) Object.assign(nodes[1], { name: 'J1', outfall: false, gated: false, toStream: false, offsite: false, tideGate: false, placed: false }), nodes.push(node('OX', [59, 39], { invert: -9, depth: 0, outfall: true, offsite: true, outfallType: 'FREE', gated: false })); // Core EXP-2026-708 A11: the no-gate twin (O1 as a dead-end junction; OX an unconnected outlet SWMM requires)
   const pipes = [{ name: 'C0', from: 0, to: 1, L: 44, D: 0.6, inOffset: 0, outOffset: 0 }];
   return { nodes, pipes, inlets: [{ node: 0, cell: k(...SAG), grates: 6 }], opts: { ...DESIGN_DEFAULTS, capture: null } };
 }
@@ -124,7 +125,7 @@ export async function runCase(id, tailwater, { every = 300, log = () => {} } = {
   if (process.env.COMPOUND_XLOG) { fs.mkdirSync(process.env.COMPOUND_XLOG, { recursive: true }); const b = path.join(process.env.COMPOUND_XLOG, `${id}-${tailwater}`); fs.writeFileSync(b + '.exchange.json', JSON.stringify(cp.exchangeRecord())); fs.writeFileSync(b + '.rpt', rpt); fs.writeFileSync(b + '.inp', swmm.lastInp ?? ''); } // Core EXP-2026-713 A2
   if (process.env.COMPOUND_RPT) fs.writeFileSync(path.join(process.env.COMPOUND_RPT, `${id}-${tailwater}.rpt`), rpt); // Core EXP-2026-701: keep the report
   return { case: id, tailwater, hours: K.hours, wallSeconds: (Date.now() - t0) / 1000, series, peakHead, peakHeadT, channel: { min: chMin, max: chMax }, surfaceRel: s.mass.rel,
-    swmm: cont, totals: { ...cp.totals }, outVol: cp.outVol[1], riverIn: inflow?.totals.volume ?? 0, pipeDepthEnd: pipeDepth, rainV: K.rain ? RAIN_MM / 1000 * S.hood.length * A : 0 };
+    swmm: cont, headsEnd: [...cp.state.head], totals: { ...cp.totals }, outVol: cp.outVol[1], riverIn: inflow?.totals.volume ?? 0, pipeDepthEnd: pipeDepth, rainV: K.rain ? RAIN_MM / 1000 * S.hood.length * A : 0 };
 }
 
 /** Score a run against CASES.md. → [{ check, pass, got, want }] */

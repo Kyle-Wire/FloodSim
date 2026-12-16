@@ -454,3 +454,22 @@ it stores on halves + MIN_SURFAREA and books its column; above, halves only, col
    Twin miss = the reading does not carry to coupled runs: report, A11 NO VERDICT. |E| > 0.10 m3 on any = FAIL.
 4. **Cost.** Cloud CPU ~40 min (emsdk + A10 wasm ~3 min, 18 coupled runs ~2 min each, 4 in parallel). No GPU, no
    THE-COW job. Standing approval 12 Dec (T1-T2, DEV). Forecast: gridzip-lab Protocol 53F (A3 to be added there).
+
+## A11 result (append only; 16 Dec 2026 ~20:55Z, cloud CPU ~45 min; `benchmarks/core/exp708/a11/`, A10 wasm rebuilt from `../a4/flap-dead-end-a10.patch`)
+**PASS.** The gate adds nothing beyond SWMM's own floor on held tides.
+- W1-W6, both rules (12 gated + 12 twin runs): every case check passes (sag 1.196 m in the bowl band, 0.0 % of the rain
+  through the shut gate, surface books ~1e-13; "case checks" as in A10's result, the SWMM continuity lines apart).
+  Gated: raw +9.58 to +9.63 %, loss 1.42-1.43 m3, node-area reading 1.541 m3, residual -0.108 to -0.117 m3. Twin
+  (O1 as a dead-end junction): raw +15.4 to +15.5 %, loss 2.34 m3, reading 2.425 m3, residual -0.077 to -0.090 m3
+  (inside its max(0.10 m3, 10 %) line). **Gate excess E = -0.019 to -0.040 m3** (line +-0.10). H2's +0.3 to +0.4 m3 is
+  not there: A10's "~0.37 m3 after shaft" was the shaft reading's own surcharge over-read (EXP-720).
+- Inflow read from the coupler (m3 to the litre); the report's 10^6 L table (3 decimals) was too coarse, so the first
+  four started runs were stopped and restarted with that fix before any was scored (the smoke pair above the fix was
+  read: W1/W5 stage, residuals -0.10 / -0.11, same sign and size).
+- V4 (reported, not scored, as fixed): the falling tide reopens the gate and the pipe drains empty, so the reading is
+  0.001 m3 and cannot touch V4's -0.66 % (-1.48 m3 of 223 m3): the 0.71 pt move from A9 is a flow-time effect of A10's
+  capped column while the gate reopens, not a reading. A10's V4 regression FAIL stands. Twin V4 = a dead end (no
+  reopening), not a pair; listed only.
+- What this settles: on held tides the A10 patch closes to SWMM's own floor; the open item for the patch is V4 (a
+  reopening gate), then stage-0 single pipe -1.70 %. Next amendment (A12, proposal first): A9's uncapped column on
+  the reopening phase only, or the cap released as the gate opens, scored on V4 + W1-W6 by the A11 pair rule.
