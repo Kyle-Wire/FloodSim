@@ -182,7 +182,12 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   - Measured GPU rate: 14.4 s per M cell per simulated hour at 4 m, 26.1 at 2 m (P1 estimates were 2-3x low).
   - EXP-2026-121 (0.76 GPU h): NOT SCORED. Short box held water (no side loss), but the falling step 3.5 m³/s never settled in
     300 min: the flat floodplain wetted at 14.6 was still draining. Lesson: falling steps on Coastal Plain floodplains need drain time.
-  - EXP-2026-122 PROPOSED: same box, steps in rising order (3.5 then 14.6), ~0.95 GPU h, cap 2.0; last Sicklerville try this cycle.
+  - EXP-2026-122 (ran as 122-r2, 1.07 GPU h): rising steps both settled (outlet 98-100 %), but a registered not-scored trigger fired
+    (gauge-reading gap 540 s > 3 x median 89 s, inside the long hold, not in a read window). Not scored; Sicklerville dropped this cycle.
+  PROBE CYCLE CLOSED 16 Dec 2026 after 3 experiments (3.29 GPU h). Champion unchanged. The range has one in-region read: Pennypack
+  +1.43 m (in band80, outside band50). Next river agent: (1) register, before any run, a frames rule tied to the read windows and the
+  rising-step order for flat floodplains, then one Sicklerville run (~1.1 GPU h on the EXP-121 box); (2) the 7 in-region TEST gauges
+  for the release test need the peak route + Kyle's look; (3) queue: use only CHI PR 251's gpu_queue, no queue_ahead scripts.
 
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11).

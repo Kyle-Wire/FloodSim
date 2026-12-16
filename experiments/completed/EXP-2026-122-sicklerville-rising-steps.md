@@ -22,3 +22,9 @@ Moves: Gate C/D of camden-nj.flood-river; the second site of the EXP-120 consist
    considered: longer falling hold (needs a drain-out time we can't size without another run) and a 1-step run (one point, no slope).
 
 ## Result (append only, never edit the lines above)
+
+**16 Dec 2026, closed. NOT SCORED -> NO VERDICT; Sicklerville dropped from the probe this cycle (pass line item 4). 1.07 GPU h of 1.5.**
+Ran as FloodSim/EXP-2026-122-r2 (exp.py would not re-propose a withdrawn id; 122 was withdrawn at 08:15Z unrun to clear a queue deadlock, re-approved by the coordinator with the same ref), run FLOOD-CAM-20261216-0003 (2026-12-16_050501), outputs `benchmarks/cycles/c5/exp122/01410784/` (a445ce6 on 9tf52h). Opt-in `RT_STEP_ORDER=rising`; unset = byte-identical (`exp122/switchoff.json`). The schedule as written totals 30 h simulated, not the ~25 h stated in item 3 (arithmetic slip in the proposal); the low fill also used its full settle extension (22 h).
+- Hydraulics as predicted: both steps steady (outlet 98.1 % and 99.8 %, gauge share 0.999), level rises with flow, books 0.0005 %, no side loss, data OK.
+- Trigger: **missing frames.** The largest gap between gauge readings is 540 s against a median of 89 s (rule: at most 3 x median). Three gaps (356, 540, 394 s), all inside the 14.6 m³/s hold and none in a read window (`frames-gaps.json`, diagnostic). The registered rule has no window clause, so the trigger stands. Not changed after the fact; no level was compared.
+- The hydraulic part of the prediction (rising steps settle) is a hit. For a later cycle: register a frames rule tied to the read windows before any run, and the rising-step order for flat floodplains.
