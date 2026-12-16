@@ -115,3 +115,41 @@ booked; the saved run has no time series to tell which.
    (routing.c books it before the depth is clipped at 0) would read as water MADE, and TB loses water.
 3. **Pass line.** The replay of TB reproduces the coupled TB books within 0.5 % (else the tool is not good enough to
    decide), and then H1 or H2 is decided by whether the replay error is within 1 % of the coupled one.
+
+### A2 result (16 Dec 2026 ~14:40Z): replay valid; the TB loss is SWMM's outlet halves behind held tide gates
+Compound EXP-523 (TB rerun with `exchangeLog=60`, 0.257 GPU h; coupled books +4.613 %, .inp and sensor series
+identical to TB522; files on boska2 87dc18f benchmarks/compound/results/exp523/run/).
+- Tool line PASS: replay.mjs raw +4.44 % vs coupled +4.61 % (within 0.5 %). The native instrumented replay of the same
+  log (native/replay-books.c) gives +4.440 % too. The replay carries 236 m3 more in and 240 m3 more out than the coupled
+  run (60 s log vs 2 s exchange); the net is unchanged.
+- By the raw line as written: **H1, the loss is inside SWMM.** Where (native per-step books, after step 1): of the
+  421.6 m3 that storage misses against the booked flows, **-452 m3 is at the outfall ends of conduits into gated
+  outfalls**, almost all of it in the first 4 h. Junctions net +30 m3. Mechanism: the coupler's tide-gate rule (`held`:
+  a tideGate outfall gets its invert as the level while the node upstream is dry) drops 29 gated outfalls from the
+  tide to their invert at the second exchange (row t = 62 s). SWMM then shrinks the outlet half of each of those
+  conduits to the new outfall depth with no flow booked: tide water that stood in the outlet halves behind the flaps
+  is deleted. This is the EXP-702 outfall-half term, and replay.mjs's edgeHalfM3 (-441 m3) measures it from SWMM's own
+  outfall depths: fully corrected -0.86 %. Compound's CPU reconstruction (-4 m3) took the end depth as tide minus
+  invert, but held gated outfalls end at their invert; the replay's term supersedes it.
+- **A1 verdict revised to PASS on the replay** (same pass line, better measurement; recorded here, not by editing the
+  FAIL above): fully corrected TB -0.86 % (within +-2 %), edge half -441 m3 = 114 % of the +386 m3 gap (>= 80 %).
+- Start independence check: presetting from the t = 62 s levels (gated outfalls at invert) or not at all changes the
+  start (step-1 jumps 594 / 1,178 m3, raw -2.14 / -10.12 %) but not the 421.6 m3 after step 1. With startStage the
+  start is booked right; the after-start loss is the held rule's outlet-half deletion.
+Reading: no flood water is lost at Beach 35. TB's raw +4.6 % is sea water deleted from behind shut flaps when the
+held rule lowers their level. Read `fullyCorrectedPct` (in the app summary since A1) for these runs.
+**A3 proposal (written now, not run):** apply the held rule from the first exchange and in `startStages` (a held
+outfall whose upstream node starts dry starts at its invert). Prediction: the step-1 fill and the t = 62 s deletion
+both vanish; raw TB within +-1.5 % on a replay of the 523 log with those levels; K7/K14 raw within 0.3 % of off.
+T1 CPU, replay only, no GPU.
+
+### A3 result (16 Dec 2026 ~14:50Z, native replay of the 523 log, held levels from t = 0): FAIL as written
+Start and first interval given the t = 62 s levels (held gated outfalls at invert), lateral flows as logged: step-1
+jump 24 m3 (was 594-1,178), but raw TB -2.14 % (line +-1.5 %): later in the run the held rule raises those
+outfalls back to the tide as their upstream nodes fill, and SWMM fills the outlet halves unbooked (+118 m3 at the
+gated outfall ends; junctions +30). So the held rule's level switches put sea water into and out of the outlet
+halves both ways; raw SWMM continuity cannot close on a network with held tide gates, whatever the start.
+Decision: no A3 code change. For runs with tide gates, read `fullyCorrectedPct` (shaft + outfall half), which closes
+TB within 1 %. The physical question (should sea water stand in an outlet pipe behind a shut flap at all) is EXP-708's;
+its A2 (a FloodSim-side gate so SWMM never sees the stage behind a shut flap) would remove these switches. Limit:
+a replay keeps the coupled run's lateral flows, so it is not the run the rule change would give.
