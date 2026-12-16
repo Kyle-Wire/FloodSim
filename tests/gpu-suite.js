@@ -141,12 +141,13 @@ export async function runGpuSuite(device, log = console.log, { only } = {}) {
     return r;
   }
   if (only === 'stagehead') { await stageHead(); return results; }
-  // stepEnergy (Core EXP-2026-707 A3, FLD-E6): the step-weir scene (stageHead reservoir, 900 s) on the GPU against the CPU,
+  // stepEnergy (Core EXP-2026-707 A3/A5, FLD-E6): the step-weir scene (stageHead reservoir, 900 s; GPU with stageEdge,
+  // EXP-2026-710, so its stage ghosts are the CPU's) on the GPU against the CPU,
   // on and off: q within 1 %, the on/off ratio within 2 % of the CPU's; still water over steps drifts no more with it
   // on than off; absent vs false bit-identical; a 45-degree step (2D) on the GPU against the CPU
   async function stepEnergy() {
     const T = 900, rows = [], bad = [];
-    async function gpuRun(o, sc, H, t = T) { const g = new GPUSolver(device, { ...sc.opts, stageHead: true, ...o }); g.setDepth(sc.depth); g.setStage(H); await g.advance(t); const st = await g.readState(); g.destroy(); return st; }
+    async function gpuRun(o, sc, H, t = T) { const g = new GPUSolver(device, { ...sc.opts, stageHead: true, stageEdge: true, ...o }); // stageEdge: EXP-2026-710 (707 A5) g.setDepth(sc.depth); g.setStage(H); await g.advance(t); const st = await g.readState(); g.destroy(); return st; }
     function cpuRun(o, sc, H, t = T) { const c = new CPUSolver({ ...sc.opts, stageHead: true, ...o }); c.setDepth(sc.depth); c.setStage(H); c.run(t); return c; }
     for (const [H, dz, ramp] of [[0.05, 0.5, 1], [0.05, 2.0, 1], [0.1, 0.5, 1], [0.2, 0.1, 1], [0.2, 2.0, 1], [0.05, 0.5, 10]]) {
       const sc = weirScene({ H, dz, ramp }), r = { H, dz, ramp };
@@ -167,7 +168,10 @@ export async function runGpuSuite(device, log = console.log, { only } = {}) {
     if (vOn > vOff + 1e-6) bad.push(`still water: on ${vOn} vs off ${vOff}`);
     // absent vs false, 120 s of the H 0.05 / dz 0.5 step
     const sc0 = weirScene({ H: 0.05, dz: 0.5 }), sa = await gpuRun({}, sc0, 0.05, 120), sb = await gpuRun({ stepEnergy: false }, sc0, 0.05, 120);
-    const same = ['h', 'hu', 'hv'].every(k => sa[k].every((v, q) => Object.is(v, sb[k][q]))); if (!same) bad.push('absent vs false differ');
+    const idt = (x, y) => ['h', 'hu', 'hv'].every(k => x[k].every((v, q) => Object.is(v, y[k][q])));
+    const same = idt(sa, sb); if (!same) bad.push('absent vs false differ');
+    // EXP-2026-710: stageEdge absent vs false identical too (the old GPU ghost)
+    const ea = await gpuRun({ stageEdge: undefined }, sc0, 0.05, 120), eb = await gpuRun({ stageEdge: false }, sc0, 0.05, 120); if (!idt(ea, eb)) bad.push('stageEdge absent vs false differ');
     // 45-degree step, H 0.05 / dz 0.5: discharge magnitude at cell (3,3) and the stored volume, GPU vs CPU, on and off
     const dg = {};
     for (const se of [false, true]) {

@@ -8,7 +8,7 @@ struct Params {
   secondOrder: u32, limiter: u32, bcW: u32, bcE: u32,
   bcS: u32, bcN: u32, nInlets: u32, stage: f32,
   tilesX: u32, tilesY: u32, tiles: u32, nBar: u32,
-  nLine: u32, lts: u32, flags: u32, nLoss: u32, // flags: 1 implicitFriction, 2 stepFlux (F26; stepFlux off under lts), 4 stageHead, 8 stepEnergy (FLD-E6); nLoss: form-loss cells
+  nLine: u32, lts: u32, flags: u32, nLoss: u32, // flags: 1 implicitFriction, 2 stepFlux (F26; stepFlux off under lts), 4 stageHead, 8 stepEnergy (FLD-E6), 16 stageEdge (EXP-710); nLoss: form-loss cells
   nWall: u32, pw0: u32, pw1: u32, pw2: u32,     // cycle 1 F5: cells with a higher interior neighbour (wallFriction kernel)
 };
 const GH: i32 = 2;
@@ -156,7 +156,11 @@ fn primAt(i: i32, j: i32) {
   // water-level boundary: ghost surface held at the observed stage (tide / surge), velocity zero-gradient
   if (STG[c] > 0.5 && P.stage - S[c].x > P.hdry) {
     let hs = P.stage - S[c].x;
-    if (q.x <= P.hdry) { u = 0.0; v = 0.0; } else { u = q.y / q.x; v = q.z / q.x; }
+    // stageEdge (flags bit 16, Core EXP-2026-710, off by default): both ghost layers carry the EDGE cell's velocity, as
+    // CPUSolver (stageGhosts use the edge cell). Without it a wall-bounded edge mirrors, so the outer layer takes the
+    // second interior cell's velocity and the reconstruction across the stage face differs from the CPU reference
+    var qs = q; if ((P.flags & 16u) != 0u) { qs = U[jc * NX + ic]; }
+    if (qs.x <= P.hdry) { u = 0.0; v = 0.0; } else { u = qs.y / qs.x; v = qs.z / qs.x; }
     // stageHead (flags bit 4, as CPUSolver; off by default): water entering at speed un stands un²/2g below the still
     // water outside, capped at a third of the depth
     var dz = 0.0;

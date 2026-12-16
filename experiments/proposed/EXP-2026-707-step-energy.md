@@ -150,3 +150,20 @@ With stepEnergy on all 8 cases pass 602's own verdict: crest S (3 m, n 0.03) 0.9
 Steady in 12-48 min, books <= 4e-15. Prediction (S 0.93-1.05, L 0.95-1.02) held. Sea level's 602 short-crest FAIL is
 therefore numerics (FLD-E6) and stepEnergy removes it; the long-crest physics (a 5 cm sheet over 60 m of grass passes
 far less than a weir) is unchanged, as it should be.
+
+## A3 result (16 Dec 2026 ~02:30Z, cloud, Chromium 158 WebGPU on SwiftShader, `run-gpu-browser.mjs --only stepenergy`, 444 s)
+**FAIL as written, and the misses are not stepEnergy's.** GPU/CPU with stepEnergy on: 1.0002, 0.9991, 1.0001, 1.0119,
+1.0000, 1.0000 (H 0.05/dz 0.5, 0.05/2.0, 0.1/0.5, 0.2/0.1, 0.2/2.0, 10 m ramp). Misses: H 0.2 / dz 0.1 on 1.0119 AND
+off 1.0115 (the control fails the same way); the 45-degree scene off: GPU/CPU 3.10 at cell (3,3) while on = 1.0000.
+On/off ratios agree everywhere stepEnergy is the only change (H 0.2 / dz 0.1: GPU 1.0234, CPU 1.0232). Still water
+3.1e-7 off vs 2.3e-7 on; absent = false bit-identical; GPU books <= 2.3e-6. Prediction (0.995-1.005 everywhere) was
+wrong at the two stage-edge cases.
+Cause (diagnosed after, `--only sediag`, not kept): the GPU stage ghosts on a wall-bounded edge mirror, so the outer ghost
+layer takes the SECOND interior cell's velocity; the CPU's take the edge cell's (src/solver-cpu.js stageGhosts). With the
+GPU ghost made the CPU's (EXP-2026-710 `stageEdge`), the 45-degree scene matches to 4 digits off and on, at every cell
+printed. stepEnergy itself is ported faithfully: with it on, the step faces go first order and hide the ghost gap.
+
+## A5 (16 Dec 2026, written before the rerun): A3 again with the GPU's stage ghosts as the CPU's
+- Same cases, scene, T and pass line as A3, the GPU runs with `stageEdge: true` (EXP-2026-710); plus stageEdge absent vs
+  false bit-identical. Cases are spent (A3 ran them); nothing in stepEnergy or stageEdge is tuned on them.
+- Prediction: every GPU/CPU within 0.999-1.001 on and off, the 45-degree scene included; A3 is then passed by A5.
