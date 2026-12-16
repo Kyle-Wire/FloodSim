@@ -238,7 +238,9 @@ Owner: "Improve tidal flooding for the Northeast" (cycle 3, from 16 Dec; EXP 300
   outflow differ by 39 m3 but storage ends 1,155 m3 higher; heads follow the tide within 1-2 cm and stand above ground at
   J225/J216 (benchmarks/tidal/c3/exp305/a3/, chart project files flood-tidal/15-exp305-a3-swmm-books.png). Handed to Core
   as a second case. 305-r2 and EXP-311 (stageEdge rerun, approved) wait for Core's fix; approvals kept, GPU unused.
-  Cycle 3 CLOSED 16 Dec. Next owner: on Core's fix, rerun A3 (CPU, 11 s), then 305-r2, then 311.
+  Cycle 3 CLOSED 16 Dec. Next owner: on Core's fix, rerun A3 (CPU, 11 s), then 305-r2. Rethink 311 first: compound's
+  EXP-521 (CPU, 0 GPU h) found stageEdge makes no difference at edgemere (ratio median 0.9996) because the box has no
+  wall-bounded stage side, so 311 on this box would likely teach Core nothing; pick a tidal box with a walled stage edge.
 - Lessons: build every tidal run with watch_points.json and keep its first checkpoint; time 100 steps on the real box
   before quoting a CPU budget; tideSite has no spike screen (one bad Inwood point found, 30 Oct 2025, none in scored runs).
 
