@@ -37,3 +37,11 @@ fill time errs long, which is the safe side for "bathtub is an upper bound" and 
 the rule quotes it as ±25 %.
 Prediction scored: mean 450-700 m³ MISS (385: coarsening made it slower, not faster; averaging lowers the rim but
 also smooths the plateau's channels); max 250-450 m³ MISS (108).
+
+Re-check under EXP-2026-612 A1 (16 Dec 2026 ~03:05Z; θ = 0.7, de Almeida 2012 eq. 23 weighting, needed for deep ponds):
+LaPlace hollow at 2 h, 1 m 278.9 m³, 2 m mean 281.2 m³ (**ratio 1.01**; 0.5 h and 1.5 h within 2 %); flat strip at 1 m,
+front 367.8 m vs 365.9 (+0.5 %). The 2 m mean estimator still PASSES. θ itself matters on the thin sheet: θ = 0.7 puts
+35 % less into the hollow than θ = 1 (279 vs 431 m³), so the champion's 341 m³ now sits between the two forms of the
+reference (1.22× the θ = 0.7 form, 0.79× the θ = 1 form). 609's verdict (the slow fill is the physics, champion and
+reference agree within 1.5×) holds either way; the spread between the two forms (~±25 %) is the reference's own
+uncertainty and goes into the report rule's fill-time range.

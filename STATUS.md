@@ -224,7 +224,39 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
 - Owed: sandbox case for thin-sheet tide advance over a flat street (102nd St).
 
 ## Sea-level rise
-Owner: the sea-level rise thread of the current cycle. Cycle 1 CLOSED 12 Dec 2026; **cycle 2 ("Improve sea-level rise flooding, cycle 2") CLOSED 16 Dec 2026** after EXP 602-605. Record: `benchmarks/slr/FASTLOOP.md` (A1-A7), experiments 600-606.
+Owner: the sea-level rise thread of the current cycle. Cycles 1-3 CLOSED (12-16 Dec 2026). **Cycle 4 ("Improve sea-level rise flooding for the Northeast", 16 Dec 2026)**: EXP 610-612, region northeast-1. Record: `benchmarks/slr/FASTLOOP.md` (A1-A7), `benchmarks/slr/northeast/`, `benchmarks/slr/REPORT-RULE.md` (proposed), experiments 600-612.
+
+Cycle 4 (16 Dec 2026, northeast-1)
+- EXP-2026-610 (T0, cloud): where the daily high tide reaches land, connected fill on the 3DEP 10 m DEM, NOAA MHHW +
+  2022 Interagency rise. Land reached at 2100 Intermediate: Philadelphia 6.8 km², Camden County 5.2, NYC 35.5 (bathtub
+  would add 2.5 / 1.9 / 4.9 km² of unconnected low ground). Top hollows re-measured on 1 m lidar: Philadelphia (Eastwick /
+  Tinicum, S 2.08 m, ~2 M m³; south Delaware front) and Camden (Cooper River mouth, Pennsauken) hold within 0.12 m;
+  NYC (Staten Island east shore +0.18 m, Broad Channel +0.56 m) do not. PASS PA/NJ, FAIL NYC on the 1 m line: in NYC
+  spill levels must come from 1 m lidar. Chart `benchmarks/slr/northeast/results/exp610-northeast-screen.png`.
+- EXP-2026-611 (T1): the independent inertial reference on 2 m mean cells is within 11 % of 1 m at LaPlace (1.01× with
+  θ 0.7), ~10× cheaper: the fill-time estimator. 2×2 max cells fail (4× slow).
+- EXP-2026-612 (T2): Staten Island east-shore hollow (S 1.96 m, 126k m³) under July 2025 tides + 2100 Int rise. Planted
+  check first FAILED at θ 1 (the reference sloshes in deep ponds; A1: θ 0.7, de Almeida 2012, passes). Typical tides put in
+  0.6-2.9 %, spring tides ~34 % each; intake ∝ head^3.3; full in ~3 weeks of a summer month with no drains. FAIL by the
+  letter on peak wet surface (2.32 m after the ebb: steep-cell overshoot of the reference, above even the highest tide);
+  volume level stays 0.22 m below S. Chart `benchmarks/slr/northeast/results/exp612-staten-island-tides.png`.
+- Report rule written, PROPOSED (`benchmarks/slr/REPORT-RULE.md`): reach by connected fill on 1 m lidar; open ground =
+  bathtub; behind a spill, bathtub at W is an upper bound and the long-run level is the spill level, filled at a rate set
+  by the spring tides; estimate per place with the 2 m reference (volumes only). Needs a CHI D97 amendment and Kyle's OK.
+- Nothing kept or pinned; no engine code changed. Next: locate the 612 overshoot cells (cheap); Philadelphia Eastwick
+  hollow under tides (2.0 M m³, 280k 2 m cells: ~6 h CPU on THE-COW, not cloud); a measured tide-on-land fill in NYC
+  (FloodNet, with the tidal thread) to test the rule; Core's GPU `stageEdge` (EXP-710) recheck on a saved tide-on-land
+  case (LaPlace L1) before tide-on-land GPU runs.
+
+Cycle 3 (16 Dec 2026, closed early for the operating-system rollout; written up here by cycle 4)
+- EXP-2026-607 (T1): the champion's sheet front on a flat Manning strip is within 3 % of an independent zero-inertia
+  reference (`sandbox/refs/zeroinertia.mjs`): flat ground is crossed in minutes, not weeks.
+- EXP-2026-608 (T0): no internal sills; 98 % of the 20,391 m³ LaPlace hollow lies behind ~127 m of rim at 1.866 m
+  (4.4 cm head). A weir estimate (~2 m³/s) is wrong: friction across the plateau behind the rim controls.
+- EXP-2026-609 (T2): an independent local-inertial model (`sandbox/refs/inertial2d.py`) on the same hollow: 431 m³ in 2 h
+  vs the champion's 341 (1.26×), same wet bands. VERDICT: the slow fill is the physics (fill ~4 days, n 0.02-0.07 gives
+  2-7). Cycle 4 re-check with the stable θ 0.7 form: 279 m³ (champion 1.22× faster); the verdict holds either way.
+- EXP-2026-606 (thinFilm on the real hollow): result not filed on any branch; superseded by 609 (withdrawn).
 
 Cycle 2 (12-16 Dec 2026)
 - EXP-2026-602 (T1/T2 CPU, 0 GPU): is L1's slow fill over a 5 cm lip physics or numerics? Both. FAIL on the short-crest
@@ -261,7 +293,7 @@ Open leads (owner if not this type)
 - FLD-E2 tide-edge surface books, GPU only so far (Core).
 - Start-up wave (5.6 cm overshoot, no surface `stageRamp`). Infiltration under a held tide: small for the fill (605).
 - FLD-E6 shallow overflow starved at bed steps (Core): matters where 1 m lidar puts steps several times the head before a spill.
-- EXP-2026-606 thin-film fill (above).
+- EXP-2026-606 thin-film fill: withdrawn (superseded by 609).
 
 What would reopen it
 - A place with tide edge cells (edgeCells > 0) entering a report (Louisiana tract, any coastal order), or a buyer-facing sea-level claim needing a SEALED gauge read.
