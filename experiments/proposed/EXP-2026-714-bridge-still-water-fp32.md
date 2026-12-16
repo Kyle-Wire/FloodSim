@@ -20,3 +20,11 @@ Region / hazard: region-neutral; no TEST/SEALED data.
 5. **Cost.** Cloud CPU only, ~10 min. No GPU on THE-COW, nothing downloaded or deleted.
 
 ## Result (append only, never edit the lines above)
+
+**16 Dec 2026, ~15:35Z. Verdict: fp32 floor (pass line met).** Cloud Chromium 1243, WebGPU adapter swiftshader, branch
+fkopqq at b4085fb. GPU vmax (m/s) at 600 / 1,800 s: band 6.30e-6 / 6.25e-6, formLoss absent 6.05e-6 / 6.47e-6, all-zero
+formLoss 6.05e-6 / 6.47e-6 (identical to absent); CPU fp64 with the band 1.39e-14. |band - absent| at 1,800 s = 2.2e-7
+<= 1e-6. The bed alone drifts ~6e-6 m/s on fp32 with no band, so the absolute 1e-6 limit could not pass on any fp32
+device; it was never run on one before 712 (tracked results-gpu.json predates the section). Prediction (within x1.5,
+difference < 1e-6) held. As written in line 4, the BR-4 check now follows the wall-friction form (band drift <= no-band
+drift + 1e-6 m/s), recorded as 712 A1: a check change after a fail, disclosed here. Real-GPU confirmation = EXP-2026-715.
