@@ -90,3 +90,34 @@ cells within 5 m minus point lidar, floor 0; wet = read >= 2 in).
   sets FLOODSIM_OFFLINE=waterservices.usgs.gov so it never fetches them live. Queued behind EXP-120 and EXP-520.
 - Tooling finding for Core (not patched here): a null storm from a failed gauge fetch should stop the job before the
   GPU gate, not after it.
+
+**305-r2 held before its gate, 16 Dec 2026 08:52Z (A3).** The waiter passed all three CPU checks (storm 08:42:40Z:
+18 Apr 2026, rain off, 0 mm over 2280 min, water level USGS 01311850; OSM 08:50:11Z: new-york extract, 1186 buildings,
+715 roads; drains 08:50:37Z: sha fe923cc1, rebuild equal, 385 nodes, 349 pipes, 472 city inlets, 12 outfalls) and was
+stopped in its pre-gate yield, before wait_for_gpu.sh and the exp.py gate: no GPU claim, 0 GPU h. exp.py
+FloodSim/EXP-2026-305-r2 left "approved" (cap 0.84 GPU h, unused) on the coordinator's word.
+
+**A3 precondition, 16 Dec 2026 ~09:05Z (CPU, SWMM alone, no 2D surface): FAILED. Precondition failed, waits on Core.**
+- Set-up: the app's own network on FloodSim e61bd3d (identity sha fe923cc1, 385 nodes, 349 pipes), written with toINP as
+  the app writes it (pressurise = twoWay, swmmRouting(): SLOT, routing step 1 s, variable 0.75, MIN_SURFAREA 1.2,
+  lengthening on; hotStage = the starting tide -0.96 m). Run .inp sha 7f5b7fb9. 12 h from 2026-04-18 19:54Z to
+  04-19 07:54Z around high water 01:54Z. Inwood 01311850 (62620, ft NAVD88 x 0.3048, 6-min, cached curl copy, peak
+  1.542 m) set every 60 s on all 36 tide outfalls (toStream or tideGate, the coupler's streamOutfalls) as max(stage,
+  invert). No lateral inflow, no 2D surface. 0 off-site free outlets on this build.
+- Books (SWMM, 10^6 L): external inflow 1.818, external outflow 1.779, flooding 0, initial stored 0.908, final stored
+  2.063. Raw continuity -40.93 %. PR 75 shaft-corrected -40.98 % (shaft water 2.5 -> 3.7 m3). With the outfall-half
+  term (EXP-702 edge half, +807 m3) -11.36 %. All three fail the A3 line (|raw| and |corrected| <= 1 %).
+- At high water (t = 6 h, tide 1.540 m): heads J225 1.528 m (ground 1.136), J216 1.548 m (ground 1.339), J303
+  1.535 m (ground 1.589); maxima 1.532 / 1.552 / 1.541 m. The heads follow the tide within about 1-2 cm; J225 and J216
+  stand above their ground (pressurised junctions, no surface to spill to).
+- C347 (J331 -> O331X, ROC-651; O331X toStream, not gated, invert -3.084 m): 1358 m3 out to the outfall and 1368 m3 in
+  from it over the 12 h; peaks 1.03 m3/s out, 1.13 m3/s in. Flow instability index 23 (4th highest).
+- SWMM's own highest node continuity errors: J115 3.31 %, J169 3.03 %, J202 2.51 %, J201 1.84 %, J171 1.84 %.
+  Steps: min 0.24 s, 99.8 % at 1 s, 0.01 % not converging.
+- Seen: the final store (2063 m3) is 1155 m3 above the initial one (908 m3) with the tide back near its start (-0.64 vs
+  -0.93 m), while the external in/out differ by only 39 m3; that gap is the error. With the edge-half term, -11.4 % is
+  close to compound TB520's -10.4 % on the same build.
+- Prediction (A3: fails, worse than -1 %): held. GPU run not queued; its approval and cap are kept, unused.
+- For Core as a second case: benchmarks/tidal/c3/exp305/a3/ (a3-swmm-alone.inp, .rpt, .json with the 10-min trace,
+  inwood-01311850-iv-2026-04-17_19.json, a3-instrument.patch) and tools/swmm305.mjs (re-runs it in about 11 s after the
+  build).
