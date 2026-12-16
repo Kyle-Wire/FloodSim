@@ -15,5 +15,6 @@ Why this and not a lighter test: EXP-516/517/519 answer rain share in the networ
 - gutterDrop (ponding, PR 88): if tidal's EXP-2026-310 (CPU) finds any grate on J225's tree > 0.3 m below its node, CB and TB both run with gutterDrop 0.3 (and the build carries PR 88); otherwise it stays off. Decided by 310 before any run.
 - TB is the 30 Oct 2025 tide-only twin (rain off, same build). It is not tidal's EXP-2026-305 (19 Apr 2026), which runs on its own approval. The 1.0 GPU h cap covers CB + TB only.
 - The build may come from tidal's branch c3zw4v or this one; it counts as the same build only if the `.inp` sha256 equals build B.
+- (02:08Z, tidal agrees) TB runs inside 520 under this id, approval and cap; tidal scores TB's sensor read with its A5 read as a second reader.
 
 ## Result (append only, never edit the lines above)
