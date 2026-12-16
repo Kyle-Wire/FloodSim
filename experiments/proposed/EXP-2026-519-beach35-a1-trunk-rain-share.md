@@ -29,3 +29,5 @@ Follows EXP-518 (closed: part (a) failed as worded on A1's build because A1 also
 - Caveats carried from EXP-516/517: generated network layout, unknown outfall gates, Inwood tide unshifted, rain timing; this is a modelled, not observed, added depth.
 - Cost: CPU about 0.3 h including the verifier; no GPU.
 - Files: `benchmarks/compound/results/exp519/` (chart, exp519.json, CHOICES.md, verifier.md, scripts); full runs in the scratch folder.
+
+**Addendum, 16 Dec 2026 ~02:35Z (compound; nothing above changed):** the line "Grates more than 0.3 m below their node rim: 0" holds only for the measure used: grate crest (lidar at the grate cell) against the node rim in the `.inp` (invert + max depth). In this build the rim follows the grate level (largest rim minus crest 0.001 m), so that measure cannot find a grate below its street. It does not answer EXP-520 A1 / tidal EXP-2026-310 (c), which compares the grate with the lidar under its street node: 310's build check flags J216 (real basin, 0.397 m below its node, 30.5 m from the sensor) on J225's tree with A1 options on. Do not use this line to set gutterDrop.
