@@ -35,3 +35,41 @@ Philadelphia sample blocks are not reached (F8, edgeCells 0); Camden and NYC hav
 5. **Cost.** < 1 h cloud CPU, 0 GPU. Standing approval (rule 9: T0-T2, CPU, < 1 h, DEV); proposal pushed before the run.
 
 ## Result (append only, never edit the lines above)
+Run 16 Dec 2026 ~02:12-02:17Z, cloud CPU (4 cores; 72 s per box, 1 m check ~90 s). Results
+`benchmarks/slr/northeast/results/exp610-{phl-camden,nyc,check1m}.json`, chart `exp610-northeast-screen.png`
+(grids in project files `flood-sea-level/northeast/`). Planted check read first: 6/6 PASS (spill levels exact, hollow
+behind its 1.50 m rim, sealed basin = bathtub-only).
+
+Land above today's MHHW that the daily high tide reaches, connected (km²; behind a spill / bathtub-only in brackets):
+
+| region | today 2026 | 2050 Int | 2100 Int | 2100 High |
+|---|---|---|---|---|
+| philadelphia-pa | 0.13 | 0.42 | **6.75** (2.74 / 2.47) | 20.45 |
+| camden-nj | 0.51 | 1.25 | **5.24** (0.85 / 1.85) | 13.24 |
+| nyc-ny | 4.11 | 10.99 | **35.51** (1.76 / 4.89) | 84.50 |
+
+Levels at 2100 Int: 2.28 m NAVD88 at Philadelphia; 1.90 / 2.27 / 2.03 m at Battery / Kings Point / Sandy Hook.
+
+1 m check of the top hollows (2100 Int; spill 10 m → 1 m):
+- philadelphia-pa Eastwick / Tinicum (-75.2425, 39.8975; 1.04 km², PA_17County_D24): 2.083 → 2.083 m (0.000), head 0.20 m, ~2.0 M m³ to fill.
+- philadelphia-pa south Delaware front (-75.1273, 39.9297; DE_DelawareValley_HD_2015, PA_17County has no cells there): 1.911 → 1.924 (+0.013), head 0.36 m.
+- camden-nj Cooper River mouth (-75.1039, 39.9489; DE 2015): 2.097 → 2.043 (-0.054), head 0.24 m.
+- camden-nj Pennsauken creek edge (-75.0522, 39.9863; DE 2015): 2.070 → 2.185 (+0.115), head 0.10 m.
+- nyc-ny Staten Island east shore (-74.1023, 40.5597; NY_CMPG_2013): 1.778 → 1.960 (**+0.182**), head 0.065 m (LaPlace-like).
+- nyc-ny Broad Channel / Jamaica Bay (-73.8249, 40.6268; NY_CMPG_2013): 1.266 → 1.830 (**+0.564**), head 0.065 m.
+
+**Verdict: PASS for philadelphia-pa and camden-nj; FAIL on the 1 m line for nyc-ny.** Every region has reached patches
+far above 0.05 km². Philadelphia and Camden spill levels hold on 1 m (≤ 0.12 m); both NYC places move by more than
+0.15 m (the 10 m DEM smooths the berms and boardwalks that hold the water), so in NYC the 10 m screen may find places
+but spill levels and heads must come from 1 m lidar. Both NYC places keep a small positive head (6.5 cm) on 1 m: they are
+the LaPlace kind (slow fill over a nearly level spill).
+
+Prediction scored: reached land at 2100 Int Philadelphia 6.75 (predicted 3-10, HIT), Camden 5.24 (2-6, HIT), NYC 35.5
+(20-50, HIT). Bathtub-only share of bathtub area: 27 / 26 / 12 % (10-30 %, HIT). Behind-spill share of reached land:
+41 / 16 / 5 % (10-40 %: Philadelphia just over, NYC under; MISS on two of three). A 1 m spill moved > 0.15 m (HIT, twice).
+
+Limits (stated, not fixed): no levees, tide gates, flap valves, culverts or storm drains beyond what the bare-earth DEM
+shows (Cooper River and Newton Creek tide gates and the Staten Island seawall now being built are not in it); 2013-2015
+lidar in NJ/NYC; county lines are generalised 1:20m (shore cells within 1.5 km take the nearest county); MHHW is the
+1983-2001 epoch, rise from the 2022 Interagency table plus 0.03 m for 1992 → 2000 (rough). A terrain screen, not a flood
+run: nothing here says how deep or how long.
