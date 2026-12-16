@@ -142,3 +142,11 @@ port; sea level's FLD-E6 boxes only after that.
   the edge speed (A1), which may lift S above 1 at H 0.2.
 - Not tested here: the LaPlace hollow (EXP-605/606, ~1 h CPU per case on real lidar). 603 says FLD-E6 costs ~4 % there,
   so a hollow run with stepEnergy is predicted to move the 2 h fill by under 5 %; it is left for the sea-level owner.
+
+## A4 result (16 Dec 2026 ~02:12Z, cloud CPU 40 s, `slr-boxes.mjs`, results/slr-boxes-2026-12-16T02-12-12-893Z.json)
+**PASS.** Off reproduces 602 (S 0.703-0.831, L 0.896-0.920; 602 reported 0.70-0.83 and 0.90-0.92), so the copy holds.
+With stepEnergy on all 8 cases pass 602's own verdict: crest S (3 m, n 0.03) 0.948 / 0.989 / 1.008 / 1.026 at H 0.02 /
+0.05 / 0.1 / 0.2 m (off 0.711 / 0.703 / 0.745 / 0.831, all FAIL); crest L (60 m grass) 0.990-1.005 (off 0.896-0.920).
+Steady in 12-48 min, books <= 4e-15. Prediction (S 0.93-1.05, L 0.95-1.02) held. Sea level's 602 short-crest FAIL is
+therefore numerics (FLD-E6) and stepEnergy removes it; the long-crest physics (a 5 cm sheet over 60 m of grass passes
+far less than a weir) is unchanged, as it should be.

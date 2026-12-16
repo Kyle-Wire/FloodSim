@@ -100,7 +100,7 @@ const rating = (q) => 100 + 0.6 * Math.log(q);          // the reach's true leve
 const power = (q) => 100 + 0.8 * q ** 0.4;              // a power-law rating, as real reaches are nearer to
 const STEPS = [[40, 120], [20, 120], [10, 120], [5, 120], [2.5, 120], [1.25, 120], [0.6, 120]];
 /** A filed run of a reach that follows `level(q)` exactly, sampled each simulated minute. `opt.mutate(k, t, row)` edits a sample. */
-function synthRun({ level = rating, steps = STEPS, dt = 60, gaugeShare = 1, cells = [5, 20, 45, 80], mutate } = {}) {
+function synthRun({ level = rating, steps = STEPS, dt = 60, gaugeShare = 1, outletShare = 0.5, cells = [5, 20, 45, 80], mutate } = {}) {
   const s = parseSteady(JSON.stringify({ steps, ramp: 10 })), q = steadyFlow(s), T = steadyMinutes(s) * 60;
   const t = [], wse = [], series = []; let vol = 0;
   for (let k = 0; k * dt <= T; k++) {
@@ -108,7 +108,7 @@ function synthRun({ level = rating, steps = STEPS, dt = 60, gaugeShare = 1, cell
     let row = cells.map(() => level(q(tt))); if (mutate) row = mutate(k, tt, row) ?? row;
     t.push(T0 + tt * 1000); wse.push(row); series.push([tt, vol, vol, 0]);
   }
-  return { gaugeCells: { gauges: [{ cells: cells.map(distM => ({ distM })), t, wse }] }, lines: [{ name: 'gauge section', series }, { name: 'outlet section', series: series.map(([a, v]) => [a, v * 0.5, v * 0.5, 0]) }], summary: {} };
+  return { gaugeCells: { gauges: [{ cells: cells.map(distM => ({ distM })), t, wse }] }, lines: [{ name: 'gauge section', series }, { name: 'outlet section', series: series.map(([a, v]) => [a, v * outletShare, v * outletShare, 0]) }], summary: {} };
 }
 /** The project's rt1.json: measurements on the true rating, datum 90 m, Q2 = 40 m³/s, Q_mean = 2 m³/s. */
 function synthRt1({ qs = [38, 30, 24, 21, 15, 9, 6, 3, 2.2, 1.5, 0.9, 0.7], steps = STEPS, rated = 'Good', datumAcyM = 0 } = {}) {
@@ -162,6 +162,14 @@ function synthRt1({ qs = [38, 30, 24, 21, 15, 9, 6, 3, 2.2, 1.5, 0.9, 0.7], step
   check('gauge section short of the inflow by 7 %: no step steady, both rows Insufficient', out.levels.every(l => !l.steady && l.steadyLevel && !l.steadyFlow) && out.rows.high.verdict === 'Insufficient' && out.rows.mid.verdict === 'Insufficient');
   const none = score(synthRt1(), { ...synthRun(), lines: [] });
   check('no gauge section recorded: not steady', none.levels.every(l => !l.steady));
+}
+{
+  // EXP-2026-709: outlet short of the inflow (river EXP-114, PA 01452000: 30 % out of the box sides) is flagged per step
+  const full = score(synthRt1(), synthRun({ outletShare: 1 })), lose = score(synthRt1(), synthRun({ outletShare: 0.7 }));
+  check('side loss: an outlet passing the inflow flags nothing', full.sideLoss.steps.length === 0 && full.levels.every(l => near(l.outletShare, 1, 2e-3)));
+  check('side loss: 30 % lost flags every steady step at share 0.7', lose.sideLoss.steps.length === STEPS.length && lose.sideLoss.steps.every(s => near(s.outletShare, 0.7, 2e-3)), JSON.stringify(lose.sideLoss.steps[0]));
+  check('side loss: a flag only (steady and the rows unchanged)', lose.steady === full.steady && JSON.stringify(lose.rows) === JSON.stringify(full.rows));
+  check('side loss: no outlet section says so', /no outlet/.test(score(synthRt1(), { ...synthRun(), lines: synthRun().lines.slice(0, 1) }).sideLoss.why));
 }
 {
   // a dry gauge (the Pennsauken A run of 16 Nov: a road embankment in the terrain dams the creek above the gauge)
