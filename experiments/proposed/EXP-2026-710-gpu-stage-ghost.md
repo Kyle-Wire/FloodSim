@@ -25,3 +25,7 @@ the GPU with it (their numbers move near stage edges); then a default flip is Ky
 16 Dec 2026 ~02:50Z, section part (A5 of EXP-707): **PASS** for the section: with stageEdge the 1D step-weir off rows
 are GPU/CPU 0.9997-1.0000 (H 0.2 / dz 0.1: 1.0115 -> 1.0000) and the 45-degree scene 3.10 -> 0.9997; stageEdge absent vs
 false bit-identical. Whole-suite part below.
+Whole-suite part: **not met as written.** The whole GPU suite on SwiftShader got through dam breaks and sheet flow
+(GPU/CPU 1.0000) and then sat over 40 min in the 2 h bridge channel; stopped. Run instead after the reviewer fixes:
+`--only stepenergy` (A5 numbers again, PASS, 453 s), `--only stagehead` (GPU = CPU, off identical, PASS), sheet flow
+(PASS in the stopped run). The whole suite is owed on THE-COW's GPU (`npm run test:gpu`) before any default moves.
