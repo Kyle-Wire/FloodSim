@@ -155,6 +155,8 @@ export function score(rt1, run, opt = {}) {
     // window with too few readings, or any reading without a level, is not steady.
     const drift = zs.length >= STEADY_SAMPLES && zs.every(Number.isFinite) ? Math.max(...zs) - Math.min(...zs) : NaN;
     const qOut = outLine ? lineFlow(outLine, w.t1 - STEADY_MIN * 60, w.t1) : NaN, qG = gaugeLine ? lineFlow(gaugeLine, w.t1 - STEADY_MIN * 60, w.t1) : NaN;
+    // Core cycle 5 (river's report, 16 Dec): outletShare (outlet flow / inflow) is reported as in rating/score.mjs (EXP-709),
+    // so rt3/p2.mjs gets it filled; a reported field only, no step's steady test or verdict changes.
     // Revision 3: the flow test is on the gauge section, not the outlet. Floodplain storage below the gauge drains for
     // hours after each step and holds the outlet off the inflow without moving the gauge level. The outlet is reported.
     // Revision 7 (RT-2): steady on flow = the gauge flow has stopped changing; the step's flow = the gauge flow
@@ -162,7 +164,7 @@ export function score(rt1, run, opt = {}) {
     const steadyLevel = Math.round(drift * 1e6) / 1e3 <= STEADY_MM, // Revision 8: within 1 mm, as registered (levels are recorded to 1 mm)
            steadyFlow = Number.isFinite(qG1) && Number.isFinite(qG2) && qG1 > 0 ? Math.abs(qG2 / qG1 - 1) <= OUTFLOW_TOL : false;
     return { q: Number.isFinite(qG) && qG > 0 ? qG : w.q, qIn: w.q, gaugeShare: rd(qG / w.q, 4), z: end?.z ?? NaN, spread: end ? [rd(end.lo), rd(end.hi)] : null, wetCells: end?.n ?? 0, samples: zs.length, driftMm: rd(drift * 1000, 2),
-      qGauge: rd(qG), qOutlet: rd(qOut), steady: steadyLevel && steadyFlow, steadyLevel, steadyFlow, rising: true, ...(how ? { read: how, stationCells: GS.cells } : {}) };
+      qGauge: rd(qG), qOutlet: rd(qOut), outletShare: rd(qOut / w.q, 4), steady: steadyLevel && steadyFlow, steadyLevel, steadyFlow, rising: true, ...(how ? { read: how, stationCells: GS.cells } : {}) };
   });
   // Revision 4: the level must not rise as the flow falls. The level is the median of the cells that are wet, so at a
   // low step where few are left it can jump to a pool above the channel (Plum Creek A, 15 Nov). Such a step has no

@@ -6,6 +6,7 @@
 // Usage: node tests/run-rating-tests.mjs
 import { parseSteady, steadyMinutes, stepWindows, steadyFlow, fillToLevel, settleStat, settleBudgetH, settleNext, steadyEntryAt } from '../src/steady.js';
 import { score, verdict, curve, referenceScatter, THRESHOLDS } from '../benchmarks/rating/score.mjs';
+import { score as scoreRt2 } from '../benchmarks/rating/rt2/score.mjs';
 
 let fails = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  ' + detail : ''}`); if (!ok) fails++; };
@@ -169,6 +170,10 @@ function synthRt1({ qs = [38, 30, 24, 21, 15, 9, 6, 3, 2.2, 1.5, 0.9, 0.7], step
   check('side loss: an outlet passing the inflow flags nothing', full.sideLoss.steps.length === 0 && full.levels.every(l => near(l.outletShare, 1, 2e-3)));
   check('side loss: 30 % lost flags every steady step at share 0.7', lose.sideLoss.steps.length === STEPS.length && lose.sideLoss.steps.every(s => near(s.outletShare, 0.7, 2e-3)), JSON.stringify(lose.sideLoss.steps[0]));
   check('side loss: a flag only (steady and the rows unchanged)', lose.steady === full.steady && JSON.stringify(lose.rows) === JSON.stringify(full.rows));
+  // Core cycle 5 (river's report): rt2/score.mjs (used by rt3/p2.mjs) reports outletShare too, and nothing else changes
+  const r2f = scoreRt2(synthRt1(), synthRun({ outletShare: 1 })), r2l = scoreRt2(synthRt1(), synthRun({ outletShare: 0.7 }));
+  check('rt2: outletShare filled (1.0 and 0.7)', r2f.levels.every(l => near(l.outletShare, 1, 2e-3)) && r2l.levels.every(l => near(l.outletShare, 0.7, 2e-3)), JSON.stringify(r2l.levels[0]));
+  check('rt2: outletShare is a reported field only (steady flags and rows unchanged)', JSON.stringify(r2l.levels.map(l => [l.steadyLevel, l.steadyFlow])) === JSON.stringify(r2f.levels.map(l => [l.steadyLevel, l.steadyFlow])) && JSON.stringify(r2l.rows) === JSON.stringify(r2f.rows));
   check('side loss: no outlet section says so', /no outlet/.test(score(synthRt1(), { ...synthRun(), lines: synthRun().lines.slice(0, 1) }).sideLoss.why));
 }
 {
