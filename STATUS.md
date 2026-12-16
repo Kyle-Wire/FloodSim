@@ -153,6 +153,11 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
     Tool gaps found: `steady` ignores outlet vs inflow; edge counts are whole-run; run-dry.mjs hides "Land cover unavailable".
   - EXP-2026-115 (CPU sizing, 16 Dec): only 3 of 14 gauges hold a flood peak inside a box (PA, WV, CA); 11 fill the valley past
     the 1,500 m half-width cap. No flood-flow T4 (needs >= 6). Reopens only with valley-wide boxes (4 m cells or a higher cell limit).
+  STANDARD CYCLE 2 PAUSED 16 Dec 2026 (coordinator: company operating system rollout, PA/NJ focus). Champion unchanged (main);
+  no model switch added. Open for a new river agent: (1) valley-wide boxes for the flood-peak check (4 m cells or higher MAX_FINE);
+  PA 01452000, WV 03202750, CA 10265150 already fit (1.15 GPU h); (2) tool gaps for Core (steady ignores outlet vs inflow, edge
+  check whole-run, run-dry hides land-cover failures); (3) reach-long gauge-free carve (H1) has no CPU forecast tool (EXP-111).
+  PA 01452000 and the NJ/PA DEV gauges are the natural start for the regional focus. Work in FloodSim PR 84.
 
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11).
