@@ -260,6 +260,18 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
   merge was cut off after K7 (no verdict). Inputs from others: Rockaway 01311875 steps +0.04 m on 2 Oct 2023 (tidal
   EXP-307; Beach 35 uses Inwood, unaffected); ponding EXP-205/207 (PR 88): synthetic grates > 0.3 m below their node take
   56-99 % of capture in Hamilton tide runs, gutterDrop 0.3 fixes them (CI's 1.89 in carries this).
+
+- Cycle 3 for the Northeast (16 Dec, `new-york-ny.flood-compound`, branch claude/project-thread-boska2 = PRs 89 + 90 + 93 + 67).
+  EXP-518 closed: part (a) failed as worded on Core's A1 build (it also joins ROC-670 and drops DIRECT ROC-532; ROC-651
+  joins J331 as planned). EXP-519 (CPU) PASS: on A1 build B rain adds 2.84 in (x1) / 2.19 in (x2) in the network alone,
+  verifier within 0.04 in. EXP-520 (T3, 1.08 GPU h incl. a void first try that ran on synthetic drains because batch runs
+  could not pass ?utilities=all; fixed by merging PR 67): FAILS (b), rain-on-tide adds no skill at Beach 35 St. TB 14.41 /
+  CB 15.28 in vs logged 10.67 in; street water reaches 1.578 m vs a 1.591 m tide; onset right. (d) FAILS: SWMM continuity
+  CB -4.0 %, TB -10.4 % (network makes water, coupled stage path; 519's SWMM-only run was < 1 %), sent to Core. Chart
+  project files flood-compound/13-exp520-beach35-cb-tb.png. EXP-521 (TB + Core's stageEdge, ghost ratio for Core only)
+  queued after tidal 305-r2 and 311. Lead for the next cycle: the overshoot to near bay level and the -10 % books may be
+  the same fault (big trunks with crowns below MLW filled from the stage); no compound skill claim at Beach 35 until
+  books pass.
 - Next (fresh agent, under the new rules): after A1 T0, re-propose EXP-518 on its edgemere build (warm-up build, utility
   hashes, cityDrains), then the Beach 35 T3 with tidal's twin (cap 1 GPU h); consider a CPU look at CI with gutterDrop.
 
