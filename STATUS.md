@@ -360,7 +360,22 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
   inside the worst modelled category and none deeper than it; generous (Cat 1 ~4 ft above Sandy). ENVELOPE HOLDS.
 - EXP-2026-410 (done 12 Dec, CPU): same envelope at Michael's TEST marks (Cat 5 landfall): 114 of 114 inside, none
   deeper; Cat-1 map alone covers 80 %. Across both storms NHC MOM never under-called real water (346 marks).
-- Next: Kyle's call on a report surge layer (NHC worst case by category at the house); surge replay stays a test tool. BR-4 still-water: Core logged it as the GPU's fp32 lake-at-rest floor (not a fault).
+- Report (CHI D100, PR 247 merged 12 Dec): buyer reports show NHC's worst-case surge depth at the house for
+  Category 1-5, labeled a ceiling (CHI `tools/surge/mom.py`, record SU1). Both Philadelphia samples read 0 ft (Cat 1-4).
+- CYCLE CLOSED 12 Dec 2026 (Kyle). Final state: FloodSim moves surge water inland well (transfer error 0.8-2.9 in at
+  Sandy) but cannot set the sea level at its edge for a storm where no sensor stood (gauge, sensor and CORA edges all
+  16-39 in low at Michael). Surge replay stays a test tool; the product number is NHC's envelope, not a FloodSim run.
+  Switches: `stageHead` (proven, off by default), `replayInflow` (proven), `edgeGaps`, wlGuard/wlBlend/wlLiftM test-only.
+- Open leads and what would reopen them:
+  1. Edge sea level from our own storm-surge solve (a coarse regional surge run from wind and pressure on the shelf,
+     feeding the 1 m box edge). Kyle's direction for the next cycle: our own model runs surge, folded into COMPOUND
+     flooding (surge + rain + river together), not just reported levels. Reopens with a compound-owned cycle; first
+     test = Michael TEST edge peaks (Panama City 1.86 m) on CPU before any box run.
+  2. `stageHead` default-on: needs tidal and compound sign-off (shared stage edges).
+  3. Michael SEALED half (278 marks) stays unread: the final exam for any edge method that first passes Sandy DEV
+     and Michael TEST.
+  4. Waves on open coast (Sandy +9 in, Michael open coast 19-21 in): no wave setup in FloodSim; reopen only with a
+     wave term proposal.
 
 ## Compound (rain + tide + river) and the one-run interface
 Owner: the compound thread (last: "Build and test compound flooding"). Record: `benchmarks/compound/FASTLOOP.md` (A1-A10), `INTERFACE.md`, open PR 64.
