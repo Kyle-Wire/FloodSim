@@ -203,6 +203,11 @@ this session's runs and the project's saved runs.
   straight block has none along it. Option `splitLong` (builder option, off by default; off is the network as before)
   adds one every `spacing` or less. A street that only crosses the area edge to edge, with no vertex inside, used to
   come back as a network with zero nodes; it now gives no network (`null`), as any area with nothing to pipe does.
+- **Synthetic grates beside water (experimental guard, off by default):** a synthetic grate goes on the lowest open cell
+  within 3 m of its street node, with no check for water or height, so on a shore it can land on a canal or basin bed
+  (Hamilton Beach: two such grates took 56-99 % of all inlet capture in most tide runs; EXP-2026-205). Builder option
+  `gutterDrop` (m, `null` = off; 0.3 is the tested value) keeps the grate no more than that far below the ground under
+  its node. Off gives the network as before. Test: `tests/run-infra-tests.mjs` (EXP-2026-207).
 - **Water surface profiles:** along each profile line (Site design → *Profile*):
   - the ground (before and after), max water surface and depth every 1 m;
   - marks for the finished floors of buildings within 5 m (existing ones estimated);

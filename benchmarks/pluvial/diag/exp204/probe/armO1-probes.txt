@@ -1,0 +1,44 @@
+
+## bell O1  run 2026-12-10_180829_2025-10-30-Existing-conditions  t 600  pipes x1 outhead null one_level 15.876434326171875 norain false edits {"pipes":0,"outfalls":14}
+sensor_in 0 at_s 0 M15_in 0.03 wet5cm_s null wet1cm_s null
+near grates 11 intake_m3 0.011 backVol_m3 0 retVol_m3 0 | all: intake 2.624 back 3.842
+surcharged 5 sum_s 114 max_s 42 top [["J98",42,332],["J96",30,281],["J116",26,334],["J75",12,377],["J97",4,286]]
+outfalls 14 max|head-set| 2.503 worst {"name":"O115X","street_m":22.123,"invert_m":18.366,"head_m":18.379,"set_m":15.876}
+books {"rain_in":32.464,"infiltrated":26.7,"to_pipes_net":-1.2179,"out_over_edge":0.8728,"clipped":0,"standing":6.109,"closing_error_m3":-2.2276e-12,"closing_error_pct":-6.8615e-12} totals {"toNetwork":2.62,"toSurface":3.84,"overflowReturned":0,"overflowLost":0,"roofToSewer":13.28,"backflow":3.84,"latOut":3.82,"extra":0,"outfallReturned":0} swmm {"externalInflow":0.661,"dryWeatherInflow":0,"externalOutflow":0.162,"flooding":0,"initialStored":0.233,"finalStored":0.792,"errorPct":-6.821}
+
+## bell O1dry  run 2026-12-10_180829_2025-10-30-Existing-conditions  t 600  pipes x1 outhead null one_level 15.876434326171875 norain true edits {"pipes":0,"outfalls":14}
+sensor_in 0 at_s 0 M15_in 0 wet5cm_s null wet1cm_s null
+near grates 11 intake_m3 0 backVol_m3 0 retVol_m3 0 | all: intake 2.903 back 3.816
+surcharged 5 sum_s 114 max_s 46 top [["J98",46,332],["J96",30,281],["J116",24,334],["J75",10,377],["J97",4,286]]
+outfalls 14 max|head-set| 2.49 worst {"name":"O115X","street_m":22.123,"invert_m":18.366,"head_m":18.366,"set_m":15.876}
+books {"rain_in":0,"infiltrated":0.055744,"to_pipes_net":-0.91287,"out_over_edge":0.47979,"clipped":0,"standing":0.37734,"closing_error_m3":-3.8858e-16,"closing_error_pct":-0.000038858} totals {"toNetwork":2.9,"toSurface":3.82,"overflowReturned":0,"overflowLost":0,"roofToSewer":0,"backflow":3.82,"latOut":3.81,"extra":0,"outfallReturned":0} swmm {"externalInflow":0.651,"dryWeatherInflow":0,"externalOutflow":0.159,"flooding":0,"initialStored":0.233,"finalStored":0.785,"errorPct":-6.86}
+
+## wallabout O1  run 2026-12-10_111430_2025-10-30-Existing-conditions  t 600  pipes x1 outhead null one_level 3.0817017555236816 norain false edits {"pipes":0,"outfalls":21}
+sensor_in 0 at_s 0 M15_in 4.7 wet5cm_s null wet1cm_s null
+near grates 10 intake_m3 24.451 backVol_m3 28.581 retVol_m3 0 | all: intake 58.275 back 114.607
+surcharged 37 sum_s 2496 max_s 500 top [["J27",500,189],["J28",492,197],["J29",316,198],["J2",200,21],["J1",192,19]]
+outfalls 21 max|head-set| 0.629 worst {"name":"O109X","street_m":6.384,"invert_m":3.711,"head_m":3.711,"set_m":3.082}
+books {"rain_in":53.119,"infiltrated":42.47,"to_pipes_net":-56.227,"out_over_edge":0.037945,"clipped":0,"standing":66.839,"closing_error_m3":1.9185e-12,"closing_error_pct":3.6116e-12} totals {"toNetwork":58.28,"toSurface":114.5,"overflowReturned":0,"overflowLost":0,"roofToSewer":0,"backflow":114.61,"latOut":114.33,"extra":0,"outfallReturned":0} swmm {"externalInflow":1.628,"dryWeatherInflow":0,"externalOutflow":0.364,"flooding":0,"initialStored":0.33,"finalStored":1.676,"errorPct":-4.129}
+
+## wallabout O1dry  run 2026-12-10_111430_2025-10-30-Existing-conditions  t 600  pipes x1 outhead null one_level 3.0817017555236816 norain true edits {"pipes":0,"outfalls":21}
+sensor_in 0 at_s 0 M15_in 4.7 wet5cm_s null wet1cm_s null
+near grates 10 intake_m3 24.396 backVol_m3 28.587 retVol_m3 0 | all: intake 58.082 back 113.86
+surcharged 37 sum_s 2498 max_s 500 top [["J27",500,189],["J28",492,197],["J29",316,198],["J2",200,21],["J1",192,19]]
+outfalls 21 max|head-set| 0.629 worst {"name":"O109X","street_m":6.384,"invert_m":3.711,"head_m":3.711,"set_m":3.082}
+books {"rain_in":0,"infiltrated":0.6544,"to_pipes_net":-55.688,"out_over_edge":0,"clipped":0,"standing":55.034,"closing_error_m3":-1.0658e-13,"closing_error_pct":-0.010658} totals {"toNetwork":58.08,"toSurface":113.77,"overflowReturned":0,"overflowLost":0,"roofToSewer":0,"backflow":113.86,"latOut":113.6,"extra":0,"outfallReturned":0} swmm {"externalInflow":1.627,"dryWeatherInflow":0,"externalOutflow":0.363,"flooding":0,"initialStored":0.33,"finalStored":1.676,"errorPct":-4.142}
+
+## linden O1  run 2026-12-10_172544_2025-10-30-Existing-conditions  t 600  pipes x1 outhead null one_level 1.448124885559082 norain false edits {"pipes":0,"outfalls":18}
+sensor_in 0 at_s 0 M15_in 2.76 wet5cm_s null wet1cm_s null
+near grates 8 intake_m3 5.164 backVol_m3 14.497 retVol_m3 0 | all: intake 13.518 back 83.472
+surcharged 15 sum_s 386 max_s 78 top [["J11",78,17],["J100",70,341],["J23",48,78],["J30",38,124],["J111",38,104]]
+outfalls 18 max|head-set| 0.41 worst {"name":"O93X","street_m":3.981,"invert_m":1.846,"head_m":1.858,"set_m":1.448}
+water outfalls [["O73","O85"]] cols t_s,tide_m,O85_head_m,edge_cells_wet last [360,-0.554,1.448,1,2.498,-0.01,152.715,0,null,null]
+books {"rain_in":39.084,"infiltrated":34.407,"to_pipes_net":-257.74,"out_over_edge":174.26,"clipped":0,"standing":88.165,"closing_error_m3":-4.3059e-12,"closing_error_pct":-1.1017e-11} totals {"toNetwork":13.52,"toSurface":83.24,"overflowReturned":0,"overflowLost":0,"roofToSewer":4.8,"backflow":83.47,"latOut":83.21,"extra":0,"outfallReturned":188.02} swmm {"externalInflow":1.32,"dryWeatherInflow":0,"externalOutflow":0.284,"flooding":0,"initialStored":0.244,"finalStored":1.354,"errorPct":-4.745}
+
+## linden O1dry  run 2026-12-10_172544_2025-10-30-Existing-conditions  t 600  pipes x1 outhead null one_level 1.448124885559082 norain true edits {"pipes":0,"outfalls":18}
+sensor_in 0 at_s 0 M15_in 2.74 wet5cm_s null wet1cm_s null
+near grates 8 intake_m3 5.149 backVol_m3 14.496 retVol_m3 0 | all: intake 13.199 back 83.137
+surcharged 15 sum_s 378 max_s 78 top [["J11",78,17],["J100",68,341],["J23",48,78],["J111",38,104],["J30",36,124]]
+outfalls 18 max|head-set| 0.398 worst {"name":"O93X","street_m":3.981,"invert_m":1.846,"head_m":1.846,"set_m":1.448}
+water outfalls [["O73","O85"]] cols t_s,tide_m,O85_head_m,edge_cells_wet last [360,-0.554,1.448,1,2.498,-0.01,152.302,0,null,null]
+books {"rain_in":0,"infiltrated":2.0244,"to_pipes_net":-257.47,"out_over_edge":174.03,"clipped":0,"standing":81.411,"closing_error_m3":-1.4211e-13,"closing_error_pct":-0.014211} totals {"toNetwork":13.2,"toSurface":82.91,"overflowReturned":0,"overflowLost":0,"roofToSewer":0,"backflow":83.14,"latOut":82.87,"extra":0,"outfallReturned":187.76} swmm {"externalInflow":1.316,"dryWeatherInflow":0,"externalOutflow":0.282,"flooding":0,"initialStored":0.244,"finalStored":1.354,"errorPct":-4.803}

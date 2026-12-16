@@ -1,0 +1,89 @@
+Flood EXP-2026-204 arms P (pipes x0.5) and O (outfalls 0.5 m below street), CPU pipe-coupled replay, real basins, 61200 s (thread: Improve street ponding under the new standard): 6 jobs
+2026-12-12T13:59:21Z  start/resume, pid 2507
+2026-12-12T13:59:21Z  job 1 of 6 started: bell-P (pid 2510; INLETS=real PIPES=0.5)
+2026-12-12T13:59:21Z  job 2 of 6 started: bell-O (pid 2514; INLETS=real OUTHEAD=0.5)
+2026-12-12T13:59:21Z  job 3 of 6 started: wallabout-P (pid 2518; INLETS=real PIPES=0.5)
+2026-12-12T13:59:21Z  job 4 of 6 started: wallabout-O (pid 2522; INLETS=real OUTHEAD=0.5)
+2026-12-12T13:59:21Z  job 5 of 6 started: linden-P (pid 2526; INLETS=real PIPES=0.5 STIDE=1)
+2026-12-12T13:59:21Z  job 6 of 6 started: linden-O (pid 2530; INLETS=real OUTHEAD=0.5 STIDE=1)
+2026-12-12T13:59:21Z  sim hours of 17: bell-P 0h bell-O 0h wallabout-P 0h wallabout-O 0h linden-P 0h linden-O 0h
+2026-12-12T14:01:18Z  job 4 of 6 FAILED rc=143: wallabout-O (see benchmarks/pluvial/diag/exp204/wallabout-O.log)
+2026-12-12T14:01:18Z  job 2 of 6 FAILED rc=143: bell-O (see benchmarks/pluvial/diag/exp204/bell-O.log)
+2026-12-12T14:01:22Z  arm O stopped (A1: design fault)
+2026-12-12T14:01:23Z  job 6 of 6 FAILED rc=143: linden-O (see benchmarks/pluvial/diag/exp204/linden-O.log)
+2026-12-12T14:01:53Z  note: the 'job 2 of 6 FAILED rc=143' line above is the deliberate stop of bell-O, not a crash; arm P keeps running
+2026-12-12T14:05:42Z  note: jobs 2, 4 and 6 (arm O) were stopped on purpose, rc=143; jobs 1, 3 and 5 (arm P) keep running, so this log will close with FAILED rc=143 even if arm P finishes well
+2026-12-12T14:09:22Z  sim hours of 17: bell-P 2.0h bell-O 0h wallabout-P 1.5h wallabout-O 0h linden-P 1.0h linden-O 0h
+2026-12-12T14:19:24Z  sim hours of 17: bell-P 3.5h bell-O 0h wallabout-P 2.5h wallabout-O 0h linden-P 2.5h linden-O 0h
+2026-12-12T14:29:27Z  sim hours of 17: bell-P 4.5h bell-O 0h wallabout-P 3.5h wallabout-O 0h linden-P 3.0h linden-O 0h
+2026-12-12T14:39:28Z  sim hours of 17: bell-P 5.5h bell-O 0h wallabout-P 4.5h wallabout-O 0h linden-P 3.5h linden-O 0h
+2026-12-12T14:49:32Z  sim hours of 17: bell-P 7.0h bell-O 0h wallabout-P 6.0h wallabout-O 0h linden-P 4.0h linden-O 0h
+2026-12-12T14:59:33Z  sim hours of 17: bell-P 8.0h bell-O 0h wallabout-P 6.5h wallabout-O 0h linden-P 4.5h linden-O 0h
+2026-12-12T15:09:37Z  sim hours of 17: bell-P 9.5h bell-O 0h wallabout-P 7.0h wallabout-O 0h linden-P 5.0h linden-O 0h
+2026-12-12T15:19:40Z  sim hours of 17: bell-P 10.5h bell-O 0h wallabout-P 7.5h wallabout-O 0h linden-P 5.0h linden-O 0h
+2026-12-12T15:29:43Z  sim hours of 17: bell-P 12.0h bell-O 0h wallabout-P 8.5h wallabout-O 0h linden-P 5.5h linden-O 0h
+2026-12-12T15:39:46Z  sim hours of 17: bell-P 13.0h bell-O 0h wallabout-P 9.0h wallabout-O 0h linden-P 6.0h linden-O 0h
+2026-12-12T15:49:51Z  sim hours of 17: bell-P 14.0h bell-O 0h wallabout-P 9.5h wallabout-O 0h linden-P 6.5h linden-O 0h
+2026-12-12T15:59:55Z  sim hours of 17: bell-P 14.5h bell-O 0h wallabout-P 10.0h wallabout-O 0h linden-P 7.0h linden-O 0h
+2026-12-12T16:09:58Z  sim hours of 17: bell-P 15.0h bell-O 0h wallabout-P 10.5h wallabout-O 0h linden-P 7.5h linden-O 0h
+2026-12-12T16:20:01Z  sim hours of 17: bell-P 15.0h bell-O 0h wallabout-P 11.0h wallabout-O 0h linden-P 8.0h linden-O 0h
+2026-12-12T16:30:04Z  sim hours of 17: bell-P 15.5h bell-O 0h wallabout-P 11.5h wallabout-O 0h linden-P 8.5h linden-O 0h
+2026-12-12T16:40:07Z  sim hours of 17: bell-P 16.0h bell-O 0h wallabout-P 12.0h wallabout-O 0h linden-P 9.0h linden-O 0h
+2026-12-12T16:50:09Z  sim hours of 17: bell-P 16.0h bell-O 0h wallabout-P 13.0h wallabout-O 0h linden-P 10.0h linden-O 0h
+2026-12-12T17:00:12Z  sim hours of 17: bell-P 16.5h bell-O 0h wallabout-P 13.5h wallabout-O 0h linden-P 11.5h linden-O 0h
+2026-12-12T17:04:36Z  job 1 of 6 done in 11115 s: bell-P
+2026-12-12T17:07:46Z  start/resume after A2, 6 jobs, pid 30610
+2026-12-12T17:07:46Z  job 1 of 6 already done: bell-P
+2026-12-12T17:07:48Z  job 3 of 6 already running: wallabout-P (pid 2518)
+2026-12-12T17:07:50Z  job 5 of 6 already running: linden-P (pid 2526)
+2026-12-12T17:07:51Z  job 2 of 6 started: bell-C (pid 30862; INLETS=real)
+2026-12-12T17:07:52Z  sim hours of 17: bell-P 17.0h bell-C 0h wallabout-P 14.0h wallabout-C 0h linden-P 12.0h linden-C 0h
+2026-12-12T17:10:15Z  sim hours of 17: bell-P 17.0h bell-O 0h wallabout-P 14.0h wallabout-O 0h linden-P 12.0h linden-O 0h
+2026-12-12T17:17:51Z  sim hours of 17: bell-P 17.0h bell-C 2.0h wallabout-P 14.5h wallabout-C 0h linden-P 13.0h linden-C 0h
+2026-12-12T17:20:20Z  sim hours of 17: bell-P 17.0h bell-O 0h wallabout-P 14.5h wallabout-O 0h linden-P 13.0h linden-O 0h
+2026-12-12T17:27:55Z  sim hours of 17: bell-P 17.0h bell-C 3.5h wallabout-P 14.5h wallabout-C 0h linden-P 13.5h linden-C 0h
+2026-12-12T17:30:23Z  sim hours of 17: bell-P 17.0h bell-O 0h wallabout-P 15.0h wallabout-O 0h linden-P 13.5h linden-O 0h
+2026-12-12T17:37:58Z  sim hours of 17: bell-P 17.0h bell-C 5.5h wallabout-P 15.0h wallabout-C 0h linden-P 14.0h linden-C 0h
+2026-12-12T17:40:26Z  sim hours of 17: bell-P 17.0h bell-O 0h wallabout-P 15.0h wallabout-O 0h linden-P 14.5h linden-O 0h
+2026-12-12T17:48:01Z  sim hours of 17: bell-P 17.0h bell-C 7.0h wallabout-P 15.5h wallabout-C 0h linden-P 14.5h linden-C 0h
+2026-12-12T17:50:29Z  sim hours of 17: bell-P 17.0h bell-O 0h wallabout-P 15.5h wallabout-O 0h linden-P 14.5h linden-O 0h
+2026-12-12T17:58:04Z  sim hours of 17: bell-P 17.0h bell-C 8.5h wallabout-P 16.0h wallabout-C 0h linden-P 15.0h linden-C 0h
+2026-12-12T18:00:31Z  sim hours of 17: bell-P 17.0h bell-O 0h wallabout-P 16.0h wallabout-O 0h linden-P 15.0h linden-O 0h
+2026-12-12T18:08:04Z  sim hours of 17: bell-P 17.0h bell-C 9.5h wallabout-P 16.5h wallabout-C 0h linden-P 15.5h linden-C 0h
+2026-12-12T18:10:32Z  sim hours of 17: bell-P 17.0h bell-O 0h wallabout-P 16.5h wallabout-O 0h linden-P 15.5h linden-O 0h
+2026-12-12T18:18:07Z  sim hours of 17: bell-P 17.0h bell-C 11.0h wallabout-P 16.5h wallabout-C 0h linden-P 16.0h linden-C 0h
+2026-12-12T18:19:54Z  job 3 of 6 done in 15633 s: wallabout-P
+2026-12-12T18:20:05Z  job 4 of 6 started: wallabout-C (pid 42918; INLETS=real)
+2026-12-12T18:20:34Z  sim hours of 17: bell-P 17.0h bell-O 0h wallabout-P 17.0h wallabout-O 0h linden-P 16.0h linden-O 0h
+2026-12-12T18:28:07Z  sim hours of 17: bell-P 17.0h bell-C 12.5h wallabout-P 17.0h wallabout-C 1.5h linden-P 16.5h linden-C 0h
+2026-12-12T18:30:38Z  sim hours of 17: bell-P 17.0h bell-O 0h wallabout-P 17.0h wallabout-O 0h linden-P 16.5h linden-O 0h
+2026-12-12T18:38:06Z  sim hours of 17: bell-P 17.0h bell-C 13.5h wallabout-P 17.0h wallabout-C 3.0h linden-P 16.5h linden-C 0h
+2026-12-12T18:40:39Z  sim hours of 17: bell-P 17.0h bell-O 0h wallabout-P 17.0h wallabout-O 0h linden-P 16.5h linden-O 0h
+2026-12-12T18:43:06Z  job 5 of 6 done in 17025 s: linden-P
+2026-12-12T18:43:06Z  FAILED rc=143
+2026-12-12T18:43:18Z  job 6 of 6 started: linden-C (pid 45761; INLETS=real STIDE=1)
+2026-12-12T18:48:11Z  sim hours of 17: bell-P 17.0h bell-C 14.0h wallabout-P 17.0h wallabout-C 4.0h linden-P 17.0h linden-C 0.5h
+2026-12-12T18:58:14Z  sim hours of 17: bell-P 17.0h bell-C 14.5h wallabout-P 17.0h wallabout-C 5.5h linden-P 17.0h linden-C 1.5h
+2026-12-12T19:08:17Z  sim hours of 17: bell-P 17.0h bell-C 15.0h wallabout-P 17.0h wallabout-C 6.0h linden-P 17.0h linden-C 2.5h
+2026-12-12T19:18:21Z  sim hours of 17: bell-P 17.0h bell-C 15.0h wallabout-P 17.0h wallabout-C 6.5h linden-P 17.0h linden-C 3.0h
+2026-12-12T19:28:22Z  sim hours of 17: bell-P 17.0h bell-C 15.5h wallabout-P 17.0h wallabout-C 7.5h linden-P 17.0h linden-C 3.5h
+2026-12-12T19:38:23Z  sim hours of 17: bell-P 17.0h bell-C 15.5h wallabout-P 17.0h wallabout-C 8.0h linden-P 17.0h linden-C 4.0h
+2026-12-12T19:48:26Z  sim hours of 17: bell-P 17.0h bell-C 16.0h wallabout-P 17.0h wallabout-C 8.5h linden-P 17.0h linden-C 4.5h
+2026-12-12T19:58:27Z  sim hours of 17: bell-P 17.0h bell-C 16.0h wallabout-P 17.0h wallabout-C 9.0h linden-P 17.0h linden-C 5.0h
+2026-12-12T20:08:27Z  sim hours of 17: bell-P 17.0h bell-C 16.5h wallabout-P 17.0h wallabout-C 9.5h linden-P 17.0h linden-C 5.5h
+2026-12-12T20:17:28Z  job 2 of 6 done in 11377 s: bell-C
+2026-12-12T20:18:29Z  sim hours of 17: bell-P 17.0h bell-C 17.0h wallabout-P 17.0h wallabout-C 10.0h linden-P 17.0h linden-C 6.0h
+2026-12-12T20:28:31Z  sim hours of 17: bell-P 17.0h bell-C 17.0h wallabout-P 17.0h wallabout-C 11.0h linden-P 17.0h linden-C 6.5h
+2026-12-12T20:38:33Z  sim hours of 17: bell-P 17.0h bell-C 17.0h wallabout-P 17.0h wallabout-C 11.5h linden-P 17.0h linden-C 7.0h
+2026-12-12T20:48:35Z  sim hours of 17: bell-P 17.0h bell-C 17.0h wallabout-P 17.0h wallabout-C 12.5h linden-P 17.0h linden-C 8.0h
+2026-12-12T20:58:37Z  sim hours of 17: bell-P 17.0h bell-C 17.0h wallabout-P 17.0h wallabout-C 13.0h linden-P 17.0h linden-C 8.5h
+2026-12-12T21:08:39Z  sim hours of 17: bell-P 17.0h bell-C 17.0h wallabout-P 17.0h wallabout-C 14.0h linden-P 17.0h linden-C 9.5h
+2026-12-12T21:18:40Z  sim hours of 17: bell-P 17.0h bell-C 17.0h wallabout-P 17.0h wallabout-C 14.5h linden-P 17.0h linden-C 11.5h
+2026-12-12T21:28:42Z  sim hours of 17: bell-P 17.0h bell-C 17.0h wallabout-P 17.0h wallabout-C 15.5h linden-P 17.0h linden-C 13.0h
+2026-12-12T21:38:43Z  sim hours of 17: bell-P 17.0h bell-C 17.0h wallabout-P 17.0h wallabout-C 16.0h linden-P 17.0h linden-C 14.0h
+2026-12-12T21:48:44Z  sim hours of 17: bell-P 17.0h bell-C 17.0h wallabout-P 17.0h wallabout-C 16.5h linden-P 17.0h linden-C 15.0h
+2026-12-12T21:49:40Z  job 4 of 6 done in 12575 s: wallabout-C
+2026-12-12T21:58:44Z  sim hours of 17: bell-P 17.0h bell-C 17.0h wallabout-P 17.0h wallabout-C 17.0h linden-P 17.0h linden-C 15.5h
+2026-12-12T22:08:44Z  sim hours of 17: bell-P 17.0h bell-C 17.0h wallabout-P 17.0h wallabout-C 17.0h linden-P 17.0h linden-C 16.0h
+2026-12-12T22:18:19Z  job 6 of 6 done in 12901 s: linden-C
+2026-12-12T22:18:19Z  ALL_DONE rc=0

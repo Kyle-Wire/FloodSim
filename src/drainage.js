@@ -61,6 +61,8 @@ const G = 9.81;
 export const DESIGN_DEFAULTS = {
   spacing: 60,          // m between inlets along a street
   splitLong: false,     // true: straight runs longer than `spacing` get manholes along them (off: only at street vertices)
+  gutterDrop: null,     // m: a synthetic grate may sit at most this far below the ground under its street node (null: no guard). FLD-E4,
+                        // EXP-2026-205/207: without it `lowest()` can put a grate on a canal or basin bed next to the street
   cover: 1.2,           // m of cover over the pipe crown
   minSlope: 0.005,
   n: 0.013,             // concrete pipe
@@ -219,11 +221,11 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
 
   // ground and grate cells. Synthetic: one grate at the gutter low point within 3 m. Real: each grate at the lowest
   // open DEM cell within 1 m of its surveyed position (lidar and GIS both carry ~1 m error); ground = lowest grate.
-  const lowest = (p, r) => {
+  const lowest = (p, r, floor = -Infinity) => { // floor: skip cells lower than this (the gutterDrop guard)
     const ci = Math.floor(p[0]), cj = Math.floor(p[1]); let best = Infinity, bk = -1;
     for (let j = cj - r; j <= cj + r; j++) for (let i = ci - r; i <= ci + r; i++) {
       if (i < 0 || j < 0 || i >= W || j >= H) continue; const k = j * W + i;
-      if (!f.bld[k] && f.z[k] < best) { best = f.z[k]; bk = k; }
+      if (!f.bld[k] && f.z[k] >= floor && f.z[k] < best) { best = f.z[k]; bk = k; }
     }
     if (bk < 0) bk = Math.min(H - 1, Math.max(0, cj)) * W + Math.min(W - 1, Math.max(0, ci));
     return bk;
@@ -252,7 +254,10 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
     return plain;
   };
   for (const n of nodes) {
-    const gutter = lowest(n.p, 3);
+    // gutterDrop (off by default): the grate stays within gutterDrop m below the ground under the node (EXP-2026-205: grates on
+    // a canal bed beside the street took 56-99 % of all inlet capture at Hamilton Beach; the water mask did not see the canal)
+    const zNode = f.z[Math.min(H - 1, Math.max(0, Math.floor(n.p[1]))) * W + Math.min(W - 1, Math.max(0, Math.floor(n.p[0])))];
+    const gutter = o.gutterDrop == null ? lowest(n.p, 3) : lowest(n.p, 3, zNode - o.gutterDrop);
     n.inletFine = real ? n.grates.map(g => grateCell(g, Math.max(1, Math.round(1 / dx)))) : [gutter];
     n.grateOpen = real ? n.grates.map(g => g.open ?? 1) : [1];
     n.grateCrest = real ? n.grates.map(g => g.crest ?? null) : [null];

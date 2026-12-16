@@ -44,6 +44,7 @@ Classifications follow Section 14 of the standard; evidence is the climate-home-
   below the tide; Hamilton tide-only lost 0.30 million m3. Fix exists behind `shoreOutfalls` (tidal); not default.
   Owner: Compound (interface), with Tidal and Sea-level rise.
 - **FLD-E2 Tide-edge surface books** 2e-6 to 2e-4. Cause unknown. Owner: Core.
+- **FLD-E4 Synthetic grate in the water (from compound EXP-2026-505, 12 Dec; EXP-205/207 16 Dec: 56-99 % of capture in tidal boxes, guard `gutterDrop` built off by default, Hamilton T3 owed by tidal/compound).** src/drainage.js puts a synthetic grate on the lowest non-building cell within 3 cells of its street node (`lowest(n.p, 3)`), with no water-mask or height guard. At Hamilton Beach two such grates sat on the canal bed (-1.62 m) and took 56 % of all inlet capture in a tide run. Owner: Street ponding (drain settings). Guard to be proposed and tested before any change.
 - **FLD-E3 Synthetic drains.** Assumed grate positions recall 0.31 of real NYC basins (corner rule 0.63). Owner: Street ponding.
 - **FLD-E4 Unsurveyed river beds.** No gauge-free predictor of bed depth found (P10). Product fallback: a stated ± range. Owner: River.
 
@@ -56,6 +57,14 @@ whether thin-sheet advance over flat streets is too slow (compound path check, s
 
 | ID | Hypothesis | Stage | Owner | Status |
 |---|---|---|---|---|
+| FloodSim/EXP-2026-201 | Inlet positions explain the too-deep group; drains-off bound for the too-dry sites | T3 (CPU) | Street ponding | done 12 Dec: P1 fail as written (corner = real at all 3), P2 inlets not ruled out |
+| FloodSim/EXP-2026-202 | Intake per real basin too high (Bell) without undoing Linden | T3 (CPU) | Street ponding | done 12 Dec: FAIL (Bell 4.9 in at x0.25, Linden +4.1); intake cut dropped as a global fix |
+| FloodSim/EXP-2026-203 | 2 m ground erases kerb pockets at the sensors | T1 (static) | Street ponding | done 12 Dec: dropped at Bell, Wallabout (1 m holds 0 in more) |
+| FloodSim/EXP-2026-204 | Full or backing-up sewer at the too-dry sensors (H4) | T3 (CPU) | Street ponding | done 16 Dec: FAIL (half pipes wet Bell 9.8 in but Wallabout 5.5 vs 18.1, Linden 14.6); H4 dropped as a global fix |
+| FloodSim/EXP-2026-205 | Grates in water / > 0.3 m below their node (FLD-E4) | T0 | Street ponding | done 16 Dec: PASS (56-99 % of capture at Hamilton; ponding <= 2.5 %) |
+| FloodSim/EXP-2026-206 | Sensor position and FloodNet datum (H7) | T1 | Street ponding | done 16 Dec: Bell explained by datum (12.7 vs 11.1 in); Wallabout dropped (6.7 vs 18.1) |
+| FloodSim/EXP-2026-207 | gutterDrop guard sandbox | T2 | Street ponding | done 16 Dec: PASS, off by default |
+| FloodSim/EXP-2026-208 | Catchment cut by the 600 m box (H8) | T0 | Street ponding | done 16 Dec: dropped (95 % inside) |
 
 ## 6. Approved Experiment Queue
 
@@ -141,7 +150,7 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   - App: a gauge on a wall cell is dropped silently (core EXP-700 warning + gaugeSnap off by default).
 
 ## Street ponding and drains (pluvial)
-Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11).
+Owner: the ponding thread ("Improve street ponding under the new standard" from 11 Dec; before: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11), Stages 1-4 in `benchmarks/pluvial/STAGES-1-4.md`.
 
 - Baseline (10 NYC FloodNet sensors, two storms): typical miss 3.5-4.8 in, wet/dry 3-4 of 10. The model barely changes between
   storms while sensors swing (model too stiff: 0.05 vs 0.19 in per mm/h of 5-min rain, post hoc).
@@ -151,7 +160,44 @@ Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared
 - Drains off at Linden (A9 job 1): 22.5 in vs 12.2 with drains (forecast 13.5 missed by 9 in).
 - Scoring: low-point score (publisher's datum) reported second, not official (6 of 10 wet/dry in August).
 - Paused: A11 CPU sandbox (assumed vs corner vs real inlets at Linden/Wallabout/Bell) not run; A9 held after job 1.
-- Open: PR 67 (NYC basins default on, Kyle approved); branch ponding-stiffness has no PR; CHI decision line + pin move owed.
+- Open: PR 67 (NYC basins default on, Kyle approved); branch ponding-stiffness now rides in the Stages 1-4 PR; CHI decision line + pin move owed.
+- Stage 2 (11 Dec): 12 of 19 rows too deep, 5 too dry; 7 of the 12 too-deep rows rest on unconfirmed sensor zeros. Model
+  wets 8-35 min early at 8 of 10 wet-sensor rows (rain only 2-8 min early). Grate law: deep-pond intake high by every
+  reference; thin-film references disagree (Sheffield lab vs Xia field fit).
+- EXP-2026-201 (12 Dec, CPU replay, Oct storm): Linden assumed 12.2 -> corner 5.8 / real 5.5 in, and real positions wet it
+  37 min later. Corner rule = real basins at all 3 sites. With real positions Bell (11.1 sensor) and Wallabout (18.1) read
+  dry; drains off gives 16.2 / 15.1. Bell's real grates 67 % full (intake lever); Wallabout's < 20 % full, dip holds 0.5 in
+  on 2 m ground (ground/grid lever). Chart `benchmarks/pluvial/figures/09-exp201-inlet-sets.png`. CORRECTION 12 Dec: the replay's grates are free sinks with no pipes; Bell's GPU nodes surcharge, so the replay over-drains Bell.
+- EXP-2026-202 (12 Dec): intake per real basin x0.5/x0.25 FAILS (Bell best 4.9 in vs 11.1; Linden +4.1 in at x0.25;
+  Wallabout dry throughout). Too-dry sites now point at the 2 m ground at the sensor and sensor position (H5, H7).
+  Chart `figures/10-exp202-intake-cut.png`. EXP-203 (static): 1 m ground holds no more than 2 m at the sensors; listed points sit 15-17 in above the nearest low at Bell and Wallabout. Next: EXP-2026-204, sewer state (H4).
+- EXP-2026-204 (12-16 Dec): a pipe-coupled CPU replay (diag/exp204, SWMM + Coupler shim, tide at Linden) reproduces the
+  GPU runs (Bell 7.14 vs 7.13 in, J103 head within 2 mm). With real basins and full pipes Bell and Wallabout stay dry
+  (0.05 in); halving every pipe wets Bell to 9.8 in (sensor 11.1) but Wallabout only 5.5 (18.1) and floods Linden to
+  14.6. FAIL; H4 dropped as a global fix. Chart `figures/12-exp204-sewer-state.png`.
+- Cycle 1 under the standard CLOSED 16 Dec (201-204). Hypotheses left: H3 thin-film/early wetting, H6 rain burst, H7
+  sensor position/datum (Wallabout and Bell listed points 15-17 in above the nearest low). FLD-E4 grate guard open.
+  Next cycle, proposals to write first: EXP-205 (T0 static, standing approval) count synthetic grates on water cells or
+  > 0.3 m below their street node over the 10 ponding boxes and compound's boxes; EXP-206 (T1) sensor position and
+  datum at Bell and Wallabout from FloodNet metadata vs the street model (H7).
+- Cycle 2 (16 Dec, thread "Improve street ponding, cycle 2", EXP-205 to 208, all CPU, all DEV). Charts
+  `figures/13-exp205-206.png`, `14-exp206-neighbours.png`, `15-exp208-catchments.png`.
+  - EXP-205 (T0): synthetic grates more than 0.3 m below their street node take 56-99 % of inlet capture in most Hamilton
+    Beach runs (74 % City Island, up to 100 % Beach 84); in the 10 ponding boxes <= 2.5 %. The water-mask flag misses them
+    (NLCD 30 m, OSM water lines only). FLD-E4 matters for tidal/compound, not for ponding.
+  - EXP-207 (T2): guard `gutterDrop` (off by default, 0.3 m tested) puts a canal-bed grate back on the kerb gutter and moves
+    nothing else; off = identical network. Candidate only; a Hamilton T3 is the tidal/compound threads' call.
+  - EXP-206 (T1): Bell was never too dry in the assumed-inlet model. Read on FloodNet's own datum (depth at the local low
+    minus H) it holds 12.7 in vs 11.1 measured (Oct), 9.3 vs 4.1 (Aug); our listed cell sits 5.75 in above the surface
+    FloodNet measures. With real basins Bell is still dry on that datum (15 m low ~2.7 in, EXP-204). Wallabout is a real
+    shortfall: 6.7 in vs 18.1 on the datum, and five neighbours 0.4-1.2 km away flooded 6-17 in that evening. Datum gaps
+    run -13 to +35 in across the 10 sensors, so the listed-point read carries a site-by-site bias: a datum-aware official
+    score needs its own proposal (chosen on measurement grounds, never on which read scores better).
+  - EXP-208 (T0): the 600 m box holds 95 % of Wallabout's surface catchment (3DEP 10 m); catchment cut dropped (low
+    confidence: flat valley floor). Remaining suspect: the combined-sewer trunk from a sewershed far larger than the box.
+  - Next (cycle 3): sewershed screen at Wallabout, then a bounded trunk-head CPU replay; datum-aware score proposal; a check
+    that every real-basin run really loaded city data (the app falls back to synthetic inlets silently when the city fetch
+    fails; compound thread 16 Dec). Cycle 2 CLOSED 16 Dec.
 
 ## Tidal (sunny-day flooding)
 Owner: "Improve tidal flooding for the Northeast" (cycle 3, from 16 Dec; EXP 300s; cycle 2 was "Improve tidal flooding, cycle 2"). Record: `benchmarks/tidal/FASTLOOP.md` (through A7.1),
@@ -177,7 +223,8 @@ Owner: "Improve tidal flooding for the Northeast" (cycle 3, from 16 Dec; EXP 300
   date). EXP-308: wind set-up term on the edge DROPPED as recorded (held-out gain 0.08 in, interval through 0); with the
   step removed it would buy 0.17 in (0.07-0.34). Next: USGS site record for 01311875 (THE-COW), then EXP-305.
 - Cycle 3 (16 Dec, region new-york-city-ny, branch claude/project-thread-c3zw4v = PR 87 + PR 90): proposed EXP-309
-  (USGS site record, T0), EXP-310 (edgemere build check incl. gutterDrop, T0), then EXP-305 (Beach 35 tide-only twin, GPU cap 1 h).
+  (USGS site record, T0), EXP-310 (edgemere build check incl. gutterDrop, T0), then EXP-305 (Beach 35 tide-only twin, GPU cap 1 h).
+
   EXP-309 done (THE-COW, 16 Dec): UNEXPLAINED. USGS machine records show no datum, method, sensor or approval change at
   01311875 or Inwood, Aug-Nov 2023 (approved throughout, one method, 0 revision notes); the station manuscript is not
   reachable from THE-COW (waterdata.usgs.gov 403). A8 stays. EXP-310 done: (a) options-off build = CR (sha b364cfb6 =

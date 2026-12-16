@@ -1,0 +1,975 @@
+{
+ "info": {
+  "inlets": "real",
+  "real_stats": {
+   "basins_in_file": 121,
+   "basins_used": 105,
+   "dropped_over_30m": 10,
+   "inlets": 171,
+   "nodes": 139,
+   "pipes": 125,
+   "outfalls": 14,
+   "run_nodes_matched_by_position": "118 of 118",
+   "max_abs_invert_diff_m": 0.0011,
+   "pipe_D_lists_equal": false,
+   "pipes_run_vs_real": [
+    104,
+    111
+   ],
+   "length_by_D_run": {
+    "0.45": 454.8,
+    "0.3": 107.4,
+    "0.525": 876.5,
+    "0.375": 367.1,
+    "0.6": 574.5,
+    "0.675": 650.7,
+    "0.75": 470.6,
+    "0.9": 348.6
+   },
+   "length_by_D_real": {
+    "0.45": 454.4,
+    "0.3": 107.4,
+    "0.525": 856.1,
+    "0.375": 363.3,
+    "0.6": 574.4,
+    "0.675": 650.7,
+    "0.75": 470.6,
+    "0.9": 347.6
+   }
+  },
+  "inp_check": {
+   "lines_run": 540,
+   "lines_toINP": 540,
+   "differing": 141,
+   "first_diff": [
+    "J0               16.083     3.958      0          30         0",
+    "J0               16.008     4.033      0          30         0"
+   ]
+  },
+  "capture_approach": true,
+  "project": "PLUV-Q-bell-blvd-northern-blvd-2k-2025-10-30",
+  "run": "2026-12-10_180829_2025-10-30-Existing-conditions",
+  "pipes_x": 0.5,
+  "outfall_head_below_street_m": null,
+  "inp_edits": {
+   "pipes": 125,
+   "outfalls": 0
+  },
+  "returns": 0,
+  "first_wet_s": 55785.03581691854,
+  "first_wet_1cm_s": 55451.38250034762,
+  "t_s": 61200,
+  "max_sensor_in": 9.835856739340388,
+  "peak_sensor_t_s": 57557.85088227312,
+  "M15_in": 19.37223375727603,
+  "M15_dist_m": 8.485281374238571,
+  "nodes_near_sensor": [
+   {
+    "name": "J1",
+    "ground_m": 17.867713928222656,
+    "cpu_maxHead_m": 18.086389156597455,
+    "cpu_surchargedS": 6070,
+    "cpu_tMax_s": 57312,
+    "gpu_maxHead_m": 16.719313746545346,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56060
+   },
+   {
+    "name": "J4",
+    "ground_m": 17.689577102661133,
+    "cpu_maxHead_m": 18.41565861854918,
+    "cpu_surchargedS": 6798,
+    "cpu_tMax_s": 56040,
+    "gpu_maxHead_m": 17.462900858734614,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56040
+   },
+   {
+    "name": "J123",
+    "ground_m": 17.747140884399414,
+    "cpu_maxHead_m": 18.1098144282473,
+    "cpu_surchargedS": 6824,
+    "cpu_tMax_s": 57132,
+    "gpu_maxHead_m": 16.974477224476352,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56282
+   },
+   {
+    "name": "J6",
+    "ground_m": 17.95186424255371,
+    "cpu_maxHead_m": 18.081783154780844,
+    "cpu_surchargedS": 5180,
+    "cpu_tMax_s": 57514,
+    "gpu_maxHead_m": 17.473704005425002,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56040
+   },
+   {
+    "name": "J5",
+    "ground_m": 17.92280387878418,
+    "cpu_maxHead_m": 18.085286541796755,
+    "cpu_surchargedS": 5262,
+    "cpu_tMax_s": 57556,
+    "gpu_maxHead_m": 15.751617770582959,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56282
+   },
+   {
+    "name": "J10",
+    "ground_m": 17.856725692749023,
+    "cpu_maxHead_m": 18.080823929154523,
+    "cpu_surchargedS": 5958,
+    "cpu_tMax_s": 57368,
+    "gpu_maxHead_m": 19.479049954420198,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56040
+   },
+   {
+    "name": "J7",
+    "ground_m": 17.773256301879883,
+    "cpu_maxHead_m": 18.076630431574415,
+    "cpu_surchargedS": 5404,
+    "cpu_tMax_s": 57480,
+    "gpu_maxHead_m": 17.494449021499573,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56046
+   },
+   {
+    "name": "J0",
+    "ground_m": 18.15166664123535,
+    "cpu_maxHead_m": 20.283223249565683,
+    "cpu_surchargedS": 2104,
+    "cpu_tMax_s": 56040,
+    "gpu_maxHead_m": 16.26220906639216,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56080
+   },
+   {
+    "name": "J3",
+    "ground_m": 18.11588478088379,
+    "cpu_maxHead_m": 18.16953564928548,
+    "cpu_surchargedS": 1334,
+    "cpu_tMax_s": 56282,
+    "gpu_maxHead_m": 17.14030553759359,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56042
+   }
+  ],
+  "J103": {
+   "name": "J103",
+   "ground_m": 20.040437698364258,
+   "cpu_maxHead_m": 17.77652901339609,
+   "cpu_surchargedS": 0,
+   "cpu_tMax_s": 56280,
+   "gpu_maxHead_m": 17.993741144039433,
+   "gpu_surchargedS": 2366,
+   "gpu_tMax_s": 56782
+  },
+  "all_nodes_maxHead_cpu_minus_gpu_m": {
+   "n": 122,
+   "mean": 1.8690785337862004,
+   "rmse": 3.3885449343087415,
+   "max_abs": 18.105248572239656
+  },
+  "grates_within_60m": [
+   {
+    "node": "J1",
+    "dist_m": 5.7,
+    "intake_m3": 113.31122039239226,
+    "peak_m3s": 0.0221684314311659,
+    "max_depth_in": 20.06411295945029,
+    "backVol_m3": 30.592326110981162,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J4",
+    "dist_m": 8.5,
+    "intake_m3": 24.831215553280057,
+    "peak_m3s": 0.008549941703695756,
+    "max_depth_in": 19.372232438508266,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J123",
+    "dist_m": 24.1,
+    "intake_m3": 66.01199770571468,
+    "peak_m3s": 0.0164018347859739,
+    "max_depth_in": 15.823792478392628,
+    "backVol_m3": 98.72167554981249,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J6",
+    "dist_m": 24.3,
+    "intake_m3": 0,
+    "peak_m3s": 0,
+    "max_depth_in": 4.501021057475265,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J5",
+    "dist_m": 30,
+    "intake_m3": 44.48134253182486,
+    "peak_m3s": 0.011301518417860689,
+    "max_depth_in": 18.606069256223588,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J10",
+    "dist_m": 30.5,
+    "intake_m3": 323.82407919238244,
+    "peak_m3s": 0.0785320848228238,
+    "max_depth_in": 14.513618926423044,
+    "backVol_m3": 31.79102050495999,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J7",
+    "dist_m": 32.3,
+    "intake_m3": 261.34690634508945,
+    "peak_m3s": 0.04699331149453764,
+    "max_depth_in": 17.488579474742526,
+    "backVol_m3": 28.42571112743701,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J5",
+    "dist_m": 34.5,
+    "intake_m3": 25.449152070220297,
+    "peak_m3s": 0.007020793855197526,
+    "max_depth_in": 18.911846537994865,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J5",
+    "dist_m": 34.9,
+    "intake_m3": 39.251282016234995,
+    "peak_m3s": 0.012112290598415489,
+    "max_depth_in": 17.699626666161212,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J0",
+    "dist_m": 39.7,
+    "intake_m3": 0,
+    "peak_m3s": 0,
+    "max_depth_in": 0.4571084727115558,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J3",
+    "dist_m": 56.1,
+    "intake_m3": 230.6598032726939,
+    "peak_m3s": 0.07171832025079944,
+    "max_depth_in": 6.738913694404097,
+    "backVol_m3": 22.60918669080834,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   }
+  ],
+  "surface_books_m3": {
+   "rain_in": 17681.54131483255,
+   "infiltrated": 2040.8226316346709,
+   "to_pipes_net": 8653.884489185557,
+   "out_over_edge": 2466.237281477557,
+   "clipped": 0,
+   "standing": 4520.596912534482,
+   "closing_error_m3": 2.837623469531536e-10,
+   "closing_error_pct": 1.6048507418022055e-12
+  },
+  "coupler_totals_m3": {
+   "toNetwork": 9136.533557344379,
+   "toSurface": 482.6490681587207,
+   "overflowReturned": 0,
+   "overflowLost": 0,
+   "roofToSewer": 7231.590179701037,
+   "backflow": 482.64906829792085,
+   "latOut": 448.31721083454954,
+   "extra": 0,
+   "outfallReturned": 0
+  },
+  "gpu": {
+   "sensor_cell_max_in": null,
+   "network": {
+    "externalInflow": 17.362,
+    "dryWeatherInflow": 0,
+    "externalOutflow": 17.36,
+    "flooding": 0,
+    "initialStored": 0,
+    "finalStored": 0.002,
+    "errorPct": -0.005,
+    "combinedRel": 0.000029317353666004872
+   },
+   "exchange": {
+    "toNetwork": 9706.430692256137,
+    "toSurface": 0,
+    "overflowReturned": 0,
+    "overflowLost": 0,
+    "roofToSewer": 7656.285172537422,
+    "backflow": 0,
+    "latOut": 0,
+    "extra": 0,
+    "outfallReturned": 0
+   }
+  },
+  "water_outfalls_run_to_here": [],
+  "surcharged_nodes": {
+   "count": 65,
+   "total_s": 96390,
+   "max_s": 6824,
+   "list": [
+    [
+     "J123",
+     6824,
+     14
+    ],
+    [
+     "J4",
+     6798,
+     13
+    ],
+    [
+     "J1",
+     6070,
+     15
+    ],
+    [
+     "J10",
+     5958,
+     26
+    ],
+    [
+     "J7",
+     5404,
+     30
+    ],
+    [
+     "J5",
+     5262,
+     32
+    ],
+    [
+     "J6",
+     5180,
+     24
+    ],
+    [
+     "J19",
+     3260,
+     125
+    ],
+    [
+     "J96",
+     3254,
+     281
+    ],
+    [
+     "J37",
+     2362,
+     92
+    ],
+    [
+     "J21",
+     2198,
+     66
+    ],
+    [
+     "J0",
+     2104,
+     41
+    ],
+    [
+     "J22",
+     2092,
+     72
+    ],
+    [
+     "J26",
+     1796,
+     266
+    ],
+    [
+     "J86",
+     1690,
+     328
+    ],
+    [
+     "J81",
+     1648,
+     285
+    ],
+    [
+     "J72",
+     1560,
+     246
+    ],
+    [
+     "J56",
+     1542,
+     224
+    ],
+    [
+     "J28",
+     1534,
+     76
+    ],
+    [
+     "J119",
+     1504,
+     323
+    ],
+    [
+     "J59",
+     1440,
+     288
+    ],
+    [
+     "J30",
+     1418,
+     79
+    ],
+    [
+     "J20",
+     1410,
+     127
+    ],
+    [
+     "J3",
+     1334,
+     69
+    ],
+    [
+     "J38",
+     1322,
+     227
+    ],
+    [
+     "J84",
+     1262,
+     332
+    ],
+    [
+     "J121",
+     1146,
+     248
+    ],
+    [
+     "J117",
+     1112,
+     271
+    ],
+    [
+     "J12",
+     942,
+     92
+    ],
+    [
+     "J97",
+     918,
+     286
+    ],
+    [
+     "J11",
+     802,
+     92
+    ],
+    [
+     "J15",
+     784,
+     97
+    ],
+    [
+     "J39",
+     776,
+     102
+    ],
+    [
+     "J53",
+     722,
+     266
+    ],
+    [
+     "J120",
+     714,
+     219
+    ],
+    [
+     "J63",
+     662,
+     229
+    ],
+    [
+     "J87",
+     652,
+     247
+    ],
+    [
+     "J35",
+     650,
+     175
+    ],
+    [
+     "J36",
+     642,
+     180
+    ],
+    [
+     "J62",
+     632,
+     229
+    ],
+    [
+     "J83",
+     612,
+     277
+    ],
+    [
+     "J118",
+     588,
+     287
+    ],
+    [
+     "J13",
+     546,
+     137
+    ],
+    [
+     "J14",
+     518,
+     140
+    ],
+    [
+     "J17",
+     510,
+     144
+    ],
+    [
+     "J71",
+     490,
+     244
+    ],
+    [
+     "J41",
+     478,
+     266
+    ],
+    [
+     "J105",
+     444,
+     357
+    ],
+    [
+     "J106",
+     424,
+     360
+    ],
+    [
+     "J24",
+     408,
+     268
+    ],
+    [
+     "J73",
+     392,
+     254
+    ],
+    [
+     "J44",
+     364,
+     279
+    ],
+    [
+     "J27",
+     360,
+     274
+    ],
+    [
+     "J47",
+     354,
+     148
+    ],
+    [
+     "J75",
+     354,
+     377
+    ],
+    [
+     "J2",
+     266,
+     87
+    ],
+    [
+     "J25",
+     260,
+     274
+    ],
+    [
+     "J33",
+     256,
+     276
+    ],
+    [
+     "J45",
+     240,
+     175
+    ],
+    [
+     "J42",
+     236,
+     170
+    ],
+    [
+     "J80",
+     232,
+     235
+    ],
+    [
+     "J31",
+     220,
+     148
+    ],
+    [
+     "J49",
+     182,
+     197
+    ],
+    [
+     "J18",
+     162,
+     191
+    ],
+    [
+     "J74",
+     114,
+     247
+    ]
+   ]
+  },
+  "outfall_heads": [
+   {
+    "name": "O75X",
+    "street_m": 16.441,
+    "invert_m": 14.034,
+    "head_m": 14.158,
+    "set_m": null
+   },
+   {
+    "name": "O78X",
+    "street_m": 22.759,
+    "invert_m": 14.279,
+    "head_m": 14.312,
+    "set_m": null
+   },
+   {
+    "name": "O99X",
+    "street_m": 22.708,
+    "invert_m": 17.975,
+    "head_m": 18.06,
+    "set_m": null
+   },
+   {
+    "name": "O102X",
+    "street_m": 20.246,
+    "invert_m": 13.287,
+    "head_m": 13.336,
+    "set_m": null
+   },
+   {
+    "name": "O103X",
+    "street_m": 20.04,
+    "invert_m": 14.805,
+    "head_m": 14.897,
+    "set_m": null
+   },
+   {
+    "name": "O104X",
+    "street_m": 17.833,
+    "invert_m": 15.058,
+    "head_m": 15.18,
+    "set_m": null
+   },
+   {
+    "name": "O107X",
+    "street_m": 20.033,
+    "invert_m": 17.329,
+    "head_m": 17.366,
+    "set_m": null
+   },
+   {
+    "name": "O111X",
+    "street_m": 18.224,
+    "invert_m": 14,
+    "head_m": 14.194,
+    "set_m": null
+   },
+   {
+    "name": "O112X",
+    "street_m": 20.043,
+    "invert_m": 14.517,
+    "head_m": 14.745,
+    "set_m": null
+   },
+   {
+    "name": "O113X",
+    "street_m": 19.988,
+    "invert_m": 13.652,
+    "head_m": 13.703,
+    "set_m": null
+   },
+   {
+    "name": "O114X",
+    "street_m": 18.188,
+    "invert_m": 13.791,
+    "head_m": 14.166,
+    "set_m": null
+   },
+   {
+    "name": "O115X",
+    "street_m": 22.123,
+    "invert_m": 18.366,
+    "head_m": 18.419,
+    "set_m": null
+   },
+   {
+    "name": "O116X",
+    "street_m": 16.376,
+    "invert_m": 13.842,
+    "head_m": 13.974,
+    "set_m": null
+   },
+   {
+    "name": "O89X",
+    "street_m": 21.391,
+    "invert_m": 14.336,
+    "head_m": 14.422,
+    "set_m": null
+   }
+  ],
+  "backVol_all_m3": 482.6490682979204,
+  "intake_all_m3": 9136.533557344355,
+  "storm_start_utc": "2025-10-30T04:20:00.000Z",
+  "first_wet_utc": "2025-10-30T19:49:45.035Z",
+  "first_wet_1cm_utc": "2025-10-30T19:44:11.382Z",
+  "peak_sensor_utc": "2025-10-30T20:19:17.850Z",
+  "swmm_continuity": {
+   "externalInflow": 16.332,
+   "dryWeatherInflow": 0,
+   "externalOutflow": 16.198,
+   "flooding": 0,
+   "initialStored": 0,
+   "finalStored": 0.138,
+   "errorPct": -0.028
+  }
+ },
+ "series": [
+  [
+   1800,
+   0,
+   16.026917993876626
+  ],
+  [
+   3600,
+   0,
+   16.027187649953728
+  ],
+  [
+   5400,
+   0,
+   16.042760760098684
+  ],
+  [
+   7200,
+   0,
+   16.01595541995105
+  ],
+  [
+   9000,
+   0,
+   16.011839832121574
+  ],
+  [
+   10800,
+   0,
+   16.008695413765093
+  ],
+  [
+   12600,
+   0,
+   16.008039559935003
+  ],
+  [
+   14400,
+   0,
+   16.008039559935003
+  ],
+  [
+   16200,
+   0,
+   16.008039559935003
+  ],
+  [
+   18000,
+   0,
+   16.041302581147125
+  ],
+  [
+   19800,
+   0,
+   16.026329339876423
+  ],
+  [
+   21600,
+   0.000015936912343211475,
+   16.045543256187965
+  ],
+  [
+   23400,
+   0,
+   16.02375954727386
+  ],
+  [
+   25200,
+   0,
+   16.02208150958197
+  ],
+  [
+   27000,
+   0,
+   16.015407605977792
+  ],
+  [
+   28800,
+   0.000016200338747983515,
+   16.019039004220705
+  ],
+  [
+   30600,
+   0.00007393740025044884,
+   16.05738054435273
+  ],
+  [
+   32400,
+   0.00003888655024437122,
+   16.057729528351842
+  ],
+  [
+   34200,
+   0,
+   16.040086514334337
+  ],
+  [
+   36000,
+   0,
+   16.026293966899367
+  ],
+  [
+   37800,
+   0,
+   16.018462231756832
+  ],
+  [
+   39600,
+   0.000023195424106345783,
+   16.017766953022818
+  ],
+  [
+   41400,
+   0,
+   16.03531706027624
+  ],
+  [
+   43200,
+   0,
+   16.031590780014763
+  ],
+  [
+   45000,
+   0.00013483293168849752,
+   16.082493910954607
+  ],
+  [
+   46800,
+   0,
+   16.060502689450217
+  ],
+  [
+   48600,
+   0.0002928448187585212,
+   16.106297847599347
+  ],
+  [
+   50400,
+   0.0001523337601290509,
+   16.13969994660853
+  ],
+  [
+   52200,
+   0.00018627257475721667,
+   16.16818417245031
+  ],
+  [
+   54000,
+   0.00036820109826861077,
+   16.215562874295298
+  ],
+  [
+   55800,
+   0.053459958039235034,
+   16.408223293740505
+  ],
+  [
+   57600,
+   0.24974007682262733,
+   16.318948328309926
+  ],
+  [
+   59400,
+   0.20804408766347765,
+   16.133798758989727
+  ],
+  [
+   61200,
+   0.15678902897592248,
+   16.10040987907712
+  ]
+ ],
+ "note": "slimmed: the per-node/pipe/inlet swmm_report stays in the full file on THE-COW"
+}

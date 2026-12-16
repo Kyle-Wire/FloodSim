@@ -1,0 +1,327 @@
+cache misses 0 soils 9 nlcd true inlets 94 nodes 114 returns 1
+toINP(assumed) vs run network.inp: {"lines_run":458,"lines_toINP":458,"differing":106,"first_diff":["J16              0.851      1.650      0          30         0","J16              0.776      1.725      0          30         0"]}
+surface tide: water edge cells 55 stage cells 96 top 1.639 start level -0.5396666666666667 start water m3 0
+coupler: twoWay true follow true capture true grate opt {"spacing":60,"splitLong":false,"cover":1.2,"minSlope":0.005,"n":0.013,"designARI":10,"inletTime":10,"pipeVel":1,"fallbackIntensity":100,"inletArea":0.2,"inletPerim":2,"Cw":0.5,"Co":0.6,"capture":"hec22","grateW":0.6,"grateL":0.9,"continuation":100,"grateMerge":12,"surDepth":0,"clog":0} edits { pipes: 0, outfalls: 0 }
+tide: stage outfalls O73
+{
+ "inlets": "assumed",
+ "real_stats": null,
+ "inp_check": {
+  "lines_run": 458,
+  "lines_toINP": 458,
+  "differing": 106,
+  "first_diff": [
+   "J16              0.851      1.650      0          30         0",
+   "J16              0.776      1.725      0          30         0"
+  ]
+ },
+ "capture_approach": true,
+ "project": "PLUV-Q-whitestone-expressway-lind-2025-10-30",
+ "run": "2026-12-10_172544_2025-10-30-Existing-conditions",
+ "pipes_x": 1,
+ "outfall_head_below_street_m": null,
+ "inp_edits": {
+  "pipes": 0,
+  "outfalls": 0
+ },
+ "returns": 1,
+ "first_wet_s": null,
+ "first_wet_1cm_s": null,
+ "tide": {
+  "station": "8516945",
+  "peak_m": 1.639,
+  "stage_outfalls": [
+   "O73"
+  ],
+  "surface_edge_cells_applied": true,
+  "stage_cells": 96,
+  "start_water_m3": 0,
+  "trace_columns": [
+   "t_s",
+   "tide_m",
+   "O73_head_m",
+   "edge_cells_wet",
+   "edge_max_abs_level_minus_tide_m",
+   "edge_lowest_ground_m",
+   "solver_outflow_m3",
+   "edge_cells_ground_below_stage",
+   "their_median_abs_level_minus_stage_m",
+   "their_max_abs_level_minus_stage_m"
+  ],
+  "trace_every_s": 360,
+  "trace": [
+   [
+    2,
+    1,
+    1,
+    55,
+    0.989,
+    -0.01,
+    -203.19,
+    74,
+    0.469,
+    1.01
+   ],
+   [
+    60,
+    1,
+    1,
+    75,
+    1.141,
+    -0.01,
+    -7512.064,
+    74,
+    0.001,
+    0.009
+   ],
+   [
+    120,
+    1,
+    1,
+    75,
+    1.018,
+    -0.01,
+    -11065.693,
+    74,
+    0.001,
+    0.006
+   ],
+   [
+    180,
+    1,
+    1,
+    75,
+    0.957,
+    -0.01,
+    -13424.436,
+    74,
+    0.001,
+    0.005
+   ],
+   [
+    240,
+    1,
+    1,
+    76,
+    0.929,
+    -0.01,
+    -13784.18,
+    74,
+    0.001,
+    0.014
+   ],
+   [
+    300,
+    1,
+    1,
+    75,
+    0.908,
+    -0.01,
+    -12587.588,
+    74,
+    0.001,
+    0.003
+   ],
+   [
+    360,
+    1,
+    1,
+    75,
+    0.906,
+    -0.01,
+    -12382.989,
+    74,
+    0,
+    0.001
+   ],
+   [
+    420,
+    1,
+    1,
+    75,
+    0.901,
+    -0.01,
+    -13148.293,
+    74,
+    0.001,
+    0.002
+   ],
+   [
+    480,
+    1,
+    1,
+    75,
+    0.901,
+    -0.01,
+    -13235.856,
+    74,
+    0,
+    0.001
+   ],
+   [
+    540,
+    1,
+    1,
+    75,
+    0.897,
+    -0.01,
+    -12676.076,
+    74,
+    0.001,
+    0.002
+   ],
+   [
+    600,
+    1,
+    1,
+    75,
+    0.895,
+    -0.01,
+    -12664.843,
+    74,
+    0,
+    0.001
+   ]
+  ]
+ },
+ "storm_start_utc": "2025-10-30T04:14:00.000Z",
+ "first_wet_utc": null,
+ "first_wet_1cm_utc": null,
+ "peak_sensor_utc": "2025-10-30T04:14:00.000Z",
+ "t_s": 600,
+ "max_sensor_in": 0,
+ "peak_sensor_t_s": 0,
+ "M15_in": 0.02146274189362912,
+ "M15_dist_m": 10.77032961426901,
+ "nodes_near_sensor": [
+  {
+   "name": "J74",
+   "ground_m": 1.6131149530410767,
+   "cpu_maxHead_m": -0.11137326643423164,
+   "cpu_surchargedS": 0,
+   "cpu_tMax_s": 600,
+   "gpu_maxHead_m": 0.2620760177928974,
+   "gpu_surchargedS": 0,
+   "gpu_tMax_s": 56504
+  },
+  {
+   "name": "J29",
+   "ground_m": 1.808656096458435,
+   "cpu_maxHead_m": 0.08458443298109856,
+   "cpu_surchargedS": 0,
+   "cpu_tMax_s": 600,
+   "gpu_maxHead_m": 0.2693915871686298,
+   "gpu_surchargedS": 0,
+   "gpu_tMax_s": 56530
+  },
+  {
+   "name": "J96",
+   "ground_m": 2.48060941696167,
+   "cpu_maxHead_m": 0.9810239683878283,
+   "cpu_surchargedS": 0,
+   "cpu_tMax_s": 600,
+   "gpu_maxHead_m": 0.9937260890888573,
+   "gpu_surchargedS": 0,
+   "gpu_tMax_s": 55596
+  }
+ ],
+ "J103": null,
+ "all_nodes_maxHead_cpu_minus_gpu_m": {
+  "n": 114,
+  "mean": -0.14733885037945327,
+  "rmse": 0.21223740337602617,
+  "max_abs": 0.9454373257317308
+ },
+ "grates_within_60m": [
+  {
+   "node": "J74",
+   "dist_m": 17.9,
+   "intake_m3": 0.0010386557960323222,
+   "peak_m3s": 0.0000064574628595436466,
+   "max_depth_in": 0.005075498106243842,
+   "backVol_m3": 0,
+   "retVol_m3": 0,
+   "gpu_volume_m3": 1581.9159058995408,
+   "gpu_maxDepth_in": 9.903912469158023,
+   "gpu_backVol_m3": 0
+  },
+  {
+   "node": "J29",
+   "dist_m": 47.7,
+   "intake_m3": 0.0007334376323292202,
+   "peak_m3s": 0.000005214301381783953,
+   "max_depth_in": 0.004413205498241359,
+   "backVol_m3": 0,
+   "retVol_m3": 0,
+   "gpu_volume_m3": 110.81195601061353,
+   "gpu_maxDepth_in": 2.04300009242193,
+   "gpu_backVol_m3": 0
+  },
+  {
+   "node": "J96",
+   "dist_m": 59.1,
+   "intake_m3": 0.00003630868455502739,
+   "peak_m3s": 6.952814146643406e-7,
+   "max_depth_in": 0.00115878934732787,
+   "backVol_m3": 0,
+   "retVol_m3": 0,
+   "gpu_volume_m3": 0.8591025420642812,
+   "gpu_maxDepth_in": 0.03992981831066487,
+   "gpu_backVol_m3": 0
+  }
+ ],
+ "surface_books_m3": {
+  "rain_in": 39.08360193659672,
+  "infiltrated": 85.44211871559162,
+  "to_pipes_net": -128.43988001429528,
+  "out_over_edge": -12664.843218421864,
+  "clipped": 3.552713678800501e-15,
+  "standing": 12746.924581656811,
+  "closing_error_m3": 3.5288394428789616e-10,
+  "closing_error_pct": 9.02895144772893e-10
+ },
+ "coupler_totals_m3": {
+  "toNetwork": 1.8419440456092848,
+  "toSurface": 2.847618699073819,
+  "overflowReturned": 0,
+  "overflowLost": 0,
+  "roofToSewer": 4.796583400135328,
+  "backflow": 2.8476187054154143,
+  "latOut": 2.847618699073819,
+  "extra": 0,
+  "outfallReturned": 127.43420536082704
+ },
+ "gpu": {
+  "sensor_cell_max_in": null,
+  "network": {
+   "externalInflow": 9.257,
+   "dryWeatherInflow": 0,
+   "externalOutflow": 9.22,
+   "flooding": 0,
+   "initialStored": 0,
+   "finalStored": 0.045,
+   "errorPct": -0.089,
+   "combinedRel": -0.009096141219818832
+  },
+  "exchange": {
+   "toNetwork": 6872.141972721825,
+   "toSurface": 0,
+   "overflowReturned": 0,
+   "overflowLost": 0,
+   "roofToSewer": 2197.857922995073,
+   "backflow": 0,
+   "latOut": 0,
+   "extra": 0,
+   "outfallReturned": 1061.2865794167797
+  }
+ },
+ "swmm_continuity": {
+  "externalInflow": 0.117,
+  "dryWeatherInflow": 0,
+  "externalOutflow": 0.021,
+  "flooding": 0,
+  "initialStored": 0,
+  "finalStored": 0.105,
+  "errorPct": -7.91
+ }
+}
