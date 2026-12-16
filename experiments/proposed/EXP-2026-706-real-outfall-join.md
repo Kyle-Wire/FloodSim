@@ -90,3 +90,34 @@ Learned: the reach join and the city section work where the outfall is a DEP tru
   233 pipes / 0 real outfalls / 27 off-site outlets vs CR's 384 / 349 / 1 / 32 (329 s vs 22 s: likely a cache miss or
   main changes on the merge). A1's T0 must also check that the options-off build of each box is byte-identical to the
   network the box's own runs used (compound FASTLOOP A3), not only to main's code on the same inputs.
+
+## A1 result (16 Dec 2026 ~01:55Z, THE-COW via Remote Control, CPU builds only)
+FloodSim f067f6f (this branch); outputs CHI branch claude/core-exp706a1-1797385600 1b36c39, docs/validation/exp706a1/
+(summary, 13 per-box JSONs, join chart); SPARC Live log Flood--core-exp706a1.log ended ALL_DONE.
+**FAIL as worded on one clause (Linden), every other check passes.** Linden's 3 A joins (TI-204, -209, -210) are all
+DIRECT, which A1 itself leaves out, so "Linden keeps its 3 A joins" could not hold; Linden loses no node and gains 6 grates.
+
+| Box | Joined A/B | New | Lost (all DIRECT) | Nodes A/B | Grates A/B |
+|---|---|---|---|---|---|
+| Edgemere | 1/2 | ROC-651, ROC-670 | ROC-532 | 349/349 | 446/446 |
+| Rockaway | 0/1 | ROC-688 | - | 286/286 | 258/258 |
+| Hamilton CR | 37/20 | JAM-634, -656, -633 (MS4) | 20 | 291/293 | 315/315 |
+| Linden | 3/1 | TI-2702 | TI-204, -209, -210 | 99/99 | 83/89 |
+| Gun Hill | 1/1 (HP-1954 moved) | - | - | 91/97 | 64/70 |
+| W 125th | 4/3 | NR-824, NR-808 | 3 | 86/107 | 76/97 |
+| E 108th | 3/5 | WIM-979, WIM-825 | - | 83/87 | 90/94 |
+| Bell, Wallabout, Ocean, Utica, 133rd, 51st | 0/0 | - | - | same | same |
+
+- Options off: byte-identical to main on 10 of 13; the other 3 (edgemere, rockaway, Hamilton) differ only by compound PR 73's
+  drain code (identical to PR 73 tip a293aac on all 13). Off = own runs: edgemere, rockaway (EXP-509 network) and Hamilton CR
+  match (utility hashes c554c840 / b9ee6592). The 10 ponding boxes' saved runs were built with NO city data (synthetic
+  fallback); the same build with city data held back matches each one's latest run exactly.
+- ROC-651 joined (J331, 68.9 m, 2 x 3.89 x 1.83 m), ROC-640X skipped; no new/reach join crosses a building; 33 of 33 outfalls
+  built at exactly one node; 0 DIRECT joins; no node or grate lost in any box (only gains); crowns logged for 31 of 33 (two
+  have no published size). Same street: every reach join yes or n.a.; the one "no" is a 50 m HIGHWAY join (NR-824).
+- All 6 new coastal trunks are crowned below MLW -0.976 and MHHW +0.830 m NAVD88 (ROC-651 -1.26, ROC-670 -1.18, ROC-688
+  -1.99, JAM-634 -1.25, JAM-656 -1.55, JAM-633 -1.20; inverts by rule R0, not surveyed): tide-filled at every high water.
+- Predictions: Hamilton falls to the MS4 joins (right, 3), E 108th builds WIM-024 once (right), edgemere keeps 651/670 and
+  loses 506 (right; also loses ROC-532, DIRECT 6 in, unpredicted), Linden keeps its 3 joins (wrong: they were DIRECT).
+Learned: the A1 rule does what the T0 asked of the join; the one miss is in A1's own prediction. Side finding for ponding:
+its saved sensor-box runs used no NYC city drains at all. Options stay off; ponding signs off before any default flips.
