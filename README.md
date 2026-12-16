@@ -1374,6 +1374,14 @@ that ends in an open tidal outfall start filled to the starting tide (`toINP` op
 start empty under a standing tide fill in a rush and surge at their far ends. Off is identical to before. Known
 answers: `benchmarks/tidal/sandbox` (`run.mjs --check`, `surge.mjs --check`). Real-tide tests so far do not keep it
 (`benchmarks/tidal/FASTLOOP.md`): it floods Beach 84 St through its drain but does not lower the typical miss.
+*Shore low ground below* (`shoreLow`, m NAVD88, blank = off): the tidal-water mask is NLCD open water and mapped
+streams, which misses narrow canals (30 m pixels) where OSM maps none; with a level set, every cell below it that is
+8-connected through such cells to open water joins the mask (`tidalLow` in `src/waterlevels.js`; a dry pit not joined
+to water, and buildings, stay land). Hamilton Beach (compound EXP-2026-506): at -0.5 m the canal outfalls JAM-656/635/636
+become shore outfalls instead of free inland ones.
+With shore water given, a real grate also does not snap onto it: it skips shore-water cells, cells more than
+`grateDrop` (0.3 m) below the ground at its mapped point and cells whose solver cell holds any shore water, widening to
+`grateReach` (3 m) if needed (Hamilton J181 had snapped 1.1 m down a canal wall). Without shore water, unchanged.
 
 **City outfalls beyond 50 m, with their size (experimental, off by default; Drainage → *City outfalls* and *Outfall join
 reach*; Core EXP-2026-706, 12 Dec 2026).** A mapped utility outfall joins the street network only through a node within
