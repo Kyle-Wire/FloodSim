@@ -8,7 +8,7 @@ struct Params {
   secondOrder: u32, limiter: u32, bcW: u32, bcE: u32,
   bcS: u32, bcN: u32, nInlets: u32, stage: f32,
   tilesX: u32, tilesY: u32, tiles: u32, nBar: u32,
-  nLine: u32, lts: u32, flags: u32, nLoss: u32, // flags: 1 implicitFriction, 2 stepFlux (F26; stepFlux off under lts), 4 stageHead; nLoss: form-loss cells
+  nLine: u32, lts: u32, flags: u32, nLoss: u32, // flags: 1 implicitFriction, 2 stepFlux (F26; stepFlux off under lts), 4 stageHead, 8 stepEnergy (FLD-E6), 16 stageEdge (EXP-710); nLoss: form-loss cells
   nWall: u32, pw0: u32, pw1: u32, pw2: u32,     // cycle 1 F5: cells with a higher interior neighbour (wallFriction kernel)
 };
 const GH: i32 = 2;
@@ -156,7 +156,17 @@ fn primAt(i: i32, j: i32) {
   // water-level boundary: ghost surface held at the observed stage (tide / surge), velocity zero-gradient
   if (STG[c] > 0.5 && P.stage - S[c].x > P.hdry) {
     let hs = P.stage - S[c].x;
-    if (q.x <= P.hdry) { u = 0.0; v = 0.0; } else { u = q.y / q.x; v = q.z / q.x; }
+    // stageEdge (flags bit 16, Core EXP-2026-710, off by default): both ghost layers carry the EDGE cell's velocity, as
+    // CPUSolver (stageGhosts use the edge cell). Without it a wall-bounded edge mirrors, so the outer layer takes the
+    // second interior cell's velocity and the reconstruction across the stage face differs from the CPU reference
+    var qs = q; if ((P.flags & 16u) != 0u) { qs = U[jc * NX + ic]; }
+    if (qs.x <= P.hdry) { u = 0.0; v = 0.0; } else { u = qs.y / qs.x; v = qs.z / qs.x; }
+    // stageEdge with implicitFriction: the edge cell's velocity after the predictor's friction, as the CPU's ghosts see it
+    let ee = jc * NX + ic;
+    if ((P.flags & 16u) != 0u && STAGE == 1u && (P.flags & 1u) != 0u && qs.x > P.hdry && S[ee].y > 0.0) {
+      let a = DT[0] * P.g * S[ee].y * S[ee].y / pow(qs.x, 4.0 / 3.0);
+      let kf = 0.5 * (1.0 + sqrt(1.0 + 4.0 * a * sqrt(u * u + v * v))); u = u / kf; v = v / kf;
+    }
     // stageHead (flags bit 4, as CPUSolver; off by default): water entering at speed un stands un²/2g below the still
     // water outside, capped at a third of the depth
     var dz = 0.0;
@@ -183,6 +193,13 @@ fn recon(c: i32, s: i32, sg: f32, isX: bool) -> vec4f {
     let zb = select(S[c].x, S[c + s].x, Mb); let za = select(S[c].x, S[c - s].x, Ma);
     if (wc.x < 0.5 * abs(zb - za)) { fo = true; }
   }
+  // stepEnergy (FLD-E6, flags bit 8, as CPUSolver._recon): next to a bed step taller than the thinner of the two columns
+  // the face is first order, so the step state is built from the cell's own discharge and head
+  if (!fo && (P.flags & 8u) != 0u) {
+    let zc = S[c].x;
+    if (Ma && abs(S[c - s].x - zc) > min(wa.x, wc.x)) { fo = true; }
+    if (Mb && abs(S[c + s].x - zc) > min(wb.x, wc.x)) { fo = true; }
+  }
   if (fo) { return qc; }
   var qa = vec4f(wa.x, wa.y, select(wa.w, wa.z, isX), select(wa.z, wa.w, isX));
   var qb = vec4f(wb.x, wb.y, select(wb.w, wb.z, isX), select(wb.z, wb.w, isX));
@@ -193,6 +210,26 @@ fn recon(c: i32, s: i32, sg: f32, isX: bool) -> vec4f {
                qc.y + hf * lim(qc.y - qa.y, qb.y - qc.y),
                qc.z + hf * lim(qc.z - qa.z, qb.z - qc.z),
                qc.w + hf * lim(qc.w - qa.w, qb.w - qc.w));
+}
+
+// ---- stepEnergy (FLD-E6, as onStep in solver-cpu.js): the state on a step's top that keeps the cell's discharge q = h·u
+// and total head E = hs + u²/2g (hs: the still depth hydrostatic reconstruction leaves on the top). Subcritical branch by
+// Newton from E; critical (capped at hs) when the head cannot carry q; never deeper than hs. x = 1 when a state was made.
+fn onStep(h: f32, u: f32, hs: f32) -> vec3f {
+  if (!(hs > P.hdry) || !(h > P.hdry)) { return vec3f(0.0); }
+  let g = P.g; let q = h * u; let E = hs + u * u / (2.0 * g); let hc = 2.0 * E / 3.0;
+  if (q * q >= g * hc * hc * hc) { let hh = min(hc, hs); return vec3f(1.0, hh, sign(q) * sqrt(g * hh)); }
+  var x = E;
+  for (var k = 0; k < 30; k++) {
+    let fx = x + q * q / (2.0 * g * x * x) - E; let d = 1.0 - q * q / (g * x * x * x);
+    if (!(d > 1e-6)) { x = 0.5 * (x + hc); continue; } // fp32: never divide by a slope rounded to 0 next to critical
+    let xn = x - fx / d;
+    if (!(xn > hc)) { x = 0.5 * (x + hc); continue; }
+    if (abs(xn - x) < 1e-6 * E) { x = xn; break; }
+    x = xn;
+  }
+  x = min(x, hs);
+  return vec3f(1.0, x, q / x);
 }
 
 // ---- HLLC (Toro) in the face-normal frame
@@ -268,10 +305,21 @@ fn face(a: i32, b: i32, s: i32, isX: bool, zc: f32, cw: f32) -> array<f32, 9> {
   if (isWeir) { F = weir(a, b, isX, zc, cw, hLs, hRs); }
   else if (cas == 1) { let un = max(L.z, 0.0); let q = hLs * un; F = vec3f(q, q * un + 0.5 * P.g * hLs * hLs, q * L.w); }
   else if (cas == -1) { let un = min(R.z, 0.0); let q = hRs * un; F = vec3f(q, q * un + 0.5 * P.g * hRs * hRs, q * R.w); }
-  else { F = hllc(hLs, L.z, L.w, hRs, R.z, R.w); }
+  // stepEnergy (FLD-E6): a subcritical approach climbing the step toward the face carries its discharge and head onto
+  // the top (see CPUSolver._face); everything else keeps plain hydrostatic reconstruction
+  var sL = vec3f(0.0); var sR = vec3f(0.0);
+  if (!isWeir && cas == 0 && (P.flags & 8u) != 0u && Ma && Mb && (zs > zL || zs > zR)) {
+    if (zs > zL && L.z > 0.0 && L.z * L.z < P.g * L.x) { sL = onStep(L.x, L.z, hLs); }
+    if (zs > zR && R.z < 0.0 && R.z * R.z < P.g * R.x) { sR = onStep(R.x, R.z, hRs); }
+  }
+  let okL = sL.x > 0.5; let okR = sR.x > 0.5;
+  if (!isWeir && cas == 0) { F = hllc(select(hLs, sL.y, okL), select(L.z, sL.z, okL), L.w, select(hRs, sR.y, okR), select(R.z, sR.z, okR), R.w); }
   o[0] = F.x; o[1] = F.y; o[2] = F.z;
   o[3] = select(0.5 * P.g * (L.x * L.x - hLs * hLs), 0.0, !Ma);
   o[4] = select(0.5 * P.g * (R.x * R.x - hRs * hRs), 0.0, !Mb);
+  // stepEnergy: the step's force turns the cell's momentum flux into the step state's (at rest: the hydrostatic term)
+  if (okL) { o[3] = 0.5 * P.g * L.x * L.x + L.x * L.z * L.z - (0.5 * P.g * sL.y * sL.y + sL.y * sL.z * sL.z); }
+  if (okR) { o[4] = 0.5 * P.g * R.x * R.x + R.x * R.z * R.z - (0.5 * P.g * sR.y * sR.y + sR.y * sR.z * sR.z); }
   if (cas == 1) { o[4] = 0.5 * P.g * R.x * R.x + P.g * R.x * (zs - R.y); }
   if (cas == -1) { o[3] = 0.5 * P.g * L.x * L.x + P.g * L.x * (zs - L.y); }
   o[5] = L.x; o[6] = zL; o[7] = R.x; o[8] = zR;
