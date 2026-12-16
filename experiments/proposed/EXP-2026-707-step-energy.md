@@ -96,3 +96,17 @@ outside (Bernoulli from rest), which makes q0 the exact reference.
   still water max |hu| < 1e-12; |books| < 1e-10. Any miss = FAIL as built.
 - Prediction: on 0.98-1.02 at every dz/H; off 0.53-0.80 at dz/H >= 2.5 as before, 0.90-1.00 at dz/H <= 1; mid-lake head
   within 1 % of H.
+
+## A2 result (16 Dec 2026 ~02:20Z, cloud CPU, `step-weir.mjs --a2`, results/step-weir-*-a2.json)
+**PASS against the A2 pass line.** With the boundary a reservoir at rest (`stageHead`), ratio to q0, off -> on:
+- Step cases (ramp 1 m), all 18: on 0.987-1.035 (dz/H >= 2.5: 1.000-1.035; dz/H <= 1: 0.987-1.029). Off 0.534-0.812 at
+  dz/H >= 2.5, 0.937-1.027 at dz/H <= 1.
+- Ramp cases (10 m), all 18: each within 2 % of off or closer to 1 (dz/H <= 1: off 1.029-1.045, on 1.031-1.045;
+  dz/H >= 2.5: off 0.608-0.996 -> on 0.979-1.012).
+- Still water 2.1e-17; books |rel| <= 3.8e-12.
+Prediction: on 0.98-1.02 everywhere; got up to 1.035 (H 0.2 / dz 0.5) and 1.029 (dz/H 0.25), so slightly wide but inside
+the line. Disclosures: the "mid-lake head" column printed NaN (index bug in the script: interior z indexed with a padded
+index); it is not in the pass line and was not used. Open, not a stepEnergy question: smooth 10 m ramps run 3-4.5 % ABOVE
+the from-rest ideal at dz/H <= 1 with stepEnergy off too (approach-flow numerics or the stageHead cap), worth a T1 look.
+Next (cycle 4): GPU port of stepEnergy (src/kernels.wgsl.js) + test:gpu parity on THE-COW + an independent check of the
+port; sea level's FLD-E6 boxes only after that.
