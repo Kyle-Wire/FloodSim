@@ -1,6 +1,6 @@
 # EXP-2026-521: Core's stageEdge on the compound tide-only run TB520 (Beach 35 St, 30 Oct 2025)  (short proposal, T3)
 
-Model / component: GPU solver stage edge (Core EXP-2026-710 `stageEdge`, off by default)   Owner: compound (cycle 3), for Core   Date: 16 Dec 2026   Status: Proposed (send to coordinator, <= 2 GPU h; queue after tidal 305, river 120 and EXP-520)
+Model / component: GPU solver stage edge (Core EXP-2026-710 `stageEdge`, off by default)   Owner: compound (cycle 3), for Core   Date: 16 Dec 2026   Status: Approved (coordinator 16 Dec 03:21Z, ref "coordinator approval 16 Dec 03:21Z, <=0.5 GPU h"; queue only after EXP-520 is scored and reported). Edge-cell results shared with tidal's EXP-311 (305 dry tide) for one combined answer to Core
 Champion: TB520 as saved (stageEdge off)   Candidate: the same run with `stageEdge` on   Flood type: compound (shared stage-edge path)   Bucket: DEV   Region: new-york-ny (groundwork for any stage-edge default flip)
 
 Core asked each coastal owner to rerun one saved GPU case with stageEdge on before any default flip. TB520 is the cheapest compound case with a held tide on the edge, and its "off" twin is already being paid for inside EXP-520, so this costs one run.
