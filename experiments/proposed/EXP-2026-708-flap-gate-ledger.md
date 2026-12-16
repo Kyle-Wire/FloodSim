@@ -512,3 +512,14 @@ Question: which drain-out is right? Neither patch can be its own reference, so A
   keep one storage rule across the opening (no switch): next lead A13 = A10's storage everywhere, gate discharge capped
   by the conduit inflow plus the end's volume above the tide counted on aB (the cap only, storage unchanged). Proposal
   first; stop there if A13 also fails (information gain is falling).
+
+## A13 (16 Dec 2026 ~22:25Z, Core cycle 11; written and pushed before the A13 build or run; seen: A12 result)
+Build = A10 with one line changed: the gate discharge cap counts the end's water above the tide on aB (halves + its own
+MIN_SURFAREA), qMax = aB (y - yT) / dt + dQ; storage and booking stay A10's everywhere (no rule switch, so every m3 the
+gate draws leaves the end's balance and is booked as outfall outflow).
+1. **Prediction.** V4 replay: J0 within 0.10 m of the control over 8400-10800 s; books within A9's -0.44 % +- 0.10 pt
+   (control's books are not a reference). Risk: the end rings around the tide (y dips below yT, gate shuts, refills).
+2. **Pass line.** V4 replay as in 1, then V4 coupled |books| <= 0.54 %; W1-W6 both rules by the A11 pair rule (|E| <=
+   0.10 m3, case checks pass); single pipe, falling tide (a4-falling), npm 65/65 as A10. Any miss = FAIL and the loop
+   stops for this cycle (low information gain; the A10 limit is written up for D102 instead).
+3. **Cost.** Cloud CPU < 1 h. No GPU. Standing approval 12 Dec (T1, DEV).
