@@ -4,9 +4,21 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hashOf } from '../../src/compare.js';
 
 /** → [{ block, ok, why }] for the wanted blocks. */
-export function verify(sm, want) {
+/** Core EXP-2026-711: the drawer layer's inlets (one point per grate, as src/infra.js layerInputs) in the form the app
+ * hashes the city's inlets (utilityData.utilityInlets: {lon, lat, system, type}, unset keys dropped), in layer order,
+ * and order-free (sorted by lon, lat). → { n, hash, sortedHash } or null without inlet features */
+export function layerInletHash(fc) {
+  const pts = (fc?.features ?? []).filter(f => f.properties?.type === 'inlet' && f.geometry?.type === 'Point')
+    .flatMap(f => Array.from({ length: Math.max(1, f.properties.grates | 0) }, () => ({ lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], system: f.properties.system ?? undefined, type: f.properties.inletType ?? undefined })));
+  if (!pts.length) return null;
+  const sorted = [...pts].sort((a, b) => a.lon - b.lon || a.lat - b.lat);
+  return { n: pts.length, hash: hashOf(pts), sortedHash: hashOf(sorted) };
+}
+
+export function verify(sm, want, ctx = {}) {
   const out = [], add = (block, ok, why) => out.push({ block, ok: !!ok, why });
   const tide = sm.tide, v = tide?.pts ?? tide?.v ?? [];
   for (const w of want) switch (w) {
@@ -22,7 +34,13 @@ export function verify(sm, want) {
     // cityDrains (compound EXP-518 control, 16 Dec 2026): a utility fetch that fails is caught in the app and the build
     // falls back to synthetic inlets with only a warning line ("Utility inlets unavailable"), so a cold-cache rebuild
     // can pass as a real-drains run. Fails unless the run's utility data holds city inlets (and outfalls, where mapped).
+    // Core EXP-2026-711 (ponding EXP-210): city basins can also arrive through the drawer layer (the run folder's
+    // infrastructure.geojson), which utilityData does not record. Then the layer's inlets pass only if their hash, in
+    // the city form, equals a city build's inlet hash for the same box (ctx.cityHash / ctx.citySortedHash, CLI --city).
     case 'cityDrains': { const u = sm.utilityData, ni = u?.utilityInlets?.n ?? u?.inlets?.n ?? 0, no = u?.utilityOutfalls?.n ?? u?.outfalls?.n ?? 0;
+      const lay = ni > 0 ? null : layerInletHash(ctx.layer);
+      if (lay) { const ref = ctx.cityHash, same = ref != null && (lay.hash === ref || (ctx.citySortedHash != null && lay.sortedHash === ctx.citySortedHash));
+        add(w, same, `${lay.n} inlets from the drawer layer, hash ${lay.hash} (order-free ${lay.sortedHash})` + (ref == null ? '; no city reference given (--city <city run folder | summary.json> or --city-hash <hash>), so they cannot be shown to be the city basins' : same ? `, = the city build's ${ref}` : `, not the city build's ${ref}${ctx.cityN != null ? ` (${ctx.cityN} city inlets)` : ''}`)); break; }
       add(w, ni > 0, u === undefined ? 'summary has no utilityData record' : `${ni} city inlets, ${no} city outfalls${ni ? `, inlet hash ${u?.utilityInlets?.hash ?? u?.inlets?.hash}` : ' (synthetic placement: the utility fetch failed or the area has no utility)'}`); break; }
     case 'localTail': add(w, sm.coupling?.tailwater === 'local' && sm.coupling.outfallCells > 0, `tailwater ${sm.coupling?.tailwater ?? 'not recorded'}, ${sm.coupling?.outfallCells ?? 0} outfall cells inside the area`); break;
     default: add(w, false, 'unknown block');
@@ -32,8 +50,18 @@ export function verify(sm, want) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const [target, ...rest] = process.argv.slice(2), want = (rest[rest.indexOf('--want') + 1] ?? '').split(',').filter(Boolean);
-  if (!target || !want.length) { console.error('usage: verify.mjs <run folder | summary.json> --want rain,coast,drains[,river,localTail,slr,surge]'); process.exit(2); }
-  const file = fs.statSync(target).isDirectory() ? path.join(target, 'summary.json') : target, rows = verify(JSON.parse(fs.readFileSync(file, 'utf8')), want);
+  if (!target || !want.length) { console.error('usage: verify.mjs <run folder | summary.json> --want rain,coast,drains[,cityDrains,river,localTail,slr,surge] [--city <city run folder | summary.json> | --city-hash <hash> | --city-points <basins.json>]'); process.exit(2); }
+  const file = fs.statSync(target).isDirectory() ? path.join(target, 'summary.json') : target, opt = (k) => (rest.includes('--' + k) ? rest[rest.indexOf('--' + k) + 1] : null);
+  const layerFile = path.join(path.dirname(file), 'infrastructure.geojson'), ctx = {};
+  if (fs.existsSync(layerFile)) ctx.layer = JSON.parse(fs.readFileSync(layerFile, 'utf8'));
+  if (opt('city-hash')) ctx.cityHash = opt('city-hash');
+  // --city-points: the city's basins for the box (GeoJSON points, or a JSON array of {lon, lat}), e.g. a saved
+  // box-basins file; gives both the in-order and the order-free city hash
+  if (opt('city-points')) { const j = JSON.parse(fs.readFileSync(opt('city-points'), 'utf8')), arr = Array.isArray(j) ? j : (j.features ?? []).map(f => ({ lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }));
+    const pts = arr.map(p => ({ lon: p.lon, lat: p.lat })), srt = [...pts].sort((a, b) => a.lon - b.lon || a.lat - b.lat); ctx.cityHash = hashOf(pts); ctx.citySortedHash = hashOf(srt); ctx.cityN = pts.length; }
+  if (opt('city')) { const c = opt('city'), cf = fs.statSync(c).isDirectory() ? path.join(c, 'summary.json') : c, cu = JSON.parse(fs.readFileSync(cf, 'utf8')).utilityData?.utilityInlets;
+    if (cu) { ctx.cityHash = cu.hash; ctx.cityN = cu.n; } }
+  const rows = verify(JSON.parse(fs.readFileSync(file, 'utf8')), want, ctx);
   for (const r of rows) console.log(`${r.ok ? 'OK     ' : 'MISSING'}  ${r.block.padEnd(9)}  ${r.why}`);
   process.exit(rows.every(r => r.ok) ? 0 : 1);
 }
