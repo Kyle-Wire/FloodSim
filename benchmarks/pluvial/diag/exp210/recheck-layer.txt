@@ -1,0 +1,52 @@
+EXP-2026-210 recheck (16 Dec 2026, THE-COW): Core's EXP-711 verify.mjs, FloodSim PR 93 (branch claude/project-thread-uuzfjw, 42f7324), run from a scratch copy; pond3 code unchanged.
+
+Pass 1: --want cityDrains --city-points C:/Users/kylew/sparc-data/pluvial-a6/<PLUV project>.box-basins.json
+
+== PLUVCB-S1-e108-2025-10-30/runs/2026-12-11_142524_2025-10-30-Existing-conditions
+MISSING  cityDrains  94 inlets from the drawer layer, hash 305cf434 (order-free 03991f94), not the city build's 088300cd (94 city inlets)
+exit 1
+
+== PLUVCB-S1-gunhill-2025-10-30/runs/2026-12-11_141355_2025-10-30-Existing-conditions
+MISSING  cityDrains  77 inlets from the drawer layer, hash 2a380032 (order-free bf7e1bea), not the city build's c317bdf5 (77 city inlets)
+exit 1
+
+== PLUVCB-S1-linden-2025-10-30/runs/2026-12-11_071113_2025-10-30-Existing-conditions
+MISSING  cityDrains  94 inlets from the drawer layer, hash ace8ad16 (order-free 9480a146), not the city build's 088300cd (94 city inlets)
+exit 1
+
+== PLUVCB-S2-linden-2025-10-30/runs/2026-12-11_072255_2025-10-30-Existing-conditions
+MISSING  cityDrains  94 inlets from the drawer layer, hash ace8ad16 (order-free 9480a146), not the city build's 088300cd (94 city inlets)
+exit 1
+
+== PLUVCB-Q-whitestone-expressway-lind-2025-10-30/runs/2026-12-11_060318_2025-10-30-Existing-conditions
+OK       cityDrains  94 city inlets, 14 city outfalls, inlet hash ace8ad16
+exit 0
+
+Pass 2: --want cityDrains --city-hash <inlet hash of the fresh EXP-210 warm build of the same box, boxes/<box>-warm.json>
+
+== PLUVCB-S1-e108-2025-10-30/runs/2026-12-11_142524_2025-10-30-Existing-conditions  (--city-hash 305cf434, EXP-210 e108 build)
+OK       cityDrains  94 inlets from the drawer layer, hash 305cf434 (order-free 03991f94), = the city build's 305cf434
+exit 0
+
+== PLUVCB-S1-gunhill-2025-10-30/runs/2026-12-11_141355_2025-10-30-Existing-conditions  (--city-hash 2a380032, EXP-210 gunhill build)
+OK       cityDrains  77 inlets from the drawer layer, hash 2a380032 (order-free bf7e1bea), = the city build's 2a380032
+exit 0
+
+== PLUVCB-S1-linden-2025-10-30/runs/2026-12-11_071113_2025-10-30-Existing-conditions  (--city-hash ace8ad16, EXP-210 linden build)
+OK       cityDrains  94 inlets from the drawer layer, hash ace8ad16 (order-free 9480a146), = the city build's ace8ad16
+exit 0
+
+== PLUVCB-S2-linden-2025-10-30/runs/2026-12-11_072255_2025-10-30-Existing-conditions  (--city-hash ace8ad16, EXP-210 linden build)
+OK       cityDrains  94 inlets from the drawer layer, hash ace8ad16 (order-free 9480a146), = the city build's ace8ad16
+exit 0
+
+== PLUVCB-Q-whitestone-expressway-lind-2025-10-30/runs/2026-12-11_060318_2025-10-30-Existing-conditions  (--city-hash ace8ad16, EXP-210 linden build)
+OK       cityDrains  94 city inlets, 14 city outfalls, inlet hash ace8ad16
+exit 0
+
+Why pass 1 fails: the box-basins files are NYC Open Data (Socrata) records ({the_geom, unitid, latitude, longitude, ...}), not {lon, lat}.
+verify.mjs --city-points reads p.lon and p.lat, which are undefined in these files, so it hashes empty points:
+PLUV-M-e-108th-st-1st-ave-1vrco0-2025-10-30.box-basins.json: 94 records; as verify --city-points reads them (lon/lat undefined) 088300cd; with the_geom coordinates 0a284922; empty-points hash of the same length 088300cd
+PLUV-BX-allerton-ave-e-gun-hill-r-2025-10-30.box-basins.json: 77 records; as verify --city-points reads them (lon/lat undefined) c317bdf5; with the_geom coordinates 91523fb0; empty-points hash of the same length c317bdf5
+PLUV-Q-whitestone-expressway-lind-2025-10-30.box-basins.json: 94 records; as verify --city-points reads them (lon/lat undefined) 088300cd; with the_geom coordinates 7408c628; empty-points hash of the same length 088300cd
+Even read correctly ({lon, lat} from the_geom) a box-basins file does not hash like the app's utilityInlets (which carry system/type and the app's own order), so --city-points can not match a layer as it stands; --city-hash (or --city with a run's summary) is the route that works.

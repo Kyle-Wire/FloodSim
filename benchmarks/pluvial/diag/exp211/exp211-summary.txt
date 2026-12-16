@@ -1,0 +1,26 @@
+FloodSim/EXP-2026-211: Wallabout trunk-head hydrograph at the off-site outlets (A1 + A2)
+Runs: THE-COW, CPU solver + SWMM 5.2.4, pond3 f4f4e7c, launched 2026-12-16 02:41Z, ALL_DONE rc=0 09:47Z.
+All values MODELLED. Storm 2025-10-30. INLETS=real (NYC DEP basins), END 72000 s.
+Reading = max depth on the 1 m low (app downscaleDepth) minus H. Wallabout low 3.015 m (6.7 m from sensor), H 9.13 in;
+Linden low 1.416 m (4.1 m), H 4.69 in. a = trunk fraction of (L - invert), L = dip low + 0.70 m, capped at street.
+
+arm        low_in  reading_in  t_peak_s  >10mm_on  onset->peak  drain  min>10mm  grate_back_m3  outlet street floods        SWMM_err%  unbooked_m3  books_err_m3
+w-free      4.04     0.00       54120     -           -          -        0          0         none                        -0.002       1          1.3e-9
+w-S         4.04     0.00       54120     -           -          -        0          0         none                        -0.001       0          1.3e-9
+w-T035     17.95     8.82       58860   54240       77 min     19 min     68        578         none                        -0.066      11          1.5e-9
+w-T070     22.52    13.39       58980   54180       80 min     34 min    103       3229         J110 +0.005 m, J114 +0.003  -0.054      11          1.3e-9
+w-T100     30.21    21.08       59760   54120       94 min     48 min    142       6463         J110 +0.009 m, J114 +0.003  -0.043      11          2.6e-10
+w-T070dry  22.48    13.35       59100   56220       48 min     29 min     77       3522         J110 +0.013 m, J114 +0.004  +0.027      -2          2.6e-11 (no rain; "%" meaningless)
+l-T070     24.50    19.81       60300   21240      651 min   not drained  847      1673         J80 +0.007 m                -0.068       8          8.5e-10
+
+Conditions: surface books close in every run (<= 1.5e-9 m3 on 21406 / 17449 m3 rain). Gate w-S vs w-free at the low:
+4.04 vs 4.04 in (diff 0.00 <= 0.5) -> arms are read. flood_m3 = 0 at all outlet junctions in every arm; overflow returned 0.
+Notes:
+- Wallabout: with the trunk at or below invert the sensor reads 0. Reading rises with a: 8.8 / 13.4 / 21.1 in at a = 0.35 / 0.70 / 1.00.
+- w-T070 vs w-T070dry: 22.52 vs 22.48 in at the low; at a = 0.70 the peak is set by the trunk, rain adds ~0.04 in.
+  Rain adds an earlier ~4-6 in bump at 15.0-15.4 h (peak rain hour) in the trunk arms only.
+- Linden: low is wet from ~5.9 h (21240 s), before the A2 rise (49200 s); EXP-204 linden-C (no trunk) also first wets 1 cm
+  at 26042 s, so the early water is the base forcing (tide/early rain), not the trunk. It ends at ~4.4 in reading, never below 10 mm.
+- J110 and J114 outlets were capped at street (3.582, 3.617 m); their few-mm "street floods" are the cap itself.
+- Wall: 6301 s (dry) to 25570 s; ~42.7 CPU h total.
+Files: <arm>.json/.log/.inp/.rpt, exp211-summary.json (summary.mjs), exp211-low-traces.png (plot.py).
