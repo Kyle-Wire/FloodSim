@@ -1,0 +1,890 @@
+{
+ "experiment": "EXP-2026-115",
+ "sizeLevel": "peak+1.0",
+ "made": "2026-12-16T01:03:36.956Z",
+ "limitCells": 20000000,
+ "sites": [
+  {
+   "id": "010965852",
+   "name": "BEAVER BROOK AT NORTH PELHAM, NH",
+   "peaks": [
+    {
+     "time": "2010-02-26",
+     "q_m3s": 42.76,
+     "stage_navd88": 49.143,
+     "q_over_q2": 2
+    }
+   ],
+   "sizeLevelM": 50.143,
+   "old": {
+    "boxCells": 4126989,
+    "totalH": 25,
+    "hTop": 49.009,
+    "maxHalfWidthM": 1510,
+    "edgeLow": 0,
+    "gpuWallS": 1603,
+    "wallSource": "rt3/010965852.p3.log",
+    "run": "2026-12-06_064438"
+   },
+   "boxCells": 4538044,
+   "fitsLimit": true,
+   "maxHalfWidthM": 1516,
+   "edgeLow": 93,
+   "edgeLowDeepestM": 1.3,
+   "widened": 460,
+   "corridorM2": 1522438,
+   "totalH": 15,
+   "holdMin": 300,
+   "steps": [
+    [
+     42.8,
+     300
+    ]
+   ],
+   "fill": {
+    "q": 42.8,
+    "hours": 10
+   },
+   "upM": 1000,
+   "downM": 2000,
+   "invalid": [],
+   "cellsRatio": 1.1,
+   "hoursRatio": 0.6,
+   "est_gpu_h": 0.29
+  },
+  {
+   "id": "01115276",
+   "name": "WESTCONNAUG STREAM AT PLAINFIELD PIKE, RI",
+   "peaks": [
+    {
+     "time": "2017-10-30",
+     "q_m3s": 3.82,
+     "stage_navd88": 100.416,
+     "q_over_q2": 2.23
+    }
+   ],
+   "sizeLevelM": 101.416,
+   "old": {
+    "boxCells": 7460159,
+    "totalH": 25,
+    "hTop": 100.352,
+    "maxHalfWidthM": 1522,
+    "edgeLow": 224,
+    "gpuWallS": 2183,
+    "wallSource": "rt3/01115276.p3.log",
+    "run": "2026-12-06_044704"
+   },
+   "boxCells": 7751468,
+   "fitsLimit": true,
+   "maxHalfWidthM": 1534,
+   "edgeLow": 271,
+   "edgeLowDeepestM": 11.02,
+   "widened": 678,
+   "corridorM2": 4960044,
+   "totalH": 15,
+   "holdMin": 300,
+   "steps": [
+    [
+     3.8,
+     300
+    ]
+   ],
+   "fill": {
+    "q": 3.8,
+    "hours": 10
+   },
+   "upM": 1000,
+   "downM": 2000,
+   "invalid": [],
+   "cellsRatio": 1.04,
+   "hoursRatio": 0.6,
+   "est_gpu_h": 0.38
+  },
+  {
+   "id": "01452000",
+   "name": "Jordan Creek at Allentown, PA",
+   "peaks": [
+    {
+     "time": "2020-08-05",
+     "q_m3s": 478.55,
+     "stage_navd88": 81.997,
+     "q_over_q2": 5.48
+    },
+    {
+     "time": "2021-09-02",
+     "q_m3s": 376.61,
+     "stage_navd88": 81.659,
+     "q_over_q2": 4.31
+    },
+    {
+     "time": "2024-01-10",
+     "q_m3s": 174.43,
+     "stage_navd88": 80.778,
+     "q_over_q2": 2
+    }
+   ],
+   "sizeLevelM": 82.997,
+   "old": {
+    "boxCells": 3052239,
+    "totalH": 27.5,
+    "hTop": 80.233,
+    "maxHalfWidthM": 250,
+    "edgeLow": 0,
+    "gpuWallS": 1576,
+    "wallSource": "rt3/01452000.p3.log",
+    "run": "2026-12-06_090501"
+   },
+   "boxCells": 3282369,
+   "fitsLimit": true,
+   "maxHalfWidthM": 376,
+   "edgeLow": 0,
+   "edgeLowDeepestM": 0,
+   "widened": 0,
+   "corridorM2": 1079227,
+   "totalH": 27.5,
+   "holdMin": 330,
+   "steps": [
+    [
+     478.6,
+     330
+    ],
+    [
+     376.6,
+     330
+    ],
+    [
+     174.4,
+     330
+    ]
+   ],
+   "fill": {
+    "q": 478.6,
+    "hours": 11
+   },
+   "upM": 366,
+   "downM": 2897,
+   "invalid": [],
+   "cellsRatio": 1.08,
+   "hoursRatio": 1,
+   "est_gpu_h": 0.47
+  },
+  {
+   "id": "01672500",
+   "name": "SOUTH ANNA RIVER NEAR ASHLAND, VA",
+   "peaks": [
+    {
+     "time": "2018-05-18",
+     "q_m3s": 207.28,
+     "stage_navd88": 30.361,
+     "q_over_q2": 2.15
+    },
+    {
+     "time": "2020-11-12",
+     "q_m3s": 227.67,
+     "stage_navd88": 30.739,
+     "q_over_q2": 2.36
+    }
+   ],
+   "sizeLevelM": 31.739,
+   "old": {
+    "boxCells": 7042631,
+    "totalH": 63.333,
+    "hTop": 30.346,
+    "maxHalfWidthM": 328,
+    "edgeLow": 0,
+    "gpuWallS": 6849,
+    "wallSource": "rt3/01672500.p3.log",
+    "run": "2026-12-06_083827"
+   },
+   "boxCells": 7757679,
+   "fitsLimit": true,
+   "maxHalfWidthM": 1522,
+   "edgeLow": 254,
+   "edgeLowDeepestM": 8.31,
+   "widened": 1001,
+   "corridorM2": 3219843,
+   "totalH": 50.667,
+   "holdMin": 760,
+   "steps": [
+    [
+     227.7,
+     760
+    ],
+    [
+     207.3,
+     760
+    ]
+   ],
+   "fill": {
+    "q": 227.7,
+    "hours": 25.33
+   },
+   "upM": 1000,
+   "downM": 6552,
+   "invalid": [],
+   "cellsRatio": 1.1,
+   "hoursRatio": 0.8,
+   "est_gpu_h": 1.67
+  },
+  {
+   "id": "03202750",
+   "name": "CLEAR FORK AT CLEAR FORK, WV",
+   "peaks": [
+    {
+     "time": "2025-02-16",
+     "q_m3s": 255.7,
+     "stage_navd88": 349.734,
+     "q_over_q2": 2.22
+    }
+   ],
+   "sizeLevelM": 350.734,
+   "old": {
+    "boxCells": 2619770,
+    "totalH": 22.917,
+    "hTop": 349.017,
+    "maxHalfWidthM": 298,
+    "edgeLow": 0,
+    "gpuWallS": 1287,
+    "wallSource": "rt3/03202750.p3.log",
+    "run": "2026-12-06_054916"
+   },
+   "boxCells": 2675829,
+   "fitsLimit": true,
+   "maxHalfWidthM": 994,
+   "edgeLow": 0,
+   "edgeLowDeepestM": 0,
+   "widened": 236,
+   "corridorM2": 929871,
+   "totalH": 13.75,
+   "holdMin": 275,
+   "steps": [
+    [
+     255.7,
+     275
+    ]
+   ],
+   "fill": {
+    "q": 255.7,
+    "hours": 9.17
+   },
+   "upM": 709.9335583395178,
+   "downM": 2000,
+   "invalid": [],
+   "cellsRatio": 1.02,
+   "hoursRatio": 0.6,
+   "est_gpu_h": 0.22
+  },
+  {
+   "id": "03307000",
+   "name": "RUSSELL CREEK NEAR COLUMBIA, KY",
+   "peaks": [
+    {
+     "time": "2010-05-03",
+     "q_m3s": 962.77,
+     "stage_navd88": 191.969,
+     "q_over_q2": 3.58
+    },
+    {
+     "time": "2025-02-16",
+     "q_m3s": 552.18,
+     "stage_navd88": 191.753,
+     "q_over_q2": 2.05
+    }
+   ],
+   "sizeLevelM": 192.969,
+   "old": {
+    "boxCells": 8539961,
+    "totalH": 62.083,
+    "hTop": 189.083,
+    "maxHalfWidthM": 1534,
+    "edgeLow": 720,
+    "gpuWallS": 11238,
+    "wallSource": "rt3/03307000.p3.log",
+    "run": "2026-12-05_223556"
+   },
+   "boxCells": 11027045,
+   "fitsLimit": true,
+   "maxHalfWidthM": 1534,
+   "edgeLow": 3487,
+   "edgeLowDeepestM": 10.66,
+   "widened": 2765,
+   "corridorM2": 8073357,
+   "totalH": 49.667,
+   "holdMin": 745,
+   "steps": [
+    [
+     962.8,
+     745
+    ],
+    [
+     552.2,
+     745
+    ]
+   ],
+   "fill": {
+    "q": 962.8,
+    "hours": 24.83
+   },
+   "upM": 1000,
+   "downM": 6424,
+   "invalid": [],
+   "cellsRatio": 1.29,
+   "hoursRatio": 0.8,
+   "est_gpu_h": 3.22
+  },
+  {
+   "id": "03565500",
+   "name": "OOSTANAULA CREEK NEAR SANFORD, TN",
+   "peaks": [
+    {
+     "time": "2015-12-26",
+     "q_m3s": 74.76,
+     "stage_navd88": 221.142,
+     "q_over_q2": 2.05
+    },
+    {
+     "time": "2019-02-24",
+     "q_m3s": 85.8,
+     "stage_navd88": 221.209,
+     "q_over_q2": 2.36
+    },
+    {
+     "time": "2020-02-07",
+     "q_m3s": 93.16,
+     "stage_navd88": 221.248,
+     "q_over_q2": 2.56
+    }
+   ],
+   "sizeLevelM": 222.248,
+   "old": {
+    "boxCells": 8475789,
+    "totalH": 36.667,
+    "hTop": 220.523,
+    "maxHalfWidthM": 1516,
+    "edgeLow": 91,
+    "gpuWallS": 4175,
+    "wallSource": "rt3/03565500.p3.log",
+    "run": "2026-12-07_000515"
+   },
+   "boxCells": 8915518,
+   "fitsLimit": true,
+   "maxHalfWidthM": 1522,
+   "edgeLow": 197,
+   "edgeLowDeepestM": 8.99,
+   "widened": 1374,
+   "corridorM2": 4717616,
+   "totalH": 36.667,
+   "holdMin": 440,
+   "steps": [
+    [
+     93.2,
+     440
+    ],
+    [
+     85.8,
+     440
+    ],
+    [
+     74.8,
+     440
+    ]
+   ],
+   "fill": {
+    "q": 93.2,
+    "hours": 14.67
+   },
+   "upM": 350,
+   "downM": 4036,
+   "invalid": [],
+   "cellsRatio": 1.05,
+   "hoursRatio": 1,
+   "est_gpu_h": 1.22
+  },
+  {
+   "id": "05063398",
+   "name": "S. BR. WILD RICE RIVER AT CO. RD. 27 NR FELTON, MN",
+   "peaks": [
+    {
+     "time": "2022-04-23",
+     "q_m3s": 95.71,
+     "stage_navd88": 294.364,
+     "q_over_q2": 2.18
+    },
+    {
+     "time": "2023-04-14",
+     "q_m3s": 102.22,
+     "stage_navd88": 294.836,
+     "q_over_q2": 2.33
+    }
+   ],
+   "sizeLevelM": 295.836,
+   "old": {
+    "boxCells": 7499920,
+    "totalH": 29.167,
+    "hTop": 293.748,
+    "maxHalfWidthM": 1522,
+    "edgeLow": 2629,
+    "gpuWallS": 2460,
+    "wallSource": "rt3/05063398.p3.log",
+    "run": "2026-12-06_052809"
+   },
+   "boxCells": 11480082,
+   "fitsLimit": true,
+   "maxHalfWidthM": 1534,
+   "edgeLow": 9934,
+   "edgeLowDeepestM": 8.9,
+   "widened": 366,
+   "corridorM2": 8307129,
+   "totalH": 23.333,
+   "holdMin": 350,
+   "steps": [
+    [
+     102.2,
+     350
+    ],
+    [
+     95.7,
+     350
+    ]
+   ],
+   "fill": {
+    "q": 102.2,
+    "hours": 11.67
+   },
+   "upM": 783,
+   "downM": 2709,
+   "invalid": [],
+   "cellsRatio": 1.53,
+   "hoursRatio": 0.8,
+   "est_gpu_h": 0.84
+  },
+  {
+   "id": "05382325",
+   "name": "LA CROSSE RIVER AT SPARTA, WI",
+   "peaks": [
+    {
+     "time": "2017-07-20",
+     "q_m3s": 78.44,
+     "stage_navd88": 235.586,
+     "q_over_q2": 3.17
+    },
+    {
+     "time": "2018-08-29",
+     "q_m3s": 56.92,
+     "stage_navd88": 235.114,
+     "q_over_q2": 2.3
+    }
+   ],
+   "sizeLevelM": 236.586,
+   "old": {
+    "boxCells": 15090451,
+    "totalH": 54.583,
+    "hTop": 234.486,
+    "maxHalfWidthM": 1534,
+    "edgeLow": 1589,
+    "gpuWallS": 7945,
+    "wallSource": "rt3/05382325.p3.log",
+    "run": "2026-12-07_031558"
+   },
+   "boxCells": 18057806,
+   "fitsLimit": true,
+   "maxHalfWidthM": 1534,
+   "edgeLow": 2652,
+   "edgeLowDeepestM": 6.45,
+   "widened": 553,
+   "corridorM2": 12094388,
+   "totalH": 43.667,
+   "holdMin": 655,
+   "steps": [
+    [
+     78.4,
+     655
+    ],
+    [
+     56.9,
+     655
+    ]
+   ],
+   "fill": {
+    "q": 78.4,
+    "hours": 21.83
+   },
+   "upM": 479,
+   "downM": 6021,
+   "invalid": [],
+   "cellsRatio": 1.2,
+   "hoursRatio": 0.8,
+   "est_gpu_h": 2.12
+  },
+  {
+   "id": "05454000",
+   "name": "Rapid Creek near Iowa City, IA",
+   "peaks": [
+    {
+     "time": "2013-04-18",
+     "q_m3s": 85.8,
+     "stage_navd88": 209.468,
+     "q_over_q2": 2.48
+    },
+    {
+     "time": "2014-07-12",
+     "q_m3s": 112.13,
+     "stage_navd88": 209.846,
+     "q_over_q2": 3.25
+    },
+    {
+     "time": "2015-05-05",
+     "q_m3s": 84.95,
+     "stage_navd88": 209.459,
+     "q_over_q2": 2.46
+    },
+    {
+     "time": "2016-08-12",
+     "q_m3s": 144.13,
+     "stage_navd88": 209.864,
+     "q_over_q2": 4.17
+    },
+    {
+     "time": "2022-07-08",
+     "q_m3s": 90.05,
+     "stage_navd88": 209.669,
+     "q_over_q2": 2.61
+    }
+   ],
+   "sizeLevelM": 210.864,
+   "old": {
+    "boxCells": 8705626,
+    "totalH": 35.417,
+    "hTop": 209.611,
+    "maxHalfWidthM": 1534,
+    "edgeLow": 1821,
+    "gpuWallS": 3778,
+    "wallSource": "rt3/05454000.p3.log",
+    "run": "2026-12-05_233905"
+   },
+   "boxCells": 9890308,
+   "fitsLimit": true,
+   "maxHalfWidthM": 1534,
+   "edgeLow": 2099,
+   "edgeLowDeepestM": 9.52,
+   "widened": 1229,
+   "corridorM2": 6848736,
+   "totalH": 49.583,
+   "holdMin": 425,
+   "steps": [
+    [
+     144.1,
+     425
+    ],
+    [
+     112.1,
+     425
+    ],
+    [
+     90,
+     425
+    ],
+    [
+     85.8,
+     425
+    ],
+    [
+     85,
+     425
+    ]
+   ],
+   "fill": {
+    "q": 144.1,
+    "hours": 14.17
+   },
+   "upM": 1000,
+   "downM": 3225,
+   "invalid": [],
+   "cellsRatio": 1.14,
+   "hoursRatio": 1.4,
+   "est_gpu_h": 1.67
+  },
+  {
+   "id": "06836500",
+   "name": "Driftwood Creek near McCook, Nebr.",
+   "peaks": [
+    {
+     "time": "2015-08-04",
+     "q_m3s": 8.66,
+     "stage_navd88": 766.197,
+     "q_over_q2": 2.73
+    },
+    {
+     "time": "2018-07-29",
+     "q_m3s": 29.73,
+     "stage_navd88": 767.745,
+     "q_over_q2": 9.38
+    },
+    {
+     "time": "2023-05-26",
+     "q_m3s": 87.5,
+     "stage_navd88": 769.87,
+     "q_over_q2": 27.59
+    },
+    {
+     "time": "2025-09-17",
+     "q_m3s": 16.79,
+     "stage_navd88": 767.212,
+     "q_over_q2": 5.3
+    }
+   ],
+   "sizeLevelM": 770.87,
+   "old": {
+    "boxCells": 18860614,
+    "totalH": 46.667,
+    "hTop": 769.516,
+    "maxHalfWidthM": 1534,
+    "edgeLow": 4701,
+    "gpuWallS": 8896,
+    "wallSource": "rt3/06836500.p3.log",
+    "run": "2026-12-05_180122"
+   },
+   "boxCells": 19097718,
+   "fitsLimit": true,
+   "maxHalfWidthM": 1534,
+   "edgeLow": 7719,
+   "edgeLowDeepestM": 10.32,
+   "widened": 125,
+   "corridorM2": 11693298,
+   "totalH": 56,
+   "holdMin": 560,
+   "steps": [
+    [
+     87.5,
+     560
+    ],
+    [
+     29.7,
+     560
+    ],
+    [
+     16.8,
+     560
+    ],
+    [
+     8.7,
+     560
+    ]
+   ],
+   "fill": {
+    "q": 87.5,
+    "hours": 18.67
+   },
+   "upM": 1000,
+   "downM": 4567,
+   "invalid": [],
+   "cellsRatio": 1.01,
+   "hoursRatio": 1.2,
+   "est_gpu_h": 2.99
+  },
+  {
+   "id": "06923250",
+   "name": "Niangua River at Windyville, MO",
+   "peaks": [
+    {
+     "time": "2015-12-27",
+     "q_m3s": 1665.03,
+     "stage_navd88": 282.723,
+     "q_over_q2": 3.87
+    }
+   ],
+   "sizeLevelM": 283.723,
+   "old": {
+    "boxCells": 15648197,
+    "totalH": 83.333,
+    "hTop": 279.672,
+    "maxHalfWidthM": 1504,
+    "edgeLow": 8,
+    "gpuWallS": 25926,
+    "wallSource": "rt3/06923250.p3.log",
+    "run": "2026-12-06_225529"
+   },
+   "boxCells": 17540025,
+   "fitsLimit": true,
+   "maxHalfWidthM": 1522,
+   "edgeLow": 1088,
+   "edgeLowDeepestM": 11.15,
+   "widened": 1294,
+   "corridorM2": 7247514,
+   "totalH": 50,
+   "holdMin": 1000,
+   "steps": [
+    [
+     1665,
+     1000
+    ]
+   ],
+   "fill": {
+    "q": 1665,
+    "hours": 33.33
+   },
+   "upM": 1000,
+   "downM": 8985,
+   "invalid": [],
+   "cellsRatio": 1.12,
+   "hoursRatio": 0.6,
+   "est_gpu_h": 4.84
+  },
+  {
+   "id": "09258050",
+   "name": "Muddy Creek above Olson Draw, near Dad, WY",
+   "peaks": [
+    {
+     "time": "2011-04-19",
+     "q_m3s": 13.17,
+     "stage_navd88": 2086.981,
+     "q_over_q2": 5.57
+    },
+    {
+     "time": "2016-05-10",
+     "q_m3s": 5.8,
+     "stage_navd88": 2086.579,
+     "q_over_q2": 2.46
+    },
+    {
+     "time": "2020-05-03",
+     "q_m3s": 4.9,
+     "stage_navd88": 2086.499,
+     "q_over_q2": 2.07
+    }
+   ],
+   "sizeLevelM": 2087.981,
+   "old": {
+    "boxCells": 4993628,
+    "totalH": 27.5,
+    "hTop": 2086.95,
+    "maxHalfWidthM": 1516,
+    "edgeLow": 281,
+    "gpuWallS": 1683,
+    "wallSource": "rt3/09258050.p3.log",
+    "run": "2026-12-07_050957"
+   },
+   "boxCells": 5110098,
+   "fitsLimit": true,
+   "maxHalfWidthM": 1522,
+   "edgeLow": 346,
+   "edgeLowDeepestM": 10.1,
+   "widened": 689,
+   "corridorM2": 3884835,
+   "totalH": 27.5,
+   "holdMin": 330,
+   "steps": [
+    [
+     13.2,
+     330
+    ],
+    [
+     5.8,
+     330
+    ],
+    [
+     4.9,
+     330
+    ]
+   ],
+   "fill": {
+    "q": 13.2,
+    "hours": 11
+   },
+   "upM": 1000,
+   "downM": 2298,
+   "invalid": [],
+   "cellsRatio": 1.02,
+   "hoursRatio": 1,
+   "est_gpu_h": 0.48
+  },
+  {
+   "id": "10265150",
+   "name": "HOT C A FLUME NR MAMMOTH LAKES CA",
+   "peaks": [
+    {
+     "time": "2010-06-08",
+     "q_m3s": 6.82,
+     "stage_navd88": 2120.201,
+     "q_over_q2": 2.06
+    },
+    {
+     "time": "2011-06-24",
+     "q_m3s": 6.94,
+     "stage_navd88": 2120.274,
+     "q_over_q2": 2.09
+    },
+    {
+     "time": "2017-06-22",
+     "q_m3s": 8.55,
+     "stage_navd88": 2120.436,
+     "q_over_q2": 2.58
+    },
+    {
+     "time": "2023-06-20",
+     "q_m3s": 8.01,
+     "stage_navd88": 2120.384,
+     "q_over_q2": 2.42
+    }
+   ],
+   "sizeLevelM": 2121.436,
+   "old": {
+    "boxCells": 4239602,
+    "totalH": 25,
+    "hTop": 2120.39,
+    "maxHalfWidthM": 430,
+    "edgeLow": 0,
+    "gpuWallS": 1395,
+    "wallSource": "rt3/10265150.p3.log",
+    "run": "2026-12-06_154334"
+   },
+   "boxCells": 4247886,
+   "fitsLimit": true,
+   "maxHalfWidthM": 442,
+   "edgeLow": 0,
+   "edgeLowDeepestM": 0,
+   "widened": 0,
+   "corridorM2": 1229336,
+   "totalH": 30,
+   "holdMin": 300,
+   "steps": [
+    [
+     8.6,
+     300
+    ],
+    [
+     8,
+     300
+    ],
+    [
+     6.9,
+     300
+    ],
+    [
+     6.8,
+     300
+    ]
+   ],
+   "fill": {
+    "q": 8.6,
+    "hours": 10
+   },
+   "upM": 1000,
+   "downM": 2000,
+   "invalid": [],
+   "cellsRatio": 1,
+   "hoursRatio": 1.2,
+   "est_gpu_h": 0.46
+  }
+ ],
+ "summary": {
+  "fitUnder20MWithEdgeLowEmpty": 3,
+  "ids": [
+   "01452000",
+   "03202750",
+   "10265150"
+  ],
+  "est_gpu_h_total_all": 20.87,
+  "est_gpu_h_total_fit": 1.15
+ }
+}

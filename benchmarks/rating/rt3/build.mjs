@@ -29,6 +29,17 @@ const FT = 0.3048, CFS = 0.028316846592;
 const RT_STEPS = process.env.RT_STEPS ? process.env.RT_STEPS.split(',').map(Number) : null;
 if (RT_STEPS && !RT_STEPS.every((q, i) => q > 0 && (!i || q < RT_STEPS[i - 1]))) throw new Error('RT_STEPS takes flows in m³/s, highest first');
 export const withSteps = (pl, qs) => (!qs ? pl : { ...pl, stepsOverride: qs, steps: qs.map(q => [q, pl.holdMin]), fill: { ...pl.fill, q: qs[0] }, totalH: pl.holdMin * qs.length / 60 + 2 * pl.holdMin / 60 });
+// EXP-2026-115, opt-in (unset: the build is unchanged): RT_SIZE_LEVEL="peak+X" sizes the corridor for a flood peak: hTop becomes
+// the gauge's highest peak stage (stage_navd88) among peaks with no qualifier on flow or stage and q_over_q2 >= 2 in
+// ../../cycles/c4/peaks/peaks.json, plus X m. The corridor rules on hTop (scan to +1.5 m, widen below +0.5 m, 1500 m cap,
+// reach fill within 1600 m) are unchanged.
+const SIZE = process.env.RT_SIZE_LEVEL ? (/^peak\+(\d+(\.\d+)?)$/.exec(process.env.RT_SIZE_LEVEL) ?? (() => { throw new Error('RT_SIZE_LEVEL takes peak+X (m)'); })()) : null;
+export function peakLevel(id, plus = 0) {
+  const g = JSON.parse(fs.readFileSync(path.join(here, '..', '..', 'cycles', 'c4', 'peaks', 'peaks.json'), 'utf8'))[id];
+  const ps = (g?.peaks ?? []).filter(p => p.qual_00060 == null && p.qual_00065 == null && p.q_over_q2 >= 2 && Number.isFinite(p.stage_navd88));
+  if (!ps.length) throw new Error(`${id}: no unqualified peak >= 2 x Q2 with a stage in peaks.json`);
+  return Math.max(...ps.map(p => p.stage_navd88)) + plus;
+}
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 
 // The sites as revised (REGISTRATION.md, Revision 1). up: inflow edge distance above the gauge (m; short where a
@@ -151,7 +162,7 @@ export async function planSite(site) {
   const Lbw = 5 * bf.D / S, Ldn = Math.min(sMax, Math.max(2000, Lbw)) + extend;
   // corridor: each 50 m, out from the line on each side until the ground stands 1.5 m above the highest measured
   // level carried along the slope, plus 30 m; at least 60 m
-  const hTop = Math.max(...ms.map(m => m.gh)) + datum, half = [];
+  const hTop = SIZE ? peakLevel(site.id, Number(SIZE[1])) : Math.max(...ms.map(m => m.gh)) + datum, half = [];
   for (let s = sUp; s <= Ldn; s += 50) {
     // centred on the channel the lidar shows (the lowest ground within ±100 m of the NHD line), not on the line,
     // which can run tens of metres off it
