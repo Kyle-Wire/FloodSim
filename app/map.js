@@ -960,7 +960,7 @@ function tideRec(r) {
   const t0 = st.t0 ?? 0, a = t0 - 36e5, b = t0 + (tStop() + 3600) * 1000, pts = [];
   w.t.forEach((t, i) => { if (t >= a && t <= b) pts.push([(t - t0) / 1000, +w.v[i].toFixed(3)]); });
   return { station: w.station, name: w.name, datum: w.datum, kind: w.design ? 'design' : 'observed', design: w.design ?? null, slr: w.slr ?? null, ...(w.guard ? { guard: w.guard } : {}), ...(w.blend ? { blend: w.blend } : {}), ...(w.lift ? { lift: w.lift } : {}), mhhw: cmpd.info?.datums.mhhw ?? null,
-    peak: pts.length ? Math.max(...pts.map(p => p[1])) : null, pts, edgeCells: r.stageCells ?? 0, ...(r.stageGaps ? { gaps: r.stageGaps } : {}), ...(r.solver?.stageHead ? { stageHead: true } : {}), rainPeakS: peakTime(st),
+    peak: pts.length ? Math.max(...pts.map(p => p[1])) : null, pts, edgeCells: r.stageCells ?? 0, ...(r.stageGaps ? { gaps: r.stageGaps } : {}), ...(r.solver?.stageHead ? { stageHead: true } : {}), ...(r.solver?.stageEdge ? { stageEdge: true } : {}), rainPeakS: peakTime(st),
     ...(cmpd.gauge?.insteadOf ? { insteadOf: cmpd.gauge.insteadOf } : {}), ...(cmpd.info?.slr?.source ? { slrSource: cmpd.info.slr.source } : {}) };
 }
 /** For the report (app/report-compound.js). */
@@ -2059,6 +2059,7 @@ function ensureSolver() {
     bc: sideBC(stageCells?.length), hdry: 1e-5, hfront: 1e-3, dtDry: 2,
     // --- local time stepping (opt-in, Solver settings checkbox; off by default) ---
     lts: $('ltsOn')?.checked || undefined,
+    stageEdge: $('stageEdge')?.checked || undefined, // Core EXP-2026-710 (test input, off by default; GPU only): stage ghosts take the edge cell's velocity, as CPUSolver
     stageHead: $('stageHead')?.checked || undefined, // surge fast loop P6 (test input, off by default): inflow at a held water level drops by its velocity head
     // F26 thin-film fix (opt-in, Terrain and channels checkbox; off by default): implicit friction + step flux
     implicitFriction: $('thinFilm')?.checked || undefined, stepFlux: $('thinFilm')?.checked || undefined,
@@ -2319,7 +2320,7 @@ async function warmUp(r) {
   if (!entries.length) return;
   const storm = currentStorm(); let stageCells = stageEdgeCells(c, F, mask, storm); // the tide (or a river outlet) held at its level at the storm's start
   if (!stageCells) { r.outlet = outletFor(r, c, F, mask); stageCells = r.outlet?.cells; }
-  const s = new GPUSolver(device, { nx: c.nx, ny: c.ny, dx: F, z: c.z, mask, manning: c.manning, inlets: entries.flatMap(e => e.cells), sink: c.inside?.map(v => 1 - v), stageCells, stageHead: $('stageHead')?.checked || undefined,
+  const s = new GPUSolver(device, { nx: c.nx, ny: c.ny, dx: F, z: c.z, mask, manning: c.manning, inlets: entries.flatMap(e => e.cells), sink: c.inside?.map(v => 1 - v), stageCells, stageHead: $('stageHead')?.checked || undefined, stageEdge: $('stageEdge')?.checked || undefined,
     bc: sideBC(stageCells?.length), hdry: 1e-5, hfront: 1e-3, dtDry: 2 });
   if (stageCells?.length) s.setStage(stageAt(storm, 0));
   try {
