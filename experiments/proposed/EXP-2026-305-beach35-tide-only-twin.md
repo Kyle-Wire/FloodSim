@@ -56,4 +56,11 @@ cells within 5 m minus point lidar, floor 0; wet = read >= 2 in).
   every CR run so far). No run id: THE-COW has no tools/os yet; Live log Flood--tidal-b35.log by hand.
 - Prediction and pass line unchanged.
 
+## A2 (16 Dec 2026 ~02:45Z, before any run or build of the run; no Beach 35 depth read)
+- A1's gutterDrop 0.3 is withdrawn: PR 88 has gutterDrop only as a drainage.js option with no app input, so an app run
+  cannot set it without new wiring, and EXP-310 showed it moves none of the six flagged real basins and leaves the J225
+  path unchanged. The run uses build B (sha fe923cc1: CR + outfallReach 75 + outfallCity, gutterDrop off), the same build
+  as compound's EXP-520 CB/TB (A4). The J216 + J303 printout and the "grate-placement-sensitive" label stay.
+- Prediction and pass line unchanged.
+
 ## Result (append only, never edit the lines above)
