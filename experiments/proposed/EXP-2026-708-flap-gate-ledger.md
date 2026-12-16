@@ -382,3 +382,38 @@ GATEFLOW is 310 (as built; nothing else differs from the proposal).
   hold a shut end at the crown while the pipe is full (the end then rises only with the pipe's Preissmann slot, like a
   closed pipe), scored on fresh held-tide variants with their premises checked against the case rules before running.
 - Loop stops here for this cycle (A8, A9 = two looks plus post hoc traces).
+
+## A10 (16 Dec 2026 ~19:45Z, Core cycle 9; written and pushed before any A10 build or run; seen: A9 result, and a
+## replay of V1's exchange log on the A9 build: end O1 head 1.195 m = J0 head, 1.195 m over its crown)
+Ledger of V1 on A9 at the end (m3): SWMM inflow ~16.0; booked = pipe full 12.44 + end column 1.2 m2 x 1.795 m = 2.15;
+J0 shaft above its crown 1.07 (EXP-701 term); left ~0.34 (the +2.0 %). The end column is water a shut gate's pipe end
+cannot hold: there is no shaft at a flap gate, so above the crown the head is pressure, not stored water.
+1. **Change (SWMM patch A10 = A9 + one rule, scratch build, vendor untouched).** While the patch holds a shut end: below
+   the crown, as A9 (conduit halves + MIN_SURFAREA, booked); at or above the crown, the end's own column is capped at
+   the crown (booked volume MIN_SURFAREA x crown depth) and its depth moves on the conduits' own surface area alone
+   (SWMM's Preissmann slot halves, already booked in the link volume), so the head rises like a closed pipe's. Nothing
+   else changes; coupler gateFlow, start state G and the shaft-corrected line as A9.
+   Implementation guard, fixed now: if the end depth swings by more than 0.10 m between 5-min reads while J0 is steady
+   (slot area is small, the step may ring), that is an implementation fault: one fix (SWMM's own under-relaxation,
+   Omega, applied to the end depth) is allowed before anything is scored, and is reported.
+2. **Fresh unseen set (premises checked against the case rules before any run; scored by the base case's rules,
+   `benchmarks/core/exp708/a10/kvar10.mjs`, both outfall rules):**
+   W1 = K5, tide held at 1.6 m. W2 = K5, tide held at 1.25 m. W3 = K5, tide rising 1.3 -> 1.8 m between 0.5 h and 1.5 h.
+   W4 = K9 (river 30 m3/s) with the tide at 1.5 m instead of 0.5 m.
+   Premise (the gate must stay shut for the case rule "sag = bowl level, < 2 % through the outfall" to fit): the
+   receiving level at the outfall stays above the bowl band top (1.205 m) for the whole run: W1 1.6, W2 1.25 (margin
+   0.045 m), W3 >= 1.3, W4 >= 1.5 (tide) and >= 1.536 (sill reference for 30 m3/s). All above; so all four should hold
+   the gate shut. (V3's premise fault is not repeated: its 20 m3/s reference 1.254 m was never checked against the band.)
+3. **Prediction.** Two hypotheses for A9's 0.34 m3. H1: it is the end column's own dynamics (a 1.2 m2 column driven
+   1.2 m over the crown); then on W1-W4 and V1/V2 the SWMM inflow drops by about the end's column above the crown
+   (~1.2 x (head - crown), 1.4 m3 on V1), J0 heads stay at the bowl level, and |correctedPct| <= 1 %. H2: it is in J0
+   or the conduit's own integration; then about 0.3 m3 stays, ~2.3 % of the smaller inflow. Every case check passes
+   on W1-W4 under both hypotheses.
+4. **Pass line.** A10 PASS if on W1-W4, both rules: every case check passes and |correctedPct| <= 1 %; and regressions
+   on the same build: V4 within 0.1 pt of A9, TB523 G and window 2026-04-19 14:30Z within 0.1 pt of A8/A9, single pipe
+   stage 1.5 raw within 0.2 pt of A9 (-0.52 %), falling tide |raw| <= 0.05 %, npm suites pass with the A10 wasm. Any
+   miss = FAIL. V1/V2 (seen) reported, not scored. Stage-0 single pipe (-1.70 %) stays open and is reported.
+   A pass makes A10 + G + gateFlow the candidate for the tidal and compound owners' reruns; vendoring still needs the
+   stage-0 miss and CHI D102's steps.
+5. **Cost.** Cloud CPU ~45 min (each K run ~2 min); no GPU, no THE-COW job. Standing approval 12 Dec (T1-T2, DEV).
+   Forecast: gridzip-lab Protocol 53F A2.
