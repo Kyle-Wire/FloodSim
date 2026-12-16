@@ -51,7 +51,7 @@ for (const p of queue) {
     await sleep(30e3);
     if (page.crashed()) throw new Error(`${p}: ${page.crashed()}`);
     const log = await page.evaluate(`[...document.getElementById('log').children].map(e => e.textContent.slice(0, 220))`).catch(() => []);
-    for (const l of log.slice(seen)) if (/Fill|steady|River inflow|error|failed|Saved|filed|run/i.test(l)) say(`  ${l.replace(/-?\d+(\.\d+)?\s?m(?![³²\w\/])/g, '# m')}`);
+    for (const l of log.slice(seen)) if (/Fill|steady|River inflow|unavailable|defaults|error|failed|Saved|filed|run/i.test(l)) say(`  ${l.replace(/-?\d+(\.\d+)?\s?m(?![³²\w\/])/g, '# m')}`);
     seen = Math.max(seen, log.length);
     const t = await page.evaluate(`window.__floodsim.run?.t ?? 0`).catch(() => 0);
     if (t > 0 && Math.floor(t / 3600) !== Math.floor((t - 30 * 40) / 3600)) say(`  model time ${(t / 3600).toFixed(1)} h`);
