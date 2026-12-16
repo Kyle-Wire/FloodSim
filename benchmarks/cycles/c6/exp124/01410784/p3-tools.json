@@ -1,0 +1,13 @@
+{
+ "site": "01410784",
+ "stage": "p3",
+ "run": null,
+ "paused": true,
+ "why": "per-job GPU cap 5400 s reached",
+ "lastModelTime": "model time 19.1 h",
+ "checkpoint": null,
+ "checkpointFiles": null,
+ "notScored": [
+  "paused partial at the GPU cap"
+ ]
+}
