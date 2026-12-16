@@ -26,3 +26,26 @@ Champion commit: main ea6fae7 (the saved runs' own builds; no rerun)   Candidate
    "standing approval 12 Dec". Cheaper test: none (the built ground and saved inlets live only on THE-COW).
 
 ## Result (append only, never edit the lines above)
+### Result (16 Dec 2026, ~01:35Z; THE-COW, commit 6b5a539: diag/exp205/exp205.json|txt, NOTES.md, runs.txt)
+39 saved runs (10 PLUV Oct 2025 assumed-inlet, 24 TIDE-*, 5 PLUVCB real-basin; no CMP-* projects exist). Seconds of CPU.
+Three diag-script fixes on the device (several worktree caches searched read-only; `grates` in inlets.json is a count, so
+"real" = PLUVCB project; none touched src/). Chart `benchmarks/pluvial/figures/13-exp205-206.png` (right panel).
+
+| Set | Water (W) grates | Drop > 0.3 m (D) grates | share of capture, flagged |
+|---|---|---|---|
+| 10 ponding boxes | 4 (E 108th 1, W 125th 3) | 0-11 per box | 0.0-2.5 % (W 125th highest) |
+| Hamilton Beach, 15 runs | 0 | 7 (21 in the two big boxes) | 56-99 % in 11 runs; 3-23 % in CR, TR2, R |
+| City Island, Beach 84 | 0 | 20 / 3 | 0-74 % / 0-100 % (small total capture) |
+| PLUVCB real-basin (side) | 0-1 | 10-28 | 14-45 %, mostly the basin-to-node join distance (up to 30 m), not a hole |
+
+**Pass line: PASS** (flagged grates take >= 10 % of capture in Hamilton, City Island and Beach 84). The guard goes to a T2
+sandbox proposal: EXP-2026-207. For street ponding it does not matter: no ponding box above 2.5 %.
+**Forecast:** ponding W 0-4 in the near-water boxes held (4, E 108th and W 125th); ponding share < 2 % held except W 125th
+D at 2.5 % (said < 5 %, held); D 1-5 % of grates per box missed at W 125th (11 %) and Linden (10 %); Hamilton ~0.5 held
+(0.56-0.99 in most runs, so higher); "another coastal box with W" MISSED (no W anywhere in TIDE).
+**What was learned.** The water flag is blind: NLCD's 30 m pixels and OSM water lines (fetchOSM keeps no water polygons) do
+not see Hamilton's canal, so a guard built on the water mask alone would not have caught J255/J257. The drop below the
+node's street is the flag that works. In the tidal boxes the flagged grates are the main drain of the whole box, so every
+TIDE result built on synthetic drains carries this (owner of those results: tidal/compound threads, told).
+**Next most informative step:** EXP-2026-207, T2 CPU sandbox of a drop guard in `lowest()` (skip cells more than 0.3 m below
+the node's street cell) on a street-and-canal scene plus a ponding bit-identity check.

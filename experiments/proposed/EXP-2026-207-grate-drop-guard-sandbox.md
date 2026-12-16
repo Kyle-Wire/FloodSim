@@ -1,0 +1,21 @@
+# EXP-2026-207: a drop guard for synthetic grates (FLD-E4), CPU sandbox  (short proposal, T0-T3)
+
+Model / component: FloodSim src/drainage.js synthetic grate placement (`lowest(n.p, 3)`)   Owner (thread): Improve street ponding, cycle 2   Date: 16 Dec 2026   Status: Proposed
+Champion commit: main ea6fae7   Candidate: branch claude/project-thread-y9ud0b, option `gutterDrop` (off by default)   Flood type: Street ponding (shared drain settings; tidal/compound benefit)
+
+1. **Question.** EXP-205 showed synthetic grates more than 0.3 m below their street node take 56-99 % of all inlet capture in
+   most Hamilton Beach runs (canal-bed grates J255/J257 at -1.62 m), while the water-mask flag misses them. Does a guard that
+   only lets a synthetic grate sit on cells no more than `gutterDrop` m below the ground under its node put those grates back
+   on the street, without moving anything else? Kills the guard design if it moves grates that are not D-flagged, or if
+   off-by-default is not bit-identical.
+2. **Prediction.** Sandbox (street 8 m wide, node on the crown, kerb gutter 0.15 m lower, a canal 1.8 m lower 2.5 m from the
+   node): unguarded picks the canal cell; `gutterDrop: 0.3` picks the gutter cell. Option off or absent: every existing infra
+   test unchanged and synthNetwork output identical (JSON equal) on the tee/cross fixtures. On the fixtures with the option on,
+   only grates whose unguarded cell is > 0.3 m below the node move (count equal to the D count of that fixture).
+3. **Test.** T2, CPU, synthetic scenes only (no real data): new cases in tests/run-infra-tests.mjs; `npm test` whole CPU suite.
+4. **Pass line (fixed now).** All three hold: canal case picks the gutter; off = identical; on moves exactly the D-flagged grates.
+   If any fails, the guard is redesigned before any T3. Passing makes it a candidate only: the tidal/compound owners decide on a
+   T3 rerun of a Hamilton box (their results carry the effect); ponding expects no measurable change (EXP-205: < 2.5 %).
+5. **Cost.** Minutes of cloud CPU, 0 GPU. Standing approval (rule 12). Cheaper test: none.
+
+## Result (append only, never edit the lines above)
