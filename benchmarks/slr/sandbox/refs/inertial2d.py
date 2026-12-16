@@ -11,7 +11,7 @@ Bates, Horritt & Fewtrell (2010, J. Hydrol. 387:33-45):
 import argparse, json, pathlib, time, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument("--case", default="hollow"); ap.add_argument("--hours", type=float, default=2)
 ap.add_argument("--n", type=float, default=0.035); ap.add_argument("--h0", type=float, default=0.09); ap.add_argument("--alpha", type=float, default=0.7)
-ap.add_argument("--coarsen", type=int, default=1); ap.add_argument("--agg", default="mean", choices=["mean", "max"])
+ap.add_argument("--theta", type=float, default=1.0); ap.add_argument("--coarsen", type=int, default=1); ap.add_argument("--agg", default="mean", choices=["mean", "max"])
 A = ap.parse_args(); g, dx, here = 9.81, float(A.coarsen), pathlib.Path(__file__).parent.parent
 def block(a, k, how):
     ny, nx = a.shape[0] // k * k, a.shape[1] // k * k
@@ -42,11 +42,17 @@ h = hd.copy(); ny, nx = z.shape
 qx = np.zeros((ny, nx - 1)); qy = np.zeros((ny - 1, nx))
 fx = dom[:, 1:] & dom[:, :-1]; fy = dom[1:] & dom[:-1]  # faces open only between two domain cells (walls elsewhere)
 n2 = A.n ** 2; hmin = 1e-6
-def face(q, yl, yr, zl, zr, open_, dt):
+def smooth(q, axis):  # de Almeida et al. 2012 theta weighting (EXP-2026-612 A1); theta 1 = none (609/611)
+    if A.theta >= 1.0: return q
+    qm = q.copy(); qp = q.copy()
+    if axis == 1: qm[:, 1:] = q[:, :-1]; qp[:, :-1] = q[:, 1:]
+    else: qm[1:] = q[:-1]; qp[:-1] = q[1:]
+    return A.theta * q + (1 - A.theta) / 2 * (qm + qp)
+def face(q, yl, yr, zl, zr, open_, dt, axis=1):
     hf = np.maximum(yl, yr) - np.maximum(zl, zr)
     wet = open_ & (hf > hmin)
     hfs = np.where(wet, hf, 1.0)
-    qn = (q - g * hfs * dt / dx * (yr - yl)) / (1 + g * dt * n2 * np.abs(q) / hfs ** (7 / 3))
+    qn = (smooth(q, axis) - g * hfs * dt / dx * (yr - yl)) / (1 + g * dt * n2 * np.abs(q) / hfs ** (7 / 3))
     return np.where(wet, qn, 0.0)
 t, injected, t0, out = 0.0, 0.0, time.time(), []
 if A.case == "hollow":
@@ -72,7 +78,7 @@ for T in marks:
         dt = min(A.alpha * dx / np.sqrt(g * max(h[dom].max(), 1e-3)), T - t)
         y = z + h
         qx = face(qx, y[:, :-1], y[:, 1:], z[:, :-1], z[:, 1:], fx, dt)
-        qy = face(qy, y[:-1], y[1:], z[:-1], z[1:], fy, dt)
+        qy = face(qy, y[:-1], y[1:], z[:-1], z[1:], fy, dt, 0)
         # limit outflow so no cell goes negative (scale a cell's outgoing fluxes; standard positivity guard)
         out_ = np.zeros_like(h)
         out_[:, :-1] += np.maximum(qx, 0); out_[:, 1:] += np.maximum(-qx, 0); out_[:-1] += np.maximum(qy, 0); out_[1:] += np.maximum(-qy, 0)
@@ -94,5 +100,6 @@ for T in marks:
         r = dict(t=T, front=round(float(fr_) * dx, 2), wall=round(time.time() - t0, 1))
     out.append(r); print(json.dumps(r), flush=True)
 res = here / "results" / (f"exp609-inertial-{A.case}-n{A.n}.json" if A.coarsen == 1 else f"exp611-inertial-{A.case}-n{A.n}-dx{A.coarsen}-{A.agg}.json")
+if A.theta < 1.0: res = res.with_name(res.stem + f"-theta{A.theta}.json")
 json.dump(dict(exp="FloodSim/EXP-2026-609", case=A.case, n=A.n, alpha=A.alpha, ref="local inertial (de Almeida 2012 eq. 23), numpy", series=out), open(res, "w"))
 print("wrote", res)

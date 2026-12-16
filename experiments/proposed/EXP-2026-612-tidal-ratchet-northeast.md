@@ -36,3 +36,13 @@ the run: **3 tides simulated, not 10** (cost: ~67k cells, dt ~0.3-1 s, ~1 s wall
 comes from the per-tide intake (intake per tide stays near constant while the hollow is far below S), and convergence
 over 10 tides is shown on the planted bowl. Infiltration: bounded from the wet area (1.8 mm/h), not a second run.
 The pass line is unchanged (hollow at or below S + 0.03 m after each ebb).
+
+Amendment A1 (16 Dec 2026 ~02:50Z; seen: only the planted check and the first 12 h of the real logs, hollow volume 0 to
+269 m³, not scored). **Planted check FAILED** with the 609/611 form of the reference (θ = 1): the bowl sloshes after
+each ebb (wet surface up to 1.62 m at low water against a 1.00 m rim) and settles at 87 % of the spill volume (volume
+level 0.91 m), books fine (≤ 1e-13). This is the known instability of the plain local-inertial update in deep,
+low-friction water. Fix, from the same paper's eq. 23 (de Almeida et al. 2012, θ-weighted neighbour discharge,
+θ = 0.7, their suggested range 0.7-0.9): with θ = 0.7 the planted bowl holds 1.001 m at every low water for 10 tides
+(PASS, 3/3). The real runs (θ = 1) were stopped unread and are re-run with θ = 0.7. Because 609/611 used θ = 1, the
+LaPlace hollow (1 m and 2 m mean) and the flat strip are re-run with θ = 0.7 first; if θ = 0.7 moves the 2 h LaPlace
+volume by more than 25 %, 611's estimator is re-scored and the change reported. Pass line unchanged.

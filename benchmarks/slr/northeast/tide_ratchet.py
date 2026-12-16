@@ -20,16 +20,31 @@ g = 9.81
 RISE = {'8531680': 1.26 + 0.03}  # 2100 Intermediate at Sandy Hook (cm since 2000 / 100) + 1992 -> 2000; gauges.json
 
 
+THETA = 1.0  # de Almeida et al. (2012) eq. 23 weighting; 1.0 = no smoothing (the 609/611 form). --theta sets it.
+
+
+def smooth(q, axis):
+    """theta q_i + (1-theta)/2 (q_{i-1} + q_{i+1}) along the flow direction (edges keep their own value)."""
+    if THETA >= 1.0:
+        return q
+    qm = q.copy(); qp = q.copy()
+    if axis == 1:
+        qm[:, 1:] = q[:, :-1]; qp[:, :-1] = q[:, 1:]
+    else:
+        qm[1:] = q[:-1]; qp[:-1] = q[1:]
+    return THETA * q + (1 - THETA) / 2 * (qm + qp)
+
+
 def step_all(z, h, qx, qy, fx, fy, held, hheld, dx, n2, dt, infil=0.0):
     y = z + h
-    def face(q, yl, yr, zl, zr, open_):
+    def face(q, yl, yr, zl, zr, open_, axis):
         hf = np.maximum(yl, yr) - np.maximum(zl, zr)
         wet = open_ & (hf > 1e-6)
         hfs = np.where(wet, hf, 1.0)
-        qn = (q - g * hfs * dt / dx * (yr - yl)) / (1 + g * dt * n2 * np.abs(q) / hfs ** (7 / 3))
+        qn = (smooth(q, axis) - g * hfs * dt / dx * (yr - yl)) / (1 + g * dt * n2 * np.abs(q) / hfs ** (7 / 3))
         return np.where(wet, qn, 0.0)
-    qx = face(qx, y[:, :-1], y[:, 1:], z[:, :-1], z[:, 1:], fx)
-    qy = face(qy, y[:-1], y[1:], z[:-1], z[1:], fy)
+    qx = face(qx, y[:, :-1], y[:, 1:], z[:, :-1], z[:, 1:], fx, 1)
+    qy = face(qy, y[:-1], y[1:], z[:-1], z[1:], fy, 0)
     out_ = np.zeros_like(h)
     out_[:, :-1] += np.maximum(qx, 0); out_[:, 1:] += np.maximum(-qx, 0); out_[:-1] += np.maximum(qy, 0); out_[1:] += np.maximum(-qy, 0)
     avail = h * dx / dt; s = np.where(out_ > avail, avail / np.maximum(out_, 1e-30), 1.0)
@@ -43,6 +58,15 @@ def step_all(z, h, qx, qy, fx, fy, held, hheld, dx, n2, dt, infil=0.0):
     inj = float((hheld[held] - h[held]).sum())
     h[held] = hheld[held]
     return h, qx, qy, inj, lost
+
+
+def level_from_volume(z, hol, v):
+    """Still-water level that holds volume v (in cell-depth units) in the hollow cells (bisection)."""
+    zz = np.sort(z[hol]); lo, hi = float(zz[0]), float(zz[-1]) + 5
+    for _ in range(50):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if np.maximum(0, m - zz).sum() < v else (lo, m)
+    return (lo + hi) / 2
 
 
 def run(z, free, held, hol, tide_fn, t_end, dx, n, marks, infil_mmh=0.0, S=None, log=None):
@@ -68,7 +92,7 @@ def run(z, free, held, hol, tide_fn, t_end, dx, n, marks, infil_mmh=0.0, S=None,
             ys = (z + h)[wet]
             V = float(h[hol].sum()) * dx * dx
             books = (float(h[dom].sum()) * dx * dx - inj + lost) / max(1.0, float(h[dom].sum()) * dx * dx)
-            r = dict(t_h=round(t / 3600, 3), tide=round(tide_fn(t), 3), hollowV=round(V, 1),
+            r = dict(t_h=round(t / 3600, 3), tide=round(tide_fn(t), 3), hollowV=round(V, 1), y_vol=round(level_from_volume(z, hol, V / dx / dx), 3),
                      wet_share=round(float(wet.sum() / hol.sum()), 4), hollow_y_max=round(float(ys.max()), 3) if ys.size else None,
                      hollow_y_p50=round(float(np.median(ys)), 3) if ys.size else None, infil_m3=round(lost, 1), books=books,
                      wall_s=round(time.time() - t0, 1))
@@ -94,7 +118,7 @@ def planted():
     ok = [('level at low water <= 1.03 every tide', all((r['hollow_y_max'] or 0) <= 1.03 for r in ser)),
           ('converges to the 1.0 m spill (within 0.03) by tide 10', abs((last['hollow_y_p50'] or 0) - 1.0) <= 0.03),
           ('books <= 1e-9', all(abs(r['books']) <= 1e-9 for r in ser))]
-    print(json.dumps({'S_volume_m3': round(S_vol), 'series': [(r['t_h'], r['hollowV'], r['hollow_y_p50'], r['hollow_y_max']) for r in ser]}))
+    print(json.dumps({'theta': THETA, 'S_volume_m3': round(S_vol), 'series': [(r['t_h'], r['hollowV'], r['y_vol'], r['hollow_y_p50'], r['hollow_y_max']) for r in ser]}))
     for k, v in ok:
         print(('PASS ' if v else 'FAIL ') + k)
     return all(v for _, v in ok)
@@ -142,8 +166,9 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--planted', action='store_true'); ap.add_argument('--place'); ap.add_argument('--window', default='typical')
     ap.add_argument('--tides', type=int, default=3); ap.add_argument('--infil', type=float, default=0.0); ap.add_argument('--n', type=float, default=0.035)
-    ap.add_argument('--gauge', default='8531680'); ap.add_argument('--out', default=os.path.join(HERE, 'results'))
+    ap.add_argument('--theta', type=float, default=1.0); ap.add_argument('--gauge', default='8531680'); ap.add_argument('--out', default=os.path.join(HERE, 'results'))
     a = ap.parse_args()
+    THETA = a.theta
     if a.planted:
         raise SystemExit(0 if planted() else 1)
     z, free, held, hol, S, info = load_place(a.place, os.environ.get('SCREEN_DUMP', '/tmp/slr'))
@@ -160,6 +185,6 @@ if __name__ == '__main__':
     print(json.dumps(meta), flush=True)
     ser = run(z, free, held, hol, tide, dur, 2.0, a.n, marks, a.infil, S, log=True)
     os.makedirs(a.out, exist_ok=True)
-    fn = os.path.join(a.out, f'exp612-{a.place}-{a.window}-infil{a.infil}.json')
+    fn = os.path.join(a.out, f'exp612-{a.place}-{a.window}-infil{a.infil}-theta{a.theta}.json')
     json.dump(dict(meta, series=ser), open(fn, 'w'), indent=1)
     print('wrote', fn)
