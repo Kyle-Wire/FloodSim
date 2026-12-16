@@ -4809,11 +4809,25 @@ const projects = initProjects({ capture: captureProject, layer: () => infra.laye
     for (let i = 0; i < 3600 && !buildError && !(model && device && !$('runBtn').disabled); i++) await new Promise(r => setTimeout(r, 1000));
     if (buildError && !model) throw new Error('Build failed: ' + buildError); // tools/batch.mjs waits, then opens the project again
   };
+  // require=<layer,...> (tools/batch.mjs --require, Core cycle 5; compound EXP-520 was voided after ?utilities=all fell
+  // back to synthetic drains with only a warning line): a headless open fails, before any run, when a layer it needs did
+  // not load. utilities=all implies require=utilities. Layers: utilities (city inlets), buildings, roads, landcover, soils.
+  const need = new Set([...(qp.get('require') ?? '').split(',').map(x => x.trim()).filter(Boolean), ...(UTIL_OPTS.all ? ['utilities'] : [])]);
+  const missing = () => { if (!model) return []; const m = [];
+    if (need.has('utilities') && !(model.util?.inlets?.length > 0)) m.push('utilities (no city inlets: the utility fetch failed or the area has none; synthetic placement)');
+    if (need.has('buildings') && !(model.osm?.buildings?.length > 0)) m.push('buildings (0 OpenStreetMap buildings)');
+    if (need.has('roads') && !(model.osm?.roads?.length > 0)) m.push('roads (0 OpenStreetMap roads)');
+    if (need.has('landcover') && !model.nlcd) m.push('landcover (NLCD unavailable)');
+    if (need.has('soils') && !(model.soils?.length > 0)) m.push('soils (no soil map units)');
+    for (const k of need) if (!['utilities', 'buildings', 'roads', 'landcover', 'soils'].includes(k)) m.push(`${k} (unknown layer name)`);
+    return m; };
+  const required = () => { if (!qp.get('batch')) return; const m = missing(); // headless runs only; the app itself keeps its warning line
+    if (m.length) throw new Error('Required layer missing, not run: ' + m.join('; ')); };
   // batch=check (tools/batch.mjs --check, Core cycle 5): open and build, load the storm, report whether it can run; no run
-  if (pf && qp.get('batch') === 'check') projects.open(pf).then(built).then(() => { const st = currentStorm(), sp = stormProblem(st, { stormSrc, histNote: $('histNote')?.textContent ?? '' });
+  if (pf && qp.get('batch') === 'check') projects.open(pf).then(built).then(required).then(() => { const st = currentStorm(), sp = stormProblem(st, { stormSrc, histNote: $('histNote')?.textContent ?? '' });
     window.__batchDone = { ok: true, check: { stormSrc, storm: st ? { name: st.name ?? null, totalMM: +(st.total ?? 0).toFixed(2), durationMin: st.durationMin ?? null, wl: st.wl ? (st.wl.station ?? st.wl.name ?? true) : null } : null, problem: sp } }; })
     .catch(e => { log('Opening the project failed: ' + e.message, 'err'); window.__batchDone = { ok: false, error: e.message }; });
-  else   if (pf) projects.open(pf).then(built).then(() => batchUI.opened({ auto: qp.get('batch') === 'run' })).then(st => { window.__batchDone = { ok: true, study: st }; })
+  else if (pf) projects.open(pf).then(built).then(required).then(() => batchUI.opened({ auto: qp.get('batch') === 'run' })).then(st => { window.__batchDone = { ok: true, study: st }; })
     .catch(e => { log('Opening the project failed: ' + e.message, 'err'); window.__batchDone = { ok: false, error: e.message }; });
 }
 window.__floodsim = { batchUI, analyzeRecord, eadFamily, checksOf, loadSaved, damageAssets, saveCheckpoint: () => saveCheckpoint(run), resumeCheckpoint: () => resumeCheckpoint(run), get run() { return run; }, get model() { return model; }, nc, rollLive, captureProject, get records() { return records; }, map, setArea, infra, design, projects, buildPackage, runFiles, rasFiles, reportUI, compareUI, runWindowPair,

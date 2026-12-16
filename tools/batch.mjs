@@ -9,8 +9,12 @@
 //   --retries  relaunches after a browser or GPU crash, or after a build a data service failed (10 min later; default 3)
 //   --hours    give up after this many hours (default 0: no limit)
 //   --headed   show the browser window
+//   --param k=v  add a URL setting to the app page, e.g. --param utilities=all (repeatable; FLOODSIM_URL_PARAMS="a=1&b=2"
+//              in the environment adds the same for every runner that calls this, e.g. tools/suite.mjs)
+//   --require  layers the build must have, else it fails before any run: utilities,buildings,roads,landcover,soils
+//              (utilities=all implies utilities). A failed layer is retried like a failed build (a service may be down).
 //   --check    open and build the project and load its storm, run nothing: exit 0 when the storm can run, 3 when it
-//              cannot (no storm: a data fetch failed), 1 when the project did not open. Run it before the GPU gate.
+//              cannot (no storm: a data fetch failed) or a --require layer is missing, 1 when the project did not open. Run it before the GPU gate.
 // Exit code 0 when every job is done, 1 when any failed or the study could not finish.
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
@@ -20,8 +24,15 @@ import { openBrowser, freePort, waitForOutput, killTree, sleep } from './headles
 const root = fileURLToPath(new URL('..', import.meta.url));
 const argv = process.argv.slice(2);
 const opt = (name, dflt) => { const i = argv.indexOf('--' + name); return i >= 0 && i + 1 < argv.length ? argv[i + 1] : dflt; };
-const VALUED = new Set(['--url', '--retries', '--hours']), folder = argv.find((a, i) => !a.startsWith('--') && !VALUED.has(argv[i - 1]));
+const VALUED = new Set(['--url', '--retries', '--hours', '--param', '--require']), folder = argv.find((a, i) => !a.startsWith('--') && !VALUED.has(argv[i - 1]));
 if (!folder) { console.error('Usage: node tools/batch.mjs "<project folder>" [--url …] [--retries 3] [--hours 0] [--headed]'); process.exit(1); }
+// URL settings for the app page (Core cycle 5, compound EXP-520: ?utilities=all could not be passed, the run fell back to
+// synthetic drains and was voided). --param may repeat; FLOODSIM_URL_PARAMS adds to them.
+const extra = new URLSearchParams(process.env.FLOODSIM_URL_PARAMS ?? '');
+argv.forEach((a, i) => { if (a === '--param' && argv[i + 1]) { const [k, ...v] = argv[i + 1].split('='); if (k) extra.append(k, v.join('=')); } });
+if (opt('require')) extra.set('require', opt('require'));
+for (const k of ['project', 'batch']) extra.delete(k);
+const extraQS = [...extra].length ? '&' + extra.toString() : '';
 const retries = Number(opt('retries', 3)), hours = Number(opt('hours', 0)), headed = argv.includes('--headed'), check = argv.includes('--check');
 
 let server = null, page = null;
@@ -37,13 +48,13 @@ if (!base) {
   await waitForOutput(server, b => b.includes('FloodSim at'), 15e3, 'server/server.mjs');
   base = `http://localhost:${port}`;
 }
-console.log(`${stamp()}  project "${folder}" on ${base}${server ? ' (server started here)' : ''}`);
+console.log(`${stamp()}  project "${folder}" on ${base}${server ? ' (server started here)' : ''}${extraQS ? `, page settings ${extraQS.slice(1)}` : ''}`);
 
 const t0 = Date.now();
 for (let attempt = 0; attempt <= retries; attempt++) {
   if (attempt) console.log(`${stamp()}  relaunching the browser (${attempt} of ${retries}): the job under way resumes from its checkpoint`);
   page = await openBrowser({ headed, onConsole: (line, type) => { if (/^\[batch\]/.test(line) || type === 'error' || type === 'exception' || /GPU error|device lost/i.test(line)) console.log(`${stamp()}  ${line}`); } });
-  await page.navigate(`${base}/app/map.html?project=${encodeURIComponent(folder)}&batch=${check ? 'check' : 'run'}`);
+  await page.navigate(`${base}/app/map.html?project=${encodeURIComponent(folder)}&batch=${check ? 'check' : 'run'}${extraQS}`);
   let done = null;
   while (!done && !page.crashed()) {
     await sleep(2000);
@@ -52,13 +63,13 @@ for (let attempt = 0; attempt <= retries; attempt++) {
   const why = page.crashed();
   await page.close(); page = null;
   if (done && check) { // --check: report and stop, no retries
-    if (!done.ok) await finish(1, `CHECK FAILED: ${done.error}`);
+    if (!done.ok) await finish(/^Required layer missing/.test(done.error) ? 3 : 1, `CHECK FAILED: ${done.error}`);
     const c = done.check; console.log(`${stamp()}  storm (${c.stormSrc}): ${c.storm ? `${c.storm.name ?? 'unnamed'}, ${c.storm.totalMM} mm over ${c.storm.durationMin} min${c.storm.wl ? `, water level ${c.storm.wl}` : ''}` : 'none'}`);
     if (c.problem) await finish(3, `CHECK: ${c.problem}. Not starting (do not pass the GPU gate).`);
     console.log(`${stamp()}  CHECK OK: the storm can run`); await finish(0);
   }
   if (done) {
-    if (!done.ok && /^Build failed/.test(done.error) && attempt < retries) { // a data service was down: wait, then open the project again
+    if (!done.ok && /^(Build failed|Required layer missing)/.test(done.error) && attempt < retries) { // a data service was down: wait, then open the project again
       console.log(`${stamp()}  ${done.error}: waiting 10 min, then opening the project again`); await sleep(600e3); continue;
     }
     if (!done.ok) await finish(1, `FAILED: ${done.error}`);
