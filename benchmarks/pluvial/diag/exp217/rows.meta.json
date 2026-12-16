@@ -1,0 +1,32 @@
+{
+ "schema": "physlib-residual-table/1",
+ "engine": "FloodSim",
+ "commit": "1c83f7c (baseline A4-rescored, RS-free probe-2 runs)",
+ "run": "pluvial round 2 baseline, storm 2025-10-30; inputs EXP-2026-217",
+ "bucket": "DEV",
+ "y": "resid_in",
+ "y_def": "model minus observed peak depth at the sensor (negative = model too dry)",
+ "unit": "in",
+ "obs": "obs_in",
+ "pred": "pred_in",
+ "groups": "sensor",
+ "coords": [
+  "x",
+  "y"
+ ],
+ "inputs": {
+  "cut_share": {
+   "unit": "fraction",
+   "meaning": "share of the 1 m fill-and-spill catchment (buildings as walls) outside the 600 m model box",
+   "uses_obs": false,
+   "cap": null
+  },
+  "catch_km2": {
+   "unit": "km2",
+   "meaning": "1 m fill-and-spill catchment area, upper bound, clipped at a 3.2 km window",
+   "uses_obs": false,
+   "cap": null
+  }
+ },
+ "bar": 1.0
+}
