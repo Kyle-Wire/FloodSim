@@ -1,0 +1,230 @@
+{
+ "rain_m": 0.05946111111111111,
+ "peak_hour_mm": 29.3,
+ "q2_m3s": 0.012528367810692661,
+ "box600": [
+  588666.7575425816,
+  589266.7575425816,
+  4505983.698649149,
+  4506583.698649149
+ ],
+ "rows": [
+  {
+   "sensor": "BK-lee-ave-middleton-st-19qok0",
+   "name": "BK - Lee Ave/Middleton St",
+   "wet": true,
+   "peak_in": 16.77,
+   "level_m": 3.282,
+   "pool_m2": 4551,
+   "pool_m3": 988.2,
+   "label": 2,
+   "shares_with": [],
+   "catch_m2": 1610221,
+   "catch_share_in_600m_box": 0.0,
+   "catch_open_m2": 1030115,
+   "rain_m3": 95745.5,
+   "held_share": 0.01,
+   "basins": 385,
+   "intake_mmh_2cm": 10.8,
+   "catch_E_m": [
+    587842.0000000003,
+    589889.0000000009
+   ],
+   "catch_N_m": [
+    4504801.999999999,
+    4506498.0
+   ]
+  },
+  {
+   "sensor": "BK-vanderbilt-ave-flushing-ave-214o0o",
+   "name": "BK - Vanderbilt Ave/Flushing Ave",
+   "wet": false,
+   "peak_in": 0.0,
+   "level_m": 3.506,
+   "pool_m2": 628285,
+   "pool_m3": 2007496.8,
+   "label": 3,
+   "shares_with": [
+    "BK - Kent Ave/Wallabout St",
+    "BK - Wythe Ave/Wallabout St"
+   ],
+   "catch_m2": 2738282,
+   "catch_share_in_600m_box": 0.0,
+   "catch_open_m2": 1964691,
+   "rain_m3": 162821.3,
+   "held_share": 12.329,
+   "basins": 593,
+   "intake_mmh_2cm": 9.8,
+   "catch_E_m": [
+    586801.0,
+    588223.0000000005
+   ],
+   "catch_N_m": [
+    4504801.999999999,
+    4507399.0
+   ]
+  },
+  {
+   "sensor": "BK-wallabout-st-throop-ave-19qu40",
+   "name": "BK - Wallabout St/Throop Ave",
+   "wet": true,
+   "peak_in": 18.11,
+   "level_m": 3.692,
+   "pool_m2": 7063,
+   "pool_m3": 2641.8,
+   "label": 4,
+   "shares_with": [],
+   "catch_m2": 1329345,
+   "catch_share_in_600m_box": 0.164,
+   "catch_open_m2": 869119,
+   "rain_m3": 79044.3,
+   "held_share": 0.033,
+   "basins": 389,
+   "intake_mmh_2cm": 13.2,
+   "catch_E_m": [
+    588082.0000000003,
+    589994.0000000009
+   ],
+   "catch_N_m": [
+    4505549.999999999,
+    4507320.0
+   ]
+  },
+  {
+   "sensor": "BK-marcy-ave-hopkins-st-278inc",
+   "name": "BK - Marcy Ave/Hopkins St",
+   "wet": true,
+   "peak_in": 7.17,
+   "level_m": 3.603,
+   "pool_m2": 2231,
+   "pool_m3": 275.6,
+   "label": 5,
+   "shares_with": [],
+   "catch_m2": 438218,
+   "catch_share_in_600m_box": 0.024,
+   "catch_open_m2": 333066,
+   "rain_m3": 26056.9,
+   "held_share": 0.011,
+   "basins": 95,
+   "intake_mmh_2cm": 9.8,
+   "catch_E_m": [
+    588474.0000000005,
+    589747.0000000009
+   ],
+   "catch_N_m": [
+    4505447.999999999,
+    4506057.0
+   ]
+  },
+  {
+   "sensor": "BK-wallabout-st-harrison-ave-19qrc0",
+   "name": "BK - Wallabout St/Harrison Ave",
+   "wet": false,
+   "peak_in": 0.0,
+   "level_m": 3.063,
+   "pool_m2": 64,
+   "pool_m3": 3.5,
+   "label": 6,
+   "shares_with": [],
+   "catch_m2": 177282,
+   "catch_share_in_600m_box": 0.711,
+   "catch_open_m2": 113190,
+   "rain_m3": 10541.4,
+   "held_share": 0.0,
+   "basins": 43,
+   "intake_mmh_2cm": 10.9,
+   "catch_E_m": [
+    588611.0000000006,
+    589460.0000000008
+   ],
+   "catch_N_m": [
+    4505794.0,
+    4506380.0
+   ]
+  },
+  {
+   "sensor": "BK-kent-ave-wallabout-st-19r2g0",
+   "name": "BK - Kent Ave/Wallabout St",
+   "wet": true,
+   "peak_in": 8.19,
+   "level_m": 3.26,
+   "pool_m2": 5875,
+   "pool_m3": 934.9,
+   "label": 3,
+   "shares_with": [
+    "BK - Vanderbilt Ave/Flushing Ave",
+    "BK - Wythe Ave/Wallabout St"
+   ],
+   "catch_m2": 2738282,
+   "catch_share_in_600m_box": 0.0,
+   "catch_open_m2": 1964691,
+   "rain_m3": 162821.3,
+   "held_share": 0.006,
+   "basins": 593,
+   "intake_mmh_2cm": 9.8,
+   "catch_E_m": [
+    586801.0,
+    588223.0000000005
+   ],
+   "catch_N_m": [
+    4504801.999999999,
+    4507399.0
+   ]
+  },
+  {
+   "sensor": "BK-wythe-ave-wallabout-st-19qzo0",
+   "name": "BK - Wythe Ave/Wallabout St",
+   "wet": true,
+   "peak_in": 6.26,
+   "level_m": 3.172,
+   "pool_m2": 691,
+   "pool_m3": 44.9,
+   "label": 3,
+   "shares_with": [
+    "BK - Vanderbilt Ave/Flushing Ave",
+    "BK - Kent Ave/Wallabout St"
+   ],
+   "catch_m2": 2738282,
+   "catch_share_in_600m_box": 0.0,
+   "catch_open_m2": 1964691,
+   "rain_m3": 162821.3,
+   "held_share": 0.0,
+   "basins": 593,
+   "intake_mmh_2cm": 9.8,
+   "catch_E_m": [
+    586801.0,
+    588223.0000000005
+   ],
+   "catch_N_m": [
+    4504801.999999999,
+    4507399.0
+   ]
+  },
+  {
+   "sensor": "BK-walton-st-marcy-ave-19qww0",
+   "name": "BK - Walton St/Marcy Ave",
+   "wet": true,
+   "peak_in": 12.56,
+   "level_m": 3.206,
+   "pool_m2": 2083,
+   "pool_m3": 269.5,
+   "label": 9,
+   "shares_with": [],
+   "catch_m2": 81707,
+   "catch_share_in_600m_box": 0.059,
+   "catch_open_m2": 47545,
+   "rain_m3": 4858.4,
+   "held_share": 0.055,
+   "basins": 18,
+   "intake_mmh_2cm": 9.9,
+   "catch_E_m": [
+    588328.0000000005,
+    588724.0000000006
+   ],
+   "catch_N_m": [
+    4505977.0,
+    4506461.0
+   ]
+  }
+ ]
+}
