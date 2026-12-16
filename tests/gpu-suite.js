@@ -90,6 +90,21 @@ export async function runGpuSuite(device, log = console.log, { only } = {}) {
     if (bad.length) throw new Error(`bridge loss: ${bad.join(', ')}`);
   }
   if (only === 'bridge') { await bridgeLoss(); return results; }
+  // EXP-2026-714 diagnostic (no pass/fail): the BR-4 still box with the K 0.42 band, with formLoss absent and all zero, on
+  // the GPU at 600 s and 1,800 s, plus the band on the CPU (fp64); tells an fp32 well-balanced floor from a band effect
+  async function stillBand() {
+    const nx = 20, ny = 20, dx = 2, z = new Float64Array(nx * ny), fl = new Float64Array(nx * ny);
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { z[j * nx + i] = 0.2 * Math.sin(i * 0.7) * Math.cos(j * 0.5); if (i === 10) fl[j * nx + i] = 0.42 / (2 * dx); }
+    const vm = (st) => { let v = 0; for (let q = 0; q < st.h.length; q++) if (st.h[q] > 1e-4) v = Math.max(v, Math.hypot(st.hu[q], st.hv[q]) / st.h[q]); return v; };
+    const run = async (extra) => { const g = new GPUSolver(device, { nx, ny, dx, z, manning: 0.03, ...extra }); g.setDepth((x, y, zz) => Math.max(0, 1 - zz));
+      await g.advance(600); const a = vm(await g.readState()); await g.advance(1800); const b = vm(await g.readState()); g.destroy(); return [a, b]; };
+    const band = await run({ formLoss: fl }), absent = await run({}), zero = await run({ formLoss: new Float64Array(nx * ny) });
+    const c = new CPUSolver({ nx, ny, dx, z, manning: 0.03, formLoss: fl }); c.setDepth((x, y, zz) => Math.max(0, 1 - zz)); c.run(1800);
+    const h = c.field('h'), hu = c.field('hu'), hv = c.field('hv'); let cv = 0; for (let q = 0; q < h.length; q++) if (h[q] > 1e-4) cv = Math.max(cv, Math.hypot(hu[q], hv[q]) / h[q]);
+    results.stillBand = { band, absent, zero, cpuBand: cv };
+    log(`still band (EXP-714): GPU vmax 600/1800 s band ${band.map(v => v.toExponential(2)).join('/')}  absent ${absent.map(v => v.toExponential(2)).join('/')}  zero ${zero.map(v => v.toExponential(2)).join('/')}  CPU band ${cv.toExponential(2)}`);
+  }
+  if (only === 'stillband') { await stillBand(); return results; }
   // Bank wall friction (cycle 1 F5, benchmarks/cycles/c1 S5): a walled channel (W 10 m, 2 m cells, walls 4 m high) on the
   // GPU against the CPU with the term on (depth within 2 % or 2 mm), off identical on the GPU (absent vs false), and still
   // water: the GPU's drift with the term no more than 1e-6 m/s above its own drift without it
