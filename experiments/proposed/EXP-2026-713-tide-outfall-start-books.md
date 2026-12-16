@@ -35,3 +35,27 @@ Approval: standing approval 12 Dec (T1, CPU, < 1 h, DEV).
 5. **Cost.** Minutes of CPU. No GPU. Tidal 305-r2 / 311 and compound 520 reruns are the owners' own runs.
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~10:40Z, cloud CPU (FloodSim fkopqq + EXP-713). **FAIL as written on (d); (a), (b), (c), (e) pass.
+Option `startStage` stays off.** The cause is found and the fix is right for the case that was asked about.
+- (a) PASS. A3 (`repro.mjs --start-stage`): raw -40.93 -> **-2.115 %**, shaft -2.152 %, with the edge half (22.2 m3)
+  **-1.506 %** (prediction -2.1 +- 0.3 raw, within +-1.5 corrected). Initial stored 0.908 -> 1.938 x10^6 L; in/out
+  1.818/1.779 -> 1.493/1.441 (the start rush is gone). Native instrumented build: step-1 jump 1,070 -> 41 m3; the rest
+  swings up to 110 m3 over the tide and ends at 76 m3 (not yet split into its parts).
+- (b) PASS. Off: A3 -40.93 % as before; `open(inp)` and `open(inp, {})` give identical books (unit check).
+- (c) PASS. Junction heads after 1 h within **1.32 cm** of off (349 junctions, every 10 min); before 1 h up to 12.5 cm
+  (off starts with the outfall halves empty and fills them in a rush; on starts at the tide).
+- (d) **FAIL as written.** Compound sandbox, hot start, shaft books, 14 cases x stage/local (kcases.mjs, kcases.json):
+  books much better on 14 of 28 runs (K1 stage -33.2 -> -2.1 %, K1 local -76.1 -> -2.1, K4 -7.45e6 -> -3.2 (tiny base),
+  K5 -202 -> -22, K9 local -196 -> -21, K9 stage -3.9 -> -1.1, K10 stage -2.8 -> -0.1, K3/K6/K12 -0.5/-0.6 -> 0.04/0.05),
+  unchanged where there is no tide (K11, K13, K2); **worse on K7 and K14 (both rules): -1.17 -> +1.57 %** (gated
+  outfalls; the shut-flap fill of EXP-708 now starts booked and the books flip sign). Flood answers: sag depth moved
+  **1.2-1.45 cm on K3, K6, K12** (pass line 1 cm), under 0.1 cm elsewhere; outlet levels within 0.11 cm. Sandbox
+  checks: none newly failed; several SWMM-books checks drop out with the option on because less than 10 m3 is routed
+  once the start rush is gone (K1, K8). K5/K9 stay at -22/-33 %: that is the EXP-708 shut-flap fault, not this one.
+- (e) PASS. npm test: all 64 suites passed (cloud CPU, after the change). GPU suite not run (no change to kernels).
+Reading: the A3 / tidal EXP-305 fault is SWMM booking its start before the tide is on the outfalls, a books artefact
+plus a first-hour rush that off-runs carry (up to 12.5 cm of manhole head in the first 20 min on A3). It is not lost
+or made water in the exchange with the surface. Next: A1, gated outfalls (K7, K14) - start them at the junction side
+level or leave them out of `outfallStages`, written before it runs; the default flip is the tidal and compound
+owners' call after their own reruns (tidal 305-r2/311 can use `SWMM.open(inp, { outfallStages })` in tools/swmm305.mjs
+now; app runs: checkbox `startStage`, batch input `startStage: true`).

@@ -19,7 +19,7 @@ import * as MR from '../src/mrms.js';
 import * as RG from '../src/raingauge.js';
 import * as NC from '../src/nowcast.js';
 import { labelImage } from './labels.js';
-import { Coupler } from '../src/coupler.js';
+import { Coupler, startStages } from '../src/coupler.js';
 import { fetchUtility, utilityFor } from '../src/utilities.js';
 // ?utilities=all also uses utility GIS whose terms forbid commercial use (src/utilities.js); research only
 const UTIL_OPTS = { all: new URLSearchParams(location.search).get('utilities') === 'all' };
@@ -1711,7 +1711,7 @@ function setDrainSource(d) {
   if (model) resetRun();
 }
 $('drainSrc').onclick = (e) => { const b = e.target.closest('button'); if (b && !(run?.solver)) setDrainSource(b.dataset.d); };
-for (const id of ['designAri', 'spacing', 'lumpRate', 'downspout', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'localTail', 'shoreOutfalls', 'shoreLow', 'outfallCity', 'outfallReach', 'stageNet', 'infraAddInlets', 'inletType', 'inletArea', 'inletPerim', 'inletCw', 'inletCo', 'inletCrest', 'inletStd', 'inletTypePicks', 'swmmPreset', 'swmmStep', 'swmmVarStep', 'swmmHeadTol', 'swmmTrials', 'swmmMinArea', 'swmmSurcharge', 'swmmDamping', 'swmmNormal', 'swmmMinSlope', 'swmmLengthen', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates']) $(id).addEventListener('change', () => { if (model && !(run?.solver)) resetRun(); });
+for (const id of ['designAri', 'spacing', 'lumpRate', 'downspout', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'localTail', 'shoreOutfalls', 'shoreLow', 'outfallCity', 'outfallReach', 'stageNet', 'startStage', 'infraAddInlets', 'inletType', 'inletArea', 'inletPerim', 'inletCw', 'inletCo', 'inletCrest', 'inletStd', 'inletTypePicks', 'swmmPreset', 'swmmStep', 'swmmVarStep', 'swmmHeadTol', 'swmmTrials', 'swmmMinArea', 'swmmSurcharge', 'swmmDamping', 'swmmNormal', 'swmmMinSlope', 'swmmLengthen', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates']) $(id).addEventListener('change', () => { if (model && !(run?.solver)) resetRun(); });
 for (const [id, fmt] of [['giPave', v => v + ' %'], ['giGarden', v => v + ' %'], ['giRoof', v => v + ' %'], ['giTank', v => (v > 0 ? Number(v).toLocaleString() + ' m³' : 'none')]]) {
   const show = () => { $(id + 'Out').textContent = fmt($(id).value); }; $(id).addEventListener('input', show); show();
 }
@@ -2089,7 +2089,7 @@ function ensureSolver() {
     const routing = swmmRouting();
     if (run.twoWay && routing.surcharge === 'EXTRAN') { routing.surcharge = 'SLOT'; log('EXTRAN cannot be used with two-way exchange (manhole heads swing by metres): this run uses SLOT', 'warn'); }
     run.inp = toINP(run.net, model.fine, { durationS: Math.ceil(tStop() / 60) * 60 + 3600, title: 'FloodSim synthetic network (data tier 2)', pressurise: run.twoWay, routing, hotStage: $('shoreOutfalls')?.checked ? stageAt(run.storm, 0) : null }); // shore outfalls: pipes start at the starting tide (tidal sandbox S2)
-    run.swmm.open(run.inp);
+    run.swmm.open(run.inp, $('startStage')?.checked ? { outfallStages: startStages(run.net, stageAt(run.storm, 0)) } : {}); // Core EXP-2026-713 (off by default)
     run.coupler = new Coupler(run.solver, run.net, run.swmm, c.z, { interval: 2, roofArea: run.roofStages ? run.roofStages[0].roofArea ?? run.roof?.roofArea : run.roofEarly?.roofArea ?? run.roof?.roofArea, twoWay: run.twoWay, returns: run.netReturns, nodeArea: routing.minSurfArea, tailwater: run.localTail ? 'local' : 'stage', ...($('stageNet')?.checked && !run.localTail ? { stageReturns: 'net' } : {}), stageRamp: run.localTail && !$('shoreOutfalls')?.checked ? 900 : 0 }); // ramp: benchmarks/compound K12; with shore outfalls the pipes start full (hotStage) and a ramp only moved the surge to its end
     if (run.localTail) log(`Outfalls feel local water: ${run.netReturns?.length ?? 0} outfall cell${run.netReturns?.length === 1 ? '' : 's'} inside the area set their pipes' tailwater and give up what runs back up them${run.coupler.buried.size ? `; ${run.coupler.buried.size} outfall${run.coupler.buried.size === 1 ? ' lies' : 's lie'} buried under the ground of the cell (above the pipe crown) and keep the edge rule` : ''}`, 'ok');
     $('netReadouts').hidden = false;
@@ -2512,7 +2512,7 @@ function forcingRecord(r) {
     solver: { hdry: 1e-5, hfront: 1e-3, dtDry: 2, quantum: STEP_QUANTUM, ...(r.thinFilm ? { thinFilm: true, implicitFriction: true, stepFlux: !r.solver?.lts } : {}), ...(r.bridgeLoss ? { bridgeLoss: r.bridgeLoss.K } : {}), ...(r.sides && r.sides !== 'free' ? { sides: r.sides } : {}) },
     runLength: { stop: tStop(), ...(r.warm ? { warmUpH: r.warm.hours } : {}), ...(r.warm?.settle ? { settle: r.warm.settle } : {}) },
     options: { sediment: !!r.sed, debris: !!r.debris, ...val('topsoil'), banks: !!r.banks },
-    drainage: { src: drainSrc, ...linkedPart(), ...val('designAri', 'spacing', 'downspout', 'roof', 'lumpRate', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates', 'csoIet'), ...($('shoreOutfalls')?.checked ? { shoreOutfalls: true, ...(Number.isFinite(Number.parseFloat($('shoreLow')?.value ?? '')) ? { shoreLow: Number.parseFloat($('shoreLow').value) } : {}) } : {}), ...($('outfallCity')?.checked ? { outfallCity: true } : {}), ...((Number($('outfallReach')?.value) || 50) > 50 ? { outfallReach: Number($('outfallReach').value) } : {}), infra: CMP.hashOf(infra.layer), linked: linkedLinks(), cal: cal() },
+    drainage: { src: drainSrc, ...linkedPart(), ...val('designAri', 'spacing', 'downspout', 'roof', 'lumpRate', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates', 'csoIet'), ...($('shoreOutfalls')?.checked ? { shoreOutfalls: true, ...(Number.isFinite(Number.parseFloat($('shoreLow')?.value ?? '')) ? { shoreLow: Number.parseFloat($('shoreLow').value) } : {}) } : {}), ...($('outfallCity')?.checked ? { outfallCity: true } : {}), ...($('startStage')?.checked ? { startStage: true } : {}), ...((Number($('outfallReach')?.value) || 50) > 50 ? { outfallReach: Number($('outfallReach').value) } : {}), infra: CMP.hashOf(infra.layer), linked: linkedLinks(), cal: cal() },
     drainSettings: drainSettings(),
     utilityData: utilityData(),
     area: { box: S.area, poly: S.poly, curb: model.curb, curbSel: $('curbSel').value, ...(model.bathy ? { bathy: model.bathy.curve, bathyVol: Math.round(model.bathy.volume), ...(model.bathy.surveyed ? { bathySurveyed: { source: 'NOAA BlueTopo', tiles: model.bathy.surveyed.tiles, volume: Math.round(model.bathy.surveyed.volume) } } : {}), ...(model.bathy.xs ? { bathyXS: { source: model.bathy.xs.source, volume: Math.round(model.bathy.xs.volume) } } : {}) } : {}) },

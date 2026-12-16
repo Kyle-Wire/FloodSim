@@ -1298,6 +1298,16 @@ backflow is booked as water the external level pushed in (`totals.stageBackflow`
 `summary.json` `coupling.stageBackflowM3`, with `stageBackflowGrossM3`, `stageNettedM3` (backflow cancelled against outflow inside one cell's 2 s interval, which books as a loss of that size) and `multiPipeReturns`). Sandbox K3, K6, K12 book the backflow within about 1 %. Test:
 `tests/run-coupler-tests.mjs`.
 
+*Pipe books start at the tide* (`startStage`, off by default, experimental; 16 Dec 2026, `experiments/proposed/EXP-2026-713-*`):
+SWMM books its Initial Stored Volume when it starts, before the coupler's first exchange puts the tide (or river
+level) on the outfalls, so those outfalls sit at their normal depth (about 0) in the start and the first routing step
+fills the outfall half of each of their conduits unbooked. Tidal EXP-305 A3 (edgemere build B, 36 tide outfalls, SWMM
+alone) booked -40.9 % this way: 1,070 m³ appeared in the first step. With `startStage` the app passes the starting
+level to `SWMM.open(inp, { outfallStages })` (`startStages(net, stage)` in `src/coupler.js`: the toStream and tideGate
+outfalls at max(stage, invert)), set between swmm_open and swmm_start so SWMM's own start uses it: A3 -2.1 % raw,
+-1.5 % with the shaft and outfall-half terms, heads after the first hour within 1.3 cm. Not yet on by default: gated
+outfalls (sandbox K7, K14) book -1.2 -> +1.6 % with it. Tests: `tests/run-swmm-tests.mjs`, `tests/run-coupler-tests.mjs`.
+
 **Compound flooding and sea-level rise** (Storm → under the design storm; `src/compound.js`, report section
 `app/report-compound.js`). Where a tide gauge was found, its NOAA CO-OPS station datums, sea-level rise projections and
 extreme water levels load with the model:
