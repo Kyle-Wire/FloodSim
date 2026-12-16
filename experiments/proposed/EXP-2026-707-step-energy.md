@@ -72,7 +72,7 @@ lake's own speed), the same 18 cases plus 9 new ones with dz/H < 1; then the GPU
   off 0.97-1.05 (a small step starves little). Risk: the shallowest new steps (dz 0.0125 m) sit near the first-order
   switch (step taller than the thinner column), where on and off may differ by the reconstruction alone.
 
-## A1 result (16 Dec 2026 ~02:05Z, cloud CPU, `step-weir.mjs --a1`, results/step-weir-*-a1.json)
+## A1 result (16 Dec 2026 ~01:39Z, cloud CPU, `step-weir.mjs --a1`, results/step-weir-*-a1.json)
 **FAIL against the A1 pass line**, and the miss is the reference, not stepEnergy. Ratio to q* (total head), off -> on:
 
 | Step cases (ramp 1 m) | dz/H 0.25 | 0.5 | 0.75 | 1 | >= 2.5 |
@@ -97,7 +97,7 @@ outside (Bernoulli from rest), which makes q0 the exact reference.
 - Prediction: on 0.98-1.02 at every dz/H; off 0.53-0.80 at dz/H >= 2.5 as before, 0.90-1.00 at dz/H <= 1; mid-lake head
   within 1 % of H.
 
-## A2 result (16 Dec 2026 ~02:20Z, cloud CPU, `step-weir.mjs --a2`, results/step-weir-*-a2.json)
+## A2 result (16 Dec 2026 ~01:44Z, cloud CPU, `step-weir.mjs --a2`, results/step-weir-*-a2.json)
 **PASS against the A2 pass line.** With the boundary a reservoir at rest (`stageHead`), ratio to q0, off -> on:
 - Step cases (ramp 1 m), all 18: on 0.987-1.035 (dz/H >= 2.5: 1.000-1.035; dz/H <= 1: 0.987-1.029). Off 0.534-0.812 at
   dz/H >= 2.5, 0.937-1.027 at dz/H <= 1.
