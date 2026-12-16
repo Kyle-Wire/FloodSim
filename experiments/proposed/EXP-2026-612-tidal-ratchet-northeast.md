@@ -25,3 +25,14 @@ spill level S, not the peak W, and the question for a report is how many tides t
 5. **Cost.** < 45 min cloud CPU, 0 GPU. Standing approval (rule 9); proposal pushed before the run.
 
 ## Result (append only, never edit the lines above)
+Pre-run note (16 Dec 2026 ~02:35Z, before the real run; nothing scored yet). Place picked from EXP-2026-610: **nyc-ny
+Staten Island east shore hollow** (-74.1023, 40.5597; NY_CMPG_2013 1 m spill 1.960 m NAVD88, 2100 Int MHHW 2.025 m at
+Sandy Hook: head 6.5 cm, the LaPlace kind; 0.21 km² on 1 m). Domain as built by `tide_ratchet.py load_place`: the 1 m
+hollow + 10 m ring on 2 m mean cells (611), ring cells that connect to the tide below S held at the tide (bathtub outside
+the hollow). Tide: NOAA predictions at Sandy Hook 8531680, July 2025, NAVD88, + 1.29 m (2100 Int + epoch). Two windows,
+fixed now: "typical" = the high tide nearest the shifted MHHW (2025-07-17 17:42Z, 2.04 m) and "spring" = the month's
+highest (2025-07-23 23:36Z, 2.24 m); each from ~12 h before that high, for 3 tides (+6 h). Scope change, stated before
+the run: **3 tides simulated, not 10** (cost: ~67k cells, dt ~0.3-1 s, ~1 s wall per 10 sim s); the fill time in tides
+comes from the per-tide intake (intake per tide stays near constant while the hollow is far below S), and convergence
+over 10 tides is shown on the planted bowl. Infiltration: bounded from the wet area (1.8 mm/h), not a second run.
+The pass line is unchanged (hollow at or below S + 0.03 m after each ebb).

@@ -20,3 +20,20 @@ but can lower a thin rim (mean of four cells) and so open the hollow faster.
 5. **Cost.** < 15 min cloud CPU, 0 GPU. Standing approval (rule 9); proposal pushed before the run.
 
 ## Result (append only, never edit the lines above)
+Run 16 Dec 2026 ~02:22Z, cloud CPU, three jobs side by side (53 s wall each for 2 h, vs 515 s at 1 m: ~10× cheaper).
+Results `benchmarks/slr/sandbox/results/exp611-inertial-{strip,hollow}-*.json`.
+Planted check read first: flat strip at 2 m, front at 1 h 370.3 m vs zero-inertia 365.9 m (+1.2 %): PASS.
+
+| time | 1 m (609) | 2 m mean | ratio | 2 m max | ratio |
+|---|---|---|---|---|---|
+| 0.5 h | 130 m³ | 123 m³ | 0.94 | 44 m³ | 0.34 |
+| 1 h | 231 m³ | 211 m³ | 0.91 | 65 m³ | 0.28 |
+| 2 h | 431 m³ | 385 m³ | **0.89** | 108 m³ | 0.25 |
+
+Books ≤ 5e-15. **Verdict: PASS** with the 2×2 mean (within ±25 % at all three times, a little slow); the 2×2 max fails
+(it raises the plateau as well as the rim and chokes the sheet flow, 4× too slow). The fill-time estimator for EXP-612 and
+the report rule is the independent inertial reference on 2 m mean cells; it reads about 10 % slow at LaPlace, i.e. its
+fill time errs long, which is the safe side for "bathtub is an upper bound" and the unsafe side for "not yet full";
+the rule quotes it as ±25 %.
+Prediction scored: mean 450-700 m³ MISS (385: coarsening made it slower, not faster; averaging lowers the rim but
+also smooths the plateau's channels); max 250-450 m³ MISS (108).
