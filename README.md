@@ -1631,7 +1631,7 @@ own terrain (.hdf) and mesh from these; no RAS project, plan, geometry or unstea
 under the request's own key, so the app sees an ordinary Overpass answer. A box no extract covers falls through to the
 public servers as before; with the variable unset nothing changes. Ways come back whole when a node is in the box or a
 segment crosses it, building multipolygons with their members' geometry. `--compare <overpass answer.json>` prints
-how an extract's answer differs from a saved Overpass one. The data is as old as the extract: its replication
+how an extract's answer differs from a saved Overpass one. Every extract whose header box covers the query is read and the fullest answer is kept (16 Dec 2026: a smaller neighbouring state's extract "covered" a Philadelphia box with one river way, and the model was built with no buildings or roads). The data is as old as the extract: its replication
 timestamp rides in the answer (`osm3s.timestamp_osm_base`). Why: overpass-api.de banned the build machine's address
 and the mirrors fail for hours; it also keeps the boxes being built off other people's servers. Test:
 `tests/run-osmlocal-tests.mjs`.
