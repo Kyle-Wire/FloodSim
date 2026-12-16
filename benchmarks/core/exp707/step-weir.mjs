@@ -1,0 +1,45 @@
+// Core EXP-2026-707 (FLD-E6): shallow overflow from a deep slow approach over a bed step onto a crest, CPU solver, with
+// and without stepEnergy. Scene after sea level's benchmarks/slr/sandbox/lip-diag.mjs (EXP-2026-602): a lake held at
+// stage H above a frictionless 3 m crest at z = 0, the lake bed dz below the crest, a step (ramp 1 m) or a ramp (10 m),
+// then a drop to a pool. q is read in the lake (uniform) and compared with the ideal broad-crested weir from rest,
+// q = sqrt(g) (2H/3)^1.5. Usage: node benchmarks/core/exp707/step-weir.mjs [--quick]
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { CPUSolver } from '../../../src/solver-cpu.js';
+
+const g = 9.81, here = path.dirname(fileURLToPath(import.meta.url));
+export function run({ H, dz, ramp = 1, dx = 1, Lc = 3, stepEnergy = false, T = 3600, extra = {} }) {
+  const ny = 3, lake = 12, drop = 4, pool = 10, nx = Math.round((lake + ramp + Lc + drop + pool) / dx);
+  const z = new Float64Array(nx * ny);
+  for (let i = 0; i < nx; i++) { const x = (i + 0.5) * dx; let zz;
+    if (x < lake) zz = -dz; else if (x < lake + ramp) zz = -dz + dz * (x - lake) / ramp; else if (x < lake + ramp + Lc) zz = 0;
+    else if (x < lake + ramp + Lc + drop) zz = -0.5 * (x - lake - ramp - Lc); else zz = -2;
+    for (let j = 0; j < ny; j++) z[j * nx + i] = zz; }
+  const s = new CPUSolver({ nx, ny, dx, z, manning: 0, bc: { west: 'wall', east: 'outflow', south: 'wall', north: 'wall' }, hdry: 1e-5, hfront: 1e-3, dtDry: 2, stageCells: [0, nx, 2 * nx], stepEnergy, ...extra });
+  s.setDepth((x, y, zz) => (x < lake ? H - zz : 0)); s.setStage(H); s.run(T);
+  const ref = Math.sqrt(g) * (2 * H / 3) ** 1.5, q = s.hu[s.idx(2, 1)];
+  return { H, dz, ramp, dx, stepEnergy, q, ref, ratio: q / ref, books: s.massBalance().rel };
+}
+// water at rest over steps stays at rest (well-balanced) with stepEnergy on
+export function atRest() {
+  const nx = 20, ny = 3, z = new Float64Array(nx * ny); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) z[j * nx + i] = [0, 0.3, -0.2, 0.5, 0.1][i % 5];
+  const s = new CPUSolver({ nx, ny, dx: 1, z, manning: 0.03, stepEnergy: true });
+  s.setDepth((x, y, zz) => Math.max(0, 0.4 - zz)); s.run(600);
+  let m = 0; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) m = Math.max(m, Math.abs(s.hu[s.idx(i, j)]));
+  return m;
+}
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  const quick = process.argv.includes('--quick'), held = process.argv.includes('--heldout'), rows = [];
+  if (held) { // EXP-2026-707 verdict cases (not seen while building)
+    for (const H of [0.02, 0.1, 0.2]) for (const dz of [0.1, 0.5, 2.0]) for (const ramp of [1, 10]) for (const se of [false, true]) rows.push(run({ H, dz, ramp, dx: 1, stepEnergy: se }));
+  } else {
+  const dzs = quick ? [0.05, 0.25, 1.0] : [0.02, 0.05, 0.1, 0.25, 0.5, 1.0];
+  for (const dz of dzs) for (const [ramp, dx] of [[1, 1], [1, 0.5], [10, 1]]) for (const se of [false, true]) rows.push(run({ H: 0.05, dz, ramp, dx, stepEnergy: se }));
+  }
+  for (const r of rows) console.log(`H ${r.H} dz ${r.dz} (dz/H ${(r.dz / r.H).toFixed(1)}) ramp ${r.ramp} dx ${r.dx} stepEnergy ${r.stepEnergy ? 'on ' : 'off'}: ratio ${r.ratio.toFixed(3)} books ${r.books.toExponential(1)}`);
+  const rest = atRest(); console.log(`at rest over steps, stepEnergy on: max |hu| ${rest.toExponential(2)}`);
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  fs.mkdirSync(path.join(here, 'results'), { recursive: true });
+  fs.writeFileSync(path.join(here, 'results', `step-weir-${stamp}${held ? '-heldout' : quick ? '-quick' : ''}.json`), JSON.stringify({ exp: 'FloodSim/EXP-2026-707', rows, atRest: rest }, null, 1));
+}

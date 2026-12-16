@@ -36,3 +36,24 @@ Disclosure: the candidate was built by looking at H = 0.05 m, dz in {0.05, 0.25,
 5. **Cost.** CPU minutes in the cloud. GPU port and an independent check of the port only after a CPU pass.
 
 ## Result (append only, never edit the lines above)
+12 Dec 2026 ~20:05Z, cloud CPU, `node benchmarks/core/exp707/step-weir.mjs --heldout` (results/step-weir-*-heldout.json).
+**FAIL as built, on one case of 18.** Held-out step cases (ramp 1 m), ratio to the ideal weir, off → on:
+
+| H (m) | dz 0.1 | dz 0.5 | dz 2.0 |
+|---|---|---|---|
+| 0.02 | 0.686 → 1.006 | 0.558 → 1.000 | 0.534 → 1.000 |
+| 0.10 | 0.949 → 1.005 | 0.686 → 1.006 | 0.566 → 1.001 |
+| 0.20 | 1.040 → **1.072** | 0.797 → 1.019 | 0.609 → 1.002 |
+
+Ramp cases (10 m): all within 2 % of off or closer to 1 (worst 0.917 → 0.966; 1.000 → 0.997). Still water over random
+steps 2.1e-17; books |rel| <= 2e-12. Pass line: every step case within 0.95-1.05: 8 of 9 pass; H 0.2 / dz 0.1 gives
+1.072 (off already 1.040). npm test 63/63 suites pass (default off).
+
+What was learned: the defect is the speed carried onto the step (plain HR keeps u, so hs·u = q·hs/h) plus MUSCL slopes
+across the step; keeping discharge and head and going first order beside a step removes the starvation at every
+step/head ratio tried (0.53-0.80 → 1.000-1.019 for dz/H >= 2.5). Post hoc, not a result: the one miss is the only case
+where the step is lower than the head (dz/H 0.5, lake 0.3 m deep), where the lake's approach speed adds velocity head and
+the from-rest weir reference itself under-states q (off is also above 1). Next: amendment A1, written before any rerun,
+scoring each case against a reference that includes the approach velocity head (Bernoulli from the held stage at the
+lake's own speed), the same 18 cases plus 9 new ones with dz/H < 1; then the GPU port with an independent check.
+
