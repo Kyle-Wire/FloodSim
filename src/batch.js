@@ -43,3 +43,18 @@ export const designStorms = (aris, durs = [1440]) => durs.flatMap(d => aris.map(
 export const nextJob = (study) => study.jobs.find(j => j.status === 'running') ?? study.jobs.find(j => j.status === 'pending') ?? null;
 /** Counts by status. */
 export const progress = (study) => study.jobs.reduce((o, j) => { o[j.status] = (o[j.status] ?? 0) + 1; return o; }, { total: study.jobs.length });
+
+/**
+ * Core cycle 5 (tidal EXP-305, 16 Dec 2026): what is wrong with the storm a run is about to use, or null when it can run.
+ * A data fetch that fails (NWIS 502, ASOS down) leaves a historic project with no storm, and the run then started on
+ * the GPU and crashed. A tide-only replay (all-zero rain with a water level) is a storm. → string or null.
+ */
+export function stormProblem(st, { stormSrc = null, histNote = '' } = {}) {
+  if (!st) return stormSrc === 'hist' ? `no storm: the historic event did not load${histNote ? ` (${histNote})` : ''}` : 'no storm';
+  const d = st.depth;
+  if (!Array.isArray(d) || d.length === 0) return 'empty storm: no rain blocks';
+  if (!d.every(Number.isFinite)) return 'storm has rain blocks that are not numbers';
+  if (!(st.durationMin > 0)) return 'storm has no duration';
+  if (st.wl != null) { const m = st.wl.v ?? st.wl.m; if (Array.isArray(m) && !m.some(Number.isFinite)) return 'storm water level has no readings'; }
+  return null;
+}

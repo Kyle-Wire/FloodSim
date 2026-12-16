@@ -30,7 +30,7 @@ const entryPlaced = inflow.length > 0 && inflow.some(f => (f.series ?? []).some(
 // readings, all within 1 mm). The reading is the median of the wet gauge cells, as rt2/score.mjs; only the range is kept.
 const med = (a) => { const v = [...a].sort((x, y) => x - y); return v.length ? (v.length % 2 ? v[v.length >> 1] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : NaN; };
 const series = g.t.map((t, k) => { const v = near.map(m => g.wse[k]?.[m]).filter(x => x != null); return { t: (t - t0) / 1000, z: v.length ? med(v) : NaN }; });
-const steps = sc.levels.map((l, i) => { const e = { step: i + 1, gaugeShare: l.gaugeShare, wetCells: l.wetCells, deepCells: deep[i], steadyLevel: l.steadyLevel, steadyFlow: l.steadyFlow, rising: l.rising, driftMm: l.driftMm, samples: l.samples };
+const steps = sc.levels.map((l, i) => { const e = { step: i + 1, gaugeShare: l.gaugeShare, wetCells: l.wetCells, deepCells: deep[i], steadyLevel: l.steadyLevel, steadyFlow: l.steadyFlow, outletShare: l.outletShare, rising: l.rising, driftMm: l.driftMm, samples: l.samples };
   if (l.samples < 5) { const h = series.filter(p => p.t > W[i].t1 - 1201 && p.t <= W[i].t1 + 1), zs = h.map(p => p.z);
     const d = h.length >= 5 && zs.every(Number.isFinite) ? Math.max(...zs) - Math.min(...zs) : NaN;
     Object.assign(e, { rev2: { window: '20 min', samples: h.length, driftMm: Number.isFinite(d) ? +(d * 1000).toFixed(2) : null } });

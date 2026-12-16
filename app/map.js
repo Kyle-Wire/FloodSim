@@ -19,10 +19,12 @@ import * as MR from '../src/mrms.js';
 import * as RG from '../src/raingauge.js';
 import * as NC from '../src/nowcast.js';
 import { labelImage } from './labels.js';
-import { Coupler } from '../src/coupler.js';
+import { Coupler, startStages } from '../src/coupler.js';
 import { fetchUtility, utilityFor } from '../src/utilities.js';
-// ?utilities=all also uses utility GIS whose terms forbid commercial use (src/utilities.js); research only
-const UTIL_OPTS = { all: new URLSearchParams(location.search).get('utilities') === 'all' };
+// ?utilities=all also uses utility GIS whose terms forbid commercial use (src/utilities.js); research only.
+// ?utilities=none uses no utility GIS (FloodSim's own inlet placement everywhere), for A/B tests against real inlets.
+const UTIL_Q = new URLSearchParams(location.search).get('utilities');
+const UTIL_OPTS = { all: UTIL_Q === 'all', none: UTIL_Q === 'none' };
 import { describeSource, fetchFeatures, detectPipeFields, pipeRecords, pointRecords } from '../src/linked.js';
 import { realNetwork } from '../src/network-real.js';
 import { breachChannels, culvertLinks, culvertDiameter, bridgeMask, bridgeLossField } from '../src/channels.js';
@@ -65,6 +67,7 @@ import { channelRoughness, waterComponents } from '../src/roughness.js';
 import { blueTopoGrid, mergeSurvey } from '../src/topobathy.js';
 import * as CK from '../src/checkpoint.js';
 import { initBatch } from './batch-ui.js';
+import { stormProblem } from '../src/batch.js';
 import * as DMG from '../src/damage.js';
 import * as AR from '../src/areas.js';
 import * as CHK from '../src/checks.js';
@@ -960,7 +963,7 @@ function tideRec(r) {
   const t0 = st.t0 ?? 0, a = t0 - 36e5, b = t0 + (tStop() + 3600) * 1000, pts = [];
   w.t.forEach((t, i) => { if (t >= a && t <= b) pts.push([(t - t0) / 1000, +w.v[i].toFixed(3)]); });
   return { station: w.station, name: w.name, datum: w.datum, kind: w.design ? 'design' : 'observed', design: w.design ?? null, slr: w.slr ?? null, ...(w.guard ? { guard: w.guard } : {}), ...(w.blend ? { blend: w.blend } : {}), ...(w.lift ? { lift: w.lift } : {}), mhhw: cmpd.info?.datums.mhhw ?? null,
-    peak: pts.length ? Math.max(...pts.map(p => p[1])) : null, pts, edgeCells: r.stageCells ?? 0, ...(r.stageGaps ? { gaps: r.stageGaps } : {}), ...(r.solver?.stageHead ? { stageHead: true } : {}), rainPeakS: peakTime(st),
+    peak: pts.length ? Math.max(...pts.map(p => p[1])) : null, pts, edgeCells: r.stageCells ?? 0, ...(r.stageGaps ? { gaps: r.stageGaps } : {}), ...(r.solver?.stageHead ? { stageHead: true } : {}), ...(r.solver?.stageEdge ? { stageEdge: true } : {}), rainPeakS: peakTime(st),
     ...(cmpd.gauge?.insteadOf ? { insteadOf: cmpd.gauge.insteadOf } : {}), ...(cmpd.info?.slr?.source ? { slrSource: cmpd.info.slr.source } : {}) };
 }
 /** For the report (app/report-compound.js). */
@@ -1710,7 +1713,7 @@ function setDrainSource(d) {
   if (model) resetRun();
 }
 $('drainSrc').onclick = (e) => { const b = e.target.closest('button'); if (b && !(run?.solver)) setDrainSource(b.dataset.d); };
-for (const id of ['designAri', 'spacing', 'lumpRate', 'downspout', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'localTail', 'shoreOutfalls', 'shoreLow', 'outfallCity', 'outfallReach', 'stageNet', 'infraAddInlets', 'inletType', 'inletArea', 'inletPerim', 'inletCw', 'inletCo', 'inletCrest', 'inletStd', 'inletTypePicks', 'swmmPreset', 'swmmStep', 'swmmVarStep', 'swmmHeadTol', 'swmmTrials', 'swmmMinArea', 'swmmSurcharge', 'swmmDamping', 'swmmNormal', 'swmmMinSlope', 'swmmLengthen', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates']) $(id).addEventListener('change', () => { if (model && !(run?.solver)) resetRun(); });
+for (const id of ['designAri', 'spacing', 'lumpRate', 'downspout', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'localTail', 'shoreOutfalls', 'shoreLow', 'outfallCity', 'outfallReach', 'stageNet', 'startStage', 'infraAddInlets', 'inletType', 'inletArea', 'inletPerim', 'inletCw', 'inletCo', 'inletCrest', 'inletStd', 'inletTypePicks', 'swmmPreset', 'swmmStep', 'swmmVarStep', 'swmmHeadTol', 'swmmTrials', 'swmmMinArea', 'swmmSurcharge', 'swmmDamping', 'swmmNormal', 'swmmMinSlope', 'swmmLengthen', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates']) $(id).addEventListener('change', () => { if (model && !(run?.solver)) resetRun(); });
 for (const [id, fmt] of [['giPave', v => v + ' %'], ['giGarden', v => v + ' %'], ['giRoof', v => v + ' %'], ['giTank', v => (v > 0 ? Number(v).toLocaleString() + ' m³' : 'none')]]) {
   const show = () => { $(id + 'Out').textContent = fmt($(id).value); }; $(id).addEventListener('input', show); show();
 }
@@ -2059,6 +2062,7 @@ function ensureSolver() {
     bc: sideBC(stageCells?.length), hdry: 1e-5, hfront: 1e-3, dtDry: 2,
     // --- local time stepping (opt-in, Solver settings checkbox; off by default) ---
     lts: $('ltsOn')?.checked || undefined,
+    stageEdge: $('stageEdge')?.checked || undefined, // Core EXP-2026-710 (test input, off by default; GPU only): stage ghosts take the edge cell's velocity, as CPUSolver
     stageHead: $('stageHead')?.checked || undefined, // surge fast loop P6 (test input, off by default): inflow at a held water level drops by its velocity head
     // F26 thin-film fix (opt-in, Terrain and channels checkbox; off by default): implicit friction + step flux
     implicitFriction: $('thinFilm')?.checked || undefined, stepFlux: $('thinFilm')?.checked || undefined,
@@ -2088,8 +2092,8 @@ function ensureSolver() {
     const routing = swmmRouting();
     if (run.twoWay && routing.surcharge === 'EXTRAN') { routing.surcharge = 'SLOT'; log('EXTRAN cannot be used with two-way exchange (manhole heads swing by metres): this run uses SLOT', 'warn'); }
     run.inp = toINP(run.net, model.fine, { durationS: Math.ceil(tStop() / 60) * 60 + 3600, title: 'FloodSim synthetic network (data tier 2)', pressurise: run.twoWay, routing, hotStage: $('shoreOutfalls')?.checked ? stageAt(run.storm, 0) : null }); // shore outfalls: pipes start at the starting tide (tidal sandbox S2)
-    run.swmm.open(run.inp);
-    run.coupler = new Coupler(run.solver, run.net, run.swmm, c.z, { interval: 2, roofArea: run.roofStages ? run.roofStages[0].roofArea ?? run.roof?.roofArea : run.roofEarly?.roofArea ?? run.roof?.roofArea, twoWay: run.twoWay, returns: run.netReturns, nodeArea: routing.minSurfArea, tailwater: run.localTail ? 'local' : 'stage', ...($('stageNet')?.checked && !run.localTail ? { stageReturns: 'net' } : {}), stageRamp: run.localTail && !$('shoreOutfalls')?.checked ? 900 : 0 }); // ramp: benchmarks/compound K12; with shore outfalls the pipes start full (hotStage) and a ramp only moved the surge to its end
+    run.swmm.open(run.inp, $('startStage')?.checked ? { outfallStages: startStages(run.net, stageAt(run.storm, 0)) } : {}); // Core EXP-2026-713 (off by default)
+    run.coupler = new Coupler(run.solver, run.net, run.swmm, c.z, { interval: 2, roofArea: run.roofStages ? run.roofStages[0].roofArea ?? run.roof?.roofArea : run.roofEarly?.roofArea ?? run.roof?.roofArea, twoWay: run.twoWay, returns: run.netReturns, nodeArea: routing.minSurfArea, tailwater: run.localTail ? 'local' : 'stage', ...($('stageNet')?.checked && !run.localTail ? { stageReturns: 'net' } : {}), stageRamp: run.localTail && !$('shoreOutfalls')?.checked ? 900 : 0, exchangeLog: Number(new URLSearchParams(location.search).get('exchangeLog')) || 0 }); // exchangeLog (s, URL param, e.g. batch.mjs --param exchangeLog=60): Core EXP-2026-713 A2, exchange.json in the run folder // ramp: benchmarks/compound K12; with shore outfalls the pipes start full (hotStage) and a ramp only moved the surge to its end
     if (run.localTail) log(`Outfalls feel local water: ${run.netReturns?.length ?? 0} outfall cell${run.netReturns?.length === 1 ? '' : 's'} inside the area set their pipes' tailwater and give up what runs back up them${run.coupler.buried.size ? `; ${run.coupler.buried.size} outfall${run.coupler.buried.size === 1 ? ' lies' : 's lie'} buried under the ground of the cell (above the pipe crown) and keep the edge rule` : ''}`, 'ok');
     $('netReadouts').hidden = false;
   }
@@ -2319,7 +2323,7 @@ async function warmUp(r) {
   if (!entries.length) return;
   const storm = currentStorm(); let stageCells = stageEdgeCells(c, F, mask, storm); // the tide (or a river outlet) held at its level at the storm's start
   if (!stageCells) { r.outlet = outletFor(r, c, F, mask); stageCells = r.outlet?.cells; }
-  const s = new GPUSolver(device, { nx: c.nx, ny: c.ny, dx: F, z: c.z, mask, manning: c.manning, inlets: entries.flatMap(e => e.cells), sink: c.inside?.map(v => 1 - v), stageCells, stageHead: $('stageHead')?.checked || undefined,
+  const s = new GPUSolver(device, { nx: c.nx, ny: c.ny, dx: F, z: c.z, mask, manning: c.manning, inlets: entries.flatMap(e => e.cells), sink: c.inside?.map(v => 1 - v), stageCells, stageHead: $('stageHead')?.checked || undefined, stageEdge: $('stageEdge')?.checked || undefined,
     bc: sideBC(stageCells?.length), hdry: 1e-5, hfront: 1e-3, dtDry: 2 });
   if (stageCells?.length) s.setStage(stageAt(storm, 0));
   try {
@@ -2457,7 +2461,7 @@ async function loop(gen) {
     if (s.t >= tStop() - 1e-3) {
       run.playing = false; $('runBtn').textContent = 'Done'; $('runBtn').disabled = true; await readMass();
       if (run.swmm) {
-        run.swmmReport = run.swmm.finish(); run.swmmClosed = true; run.netMass = SWMM.continuity(run.swmmReport);
+        run.swmmReport = run.swmm.finish(); run.swmmClosed = true; run.netMass = SWMM.continuity(run.swmmReport, run.swmm.shaft); // shaft (EXP-701) and outfall-half (EXP-702) terms added as extra fields (correctedPct, edgeHalfM3, fullyCorrectedPct); errorPct is SWMM's own, unchanged (Core EXP-2026-713 A1)
         // combined books: rain − infiltration − edge outflow − pipe outfalls − (surface + network storage), over rain
         // SWMM's external outflow is the outfalls plus any water sent back up through inlets (negative lateral flow)
         // what left through outfalls: SWMM's outflow less what came back up through inlets and what outfalls inside the model put back on the ground
@@ -2511,7 +2515,7 @@ function forcingRecord(r) {
     solver: { hdry: 1e-5, hfront: 1e-3, dtDry: 2, quantum: STEP_QUANTUM, ...(r.thinFilm ? { thinFilm: true, implicitFriction: true, stepFlux: !r.solver?.lts } : {}), ...(r.bridgeLoss ? { bridgeLoss: r.bridgeLoss.K } : {}), ...(r.sides && r.sides !== 'free' ? { sides: r.sides } : {}) },
     runLength: { stop: tStop(), ...(r.warm ? { warmUpH: r.warm.hours } : {}), ...(r.warm?.settle ? { settle: r.warm.settle } : {}) },
     options: { sediment: !!r.sed, debris: !!r.debris, ...val('topsoil'), banks: !!r.banks },
-    drainage: { src: drainSrc, ...linkedPart(), ...val('designAri', 'spacing', 'downspout', 'roof', 'lumpRate', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates', 'csoIet'), ...($('shoreOutfalls')?.checked ? { shoreOutfalls: true, ...(Number.isFinite(Number.parseFloat($('shoreLow')?.value ?? '')) ? { shoreLow: Number.parseFloat($('shoreLow').value) } : {}) } : {}), ...($('outfallCity')?.checked ? { outfallCity: true } : {}), ...((Number($('outfallReach')?.value) || 50) > 50 ? { outfallReach: Number($('outfallReach').value) } : {}), infra: CMP.hashOf(infra.layer), linked: linkedLinks(), cal: cal() },
+    drainage: { src: drainSrc, ...linkedPart(), ...val('designAri', 'spacing', 'downspout', 'roof', 'lumpRate', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates', 'csoIet'), ...($('shoreOutfalls')?.checked ? { shoreOutfalls: true, ...(Number.isFinite(Number.parseFloat($('shoreLow')?.value ?? '')) ? { shoreLow: Number.parseFloat($('shoreLow').value) } : {}) } : {}), ...($('outfallCity')?.checked ? { outfallCity: true } : {}), ...($('startStage')?.checked ? { startStage: true } : {}), ...((Number($('outfallReach')?.value) || 50) > 50 ? { outfallReach: Number($('outfallReach').value) } : {}), infra: CMP.hashOf(infra.layer), linked: linkedLinks(), cal: cal() },
     drainSettings: drainSettings(),
     utilityData: utilityData(),
     area: { box: S.area, poly: S.poly, curb: model.curb, curbSel: $('curbSel').value, ...(model.bathy ? { bathy: model.bathy.curve, bathyVol: Math.round(model.bathy.volume), ...(model.bathy.surveyed ? { bathySurveyed: { source: 'NOAA BlueTopo', tiles: model.bathy.surveyed.tiles, volume: Math.round(model.bathy.surveyed.volume) } } : {}), ...(model.bathy.xs ? { bathyXS: { source: model.bathy.xs.source, volume: Math.round(model.bathy.xs.volume) } } : {}) } : {}) },
@@ -2801,6 +2805,7 @@ async function runJob(job, note, { resume = false, base = null } = {}) {
   const speed = $('speed').value; $('speed').value = 100; $('speed').dispatchEvent(new Event('input'));
   try {
     applyJob(job, base); resetRun();
+    { const sp = stormProblem(currentStorm(), { stormSrc, histNote: $('histNote')?.textContent ?? '' }); if (sp) throw new Error(`No usable storm, not run: ${sp}`); } // Core cycle 5: never start a run on a failed fetch
     if (!(await prepareRun(run))) throw new Error('the run was replaced');
     run.batchJob = job.id; run.batchInfo = { job: job.id, label: job.label, storm: job.storm.label, variant: job.variant.key, variantLabel: job.variant.label, scenario: job.scenario ?? null };
     if (resume) { const m = await checkpointMeta(); if (m?.job === job.id) { note?.(`${job.label}: resuming at ${fmtClock(m.t)}…`); await resumeCheckpoint(run); } }
@@ -4781,6 +4786,7 @@ async function runFiles() {
   if (run.gaugeWatch?.gauges.some(gw => gw.wse?.length || (gw.section && gw.series.length))) files.push({ path: 'gauge_cells.json', data: JSON.stringify(gaugeCellsRecord(run)) });
   if (run.pointWatch) files.push({ path: 'watch_points.json', data: JSON.stringify(run.pointWatch.record()) });
   if (run.swmmReport) files.push({ path: 'swmm_report.rpt', data: run.swmmReport });
+  { const x = run.coupler?.exchangeRecord?.(); if (x) files.push({ path: 'exchange.json', data: JSON.stringify(x) }); } // Core EXP-2026-713 A2
   if (run.record) { // the 1 m comparison grids (.f32 + ESRI header), control-line hydrographs, new buildings
     const rec = run.record, hdr = CMP.gridHeader(rec.geo);
     for (const [k, v] of [...Object.entries(rec.grids), ['hazard_arr', rec.hazard]]) files.push({ path: `grids/${k}.f32`, data: CMP.encodeF32(v) }, { path: `grids/${k}.hdr`, data: hdr });
@@ -4807,7 +4813,25 @@ const projects = initProjects({ capture: captureProject, layer: () => infra.laye
     for (let i = 0; i < 3600 && !buildError && !(model && device && !$('runBtn').disabled); i++) await new Promise(r => setTimeout(r, 1000));
     if (buildError && !model) throw new Error('Build failed: ' + buildError); // tools/batch.mjs waits, then opens the project again
   };
-  if (pf) projects.open(pf).then(built).then(() => batchUI.opened({ auto: qp.get('batch') === 'run' })).then(st => { window.__batchDone = { ok: true, study: st }; })
+  // require=<layer,...> (tools/batch.mjs --require, Core cycle 5; compound EXP-520 was voided after ?utilities=all fell
+  // back to synthetic drains with only a warning line): a headless open fails, before any run, when a layer it needs did
+  // not load. utilities=all implies require=utilities. Layers: utilities (city inlets), buildings, roads, landcover, soils.
+  const need = new Set([...(qp.get('require') ?? '').split(',').map(x => x.trim()).filter(Boolean), ...(UTIL_OPTS.all ? ['utilities'] : [])]);
+  const missing = () => { if (!model) return []; const m = [];
+    if (need.has('utilities') && !(model.util?.inlets?.length > 0)) m.push('utilities (no city inlets: the utility fetch failed or the area has none; synthetic placement)');
+    if (need.has('buildings') && !(model.osm?.buildings?.length > 0)) m.push('buildings (0 OpenStreetMap buildings)');
+    if (need.has('roads') && !(model.osm?.roads?.length > 0)) m.push('roads (0 OpenStreetMap roads)');
+    if (need.has('landcover') && !model.nlcd) m.push('landcover (NLCD unavailable)');
+    if (need.has('soils') && !(model.soils?.length > 0)) m.push('soils (no soil map units)');
+    for (const k of need) if (!['utilities', 'buildings', 'roads', 'landcover', 'soils'].includes(k)) m.push(`${k} (unknown layer name)`);
+    return m; };
+  const required = () => { if (!qp.get('batch')) return; const m = missing(); // headless runs only; the app itself keeps its warning line
+    if (m.length) throw new Error('Required layer missing, not run: ' + m.join('; ')); };
+  // batch=check (tools/batch.mjs --check, Core cycle 5): open and build, load the storm, report whether it can run; no run
+  if (pf && qp.get('batch') === 'check') projects.open(pf).then(built).then(required).then(() => { const st = currentStorm(), sp = stormProblem(st, { stormSrc, histNote: $('histNote')?.textContent ?? '' });
+    window.__batchDone = { ok: true, check: { stormSrc, storm: st ? { name: st.name ?? null, totalMM: +(st.total ?? 0).toFixed(2), durationMin: st.durationMin ?? null, wl: st.wl ? (st.wl.station ?? st.wl.name ?? true) : null } : null, problem: sp } }; })
+    .catch(e => { log('Opening the project failed: ' + e.message, 'err'); window.__batchDone = { ok: false, error: e.message }; });
+  else if (pf) projects.open(pf).then(built).then(required).then(() => batchUI.opened({ auto: qp.get('batch') === 'run' })).then(st => { window.__batchDone = { ok: true, study: st }; })
     .catch(e => { log('Opening the project failed: ' + e.message, 'err'); window.__batchDone = { ok: false, error: e.message }; });
 }
 window.__floodsim = { batchUI, analyzeRecord, eadFamily, checksOf, loadSaved, damageAssets, saveCheckpoint: () => saveCheckpoint(run), resumeCheckpoint: () => resumeCheckpoint(run), get run() { return run; }, get model() { return model; }, nc, rollLive, captureProject, get records() { return records; }, map, setArea, infra, design, projects, buildPackage, runFiles, rasFiles, reportUI, compareUI, runWindowPair,

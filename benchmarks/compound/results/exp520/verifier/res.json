@@ -1,0 +1,303 @@
+{
+ "step1": {
+  "CB": {
+   "t0_utc": "2025-10-30T04:14:00.000Z",
+   "time_basis": "watch_points t (s from run start) + summary.storm.startUTC",
+   "check_tide_peak_model_utc": "2025-10-30T19:54:00+00:00",
+   "check_tide_peak_gauge_utc": "2025-10-30T19:54:00+00:00",
+   "tide_peak_m": 1.591,
+   "n_records": 1462,
+   "record_dt_s_median": 60.0,
+   "record_gap_max_s": 1255.0,
+   "onset_utc": "2025-10-30T18:39:02+00:00",
+   "onset_t_s": 51902.0,
+   "peak_in": 15.275590551181107,
+   "peak_utc": "2025-10-30T19:58:00+00:00",
+   "peak_t_s": 56640.0,
+   "peak_wse_median_m": 1.6,
+   "wet_cells_at_peak": 19,
+   "max_wet_cells": 19
+  },
+  "TB": {
+   "t0_utc": "2025-10-30T04:14:00.000Z",
+   "time_basis": "watch_points t (s from run start) + summary.storm.startUTC",
+   "check_tide_peak_model_utc": "2025-10-30T19:54:00+00:00",
+   "check_tide_peak_gauge_utc": "2025-10-30T19:54:00+00:00",
+   "tide_peak_m": 1.591,
+   "n_records": 1464,
+   "record_dt_s_median": 60.0,
+   "record_gap_max_s": 1119.0,
+   "onset_utc": "2025-10-30T18:42:20+00:00",
+   "onset_t_s": 52100.0,
+   "peak_in": 14.409448818897642,
+   "peak_utc": "2025-10-30T20:01:16+00:00",
+   "peak_t_s": 56836.0,
+   "peak_wse_median_m": 1.578,
+   "wet_cells_at_peak": 19,
+   "max_wet_cells": 19
+  },
+  "csv_note": "a5_series.csv: one row per UTC minute (floor), max A5 of the watch records in that minute; blank = no record in that minute",
+  "written_utc": "2026-12-16T08:45:05.585945+00:00"
+ },
+ "step2_4": {
+  "logged": {
+   "onset_utc": "2025-10-30T18:59:00+00:00",
+   "peak_in": 10.67,
+   "peak_time": null,
+   "source": "EXP-2026-513 result table, 30 Oct 2025 row; column header \"Flood start (UTC)\"",
+   "time_basis": "UTC: column header says UTC, and the same row gives Inwood HW 1.591 m at 20:00, which matches the gauge record peak 19:54Z in summary.json (in EDT it would be 15:54)"
+  },
+  "a": {
+   "CB_onset_utc": "2025-10-30T18:39:02+00:00",
+   "TB_onset_utc": "2025-10-30T18:42:20+00:00",
+   "CB_minus_logged_min": -19.966666666666665,
+   "TB_minus_logged_min": -16.666666666666668,
+   "pass": true
+  },
+  "b": {
+   "CB_peak_in": 15.275590551181107,
+   "TB_peak_in": 14.409448818897642,
+   "CB_miss_in": 4.605590551181107,
+   "TB_miss_in": 3.7394488188976425,
+   "needed_abs_CB_miss_max_in": 2.7394488188976425,
+   "pass": false
+  },
+  "c": {
+   "CB": {
+    "offsite_free_n": 0,
+    "offsite_free_outM3": 0,
+    "books_outletsOffsite": 0,
+    "edge_net_inflow_m3": 4635.7575883318905,
+    "stageBackflow_m3": 1231,
+    "tide_inflow_m3": 5866.7575883318905,
+    "initial_tidal_water_m3": 420418.3792922178,
+    "free_offsite_loss_pct": 0.0,
+    "gated_offsite_outfall_discharge_m3 (books.outfalls)": 19103.1515236114,
+    "gated_offsite_share_of_tide_inflow_pct": 325.61685455701684
+   },
+   "TB": {
+    "offsite_free_n": 0,
+    "offsite_free_outM3": 0,
+    "books_outletsOffsite": 0,
+    "edge_net_inflow_m3": 25495.601239230178,
+    "stageBackflow_m3": 3287,
+    "tide_inflow_m3": 28782.601239230178,
+    "initial_tidal_water_m3": 420418.3792922178,
+    "free_offsite_loss_pct": 0.0,
+    "gated_offsite_outfall_discharge_m3 (books.outfalls)": 296.67404803746876,
+    "gated_offsite_share_of_tide_inflow_pct": 1.030740917304956
+   },
+   "pass": true
+  },
+  "d": {
+   "CB": {
+    "combinedRel_fraction": -0.002595583017166658,
+    "combined_pct": -0.25955830171666583,
+    "combined_residual_m3_approx": -1285.840080145393,
+    "denominator_m3_approx": 495395.4744044433,
+    "swmm_errorPct": -3.969,
+    "swmm_residual_m3": -1286.0,
+    "residual_pct_of_inflows_excl_initial_water": -1.7454978144104139,
+    "stageBackflowGrossM3": 1232,
+    "stageNettedM3": 0.3,
+    "multiPipeReturns": 0,
+    "surface_rel": 5.803987049919972e-06
+   },
+   "TB": {
+    "combinedRel_fraction": -0.001660085062635301,
+    "combined_pct": -0.1660085062635301,
+    "combined_residual_m3_approx": -747.8882094185024,
+    "denominator_m3_approx": 450511.980531448,
+    "swmm_errorPct": -10.403,
+    "swmm_residual_m3": -752.0,
+    "residual_pct_of_inflows_excl_initial_water": -2.598403817647807,
+    "stageBackflowGrossM3": 3287,
+    "stageNettedM3": 0.4,
+    "multiPipeReturns": 0,
+    "surface_rel": -8.732647024168903e-06
+   },
+   "pass": false
+  },
+  "e": {
+   "I_peak_in": 0.8661417322834648,
+   "I_at_logged_peak_time": null,
+   "note": "the EXP-513 row gives no logged peak time",
+   "I_at_Inwood_HW_2000Z_in": 1.0236220472440944,
+   "I_at_logged_onset_1859Z_in": 0.07874015748031526,
+   "I_at_CB_peak_time_in": 1.2598425196850407,
+   "pass": true
+  },
+  "verdict": "FAIL on b: coupling adds no skill here (also failing d: books fault, hand to Core)",
+  "gpu_h": {
+   "CB": 0.352214555555549,
+   "TB": 0.33460791666666667
+  },
+  "gpu_stop_0p5h_hit": false,
+  "A3": {
+   "CB": {
+    "50m": {
+     "exchange_all_m3": 884.6743790977795,
+     "exchange_J216_J303_m3": 52.30422332591107,
+     "share_pct": 5.912257047531168,
+     "share_intake_only_pct": 8.35675502696088
+    },
+    "100m": {
+     "exchange_all_m3": 2110.147944025949,
+     "exchange_J216_J303_m3": 130.85253650757616,
+     "share_pct": 6.2011072199005515,
+     "share_intake_only_pct": 7.984947172476115
+    },
+    "200m": {
+     "exchange_all_m3": 5925.3168821576,
+     "exchange_J216_J303_m3": 130.85253650757616,
+     "share_pct": 2.208363520634672,
+     "share_intake_only_pct": 2.7441220107028457
+    },
+    "label": "not grate-placement-sensitive"
+   },
+   "TB": {
+    "50m": {
+     "exchange_all_m3": 793.4318205212508,
+     "exchange_J216_J303_m3": 21.649081907925762,
+     "share_pct": 2.7285371405577408,
+     "share_intake_only_pct": 2.248864856959487
+    },
+    "100m": {
+     "exchange_all_m3": 1443.8051818452063,
+     "exchange_J216_J303_m3": 21.649081907925762,
+     "share_pct": 1.4994461981538176,
+     "share_intake_only_pct": 1.2557360438705876
+    },
+    "200m": {
+     "exchange_all_m3": 2932.6584623298313,
+     "exchange_J216_J303_m3": 21.649081907925762,
+     "share_pct": 0.7382067221945371,
+     "share_intake_only_pct": 0.6078874511836568
+    },
+    "label": "not grate-placement-sensitive"
+   }
+  },
+  "A5_flapgate": {
+   "CB": {
+    "O157X_series_col": 3,
+    "open_fraction_of_10s_rows": 0.22533783783783784,
+    "open_hours": 5.558333333333334,
+    "O157X_volume_m3_from_series": 539.5726509939981,
+    "O157X_peak_flow_m3s": 0.14931237058069535,
+    "O157X_peak_flow_utc": "2025-10-30T21:14:22+00:00",
+    "open_periods_ge_5min_utc": [
+     [
+      "04:22:12Z",
+      "04:40:02Z"
+     ],
+     [
+      "20:15:52Z",
+      "21:55:12Z"
+     ],
+     [
+      "21:56:12Z",
+      "22:37:02Z"
+     ],
+     [
+      "22:37:42Z",
+      "22:43:32Z"
+     ],
+     [
+      "22:44:02Z",
+      "23:14:12Z"
+     ],
+     [
+      "23:14:32Z",
+      "23:48:32Z"
+     ],
+     [
+      "23:50:32Z",
+      "00:08:12Z"
+     ],
+     [
+      "00:08:42Z",
+      "00:19:02Z"
+     ],
+     [
+      "00:31:32Z",
+      "00:36:42Z"
+     ],
+     [
+      "00:47:02Z",
+      "01:07:32Z"
+     ],
+     [
+      "01:12:42Z",
+      "01:48:42Z"
+     ]
+    ],
+    "n_open_periods": 26,
+    "J157_maxHead_m": 1.5116084835058876,
+    "J157_tMax_utc": "2025-10-30T19:52:04+00:00",
+    "J157_surchargedS": 0,
+    "J157_ground_m": 2.164914131164551,
+    "J157_invert_m": -2.2498072964673264,
+    "J157_dist_to_sensor_m": 462.2695605250197,
+    "O157X_maxHead_m": 1.5910560000000002,
+    "TB_street_wse_at_J157_tMax_m": 1.533,
+    "TB_street_wse_max_m": 1.578,
+    "lowest_ground_19cells_m": 1.189,
+    "TB_minutes_with_street_wse_ge_J157_maxHead": 25.0,
+    "series_note": "hgl.json saves only maxHead and its time per node; no head time series"
+   },
+   "TB": {
+    "O157X_series_col": 3,
+    "open_fraction_of_10s_rows": 0.0016891891891891893,
+    "open_hours": 0.041666666666666664,
+    "O157X_volume_m3_from_series": 0.004775226569520145,
+    "O157X_peak_flow_m3s": 0.00017363802162116172,
+    "O157X_peak_flow_utc": "2025-10-30T19:43:32+00:00",
+    "open_periods_ge_5min_utc": [],
+    "n_open_periods": 1,
+    "J157_maxHead_m": -0.8526462895080466,
+    "J157_tMax_utc": "2025-10-30T20:29:06+00:00",
+    "J157_surchargedS": 0,
+    "J157_ground_m": 2.164914131164551,
+    "J157_invert_m": -2.2498072964673264,
+    "J157_dist_to_sensor_m": 462.2695605250197,
+    "O157X_maxHead_m": 1.5910560000000002,
+    "TB_street_wse_at_J157_tMax_m": 1.284,
+    "TB_street_wse_max_m": 1.578,
+    "lowest_ground_19cells_m": 1.189,
+    "TB_minutes_with_street_wse_ge_J157_maxHead": 1464.0,
+    "series_note": "hgl.json saves only maxHead and its time per node; no head time series"
+   }
+  },
+  "stage_edge": {
+   "file_d_m": 753.1,
+   "recomputed_m_from_cell_centre": 753.1136387136204,
+   "nearest_cell_IJ": [
+    250,
+    0
+   ],
+   "n_stage_cells": 362,
+   "summary_edgeCells": 362,
+   "domain_m": [
+    1208,
+    1080
+   ],
+   "sensor_fine_xy": [
+    708.3945503444411,
+    724.9942356841639
+   ],
+   "sensor_to_north_edge_m": 724.9942356841639,
+   "sensor_to_south_edge_m": 355.00576431583613,
+   "sensor_to_west_edge_m": 708.3945503444411,
+   "sensor_to_east_edge_m": 499.6054496555589
+  }
+ },
+ "identity": {
+  "commit": "e0054b544831 (both summaries)",
+  "run_inp_sha256_CB_TB": "ef3da97e...ca41 (identical)",
+  "buildB_sha256": "fe923cc1...c76 (raw/CB520-A6.inp, TB520-A6.inp)",
+  "run_vs_buildB": "identical apart from TITLE, END_DATE/END_TIME and junction initial depths (tide-start)",
+  "utilityInlets": "472 faec1a20",
+  "utilityOutfalls": "12 31651a87"
+ },
+ "order": "step 1 (res.json step1 + a5_series.csv) written before EXP-513 was opened"
+}

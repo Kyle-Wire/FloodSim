@@ -1303,6 +1303,16 @@ backflow is booked as water the external level pushed in (`totals.stageBackflow`
 `summary.json` `coupling.stageBackflowM3`, with `stageBackflowGrossM3`, `stageNettedM3` (backflow cancelled against outflow inside one cell's 2 s interval, which books as a loss of that size) and `multiPipeReturns`). Sandbox K3, K6, K12 book the backflow within about 1 %. Test:
 `tests/run-coupler-tests.mjs`.
 
+*Pipe books start at the tide* (`startStage`, off by default, experimental; 16 Dec 2026, `experiments/proposed/EXP-2026-713-*`):
+SWMM books its Initial Stored Volume when it starts, before the coupler's first exchange puts the tide (or river
+level) on the outfalls, so those outfalls sit at their normal depth (about 0) in the start and the first routing step
+fills the outfall half of each of their conduits unbooked. Tidal EXP-305 A3 (edgemere build B, 36 tide outfalls, SWMM
+alone) booked -40.9 % this way: 1,070 m³ appeared in the first step. With `startStage` the app passes the starting
+level to `SWMM.open(inp, { outfallStages })` (`startStages(net, stage)` in `src/coupler.js`: the toStream and tideGate
+outfalls at max(stage, invert)), set between swmm_open and swmm_start so SWMM's own start uses it: A3 -2.1 % raw,
+-1.5 % with the shaft and outfall-half terms, heads after the first hour within 1.3 cm. Not yet on by default: gated
+outfalls (sandbox K7, K14) book -1.2 -> +1.6 % with it. Tests: `tests/run-swmm-tests.mjs`, `tests/run-coupler-tests.mjs`.
+
 **Compound flooding and sea-level rise** (Storm → under the design storm; `src/compound.js`, report section
 `app/report-compound.js`). Where a tide gauge was found, its NOAA CO-OPS station datums, sea-level rise projections and
 extreme water levels load with the model:
@@ -1472,8 +1482,11 @@ modelled street get a lateral (≤ 60 m) or are reported unconnected. PWD does n
 synthetic and the tier is labelled 2+. Add a city by appending its ArcGIS layer URLs to `UTILITIES`.
 Each entry says whether its publisher allows commercial use (`commercial`). Build uses only those marked `true`; open
 the page with `?utilities=all` to include the rest for research. The City of Philadelphia's terms prohibit commercial
-use without its written permission, and NYC's have not been read, so both are skipped by default and those areas get
-FloodSim's own inlet placement like everywhere else (23 Nov 2026).
+use without its written permission, so it is skipped by default and gets FloodSim's own inlet placement like everywhere
+else (23 Nov 2026). NYC DEP's catch basins and outfalls are used by default since 11 Dec 2026 (Kyle's decision: the NYC
+Open Data FAQ says there are "no restrictions on the use of Open Data"; credit NYC DEP / NYC Open Data). DEP publishes no
+mains, so NYC pipes stay synthetic. Projects built before that date keep their assumed grates until rebuilt;
+`?utilities=none` builds with FloodSim's own placement everywhere (the A/B baseline).
 A mapped outfall is not a node of its own: the street manhole within 50 m of it becomes a free outfall, which can stand
 well inland. With **shore outfalls** on (`shoreOutfalls`, off by default) the mapped point itself is tested: if open
 water (bay, tidal creek, pond) lies within the shore distance (30 m) of it, the nearest street manhole discharges on that
@@ -1657,7 +1670,7 @@ own terrain (.hdf) and mesh from these; no RAS project, plan, geometry or unstea
 under the request's own key, so the app sees an ordinary Overpass answer. A box no extract covers falls through to the
 public servers as before; with the variable unset nothing changes. Ways come back whole when a node is in the box or a
 segment crosses it, building multipolygons with their members' geometry. `--compare <overpass answer.json>` prints
-how an extract's answer differs from a saved Overpass one. The data is as old as the extract: its replication
+how an extract's answer differs from a saved Overpass one. Every extract whose header box covers the query is read and the fullest answer is kept (16 Dec 2026: a smaller neighbouring state's extract "covered" a Philadelphia box with one river way, and the model was built with no buildings or roads). The data is as old as the extract: its replication
 timestamp rides in the answer (`osm3s.timestamp_osm_base`). Why: overpass-api.de banned the build machine's address
 and the mirrors fail for hours; it also keeps the boxes being built off other people's servers. Test:
 `tests/run-osmlocal-tests.mjs`.
@@ -1728,6 +1741,16 @@ One scheme, written twice: a fp64 CPU reference (`src/solver-cpu.js`) and WGSL c
   speed modes (local inertial). In the app it is the "Thin-film sheet flow fix" checkbox (Area and model → Terrain
   and channels, input id `thinFilm`); a batch study runs it as the `thin-film` variant, and the run's `summary.json`
   records `solver.thinFilm` only when it is on, so earlier runs keep their record.
+- Shallow overflow at bed steps (FLD-E6, Core EXP-2026-707, CPU and GPU, opt-in `stepEnergy`, default off; GPU suite
+  section `stepenergy`): where hydrostatic reconstruction lifts a face onto a step's top, a subcritical approach climbing
+  it carries its own discharge and total head onto the top (Bernoulli; critical when the head cannot carry it), the step's
+  force balances the change, and faces beside a step taller than the thinner column go first order. A 5 cm head over a
+  one-cell step passes 0.99-1.03 of the ideal weir (off 0.53-0.81); sea level's 602 short-crest boxes go from 0.70-0.83
+  to 0.95-1.03 of their reference. Still water is untouched. Not exposed in the app yet.
+- Stage-edge ghosts on the GPU (Core EXP-2026-710, opt-in `stageEdge`, GPU only, default off): both ghost layers of a
+  water-level boundary carry the edge cell's velocity, as the CPU's do. Without it a wall-bounded stage edge mirrors and
+  the outer layer takes the second interior cell's velocity: GPU and CPU then differ near the edge (1.2 % of a step-weir
+  discharge, 3x at a 45-degree corner cell). Off until the tidal, surge, sea-level and compound owners rerun a case.
 - Rainfall (with optional per-cell multiplier for roof routing) and constant-capacity infiltration sources;
   buildings as reflective wall cells; wall / open (transmissive) / outflow-only boundaries
 - Full mass accounting: rain, infiltration, boundary outflow, storage (and clipped volume, which is now zero). Depth

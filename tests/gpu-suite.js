@@ -10,6 +10,7 @@ import { lineFaces } from '../src/compare.js';
 import { OutletLinks, rating, stageStorage, modifiedPuls } from '../src/stormwater.js';
 import { LinkHub } from '../src/links.js';
 import { CH, channel, handAfflux } from '../benchmarks/physics/bridge/channel.mjs';
+import { weirScene, diagScene } from '../benchmarks/core/exp707/scene.mjs';
 
 export async function runGpuSuite(device, log = console.log, { only } = {}) {
   const results = {};
@@ -140,6 +141,50 @@ export async function runGpuSuite(device, log = console.log, { only } = {}) {
     return r;
   }
   if (only === 'stagehead') { await stageHead(); return results; }
+  // stepEnergy (Core EXP-2026-707 A3/A5, FLD-E6): the step-weir scene (stageHead reservoir, 900 s; GPU with stageEdge,
+  // EXP-2026-710, so its stage ghosts are the CPU's) on the GPU against the CPU,
+  // on and off: q within 1 %, the on/off ratio within 2 % of the CPU's; still water over steps drifts no more with it
+  // on than off; absent vs false bit-identical; a 45-degree step (2D) on the GPU against the CPU
+  async function stepEnergy() {
+    const T = 900, rows = [], bad = [];
+    async function gpuRun(o, sc, H, t = T) { const g = new GPUSolver(device, { ...sc.opts, stageHead: true, stageEdge: true, ...o }); g.setDepth(sc.depth); g.setStage(H); await g.advance(t); const st = await g.readState(); g.destroy(); return st; }
+    function cpuRun(o, sc, H, t = T) { const c = new CPUSolver({ ...sc.opts, stageHead: true, ...o }); c.setDepth(sc.depth); c.setStage(H); c.run(t); return c; }
+    for (const [H, dz, ramp] of [[0.05, 0.5, 1], [0.05, 2.0, 1], [0.1, 0.5, 1], [0.2, 0.1, 1], [0.2, 2.0, 1], [0.05, 0.5, 10]]) {
+      const sc = weirScene({ H, dz, ramp }), r = { H, dz, ramp };
+      for (const se of [false, true]) {
+        const gs = await gpuRun({ stepEnergy: se }, sc, H), c = cpuRun({ stepEnergy: se }, sc, H), k = se ? 'on' : 'off';
+        r[k] = { gpu: gs.hu[sc.qAt] / sc.ref, cpu: c.hu[c.idx(2, 1)] / sc.ref, books: gs.mass.rel };
+        if (Math.abs(r[k].gpu / r[k].cpu - 1) > 0.01) bad.push(`H ${H} dz ${dz} ramp ${ramp} ${k}: GPU/CPU ${(r[k].gpu / r[k].cpu).toFixed(4)}`);
+        if (!(Math.abs(gs.mass.rel) < 1e-5)) bad.push(`H ${H} dz ${dz} ramp ${ramp} ${k}: books ${gs.mass.rel}`);
+      }
+      const og = r.on.gpu / r.off.gpu, oc = r.on.cpu / r.off.cpu; if (Math.abs(og / oc - 1) > 0.02) bad.push(`H ${H} dz ${dz} ramp ${ramp}: on/off GPU ${og.toFixed(3)} CPU ${oc.toFixed(3)}`);
+      rows.push(r);
+      log(`stepEnergy H ${H} dz ${dz} ramp ${ramp}: q/q0 off GPU ${r.off.gpu.toFixed(4)} CPU ${r.off.cpu.toFixed(4)}; on GPU ${r.on.gpu.toFixed(4)} CPU ${r.on.cpu.toFixed(4)}  GPU/CPU on ${(r.on.gpu / r.on.cpu).toFixed(4)}  books ${r.on.books.toExponential(1)}`);
+    }
+    // still water over steps (the CPU atRest scene)
+    const nx = 20, ny = 3, z = new Float64Array(nx * ny); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) z[j * nx + i] = [0, 0.3, -0.2, 0.5, 0.1][i % 5];
+    async function rest(o) { const g = new GPUSolver(device, { nx, ny, dx: 1, z, manning: 0.03, ...o }); g.setDepth((x, y, zz) => Math.max(0, 0.4 - zz)); await g.advance(600); const st = await g.readState(); g.destroy(); let m = 0; for (let q = 0; q < st.h.length; q++) if (st.h[q] > 1e-4) m = Math.max(m, Math.hypot(st.hu[q], st.hv[q]) / st.h[q]); return m; }
+    const vOff = await rest({}), vOn = await rest({ stepEnergy: true });
+    if (vOn > vOff + 1e-6) bad.push(`still water: on ${vOn} vs off ${vOff}`);
+    // absent vs false, 120 s of the H 0.05 / dz 0.5 step
+    const sc0 = weirScene({ H: 0.05, dz: 0.5 }), sa = await gpuRun({}, sc0, 0.05, 120), sb = await gpuRun({ stepEnergy: false }, sc0, 0.05, 120);
+    const idt = (x, y) => ['h', 'hu', 'hv'].every(k => x[k].every((v, q) => Object.is(v, y[k][q])));
+    const same = idt(sa, sb); if (!same) bad.push('absent vs false differ');
+    // EXP-2026-710: stageEdge absent vs false identical too (the old GPU ghost)
+    const ea = await gpuRun({ stageEdge: undefined }, sc0, 0.05, 120), eb = await gpuRun({ stageEdge: false }, sc0, 0.05, 120); if (!idt(ea, eb)) bad.push('stageEdge absent vs false differ');
+    // 45-degree step, H 0.05 / dz 0.5: discharge magnitude at cell (3,3) and the stored volume, GPU vs CPU, on and off
+    const dg = {};
+    for (const se of [false, true]) {
+      const sc = diagScene({ H: 0.05, dz: 0.5 }), gs = await gpuRun({ stepEnergy: se }, sc, 0.05), c = cpuRun({ stepEnergy: se }, sc, 0.05), q = 3 * sc.nx + 3;
+      let vg = 0, vc = 0; for (let j = 0; j < sc.ny; j++) for (let i = 0; i < sc.nx; i++) { vg += gs.h[j * sc.nx + i]; vc += c.h[c.idx(i, j)]; }
+      const k = se ? 'on' : 'off'; dg[k] = { qGpu: Math.hypot(gs.hu[q], gs.hv[q]), qCpu: Math.hypot(c.hu[c.idx(3, 3)], c.hv[c.idx(3, 3)]), volGpu: vg, volCpu: vc };
+      if (Math.abs(dg[k].qGpu / dg[k].qCpu - 1) > 0.01) bad.push(`45-degree ${k}: q GPU/CPU ${(dg[k].qGpu / dg[k].qCpu).toFixed(4)}`);
+    }
+    log(`stepEnergy still water vmax off ${vOff.toExponential(2)} on ${vOn.toExponential(2)}; absent = false ${same}; 45-degree q GPU/CPU off ${(dg.off.qGpu / dg.off.qCpu).toFixed(4)} on ${(dg.on.qGpu / dg.on.qCpu).toFixed(4)} (on/off GPU ${(dg.on.qGpu / dg.off.qGpu).toFixed(3)} CPU ${(dg.on.qCpu / dg.off.qCpu).toFixed(3)}), volume GPU/CPU on ${(dg.on.volGpu / dg.on.volCpu).toFixed(4)}`);
+    results.stepEnergy = { rows, stillOff: vOff, stillOn: vOn, offIdentical: same, diag: dg, bad };
+    if (bad.length) throw new Error(`stepEnergy: ${bad.join('; ')}`);
+  }
+  if (only === 'stepenergy') { await stepEnergy(); return results; }
 
 
   // Dam breaks
@@ -157,6 +202,7 @@ export async function runGpuSuite(device, log = console.log, { only } = {}) {
   await bridgeLoss();
   await wallFriction();
   await stageHead();
+  await stepEnergy();
 
   // Lake at rest
   for (const [name, bump] of [['lakeSubmerged', 0.8], ['lakeIsland', 1.2]]) {
