@@ -23,3 +23,13 @@ folder's `infrastructure.geojson` (saved with every run) and takes `--city`, `--
 utilityData records only the in-order hash, so a layer imported in another order needs `--city-points`; a layer whose
 inlets carry a utility `system`/`type` other than NYC's unset ones would need those keys mapped. Not changed: the app's
 summary (adding a layer hash to utilityData would change every drainage fingerprint). Next: ponding reruns its 4 runs.
+
+## A1 (16 Dec 2026, Core cycle 5): --city-points fixed (tool bug reported by ponding)
+Ponding's EXP-210 re-check: `--city-hash` passes its 4 layer runs; `--city-points` failed them all because it read
+p.lon/p.lat and the saved `box-basins.json` files are raw NYC Open Data records (the_geom, longitude, latitude), so it
+hashed 94 empty points (088300cd at both E108 and Linden). A hash of raw records could never equal the app's hash anyway
+(the app's form carries system and type, in its own order). Fix: `--city-points` now matches by POSITION, not hash
+(`matchPoints`: distinct layer inlet places vs city basin records read by `recordLonLat` from lon/lat, longitude/latitude,
+the_geom or GeoJSON; pass when every layer place is within 1.5 m of a city basin and every city basin within 1.5 m of a
+layer place). `--city-hash` / `--city` unchanged. tests/run-verify-tests.mjs: 6 new checks (raw forms, order, a 5 m move
+fails, a missing basin fails, records with no position fail), all pass. Not yet run on ponding's saved files (on THE-COW).
