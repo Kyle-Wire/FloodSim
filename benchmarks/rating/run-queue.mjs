@@ -58,8 +58,11 @@ for (const p of queue) {
     if (fresh) {
       const d = path.join(projectsDir, p, 'runs', fresh), s = path.join(d, 'summary.json');
       if (fs.existsSync(path.join(d, 'gauge_cells.json')) && fs.existsSync(s) && Date.now() - fs.statSync(s).mtimeMs > 15e3) { filed = fresh; break; }
+      // EXP-2026-700: a finished run with no gauge_cells.json (its gauge had no watched cell) is never filed: skip it, don't wait
+      if (!fs.existsSync(path.join(d, 'gauge_cells.json')) && fs.existsSync(s) && Date.now() - fs.statSync(s).mtimeMs > 60e3) { say(`${p}: FAILED, run ${fresh} saved without gauge_cells.json (the gauge had no watched cell: see the app log)`); break; }
     }
   }
+  if (!filed) continue;
   say(`${p}: filed ${filed}`);
   const r = spawnSync(process.execPath, [path.join(root, 'benchmarks', 'rating', 'score.mjs'), p, '--run', filed], { encoding: 'utf8' });
   console.log(r.stdout + r.stderr);
