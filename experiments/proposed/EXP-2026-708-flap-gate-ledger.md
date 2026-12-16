@@ -342,3 +342,23 @@ same Inwood record, compound TB523's replay (Edgemere, 30 Oct 2025, 24.6 h, logg
   +5.8 %; the rest is J0's shaft water (K5 shaft 1.08 m3 = 7.1 pt, EXP-701's reading term): A7 + shaft about -1.3 %.
   The 3.9 % is the coupler: it reads an outfall's INFLOW (the pipe's flow into the end) as discharge and puts it on the
   channel cell, but behind a shut gate that flow is pipe water filling the end, not water leaving.
+
+## A9 (16 Dec 2026 ~19:50Z; written and pushed before any A9 build or run; seen: A8 result and its post hoc K5 traces)
+1. **Change (two parts, one candidate).** (i) SWMM patch A9 = A7 (the end node's own MIN_SURFAREA column is in SWMM's
+   storage, so a surcharged shut end books its water) + toolkit property 309 `NODE_GATEFLOW`: a flap-gated outfall's
+   gate discharge while the patch holds its end (dynwave_flapQ), else its INFLOW. (ii) Coupler option `gateFlow` (off,
+   needs the patched build): a gated outfall's discharge put on its cell is GATEFLOW, not INFLOW, under both rules
+   ('local' reads it in place of the signed pipe flow at a gated outfall; a shut flap passes no backflow). Start state
+   G as A8. SWMM's shaft water (EXP-701) is a known reading term the patch does not touch, so the sandbox books line is
+   the shaft-corrected error (`COMPOUND_SHAFT=1`, correctedPct); raw is reported beside it.
+2. **Unseen set (fixed now, variants of compound cases scored by those cases' own rules; Core harness
+   `benchmarks/core/exp708/a9/kvar.mjs`, both outfall rules):** V1 = K5 with the tide held at 1.3 m; V2 = K5 at 2.0 m;
+   V3 = K9 with river 20 m3/s; V4 = K14 with the tide falling over 2 h (1.5 m to -0.8 m from 2 h to 4 h, 6 h run).
+3. **Prediction.** V1-V4: every case check passes (bowl band, < 2 % of the rain through a shut gate, sag dry at the end
+   for V4), surface books, and |correctedPct| <= 1 %. Regressions on the same build: K5/K9 local (now seen) pass every
+   check; K7/K14/K9 stage still pass; ungated K cases identical to vendored; TB523 G and window 2026-04-19 14:30Z within
+   0.1 pt of A8; npm suites pass; single pipe/falling tide within 0.1 pt of A6 (stage 0 stays open).
+4. **Pass line.** All of 3; any miss = FAIL. Window 2026-04-18 01:00Z (-1.08 %, A8) is now seen: reported, not scored.
+   A pass makes the A9 build + G + gateFlow the candidate for the tidal and compound owners' reruns; vendoring still
+   needs the stage-0 miss inside 1 % and CHI D102's steps.
+5. **Cost.** Cloud CPU ~45 min; no GPU, no THE-COW job. Standing approval 12 Dec (T1-T2, DEV), pre-registered here.
