@@ -34,3 +34,11 @@ Why this and not a lighter test: EXP-516/517/519 answer rain share in the networ
 - Core EXP-710: GPU stage-edge ghosts differ from CPU (up to 3x at a corner cell); stageEdge stays off (not a default). Print the edge-cell distance to the sensor beside the result.
 
 ## Result (append only, never edit the lines above)
+
+### Attempt 1 VOID (16 Dec 2026, CB520 05:52-06:14Z, 1,349 GPU s = 0.37 GPU h; nothing scored, no sensor depths read)
+The run itself completed (52 mm rain, Inwood 01311850 peak 1.59 m, 362 edge cells), but `verify.mjs --want cityDrains` FAILED: 0 city inlets / 0 city outfalls, synthetic network (205 inlets, 30 outfalls) instead of build B (472 city basins, ROC-651). Cause: the NYC DEP layer loads only with `?utilities=all` (src/utilities.js `commercial: null`), and the batch runner (tools/batch.mjs via probe-run.mjs) opens `map.html?project=..&batch=run` with no way to pass it; the pre-run identity check had opened the page with the flag, so it matched while the run did not. TB520 did not start. Record keeping: the spurious exp.py gate lines of 03:04-03:05Z were removed by restoring the pre-check record with Kyle's go-ahead at the prompt (copy kept as exp520-record-wrongly-running.json); the relayed approval was recorded at 04:57Z. The void run is kept, moved to a dated folder beside the project (not deleted).
+
+### A6 (before any rerun)
+- Fix: this branch merges FloodSim PR 67 (304701b): `nycdep.commercial` = true on Kyle's 11 Dec licence decision (NYC Open Data FAQ: no restrictions on use; credit NYC DEP / NYC Open Data), so batch runs load the city layer by default. phase 1 tests pass in the cloud.
+- Identity check is now done the way the run is made: a batch-runner `--check` build (no URL flag) must give .inp fe923cc1...c76 and cityDrains OK before the gate.
+- GPU: 0.37 GPU h spent on the void attempt. Rerun CB + TB each with the 0.5 GPU h stop; total cap requested from the coordinator: 1.4 GPU h (0.37 + 2 x 0.5).
