@@ -21,3 +21,17 @@ onset within 0.08 m; at 6 Rockaway bay-side sensors (Beach Channel Dr, Beach 35-
 5. **Cost.** Minutes. Standing approval (rule 9).
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~18:35Z, cloud CPU, `benchmarks/slr/northeast/exp620_basins.py` -> `results/exp620-result.json`. Data
+note: the proposal named 8rjn-kpsh as the catch basins; that id is DEP's Citywide Outfalls. Basins are NYCDEP Citywide
+Catch Basins 2w2g-fk3i (the layer FloodSim's `src/utilities.js` reads for NYC inlets). Both were counted: basins within
+50 m and 100 m of each sensor, outfalls within 500 m.
+
+**FAIL.** Best single threshold (≥ 5 basins within 50 m) puts 9 of 12 in the right kind (need 11). The prediction was
+wrong: Hamilton Beach is not undrained. Its land-path sensors have 0-6 basins within 50 m and 21-66 outfalls within
+500 m (the most of any group), while two of the drain-path-looking Rockaway sensors (Beach 84 St, both) have no basin
+within 50 m and 0-5 within 100 m. So "the drains" is not what separates the kinds, as far as DEP's maps show.
+What the Rockaway six share: deep hollows (0.49-0.91 m below the spill), all on the bay side of a barrier island of
+sand, flooding when the tide is 0.1-0.2 m above their own ground (bathtub-like). Candidate paths, untested: gaps or
+seepage through bulkheads narrower than the 1 m lidar cell, the barrier island's water table rising with the tide, or
+lidar from 2013-14 not matching today's shore. Next cheapest step: find each Rockaway hollow's 1 m spill cell and what
+it is (a bulkhead line one or two cells wide vs a broad rise), EXP-2026-621.
