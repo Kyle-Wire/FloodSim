@@ -124,3 +124,24 @@ A1 showed the SWMM flap orifice into an outfall makes water on a falling stage, 
    byte-identical, npm test passes. Any miss = FAIL, option stays off. A pass does not flip a default (owners' real-box
    reruns, then Kyle).
 4. **Cost.** Cloud CPU, minutes. No GPU. Standing approval (T1-T2, DEV).
+
+## A2 result (append only; 16 Dec 2026 ~18:00Z, cloud CPU, seconds; `benchmarks/core/exp708/a2-single.{mjs,json}`)
+**FAIL on (a); (b) passes. gateMirror is not built into the coupler.**
+- (a) FAIL. Stage 1.5 with the rule per step: J0 at 40 min 0.709 m (control 0.454, off 0.944), **68 % of the inflow
+  leaks out through the "shut" gate** (81.5 of 120 m3), raw -48.5 %. Per 60 s: leak 79 %. Mirroring the upstream head
+  puts the outlet end at the upstream level, so the pipe still has its friction slope downhill and flows as if free.
+  Free case (-0.2) identical to off (PASS); stage 0 identical (the pipe never stands below it).
+- (b) PASS. Falling tide (K7 single pipe): out 12.001 for 12.0 m3 in, raw 0.000 %, J0 empty from hour 1 (off: J0 stood
+  at the rim 1.5 m for 2 h and SWMM booked -21.7 %). But that is the same leak: water left while the tide was 1.5 m.
+- Reading: the mirrored stage must sit at or just above the pipe's own level so the flap stays shut. Next: A3.
+
+## A3 (16 Dec 2026 ~18:05Z; written and pushed before any A3 run; seen: the A2 result above)
+1. **Change.** Shut-gate stage = min(external level, upstream head + m), m = 0.01 m (a margin that keeps the gate's
+   head difference against outflow; the outlet half then holds at most m too much water: ~1 m3 on the 200 m pipe).
+   Everything else as A2.
+2. **Prediction.** Stage 1.5: J0 at 40 min 0.45-0.47 m (control 0.454), leak <= 1 % (gate shut), raw |error| <= 2 %,
+   bookedPct within 1 %; stage 0.4: J0 follows the control until it reaches ~0.4 m, then the gate opens (out > 0);
+   free and 0 identical to off. Falling tide: J0 holds the rain (no out while the tide is above the pipe level), drains
+   after the tide falls below it, out <= in + 0.5 m3, raw |error| <= 1 %. Per 60 s instead of per step: leak <= 5 %.
+3. **Pass line.** As A2 (a) and (b) with leak <= 1 % and J0 within 0.01 m of the control (0.4539 +- 0.01); then (c)-(e)
+   on the coupler build. Any miss = FAIL, stays off.
