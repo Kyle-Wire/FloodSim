@@ -122,8 +122,9 @@ Scene: a 20 m wide dead-end street, flat at 1.23 m, 140 m long, walls on three s
 `1.40 − 0.9·(1 − cos(2π(t − 2 h)/12.42 h))` m for 4 h (peak 1.40 m at 2 h; above the street for about 2.5 h).
 Manning n 0.02, cells 2 m (the grid CI ran on). No rain, no drains, no infiltration.
 
-Expected: a street with no sink fills to the tide. A separate 1-D zero-inertia solver in the script (0.5 m cells,
-written without the FloodSim solver) gives the reference peak level 130 m from the bay.
+Expected: a street with no sink fills to the tide. A separate 1-D local-inertial solver in the script (0.5 m cells,
+written without the FloodSim solver) gives the reference peak level 130 m from the bay. (Changed before any result:
+the first reference, an explicit zero-inertia scheme, needs a 4e-5 s step on a flat surface and never finished.)
 
 Pass rules: (a) the reference peak at 130 m is within 0.02 m of 1.40 m (if not, the scene itself loses head and the
 case says nothing); (b) FloodSim's peak level at 130 m is within 0.02 m of the reference; (c) FloodSim's front

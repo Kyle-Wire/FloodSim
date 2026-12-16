@@ -119,3 +119,11 @@ Answer in CASES.md before the run. Levels are right under both rules (locked at 
 about 2.6 m³ on 223 m³. So K7's pipe-book miss is not special to an outfall inside the area or to 'local'; it belongs
 to a gate held shut by a stage while its manhole is full. The limit is not moved. Count: 'stage' 4 of 14, 'local' 11 of
 14 (K7, K8, K14). The gate itself works, which is what the real-storm variant below relies on.
+
+## Sheet case S1 (11 Dec 2026): pass
+
+`node benchmarks/compound/sheet.mjs` (CPU, 2 min). Reference (separate 1-D local-inertial, 0.5 m cells) peak 1.400 m
+at 130 m; FloodSim 1.400 m; front at 130 m 72.5 min vs 69.7 min. All three rules pass. Reading (as written in
+CASES.md before the run): the solver carries a thin tide sheet over a flat street, so run CI's 0.17 m loss over the
+last 130 m to 102nd St is water taken on the way (inlets to the free off-site outlets, storage, infiltration) or a
+ground difference, not a slow solver. Not yet checked which. Paused here on Kyle's word (11 Dec 3:44 PM ET).

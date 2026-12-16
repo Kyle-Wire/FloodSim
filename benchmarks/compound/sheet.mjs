@@ -1,23 +1,24 @@
 // Sheet case S1 (CASES.md): a tide sheet over a flat dead-end street. FloodSim CPU reference solver against a separate
-// 1-D zero-inertia (diffusive wave) solver written here. Expected answer and pass rules are fixed in CASES.md.
+// 1-D local-inertial solver written here. Expected answer and pass rules are fixed in CASES.md.
 //   node benchmarks/compound/sheet.mjs [--check]
 import { CpuSim } from '../physics/street/exec-cpu.mjs';
 
 const DX = 2, W = 10, BAY = 10, L = 140, NYs = L / DX, NX = W, NY = BAY + NYs, ZS = 1.23, N = 0.02, TEND = 4 * 3600, XS = 130;
 const tide = (t) => 1.40 - 0.9 * (1 - Math.cos(2 * Math.PI * (t - 7200) / (12.42 * 3600)));
 
-// separate reference: 1-D zero-inertia, explicit, 0.5 m cells, Manning; cell 0 is held at the tide over the street lip
+// separate reference: 1-D local-inertial scheme (Bates et al. 2010 form: explicit, friction semi-implicit), 0.5 m cells,
+// Manning; the bay is a held level at the street lip. Not the FloodSim solver, and a different family of scheme.
 function reference() {
-  const dx = 0.5, n = Math.round(L / dx), h = new Float64Array(n), is = Math.round(XS / dx) - 1; let t = 0, peak = 0, tFront = null;
+  const dx = 0.5, n = Math.round(L / dx), h = new Float64Array(n), q = new Float64Array(n + 1), g = 9.81, is = Math.round(XS / dx) - 1; let t = 0, peak = 0, tFront = null;
   while (t < TEND) {
-    const hb = Math.max(0, tide(t) - ZS), q = new Float64Array(n + 1); let vmax = 1e-6;
-    for (let f = 0; f < n; f++) { // face f lies between cell f-1 (or the bay) and cell f
-      const hl = f === 0 ? hb : h[f - 1], hr = h[f], hf = Math.max(hl, hr), s = (hl - hr) / dx;
-      if (hf > 1e-6 && s !== 0) { q[f] = Math.sign(s) * Math.pow(hf, 5 / 3) * Math.sqrt(Math.abs(s)) / N; vmax = Math.max(vmax, Math.abs(q[f]) / hf + Math.sqrt(9.81 * hf)); }
+    const hb = Math.max(0, tide(t) - ZS); let hmax = Math.max(hb, 1e-3); for (let i = 0; i < n; i++) if (h[i] > hmax) hmax = h[i];
+    const dt = Math.min(0.7 * dx / Math.sqrt(g * hmax), 1);
+    for (let f = 0; f < n; f++) { // face f lies between cell f-1 (or the bay) and cell f; the far end (face n) is a wall
+      const hl = f === 0 ? hb : h[f - 1], hr = h[f], hf = Math.max(hl, hr);
+      if (hf <= 1e-5) { q[f] = 0; continue; }
+      q[f] = (q[f] - g * hf * dt * (hr - hl) / dx) / (1 + g * dt * N * N * Math.abs(q[f]) / Math.pow(hf, 7 / 3));
     }
-    const diff = Math.max(...Array.from(h, (v, i) => Math.pow(Math.max(v, hb, 1e-4), 5 / 3) / (2 * N * Math.sqrt(Math.max(1e-6, Math.abs((i ? h[i - 1] : hb) - v) / dx))))); // diffusivity of the zero-inertia equation
-    const dt = Math.min(0.25 * dx / vmax, 0.2 * dx * dx / Math.max(diff, 1e-9), 1);
-    for (let i = 0; i < n; i++) { let out = Math.max(0, -q[i]) + Math.max(0, q[i + 1]); const lim = out * dt > h[i] * dx && out > 0 ? (h[i] * dx) / (out * dt) : 1; if (lim < 1) { if (q[i] < 0) q[i] *= lim; if (q[i + 1] > 0) q[i + 1] *= lim; } }
+    for (let i = 0; i < n; i++) { const out = Math.max(0, -q[i]) + Math.max(0, q[i + 1]); if (out * dt > h[i] * dx && out > 0) { const lim = (h[i] * dx) / (out * dt); if (q[i] < 0) q[i] *= lim; if (q[i + 1] > 0) q[i + 1] *= lim; } }
     for (let i = 0; i < n; i++) h[i] = Math.max(0, h[i] + dt * (q[i] - q[i + 1]) / dx);
     t += dt; if (h[is] > peak) peak = h[is]; if (tFront == null && h[is] > 0.05) tFront = t;
   }
