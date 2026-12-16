@@ -16,3 +16,16 @@ Status: Proposed   Champion: vendored wasm   Seen: EXP-718's 44 m x 0.6 m pipe (
 4. **Pass line.** H1 kept = the term becomes a candidate reading (like EXP-717's bookedPct: reported beside raw, the
    owners' own lines change only by their own amendments). Neither = report and stop.
 5. **Cost.** Seconds of CPU; no GPU. Standing approval 12 Dec (T0-T2, CPU, DEV).
+
+## Result (append only; 16 Dec 2026 ~20:45Z, cloud CPU < 1 s; `benchmarks/core/exp719/run719.{mjs,jsonl}`)
+**H1 kept (PASS).** 15 runs on three unseen pipes: loss = 0.723 x wedge gives **R2 0.999**; the free fit is k = 0.724
+(R2 0.999); the sign agrees at every fill with |wedge| > 0.05 m3 (0 of 15 disagree). Raw SWMM error runs from -15.4 %
+(P1 10 % full) through 0 at half full to +5.9 % (P1 90 %), and the term explains it. So on a gate-free, unsurcharged
+sloped pipe, SWMM's continuity error is a geometric reading term of its L (a1 + a2) / 2 storage formula, of several
+per cent on short sloped pipes and ~0 at half full. It is not a gate fault and not a time-step fault (EXP-718 post hoc).
+- Limits: still pools only (1 h settle); circular pipes only; the surcharged case (shaft term over-reads by ~0.4 m3 on
+  EXP-718's base) is not covered; why k is 0.72 and not 1 is not explained (likely SWMM's node surface-area
+  integration sits between the two volumes).
+- Next (proposals first): EXP-720 surcharged gate-free fills (does the shaft term or the near-crown MIN_SURFAREA floor
+  hold the held-tide ~0.37 m3?); a `wedgeM3` reading in SWMM.continuity (reading only, like 717, owners amend their own
+  lines); EXP-708 A11 held-tide gated cases scored against a dead-end control in the same coupled scene.

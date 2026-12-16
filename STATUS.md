@@ -523,6 +523,20 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
   - Next (A10, proposal first): a shut end held at the crown while the pipe is full; fresh held-tide variants with
     premises checked; then stage-0 shallow-tide miss (single pipe -1.70 %). Patch stays out of vendor/ (CHI D102).
     Chart: project files flood-core/09-exp708-a8a9.png. stageEdge: tidal EXP-314 still the only rerun owed.
+- **Cycle 9 (16 Dec, thread "Fix shared FloodSim solver faults, cycle 9", branch xo28fk on vvsnm7 = PR 115).**
+  - EXP-2026-708 A10 FAIL (pass line pushed first): the shut gate end's own column capped at the crown, slot-only head
+    above it. Fresh held-tide variants W1-W4 (tides 1.25-1.8 m, scene A and B, premises checked): every case check
+    passes, books after shaft water +2.41 to +2.46 % (line 1 %); the same ~0.37 m3 on every variant, so it is not the
+    gate end. V4 regression moved 0.71 pt (+0.05 -> -0.66 %). Single pipe, falling tide, TB523, window, npm 65/65 pass.
+  - EXP-2026-718 (gate-free control, same pipe and inflow): neither hypothesis; SWMM misses on its own (+1.55 %
+    unsurcharged at 8 m3, -2.43 % after shaft when surcharged). Post hoc: the loss follows a sloped-pool term.
+  - EXP-2026-719 PASS: on three unseen gate-free pipes (15 fills), SWMM's books loss = 0.723 x (level-pool integral
+    minus its L (a1 + a2) / 2 storage), R2 0.999, signs agree at every fill; raw -15 % to +6 %. A geometric reading term
+    of SWMM, several per cent on short sloped pipes: the sandbox's 1 % absolute line on its 44 m pipe is below SWMM's
+    own floor. Chart: project files flood-core/10-exp708a10-exp718.png.
+  - Next (proposals first): EXP-720 surcharged gate-free fills (shaft term vs near-crown MIN_SURFAREA floor, the
+    held-tide 0.37 m3); a `wedgeM3` reading in SWMM.continuity (reading only); EXP-708 A11 held-tide gated cases scored
+    against a dead-end control in the same coupled scene. Patch stays out of vendor/ (CHI D102); stage-0 -1.70 % open.
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads
