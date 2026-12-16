@@ -266,7 +266,7 @@ Owner: the ponding thread ("Improve street ponding under the new standard" from 
     minutes, a rain-timed trunk head proposal. Cycle 3 CLOSED 16 Dec.
 
 ## Tidal (sunny-day flooding)
-Owner: "Improve tidal flooding for the Northeast" (cycle 3, from 16 Dec; EXP 300s; cycle 2 was "Improve tidal flooding, cycle 2"). Record: `benchmarks/tidal/FASTLOOP.md` (through A7.1),
+Owner: "Improve tidal flooding with the fixed drain books" (cycle 4, from 16 Dec 16:34Z; cycle 3 was "Improve tidal flooding for the Northeast"; EXP 300s; cycle 2 was "Improve tidal flooding, cycle 2"). Record: `benchmarks/tidal/FASTLOOP.md` (through A7.1),
 `benchmarks/tidal/STAGES-1-4.md`, branches claude/project-thread-xqkrke (PR 85) and claude/project-thread-727kyj (cycle 2). Updated 16 Dec 2026.
 
 - Read rule (A5) kept: median water surface on open wet cells within 5 m minus raw lidar ground at the mapped point.
@@ -311,6 +311,17 @@ Owner: "Improve tidal flooding for the Northeast" (cycle 3, from 16 Dec; EXP 300
   outfall stages are set). Diagnostic switch startStage (SWMM.open(inp, { outfallStages })) on fkopqq 7e4b0aa / PR 95,
   off, fails Core's gated-outfall line. Next owner: rerun A3 with it as a diagnostic (the ~85 m3 left decides); 305-r2
   waits for a default-safe fix, not the diagnostic switch.
+- Cycle 4 (16 Dec, thread "Improve tidal flooding with the fixed drain books", branch claude/project-thread-gx33xv = main + PR 97).
+  EXP-312 (T2, cloud CPU, 22 s, `benchmarks/tidal/c4/exp312/run312.mjs` on the committed A3 .inp): A3 reproduced
+  (-40.93 %); Core's startStage takes raw to -2.12 %, fully corrected -1.51 %; with the app's held rule on the 32 gated
+  off-site outlets (held at invert 99.9 % of steps) raw +12.15 %, fully corrected -1.27 %. FAIL by 0.3-0.5 pt against
+  +-1 %: start-up booking was 97 % of the gap; a ~50 m3 residual stays (worst nodes J115, J169, J202; barely moves with
+  step size) -> Core. 305-r2 stays held; a run with startStage needs a new line written with that residual in view.
+  Chart project files flood-tidal/16-exp312-startstage-books.png.
+  EXP-313 (T0, browser): USGS 01311875 manuscript names no 2023 change (radar sensor since Mar 2019, not density
+  corrected); the 2 Oct 2023 step stays UNEXPLAINED, A8 flag stays, no more spend on it.
+  EXP-314 (T3 GPU, proposed, cap 1.0 GPU h, waits on coordinator approval): stageEdge off/on on Hamilton (EXP-304 set-up)
+  with Other edges = closed, the wall-bounded tide edge Core needs for the default flip (replaces EXP-311's rethink).
 - Lessons: build every tidal run with watch_points.json and keep its first checkpoint; time 100 steps on the real box
   before quoting a CPU budget; tideSite has no spike screen (one bad Inwood point found, 30 Oct 2025, none in scored runs).
 
