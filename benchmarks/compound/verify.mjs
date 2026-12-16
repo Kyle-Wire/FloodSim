@@ -1,5 +1,5 @@
 // Did a finished run carry every block it was asked for? (INTERFACE.md) Reads a saved run's summary.json.
-//   node benchmarks/compound/verify.mjs <run folder or summary.json> --want rain,coast,drains,river,noRiver,outletsAboveTide,localTail,slr,surge
+//   node benchmarks/compound/verify.mjs <run folder or summary.json> --want rain,coast,drains,cityDrains,river,noRiver,outletsAboveTide,localTail,slr,surge
 // Exit 1 and one line per missing block. Runs saved before 10 Dec 2026 have no `inflow` or `coupling` and say so.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,6 +19,11 @@ export function verify(sm, want) {
     case 'outletsAboveTide': { const lv = (Array.isArray(tide?.v) && tide.v.length ? tide.v : (tide?.pts ?? []).map(q => Array.isArray(q) ? q[1] : q?.v ?? q)).filter(Number.isFinite), peak = lv.length ? Math.max(...lv) : null, o = sm.coupling?.offsite, low = o && peak != null ? o.inverts.filter(z => z < peak).length : null;
       add(w, low === 0, !o ? 'summary has no off-site outlet record (saved before 11 Dec 2026)' : peak == null ? 'no edge level in the summary' : `${low} of ${o.n} free off-site outlets lie below the edge peak ${peak.toFixed(2)} m (lowest ${o.inverts[0] ?? 'none'} m); they took ${o.outM3} m³ out of the model and let none in`); break; }
     case 'drains': add(w, sm.coupling === undefined ? !/none|no drain/i.test(JSON.stringify(sm.drainage ?? 'none')) : !!sm.coupling, `drainage: ${JSON.stringify(sm.drainage ?? null).slice(0, 80)}`); break;
+    // cityDrains (compound EXP-518 control, 16 Dec 2026): a utility fetch that fails is caught in the app and the build
+    // falls back to synthetic inlets with only a warning line ("Utility inlets unavailable"), so a cold-cache rebuild
+    // can pass as a real-drains run. Fails unless the run's utility data holds city inlets (and outfalls, where mapped).
+    case 'cityDrains': { const u = sm.utilityData, ni = u?.utilityInlets?.n ?? u?.inlets?.n ?? 0, no = u?.utilityOutfalls?.n ?? u?.outfalls?.n ?? 0;
+      add(w, ni > 0, u === undefined ? 'summary has no utilityData record' : `${ni} city inlets, ${no} city outfalls${ni ? `, inlet hash ${u?.utilityInlets?.hash ?? u?.inlets?.hash}` : ' (synthetic placement: the utility fetch failed or the area has no utility)'}`); break; }
     case 'localTail': add(w, sm.coupling?.tailwater === 'local' && sm.coupling.outfallCells > 0, `tailwater ${sm.coupling?.tailwater ?? 'not recorded'}, ${sm.coupling?.outfallCells ?? 0} outfall cells inside the area`); break;
     default: add(w, false, 'unknown block');
   }
