@@ -1,0 +1,27 @@
+# EXP-2026-612: Under a real tide, how fast does a northeast hollow behind a spill fill, against bathtub and the spill level?  (short proposal, T2)
+
+Model / component: tide-on-land fill under a tidal cycle; report rule (sea-level rise)   Owner (thread): "Improve sea-level rise flooding for the Northeast"   Date: 16 Dec 2026   Status: Proposed (standing approval, rule 9)
+Region: northeast-1, the hollow picked by EXP-2026-610 (named in the result before this runs). Capability: `<region>.flood-slr` Gate C/D (report rule).   Champion: none (independent reference only; the champion is ~1 s wall per sim s on cloud CPU)   Flood type: sea-level rise
+
+Background. LaPlace was a held level (a lake). Northeast water is tidal (range ~1.5-2.2 m): above a spill only for a few
+hours per tide. A closed hollow keeps what enters (no way out below the spill except infiltration and drains), so it can
+ratchet up tide after tide; water above the spill drains back on the ebb. Physics then says the long-run level is the
+spill level S, not the peak W, and the question for a report is how many tides that takes.
+
+1. **Question.** With the 611 estimator (or 1 m if 611 fails) on 1 m lidar of the 610 hollow, the edge driven by NOAA's
+   predicted tide at the nearest gauge shifted by the 2100 Intermediate rise (or 2050 if that already overtops widely),
+   how much is in the hollow after 1, 3 and 10 tides, as a share of (i) bathtub at peak W and (ii) still water at S?
+   With and without 1.8 mm/h infiltration between tides (605's value).
+2. **Prediction.** Hollow level never above S + 0.03 m after the last peak; after 1 tide 5-30 % of the S volume; after
+   10 tides 40-90 %; bathtub-at-W volume is 1.5-4× the S volume. Infiltration costs < 10 % over 10 tides.
+3. **Test.** T2, `python3 benchmarks/slr/northeast/tide_ratchet.py` (re-uses the independent reference; no `src/`
+   import). Planted check first: a made-up bowl behind a 1.0 m rim under a 1.2 m sine tide: level converges to 1.0 m
+   (±0.03) and books close to 1e-9 relative. Cloud CPU, budget < 45 min (domain cropped to the hollow plus 100 m).
+   Bucket: DEV (terrain and predicted tides; no observations).
+4. **Pass line.** PASS if the planted check holds and the real hollow stays at or below S + 0.03 m: the report rule
+   "long-run level = spill level, bathtub at W = upper bound; time to reach S = N tides from the estimator" is adopted
+   for tide-on-land places. FAIL if water stands above S + 0.03 m after the ebb (then a held-water mechanism, e.g. a
+   lagging plateau, must enter the rule).
+5. **Cost.** < 45 min cloud CPU, 0 GPU. Standing approval (rule 9); proposal pushed before the run.
+
+## Result (append only, never edit the lines above)
