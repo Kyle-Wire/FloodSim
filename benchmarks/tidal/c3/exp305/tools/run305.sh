@@ -38,6 +38,9 @@ CO=$(mktemp); node tools/batch.mjs "$PJ" --check > "$CO" 2>&1; c=$?; cat "$CO" >
 if [ "$c" != 0 ]; then say "storm check FAILED (exit $c): not starting, no GPU used"; say "rc=5"; exit 5; fi
 grep -q "water level" "$CO" || { say "storm check exit 0 but no water level in the storm: not starting, no GPU used"; say "rc=5"; exit 5; }
 say "storm check OK: $(grep 'storm (' "$CO" | tail -1 | sed 's/^[^ ]*  //')"; rm -f "$CO"
+# OSM guard (river 04:18Z): refuse if the box's extract gives 0 buildings or 0 roads (osm_local.py smallest-extract pick).
+og=$(python -I /c/Users/kylew/sparc-scratch/tidal-c3/tools/osmguard305.py "$FS" "$FLOODSIM_OSM_DIR" "$PD/project.json" 2>&1); c=$?; say "$og"
+[ "$c" != 0 ] && { say "OSM guard REFUSED (0 buildings or 0 roads, or no extract): not starting, no GPU used"; say "rc=5"; exit 5; }
 y=0
 while :; do
   while [ "$(others)" != 0 ] || [ "$(busy)" != 0 ]; do [ $y = 0 ] && { y=1; say "yields: another flood job is at the gate or running"; }; sleep 60; done
