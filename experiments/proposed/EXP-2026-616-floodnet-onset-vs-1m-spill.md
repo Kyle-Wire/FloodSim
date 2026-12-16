@@ -40,3 +40,33 @@ separates high tides with a flood from those without, and its critical success i
    container; the catalog is on THE-COW).
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~18:20Z, cloud CPU, branch claude/project-thread-825n73. `reach1m.py --box nyc` rerun reproduced EXP-613
+exactly (regions and spot checks identical). `northeast/exp616_floodnet.py` (low point = lowest 1 m cell within 10 m).
+Files `northeast/results/exp616-sensors.csv`, `exp616-negatives.csv`, `exp616-result.json`, residual table
+`exp616-residuals.csv` + `.meta.json`; chart `results/exp616-floodnet-onset.png`.
+
+**FAIL by the line: 6 of 14 within 0.15 m** (need 10). Median S − z0 +0.04 m, median |S − z0| 0.23 m. Bathtub baseline:
+4 of 14 within 0.15 m, median |z_low − z0| 0.17 m, median −0.17 m (streets flood with the tide 0.17 m above their low point).
+The 14 split cleanly into two kinds, by neighbourhood:
+- **Hamilton Beach (6 sensors): the land path sets the onset.** S − z0 = −0.03 to +0.08 m at all six (bathtub −0.16 to
+  −0.46). Clause 1 is right here, to a few centimetres.
+- **Rockaway bay side (6: Beach Channel Dr at Beach 35 / 38 / 59 St, Beach 84 St ×2, Church Rd): floods 0.29-0.58 m
+  below the land path.** All six sit in hollows (0.49-0.91 m below their spill). The tide is getting in some other way:
+  the storm drains (what the tidal thread sees at Beach 35). Clause 1's "never shown as tidal flooding" is wrong there.
+- Shown, not decisive: Ditmars (Bronx) −0.18 m, Brookville / Snake Rd 1 −0.50 m: both low points are in or at the creek
+  (distance to tidal water 0-14 m), so the 10 m radius picks the channel, not the street.
+- The 9 weak (csi < 0.4) sensors: four Staten Island Mapleton / Kiswick sensors all at z0 2.18 m on Kings Point (one
+  threshold does not explain them); not read further.
+Negatives: 172 never-wet FloodNet sensors in the box; the screen calls 2 reached (1.2 %; 2 of the 22 that sit within
+0.5 m of the highest high water), bathtub 6. Both alarms were scored on Kings Point's high water in eastern Jamaica Bay,
+where the water does not come from the Sound (gauge-choice fault, EXP-619). The second leg of the line as written
+("share among never-wet sensors with S below the highest high water") is 1 by definition whenever there is an alarm; the
+intended reading (share of never-wet sensors called reached) is 1.2 %, under 20 %. The verdict is FAIL on the first leg
+either way.
+Prediction scored: "at least half (7) high by > 0.15 m" missed narrowly (6); "bathtub closer" right on the median (0.17 vs
+0.23) but not on the count (4 vs 6 within tolerance); "few false alarms" right.
+Gate (gridzip-lab Protocol 54S, `physlib.residuals.gate`, group = NTA): no lead. Hollow depth (bath_gap) ρ 0.81 and
+behind-spill ρ 0.83, but group-aware p 0.75 / 0.71 with 6 neighbourhoods; planted power 0.33, so "not found" is weak.
+The split is a neighbourhood difference the table cannot test by chance alone; EXP-620 tests a mechanism instead.
+Next: EXP-619 (gauge by water path), EXP-620 (catch basins vs the two kinds). Clause 1 stays proposed (Kyle chose to wait
+for these checks, 16 Dec 17:56Z).
