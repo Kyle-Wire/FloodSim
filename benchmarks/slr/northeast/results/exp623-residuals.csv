@@ -1,0 +1,8 @@
+sid,nta,gauge,n_tide_floods,h,z_low,S,resid_low_m,resid_S_m,bucket
+Q-160th-ave-101st-st-2vfj80,QN1003,northchannel,4,1.27,-1.62,-1.62,2.89,2.89,DEV
+SI-haven-ave-adam-ave-1qijg0,SI0202,sandyhook,1,1.285,0.89,2.56,0.395,-1.275,DEV
+SI-kissel-ave-snug-harbor-rd-2agb9c,SI0191,battery,1,1.409,1.12,2.45,0.289,-1.041,DEV
+Q-155th-ave-79th-st-215zzc,QN1003,northchannel,1,1.283,1.89,2.61,-0.607,-1.327,DEV
+BK-9th-st-smith-st-0etvg0,BK0601,battery,1,1.207,1.53,1.97,-0.323,-0.763,DEV
+BK-9th-st-smith-st-0mlfc0,BK0601,battery,1,1.795,1.66,1.97,0.135,-0.175,DEV
+BK-neptune-ave-w-35th-st-1xvfk0,BK1302,sandyhook,2,1.188,1.37,1.86,-0.182,-0.672,DEV

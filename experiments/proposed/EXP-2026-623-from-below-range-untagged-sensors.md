@@ -26,3 +26,15 @@ cannot be re-scored on those sensors. This test uses sensors no tide experiment 
 5. **Cost.** Seconds on the saved mosaic. 0 GPU h.
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~19:55Z, cloud CPU, `benchmarks/slr/northeast/exp623_untagged.py` on EXP-622's build -> `results/exp623-result.json`,
+`exp623-candidates.csv`, `exp623-events.csv`, residual table `exp623-residuals.csv` + `.meta.json`. Planted check PASS.
+65 untagged candidates (z_low ≤ 2.0 m); **U = 7 sensors with a dry top-decile tide flood: 3 inside → FAIL by the line**
+(≤ 56 %); shuffle 50 % vs real 43 % (no better than a random place's range); 6 of 7 below S − 0.15. Prediction (4-12 in
+U, ≥ 80 % inside, shuffle 20 points lower) wrong on the last two. What the 7 are: 160th Ave / 101st St (Hamilton Beach)
+floods at 4 big tides but its 10 m radius picks a lidar water void (z_low = S = −1.62 m), so it scores "above"; three
+"below" rows are single storm events the rain proxy let through (9th St / Smith St 22 in on 22 Aug 2021 = Henri;
+155th Ave and Neptune Ave both on 19 Dec 2025). Readout: bathtub says 37 candidates saw a tide above their ground;
+32 of them never logged a dry tide flood. The over-land screen says 8; 7 never did.
+Learned: with FloodNet's events as they are (no rain gauge, storms at the biggest tides), neither this set nor 622's can
+carry a clean held-out test of fix A. Fix A stays unconfirmed; the only clean FloodNet evidence remains the 12 sensors it
+was built on. The readout matters on its own: a bathtub "may flood" is wrong at most low untagged sensors. Next: 624.

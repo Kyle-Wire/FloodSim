@@ -26,3 +26,22 @@ higher Jamaica Bay MHHW turns 10 m cells that straddle a bulkhead into seeds on 
 5. **Cost.** Minutes. 0 GPU h.
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~20:05Z, cloud CPU, `benchmarks/slr/northeast/exp624_reached_today.py` on EXP-622's build ->
+`results/exp624-result.json`, `results/exp624-reached-today.csv`. **FAIL: 12 FloodNet sensors are classed reached by
+today's daily high tide; only 3 flood ≥ 50 times a DEV year, 8 flood < 25** (W 16th Rd / Cross Bay Blvd and Chandler St
+/ Battery Rd: 0 floods in ~0.6 year; Davenport Ct 1 and 2: 12 and 6 a year; Craft Ave, 160th Ave / 101st St, Kent St,
+Brookville Blvd / Rockaway Blvd 2: 10-25). Two causes, named by the trace:
+- **Seed bleed (Davenport Ct 1 and 2, as predicted):** their pocket (221 cells at ≤ 0.92 m) touches 13 seed cells, all
+  land at 0.81 m within 1-6 m of the sensor and not connected to the bay at 1 m. They are seeds only because their 10 m
+  cell joined the 10 m tidal seed once Jamaica Bay took North Channel's higher MHHW (1.007 vs the Battery's 0.862). The
+  1 m map inherits the 10 m DEM's leak through the bulkhead. A tool flaw in `reach1m.py`'s seed rule, made visible by B.
+- **Real 1 m water path, no floods (Broad Channel W 16th Rd, Chandler St, Brookville 2, Craft Ave, Kent St, 160th Ave):**
+  the region connects at 1 m to low water cells (87-100 % of touched seeds at ≤ 0 m), yet the streets rarely or never
+  flood. Candidates, not tested: the 2013-2014 lidar predates post-Sandy work (Broad Channel's streets were raised
+  after 2013), bulkheads or tide gates the bare earth misses, sensors on a raised spot, or sensor outages. Two of these
+  (160th Ave, Kent St) have z_low = −1.62 m, a lidar water void inside the 10 m radius: the sensor sits at the water's
+  edge and the radius rule picks the water.
+Learned: as built, B's reached-today class is wrong more often than right at FloodNet sites. Do not use the 1 m map's
+reached-today class for an address until the seed rule is fixed and re-checked. Newer lidar: USGS NY_LongIsland_A24
+covers only tiles x60-x76 (east of Jamaica Bay's centre); no post-2014 1 m project covers Broad Channel / Hamilton Beach.
+Next: EXP-2026-625, seeds only from open water (no lidar, or z ≤ 0 m) inside the 10 m seed, re-run this check.
