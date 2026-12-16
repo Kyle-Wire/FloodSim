@@ -17,4 +17,9 @@ Why this and not a lighter test: EXP-516/517/519 answer rain share in the networ
 - The build may come from tidal's branch c3zw4v or this one; it counts as the same build only if the `.inp` sha256 equals build B.
 - (02:08Z, tidal agrees) TB runs inside 520 under this id, approval and cap; tidal scores TB's sensor read with its A5 read as a second reader.
 
+## A2 (16 Dec 2026 ~02:30Z, before any build or run; method only, pass line (a)-(e) unchanged)
+- gutterDrop: by A1, tidal's EXP-2026-310 decides. Its build check flags J216 (real basin 0.397 m below its street node, 30.5 m from the sensor, on J225's tree via J240-J330-J331-O331X), so CB and TB both run with gutterDrop 0.3, once tidal confirms 310 is closed with that finding. (EXP-519's "0 grates > 0.3 m below node" compared grate crest with node rim, which are equal in this build, so it could not see this; noted under 519.)
+- Build identity (replaces the single sha check in section 3): the same worktree built with gutterDrop OFF must give .inp sha256 fe923cc1...c76 (build B); the run build is then the gutterDrop 0.3 build (310 saw d4563936...), recorded in the result. Any other difference: stop.
+- Replay window: the app's dated replay runs from 12 h before to 6 h after the edge gauge peak (app/map.js padForSurge), about 07:54Z 30 Oct to 01:54Z 31 Oct, not 13:00-23:00Z. Accepted as is (no code change). Before queuing, estimate GPU time by scaling TR2 (EXP-304, same window rule, 0.41 GPU h) by wet-cell count of the edgemere box vs Hamilton; if either run is estimated > 0.5 GPU h, do not queue and report. The 0.5 GPU h stop per run stays.
+
 ## Result (append only, never edit the lines above)
