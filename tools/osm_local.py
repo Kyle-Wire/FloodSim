@@ -73,10 +73,13 @@ def main():
     files = sorted(f for f in glob.glob(os.path.join(a.dir, "*.osm.pbf")) + glob.glob(os.path.join(a.dir, "*.osm")) if covers(f, w, s, e, n))
     if not files: print(f"no extract in {a.dir} covers {a.bbox}", file=sys.stderr); sys.exit(3)
     best = None
-    for f in sorted(files, key=os.path.getsize):               # the smallest covering extract first (a city cut before its state)
+    # every covering extract is read and the fullest answer kept (ties: the smaller file). A state's header box overlaps its
+    # neighbours: on 16 Dec 2026 a Philadelphia box (EXP-2026-120, Pennypack) was "covered" by the New Jersey extract, which
+    # holds only the one river way crossing into PA; stopping at the first non-empty answer built the model with 0
+    # buildings and 0 roads. Pennsylvania's answer had 2058 buildings and 404 highways.
+    for f in sorted(files, key=os.path.getsize):
         els = extract(f, w, s, e, n)
         if best is None or len(els) > len(best[1]): best = (f, els)
-        if els: break
     f, els = best
     if a.compare:
         ref = json.load(open(a.compare, encoding="utf-8"))["elements"]; A = {(e["type"], e["id"]): e for e in ref}; B = {(e["type"], e["id"]): e for e in els}
