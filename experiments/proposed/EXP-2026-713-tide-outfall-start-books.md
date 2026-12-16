@@ -142,3 +142,14 @@ held rule lowers their level. Read `fullyCorrectedPct` (in the app summary since
 outfall whose upstream node starts dry starts at its invert). Prediction: the step-1 fill and the t = 62 s deletion
 both vanish; raw TB within +-1.5 % on a replay of the 523 log with those levels; K7/K14 raw within 0.3 % of off.
 T1 CPU, replay only, no GPU.
+
+### A3 result (16 Dec 2026 ~14:50Z, native replay of the 523 log, held levels from t = 0): FAIL as written
+Start and first interval given the t = 62 s levels (held gated outfalls at invert), lateral flows as logged: step-1
+jump 24 m3 (was 594-1,178), but raw TB -2.14 % (line +-1.5 %): later in the run the held rule raises those
+outfalls back to the tide as their upstream nodes fill, and SWMM fills the outlet halves unbooked (+118 m3 at the
+gated outfall ends; junctions +30). So the held rule's level switches put sea water into and out of the outlet
+halves both ways; raw SWMM continuity cannot close on a network with held tide gates, whatever the start.
+Decision: no A3 code change. For runs with tide gates, read `fullyCorrectedPct` (shaft + outfall half), which closes
+TB within 1 %. The physical question (should sea water stand in an outlet pipe behind a shut flap at all) is EXP-708's;
+its A2 (a FloodSim-side gate so SWMM never sees the stage behind a shut flap) would remove these switches. Limit:
+a replay keeps the coupled run's lateral flows, so it is not the run the rule change would give.

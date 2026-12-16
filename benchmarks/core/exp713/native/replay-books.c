@@ -23,7 +23,7 @@ int main(int argc,char**argv){
   double SA=stor(),BA=FlowTotals.exInflow-FlowTotals.outflow-FlowTotals.flooding,E=0,EG=0,J=0,t=0,tp=0; int first=1; double S0=0,B0=0;
   for(int r=0;r<R;r++){ double *row=rows+r*(1+N+O), tt=row[0], dt=tt-tp; if(dt<=0) continue;
     for(int i=0;i<N;i++){double v=row[1+i]-prev[i]; if(ni[i]>=0&&(v!=0||prev[i]!=0)) swmm_setValue(swmm_NODE_LATFLOW,ni[i],v/dt); prev[i]=row[1+i];}
-    for(int k=0;k<O;k++){double z=row[1+N+k]; if(!isnan(z)) swmm_setValue(swmm_NODE_HEAD,oi[k],z);}
+    for(int k=0;k<O;k++){double z=(r==0&&pr==1)?rows[1*(1+N+O)+1+N+k]:row[1+N+k]; if(!isnan(z)) swmm_setValue(swmm_NODE_HEAD,oi[k],z);}
     while(t<tt-1e-6){ double el; swmm_step(&el); double now=el*86400; if(now<=t)break; t=now;
       for(int i=0;i<NN;i++) if(Node[i].type!=OUTFALL) R_[i]+=(Node[i].newVolume-pnv[i])-(first?0:DbgDV[i]);
       for(int j=0;j<NL;j++){ if(Link[j].type!=CONDUIT)continue; int k=Link[j].subIndex; double hL=0.5*link_getLength(j)*Conduit[k].barrels, d1=hL*(DbgA1[j]-pa1[j]), d2=hL*(DbgA2[j]-pa2[j]); int a=Link[j].node1,b=Link[j].node2;
