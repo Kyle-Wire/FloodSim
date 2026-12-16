@@ -33,7 +33,7 @@ if [ $(( $(used) + need )) -gt $CAP ]; then say "[1/1] STOP before $id: GPU time
 run1() { local log=$L/$id.p3.log t0 base pid r proj mt="" since m age g1 g2 g3
   node $X/build.mjs --site $id --dx 2 > $log.build 2>&1 || { say "[1/1] build failed: $(tail -1 $log.build | cut -c1-200)"; return 1; }
   proj=$(grep -a '^PROJECT ' $log.build | cut -c9-); say "[1/1] $(head -1 $log.build)"
-  bash $CHI/tools/gate2/wait_for_gpu.fixed-exp122.sh 12 > $L/gate.last 2>&1; r=$?
+  bash $CHI/tools/gate2/wait_for_gpu.sh 12 > $L/gate.last 2>&1; r=$?
   { [ $r -eq 0 ] && tail -1 $L/gate.last | grep -aqE "free \(|queue: claimed by"; } || { say "GPU gate refused or gave up (exit $r): $(grep -a 'REFUSED' $L/gate.last | tail -1) $(tail -1 $L/gate.last)"; say "rc=3"; exit 3; }
   [ "$(c520)" != "0" ] && { say "[1/1] a 520 job started while waiting; back to the queue"; return 4; }
   say "[1/1] $id: GPU free; GPU time so far $(used) s of $CAP; estimate $need s"
