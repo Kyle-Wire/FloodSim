@@ -47,3 +47,26 @@ Next: A1 (next cycle, before any build): `gateOrifice` option in src/drainage.js
 outfall becomes junction + flap orifice + ungated outfall; coupler, shaft and edge terms follow the new outfall), scored
 on compound K4/K5/K7/K9 (books within 1 %, sag levels in band) and the single pipe (J0 within 1 cm of the dead-end
 control), ungated runs bit-identical. Tidal and compound owners told.
+
+## A1 (16 Dec 2026 ~03:05Z, Core cycle 5; written and pushed before any A1 build is scored)
+Seen before writing: the result above (single pipe, `gate-orifice.mjs` post hoc). Nothing of the compound sandbox run
+with the new layout. The options-off K4/K5/K7/K9 run started at the same time is the baseline, not a look at the candidate.
+1. **Build.** `toINP(..., { gateOrifice: true })` (default false). Every outfall written Gated YES becomes: a junction
+   `<name>_g` at the outfall's invert (rim as the outfall stub's rule: the higher of the upstream manhole's rim and the
+   crown + 0.1 m), every link that ended at the outfall now ends at `<name>_g`, an ORIFICE `<name>_G` (SIDE, offset 0,
+   Cd 0.65, flap gate YES) from `<name>_g` to the outfall, and the outfall written Gated NO under its own name (the coupler
+   sets the stage on it as before). Orifice section RECT_CLOSED, rise = the tallest incoming pipe, span chosen so that
+   Cd x area = the summed full area of the incoming pipes (an open gate then costs one velocity head, as a free outlet).
+   An outfall stub (`outfallStub`) is not written on a pipe into a gate junction (that pipe no longer sees the stage).
+   Ungated outfalls, and every network with no gated outfall, write byte-identical .inp text.
+2. **Prediction.** Single pipe (built through toINP, stage 1.5 over a shut gate): J0 at 40 min 0.45-0.46 m (dead-end
+   control 0.454), SWMM error within 1 %; stage 0 (free): out >= 95 % of the inflow by 2 h, no backflow. Compound (both
+   rules): K4 dry; K5 and K9 sag level in band, and SWMM continuity |error| <= 1 % WITHOUT the outfall-half correction
+   (the tide no longer fills a pipe); K7 locked at 2 h and dry at 5 h (the gate opens on the falling tide). K5 sag level
+   within 0.03 m of off (the bowl holds the rain; the pipe now stores ~rain it could not before, so lower or equal).
+3. **Pass line.** A1 PASSES if: (a) single pipe J0 within 0.01 m of the dead-end control at 40 min and the free case
+   drains >= 95 %; (b) every compound check that passes with the option off passes with it on (K4, K5, K7, K9; stage and
+   local); (c) K5 and K9 raw SWMM |error| <= 1 %; (d) the ungated .inp is byte-identical and every unit/suite test passes.
+   Any miss = FAIL, option stays off and the miss is the next lead. A pass does not flip the default: that needs the
+   compound and tidal owners' real-box reruns and their sign-off.
+4. **Cost.** Cloud CPU, minutes (compound sandbox ~ minutes per case). No GPU. Standing approval (T1-T2, DEV).
