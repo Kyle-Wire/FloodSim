@@ -229,8 +229,16 @@ Owner: "Improve tidal flooding for the Northeast" (cycle 3, from 16 Dec; EXP 300
   01311875 or Inwood, Aug-Nov 2023 (approved throughout, one method, 0 revision notes); the station manuscript is not
   reachable from THE-COW (waterdata.usgs.gov 403). A8 stays. EXP-310 done: (a) options-off build = CR (sha b364cfb6 =
   Core A1 A), (b) A1 build sha fe923cc1 = Core B, J225 -> J331 (ROC-651) -> O331X; (c) 42 flagged grates, J216 and J303
-  on the J225 tree within 100 m of the sensor, all real DEP basins that gutterDrop 0.3 does not move. EXP-305 may be
-  queued; the gutterDrop amendment the pass line calls for needs an owner call first (benchmarks/tidal/c3/).
+  on the J225 tree within 100 m of the sensor, all real DEP basins that gutterDrop 0.3 does not move (305 A2: gutterDrop
+  off, no app input; build B shared with compound EXP-520).
+  EXP-305 (T3 GPU, coordinator-approved, cap 1 GPU h) NOT RUN, no verdict: attempt 1 died before solving (NWIS 502, null
+  storm; Core's storm check now refuses that before the gate, cherry-picked here); 305-r2 HELD before its gate (A3) after
+  compound's TB520 on the same build showed SWMM continuity -10.4 %. A3 precondition (SWMM alone, build B, 19 Apr Inwood
+  tide on all 36 tide outfalls, no surface): FAIL, raw -40.9 %, shaft-corrected -41.0 %, edge-half -11.4 %; inflow and
+  outflow differ by 39 m3 but storage ends 1,155 m3 higher; heads follow the tide within 1-2 cm and stand above ground at
+  J225/J216 (benchmarks/tidal/c3/exp305/a3/, chart project files flood-tidal/15-exp305-a3-swmm-books.png). Handed to Core
+  as a second case. 305-r2 and EXP-311 (stageEdge rerun, approved) wait for Core's fix; approvals kept, GPU unused.
+  Cycle 3 CLOSED 16 Dec. Next owner: on Core's fix, rerun A3 (CPU, 11 s), then 305-r2, then 311.
 - Lessons: build every tidal run with watch_points.json and keep its first checkpoint; time 100 steps on the real box
   before quoting a CPU budget; tideSite has no spike screen (one bad Inwood point found, 30 Oct 2025, none in scored runs).
 
