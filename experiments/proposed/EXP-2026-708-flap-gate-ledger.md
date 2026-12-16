@@ -324,3 +324,21 @@ same Inwood record, compound TB523's replay (Edgemere, 30 Oct 2025, 24.6 h, logg
 4. **Cost.** Cloud CPU, minutes; emsdk scratch build. No GPU, no THE-COW job. Standing approval 12 Dec (T1-T2, DEV),
    pre-registered here. Forecast: gridzip-lab Protocol 53F A1 (a fixed start state buys the A3 G gap, -17.4 -> about
    -1 %, on unseen windows; capped at 0 by construction).
+
+## A8 result (append only; 16 Dec 2026 ~19:40Z, cloud CPU ~40 min; `benchmarks/core/exp708/a8/`)
+**FAIL on (b) and (d).** The start-state fix works on real tide networks; held tides in the sandbox expose a new leak.
+- (a) PASS: JS run312 G on A3 -1.006 % (native -1.01).
+- (b) FAIL by 0.08 pt: window 2026-04-18 01:00Z G patched raw **-1.08 %** (vendored G -10.8, vendored S -2.5);
+  window 2026-04-19 14:30Z **-0.003 %** (vendored G -12.0, S +0.45). Below vendored G both times.
+- (c) PASS: TB523 replay (Edgemere, 24.6 h, 219 m3 laterals), start G, patched **+0.007 %** (vendored G -7.8, S -0.85).
+- (d) FAIL: falling tides fixed (K7 stage/local -1.17 -> -0.04 %, K14 -1.16 -> +0.016 %), K9 stage -3.9 -> +0.30 %, but
+  the held tide (1.5 m over a shut gate) with rain: **K5 (both rules) and K9 local raw +15.5 %, and 3.9 % of the rain
+  "through the outfall"** (vendored 0.0 %; a check that passed now fails). Sag levels 1.196 (band passes either way).
+- (e) PASS: every ungated case prints the same checks and values on both builds; npm test 65/65 with the patched wasm.
+- (f) PASS: single pipe and falling tide reproduce A6 exactly (stage 0 -1.70 % still open).
+- Post hoc (K5 exchange log replayed on each build, `k5-trace.mjs`): the shut gate never discharges (SWMM outflow 0);
+  the pipe fills to J0's head 1.19 m, the end node surcharges 1.8 m over its invert with only MIN_SURFAREA, and that
+  column is not in SWMM's storage: +15.5 % = water lost from the books, not made. A7's booked end area takes it to
+  +5.8 %; the rest is J0's shaft water (K5 shaft 1.08 m3 = 7.1 pt, EXP-701's reading term): A7 + shaft about -1.3 %.
+  The 3.9 % is the coupler: it reads an outfall's INFLOW (the pipe's flow into the end) as discharge and puts it on the
+  channel cell, but behind a shut gate that flow is pipe water filling the end, not water leaving.

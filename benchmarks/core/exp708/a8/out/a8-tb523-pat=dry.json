@@ -1,0 +1,21 @@
+{
+ "replay": {
+  "externalInflow": 6.154,
+  "dryWeatherInflow": 0,
+  "externalOutflow": 5.619,
+  "flooding": 0,
+  "initialStored": 1.895,
+  "finalStored": 2.429,
+  "errorPct": 0.007,
+  "shaftStartM3": 71.011,
+  "shaftEndM3": 83.215,
+  "correctedPct": -0.145,
+  "edgeHalfM3": 113.318,
+  "fullyCorrectedPct": 1.263,
+  "startJumpM3": 24.005,
+  "bookedPct": 1.561
+ },
+ "lateralNetM3": 218.9,
+ "rows": 1480,
+ "every": 60
+}
