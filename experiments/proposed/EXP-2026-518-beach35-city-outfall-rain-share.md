@@ -12,3 +12,9 @@ Follows EXP-517: (a) met, (b) not met because the city trunk ROC-651 (double 12'
 5. **Cost.** CPU ~40 min (one build without the 2D solver + six SWMM runs), no GPU.
 
 ## Result (append only, never edit the lines above)
+
+### Held (16 Dec 2026 ~01:20Z; nothing scored, no FloodNet depths read)
+
+Core reports PR 81's own T0 (EXP-706, 13 boxes, CHI claude/project-thread-t7ljx6 66751ec docs/validation/exp706/) FAILED its line: DIRECT 1-12 in pipes joined, nodes lost where neighbours both become outfalls, one outfall built at several nodes. Core is writing A1 (DEP storm/combined types only, one node per outfall, no nodes dropped); the edgemere network changes under it (ROC-506, a 4 in DIRECT pipe at J18, goes). This experiment waits for the A1 T0 and will reuse its edgemere build. exp.py: registered, approved (standing), withdrawn "held: waits on Core EXP-706 A1 T0"; it is re-proposed unchanged when A1 lands.
+
+Builds already made on THE-COW before the hold (sparc-scratch\compound-probe\exp518\, worktree FloodSim-cr518 = CR 0dd7e7f + f4a7ce7, build only): with both options, ROC-651 joins J331 at 68.9 m as 2 x 3.89 x 1.83 m (invert -3.084, crown -1.255 m), plus ROC-670 at J341 and ROC-506 at J18. Reproducibility flag: the control build with both options OFF did not reproduce CR (263 nodes / 233 pipes / 0 real outfalls vs 384 / 349 / 1), so before part (b) the options-off build must be shown byte-identical to the CR network (FASTLOOP A3).
