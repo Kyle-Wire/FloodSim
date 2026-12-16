@@ -199,3 +199,35 @@ water). Competing hypotheses for the patch:
    owners' reruns.
 3. **Cost.** Cloud CPU, minutes; emsdk build ~2 min. No GPU, no THE-COW job (no run id needed). Standing approval
    (T1-T2, DEV, pre-registered here). Forecast for the residual gate: gridzip-lab physics/PROTOCOL-53F.md.
+
+## A4 result (append only; 16 Dec 2026 ~18:35Z, cloud CPU, emsdk 4.x scratch builds; `benchmarks/core/exp708/a4/`)
+**FAIL on (b). (a) passes, but only after two fixes made after the first look, so (a) is now a tuning case.**
+- Base check PASS: an unpatched scratch build of vendor/swmm gives the vendored wasm's single-pipe numbers exactly
+  (`a4-single-{vendor,base}.jsonl`), so patched vs base is a fair pair.
+- First build (as proposed): stage 1.5 J0 at 40 min 0.496 m (control 0.454, off 0.944), raw -10.4 %. Two causes seen in
+  the trace, both fixed before the numbers below: (i) the shut end started at J0's head, so the 0.2 m wedge below J0's
+  invert appeared in the pipe unbooked (start from the end's own last depth instead); (ii) SWMM's flap rule still blocked
+  flow from the end back up the pipe, so the levels froze 1.6 cm apart once the rain stopped (behind a shut gate the end
+  is the pipe's own water: no block). A third change after the 0.4 m case: the end re-shuts at its own depth, not J0's.
+- (a) after the fixes: stage 1.5 J0 0.4539 / 0.4607 at 40 / 120 min = the dead-end control to 4 decimals all 2 h, no
+  system outflow, raw -0.514 % (control -0.52 %, off -148 %). Stage 0.4: J0 0.393, 21 m3 leaves above the tide, raw
+  -0.68 % (off -49 %). Stage 0 and free: identical to off. Ungated outfalls identical at every stage.
+- (b) **FAIL**: falling tide raw **+58.3 %** (off -21.7 %): 12 m3 in, 5 m3 out, 7 m3 deleted. When the tide falls below
+  the held water the gate opens and the end depth snaps down to the stage, so the water held above the tide vanishes
+  from the conduit's volume instead of leaving through the gate. 495 flow-sign toggles (in-pipe sloshing while held).
+- Not run: (c) compound, (d) suites. The patch is `flap-dead-end-a4.patch` (scratch only).
+- Reading: the shut half is right (it reproduces the plant); the open half must drain through the gate, not jump.
+  Forecast 53F: partial ((a) met, (b) missed).
+
+## A5 (16 Dec 2026 ~18:40Z; written and pushed before any A5 build; seen: A4 result above)
+1. **Change.** One balanced end node from the moment a gate shuts until SWMM's own rule is back in charge: while in the
+   mode the end depth y is always integrated (as A4's shut state), the tailwater depth yT is the depth SWMM's rule would
+   set (stage, or critical/normal depth when the stage is low), and the gate discharges Qg = Ag sqrt(2 g (y - yT)) for
+   y > yT (Ag = summed full area of the incoming conduits, one velocity head, as A1's orifice), 0 otherwise; Qg is the
+   outfall's booked system outflow, capped so one step never draws y below yT. Leave the mode (hand back to SWMM's rule)
+   only when the stage is no longer the control and y is within 1 mm of yT. Enter as A4 (stage head above every far-end
+   head, no forward flow), at the end's own last depth. Free outfalls that never shut never enter (identical to off).
+2. **Prediction.** (a) unchanged from A4 (control to 0.01 m, raw |error| <= 1 %); (b) falling tide: out = in within
+   0.5 m3, raw |error| <= 1 %, J0 drains after the tide falls below the held water, toggles reported; stage 0.4: raw
+   |error| <= 1 %. Then (c) compound K4/K5/K7/K9 and (d) suites as A4.
+3. **Pass line.** As A4 (a)-(d). Any miss = FAIL. Same cost and approval; a pass changes nothing by default.
