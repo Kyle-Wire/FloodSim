@@ -124,7 +124,7 @@ export async function structuresAndP1(e, r, s, q2Cfs, tag, stop, say, from) {
   const ec = edgeCheck(pl, stem), pass = !fault && ec.ok;
   const why = fault ?? (ec.ok ? null : Math.abs(ec.inflowInFromSideM) > 20 ? `the inflow point is ${ec.inflowInFromSideM} m from the ${ec.side} side (20 m allowed)` : ec.crossing ? `the stem crosses the ${ec.side} side ${ec.crossing.offFromInflowM} m from the inflow point (20 m allowed)` : `the stem does not cross the ${ec.side} side from outside`);
   e.p1 = { pass, why, boxCells: Math.round(pl.boxCells), maxHalfWidthM: pl.maxHalfWidthM, edgeLow: pl.edgeLow.length, widened: pl.widened, corridorM2: Math.round(pl.corridorM2), upM: pl.upM, downM: Math.round(pl.downM), entrySide: pl.entrySide,
-    crossBack: pl.crossBack, ringCross: pl.ringCross, sectionCheck: pl.sectionCheck, edge: ec, holdMin: pl.holdMin, totalH: +pl.totalH.toFixed(2), steps: pl.steps.length, nMeasurements: pl.measurements.length,
+    crossBack: pl.crossBack, ringCross: pl.ringCross, sectionCheck: pl.sectionCheck, edge: ec, holdMin: pl.holdMin, totalH: +pl.totalH.toFixed(2), steps: pl.steps.length, stepFlowsM3s: pl.steps.map(q => q[0]), nMeasurements: pl.measurements.length, ...(pl.peakref ? { peakref: { file: pl.peakref.file, nPeaks: pl.peakref.peaks.length, directHigh: pl.peakref.directHigh } } : {}),
     hTop: pl.hTop, ghRange: pl.ghRange, gpuH: gpuH(pl.boxCells, pl.totalH) };   // hTop, ghRange: measured levels, kept here only
   if (!pass) { stop('d', why); return false; }
   e.reached = 'd'; e.stage = 'passed';

@@ -40,6 +40,16 @@ export function peakLevel(id, plus = 0) {
   if (!ps.length) throw new Error(`${id}: no unqualified peak >= 2 x Q2 with a stage in peaks.json`);
   return Math.max(...ps.map(p => p.stage_navd88)) + plus;
 }
+// EXP-2026-119, opt-in (unset: the build is unchanged): RT_PEAKREF="<peakref.json>" (cycles/c5/screen, EXP-2026-118). For a site
+// in that file, its counted peaks (no qualifier on 00060 or 00065, a flow and a stage, 0.5 <= Q/Q2 <= 2) join the direct measurements
+// at or above Q2/2 as the high-flow set: the >= 3 check, the 3 log-spaced steps (the set's lowest to highest flow) and hTop (the set's
+// highest stage, NAVD88) use it. A site not in the file builds as unset.
+const PEAKREF = process.env.RT_PEAKREF ? JSON.parse(fs.readFileSync(process.env.RT_PEAKREF, 'utf8')) : null;
+export function peakSet(id) {
+  const e = PEAKREF?.sites?.find(x => x.id === id); if (!e?.peaks?.rows) return null;
+  return e.peaks.rows.filter(p => p.qual_00060 == null && p.qual_00065 == null && p.q_cfs > 0 && p.gh_m != null && p.q_over_q2 >= 0.5 && p.q_over_q2 <= 2)
+    .map(p => ({ time: p.time, q: p.q_cfs * CFS, stage: p.stage_navd88 }));
+}
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 
 // The sites as revised (REGISTRATION.md, Revision 1). up: inflow edge distance above the gauge (m; short where a
@@ -162,7 +172,8 @@ export async function planSite(site) {
   const Lbw = 5 * bf.D / S, Ldn = Math.min(sMax, Math.max(2000, Lbw)) + extend;
   // corridor: each 50 m, out from the line on each side until the ground stands 1.5 m above the highest measured
   // level carried along the slope, plus 30 m; at least 60 m
-  const hTop = SIZE ? peakLevel(site.id, Number(SIZE[1])) : Math.max(...ms.map(m => m.gh)) + datum, half = [];
+  const pk = PEAKREF ? peakSet(site.id) : null;   // EXP-2026-119 (null: unchanged)
+  const hTop = SIZE ? peakLevel(site.id, Number(SIZE[1])) : pk ? Math.max(...ms.filter(m => m.q >= cand.q2 * CFS / 2).map(m => m.gh + datum), ...pk.map(p => p.stage)) : Math.max(...ms.map(m => m.gh)) + datum, half = [];
   for (let s = sUp; s <= Ldn; s += 50) {
     // centred on the channel the lidar shows (the lowest ground within ±100 m of the NHD line), not on the line,
     // which can run tens of metres off it
@@ -271,8 +282,8 @@ export async function planSite(site) {
   // down, so each step only drains and no floodplain hollow is still filling when a level is read (the Cibolo A run of
   // Revision 1: 117,000 m³ went into dry hollows below the gauge, and the outlet lagged the inflow at 5 of 7 steps)
   // RT-2: 3 levels from the lowest to the highest direct measurement at or above Q2/2 (REGISTRATION.md)
-  const qs = ms.map(m => m.q), qHigh = qs.filter(q => q >= cand.q2 * CFS / 2), qHi = Math.max(...qs), qLo = Math.min(...qHigh), nLv = 3;
-  if (!(qHigh.length >= 3)) throw new Error(`${site.id}: ${qHigh.length} direct measurements at or above Q2/2 (3 needed)`);
+  const qs = ms.map(m => m.q), qHigh = [...qs.filter(q => q >= cand.q2 * CFS / 2), ...(pk ? pk.map(p => p.q) : [])], qHi = pk ? Math.max(...qHigh) : Math.max(...qs), qLo = Math.min(...qHigh), nLv = 3;
+  if (!(qHigh.length >= 3)) throw new Error(`${site.id}: ${qHigh.length} direct measurements${pk ? ' and counted peaks' : ''} at or above Q2/2 (3 needed)`);
   const levels = Array.from({ length: nLv }, (_, i) => qLo * (qHi / qLo) ** (i / (nLv - 1))).map((q, i, a) => (i && q <= a[i - 1] ? a[i - 1] * 1.05 : q));   // equal ends: spread 5 %
   const hold = Math.max(120, Math.ceil((6 * (Ldn - sUp) / 1.0) / 60 / 5) * 5); // RT-3: 6 travel times, at least 120 min
   const gaugeXY = toUTM(gauge[0], gauge[1], zone), zg = prof.reduce((a, b) => (Math.abs(b[0]) < Math.abs(a[0]) ? b : a))[1];
@@ -300,7 +311,7 @@ export async function planSite(site) {
   return {
     site, name: p.monitoring_location_name, gauge, zone, datum, datumAcyM: (p.altitude_accuracy ?? 0) * FT, areaKm2, bankfull: bf, slope: S, backwaterM: Lbw,
     upM: upUsed, upPlannedM: site.up + shift, stemAboveGaugeM: Math.round(avail), downM: Ldn, entrySide, crossBack: Math.max(crossBack, rev1.backAfter ?? 0), crossBackPlannedCut: crossBack, rev1, noEntry: !entryCross, ringCross, ringCorners: ringXY.length, box: [w, s0, e, n], ring, boxCells: cells, corridorM2: ringArea, maxHalfWidthM: Math.max(...sm.map(h => Math.max(h.l, h.r))),
-    measurements: ms, q2Cfs: cand.q2, qMean, qMeanDays: days, hTop, lidarAtGauge: zg, gaugeOffLineM: line.gaugeOffM, steps: levels.map(q => [+q.toFixed(3), hold]).reverse(), fill: { q: +qHi.toFixed(3), hours: +(2 * hold / 60).toFixed(2) }, holdMin: hold, totalH: hold * nLv / 60 + 2 * hold / 60,
+    measurements: ms, ...(pk ? { peakref: { file: process.env.RT_PEAKREF, peaks: pk, directHigh: qHigh.length - pk.length } } : {}), q2Cfs: cand.q2, qMean, qMeanDays: days, hTop, lidarAtGauge: zg, gaugeOffLineM: line.gaugeOffM, steps: levels.map(q => [+q.toFixed(3), hold]).reverse(), fill: { q: +qHi.toFixed(3), hours: +(2 * hold / 60).toFixed(2) }, holdMin: hold, totalH: hold * nLv / 60 + 2 * hold / 60,
     sections: { gauge: section(0), outlet: section(Ldn - 200) }, sectionCheck: { gauge: crossings(section(0), 0), outlet: crossings(section(Ldn - 200), Ldn - 200) }, edgeLow, widened, lidarNearGauge: (() => { let lo = Infinity; for (let a = -60; a <= 60; a += 3) for (let b = -60; b <= 60; b += 3) if (a * a + b * b <= 3600) { const v = zAt(gaugeXY[0] + a, gaugeXY[1] + b); if (v < lo) lo = v; } return lo; })(), ghRange: [Math.min(...ms.map(m => m.gh)) + datum, hTop], comid: line.comid, probe: (() => { const c = at(line, 0); return { c, H: hTop + 1.5, vals: [0, 30, 60, 120, 240, 480, 960].map(o => [o, zAt(c.x - c.uy * o, c.y + c.ux * o), zAt(c.x + c.uy * o, c.y - c.ux * o)]) }; })(), grid: { x0: grid.x0, y1: grid.y1, nx: grid.nx, ny: grid.ny }, widths: sm.map(h => [h.s, h.l, h.r]), crossAt: crossPts.map(q => Math.round(q.s)), inflowAt: inflowLL ?? ll([u.x, u.y]), plannedCutAt: ll([u.x, u.y]), gaugeXY,
   };
 }
