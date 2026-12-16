@@ -2458,7 +2458,7 @@ async function loop(gen) {
     if (s.t >= tStop() - 1e-3) {
       run.playing = false; $('runBtn').textContent = 'Done'; $('runBtn').disabled = true; await readMass();
       if (run.swmm) {
-        run.swmmReport = run.swmm.finish(); run.swmmClosed = true; run.netMass = SWMM.continuity(run.swmmReport);
+        run.swmmReport = run.swmm.finish(); run.swmmClosed = true; run.netMass = SWMM.continuity(run.swmmReport, run.swmm.shaft); // shaft (EXP-701) and outfall-half (EXP-702) terms added as extra fields (correctedPct, edgeHalfM3, fullyCorrectedPct); errorPct is SWMM's own, unchanged (Core EXP-2026-713 A1)
         // combined books: rain − infiltration − edge outflow − pipe outfalls − (surface + network storage), over rain
         // SWMM's external outflow is the outfalls plus any water sent back up through inlets (negative lateral flow)
         // what left through outfalls: SWMM's outflow less what came back up through inlets and what outfalls inside the model put back on the ground

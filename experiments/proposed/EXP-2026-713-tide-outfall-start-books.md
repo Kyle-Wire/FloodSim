@@ -59,3 +59,18 @@ or made water in the exchange with the surface. Next: A1, gated outfalls (K7, K1
 level or leave them out of `outfallStages`, written before it runs; the default flip is the tidal and compound
 owners' call after their own reruns (tidal 305-r2/311 can use `SWMM.open(inp, { outfallStages })` in tools/swmm305.mjs
 now; app runs: checkbox `startStage`, batch input `startStage: true`).
+
+## A1 (16 Dec 2026 ~12:15Z, Core cycle 5): the gated cases are the outfall half, not a start over-fill
+Seen before writing: compound EXP-522 (startStage at Beach 35, app GPU run) books TB -10.4 -> +4.61 %, CB -3.97 ->
+-0.44 % (raw SWMM continuity; the app's summary has no shaft or outfall-half terms). And, read back from this
+experiment's own saved K results (post hoc, so this does NOT change the (d) verdict above): with startStage the
+gated K7/K14 books close once the EXP-702 outfall half is counted: K7 -1.171 (off) vs -1.143 % (on), K14 -1.157 vs
+-1.129 %, both no worse. With the stage set before start, the outfall half starts BOOKED; as the tide falls it drains
+out of the books (edge half end - start = -6.22 m3), which raw continuity reads as water lost.
+1. **Change.** The app's run summary keeps SWMM's own errorPct and adds the shaft and outfall-half terms
+   (`SWMM.continuity(rpt, swmm.shaft)`: correctedPct, edgeHalfM3, fullyCorrectedPct). Reporting only.
+2. **Prediction.** Beach 35 startStage rerun (compound's): fullyCorrectedPct within +-2 % on TB and CB, and
+   edgeHalfM3 negative and of the order of the 1,138 m3 compound reads as over-fill (falling tide at the end) - if not,
+   the gated over-fill is something else and A2 instruments it in the native build.
+3. **Test.** Compound reruns EXP-522 with this commit (any GPU use is theirs to approve). Here: npm test (64/64 pass after the change).
+4. **Pass line.** Both books within +-2 % fully corrected and edgeHalfM3 explains at least 80 % of the TB gap.
