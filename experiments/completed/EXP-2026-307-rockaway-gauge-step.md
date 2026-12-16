@@ -53,3 +53,7 @@ minus Battery -0.001 (-0.030 to +0.036), minus Rockaway -0.030 (-0.056 to -0.013
   high; EXP-304 (15 Nov 2024, misses +1.9..+4.8 in, model too deep) is one. Next: the USGS site record for 01311875
   (datum or gauge change notes around Oct 2023), which needs THE-COW (waterdata.usgs.gov is not reachable from the
   cloud). No default changes.
+- Addendum 16 Dec ~02:35Z (coordinator asked for the split; EXP-301 rows as reproduced in EXP-308, all 6 sensors):
+  Rockaway Inlet wet median miss before the break 1.59 in (100 floods, bias -0.15 in), after 1.83 in (150, bias +0.82 in);
+  Battery 4.23 / 4.17 in. Rockaway Inlet wins on both sides, so EXP-301's choice stands; the step shows up as about +1 in
+  of bias after 2 Oct 2023.
