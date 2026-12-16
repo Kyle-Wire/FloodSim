@@ -1723,6 +1723,16 @@ One scheme, written twice: a fp64 CPU reference (`src/solver-cpu.js`) and WGSL c
   speed modes (local inertial). In the app it is the "Thin-film sheet flow fix" checkbox (Area and model → Terrain
   and channels, input id `thinFilm`); a batch study runs it as the `thin-film` variant, and the run's `summary.json`
   records `solver.thinFilm` only when it is on, so earlier runs keep their record.
+- Shallow overflow at bed steps (FLD-E6, Core EXP-2026-707, CPU and GPU, opt-in `stepEnergy`, default off; GPU suite
+  section `stepenergy`): where hydrostatic reconstruction lifts a face onto a step's top, a subcritical approach climbing
+  it carries its own discharge and total head onto the top (Bernoulli; critical when the head cannot carry it), the step's
+  force balances the change, and faces beside a step taller than the thinner column go first order. A 5 cm head over a
+  one-cell step passes 0.99-1.03 of the ideal weir (off 0.53-0.81); sea level's 602 short-crest boxes go from 0.70-0.83
+  to 0.95-1.03 of their reference. Still water is untouched. Not exposed in the app yet.
+- Stage-edge ghosts on the GPU (Core EXP-2026-710, opt-in `stageEdge`, GPU only, default off): both ghost layers of a
+  water-level boundary carry the edge cell's velocity, as the CPU's do. Without it a wall-bounded stage edge mirrors and
+  the outer layer takes the second interior cell's velocity: GPU and CPU then differ near the edge (1.2 % of a step-weir
+  discharge, 3x at a 45-degree corner cell). Off until the tidal, surge, sea-level and compound owners rerun a case.
 - Rainfall (with optional per-cell multiplier for roof routing) and constant-capacity infiltration sources;
   buildings as reflective wall cells; wall / open (transmissive) / outflow-only boundaries
 - Full mass accounting: rain, infiltration, boundary outflow, storage (and clipped volume, which is now zero). Depth

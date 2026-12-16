@@ -161,6 +161,12 @@ fn primAt(i: i32, j: i32) {
     // second interior cell's velocity and the reconstruction across the stage face differs from the CPU reference
     var qs = q; if ((P.flags & 16u) != 0u) { qs = U[jc * NX + ic]; }
     if (qs.x <= P.hdry) { u = 0.0; v = 0.0; } else { u = qs.y / qs.x; v = qs.z / qs.x; }
+    // stageEdge with implicitFriction: the edge cell's velocity after the predictor's friction, as the CPU's ghosts see it
+    let ee = jc * NX + ic;
+    if ((P.flags & 16u) != 0u && STAGE == 1u && (P.flags & 1u) != 0u && qs.x > P.hdry && S[ee].y > 0.0) {
+      let a = DT[0] * P.g * S[ee].y * S[ee].y / pow(qs.x, 4.0 / 3.0);
+      let kf = 0.5 * (1.0 + sqrt(1.0 + 4.0 * a * sqrt(u * u + v * v))); u = u / kf; v = v / kf;
+    }
     // stageHead (flags bit 4, as CPUSolver; off by default): water entering at speed un stands un²/2g below the still
     // water outside, capped at a third of the depth
     var dz = 0.0;
@@ -215,7 +221,9 @@ fn onStep(h: f32, u: f32, hs: f32) -> vec3f {
   if (q * q >= g * hc * hc * hc) { let hh = min(hc, hs); return vec3f(1.0, hh, sign(q) * sqrt(g * hh)); }
   var x = E;
   for (var k = 0; k < 30; k++) {
-    let fx = x + q * q / (2.0 * g * x * x) - E; let d = 1.0 - q * q / (g * x * x * x); let xn = x - fx / d;
+    let fx = x + q * q / (2.0 * g * x * x) - E; let d = 1.0 - q * q / (g * x * x * x);
+    if (!(d > 1e-6)) { x = 0.5 * (x + hc); continue; } // fp32: never divide by a slope rounded to 0 next to critical
+    let xn = x - fx / d;
     if (!(xn > hc)) { x = 0.5 * (x + hc); continue; }
     if (abs(xn - x) < 1e-6 * E) { x = xn; break; }
     x = xn;

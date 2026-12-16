@@ -175,3 +175,15 @@ water 3.1e-7 off / 2.3e-7 on; absent = false bit-identical for both stepEnergy a
 Prediction (0.999-1.001) held except H 0.05 / dz 2.0 on, 0.9992 (fp32 Newton near the critical branch), inside the 1 %
 line. The port is faithful on SwiftShader; a real-GPU `test:gpu` on THE-COW is still owed. The independent read of the
 WGSL (A3's second check) is below when done.
+
+## Independent check (16 Dec 2026, one-off reviewer subagent, read-only, given the code and not the results)
+Verdict: **faithful.** recon/face/onStep match the CPU line for line (precedence weir > stepFlux > stepEnergy, gates,
+step-force formula; wall zeroing order differs but cannot matter since the branch needs both cells wet-capable); off path
+unchanged with the flag clear; stage ghosts with stageEdge = the CPU's set and source cell. Findings acted on: (1) stageEdge
+dropped the implicitFriction predictor factor in stage 2 (the CPU's ghosts see the edge velocity after friction) -> the
+factor is now applied to the edge cell's velocity; (2) fp32 Newton could divide by a slope rounded to 0 next to critical
+-> guarded (`d > 1e-6`, else bisect toward hc); (6) README section added. Noted, not changed: (3) tolerance 1e-6 vs
+1e-12 (fp32 floor); (4) on second-order sloping beds zL != zR, so the stepEnergy branch also acts at faces of uphill
+subcritical flow on smooth slopes, not only at steps (same on CPU; ramps in A2 moved <= 2 %, worth a T1 look); (5) GPU
+hdry 1e-5 vs CPU 1e-6 default (tests pass hdry). The A5 numbers were run before (1)-(2); neither case is in A5's scenes
+(no friction, no near-critical Newton), and the whole GPU suite reruns after them.
