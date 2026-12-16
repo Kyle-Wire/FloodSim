@@ -29,3 +29,33 @@ Champion commit: main ea6fae7   Candidate branch/commit: claude/project-thread-2
 5. **Cost.** CPU: three runs of ~80 min, in parallel on 4 cores. Data: ~5 MB of ERA5 read by range requests.
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 (the 12 Dec runs were lost when the cloud session stopped; rerun unchanged at 6f087f9 + the
+--coast-series output option, which writes extra files and changes no number). 1/96 deg grid, 5 Oct 00Z - 11 Oct 06Z,
+~2400-2500 s each on one core. results/regional/michael-regional-414{E,V,H}.json, chart results/21-surge-414-hybrid-gauges.png.
+
+| Gauge | V (vortex) | E (ERA5) | H (hybrid) | leave-one-out |
+|---|---|---|---|---|
+| Cedar Key | -0.65 | +0.06 | +0.06 | +0.90 |
+| Apalachicola | -1.11 | -0.88 | -0.68 | -0.76 |
+| Panama City | -0.76 | -0.79 | -0.62 | -0.42 |
+| Panama City Beach | -0.54 | -0.38 | -0.41 | +0.42 |
+| core four median abs / lean | 0.702 / -0.702 | 0.583 / -0.583 | **0.510 / -0.510** | 0.587 |
+| far: Pensacola, Clearwater, St. Pete | -0.27, -0.58, -0.27 | -0.21, -0.46, -0.15 | -0.13, -0.47, -0.15 | |
+
+**H FAILS** (0.510 m against 0.30 m; it does beat the leave-one-out gauge by 0.077 m, more than 2 in). Predictions:
+- E forerunner within 0.15 m at >= 5 of 7 gauges: **missed, 0 of 7.** ERA5 makes about half of it: at 10 Oct 06Z the
+  observed residual was +0.62 to +0.92 m and E gave +0.27 to +0.73 m (gap 0.19-0.40 m, every gauge low).
+- E core still low >= 0.4 m at Apalachicola and Panama City: held (-0.88, -0.79).
+- V within 0.05 m of 412: held at the core four except Panama City Beach (-0.54 vs -0.51); median 0.70 vs 0.68.
+- H median 0.20-0.40 m: missed (0.51). Lean -0.05 to -0.30: missed (-0.51).
+
+What was learned: the background matters (Cedar Key, the open shelf far right of the track, goes from -0.65 to +0.06
+with ERA5), but two things are still short. (1) The forerunner is ~0.2-0.4 m short everywhere, before the core arrives:
+inputs first (ERA5 10 m winds are known to run low in strong-wind environments; drag at 10-20 m/s; the 6-8 Oct
+background window); physics after (wave setup, the Loop Current/steric level are not modelled). (2) The panhandle bay
+gauges (Panama City, Apalachicola) miss the core peak by 0.6-0.7 m, and at Panama City and Panama City Beach the
+vortex drives a 1-1.5 m drawdown at the eye's passage that the gauges do not show (they peaked): with 1 km cells St.
+Andrew Bay and its pass are a few cells wide (H3), and the core wind direction near the gauge is sensitive to the
+track position and Rmax (H4). Next: EXP-415 (inputs before physics, CPU): ERA5 wind x1.1 and x1.2, drag cap 0.0025 vs
+0.003, and the 1/192 deg grid at the panhandle, each against H, prediction first. TEST look (EXP-413) waits: no
+variant passes DEV.

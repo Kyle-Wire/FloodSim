@@ -1,0 +1,22 @@
+# EXP-2026-415: Michael hybrid surge, inputs before physics (wind level, drag, grid)  (short proposal, T2)
+
+Model / component: regional storm-surge solve, forcing inputs   Owner (thread): storm surge (next cycle)   Date: 16 Dec 2026   Status: Proposed
+Champion commit: main ea6fae7   Candidate branch/commit: claude/project-thread-216y9a   Flood type (FloodSim only): storm surge
+
+1. **Question.** EXP-414's hybrid is 0.51 m low at the core four gauges. Before any new physics (waves, steric level),
+   do the dominant inputs, moved within their stated uncertainty with the engine fixed, explain it?
+   (a) ERA5 10 m wind scaled x1.1 and x1.2 (its known low bias in strong-wind environments; scale on the background
+   only); (b) drag cap 0.003 instead of 0.0025 (the spread of published high-wind caps); (c) 1/192 deg grid (H3: bay
+   passes a few cells wide at 1 km).
+2. **Prediction** (written 16 Dec before any run). (a) x1.2 lifts the 10 Oct 06Z forerunner by 0.10-0.20 m at every
+   gauge and the core-four median miss to 0.35-0.45 m; (b) adds 0.05-0.15 m at the bay peaks; (c) changes Panama City
+   and Apalachicola by > 0.15 m and removes most of the eye-passage drawdown at Panama City. None alone reaches 0.30 m;
+   (a)+(b)+(c) together 0.25-0.35 m.
+3. **Test.** T2, CPU, DEV gauges, as EXP-414 H with one input changed per run, then the combination.
+4. **Pass line.** An input "explains" a part if it moves the core-four median miss by >= 2 in toward zero. The
+   combination passes the 412 line (<= 0.30 m and beats the leave-one-out gauge by 2 in). If it passes, ask Kyle for
+   the one TEST look (EXP-413, his hard stop). If no input explains >= 2 in, the next step is a wave-setup term.
+5. **Cost.** CPU: 5 runs of ~40 min (1 km), the 1/192 deg run ~5 h on one core: split rows across worker threads
+   first (no number may change; check against EXP-414 H to the last printed digit).
+
+## Result (append only, never edit the lines above)
