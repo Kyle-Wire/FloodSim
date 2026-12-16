@@ -33,6 +33,17 @@ const FOLLOW_GAIN = 0.5;   // share of the head gap closed each interval
 /** 'local' tailwater: a return cell under this depth (m) is dry ground the outfall falls freely onto. */
 const LOCAL_WET = 0.01;
 
+/**
+ * Core EXP-2026-713 (option startStage, off by default): the outfalls the coupler puts on the one external level (tide or
+ * river outlet: toStream or tideGate), each at max(stage, invert), for SWMM.open(inp, { outfallStages }). SWMM books its
+ * starting storage before the first exchange sets these stages; without them the first routing step fills the outfall
+ * half of every such conduit unbooked (tidal EXP-305 A3: 1,070 m³, -40.9 % continuity). null when there is no stage.
+ */
+export function startStages(net, stage) {
+  if (stage == null || !Number.isFinite(stage)) return null;
+  return net.nodes.filter(n => n.outfall && (n.toStream || n.tideGate)).map(n => [n.name, Math.max(stage, n.invert)]);
+}
+
 export class Coupler {
   /**
    * @param solver GPUSolver created with `inlets` = net.inlets.map(i => i.cell) (same order)

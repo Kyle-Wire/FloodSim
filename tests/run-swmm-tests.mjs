@@ -80,5 +80,19 @@ check('report written', /Flow Routing Continuity/.test(rpt), cont.join(' | '));
     `SWMM ${c.errorPct} %, outfall half ${c.edgeHalfM3} m³, corrected ${c.fullyCorrectedPct} %`);
 }
 
+{ // Core EXP-2026-713: a pipe standing full at the tide from the start; the outfall stage must be set before SWMM starts
+  const inp = ['[OPTIONS]', 'FLOW_UNITS CMS', 'FLOW_ROUTING DYNWAVE', 'LINK_OFFSETS DEPTH', 'START_DATE 01/01/2000', 'START_TIME 00:00:00',
+    'END_DATE 01/01/2000', 'END_TIME 01:00:00', 'REPORT_STEP 00:05:00', 'ROUTING_STEP 1', 'MIN_SURFAREA 1.2', 'SURCHARGE_METHOD SLOT', 'LENGTHENING_STEP 0', '',
+    '[JUNCTIONS]', 'J0 0 3 0.4 30 0', '', '[OUTFALLS]', 'O1 -0.2 FREE NO', '', // J0 starts at the tide (hotStage), the outfall below it
+    '[CONDUITS]', 'C0 J0 O1 200 0.013 0 0 0 0', '', '[XSECTIONS]', 'C0 CIRCULAR 1.5 0 0 0 1', '', '[COORDINATES]', 'J0 0 0', 'O1 200 0', ''].join('\n');
+  const run = async (o) => { const s = await loadSWMM(); s.open(inp, o); const i = s.index('NODE', 'O1'); for (let m = 0; m < 60; m++) { s.setOutfallStage(i, 0.4); s.stride(60); } const c = SWMM.continuity(s.finish(), s.shaft); s.dispose?.(); return c; };
+  const late = await run(), plain = await run({}), early = await run({ outfallStages: [['O1', 0.4]] }), byIndex = await run({ outfallStages: new Map([[1, 0.4]]) });
+  check('start stage: off is the plain open (identical books)', JSON.stringify(late) === JSON.stringify(plain), `${late.errorPct} vs ${plain.errorPct}`);
+  check('start stage: a standing tide set only after start books a fill that never came in; set before start, the books close (EXP-713)',
+    Math.abs(late.errorPct) > 5 && Math.abs(early.errorPct) < 1 && early.initialStored > late.initialStored,
+    `after start ${late.errorPct} % (initial ${late.initialStored}), before start ${early.errorPct} % (initial ${early.initialStored}) (10^6 L)`);
+  check('start stage: a node index works like a name', JSON.stringify(byIndex) === JSON.stringify(early), `${byIndex.errorPct} vs ${early.errorPct}`);
+}
+
 console.log(fails ? `\n${fails} FAILED` : '\nall passed');
 process.exit(fails ? 1 : 0);

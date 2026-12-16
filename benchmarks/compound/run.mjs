@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CpuSim } from '../physics/street/exec-cpu.mjs';
 import { loadSWMM, SWMM } from '../../src/swmm.js';
-import { Coupler } from '../../src/coupler.js';
+import { Coupler, startStages } from '../../src/coupler.js';
 import { LinkHub } from '../../src/links.js';
 import { InflowLinks } from '../../src/inflow.js';
 import { toINP, outfallCells, DESIGN_DEFAULTS } from '../../src/drainage.js';
@@ -90,7 +90,8 @@ export async function runCase(id, tailwater, { every = 300, log = () => {} } = {
   sim.setDepth((x, y, z) => (tide0 != null && y < CH * DX ? Math.max(0, tide0 - z) : 0));
   if (tide0 != null) sim.setStage(tide0);
   const swmm = await loadSWMM(); const HOT = !!process.env.COMPOUND_HOT, HOLD = !!process.env.COMPOUND_GATEHOLD; // diagnostics (amendment A4): pipes start full at the starting tide; shut-gate stage rule on every gated outfall
-  swmm.open(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: true, hotStage: HOT ? tide0 : null, outfallStub: +(process.env.COMPOUND_STUB ?? 0), outfallStubNode: process.env.COMPOUND_STUB_NODE ?? 'junction', routing: { ...(process.env.COMPOUND_NOLENGTHEN ? { lengthen: false } : {}), ...JSON.parse(process.env.COMPOUND_ROUTING ?? "{}") } })); // COMPOUND_STUB (m): EXP-2026-503
+  const START = !!process.env.COMPOUND_STARTSTAGE; // Core EXP-2026-713: tide outfalls at the starting tide before SWMM starts
+  swmm.open(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: true, hotStage: HOT ? tide0 : null, outfallStub: +(process.env.COMPOUND_STUB ?? 0), outfallStubNode: process.env.COMPOUND_STUB_NODE ?? 'junction', gateOrifice: !!process.env.COMPOUND_GATEORIFICE, routing: { ...(process.env.COMPOUND_NOLENGTHEN ? { lengthen: false } : {}), ...JSON.parse(process.env.COMPOUND_ROUTING ?? "{}") } }), START ? { outfallStages: startStages(net, tide0) } : {}); // COMPOUND_STUB (m): EXP-2026-503
   const cp = new Coupler(sim, net, swmm, S.z, { interval: 2, twoWay: true, returns, tailwater, stageRamp: process.env.COMPOUND_NORAMP || HOT ? 0 : tailwater === 'local' ? 900 : K.ramp ?? 0, gateHold: HOLD, ...(tailwater === 'stage' && process.env.COMPOUND_STAGE_RETURNS ? { stageReturns: process.env.COMPOUND_STAGE_RETURNS } : {}) }); // the app sets 900 s with localTail (A3); COMPOUND_STAGE_RETURNS=net: Core EXP-2026-704
   if (tide0 != null) cp.stage = tide0;
   const members = [cp];

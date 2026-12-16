@@ -43,10 +43,20 @@ export class SWMM {
     let rpt = ''; try { rpt = this.M.FS.readFile('/m.rpt', { encoding: 'utf8' }).split('\n').filter(l => /ERROR|WARNING/.test(l)).slice(0, 5).join(' | '); } catch { /* none */ }
     throw new Error(`SWMM ${what} failed (${code}): ${msg} ${rpt}`.trim());
   }
-  /** Load a model from .inp text and start the simulation. */
-  open(inp) {
+  /**
+   * Load a model from .inp text and start the simulation. `outfallStages` (Core EXP-2026-713, off when unset): water
+   * levels (m) to fix at outfalls before SWMM starts, as [[name or node index, z], ...] or a Map. SWMM books its Initial
+   * Stored Volume at start, with each conduit at the average of its end depths; an outfall whose stage is set only after
+   * start sits at its normal depth (about 0) there, and the first routing step then fills the outfall half of every
+   * conduit to the tide unbooked (A3: 1,070 m³ of a 1,155 m³ gap). Set here, SWMM's own start uses the stage.
+   */
+  open(inp, { outfallStages = null } = {}) {
     this.M.FS.writeFile('/m.inp', inp);
     this._check(this._open('/m.inp', '/m.rpt', '/m.out'), 'open');
+    if (outfallStages) for (const [k, z] of outfallStages) {
+      const i = typeof k === 'number' ? k : this.index('NODE', k);
+      if (i >= 0 && Number.isFinite(z)) this.setOutfallStage(i, z);
+    }
     this._check(this._start(0), 'start');
     this.t = 0;
     // Core EXP-2026-701: the water SWMM keeps out of its books in surcharged manhole shafts (see shaftVolume)

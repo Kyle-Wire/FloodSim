@@ -1,0 +1,10 @@
+held     off       J0@40min 0.944  in 120.0 out 0.00 back 0.000 m3, outfall INFLOW 0.00 m3  SWMM -148.424 %
+held     orifice   J0@40min 0.454  in 120.0 out 0.00 back 0.000 m3, outfall INFLOW 0.00 m3  SWMM -0.519 %
+held     condflap  J0@40min 0.944  in 120.0 out 0.00 back 0.000 m3, outfall INFLOW 0.00 m3  SWMM -148.424 %
+held     orificeStub J0@40min 0.454  in 120.0 out 0.00 back 0.000 m3, outfall INFLOW 8.06, stub backflow 4.68 m3  SWMM -1.637 %
+held     orificeSlot J0@40min 0.454  in 120.0 out 0.00 back 0.000 m3, outfall INFLOW 0.00 m3  SWMM -0.519 %
+falling  off       J0@40min 1.500  in 12.0 out 6.83 back 0.000 m3, outfall INFLOW 6.83 m3  SWMM -21.668 %
+falling  orifice   J0@40min 0.450  in 12.0 out 25.47 back 0.000 m3, outfall INFLOW 25.47 m3  SWMM -112.194 %
+falling  condflap  J0@40min 1.500  in 12.0 out 6.83 back 0.000 m3, outfall INFLOW 6.83 m3  SWMM -21.668 %
+falling  orificeStub J0@40min 0.450  in 12.0 out 18.12 back 0.000 m3, outfall INFLOW 18442.52, stub backflow 18410.16 m3  SWMM -0.109 %
+falling  orificeSlot J0@40min 0.450  in 12.0 out 26.04 back 0.000 m3, outfall INFLOW 26.04 m3  SWMM -116.992 %

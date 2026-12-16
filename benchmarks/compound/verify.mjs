@@ -18,6 +18,29 @@ export function layerInletHash(fc) {
   return { n: pts.length, hash: hashOf(pts), sortedHash: hashOf(sorted) };
 }
 
+/** Core EXP-2026-711 A1 (ponding, 16 Dec): a city basin record → [lon, lat] or null. Takes {lon, lat}, NYC Open Data
+ * records ({longitude, latitude} strings, or the_geom / geometry {type: Point, coordinates}) and GeoJSON features. */
+export function recordLonLat(r) {
+  const g = r?.the_geom ?? r?.geometry, c = g?.type === 'Point' ? g.coordinates : null;
+  const lon = Number(r?.lon ?? r?.longitude ?? c?.[0]), lat = Number(r?.lat ?? r?.latitude ?? c?.[1]);
+  return Number.isFinite(lon) && Number.isFinite(lat) && (lon !== 0 || lat !== 0) ? [lon, lat] : null;
+}
+
+/** The drawer layer's inlet places against the city's basin records, by position (not by hash: the app's hash also
+ * carries system and type in its own order, which raw records do not). One layer place per distinct point (a place with
+ * several grates is one basin). ok when every layer place is within tol m of a city basin and every city basin within
+ * tol m of a layer place. → { ok, nLayer, nCity, layerMatched, cityMatched, worst, tol } */
+export function matchPoints(fc, records, tol = 1.5) {
+  const key = (p) => `${p[0].toFixed(7)},${p[1].toFixed(7)}`, uniq = (a) => [...new Map(a.map(p => [key(p), p])).values()];
+  const L = uniq((fc?.features ?? []).filter(f => f.properties?.type === 'inlet' && f.geometry?.type === 'Point').map(f => f.geometry.coordinates.slice(0, 2)));
+  const C = uniq(records.map(recordLonLat).filter(Boolean));
+  const lat0 = (L[0] ?? C[0] ?? [0, 0])[1] * Math.PI / 180, mx = 111320 * Math.cos(lat0), my = 110540;
+  const near = (p, set) => { let d = Infinity; for (const q of set) d = Math.min(d, Math.hypot((p[0] - q[0]) * mx, (p[1] - q[1]) * my)); return d; };
+  const dl = L.map(p => near(p, C)), dc = C.map(p => near(p, L)), worst = Math.max(0, ...dl, ...dc);
+  const layerMatched = dl.filter(d => d <= tol).length, cityMatched = dc.filter(d => d <= tol).length;
+  return { ok: L.length > 0 && C.length > 0 && layerMatched === L.length && cityMatched === C.length, nLayer: L.length, nCity: C.length, layerMatched, cityMatched, worst, tol };
+}
+
 export function verify(sm, want, ctx = {}) {
   const out = [], add = (block, ok, why) => out.push({ block, ok: !!ok, why });
   const tide = sm.tide, v = tide?.pts ?? tide?.v ?? [];
@@ -39,6 +62,8 @@ export function verify(sm, want, ctx = {}) {
     // the city form, equals a city build's inlet hash for the same box (ctx.cityHash / ctx.citySortedHash, CLI --city).
     case 'cityDrains': { const u = sm.utilityData, ni = u?.utilityInlets?.n ?? u?.inlets?.n ?? 0, no = u?.utilityOutfalls?.n ?? u?.outfalls?.n ?? 0;
       const lay = ni > 0 ? null : layerInletHash(ctx.layer);
+      if (lay && ctx.cityPoints) { const m = matchPoints(ctx.layer, ctx.cityPoints);
+        add(w, m.ok, `${lay.n} inlets from the drawer layer at ${m.nLayer} places; city records ${m.nCity} (--city-points): ${m.layerMatched} of ${m.nLayer} layer places within ${m.tol} m of a city basin, ${m.cityMatched} of ${m.nCity} city basins within ${m.tol} m of a layer inlet${m.ok ? '' : `; worst ${m.worst.toFixed(1)} m`}`); break; }
       if (lay) { const ref = ctx.cityHash, same = ref != null && (lay.hash === ref || (ctx.citySortedHash != null && lay.sortedHash === ctx.citySortedHash));
         add(w, same, `${lay.n} inlets from the drawer layer, hash ${lay.hash} (order-free ${lay.sortedHash})` + (ref == null ? '; no city reference given (--city <city run folder | summary.json> or --city-hash <hash>), so they cannot be shown to be the city basins' : same ? `, = the city build's ${ref}` : `, not the city build's ${ref}${ctx.cityN != null ? ` (${ctx.cityN} city inlets)` : ''}`)); break; }
       add(w, ni > 0, u === undefined ? 'summary has no utilityData record' : `${ni} city inlets, ${no} city outfalls${ni ? `, inlet hash ${u?.utilityInlets?.hash ?? u?.inlets?.hash}` : ' (synthetic placement: the utility fetch failed or the area has no utility)'}`); break; }
@@ -55,10 +80,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const layerFile = path.join(path.dirname(file), 'infrastructure.geojson'), ctx = {};
   if (fs.existsSync(layerFile)) ctx.layer = JSON.parse(fs.readFileSync(layerFile, 'utf8'));
   if (opt('city-hash')) ctx.cityHash = opt('city-hash');
-  // --city-points: the city's basins for the box (GeoJSON points, or a JSON array of {lon, lat}), e.g. a saved
-  // box-basins file; gives both the in-order and the order-free city hash
-  if (opt('city-points')) { const j = JSON.parse(fs.readFileSync(opt('city-points'), 'utf8')), arr = Array.isArray(j) ? j : (j.features ?? []).map(f => ({ lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }));
-    const pts = arr.map(p => ({ lon: p.lon, lat: p.lat })), srt = [...pts].sort((a, b) => a.lon - b.lon || a.lat - b.lat); ctx.cityHash = hashOf(pts); ctx.citySortedHash = hashOf(srt); ctx.cityN = pts.length; }
+  // --city-points: the city's basins for the box (raw NYC Open Data records with the_geom or longitude/latitude, GeoJSON
+  // points, or {lon, lat}), e.g. a saved box-basins file; matched to the layer by position (EXP-2026-711 A1)
+  if (opt('city-points')) { const j = JSON.parse(fs.readFileSync(opt('city-points'), 'utf8')); ctx.cityPoints = Array.isArray(j) ? j : (j.features ?? j.basins ?? j.records ?? []); }
   if (opt('city')) { const c = opt('city'), cf = fs.statSync(c).isDirectory() ? path.join(c, 'summary.json') : c, cu = JSON.parse(fs.readFileSync(cf, 'utf8')).utilityData?.utilityInlets;
     if (cu) { ctx.cityHash = cu.hash; ctx.cityN = cu.n; } }
   const rows = verify(JSON.parse(fs.readFileSync(file, 'utf8')), want, ctx);

@@ -26,3 +26,8 @@ checks included (share 1: no flags, share ~1.000; share 0.7: all 7 steps flagged
 no outlet section -> "no outlet section recorded"). `run-queue.mjs`, `rt3/run-dry.mjs` and `c1/rehearse/run-queue.mjs`
 now print log lines with "unavailable" or "defaults". `rt3/p2.mjs` carries `outletShare` per step. Next: the river owner
 reruns `score.mjs` / `p2.mjs` on EXP-114's saved runs (predicted flags above); per-step edge depth stays open.
+
+## Note (16 Dec 2026, Core cycle 5): rt2/score.mjs reports outletShare too
+River's report: `rt3/p2.mjs` scores with `rt2/score.mjs`, which had no `outletShare`, so P2's field came out empty. Added
+there as a reported field (outlet flow / step inflow, 4 decimals), as in `rating/score.mjs`; no steady test, row or
+verdict changes (tests/run-rating-tests.mjs: 2 new checks, all pass). River's EXP-120 computes its own share and is not affected.
