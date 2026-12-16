@@ -1,0 +1,25 @@
+# EXP-2026-417: stageEdge on/off at a saved surge GPU case (Westport S7)  (short proposal, T3)
+
+Model / component: GPU stage-edge ghosts (Core EXP-2026-710 `stageEdge`)   Owner (thread): storm surge ("Improve storm surge for the Northeast")   Date: 16 Dec 2026   Status: Proposed (needs coordinator approval, GPU)
+Champion commit: main   Candidate: Core branch claude/project-thread-uuzfjw (PR 93) with `stageEdge: true`   Flood type: storm surge
+Region: validation domain (Westport CT, Sandy DEV); asked by Core before any stageEdge default flip (shared stage edges).
+
+1. **Question.** Does Core's GPU corner-ghost fault (up to 3x at a corner cell, EXP-710) reach a real surge result? The
+   surge case that leans on stage edges most is Westport S7 (EXP-2026-403: sensor edge, stageHead on, replayInflow).
+2. **Prediction** (written before any run). EXP-2026-405 showed the outer ghost cannot reach the face flux on mirroring
+   sides; the corner is where they differ. So: stageEdge on vs the saved S7 run (off) moves the three Westport marks
+   (5966, 5967, 5968) by <= 2 mm and the whole-map peak depth by <= 5 mm except within 3 cells of a box corner;
+   edge-cell depth GPU/CPU within 0.99-1.01 with stageEdge on, and up to ~1.05 at the corner cells with it off.
+3. **Test.** T3 on THE-COW GPU: one run of the existing project "Surge CT-1371--1835" variant S7 with `stageEdge: true`
+   (build.mjs as 403, same commit otherwise), against the saved S7 run (off). CPU reference for the ratio: the CPU
+   solver on the same build for the first 3 simulated hours of the edge rise (short, CPU), compared at every
+   stage-edge cell (depth, m) for GPU off, GPU on and CPU. Report: depth at the stage-edge cells, GPU/CPU ratio
+   off and on, the three marks, map difference. DEV only (Sandy elevations already read).
+4. **Pass line.** stageEdge is harmless for surge if every Westport mark moves <= 5 mm AND the edge-cell GPU/CPU ratio
+   with it on is within 0.99-1.01. If a mark moves > 5 mm, surge's quoted Westport numbers (403) carry the fault and
+   are marked so, and surge asks Core to make stageEdge the default for stage edges. If the ratio with it on is
+   outside 0.99-1.01, report to Core as a FAIL of 710 on a real case.
+5. **Cost.** GPU ~0.8 h (403's S7 took 0.77 GPU h) through wait_for_gpu with SPARC_EXP, a run id and a Live log;
+   CPU reference ~20-40 min on THE-COW. Queued after tidal 305, river 120 and compound 520 (coordinator).
+
+## Result (append only, never edit the lines above)
