@@ -64,3 +64,8 @@ any trunk head above ~3.0-3.1 m at the box edge must come up through those grate
   (CHI branch claude/core-exp706a1-1797385600) match ours id for id at Linden, W 125th, E 108th and Gun Hill. Forecast (iii)'s
   join clause therefore HELD. Core's verify.mjs (EXP-711, FloodSim PR 93) now checks layer basins by hash; the 4 S1/S2 runs
   are re-checked with it (result appended below).
+- Layer re-check (16 Dec ~03:00Z, Core's EXP-711 verify.mjs from PR 93 at 42f7324, scratch copy; output
+  `diag/exp210/recheck-layer.txt`): with `--city-hash` = the fresh EXP-210 build's inlet hash, all 4 S1/S2 runs PASS (layer
+  hash 305cf434 / 2a380032 / ace8ad16 / ace8ad16 = the city build's, same points in the same order); control whitestone PASS.
+  With `--city-points <box-basins.json>` all 4 fail because that option reads p.lon/p.lat and these files are NYC Open Data
+  records (the_geom): a tool bug, reported to Core. **The 4 runs are real-basin runs; no relabelling.**
