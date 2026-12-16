@@ -34,3 +34,27 @@ Approval: standing approval 12 Dec (T2, CPU, < 1 h, DEV; no measured data read).
 6. **Cost.** < 15 min cloud CPU. No GPU, no THE-COW.
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~17:30Z, cloud CPU (< 1 min of runs). `benchmarks/core/exp716/` (drv716.c, stages716.mjs, per-node CSVs,
+chart716.py; chart project files flood-core/07-exp716-startstage-residual.png). **Prediction FAIL (H1 rejected); the
+residual is found, but not where the pass line looked: it is SWMM's start state (H2), not the junctions.**
+- Native S run (startStage) reproduces EXP-312 S: raw gap 72.6 m3 (-2.115 %). Split: **first routing step 41.0 m3**
+  (booked 0.0; 34.1 in the 36 tide-outfall conduits, 21.0 of it gated; 6.9 in interior conduits; C347 J331->O331X, the
+  ROC-651 box, alone 10.7) + outfall ends after step 1 23.9 m3 (fullyCorrectedPct already removes 22.2 of it as the
+  EXP-702 edge half) + junctions net +7.6 m3. Fully corrected residual ~52 m3 = 41.0 + 7.6 + 1.7: the start step is 79 %.
+- Mechanism (dwflow.c / flowrout.c read): SWMM's start (initLinkDepths, initLinks) gives each conduit the average of
+  its end depths, capped at full, and volume a(ybar) x L. The first dynwave step stores (a1 + a2)/2 x L with the
+  Preissmann slot area above the crown. Conduits that start surcharged (crowns below the -0.96 m starting tide) and
+  circular pipes with unequal end depths gain water that was never in Initial Stored Volume. Variant SURCHARGE_METHOD
+  EXTRAN (no slot area): start step 41.0 -> 15.3 m3, so ~26 m3 is slot area and ~15 m3 is depth-average vs area-average.
+- J115 / J169 / J202 (SWMM's "highest continuity errors" 2.6-3.3 %) hold +0.03, -0.05, +0.38 m3 net: SWMM's per-node
+  percentage is relative to small throughput. Not the residual.
+- Junctions: hour by hour they swing about -195 m3 on the rising tide and +205 m3 on the falling tide (gross 510 m3), net
+  +7.6 (J331 +10.0). Surcharged-step share of the net +0.6 m3, so H1 (crown crossing) is rejected as a net cause; the
+  swing cancels over a full tide and is not attributed here.
+- H3 (falling tide gates): gated outfall ends +21.5 m3 net, the edge half, already in fullyCorrectedPct. H (held rule):
+  outfall ends -465 m3 in hour 0 = the known EXP-713 A2 deletion of sea water behind shut flaps (708 A2's job).
+- H4: HEAD_TOLERANCE 0.0001 + MAX_TRIALS 20 moved the junction net 7.6 -> 11.2 m3 (0.1 pt of the books); predicted
+  < 20 %, it was 47 % of a tiny number. Start step unchanged (41.0). Not a tolerance fault.
+- Pass line (written for the post-step-1 junction residual): NO LEAD there. The question is answered by the start step,
+  confirmed by the EXTRAN variant. Next: EXP-717, a start-state books term (no SWMM change), predicted to bring EXP-312
+  S and H inside +-1 %.
