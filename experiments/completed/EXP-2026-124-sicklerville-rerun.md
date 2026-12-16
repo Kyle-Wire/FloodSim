@@ -1,6 +1,6 @@
 # EXP-2026-124: Sicklerville rising-steps rerun under the read-window frames rule (short proposal, T3 GPU, coordinator approval)
 
-Model / component: river level range   Owner: Score the Sicklerville river test   Date: 16 Dec 2026   Status: Proposed
+Model / component: river level range   Owner: Score the Sicklerville river test   Date: 16 Dec 2026   Status: Stopped
 Champion commit: main 226a38b (PR 99 merged: osm_local fix, RT_STEP_ORDER)   Candidate: none   Flood type: river
 Region: camden-nj (Great Egg Harbor near Sicklerville 01410784, DEV). Moves: Gate C/D of camden-nj.flood-river; the second site of
 the EXP-120 consistency probe (Pennypack: median +1.43 m, in band80, out of band50).
@@ -30,3 +30,18 @@ the EXP-120 consistency probe (Pennypack: median +1.43 m, in band80, out of band
    that reads a level.
 
 ## Result (append only, never edit the lines above)
+
+**16 Dec 2026, STOPPED AT THE GPU CAP -> NOT SCORED, no verdict. 1.50 GPU h of 1.5 (5405 s).** Run FLOOD-CAM-20261216-0004, FloodSim-c6
+at dba06e5 (checkpoint meta says "+dirty": package-lock.json from npm install only), outputs `c6/exp124/01410784/` (06f45f3, 43100e2
+on bpie75). exp.py closed `stopped`; run manifest cancelled.
+- Where it stopped: model time 19.1 of the 20 step hours (5 h at 3.5 + 15 h at 14.6 m³/s; the 22 h low fill runs before the step
+  clock). Checkpoint kept at t = 66,332 s (`runs/_checkpoint` in the project; 110 MB). No check line, no frames answer, no level.
+- Why: the fill was slower than in EXP-122-r2, 3817 s against 2453 s for the same 22 h (it used the whole settle extension again and
+  is again "not settled at the 42 h cap", as in r2). Fill hours 10-15 took ~6 min each against ~2 min in r2 and in this run's
+  hours 1-9 and 16-22 (run.log 12:19-12:53 local), so the GPU was slow or shared for ~35 min; the step part ran at r2's pace. The
+  proposal's cost (1.07 h measured, cap 1.5) left 0.4 h of margin; the slow stretch took ~0.4 h.
+- Script bug found by the runner: on the cap path `proj` was local to run1, so the paused record lost the project and checkpoint
+  path (filled in by hand, 43100e2). The same bug is in `c5/exp122/exp122.sh`; fixed for the next script.
+- Pass line item 4 closes Sicklerville after "not settled, a trigger, or < 3 readable". A cap stop is none of these (it says nothing
+  about the model), so EXP-2026-125 reruns it once, from the start, with a cap that covers both measured speeds. If that also fails to
+  finish or score, Sicklerville is closed for this probe.
