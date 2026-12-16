@@ -231,3 +231,31 @@ water). Competing hypotheses for the patch:
    0.5 m3, raw |error| <= 1 %, J0 drains after the tide falls below the held water, toggles reported; stage 0.4: raw
    |error| <= 1 %. Then (c) compound K4/K5/K7/K9 and (d) suites as A4.
 3. **Pass line.** As A4 (a)-(d). Any miss = FAIL. Same cost and approval; a pass changes nothing by default.
+
+## A5 result (append only; 16 Dec 2026 ~19:25Z, cloud CPU; `benchmarks/core/exp708/a4/`, patch `flap-dead-end-a5.patch`)
+**FAIL on tidal A3 (not in the A5 pass line by name, but in A4's (c)/(d) intent). (a), (b), (d) pass.**
+- (a) PASS: single pipe stage 1.5 = control to 4 decimals (raw -0.514 %); 0.4 raw -0.67 %; 0 and free identical to off.
+- (b) PASS: falling tide 12.0 in, 12.0 out, raw 0.000 % (off -21.7 %); also with J0 inverts 0.5 and 1.5 (steeper pipes).
+- (d) PASS: swmm, coupler, cso, inlettypes, xsect, checkpoint, infra and phase2 suites print identical results on the
+  patched wasm (timings aside).
+- Tidal A3 (run312, SWMM alone, 32 gated off-site outlets): R -40.9 -> -27.8 %, but S (startStage) **-2.1 -> -7.9 %**
+  raw. Native per-outfall books (`native/drvF.c`, `drvW.c`): ~110 m3 is made after step 1, at outfalls such as O263X:
+  while the tide is still below the far manhole's head but above the outfall invert, A4/A5 leave the outfall to SWMM's
+  rule, which fills the end from the sea unbooked (the original fault); when the tide passes the far head the gate
+  "shuts" and keeps that sea water as the end's own (y0 = its last depth), and the falling tide then drains it through
+  the gate as BOOKED outflow. No clipping (0.0 m3, checked). Cause: the entry rule, not the balance.
+- (c) compound: the on-run was stopped once A3 showed the fault; off-run kept as the baseline.
+
+## A6 (16 Dec 2026 ~19:30Z; written and pushed before any A6 run; seen: A5 result above)
+1. **Change.** Enter the balanced end node whenever the outfall's stage is the control of its depth (stage above the
+   invert and above the critical/normal-depth level of the conduit flow), not only once the stage passes the far
+   head; leave as A5 (stage no longer the control and y within 1 mm of yT). End node stepped by backward Euler with the
+   gate flow capped against this iteration's other flows (as A5 rebuilt). So SWMM's rule never sets a gated outfall's
+   depth from the stage; a gate whose end stands above the tide discharges through Qg, booked.
+2. **Prediction.** Tidal A3 S raw |error| <= 1.0 % (off -2.1 %), R better than off; single pipe (a) as A5; stage 0
+   (0.2 m of tide over the invert) now held behind the gate instead of filling: J0 within 0.01 m of off (the pipe
+   drains freely above the tide), raw |error| <= 1 %; free (-0.2) identical to off; falling tide raw <= 1 %; suites
+   identical; compound K4/K5/K7/K9 every passing check still passes, K5/K7/K9 raw |error| <= 1 %.
+3. **Pass line.** All of the above; any miss = FAIL. Same cost and approval. Kyle gave his OK (16 Dec 17:52Z, via the
+   coordinator) for the engine changes models need; a default still needs a pass here, a CHI decision line and the
+   tidal and compound owners' reruns.
