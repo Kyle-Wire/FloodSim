@@ -39,9 +39,12 @@ const LOCAL_WET = 0.01;
  * starting storage before the first exchange sets these stages; without them the first routing step fills the outfall
  * half of every such conduit unbooked (tidal EXP-305 A3: 1,070 m³, -40.9 % continuity). null when there is no stage.
  */
-export function startStages(net, stage) {
+export function startStages(net, stage, { gatedDry = false } = {}) {
   if (stage == null || !Number.isFinite(stage)) return null;
-  return net.nodes.filter(n => n.outfall && (n.toStream || n.tideGate)).map(n => [n.name, Math.max(stage, n.invert)]);
+  // gatedDry (Core EXP-2026-708 A8, off by default): a flap-gated outfall starts at its invert, not at the stage (a shut
+  // gate keeps the sea out of the pipe at t = 0). Meant only with the A6 SWMM flap patch; with vendored SWMM 5.2.4 it
+  // books worse (tidal A3: -17.4 % vs -2.1 %), because SWMM then fills the gated end from the stage unbooked.
+  return net.nodes.filter(n => n.outfall && (n.toStream || n.tideGate)).map(n => [n.name, gatedDry && n.gated ? n.invert : Math.max(stage, n.invert)]);
 }
 
 export class Coupler {
