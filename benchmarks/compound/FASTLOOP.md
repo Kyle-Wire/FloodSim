@@ -326,3 +326,15 @@ C's pipe network file unchanged except the end time; edge gauge USGS 01311875, p
   do not compare, and 102nd St's 30 Sep tide is outside CI's window.
 - Kept as an input finding, not a switch default: `tideSite` stays off by default; which gauge serves which water
   body is the tidal thread's call.
+
+## Amendment A11 (16 Dec 2026, before any further real-drain run): city drains must be shown present
+
+Found while EXP-2026-518 was held (THE-COW, build only): a control build in a new worktree (cold server cache) lost the
+NYC utility fetch without an error line beyond the build log's warning, fell back to synthetic inlets ("Utility inlets
+unavailable, synthetic placement"), and gave 263 nodes / 233 pipes / 0 city outfalls instead of the CR network's
+384 / 349 / 1. A rebuild with a warm cache matched CR bit for bit, so the code is not at fault; the silent fallback is.
+From now on, for every compound or tidal run that is meant to use city drains: (1) `verify.mjs --want cityDrains` must
+pass (it reads `utilityData` in summary.json: city inlets > 0); (2) a new worktree gets one warm-up build first, and the
+variant's utility inlet and outfall hashes must equal the base build's (A3, one build per site); (3) a build script that
+dumps a network must stop when the utility data is empty. Nothing already scored changes: EXP-506, TR2 (EXP-304) and
+EXP-516/517 were all built with the city data (472 basins, 12 outfalls at edgemere; Hamilton per EXP-506's build check).
