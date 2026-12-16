@@ -271,7 +271,9 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
   project files flood-compound/13-exp520-beach35-cb-tb.png. EXP-521 (TB + Core's stageEdge, ghost ratio for Core only)
   queued after tidal 305-r2 and 311. Lead for the next cycle: the overshoot to near bay level and the -10 % books may be
   the same fault (big trunks with crowns below MLW filled from the stage); no compound skill claim at Beach 35 until
-  books pass.
+  books pass. Core (16 Dec): same mechanism as EXP-703/708, outlet-half fill of the two ungated trunks ~555 m3 unbooked
+  (O331X ~505, O341X ~49); gated O157X is the separate 708 case. Next-cycle splits, cheapest first: SWMM link volume of the
+  two trunks vs booked outfall flow (CPU, saved stage series), then TB with trunk stages held, then TB with O157X ungated.
 - Next (fresh agent, under the new rules): after A1 T0, re-propose EXP-518 on its edgemere build (warm-up build, utility
   hashes, cityDrains), then the Beach 35 T3 with tidal's twin (cap 1 GPU h); consider a CPU look at CI with gutterDrop.
 
