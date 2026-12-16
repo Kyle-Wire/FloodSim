@@ -42,3 +42,31 @@ loses nothing; the support rule becomes easier, which is disclosed). (b), (c) an
 Limited, same thresholds. The xlsx beside each layer is read only for the class legend.
 
 ## Result (append only, never edit the lines above)
+### Result (16 Dec 2026, ~03:00Z, cloud; NYC Open Data read 02:50Z)
+Outputs `benchmarks/pluvial/diag/exp209/` (exp209-rows.csv|json, exp209-summary.json), chart
+`benchmarks/pluvial/figures/16-exp209-dep-map.png`. 351 FloodNet sensors installed before 30 Oct 2025, 302 non-tidal in 202
+one-km tiles; 126 event rows that night.
+
+| DEV sensor | 30 Oct peak, in | DEP Moderate within 15 m |
+|---|---|---|
+| Wallabout St/Throop Ave | 18.1 | deep (1 ft+), sensor inside the polygon |
+| Bell Blvd/Northern Blvd | 11.1 | deep |
+| Utica, Ocean Pkwy | 5.0, 4.5 | none (129 m away), deep |
+| 51st Ave, Gun Hill, W 125th | 1.1, ~0, ~0 | deep |
+| Linden Pl/28th Ave, 133rd St | 0, 0 | deep |
+| E 108th St | 0 | none (420 m away) |
+
+Wallabout's neighbours that flooded 6-17 in that night (Lee/Middleton, Walton/Marcy, Marcy/Hopkins, Wythe, Kent) all sit in
+DEP deep polygons; so do three that read 0 (Harrison, Marcy/Flushing, Marcy/Ellery is nuisance).
+
+**Pass line. Wallabout: H4-offbox SUPPORTED** (DEP's full-network model puts the corner 1 ft+ deep at 2.13 in/hr).
+**DEP map as a baseline: does NOT earn a row** (both medians 0 in: most sensors were dry that night; difference 0.0 in, 90 %
+interval 0.0 to 0.0). Post hoc, not a test: wet (>= 4 in) share 29 % in DEP deep, 3 % in nuisance, 15 % outside.
+**Forecast:** (a) held (deep, not just any class). (b) Bell held; Linden MISSED (DEP floods it deep; sensor 0). (c) MISSED:
+8 of 10, not 5-7. (d) MISSED (0, not ~4 in).
+**What was learned.** A model that carries the whole city sewer floods Wallabout 1 ft+ in a storm about twice as intense as
+30 Oct (peak hour ~1 in at Linden, EXP-A6). That is consistent with the off-box trunk being the limit, but weak evidence:
+DEP floods most FloodNet sites, because FloodNet places sensors where flooding is reported (selection), and it floods Linden
+and 133rd, which stayed dry. So DEP's map cannot rank sites for us and is not a baseline; it only says a full-network model
+can make Wallabout deep. Next most informative step: EXP-2026-210 (real-drain rebuild with the city-data check) and then a
+bounded trunk-head replay at Wallabout (EXP-2026-211), which says how high the off-box head must stand to give 18 in.
