@@ -63,6 +63,19 @@ cells within 5 m minus point lidar, floor 0; wet = read >= 2 in).
   as compound's EXP-520 CB/TB (A4). The J216 + J303 printout and the "grate-placement-sensitive" label stay.
 - Prediction and pass line unchanged.
 
+## A3 (16 Dec 2026 ~08:55Z, retry 305-r2 held before its GPU gate; no 305 output exists, no Beach 35 depth read)
+- Seen first: compound's EXP-520 TB on this same build B (tide only, 30 Oct 2025, Inwood) reports SWMM continuity
+  -10.4 % (the network creates water) and street water at 1.578 m against a 1.591 m tide (boska2 88febcd). Pass line
+  (d) cannot hold on a build that does that, so a GPU run now would most likely end as "books fault, no verdict".
+- Added precondition before any GPU (CPU, minutes): SWMM alone on the build B network (the .inp from the fe923cc1 build),
+  tide only, Inwood 19 Apr 2026 as the outfall stage on every tide-feeling outfall, 12 h around high water, no 2D surface
+  (overflow lost), PR 75 shaft-corrected books printed beside raw. Report raw and corrected continuity, the J225 / J216 /
+  J303 node heads at high water, and inflow/outflow through O331X (ROC-651). The GPU run may queue only if |raw| <= 1 %
+  and |corrected| <= 1 %. Otherwise 305 waits for Core's fix of the TB fault, with this check handed to Core as a second
+  case; its GPU approval and cap are kept, unused.
+- Prediction: the check fails (continuity worse than -1 %) because TB's fault sits in the network, not the date.
+- Prediction and pass line for the GPU run unchanged.
+
 ## Result (append only, never edit the lines above)
 
 **Attempt 1, 16 Dec 2026 03:03-03:34Z: failed before solving (gauge 502). No verdict.**
