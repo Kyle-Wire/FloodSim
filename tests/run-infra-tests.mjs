@@ -137,6 +137,23 @@ const fc = (features) => ({ type: 'FeatureCollection', features });
   check('706 city: the .inp writes the box with 2 barrels', new RegExp(`^${x.name}\\s+RECT_CLOSED\\s+1\\.829\\s+3\\.886\\s+0\\s+0\\s+2$`, 'm').test(inp));
   const unread = build({ realOutfalls: [at(195, 100, 'MS4', '30\' CANAL', 'X1')], outfallReach: 75, outfallCity: true });
   check('706 city: an unreadable size keeps the builder\'s own outlet and logs no section', unread.stats.outfallJoins[0].joined && unread.stats.outfallJoins[0].section === null && !unread.pipes.some(q => q.citySection));
+  // A1 (16 Dec 2026): DEP drainage outfalls only (DIRECT left out); one node per mapped outfall; no node or grate dropped
+  const direct = build({ realOutfalls: [at(150, 100, 'DIRECT', '6" DIA', 'D1')], outfallCity: true });
+  check('706 A1: a DIRECT (private) outfall is left out of the join', direct.stats.skippedOutfalls === 1 && direct.stats.realOutfalls === 0 && direct.stats.outfallJoins.length === 0);
+  const ms4 = at(149, 100, 'MS4', '48" DIA', 'M1'), one = build({ realOutfalls: [ms4], outfallCity: true }), none = build({});
+  check('706 A1: an outfall 9 m and 49 m from two nodes is ONE outfall (off: both nodes outfalls, no network); the other node drains to it, every grate kept',
+    build({ realOutfalls: [ms4] }) === null && !!one && one.stats.outfallJoins[0].outfallNodes === 1 && one.stats.realOutfalls === 1 && one.stats.grates === none.stats.grates,
+    one ? `${one.stats.outfallJoins[0].outfallNodes} outfall node(s), grates ${one.stats.grates} vs ${none.stats.grates}` : 'no network');
+  { // two outfalls on neighbouring nodes (x = 100 and the dead end 140): off, the dead end (an outfall no pipe reaches) is dropped
+    // with its grates; A1 keeps it, with an outlet of its own to its mapped point
+    const r2 = [{ line: [ll(-5, 100), ll(30, 100), ll(100, 100), ll(140, 100)], kind: 'residential', width: 8 }]; // manholes at -5, 30, 100, 140 (spacing 30)
+    const b2 = (o) => synthNetwork(g, f, { roads: r2, waterways: [] }, null, sim, { spacing: 30, ...o });
+    const pair = [at(99, 100, 'MS4', '24" DIA', 'P1'), at(143, 100, 'CSO', '36" DIA', 'P2')], off = b2({ realOutfalls: pair }), on = b2({ realOutfalls: pair, outfallCity: true }), free = b2({});
+    const deadEnd = (n) => n.nodes.find(x => !x.outfall && Math.abs(x.p[0] - 140) < 1.5);
+    check('706 A1: neighbouring outfall nodes are both kept with their grates (off drops the dead end)', !!on && !!deadEnd(on) && deadEnd(on).inletFine.length > 0 && on.stats.grates === free.stats.grates &&
+      on.stats.outfallJoins.every(j => j.joined && j.outfallNodes === 1) && (!off || off.stats.grates < free.stats.grates),
+      `grates on ${on?.stats.grates}, off ${off?.stats.grates}, none ${free.stats.grates}`);
+  }
   const P = (t) => JSON.stringify(parseOutfallSize(t));
   check('706 of_size parser: Rockaway forms', P('DBL 12\' 9" X 6\'') === JSON.stringify({ shape: 'RECT_CLOSED', rise: 6 * 0.3048, span: 12 * 0.3048 + 9 * 0.0254, barrels: 2, flap: false }) &&
     parseOutfallSize('9\' X 4\' FT')?.rise === 4 * 0.3048 && parseOutfallSize('54" DIA')?.shape === 'CIRCULAR' && near(parseOutfallSize('54" DIA').rise, 1.3716, 1e-9) &&

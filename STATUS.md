@@ -264,6 +264,7 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
 - EXP-2026-513 side finding (compound, 12 Dec): `decodeWindow` refused gauge-corrected GRIB2 hours packed as 8-bit grey PNG (40 of 836 hours over Beach 35 St, 2023-2026), which would stop a historic build. Fixed: 8-bit grey accepted; every file that read before reads the same.
 - EXP-2026-706 T0 FAIL (12 Dec, THE-COW): ROC-651 joins Beach 35th as built, defaults identical, but DIRECT pipes joined, Linden drops nodes, WIM-024 built 3 times. A1 written (DEP types only, one node per outfall, no dropped nodes). Options stay off.
 - EXP-2026-706 (was proposed, T0): city outfalls beyond 50 m (`outfallReach`) and published sizes, ABND/INLT skipped (`outfallCity`), both off by default. Asked by compound (Beach 35th ROC-651 at 68.9 m); street ponding's conditions: downhill, never across a block, every join logged, static before/after join list on its 10 sensor boxes before any default flips.
+- EXP-2026-707 (FLD-E6, sea level's bed-step starvation): CPU option `stepEnergy` (off by default) keeps discharge and head on a step's top; held-out 8 of 9 step cases 1.000-1.019 of the ideal weir (off 0.53-0.95), FAIL on one dz/H 0.5 case (1.072, reference ignores approach speed). Next: A1 fair reference, then GPU port + independent check.
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads

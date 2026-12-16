@@ -267,7 +267,8 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
   const nadj = nodes.map(() => []);
   for (const [a, b, L] of pipesRaw) if (a !== b) { nadj[a].push([b, L]); nadj[b].push([a, L]); }
   // outfallCity (Core EXP-2026-706, off by default): abandoned outfalls (ABND) and inlet records (INLT) are not outfalls
-  const cityOn = !!o.outfallCity, skipTypes = new Set(['ABND', 'INLT']);
+  // A1 (16 Dec 2026): DIRECT (private direct discharge, 1-12 in pipes in the T0) is left out too: only DEP drainage outfalls join
+  const cityOn = !!o.outfallCity, skipTypes = new Set(['ABND', 'INLT', 'DIRECT']);
   const realList = cityOn ? (o.realOutfalls || []).filter(q => !skipTypes.has(String(q.system ?? '').toUpperCase())) : (o.realOutfalls || []);
   const realOut = realList.map(q => toCells(fine, [[q.lon, q.lat]])[0]);
   // shoreWater (off by default): a street end within `shoreDist` m of open water (the fine-grid water mask: a bay, a
@@ -296,7 +297,7 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
   // one mapped outfall on the water is one outfall: only the street node nearest to it (within 50 m) discharges there.
   // (Otherwise every node within 50 m would be an outfall, and the ones left free would drain the tide straight out.)
   const shoreTaker = realShore.map((w, i) => { if (!w) return -1; let bi = -1, bd = 50; nodes.forEach((n, m) => { const d = Math.hypot(realOut[i][0] - n.p[0], realOut[i][1] - n.p[1]) * dx; if (d < bd) { bd = d; bi = m; } }); return bi; });
-  nodes.forEach((n, m) => {
+  if (!cityOn) nodes.forEach((n, m) => {
     n.shore = nearShore(n.p);
     let ri = -1, rd = 50; realOut.forEach((q, i) => { if (realShore[i] && shoreTaker[i] !== m) return; const d = Math.hypot(q[0] - n.p[0], q[1] - n.p[1]) * dx; if (d < rd) { rd = d; ri = i; } });
     n.realOutfall = ri >= 0; if (ri >= 0) { n.realIdx = ri; n.realDist = rd; }
@@ -304,6 +305,17 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
     n.stream = nearStream(n.p) || !!n.shore;
     n.outfall = n.edge || n.stream || n.realOutfall;
   });
+  else { // outfallCity A1: ONE node per mapped outfall and one outfall per node, nearest pairs first (within 50 m); the other
+    // nodes within 50 m stay junctions and drain to it (the 50 m rule made every one of them an outfall, and two
+    // neighbouring outfall nodes with no pipe between them were both dropped with their grates: Linden, EXP-706 T0)
+    const pairs = [];
+    realOut.forEach((q, i) => nodes.forEach((n, m) => { const d = Math.hypot(q[0] - n.p[0], q[1] - n.p[1]) * dx; if (d < 50) pairs.push([d, i, m]); }));
+    pairs.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
+    nodes.forEach(n => { n.shore = nearShore(n.p); n.realOutfall = false; });
+    const got = new Set();
+    for (const [d, i, m] of pairs) { const n = nodes[m]; if (got.has(i) || n.realOutfall) continue; got.add(i); Object.assign(n, { realOutfall: true, realIdx: i, realDist: d }); if (!n.shore && realShore[i]) n.shore = realShore[i]; }
+    nodes.forEach(n => { n.stream = nearStream(n.p) || !!n.shore; n.outfall = n.edge || n.stream || n.realOutfall; });
+  }
 
   // outfallReach (m, Core EXP-2026-706, off = 50): a mapped outfall no street node reached within 50 m joins the ONE
   // nearest node within the reach whose straight line to it crosses no building cell (street ponding's "never across a
@@ -374,13 +386,15 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
   // a shore outfall that no pipe reaches (every node of a waterfront street is its own outfall) still drains its own
   // inlet to the water: keep it, or the streets nearest the water would have no drain at all
   nodes.forEach((n, i) => { if (parent[i] < 0 && n.shore && drained[i] && !used.has(i)) { used.add(i); n.invert = n.ground - o.cover - SIZES[0]; } });
+  // outfallCity A1: the same for a mapped outfall's node that no pipe reaches: it is kept, with its grates, and drains to the outfall
+  if (cityOn) nodes.forEach((n, i) => { if (parent[i] < 0 && n.realOutfall && drained[i] && !used.has(i)) { used.add(i); n.invert = n.ground - o.cover - SIZES[0]; } });
   const keep = [...used].sort((a, b) => a - b), remap = new Map(keep.map((v, i) => [v, i]));
   const outNodes = keep.map((i) => {
-    const n = nodes[i], isOut = parent[i] < 0;
+    const n = nodes[i], isOut = parent[i] < 0, keepGr = !isOut || !!n.shore || (cityOn && n.realOutfall); // A1: a city outfall's street node keeps its grates
     return { name: (isOut ? 'O' : 'J') + i, p: n.p, ground: n.ground, invert: n.invert, depth: Math.max(0.5, n.ground - n.invert), outfall: isOut, toStream: isOut && n.stream,
       // a shore outfall (shoreWater) keeps its street-end inlet: addOutlets gives it a pipe to the water and the outfall sits there
-      ...(isOut && n.shore ? { shore: n.shore } : {}), realOutfall: isOut && n.realOutfall, inletFine: isOut && !n.shore ? [] : n.inletFine, grateOpen: isOut && !n.shore ? [] : n.grateOpen, grateCrest: isOut && !n.shore ? [] : n.grateCrest,
-      grateHyd: isOut && !n.shore ? [] : n.grateHyd, gutter: n.gutter, fineCell: n.fineCell, area: area[i], CA: CA[i],
+      ...(isOut && n.shore ? { shore: n.shore } : {}), realOutfall: isOut && n.realOutfall, inletFine: keepGr ? n.inletFine : [], grateOpen: keepGr ? n.grateOpen : [], grateCrest: keepGr ? n.grateCrest : [],
+      grateHyd: keepGr ? n.grateHyd : [], gutter: n.gutter, fineCell: n.fineCell, area: area[i], CA: CA[i],
       ...(joinLog && isOut && n.realOutfall ? { city: { idx: n.realIdx, dist: +n.realDist.toFixed(1), rule: n.reachJoin ? 'reach' : '50 m', section: n.citySection ?? null, p: n.cityP ?? null } } : {}) };
   });
   const outPipes = pipes.map((q, k) => ({ name: 'C' + k, from: remap.get(q.from), to: remap.get(q.to), L: Math.max(1, q.L), D: q.D, Q: q.Q, S: q.S,
@@ -391,7 +405,7 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
   // every join of a mapped outfall, with its distance, section and outlet invert / crown (EXP-2026-706; only when an option is on)
   const outfallJoins = joinLog ? realList.map((q, i) => {
     const k = outNodes.findIndex(n => n.city?.idx === i), n = outNodes[k], x = n ? outPipes.find(p => p.citySection && (p.from === k || outNodes[p.from]?.city?.idx === i)) : null;
-    return { id: q.id ?? null, type: q.system ?? null, size: q.size ?? null, joined: !!n, node: n?.name ?? null, dist: n?.city.dist ?? null, rule: n?.city.rule ?? null,
+    return { id: q.id ?? null, type: q.system ?? null, size: q.size ?? null, joined: !!n, node: n?.name ?? null, outfallNodes: outNodes.filter(m => m.outfall && m.city?.idx === i).length, dist: n?.city.dist ?? null, rule: n?.city.rule ?? null,
       section: n?.city.section ?? null, outletInvert: x ? +outNodes[x.to].invert.toFixed(3) : null, outletCrown: x ? +(outNodes[x.to].invert + x.D).toFixed(3) : null };
   }) : null;
 
@@ -417,15 +431,16 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
  */
 export function addOutlets(outNodes, outPipes, o, dx) {
   const nIn = new Map(); outPipes.forEach(q => nIn.set(q.to, (nIn.get(q.to) || 0) + 1));
-  outNodes.forEach((n, k) => { if (n.outfall && n.shore && !nIn.has(k)) nIn.set(k, 0); }); // a lone shore outfall (no pipe comes in)
+  const cityA1 = (n) => !!o.outfallCity && n.realOutfall && !!n.city; // outfallCity A1: every joined city outfall node gets an outlet to the mapped point
+  outNodes.forEach((n, k) => { if (n.outfall && (n.shore || cityA1(n)) && !nIn.has(k)) nIn.set(k, 0); }); // a lone shore / city outfall (no pipe comes in)
   for (const [k, cnt] of [...nIn]) {
     const node = outNodes[k]; if (!node.outfall) continue;
     const boundary = !node.toStream && !node.realOutfall;
     const shore = node.shore ?? null; // shoreWater: the outfall sits on the open-water cell, so it discharges into (and backs up from) the sea
     // outfallCity (EXP-2026-706): a joined city outfall with a readable size always gets an outlet conduit of that section,
     // run to the shore cell or else to the mapped point (rule R0: the network's own invert carried on at the minimum slope)
-    const sec = !boundary && node.city?.section ? node.city.section : null, cp = sec && !shore ? node.city.p : null;
-    if (!boundary && cnt < 2 && !shore && !sec) continue;
+    const city = !boundary && cityA1(node), sec = !boundary && node.city?.section ? node.city.section : null, cp = (sec || city) && !shore ? node.city.p : null;
+    if (!boundary && cnt < 2 && !shore && !sec && !city) continue;
     const ins = outPipes.filter(q => q.to === k), Q = ins.reduce((s, q) => s + q.Q, 0);
     const L = boundary ? o.continuation : shore ? Math.max(10, Math.hypot(shore[0] - node.p[0], shore[1] - node.p[1]) * dx) : cp ? Math.max(10, Math.hypot(cp[0] - node.p[0], cp[1] - node.p[1]) * dx) : 10;
     const S = boundary && ins.length ? Math.max(o.minSlope, ins.reduce((s, q) => s + q.S, 0) / ins.length) : o.minSlope;
@@ -438,9 +453,9 @@ export function addOutlets(outNodes, outPipes, o, dx) {
       // shoreWater: an off-site outlet of a shoreline network ends in the same water, behind a flap gate (tideGate): the
       // coupler gives it the tide as tailwater, so it cannot drain below the tide and nothing comes in through it
       ...(boundary && o.shoreWater && o.shoreGate !== false ? { gated: true, tideGate: true } : {}),
-      ...(shore ? { inletFine: [], grateOpen: [], grateCrest: [], grateHyd: [] } : {}) };
+      ...(shore || city ? { inletFine: [], grateOpen: [], grateCrest: [], grateHyd: [] } : {}) };
     delete out.shore; if (shore) out.shoreOutfall = true;
-    Object.assign(node, { name: 'J' + node.name.slice(1), outfall: false, toStream: false, realOutfall: false, ...(shore ? {} : { inletFine: [] }) });
+    Object.assign(node, { name: 'J' + node.name.slice(1), outfall: false, toStream: false, realOutfall: false, ...(shore || city ? {} : { inletFine: [] }) });
     delete node.shore;
     outNodes.push(out);
     outPipes.push({ name: 'C' + outPipes.length, from: k, to: outNodes.length - 1, L, D: sec ? sec.rise : D, Q, S, inOffset: 0, outOffset: 0, offsite: boundary,
