@@ -35,3 +35,14 @@ Until a 1 m map exists, no NYC address can be classed (open ground / behind a sp
    No run id: the cloud container cannot reach the THE-COW catalog (`tools/os/runs.py`); stated here instead.
 
 ## Result (append only, never edit the lines above)
+### Run 1 seen (16 Dec 2026 ~17:00Z): coverage 97.75 %, below the 98 % line
+NY_CMPG_2013 alone leaves 1.9 km² of the 10 m reached land (High-2100) without 1 m data, all at the east edge of the
+Rockaways and JFK (lon −73.76 to −73.73, five 2 km blocks; the 2013 project stops short there). Run 1 also first counted
+coverage over water voids too (77 %; a scripting slip against this proposal's word "land"; fixed before any number was
+read against the line). Run 1's km² and spot checks are kept as `results/exp613-nyc-1m-run1-cmpg-only.json`.
+
+## Amendment A1 (16 Dec 2026, written after run 1, before run 2)
+Where NY_CMPG_2013 has no cell, fill from `NY_LongIsland_Z18_2014` (3DEP 1 m, 2014, the nearest vintage; tiles x60y450,
+x60y451). Nothing else changes; the pass line is the same, judged on run 2. Disclosed: chosen after seeing run 1's gap.
+The script is generalized to `reach1m.py --box nyc|phl-camden` for EXP-615 at the same time; run 2 with
+`ONLY_FIRST_PROJECT=1` must reproduce run 1 exactly before run 2's numbers are read.
