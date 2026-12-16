@@ -1,6 +1,6 @@
 # EXP-2026-119: Does Pennypack Creek (Philadelphia) make a valid test box when stepped from its flood peaks? (short proposal, T1, CPU)
 
-Model / component: river test boxes (RT-3 builder option)   Owner: Improve river flooding for the Northeast   Date: 16 Dec 2026   Status: Active
+Model / component: river test boxes (RT-3 builder option)   Owner: Improve river flooding for the Northeast   Date: 16 Dec 2026   Status: Done (PASS)
 Champion commit: main ea6fae7   Candidate: none (builder option only)   Flood type: river   Region: philadelphia-pa
 Moves: Gate C/D of philadelphia-pa.flood-river (first Philadelphia river that could carry the level test). Approval: standing (T1, CPU, DEV, < 1 h).
 
@@ -19,3 +19,11 @@ Moves: Gate C/D of philadelphia-pa.flood-river (first Philadelphia river that co
 5. **Cost.** CPU, < 10 min. Cheaper test: none.
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~03:45Z, THE-COW CPU (~1 min), commit 1c46936 (opt-in `RT_PEAKREF` in rt3/build.mjs; `c5/screen/peakplan.*`, `switchoff.*`).
+**PASS: Pennypack 01467048 passes P1 with edgeLow 0; pair estimate ~1.4 GPU h (< 2).**
+- Switch-off: Sicklerville planned with the 5769bd4 build.mjs and with the new one (RT_PEAKREF unset): plan JSON byte-identical (48,736 B).
+- Pennypack: high-flow set 27 clean peaks + 1 direct (scatter rule not applied to peaks: their flows are rating-based); structures pass,
+  inflow 1,000 m above the gauge; 2.4 M cells, widest half 340 m, edgeLow 0, widened 15, corridor 0.97 km²; steps 227.4 / 120.1 / 63.4 m³/s,
+  29.2 h simulated; est 0.26 GPU h (0.19-0.41). Prediction: pass and edgeLow right; cells (3-8 M) and GPU (0.4-0.9 h) both high.
+- No test in tests/ covers rt3/build.mjs; node --check and the switch-off check ran. Stages kept only in peakplan.json.
+Next: EXP-2026-120, the GPU probe at Pennypack and Sicklerville (proposed, coordinator approval).

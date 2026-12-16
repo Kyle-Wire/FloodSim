@@ -158,6 +158,21 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   PA 01452000, WV 03202750, CA 10265150 already fit (1.15 GPU h); (2) tool gaps for Core (steady ignores outlet vs inflow, edge
   check whole-run, run-dry hides land-cover failures); (3) reach-long gauge-free carve (H1) has no CPU forecast tool (EXP-111).
   PA 01452000 and the NJ/PA DEV gauges are the natural start for the regional focus. Work in FloodSim PR 84.
+  NORTHEAST CYCLE (16 Dec 2026, thread "Improve river flooding for the Northeast", `benchmarks/cycles/c5/`, branch jylcro, includes PR 84):
+  - EXP-2026-116 (T0, NWPS metadata): 10 non-tidal in-region gauges (Philadelphia 5, Camden 4, NYC 1: Bronx; other NYC gauges tidal).
+    Bucket file `c5/inventory/gauges.json` fixed before any level read: DEV Pennypack 01467048, GEH Sicklerville 01410784, Bronx 01302020;
+    the other 7 in-region gauges are TEST (never read). 01474501 and Darby at Eastwick are tide-affected (unfit for a steady test).
+  - EXP-2026-117 (T1, RT-3 rules on 22 DEV sites): only 2 pass, both Great Egg Harbor (Sicklerville in Camden; Folsom, edgeLow 981).
+    The region's limit is the record: urban gauges are rarely measured near bankfull (Pennypack 1, Cobbs 0 at >= Q2/2); dams/weirs drop
+    Bronx, Hackensack, Rancocas.
+  - EXP-2026-118: clean annual peaks rescue Pennypack (27 peaks) up to the builder; URBAN/UNKNOWNREGULATION qualifiers drop every peak at
+    Rahway and Neshaminy (a rule question, not changed).
+  - EXP-2026-119: opt-in `RT_PEAKREF` in rt3/build.mjs (off = byte-identical). Pennypack passes P1: 2.4 M cells, edgeLow 0, ~0.26 GPU h.
+  - EXP-2026-120 PROPOSED (T3 GPU probe, ~1.4 GPU h, coordinator): P2 + P3 at Pennypack and Sicklerville, read against band80.
+  CYCLE CLOSED 16 Dec 2026 after 4 experiments. Champion unchanged. Next river agent: run EXP-120 once approved; then, for the release
+  test, the 7 in-region TEST gauges need the same peak route (EXP-118/119 rules) and a Kyle-approved look. Open rule question: whether
+  URBAN / UNKNOWNREGULATION peak qualifiers should drop a peak (new proposal). Philadelphia's big river (Schuylkill 01474500) sits on
+  Fairmount Dam's pool: river flooding there is a dam-and-tide case, not an RT-3 reach.
 
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11).
