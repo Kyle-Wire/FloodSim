@@ -233,6 +233,22 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
   - Next (proposed, CPU): EXP-415 inputs before physics: ERA5 wind x1.1/x1.2, drag cap, 1/192 deg grid (needs the
     solver split across worker threads first: one core runs a 6-day 1 km case in ~40 min).
 
+- CYCLE 3 (16 Dec, "Improve storm surge for the Northeast"; Northeast release focus). Records
+  `experiments/completed/EXP-2026-415`, `-416`, proposed `-417`, `-418`; charts `benchmarks/surge/results/22-`, `23-`.
+  - Parallel regional solver (`src/regional-surge-parallel.js`, row bands on worker threads): bit-identical to serial
+    (tests at 1/3/4 workers; reproduced EXP-414 H at 7 gauges to the last digit); 2.4x on 4 cores. Runner
+    `benchmarks/surge/regional/run-regional.mjs --storm michael|sandy`.
+  - EXP-416 (Sandy 2012, DEV, first northeast-1 surge test): core four (Battery, Kings Point, Atlantic City, Cape May)
+    H 0.177 m = PASS by its line (leave-one-out 0.237), but V alone is as good (0.172) and Atlantic City is +1.3 m with
+    any vortex (+0.2 ERA5 alone): the vortex core at landfall. ERA5 alone 0.36 m low (NY Harbor/Sound 0.5-0.7 low).
+    Philadelphia -0.96 (one 1 km river cell). Pass NOT trusted: no box run or report use on this forcing.
+  - EXP-415 (Michael, inputs before physics): ERA5 x1.2 + drag cap 0.003 = 0.407 m, FAIL; wind level lifts the open
+    shelf 0.5 m high before the bays close. Panama City eye drawdown 1.3-1.5 m in every variant.
+  - EXP-417 (Core's ask): stageEdge on/off at Westport S7, ~0.8 GPU h, coordinator-approved 16 Dec 03:29Z, queued on
+    THE-COW behind tidal 305/311, river 120, compound 520/521.
+  - Next: EXP-418 resolution-aware blend (both storms, line includes "no core gauge > 0.6 m"); then Sandy mark-box
+    edge test and compound's coastline switch on one NYC box (Staten Island or Red Hook). Report keeps NHC's envelope.
+
 ## Compound (rain + tide + river) and the one-run interface
 Owner: the compound thread (last: "Build and test compound flooding"). Record: `benchmarks/compound/FASTLOOP.md` (A1-A10), `INTERFACE.md`, open PR 64.
 

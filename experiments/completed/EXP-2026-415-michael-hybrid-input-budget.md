@@ -33,3 +33,28 @@ Champion commit: main ea6fae7   Candidate branch/commit: claude/project-thread-2
   bay peaks short. The combination run is (a) best scale + (b).
 - Runs from the cloud container (no THE-COW), so no run id from tools/os/runs.py and no Live card; recorded by hand
   here and in REGISTRY.csv (AGENT-BRIEF: follow the rules by hand until THE-COW has the tools).
+16 Dec 2026, commit 77f08ca, 1/96 deg, 4 workers, ~1000 s each. Step 0: the parallel runner reproduced EXP-414 H at all
+7 gauges to the last printed digit (peaks, times, misses, backgrounds). results/regional/michael-regional-415{a11,a12,b3,ab}.json,
+chart results/23-surge-415-michael-inputs.png. Miss = model peak minus observed, m.
+
+| Gauge | 414 H | (a) x1.1 | (a) x1.2 | (b) cap 0.003 | x1.2 + cap |
+|---|---|---|---|---|---|
+| Cedar Key | +0.06 | +0.25 | +0.47 | +0.06 | +0.47 |
+| Apalachicola | -0.68 | -0.57 | -0.45 | -0.58 | -0.35 |
+| Panama City | -0.62 | -0.57 | -0.51 | -0.58 | -0.47 |
+| Panama City Beach | -0.41 | -0.37 | -0.33 | -0.35 | -0.28 |
+| core median abs / lean | 0.510 / -0.51 | 0.467 / -0.47 | 0.457 / -0.39 | 0.461 / -0.46 | **0.407 / -0.31** |
+| far: Pensacola, Clearwater, St. Pete | -0.13, -0.47, -0.15 | | -0.15, -0.28, +0.04 | -0.07, -0.47, -0.15 | -0.10, -0.28, +0.04 |
+
+Against line 4: (a) x1.2 moves the median 0.053 m (2.1 in) toward zero = "explains" a part, just; x1.1 1.7 in, does
+not. (b) moves it 0.049 m (1.9 in), just under 2 in = does not. The combination (a best + b) is **0.407 m: FAILS** the
+0.30 m line (it beats the leave-one-out gauge by 0.18 m). (c) 1/192 deg not run (A1).
+Predictions: (a) x1.2 forerunner +0.10-0.20 m at every gauge: held at the core (10 Oct 06Z +0.08-0.15 m), median
+0.35-0.45: missed (0.457). (b) +0.05-0.15 m at the bay peaks: held (Apalachicola +0.10, Panama City +0.04, low end).
+"None alone reaches 0.30": held.
+What was learned: stronger background wind and drag lift everything about equally, so the open shelf (Cedar Key) goes
+0.5 m HIGH before the bays get within 0.35 m: wind level is not the bay miss. Panama City and Panama City Beach show a
+1.3-1.5 m drawdown at the eye's passage that the gauges never saw, in every variant, the same signature Sandy shows in
+the Delaware (EXP-416). The common term across both storms is the vortex core sitting on a gauge, not the background.
+Next: EXP-2026-418 (proposed for the next cycle): blend weight set by what ERA5 resolves plus a check of the vortex's
+offshore-wind drawdown in narrow bays (1 km cells), both storms, line first. No TEST look (EXP-413) yet.
