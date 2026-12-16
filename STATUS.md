@@ -493,6 +493,21 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
     Next lead A4: SWMM dynwave patch (flap-gated outfall above the pipe head = closed end), native T1 first, then a
     swmm-wasm rebuild; a vendor change needs a decision line and Kyle.
   - Still owed: stageEdge reruns from tidal (EXP-314), surge, compound, sea level before Kyle's default call.
+- **Cycle 7 (16 Dec, thread "Fix shared FloodSim solver faults, cycle 7", branch unhx6d on nzg9bn = PR 107).**
+  - EXP-2026-708 A4-A7 (SWMM patch for flap-gated outfalls, scratch wasm/native builds only; vendor untouched;
+    `benchmarks/core/exp708/a4/`): the outfall carries its own end depth while its stage is the control and the gate
+    discharges, booked, when the pipe water stands above the tide. Single pipe: J0 = dead-end control to 4 decimals
+    (off 0.944 vs 0.454 m), raw -0.51 % (off -148 %); falling tide 12.0 in / 12.0 out, raw 0.000 % (off -21.7 %); SWMM
+    suites print identical results. FAIL on tidal A3 with startStage (best build A6: S -4.9 % vs off -2.1 %; R -23.0 vs
+    -40.9 %): startStage fills 24 gated pipe ends with sea water at the start and SWMM's up-dry area makes water as it
+    runs up the dry pipe. Post hoc: gated outfalls started dry, A6 -1.01 % (off -17.4 %). Next: A8 = A6 + startStage
+    leaving gated outfalls dry, then the unseen compound K boxes. Forecast: gridzip-lab Protocol 53F (partial).
+    Kyle's OK for the engine change (16 Dec 17:52Z) is recorded as CHI D102: patch behind an off switch once 708
+    passes; default after the tidal and compound owners' reruns.
+  - stageEdge (EXP-710) default-flip tally: sea level EXP-614 PASS (on = off = CPU within 0.01 %, cloud SwiftShader);
+    surge EXP-417 (THE-COW GPU, Westport S7) on-off <= 0.008 mm at marks, <= 1.19 mm on the map; compound EXP-521 on =
+    off (but edgemere has no wall-bounded stage side); tidal EXP-314 (Hamilton, sides closed) proposed, awaiting
+    approval. No rerun shows a harm; the flip is Kyle's call once tidal 314 is in.
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads
