@@ -65,6 +65,7 @@ import { channelRoughness, waterComponents } from '../src/roughness.js';
 import { blueTopoGrid, mergeSurvey } from '../src/topobathy.js';
 import * as CK from '../src/checkpoint.js';
 import { initBatch } from './batch-ui.js';
+import { stormProblem } from '../src/batch.js';
 import * as DMG from '../src/damage.js';
 import * as AR from '../src/areas.js';
 import * as CHK from '../src/checks.js';
@@ -2801,6 +2802,7 @@ async function runJob(job, note, { resume = false, base = null } = {}) {
   const speed = $('speed').value; $('speed').value = 100; $('speed').dispatchEvent(new Event('input'));
   try {
     applyJob(job, base); resetRun();
+    { const sp = stormProblem(currentStorm(), { stormSrc, histNote: $('histNote')?.textContent ?? '' }); if (sp) throw new Error(`No usable storm, not run: ${sp}`); } // Core cycle 5: never start a run on a failed fetch
     if (!(await prepareRun(run))) throw new Error('the run was replaced');
     run.batchJob = job.id; run.batchInfo = { job: job.id, label: job.label, storm: job.storm.label, variant: job.variant.key, variantLabel: job.variant.label, scenario: job.scenario ?? null };
     if (resume) { const m = await checkpointMeta(); if (m?.job === job.id) { note?.(`${job.label}: resuming at ${fmtClock(m.t)}…`); await resumeCheckpoint(run); } }
@@ -4807,7 +4809,11 @@ const projects = initProjects({ capture: captureProject, layer: () => infra.laye
     for (let i = 0; i < 3600 && !buildError && !(model && device && !$('runBtn').disabled); i++) await new Promise(r => setTimeout(r, 1000));
     if (buildError && !model) throw new Error('Build failed: ' + buildError); // tools/batch.mjs waits, then opens the project again
   };
-  if (pf) projects.open(pf).then(built).then(() => batchUI.opened({ auto: qp.get('batch') === 'run' })).then(st => { window.__batchDone = { ok: true, study: st }; })
+  // batch=check (tools/batch.mjs --check, Core cycle 5): open and build, load the storm, report whether it can run; no run
+  if (pf && qp.get('batch') === 'check') projects.open(pf).then(built).then(() => { const st = currentStorm(), sp = stormProblem(st, { stormSrc, histNote: $('histNote')?.textContent ?? '' });
+    window.__batchDone = { ok: true, check: { stormSrc, storm: st ? { name: st.name ?? null, totalMM: +(st.total ?? 0).toFixed(2), durationMin: st.durationMin ?? null, wl: st.wl ? (st.wl.station ?? st.wl.name ?? true) : null } : null, problem: sp } }; })
+    .catch(e => { log('Opening the project failed: ' + e.message, 'err'); window.__batchDone = { ok: false, error: e.message }; });
+  else   if (pf) projects.open(pf).then(built).then(() => batchUI.opened({ auto: qp.get('batch') === 'run' })).then(st => { window.__batchDone = { ok: true, study: st }; })
     .catch(e => { log('Opening the project failed: ' + e.message, 'err'); window.__batchDone = { ok: false, error: e.message }; });
 }
 window.__floodsim = { batchUI, analyzeRecord, eadFamily, checksOf, loadSaved, damageAssets, saveCheckpoint: () => saveCheckpoint(run), resumeCheckpoint: () => resumeCheckpoint(run), get run() { return run; }, get model() { return model; }, nc, rollLive, captureProject, get records() { return records; }, map, setArea, infra, design, projects, buildPackage, runFiles, rasFiles, reportUI, compareUI, runWindowPair,
