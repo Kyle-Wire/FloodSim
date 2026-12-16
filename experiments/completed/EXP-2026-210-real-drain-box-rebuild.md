@@ -30,3 +30,33 @@ Champion commit: main ea6fae7   Candidate: branch claude/project-thread-xbcjwz (
 5. **Cost.** CPU minutes on THE-COW, 0 GPU. Standing approval (rule 9: T0, CPU, < 1 h, DEV).
 
 ## Result (append only, never edit the lines above)
+### Result (16 Dec 2026 ~03:20Z; THE-COW worktree FloodSim-pond3, commit dd46d38, merged as 462895e; builds only, offline)
+Outputs `benchmarks/pluvial/diag/exp210/` (exp210-summary.txt, exp210-builds.json, exp210-saved-runs.json, boxes/*.json,
+NOTES.txt). Caches copied (not moved) from FloodSim-pluvial and Core's FloodSim-exp706 (NYC Open Data answers fetched 12 Dec);
+both build modes ran with FLOODSIM_OFFLINE=all. No CHI tools/os on THE-COW yet: launched by hand, Live log
+Flood--pond3-exp210.log [1/20]..[20/20] ALL_DONE. exp.py accepted propose / approve (standing) / finish.
+
+(ii) Fresh builds, utilities=all + outfallCity + outfallReach 75: **10 of 10 pass cityDrains; 10 of 10 no-city builds fail
+it; city inlet counts equal the saved box-basins files exactly at all 10** (Ocean 134, Bell 121, Utica 89, 133rd 124,
+Wallabout 157, 51st 109, Linden 94, Gun Hill 77, W 125th 99, E 108th 94). City outfalls in the box: 0 at six boxes, Linden 14,
+Gun Hill 1, W 125th 22, E 108th 12; joins Linden 1, Gun Hill 1, W 125th 3, E 108th 5 of 7 (EXP-706 B: 2, 1, 4, 3; not traced,
+this branch carries A1 and gutterDrop).
+(i) Saved real-drain GPU runs: only 5 exist. PLUVCB-Q-whitestone (Linden, 11 Dec) PASSES (94 inlets, hash ace8ad16 = the
+fresh build). PLUVCB-S1-e108, -S1-gunhill, -S1-linden, -S2-linden FAIL cityDrains, but their drawn infrastructure layer
+holds 94 / 77 / 94 / 94 basins, the same counts as the city data: the check reads only summary.utilityData and cannot see
+basins that arrive through a layer. Probe 5's Wallabout, W 125th, Bell and Utica projects were never run.
+(iii) Wallabout: all 21 outlets are builder-made off-site edge outlets (no city outfall mapped in the box); lowest outlet
+street 3.494 m (O67X, S edge), highest 6.904 m; lowest outlet invert -0.96 m. Dip low 3.116 m on a road cell 6.9 m from the
+sensor (sensor cell 3.457 m). 18 of 141 manholes stand on street below the lowest outlet street, four of them within 20 m
+of the sensor (J27 3.103 m at 8.5 m, J28 3.148 m, J18 3.015 m, J26 3.15 m); 10 city grates within 30 m.
+
+**Pass line: MET** (a real-drain baseline exists for all 10 boxes, and the check catches a fallback).
+**Relabelling clause:** by its letter the 4 S1/S2 runs would be relabelled synthetic. They are NOT relabelled: their inputs
+show the city basins (a layer, same counts). Disclosed deviation; they are marked "real basins via layer; cityDrains blind"
+until verify.mjs compares a layer's inlet hash with the city hash (told to Core and compound).
+**Forecast:** (i) MISSED (1 of 5 pass, not >= 4; the reason is the check's blind spot, not a fallback). (ii) held.
+(iii) held for outlets and dip manholes; "dip low = lowest street in the box" MISSED (a single 2.838 m cell 229 m away,
+possibly a stray kerb cell as in A6.3); joins equal EXP-706 MISSED at 3 boxes.
+**What was learned.** Every ponding box can now be built on real city basins with proof; the CPU replays' basin files are
+the same data. Wallabout drains only through free edge outlets, and four dip manholes sit lower than every outlet street:
+any trunk head above ~3.0-3.1 m at the box edge must come up through those grates first. Next: EXP-2026-211.

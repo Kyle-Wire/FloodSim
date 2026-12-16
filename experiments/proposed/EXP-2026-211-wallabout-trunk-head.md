@@ -32,4 +32,14 @@ Champion commit: main ea6fae7   Candidate: inputs only (outlet stage hydrograph)
 5. **Cost.** ~2-3 h CPU wall on THE-COW (5 replays at once; EXP-204 ran 6 in 8.3 h with tide, this has no tide), 0 GPU.
    Cheaper test considered: the static bound in line 1 (done, hand); it cannot test the shape.
 
+## Amendment A1 (16 Dec 2026 ~03:25Z, after EXP-210's build facts, before any EXP-211 run)
+EXP-210 facts: Wallabout dip low 3.116 m (so L = 3.466 / 3.816 / 4.116 m for a = 0.35 / 0.70 / 1.00); 21 off-site edge
+outlets, streets 3.494-6.904 m; four dip manholes (J18 3.015, J27 3.103, J28 3.148, J26 3.15 m street) lie below every
+outlet street. Implementation, fixed now: the coupler's stage path reaches only toStream / tideGate outfalls, so the diag
+script marks all 21 off-site outlets toStream (two-way: a trunk backup can push water back in, which a flap gate would
+forbid) and feeds their stage from the hydrograph, each capped at its own street. Below its invert an outlet is free as
+before. Control N and Linden as written. Step 0 adds: with a = 0 (L = dip low, below every outlet street) the run equals
+the free-outlet real-basin replay within 0.5 in at the sensor low (marking toStream alone changes nothing). The real-basin
+network is the EXP-210-verified one (same basin file as EXP-204 C). Predictions and pass line unchanged.
+
 ## Result (append only, never edit the lines above)
