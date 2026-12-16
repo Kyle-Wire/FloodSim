@@ -145,3 +145,22 @@ A1 showed the SWMM flap orifice into an outfall makes water on a falling stage, 
    after the tide falls below it, out <= in + 0.5 m3, raw |error| <= 1 %. Per 60 s instead of per step: leak <= 5 %.
 3. **Pass line.** As A2 (a) and (b) with leak <= 1 % and J0 within 0.01 m of the control (0.4539 +- 0.01); then (c)-(e)
    on the coupler build. Any miss = FAIL, stays off.
+
+## A3 result (append only; 16 Dec 2026 ~18:10Z, cloud CPU; `benchmarks/core/exp708/a3-single.{mjs,json}`)
+**FAIL on (a); (b) passes trivially. Coupler-side gates are dropped as a route.**
+- Stage 1.5 per step: leak 0 (gate shut, as predicted) but J0 at 40 min 0.932 m (control 0.454, off 0.944): the
+  margin ratchets. Each step the outlet end is set 1 cm above J0, the conduit stores that end at the higher level with no
+  flow booked, the water spreads up the pipe, J0 rises and the next stage is 1 cm higher again, until the pipe stands
+  near where the tide put it (raw -116 %). Per 60 s: J0 0.812, leak 15 %. Stage 0.4: J0 0.408, out 82.7 m3 (off 78.4).
+- Falling tide: identical to off in depths and outflow (out 6.83 of 12 m3, J0 at the rim 1.5 m for 2 h; booked 0.000 %
+  because the term-free run happens to close here): the rain is held, so the A2 "pass" was the leak.
+- Reading (A2 + A3): an OUTFALL node has no volume balance, so any stage the coupler sets at a shut gate's outlet end
+  writes unbooked water into the pipe (A3) or, set below the pipe level, lets it out (A2). A shut gate needs a node
+  with its own balance at the pipe end. A1's orifice gave that node but SWMM's flap orifice into an outfall makes water
+  on a falling stage.
+- Next lead (next Core cycle, A4, T1 native first): a SWMM patch, not a coupler rule: in the dynwave conduit update,
+  when the downstream node is a flap-gated outfall whose stage is above the conduit's upstream-end head, treat the
+  end as closed (y2 from the conduit's own water, as a dead end: no stage fill, no flow), and open it as today once the
+  pipe head is above the stage. Score natively on the single pipe (control 0.4539), the K7 falling tide and A3 (S + H),
+  then rebuild vendor/swmm-wasm (emsdk) and rerun compound K4/K5/K7/K9. A vendor SWMM change is a pin-level change:
+  it needs its own decision line and Kyle before any default.
