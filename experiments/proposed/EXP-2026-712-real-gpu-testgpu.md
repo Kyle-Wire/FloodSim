@@ -17,3 +17,18 @@ Region / hazard: region-neutral (shared numerics); no TEST/SEALED data, no real-
 5. **Cost.** est. 0.3-0.6 GPU h, capped at 1 GPU h (stop if over). No data download, nothing deleted.
 
 ## Result (append only, never edit the lines above)
+
+**16 Dec 2026, 14:13-14:18Z. FAIL (finding).** THE-COW, NVIDIA GeForce RTX 5070 Ti, WebGPU adapter "blackwell", Edge with
+`--enable-unsafe-webgpu --ignore-gpu-blocklist`, at main 90a5825 (PR 95 merged). Run id FLOOD-NEUTRAL-20261216-0001, Kyle's
+approval (card 13:25Z), queued behind compound EXP-2026-523, won the queue 14:13:27Z after 5/5 free checks. Wall 290 s,
+0.08 GPU h of the 1.0 cap. PR 251 gate count of GPU users 60 s into the test: 9 (the gate sees test:gpu).
+- PASS: stoker (L1 1.60e-3, steps 314/314), ritter (L1 2.53e-3), sheet flow F26 (GPU/CPU 1.0000, GPU/kinematic 1.014).
+- FAIL: bridge loss BR-7 on one check: BR-4 still box vmax 4.5e-6 m/s against the absolute limit 1e-6 (gpu-suite.js).
+  Its other checks passed: afflux GPU 0.0774 m = CPU 0.0774 m (hand 0.0926), off identical, LTS and subgrid refused, mass 4.0e-6.
+- NOT RUN: every later section (wall friction, stage head, stepEnergy/stageEdge, analytic cases, rain, inlets, GI, tiles):
+  the suite stops at its first exception, and results-gpu.json was not written. So there is still no real-GPU verdict on
+  EXP-707 or EXP-710; both ports stay "SwiftShader only".
+- The tracked tests/results-gpu.json is from 160e518, before the bridge section existed: this was likely BR-7's first
+  real-GPU run. The absolute 1e-6 limit differs from the wall-friction section, which judges its still box against its own
+  no-term drift. Next: EXP-2026-714 (cloud diagnostic, fp32 floor or band effect), then EXP-2026-715 on THE-COW.
+- Closed with `exp.py finish FloodSim/EXP-2026-712 --status failed --gpu-h 0.08` and `runs.py update ... --status failed`.

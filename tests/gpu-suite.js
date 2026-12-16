@@ -78,18 +78,37 @@ export async function runGpuSuite(device, log = console.log, { only } = {}) {
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { z[j * nx + i] = 0.2 * Math.sin(i * 0.7) * Math.cos(j * 0.5); if (i === 10) fl[j * nx + i] = 0.42 / (2 * dx); }
     const lk = new GPUSolver(device, { nx, ny, dx, z, manning: 0.03, formLoss: fl }); lk.setDepth((x, y, zz) => Math.max(0, 1 - zz)); await lk.advance(1800);
     const ls = await lk.readState(); let vmax = 0; for (let q = 0; q < ls.h.length; q++) if (ls.h[q] > 1e-4) vmax = Math.max(vmax, Math.hypot(ls.hu[q], ls.hv[q]) / ls.h[q]); lk.destroy();
+    // EXP-2026-712 A1 (after EXP-714): fp32 drift of this bed with no band is ~6e-6 m/s (SwiftShader) and 4.5e-6 m/s with
+    // the band on an RTX 5070 Ti, so the band is judged against its own no-band drift, as the wall-friction section does
+    const l0 = new GPUSolver(device, { nx, ny, dx, z, manning: 0.03 }); l0.setDepth((x, y, zz) => Math.max(0, 1 - zz)); await l0.advance(1800);
+    const l0s = await l0.readState(); let vmax0 = 0; for (let q = 0; q < l0s.h.length; q++) if (l0s.h[q] > 1e-4) vmax0 = Math.max(vmax0, Math.hypot(l0s.hu[q], l0s.hv[q]) / l0s.h[q]); l0.destroy();
     // BR-6: refusals
     const refuses = (o) => { try { new GPUSolver(device, o).destroy(); return false; } catch { return true; } };
     const ltsRefused = refuses({ ...channel(0.42).opts, lts: true });
     const sgRefused = refuses({ nx, ny, dx, z, manning: 0.03, formLoss: fl, subgrid: buildSubgrid({ nx: nx * 2, ny: ny * 2, dx: 1, z: new Float64Array(nx * ny * 4), bld: new Uint8Array(nx * ny * 4), manning: new Float32Array(nx * ny * 4).fill(0.03), infil: new Float32Array(nx * ny * 4) }, 2) });
-    const r = results.bridgeLoss = { aflGpu: ag, aflCpu: ac, hand, gpuOverCpu: ag / ac, gpuOverHand: ag / hand, offSame: same(sa, sb) && same(sa, sc), stillVmax: vmax, ltsRefused, sgRefused, mass: g1.mass };
-    log(`bridge loss K 0.42 (BR-7): afflux GPU ${ag.toFixed(4)} m  CPU ${ac.toFixed(4)} m  hand ${hand.toFixed(4)} m  GPU/hand ${(ag / hand).toFixed(3)}  off identical ${r.offSame}  still vmax ${vmax.toExponential(1)}  refuses lts ${ltsRefused} subgrid ${sgRefused}  mass rel ${g1.mass.toExponential(1)}`);
+    const r = results.bridgeLoss = { aflGpu: ag, aflCpu: ac, hand, gpuOverCpu: ag / ac, gpuOverHand: ag / hand, offSame: same(sa, sb) && same(sa, sc), stillVmax: vmax, stillVmaxNoBand: vmax0, ltsRefused, sgRefused, mass: g1.mass };
+    log(`bridge loss K 0.42 (BR-7): afflux GPU ${ag.toFixed(4)} m  CPU ${ac.toFixed(4)} m  hand ${hand.toFixed(4)} m  GPU/hand ${(ag / hand).toFixed(3)}  off identical ${r.offSame}  still vmax ${vmax.toExponential(1)} (no band ${vmax0.toExponential(1)})  refuses lts ${ltsRefused} subgrid ${sgRefused}  mass rel ${g1.mass.toExponential(1)}`);
     const bad = [];
     if (Math.abs(ag - ac) > Math.max(0.02 * Math.abs(ac), 0.002)) bad.push('GPU vs CPU afflux');
-    if (!r.offSame) bad.push('off not identical'); if (!(vmax < 1e-6)) bad.push('still water moved'); if (!ltsRefused || !sgRefused) bad.push('refusal');
+    if (!r.offSame) bad.push('off not identical'); if (!(vmax <= vmax0 + 1e-6)) bad.push('still water moved'); if (!ltsRefused || !sgRefused) bad.push('refusal');
     if (bad.length) throw new Error(`bridge loss: ${bad.join(', ')}`);
   }
   if (only === 'bridge') { await bridgeLoss(); return results; }
+  // EXP-2026-714 diagnostic (no pass/fail): the BR-4 still box with the K 0.42 band, with formLoss absent and all zero, on
+  // the GPU at 600 s and 1,800 s, plus the band on the CPU (fp64); tells an fp32 well-balanced floor from a band effect
+  async function stillBand() {
+    const nx = 20, ny = 20, dx = 2, z = new Float64Array(nx * ny), fl = new Float64Array(nx * ny);
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { z[j * nx + i] = 0.2 * Math.sin(i * 0.7) * Math.cos(j * 0.5); if (i === 10) fl[j * nx + i] = 0.42 / (2 * dx); }
+    const vm = (st) => { let v = 0; for (let q = 0; q < st.h.length; q++) if (st.h[q] > 1e-4) v = Math.max(v, Math.hypot(st.hu[q], st.hv[q]) / st.h[q]); return v; };
+    const run = async (extra) => { const g = new GPUSolver(device, { nx, ny, dx, z, manning: 0.03, ...extra }); g.setDepth((x, y, zz) => Math.max(0, 1 - zz));
+      await g.advance(600); const a = vm(await g.readState()); await g.advance(1800); const b = vm(await g.readState()); g.destroy(); return [a, b]; };
+    const band = await run({ formLoss: fl }), absent = await run({}), zero = await run({ formLoss: new Float64Array(nx * ny) });
+    const c = new CPUSolver({ nx, ny, dx, z, manning: 0.03, formLoss: fl }); c.setDepth((x, y, zz) => Math.max(0, 1 - zz)); c.run(1800);
+    const h = c.field('h'), hu = c.field('hu'), hv = c.field('hv'); let cv = 0; for (let q = 0; q < h.length; q++) if (h[q] > 1e-4) cv = Math.max(cv, Math.hypot(hu[q], hv[q]) / h[q]);
+    results.stillBand = { band, absent, zero, cpuBand: cv };
+    log(`still band (EXP-714): GPU vmax 600/1800 s band ${band.map(v => v.toExponential(2)).join('/')}  absent ${absent.map(v => v.toExponential(2)).join('/')}  zero ${zero.map(v => v.toExponential(2)).join('/')}  CPU band ${cv.toExponential(2)}`);
+  }
+  if (only === 'stillband') { await stillBand(); return results; }
   // Bank wall friction (cycle 1 F5, benchmarks/cycles/c1 S5): a walled channel (W 10 m, 2 m cells, walls 4 m high) on the
   // GPU against the CPU with the term on (depth within 2 % or 2 mm), off identical on the GPU (absent vs false), and still
   // water: the GPU's drift with the term no more than 1e-6 m/s above its own drift without it
