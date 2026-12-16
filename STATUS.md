@@ -241,6 +241,10 @@ Owner: "Improve tidal flooding for the Northeast" (cycle 3, from 16 Dec; EXP 300
   Cycle 3 CLOSED 16 Dec. Next owner: on Core's fix, rerun A3 (CPU, 11 s), then 305-r2. Rethink 311 first: compound's
   EXP-521 (CPU, 0 GPU h) found stageEdge makes no difference at edgemere (ratio median 0.9996) because the box has no
   wall-bounded stage side, so 311 on this box would likely teach Core nothing; pick a tidal box with a walled stage edge.
+  Core EXP-713 (16 Dec): 1,070 of A3's 1,155 m3 gap is a start-up booking artefact (initial storage booked before
+  outfall stages are set). Diagnostic switch startStage (SWMM.open(inp, { outfallStages })) on fkopqq 7e4b0aa / PR 95,
+  off, fails Core's gated-outfall line. Next owner: rerun A3 with it as a diagnostic (the ~85 m3 left decides); 305-r2
+  waits for a default-safe fix, not the diagnostic switch.
 - Lessons: build every tidal run with watch_points.json and keep its first checkpoint; time 100 steps on the real box
   before quoting a CPU budget; tideSite has no spike screen (one bad Inwood point found, 30 Oct 2025, none in scored runs).
 
