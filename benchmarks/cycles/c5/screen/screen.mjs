@@ -33,8 +33,10 @@ globalThis.fetch = (u, o) => (/overpass/i.test(new URL(typeof u === 'string' ? u
 // ---------------------------------------------------------------- the fixed list (EXP-2026-117 item 1)
 const INV = JSON.parse(fs.readFileSync(path.join(here, '..', 'inventory', 'gauges.json'), 'utf8')).gauges;
 const LIST = INV.filter(r => r.bucket === 'DEV' && (r.region !== 'vd-river-ne' || r.km_to_region <= 5));
-say(`EXP-2026-117: ${LIST.length} DEV gauges: ${LIST.map(r => r.usgsId).join(' ')}`);
-if (LIST.length !== 22) { say(`expected 22 ids, got ${LIST.length}`); process.exit(2); }
+// EXP-2026-118 reuses (c) and (d) from here (import, not run): the screen runs only when this file is the script
+const MAIN = !!process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (MAIN) say(`EXP-2026-117: ${LIST.length} DEV gauges: ${LIST.map(r => r.usgsId).join(' ')}`);
+if (MAIN && LIST.length !== 22) { say(`expected 22 ids, got ${LIST.length}`); process.exit(2); }
 const STATE = { NJ: 'New Jersey', PA: 'Pennsylvania', NY: 'New York' };
 
 // ---------------------------------------------------------------- (b) the RT-2 scatter test, copied from rt2/screen.mjs main()
@@ -100,7 +102,38 @@ const OLD = JSON.parse(realRead.call(fs, path.join(here, '..', '..', 'c4', 'sizi
 const rates = OLD.map(o => o.gpuWallS / (o.boxCells * o.totalH)).sort((a, b) => a - b), med = rates.length % 2 ? rates[rates.length >> 1] : (rates[rates.length / 2 - 1] + rates[rates.length / 2]) / 2;
 const gpuH = (cells, h) => ({ est: +(med * cells * h / 3600).toFixed(2), lo: +(rates[0] * cells * h / 3600).toFixed(2), hi: +(rates.at(-1) * cells * h / 3600).toFixed(2) });
 
+// ---------------------------------------------------------------- (c) and (d) for one site (EXP-2026-117; reused by EXP-2026-118)
+// e: the site's record (filled in), r: its inventory row, s: its monitoring location, q2Cfs: its Q2. true when it passes P1.
+export async function structuresAndP1(e, r, s, q2Cfs, tag, stop, say, from) {
+  const id = r.usgsId, uid = 'USGS-' + id;
+  // (c)
+  const st = STATE[r.state] ?? r.state;
+  if (!extractFor(st)) { stop('c', `deferred (structures): no OSM extract for ${st}`, true); return false; }
+  let c; try { c = await structureSite({ id, name: r.name, lon: s.lon, lat: s.lat, state: st }); }
+  catch (err) { if (err.deferred) { stop('c', `deferred (structures): ${err.message}`, true); return false; } c = { error: err.message }; }
+  const v = rule(c);
+  e.structures = { comid: c.comid ?? null, lineKm: c.lineKm ?? null, found: c.found ?? null, error: c.error ?? null, ok: v.ok, why: v.why ?? null, up: v.up ?? null, joinM: v.joinM ?? null };
+  if (!v.ok) { stop('c', v.why); return false; }
+  e.reached = 'c'; say(`${tag} passed (c): inflow ${v.up} m above`);
+  // (d)
+  memRows.push({ id: uid, name: r.name, state: st, areaMi2: s.drainage_area, q2: q2Cfs, from: from });
+  const siteEntry = { id, region: st, up: v.up, curve: 'USA', role: 'site' };
+  let pl; try { pl = await planSite(siteEntry); } catch (err) { stop('d', 'build: ' + err.message); return false; }
+  const fault = faultOf(pl);
+  const stem = await mainStem(pl.gauge, geo.gridFromLonLatBox(...pl.box, 1).zone, Math.max(4, Math.ceil(pl.upM / 1000) + 2), 30);
+  const ec = edgeCheck(pl, stem), pass = !fault && ec.ok;
+  const why = fault ?? (ec.ok ? null : Math.abs(ec.inflowInFromSideM) > 20 ? `the inflow point is ${ec.inflowInFromSideM} m from the ${ec.side} side (20 m allowed)` : ec.crossing ? `the stem crosses the ${ec.side} side ${ec.crossing.offFromInflowM} m from the inflow point (20 m allowed)` : `the stem does not cross the ${ec.side} side from outside`);
+  e.p1 = { pass, why, boxCells: Math.round(pl.boxCells), maxHalfWidthM: pl.maxHalfWidthM, edgeLow: pl.edgeLow.length, widened: pl.widened, corridorM2: Math.round(pl.corridorM2), upM: pl.upM, downM: Math.round(pl.downM), entrySide: pl.entrySide,
+    crossBack: pl.crossBack, ringCross: pl.ringCross, sectionCheck: pl.sectionCheck, edge: ec, holdMin: pl.holdMin, totalH: +pl.totalH.toFixed(2), steps: pl.steps.length, nMeasurements: pl.measurements.length,
+    hTop: pl.hTop, ghRange: pl.ghRange, gpuH: gpuH(pl.boxCells, pl.totalH) };   // hTop, ghRange: measured levels, kept here only
+  if (!pass) { stop('d', why); return false; }
+  e.reached = 'd'; e.stage = 'passed';
+  say(`${tag} passed (d): ${(pl.boxCells / 1e6).toFixed(1)} M cells, ${pl.totalH.toFixed(1)} h simulated, est ${e.p1.gpuH.est} GPU h (${e.p1.gpuH.lo}-${e.p1.gpuH.hi})`);
+  return true;
+}
+
 // ---------------------------------------------------------------- the screen
+if (MAIN) {
 const out = { experiment: 'FloodSim/EXP-2026-117', made: new Date().toISOString(), list: LIST.map(r => r.usgsId), gpuRate: { source: 'c4/sizing/sizing.json old (RT-3 P3 filed runs)', n: rates.length, medianSPerCellH: med, minSPerCellH: rates[0], maxSPerCellH: rates.at(-1) }, sites: [] };
 const save = () => fs.writeFileSync(path.join(here, 'screen.json'), JSON.stringify(out, null, 1));
 for (const [i, r] of LIST.entries()) {
@@ -135,29 +168,7 @@ for (const [i, r] of LIST.entries()) {
     e.screen.scatterM = Number.isFinite(scatter) ? +scatter.toFixed(3) : null;
     if (!(scatter <= 0.15)) { stop('b', `reference scatter ${Number.isFinite(scatter) ? scatter.toFixed(3) : '?'} m (<= 0.15)`); continue; }
     e.reached = 'b'; say(`${tag} passed (b): direct ${m.direct}, >=Q2/2 ${m.aboveHalfQ2}, peaks ${m.nPeaks}`);
-    // (c)
-    const st = STATE[r.state] ?? r.state;
-    if (!extractFor(st)) { stop('c', `deferred (structures): no OSM extract for ${st}`, true); continue; }
-    let c; try { c = await structureSite({ id, name: r.name, lon: s.lon, lat: s.lat, state: st }); }
-    catch (err) { if (err.deferred) { stop('c', `deferred (structures): ${err.message}`, true); continue; } c = { error: err.message }; }
-    const v = rule(c);
-    e.structures = { comid: c.comid ?? null, lineKm: c.lineKm ?? null, found: c.found ?? null, error: c.error ?? null, ok: v.ok, why: v.why ?? null, up: v.up ?? null, joinM: v.joinM ?? null };
-    if (!v.ok) { stop('c', v.why); continue; }
-    e.reached = 'c'; say(`${tag} passed (c): inflow ${v.up} m above`);
-    // (d)
-    memRows.push({ id: uid, name: r.name, state: st, areaMi2: s.drainage_area, q2: m.q2, from: 'EXP-2026-117 (in memory)' });
-    const siteEntry = { id, region: st, up: v.up, curve: 'USA', role: 'site' };
-    let pl; try { pl = await planSite(siteEntry); } catch (err) { stop('d', 'build: ' + err.message); continue; }
-    const fault = faultOf(pl);
-    const stem = await mainStem(pl.gauge, geo.gridFromLonLatBox(...pl.box, 1).zone, Math.max(4, Math.ceil(pl.upM / 1000) + 2), 30);
-    const ec = edgeCheck(pl, stem), pass = !fault && ec.ok;
-    const why = fault ?? (ec.ok ? null : Math.abs(ec.inflowInFromSideM) > 20 ? `the inflow point is ${ec.inflowInFromSideM} m from the ${ec.side} side (20 m allowed)` : ec.crossing ? `the stem crosses the ${ec.side} side ${ec.crossing.offFromInflowM} m from the inflow point (20 m allowed)` : `the stem does not cross the ${ec.side} side from outside`);
-    e.p1 = { pass, why, boxCells: Math.round(pl.boxCells), maxHalfWidthM: pl.maxHalfWidthM, edgeLow: pl.edgeLow.length, widened: pl.widened, corridorM2: Math.round(pl.corridorM2), upM: pl.upM, downM: Math.round(pl.downM), entrySide: pl.entrySide,
-      crossBack: pl.crossBack, ringCross: pl.ringCross, sectionCheck: pl.sectionCheck, edge: ec, holdMin: pl.holdMin, totalH: +pl.totalH.toFixed(2), steps: pl.steps.length, nMeasurements: pl.measurements.length,
-      hTop: pl.hTop, ghRange: pl.ghRange, gpuH: gpuH(pl.boxCells, pl.totalH) };   // hTop, ghRange: measured levels, kept here only
-    if (!pass) { stop('d', why); continue; }
-    e.reached = 'd'; e.stage = 'passed'; save();
-    say(`${tag} passed (d): ${(pl.boxCells / 1e6).toFixed(1)} M cells, ${pl.totalH.toFixed(1)} h simulated, est ${e.p1.gpuH.est} GPU h (${e.p1.gpuH.lo}-${e.p1.gpuH.hi})`);
+    if (!(await structuresAndP1(e, r, s, m.q2, tag, stop, say, 'EXP-2026-117 (in memory)'))) continue;
   } catch (err) { stop(e.reached ? { a: 'b', b: 'c', c: 'd' }[e.reached] : 'a', 'error: ' + String(err.message ?? err).slice(0, 300)); }
 }
 const n = (k) => out.sites.filter(s => ['a', 'b', 'c', 'd'].indexOf(s.reached) >= ['a', 'b', 'c', 'd'].indexOf(k)).length;
@@ -177,3 +188,5 @@ ${out.sites.map(s => `| ${s.id} | ${s.name} | ${s.region}${s.region === 'vd-rive
 `);
 say(`counts: (a) ${out.counts.a}, (b) ${out.counts.b}, (c) ${out.counts.c}, (d) ${out.counts.d}; deferred ${out.counts.deferred.join(' ') || 'none'}`);
 fs.rmSync(tmp, { recursive: true, force: true });
+}
+export { LIST, STATE, get, all, API, CFS, FT, tmp };
