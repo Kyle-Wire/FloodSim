@@ -1,0 +1,25 @@
+EXP-2026-211 step 0 (16 Dec 2026, THE-COW CPU, 600 s probes, INLETS=real, EXP-204 C's base runs and basin file). Long runs NOT started.
+
+Probes: w-T070 (Wallabout a 0.70), w-T0 (a 0), w-free (no TRUNK = the free-outlet real-basin replay), l-T070 (Linden a 0.70, STIDE=1).
+Network: Wallabout 166 nodes, 21 outfalls, all 21 off-site (marked toStream); Linden 131 nodes, 18 outfalls, 17 off-site + 1 water outfall (tide).
+Lows (1 m ground): Wallabout dip (road, EXP-210 rule) 3.116 m at 6.9 m -> L 3.466 / 3.816 / 4.116 m; read low (EXP-206, open cell) 3.015 m at 6.7 m.
+  Linden dip 1.458 m at 7.0 m -> L 2.158 m (a 0.70); read low 1.416 m at 4.1 m; H 4.69 in (exp206.json). Wallabout H 9.13 in.
+Hydrograph times from the run's own area-mean series (2-min blocks): rain onset = first block > 0 = 0 s (the series opens with drizzle);
+  peak hour Wallabout 51840-55440 s (29.3 mm), rise ends 57240, hold to 59040, fall ends 66240 s; Linden 52800-56400 s (25.7 mm), rise ends 58200,
+  fall ends 67200 s. So the trunk rises linearly over 15.9 h (Wallabout) / 16.2 h (Linden), and EXP-204's 61200 s end would cut the hold and fall:
+  the runs are set to 72000 s.
+Stage caps: Wallabout a 0.70: 3 of 21 outlets capped at their street; a 0: 2 of 21 never above their invert, 19 rise. Linden a 0.70: 2 of 17 capped.
+
+(a) stage vs hydrograph: max |outfall head - set stage| 0.4 mm (Wallabout, 6300 checks), 8.3 mm (Linden, 5100): PASS (< 1 cm), but in 600 s the
+    stage has risen only ~1 % of its range (up to ~5 cm).
+(b) books: surface solver closes to 1e-11 % in every probe: PASS. SWMM continuity: -7427 % (a 0.70), -5143 % (a 0), -58 % (free), -32 % (Linden).
+    In 600 s SWMM's volumes are near zero, so the percentages mean nothing (the free control fails too). In absolute terms the trunk arms end
+    with 4-5 m3 stored in the pipes and 0 booked inflow: the stage fills the outlet pipes without SWMM booking it as inflow (SWMM books real
+    outfall backflow as external inflow, routing.c:911; this is the fixed-stage fill, the same effect src/coupler.js notes for held stages).
+    That term grows with the stage (3-4.8 m above many inverts at the peak), so the full runs will very likely miss < 0.3 % on SWMM's books.
+(c) manhole surge at t = 0: 0 surcharged at every exchange to 10 s and to 600 s in every probe: PASS.
+(d) a 0 vs free replay at the read low: identical to 0.001 in over 600 s: PASS, but trivially (nothing is wet yet, the stage has barely moved).
+    A1 takes a = 0 (L = dip low, below every outlet street) to be "marking toStream alone"; it is not: at a = 0 the stage still rises to
+    3.116 m at 19 of 21 outlets, whose inverts are -0.96 to 2.6 m, so a 0 is itself a backwater of up to ~4 m. A real "toStream only" check
+    would hold the stage at the invert all run.
+Read at the low: depth on the 1 m low cell as the app writes its 1 m grids (src/downscale.js downscaleDepth, 5 mm), every 60 s; reading = depth - H.
