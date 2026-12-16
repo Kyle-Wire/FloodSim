@@ -164,3 +164,38 @@ A1 showed the SWMM flap orifice into an outfall makes water on a falling stage, 
   pipe head is above the stage. Score natively on the single pipe (control 0.4539), the K7 falling tide and A3 (S + H),
   then rebuild vendor/swmm-wasm (emsdk) and rerun compound K4/K5/K7/K9. A vendor SWMM change is a pin-level change:
   it needs its own decision line and Kyle before any default.
+
+## A4 (16 Dec 2026 ~18:05Z, Core cycle 7; written and pushed before any A4 build is run)
+Seen before writing: A1-A3 results above; SWMM 5.2.4 source read (dwflow.c findConduitFlow + findSurfArea, dynwave.c
+findNodeDepths/setNodeDepth, node.c node_setOutletDepth/node_getSystemOutflow, link.c link_setFlapGate). Reading: the
+"gated, off" J0 0.944 is about twice the control's 0.454 because, with the outlet end held at the stage, J0 gets only the
+upstream half of the pipe's surface area and the other half is filled from the stage, unbooked. A shut gate needs an
+outlet-end node with its own volume balance (A1's junction gave one, but SWMM's flap orifice into an outfall makes
+water). Competing hypotheses for the patch:
+- H4a (closed end, level from J0): while shut, the conduit's outlet head = its upstream head, q = 0, all surface area to
+  J0. Simple, but always stores the wedge below J0's invert unbooked (~0.2 m drop on the single pipe): predicted J0 too
+  high by ~0.05 m. Not built unless H4b fails.
+- **H4b (built): dead-end outfall while shut.** A flap-gated outfall carries its own end depth y_g while shut,
+  integrated exactly as setNodeDepth does a junction (dV = 0.5 (oldNetInflow + inflow - outflow) dt over the node's
+  surface area from the conduit halves, at least MIN_SURFAREA), and books no system outflow (node_getSystemOutflow 0:
+  the water sits in the conduit's own volume). It opens when y_g reaches the stage depth (then the outfall depth is the
+  stage, as SWMM does today) and shuts again when the stage head is above every incoming conduit's upstream head with no
+  forward flow (y_g starts at that head, clipped to [0, stage depth]). Scratch build only, `-DFLAP_DEAD_END` (files
+  `benchmarks/core/exp708/a4/flap-dead-end.patch`); vendor/swmm and vendor/swmm-wasm are not changed. An unpatched
+  scratch build of the same emsdk must give the vendored numbers first (else the comparison is void).
+1. **Prediction.** Single pipe (a1-single setup): stage 1.5: J0 at 40 min 0.454 +- 0.01 m (control 0.4539), no system
+   outflow, raw SWMM |error| <= 1 %; stage 0.4: J0 follows the control until y_g at O1 reaches 0.6 m depth (0.4 m
+   elevation), then the gate opens and water leaves; stage 0 and free (-0.2): identical to off to 4 decimals. Falling
+   tide (a1-falling): out <= in + 0.5 m3, raw |error| <= 1 %, J0 holds the rain while the tide stands above the pipe and
+   drains after. Transitions may chatter (risk): <= 20 open/shut toggles per tide.
+   Compound K4/K5/K7/K9 (benchmarks/compound/run.mjs, patched wasm): every check passing off passes; K5/K7/K9 raw SWMM
+   |error| <= 1 % without the outfall-half correction; K5 sag within 0.03 m of off. Tidal A3 (run312, S): gated outlet
+   ends no longer fill; |bookedPct| <= 1 %.
+2. **Pass line.** (a) stage 1.5 J0 within 0.01 m of control and raw |error| <= 1 %; free and 0 identical to off;
+   (b) falling tide out <= in + 0.5 m3 and raw |error| <= 1 %; (c) compound: no passing check fails, K5/K7/K9 raw
+   |error| <= 1 %; (d) every network with no flap-gated outfall gives byte-identical SWMM results with the patch built in
+   (npm test suites that use SWMM, run against the patched wasm). Any miss = FAIL. A pass changes nothing by default:
+   moving the patch into vendor/swmm needs a decision line in CHI DECISIONS.md, Kyle's OK, and the tidal and compound
+   owners' reruns.
+3. **Cost.** Cloud CPU, minutes; emsdk build ~2 min. No GPU, no THE-COW job (no run id needed). Standing approval
+   (T1-T2, DEV, pre-registered here). Forecast for the residual gate: gridzip-lab physics/PROTOCOL-53F.md.
