@@ -5,7 +5,9 @@
 # are filed under exp120/<site>/ for the independent verifier. Four GPU jobs, "[k/4]" in the Live log.
 # Pattern: c4/exp114/exp114.sh (cap kept in $L/used.s as wall time of every attempt, own browsers told apart by TEMP path,
 # local OSM extract because Overpass bans this computer) + c3/exp107 (stall stop, one rerun after a tool failure).
-# Queue: tidal EXP-305 and compound EXP-520 go first: no gate is asked while either is proposed/approved/running in tools/exp.
+# Queue: tidal EXP-305 goes first: no gate is asked while it is proposed/approved/running in tools/exp. (Compound EXP-520 was
+# waited for too until 03:08Z; its queue_ahead520.py yields to river 1xx, so both waited on each other; coordinator: 120 runs
+# after 305, then 520.)
 # Before a job starts, if the GPU time used plus the job's estimate would pass the cap, the runner stops and reports.
 export SPARC_EXP=FloodSim/EXP-2026-120 SPARC_LIVE_LOG=/c/Users/kylew/sparc-live/logs/Flood--river-exp120.log SPARC_PYTHON=/c/Python314/python.exe FLOODSIM_PYTHON=C:/Python314/python.exe
 export FLOODSIM_OSM_DIR=C:/Users/kylew/sparc-data/osm
@@ -23,7 +25,7 @@ commit() { git add $X; git commit -q -m "$1
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && push; }
 state() { $SPARC_PYTHON $CHI/tools/exp/exp.py show "$1" 2>/dev/null | $SPARC_PYTHON -c "import sys,json; print(json.load(sys.stdin)['state'])" 2>/dev/null || echo none; }
-ahead() { local s r=""; for k in FloodSim/EXP-2026-305 FloodSim/EXP-2026-520; do s=$(state $k); case $s in proposed|approved|running) r="$r ${k##*/} $s;";; esac; done; echo "$r"; }
+ahead() { local s r=""; for k in FloodSim/EXP-2026-305; do s=$(state $k); case $s in proposed|approved|running) r="$r ${k##*/} $s;";; esac; done; echo "$r"; }
 wait_queue() { local t0=$(date +%s) a last=0; while a=$(ahead); [ -n "$a" ]; do
     [ $(( $(date +%s) - last )) -ge 900 ] && { say "queue: waiting for$a (they go first)"; last=$(date +%s); }
     [ $(( $(date +%s) - t0 )) -gt 43200 ] && { say "STOP: still waiting for$a after 12 h"; say "rc=5"; exit 5; }
