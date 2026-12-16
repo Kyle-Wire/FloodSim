@@ -64,6 +64,24 @@ nothing at Eastwick's channel end (EXP-617).
   NYC 26.8 → 28.1 km². Report runs set `GAUGE_BY=water` in `northeast/screen.py` and `reach1m.py`; the scripts' default stays
   straight-line so EXP-610/613/615 reproduce.
 
+## Cycle 7 findings (16 Dec 2026; a proposed change C, NOT in force)
+
+- **Fix A on held-out sensors: unconfirmed.** EXP-2026-622 (17 tidally-flagged FloodNet sensors never used before) and
+  623 (7 untagged sensors, tide flood defined first) both FAIL by their lines (5/17, 3/7 inside; shuffled ranges did as
+  well). The misses are mostly events no tide can cause (floods below the street's own ground at ordinary tides, ~1 in
+  deep; storms the rain proxy let through), so FloodNet's event record cannot carry a clean held-out test as built. At
+  the 23 big-tide events of 622 the range held 20 times (post hoc, not a result). Fix A stays as Kyle put it in force,
+  as a stated range; its evidence is still the 12 sensors it was built on.
+- **Fix B exposes a seed leak (EXP-624 FAIL, 625 PASS).** With the higher Jamaica Bay MHHW, 1 m land cells at or below
+  MHHW inside a 10 m tidal seed became seeds, so Hamilton Beach's Davenport Ct pocket (behind the bulkhead) read as
+  reached by today's daily high tide (it floods ~6-12 times a year). Seeding only from open water (no lidar, or z <= 0 m)
+  restores its spill to 1.31 m (measured onset 1.33-1.34 m) and changes NYC reach at 2100 Intermediate by -0.04 %
+  (today -8.9 %). Six other streets the map calls reached-today still flood under 25 times a year through a real 1 m
+  path (Broad Channel W 16th Rd, Chandler St: none in ~0.6 yr): the 2013-14 lidar may predate raised streets or miss
+  bulkheads and gates.
+- **C (proposed, for Kyle).** Build report maps with `SEEDS=open` (with `GAUGE_BY=water`), and print the reached-today
+  class with "the lidar (2013-14) may predate raised streets, bulkheads or tide gates" until those six are explained.
+
 ## What it changes in a report
 
 Nothing yet. No northeast-1 sample house is reached by the tide (Philadelphia samples, F8). The first report that needs

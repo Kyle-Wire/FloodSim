@@ -462,7 +462,23 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
   hashes, cityDrains), then the Beach 35 T3 with tidal's twin (cap 1 GPU h); consider a CPU look at CI with gutterDrop.
 
 ## Sea-level rise
-Owner: the sea-level rise thread of the current cycle. Cycles 1-5 CLOSED (12-16 Dec 2026). **Cycle 6 ("Improve sea-level rise flooding, cycle 6", 16 Dec 2026)**: EXP 616-621, first measured test of the report rule. **Cycle 5 ("Improve sea-level rise flooding for Northeast reports", 16 Dec 2026)**: EXP 613-615, region northeast-1. Record: `benchmarks/slr/FASTLOOP.md` (A1-A7), `benchmarks/slr/northeast/`, `benchmarks/slr/REPORT-RULE.md` (proposed, clause 1 revised), experiments 600-615.
+Owner: the sea-level rise thread of the current cycle. Cycles 1-5 CLOSED (12-16 Dec 2026). **Cycle 7 ("Improve sea-level rise flooding, cycle 7", 16 Dec 2026)**: EXP 622-625, held-out check of fix A, seed leak under fix B. **Cycle 6 ("Improve sea-level rise flooding, cycle 6", 16 Dec 2026)**: EXP 616-621, first measured test of the report rule. **Cycle 5 ("Improve sea-level rise flooding for Northeast reports", 16 Dec 2026)**: EXP 613-615, region northeast-1. Record: `benchmarks/slr/FASTLOOP.md` (A1-A7), `benchmarks/slr/northeast/`, `benchmarks/slr/REPORT-RULE.md` (proposed, clause 1 revised), experiments 600-615.
+
+Cycle 7 (16 Dec 2026, northeast-1; branch claude/project-thread-vyo1oi, includes cycle 6's 825n73 = PR 112)
+- EXP-2026-622 (T1, DEV): fix A's range [z_low, S] on 17 tidally-flagged FloodNet sensors never used by 616-621. FAIL,
+  5/17 inside, shuffled ranges 36.5 % vs 29.4 %. 11/17 "flood" below their own ground: shallow events at ordinary tides
+  (median 56th pct), not tide floods; at big-tide events 20/23 inside (post hoc). Chart `northeast/results/exp622-heldout-range.png`.
+- EXP-2026-623 (T1): untagged sensors, tide flood defined first (dry, top-decile high water). FAIL, 3/7, shuffle 50 %;
+  storms slip past the rain proxy. Bathtub calls 37 low untagged sensors, 32 never log a tide flood. FloodNet events
+  cannot carry a clean held-out test of A as built; A unconfirmed (still in force as a stated range).
+- EXP-2026-624 (T0): fix B's reached-by-today class at FloodNet sensors. FAIL: 12 classed, 3 flood >= 50/yr, 8 < 25.
+  Davenport Ct (Hamilton Beach) = seed leak: 1 m land cells inside a 10 m seed became seeds once Jamaica Bay took
+  North Channel's MHHW. Six others have a real 1 m path yet rarely flood (lidar 2013-14 vintage? structures?).
+- EXP-2026-625 (T0): `reach1m.py SEEDS=open` (seeds only no-lidar or z <= 0 inside the 10 m seed). PASS: Davenport S
+  0.92 -> 1.31 m (onset 1.33-1.34), NYC 2100 Int reach -0.04 %, today -8.9 %, no 616 primary S fell. Default unchanged;
+  proposed change C in `REPORT-RULE.md` (Kyle's, the rule is in force). Chart `results/exp624-625-reached-today.png`.
+- Next (cycle 8): explain the six real-path dry streets (post-Sandy street raising, bulkheads; FloodNet uptime), a
+  lidar-void rule for sensors at the water's edge (160th Ave, Kent St pick z = -1.62 m), per-address class lookup with C.
 
 Cycle 6 (16 Dec 2026, northeast-1; branch claude/project-thread-825n73, built on cycle 5's 4zkgoz)
 - EXP-2026-616 (T1, cloud CPU, DEV): FloodNet dry-weather tide onsets (tidal triage onset.csv) vs the 1 m spill level at
