@@ -24,3 +24,26 @@ over this rim and plateau (friction, which a weir formula ignores) or the champi
 5. **Cost.** < 30 min CPU, 0 GPU. Standing approval (rule 12); proposal pushed before the run.
 
 ## Result (append only, never edit the lines above)
+Run 16 Dec 2026 ~02:25-02:35Z, cloud CPU (numpy, 515 s wall for 2 h), commit after the proposal push; results
+`benchmarks/slr/sandbox/results/exp609-inertial-{strip,hollow}-n0.035.json`.
+Planted check (read first): flat strip h0 0.09 m, front at 1 h 368.1 m vs zero-inertia 365.9 m (+0.6 %): PASS.
+
+| time | champion (605 A) | independent local-inertial | ratio |
+|---|---|---|---|
+| 0.5 h | 107 m³ | 130 m³ | 1.22 |
+| 1 h | 186 m³ | 231 m³ | 1.24 |
+| 1.5 h | 264 m³ | 331 m³ | 1.25 |
+| 2 h | **341 m³** | **431 m³ (2.1 % of still water)** | **1.26** |
+
+Wet share at 2 h by distance behind the rim, champion / reference: 0-2 m 0.92/0.92, 2-5 m 0.70/0.71, 5-10 m 0.63/0.64,
+10-20 m 0.38/0.38, 20-30 m 0.29/0.30, 30-60 m 0.16/0.17, 60+ m 0.12/0.17. Reference books ≤ 8e-15.
+**Verdict: PASS (physics)**: 431 ≤ 512 m³ (1.26× the champion). Prediction (1,000-5,000 m³, wet ≥ 0.5 at 30-60 m) missed
+by 2-12×. Two independent schemes on the same 1 m lidar, n and held lake agree within 26 % on volume and within 0.05 on
+every wet-share band: the slow fill of the LaPlace hollow is the shallow-water physics of this terrain at n 0.035, not a
+champion numerics fault. The champion is ~20 % slower than the reference here (and 2-3 % slower on the flat strip, 607),
+which is worth a line for Core but is not what keeps the site dry. The weir estimate of 603/608 (~2 m³/s) was wrong
+because the water over the rim is a few-cm sheet held back by friction across the plateau behind it (a quarter of the
+hollow lies above 1.851 m), which a weir formula leaves out. At the reference rate (~215 m³/h) the hollow takes about
+4 days of held lake to fill; at L1's GPU average (~110 m³/h) about 8 days.
+Reported, not judged (reference only, same run otherwise): Manning 0.02 → 728 m³ at 2 h; 0.07 → 231 m³. Roughly ∝ 1/n.
+Fill-time range for the hollow at these 2 h rates: ~2.3 days (n 0.02) to ~7 days (n 0.07); ~4 days at 0.035.
