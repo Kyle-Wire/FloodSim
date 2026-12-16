@@ -1,0 +1,73 @@
+{
+ "exp": "FloodSim/EXP-2026-608",
+ "lake": 1.91,
+ "still_m3": 20390.6,
+ "hollow_cells": 46466,
+ "bins": [
+  {
+   "head_cm": "<=0 (unreachable)",
+   "cells": 65,
+   "still_m3": 0.0,
+   "share": 0.0
+  },
+  {
+   "head_cm": "0..1",
+   "cells": 1500,
+   "still_m3": 8.0,
+   "share": 0.0
+  },
+  {
+   "head_cm": "1..2",
+   "cells": 1875,
+   "still_m3": 29.3,
+   "share": 0.001
+  },
+  {
+   "head_cm": "2..4",
+   "cells": 6687,
+   "still_m3": 313.7,
+   "share": 0.015
+  },
+  {
+   "head_cm": "4..900",
+   "cells": 36339,
+   "still_m3": 20039.7,
+   "share": 0.983
+  }
+ ],
+ "top_spill_levels": [
+  {
+   "spill": 1.866,
+   "still_m3": 20010.6
+  },
+  {
+   "spill": 1.879,
+   "still_m3": 170.1
+  },
+  {
+   "spill": 1.876,
+   "still_m3": 15.6
+  },
+  {
+   "spill": 1.875,
+   "still_m3": 11.6
+  },
+  {
+   "spill": 1.871,
+   "still_m3": 10.3
+  },
+  {
+   "spill": 1.868,
+   "still_m3": 9.9
+  },
+  {
+   "spill": 1.873,
+   "still_m3": 9.6
+  },
+  {
+   "spill": 1.874,
+   "still_m3": 9.5
+  }
+ ],
+ "share_head_le_2cm": 0.002
+}
