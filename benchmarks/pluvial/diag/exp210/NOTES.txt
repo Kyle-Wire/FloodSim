@@ -1,0 +1,61 @@
+EXP-2026-210 T0: how this was run, what differs from the proposal, and what surprised me (16 Dec 2026, THE-COW)
+
+Files
+  saved-runs.mjs   (i)  every PLUVCB-* run through benchmarks/compound/verify.mjs --want cityDrains,drains -> exp210-saved-runs.json
+  projects.mjs     (ii) scratch projects X210-<box> in C:/Users/kylew/sparc-scratch/pond3/projects, copied from each box's
+                        PLUV-<site>-2025-10-30 project as the PLUVCB runs were (PLUVCB = PLUV + downspout 100), plus
+                        outfallCity on and outfallReach 75. Storm set to Atlas 14 design, sensor points, tide and gauge
+                        start removed, as Core's EXP-706 copies did, so no event rain, tide or depth is read.
+  instrument.mjs   build hooks written into the worktree's working copy for the builds only and taken out after
+                   (instrument.patch is the diff; never committed): GPU stub in initGPU (no device, so no solver),
+                   window.__exp210, and in server.mjs FLOODSIM_CACHE_DIR plus FLOODSIM_CACHE_SRC (a cache miss is COPIED
+                   from read-only source caches, one line per entry, nothing moved or deleted).
+  build.mjs        headless Chrome (WebGPU off) per box; warm and nocity modes; SPARC Live log
+                   C:/Users/kylew/sparc-live/logs/Flood--pond3-exp210.log ([i/20] lines, ALL_DONE).
+  summary.mjs      exp210-builds.json + exp210-summary.txt (the tables). boxes/<box>-warm|nocity.json are the raw records.
+
+Same approach as EXP-706 (stubbed GPU, page hook, makeNetwork on the built model), re-implemented here; no CHI code copied.
+
+Caches. The main checkout's .cache had none of these boxes' entries (the PLUV builds ran elsewhere). Source caches, first hit
+wins: C:/Users/kylew/FloodSim-pluvial/.cache (25 entries per box typically: DEM, OSM, NLCD, soils, Atlas 14, FEMA...) and
+C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache (the NYC Open Data answers, fetched by Core on 12 Dec). Both builds
+ran with FLOODSIM_OFFLINE=all: nothing was fetched from the internet. Misses refused offline in the warm builds were ancillary
+only (IEM antecedent-rain series dated to 2026-12-14, an NWIS site list, NYC ASOS daily rain); none feeds the drain network.
+The nocity cache is a scratch copy of the warm cache with all 20 data.cityofnewyork.us entries left out
+(C:/Users/kylew/sparc-scratch/pond3/cache-nocity). Basemap tiles are fetched by the browser directly, not through the proxy;
+they play no part in the build.
+
+Run id: none. CHI tools/os (runs.py, launch.sh) is not in any CHI ref on THE-COW, so the job was launched by hand with the
+SPARC Live log above. Approval recorded with CHI tools/exp/exp.py (origin/main copy): propose + approve --by coordinator
+--ref "standing approval 12 Dec" (accepted).
+
+Surprises
+ 1. Only 5 PLUVCB runs were ever saved. Of probe 5 (Linden, W 125th, Wallabout, Bell, Utica) only Linden ran (A6.2/A6.4 cut
+    the rest); the Wallabout, W 125th, Bell and Utica PLUVCB projects have no runs.
+ 2. The 4 S1/S2 runs FAIL cityDrains, but they DO carry the city basins: in the project's drawn infrastructure layer
+    (inlet counts 94 / 94 / 77 / 94 equal the city counts of the fresh builds at E 108th, Linden, Gun Hill). The check reads
+    only summary.utilityData, so it cannot see basins delivered through a layer. Relabelling them synthetic (pass line 4)
+    would be wrong; the check needs a layer branch first (inlet hash of the layer against the city hash).
+ 3. Every fresh warm build loaded the city basins and the counts equal the saved box-basins files exactly (0 % at 10 of 10).
+ 4. Outfall joins differ from EXP-706's B column at 3 boxes: Linden 1 (EXP-706: 2), W 125th 3 (4), E 108th 5 (3); Gun Hill 1
+    (1). Counted here as stats.outfallJoins entries with joined=true on this branch (PR 88 + PR 90 A1 + PR 89), not on
+    f4a7ce7; I did not trace the cause.
+ 5. Wallabout: the dip low (3.116 m, road cell 6.9 m from the sensor) is NOT the lowest street in the box (2.838 m, 229 m
+    from the sensor, a single 1 m cell, may be a stray kerb cell as in A6.3). 18 of 141 manholes have street ground below
+    the lowest outlet street (3.494 m), 4 of them within 20 m of the sensor; none has an invert below the lowest outlet
+    invert (-0.96 m). All 21 outlets are builder off-site edge outlets; 0 city outfalls are mapped in the box.
+
+Disclosure: sites.json (read for coordinates, as the brief directs) also lists DEV sensor peaks; I used only the
+coordinates, and the scratch projects carry no sensor points. NYC DEP data (2w2g-fk3i, 8rjn-kpsh) loads only under
+?utilities=all; FloodSim's registry marks its terms as not yet read for commercial use (research use only).
+
+For EXP-211 (not run): can exp204-coupled.mjs give off-site outlets a time-varying stage? Not as it stands.
+  - The time-varying path is TIDE/STIDE: each coupler interval it sets cp.stage = tideAt(t) (exp204-coupled.mjs line 141)
+    from the run's summary.tide.pts (line 129), or a constant with STAGE_FIX (line 131).
+  - src/coupler.js applies cp.stage only to streamOutfalls = nodes with toStream or tideGate (coupler.js line 115), through
+    swmm.setOutfallStage (line 173). Off-site edge outlets are offsite NORMAL outfalls with neither flag, so they are skipped.
+  - OUTHEAD / OUTLEVEL (arms O, O', lines 53-61) hold outfalls at FIXED levels by rewriting the .inp OUTFALLS section, and
+    then switch the cp.stage update off (HELD). s.setStage (line 132/141) is the surface edge cells, not the pipes.
+  - Smallest change for EXP-211: before new Coupler(...) (line 98), flag the chosen off-site outlets toStream (two-way) or
+    tideGate (flap gate: no backflow; also changes gateUp handling, line 171), and feed tideAt from the hydrograph instead
+    of summary.tide.pts. That is a script edit, not run here.

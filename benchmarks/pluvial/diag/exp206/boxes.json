@@ -1,0 +1,544 @@
+{
+ "experiment": "FloodSim/EXP-2026-206",
+ "note": "area = summary settings.area (w,s,e,n lon/lat) of the newest saved run",
+ "rows": [
+  {
+   "project": "PLUV-A0-bell-2026-08-20",
+   "run": null,
+   "area": null,
+   "sensor": {
+    "id": "Q-bell-blvd-northern-blvd-2kxsno",
+    "name": "Q - Bell Blvd / Northern Blvd",
+    "lon": -73.769284,
+    "lat": 40.760432
+   }
+  },
+  {
+   "project": "PLUV-A0-e108-2026-08-20",
+   "run": null,
+   "area": null,
+   "sensor": {
+    "id": "M-e-108th-st-1st-ave-1vrco0",
+    "name": "M - E 108th St/1st Ave",
+    "lon": -73.939451,
+    "lat": 40.790943
+   }
+  },
+  {
+   "project": "PLUV-A0-gunhill-2026-08-20",
+   "run": null,
+   "area": null,
+   "sensor": {
+    "id": "BX-allerton-ave-e-gun-hill-rd-2918u0",
+    "name": "BX - E Gun Hill Rd/ Gunther Ave",
+    "lon": -73.834248,
+    "lat": 40.864261
+   }
+  },
+  {
+   "project": "PLUV-A0-linden-2026-08-20",
+   "run": "2026-12-11_153703_2026-08-20-Existing-conditions",
+   "area": {
+    "w": -73.837351,
+    "s": 40.769324,
+    "e": -73.830233,
+    "n": 40.774714
+   },
+   "sensor": {
+    "id": "Q-whitestone-expressway-linden-pl-2kxrqc",
+    "name": "Q - Linden Pl/ 28th Ave",
+    "lon": -73.833792,
+    "lat": 40.772019
+   }
+  },
+  {
+   "project": "PLUV-A0-ocean-2026-08-20",
+   "run": null,
+   "area": null,
+   "sensor": {
+    "id": "BK-ocean-pkwy-avenue-w-20rtno",
+    "name": "BK - Ocean Pkwy/Avenue W",
+    "lon": -73.96431,
+    "lat": 40.593196
+   }
+  },
+  {
+   "project": "PLUV-A0-q133-2026-08-20",
+   "run": null,
+   "area": null,
+   "sensor": {
+    "id": "Q-133rd-st-97th-ave-21vxbc",
+    "name": "Q - 133rd St/97th Ave",
+    "lon": -73.815287,
+    "lat": 40.694502
+   }
+  },
+  {
+   "project": "PLUV-A0-q51-2026-08-20",
+   "run": null,
+   "area": null,
+   "sensor": {
+    "id": "Q-51st-ave-jacobus-st-20q7k0",
+    "name": "Q - 51st Ave/Jacobus St",
+    "lon": -73.887746,
+    "lat": 40.736665
+   }
+  },
+  {
+   "project": "PLUV-A0-utica-2026-08-20",
+   "run": null,
+   "area": null,
+   "sensor": {
+    "id": "BK-utica-ave-rutland-rd-215zzc",
+    "name": "BK - Utica Ave/Rutland Rd",
+    "lon": -73.931103,
+    "lat": 40.660655
+   }
+  },
+  {
+   "project": "PLUV-A0-w125-2026-08-20",
+   "run": null,
+   "area": null,
+   "sensor": {
+    "id": "M-w-125th-st-12th-ave-1yji80",
+    "name": "M - W 125th St/12th Ave",
+    "lon": -73.959927,
+    "lat": 40.818058
+   }
+  },
+  {
+   "project": "PLUV-A0-wallabout-2026-08-20",
+   "run": null,
+   "area": null,
+   "sensor": {
+    "id": "BK-wallabout-st-throop-ave-19qu40",
+    "name": "BK - Wallabout St/Throop Ave",
+    "lon": -73.946878,
+    "lat": 40.702661
+   }
+  },
+  {
+   "project": "PLUV-BK-ocean-pkwy-avenue-w-20rtn-2025-10-30",
+   "run": "2026-12-10_181541_2025-10-30-Existing-conditions",
+   "area": {
+    "w": -73.967859,
+    "s": 40.590501,
+    "e": -73.960761,
+    "n": 40.595891
+   },
+   "sensor": {
+    "id": "BK-ocean-pkwy-avenue-w-20rtno",
+    "name": "BK - Ocean Pkwy/Avenue W",
+    "lon": -73.96431,
+    "lat": 40.593196
+   }
+  },
+  {
+   "project": "PLUV-BK-ocean-pkwy-avenue-w-20rtn-2025-10-30-S",
+   "run": "2026-12-10_005402_2025-10-30-Existing-conditions",
+   "area": {
+    "w": -73.967859,
+    "s": 40.590501,
+    "e": -73.960761,
+    "n": 40.595891
+   },
+   "sensor": {
+    "id": "BK-ocean-pkwy-avenue-w-20rtno",
+    "name": "BK - Ocean Pkwy/Avenue W",
+    "lon": -73.96431,
+    "lat": 40.593196
+   }
+  },
+  {
+   "project": "PLUV-BK-ocean-pkwy-avenue-w-20rtn-2026-08-20",
+   "run": "2026-12-11_135943_2026-08-20-Existing-conditions",
+   "area": {
+    "w": -73.967859,
+    "s": 40.590501,
+    "e": -73.960761,
+    "n": 40.595891
+   },
+   "sensor": {
+    "id": "BK-ocean-pkwy-avenue-w-20rtno",
+    "name": "BK - Ocean Pkwy/Avenue W",
+    "lon": -73.96431,
+    "lat": 40.593196
+   }
+  },
+  {
+   "project": "PLUV-BK-utica-ave-rutland-rd-215z-2025-10-30",
+   "run": "2026-12-10_175953_2025-10-30-Existing-conditions",
+   "area": {
+    "w": -73.934656,
+    "s": 40.65796,
+    "e": -73.92755,
+    "n": 40.66335
+   },
+   "sensor": {
+    "id": "BK-utica-ave-rutland-rd-215zzc",
+    "name": "BK - Utica Ave/Rutland Rd",
+    "lon": -73.931103,
+    "lat": 40.660655
+   }
+  },
+  {
+   "project": "PLUV-BK-utica-ave-rutland-rd-215z-2025-10-30-S",
+   "run": "2026-12-10_011902_2025-10-30-Existing-conditions",
+   "area": {
+    "w": -73.934656,
+    "s": 40.65796,
+    "e": -73.92755,
+    "n": 40.66335
+   },
+   "sensor": {
+    "id": "BK-utica-ave-rutland-rd-215zzc",
+    "name": "BK - Utica Ave/Rutland Rd",
+    "lon": -73.931103,
+    "lat": 40.660655
+   }
+  },
+  {
+   "project": "PLUV-BK-utica-ave-rutland-rd-215z-2026-08-20",
+   "run": "2026-12-11_085111_2026-08-20-Existing-conditions",
+   "area": {
+    "w": -73.934656,
+    "s": 40.65796,
+    "e": -73.92755,
+    "n": 40.66335
+   },
+   "sensor": {
+    "id": "BK-utica-ave-rutland-rd-215zzc",
+    "name": "BK - Utica Ave/Rutland Rd",
+    "lon": -73.931103,
+    "lat": 40.660655
+   }
+  },
+  {
+   "project": "PLUV-BK-wallabout-clog50-2026-08-20",
+   "run": null,
+   "area": null,
+   "sensor": {
+    "id": "BK-wallabout-st-throop-ave-19qu40",
+    "name": "BK - Wallabout St/Throop Ave",
+    "lon": -73.946878,
+    "lat": 40.702661
+   }
+  },
+  {
+   "project": "PLUV-BK-wallabout-clog75eq-2026-08-20",
+   "run": null,
+   "area": null,
+   "sensor": {
+    "id": "BK-wallabout-st-throop-ave-19qu40",
+    "name": "BK - Wallabout St/Throop Ave",
+    "lon": -73.946878,
+    "lat": 40.702661
+   }
+  },
+  {
+   "project": "PLUV-BK-wallabout-st-throop-ave-1-2025-10-30",
+   "run": "2026-12-10_111430_2025-10-30-Existing-conditions",
+   "area": {
+    "w": -73.950433,
+    "s": 40.699966,
+    "e": -73.943323,
+    "n": 40.705356
+   },
+   "sensor": {
+    "id": "BK-wallabout-st-throop-ave-19qu40",
+    "name": "BK - Wallabout St/Throop Ave",
+    "lon": -73.946878,
+    "lat": 40.702661
+   }
+  },
+  {
+   "project": "PLUV-BK-wallabout-st-throop-ave-1-2026-08-20",
+   "run": "2026-12-11_075311_2026-08-20-Existing-conditions",
+   "area": {
+    "w": -73.950433,
+    "s": 40.699966,
+    "e": -73.943323,
+    "n": 40.705356
+   },
+   "sensor": {
+    "id": "BK-wallabout-st-throop-ave-19qu40",
+    "name": "BK - Wallabout St/Throop Ave",
+    "lon": -73.946878,
+    "lat": 40.702661
+   }
+  },
+  {
+   "project": "PLUV-BX-allerton-ave-e-gun-hill-r-2025-10-30",
+   "run": "2026-12-10_173339_2025-10-30-Existing-conditions",
+   "area": {
+    "w": -73.837811,
+    "s": 40.861566,
+    "e": -73.830685,
+    "n": 40.866956
+   },
+   "sensor": {
+    "id": "BX-allerton-ave-e-gun-hill-rd-2918u0",
+    "name": "BX - E Gun Hill Rd/ Gunther Ave",
+    "lon": -73.834248,
+    "lat": 40.864261
+   }
+  },
+  {
+   "project": "PLUV-BX-allerton-ave-e-gun-hill-r-2026-08-20",
+   "run": "2026-12-11_083711_2026-08-20-Existing-conditions",
+   "area": {
+    "w": -73.837811,
+    "s": 40.861566,
+    "e": -73.830685,
+    "n": 40.866956
+   },
+   "sensor": {
+    "id": "BX-allerton-ave-e-gun-hill-rd-2918u0",
+    "name": "BX - E Gun Hill Rd/ Gunther Ave",
+    "lon": -73.834248,
+    "lat": 40.864261
+   }
+  },
+  {
+   "project": "PLUV-M-e-108th-st-1st-ave-1vrco0-2025-10-30",
+   "run": "2026-12-10_174327_2025-10-30-Existing-conditions",
+   "area": {
+    "w": -73.943011,
+    "s": 40.788248,
+    "e": -73.935891,
+    "n": 40.793638
+   },
+   "sensor": {
+    "id": "M-e-108th-st-1st-ave-1vrco0",
+    "name": "M - E 108th St/1st Ave",
+    "lon": -73.939451,
+    "lat": 40.790943
+   }
+  },
+  {
+   "project": "PLUV-M-e-108th-st-1st-ave-1vrco0-2026-08-20",
+   "run": "2026-12-11_092532_2026-08-20-Existing-conditions",
+   "area": {
+    "w": -73.943011,
+    "s": 40.788248,
+    "e": -73.935891,
+    "n": 40.793638
+   },
+   "sensor": {
+    "id": "M-e-108th-st-1st-ave-1vrco0",
+    "name": "M - E 108th St/1st Ave",
+    "lon": -73.939451,
+    "lat": 40.790943
+   }
+  },
+  {
+   "project": "PLUV-M-w-125th-st-12th-ave-1yji80-2025-10-30",
+   "run": "2026-12-10_121203_2025-10-30-Existing-conditions",
+   "area": {
+    "w": -73.963488,
+    "s": 40.815363,
+    "e": -73.956366,
+    "n": 40.820753
+   },
+   "sensor": {
+    "id": "M-w-125th-st-12th-ave-1yji80",
+    "name": "M - W 125th St/12th Ave",
+    "lon": -73.959927,
+    "lat": 40.818058
+   }
+  },
+  {
+   "project": "PLUV-M-w-125th-st-12th-ave-1yji80-2026-08-20",
+   "run": "2026-12-11_094400_2026-08-20-Existing-conditions",
+   "area": {
+    "w": -73.963488,
+    "s": 40.815363,
+    "e": -73.956366,
+    "n": 40.820753
+   },
+   "sensor": {
+    "id": "M-w-125th-st-12th-ave-1yji80",
+    "name": "M - W 125th St/12th Ave",
+    "lon": -73.959927,
+    "lat": 40.818058
+   }
+  },
+  {
+   "project": "PLUV-Q-133rd-st-97th-ave-21vxbc-2025-10-30",
+   "run": "2026-12-10_110045_2025-10-30-Existing-conditions",
+   "area": {
+    "w": -73.818841,
+    "s": 40.691807,
+    "e": -73.811733,
+    "n": 40.697197
+   },
+   "sensor": {
+    "id": "Q-133rd-st-97th-ave-21vxbc",
+    "name": "Q - 133rd St/97th Ave",
+    "lon": -73.815287,
+    "lat": 40.694502
+   }
+  },
+  {
+   "project": "PLUV-Q-133rd-st-97th-ave-21vxbc-2026-08-20",
+   "run": "2026-12-11_073925_2026-08-20-Existing-conditions",
+   "area": {
+    "w": -73.818841,
+    "s": 40.691807,
+    "e": -73.811733,
+    "n": 40.697197
+   },
+   "sensor": {
+    "id": "Q-133rd-st-97th-ave-21vxbc",
+    "name": "Q - 133rd St/97th Ave",
+    "lon": -73.815287,
+    "lat": 40.694502
+   }
+  },
+  {
+   "project": "PLUV-Q-51st-ave-jacobus-st-20q7k0-2025-10-30",
+   "run": "2026-12-10_175209_2025-10-30-Existing-conditions",
+   "area": {
+    "w": -73.891303,
+    "s": 40.73397,
+    "e": -73.884189,
+    "n": 40.73936
+   },
+   "sensor": {
+    "id": "Q-51st-ave-jacobus-st-20q7k0",
+    "name": "Q - 51st Ave/Jacobus St",
+    "lon": -73.887746,
+    "lat": 40.736665
+   }
+  },
+  {
+   "project": "PLUV-Q-51st-ave-jacobus-st-20q7k0-2026-08-20",
+   "run": "2026-12-11_090618_2026-08-20-Existing-conditions",
+   "area": {
+    "w": -73.891303,
+    "s": 40.73397,
+    "e": -73.884189,
+    "n": 40.73936
+   },
+   "sensor": {
+    "id": "Q-51st-ave-jacobus-st-20q7k0",
+    "name": "Q - 51st Ave/Jacobus St",
+    "lon": -73.887746,
+    "lat": 40.736665
+   }
+  },
+  {
+   "project": "PLUV-Q-bell-blvd-northern-blvd-2k-2025-10-30",
+   "run": "2026-12-10_180829_2025-10-30-Existing-conditions",
+   "area": {
+    "w": -73.772842,
+    "s": 40.757737,
+    "e": -73.765726,
+    "n": 40.763127
+   },
+   "sensor": {
+    "id": "Q-bell-blvd-northern-blvd-2kxsno",
+    "name": "Q - Bell Blvd / Northern Blvd",
+    "lon": -73.769284,
+    "lat": 40.760432
+   }
+  },
+  {
+   "project": "PLUV-Q-bell-blvd-northern-blvd-2k-2025-10-30-S",
+   "run": "2026-12-10_014519_2025-10-30-Existing-conditions",
+   "area": {
+    "w": -73.772842,
+    "s": 40.757737,
+    "e": -73.765726,
+    "n": 40.763127
+   },
+   "sensor": {
+    "id": "Q-bell-blvd-northern-blvd-2kxsno",
+    "name": "Q - Bell Blvd / Northern Blvd",
+    "lon": -73.769284,
+    "lat": 40.760432
+   }
+  },
+  {
+   "project": "PLUV-Q-bell-blvd-northern-blvd-2k-2026-08-20",
+   "run": "2026-12-11_080640_2026-08-20-Existing-conditions",
+   "area": {
+    "w": -73.772842,
+    "s": 40.757737,
+    "e": -73.765726,
+    "n": 40.763127
+   },
+   "sensor": {
+    "id": "Q-bell-blvd-northern-blvd-2kxsno",
+    "name": "Q - Bell Blvd / Northern Blvd",
+    "lon": -73.769284,
+    "lat": 40.760432
+   }
+  },
+  {
+   "project": "PLUV-Q-whitestone-expressway-lind-2025-10-30",
+   "run": "2026-12-10_172544_2025-10-30-Existing-conditions",
+   "area": {
+    "w": -73.837351,
+    "s": 40.769324,
+    "e": -73.830233,
+    "n": 40.774714
+   },
+   "sensor": {
+    "id": "Q-whitestone-expressway-linden-pl-2kxrqc",
+    "name": "Q - Linden Pl/ 28th Ave",
+    "lon": -73.833792,
+    "lat": 40.772019
+   }
+  },
+  {
+   "project": "PLUV-Q-whitestone-expressway-lind-2026-08-20",
+   "run": "2026-12-11_082349_2026-08-20-Existing-conditions",
+   "area": {
+    "w": -73.837351,
+    "s": 40.769324,
+    "e": -73.830233,
+    "n": 40.774714
+   },
+   "sensor": {
+    "id": "Q-whitestone-expressway-linden-pl-2kxrqc",
+    "name": "Q - Linden Pl/ 28th Ave",
+    "lon": -73.833792,
+    "lat": 40.772019
+   }
+  },
+  {
+   "project": "PLUV-R1-e108-2026-08-20",
+   "run": null,
+   "area": null,
+   "sensor": {
+    "id": "M-e-108th-st-1st-ave-1vrco0",
+    "name": "M - E 108th St/1st Ave",
+    "lon": -73.939451,
+    "lat": 40.790943
+   }
+  },
+  {
+   "project": "PLUV-R1-linden-2026-08-20",
+   "run": null,
+   "area": null,
+   "sensor": {
+    "id": "Q-whitestone-expressway-linden-pl-2kxrqc",
+    "name": "Q - Linden Pl/ 28th Ave",
+    "lon": -73.833792,
+    "lat": 40.772019
+   }
+  },
+  {
+   "project": "PLUV-R1-utica-2026-08-20",
+   "run": null,
+   "area": null,
+   "sensor": {
+    "id": "BK-utica-ave-rutland-rd-215zzc",
+    "name": "BK - Utica Ave/Rutland Rd",
+    "lon": -73.931103,
+    "lat": 40.660655
+   }
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "nStage": 362,
+ "gaps": {
+  "n": 9,
+  "lengthM": 202,
+  "longest": [
+   {
+    "lengthM": 76,
+    "lowest": 1.36,
+    "side": "west"
+   },
+   {
+    "lengthM": 38,
+    "lowest": 1.46,
+    "side": "east"
+   },
+   {
+    "lengthM": 16,
+    "lowest": 1.48,
+    "side": "west"
+   }
+  ]
+ },
+ "nearest": {
+  "d": 753.1,
+  "I": 250,
+  "J": 0,
+  "K": 250
+ },
+ "F": 2,
+ "dx": 1,
+ "coarse": {
+  "nx": 604,
+  "ny": 540
+ },
+ "sensorFine": [
+  708.3945503444411,
+  724.9942356841639
+ ]
+}

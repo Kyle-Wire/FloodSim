@@ -1,0 +1,5781 @@
+{
+ "experiment": "FloodSim/EXP-2026-205",
+ "rule": {
+  "W1": "NLCD 11/90/95 at the grate cell",
+  "W2": "grate cell within 2 m of an OSM water line",
+  "D": "grate cell more than 0.3 m below the ground under its node"
+ },
+ "rows": [
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/PLUV-BK-ocean-pkwy-avenue-w-20rtn-2025-10-30/runs/2026-12-10_181541_2025-10-30-Existing-conditions",
+   "project": "PLUV-BK-ocean-pkwy-avenue-w-20rtn-2025-10-30",
+   "scenario": "Existing conditions",
+   "commit": "3466b29db91e+dirty.9269db16",
+   "inlets": 114,
+   "synthetic": 114,
+   "real": 0,
+   "capture_m3": 8495,
+   "n_W": 0,
+   "n_D": 1,
+   "n_any": 1,
+   "share_W": 0,
+   "share_D": 0.0033,
+   "share_any": 0.0033,
+   "flagged": [
+    {
+     "inlet": 99,
+     "node": "J102",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.326,
+     "grate_z_m": 3.993,
+     "node_ground_m": 3.9928267002105713,
+     "volume_m3": 28.3,
+     "ll": [
+      -73.96180900540739,
+      40.59420524593205
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/PLUV-BK-utica-ave-rutland-rd-215z-2025-10-30/runs/2026-12-10_175953_2025-10-30-Existing-conditions",
+   "project": "PLUV-BK-utica-ave-rutland-rd-215z-2025-10-30",
+   "scenario": "Existing conditions",
+   "commit": "3466b29db91e+dirty.9269db16",
+   "inlets": 88,
+   "synthetic": 88,
+   "real": 0,
+   "capture_m3": 6927.8,
+   "n_W": 0,
+   "n_D": 0,
+   "n_any": 0,
+   "share_W": 0,
+   "share_D": 0,
+   "share_any": 0,
+   "flagged": []
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/PLUV-BK-wallabout-st-throop-ave-1-2025-10-30/runs/2026-12-10_111430_2025-10-30-Existing-conditions",
+   "project": "PLUV-BK-wallabout-st-throop-ave-1-2025-10-30",
+   "scenario": "Existing conditions",
+   "commit": "199176e72a59+dirty.9269db16",
+   "inlets": 117,
+   "synthetic": 117,
+   "real": 0,
+   "capture_m3": 13470.6,
+   "n_W": 0,
+   "n_D": 2,
+   "n_any": 2,
+   "share_W": 0,
+   "share_D": 0.0134,
+   "share_any": 0.0134,
+   "flagged": [
+    {
+     "inlet": 53,
+     "node": "J54",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.326,
+     "grate_z_m": 5.117,
+     "node_ground_m": 5.117300510406494,
+     "volume_m3": 2.2,
+     "ll": [
+      -73.94385177255158,
+      40.70184782264653
+     ]
+    },
+    {
+     "inlet": 87,
+     "node": "J91",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.354,
+     "grate_z_m": 3.852,
+     "node_ground_m": 3.852067708969116,
+     "volume_m3": 178.3,
+     "ll": [
+      -73.94903691796604,
+      40.704822901436756
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/PLUV-BX-allerton-ave-e-gun-hill-r-2025-10-30/runs/2026-12-10_173339_2025-10-30-Existing-conditions",
+   "project": "PLUV-BX-allerton-ave-e-gun-hill-r-2025-10-30",
+   "scenario": "Existing conditions",
+   "commit": "3466b29db91e+dirty.9269db16",
+   "inlets": 83,
+   "synthetic": 83,
+   "real": 0,
+   "capture_m3": 9170,
+   "n_W": 0,
+   "n_D": 2,
+   "n_any": 2,
+   "share_W": 0,
+   "share_D": 0,
+   "share_any": 0,
+   "flagged": [
+    {
+     "inlet": 24,
+     "node": "J27",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.305,
+     "grate_z_m": 4.287,
+     "node_ground_m": 4.2872700691223145,
+     "volume_m3": 0,
+     "ll": [
+      -73.83066623193527,
+      40.86205940053621
+     ]
+    },
+    {
+     "inlet": 82,
+     "node": "J88",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.322,
+     "grate_z_m": 13.541,
+     "node_ground_m": 13.54078197479248,
+     "volume_m3": 0,
+     "ll": [
+      -73.83782165801327,
+      40.86609532330507
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/PLUV-M-e-108th-st-1st-ave-1vrco0-2025-10-30/runs/2026-12-10_174327_2025-10-30-Existing-conditions",
+   "project": "PLUV-M-e-108th-st-1st-ave-1vrco0-2025-10-30",
+   "scenario": "Existing conditions",
+   "commit": "3466b29db91e+dirty.9269db16",
+   "inlets": 76,
+   "synthetic": 76,
+   "real": 0,
+   "capture_m3": 5303.5,
+   "n_W": 1,
+   "n_D": 0,
+   "n_any": 1,
+   "share_W": 0,
+   "share_D": 0,
+   "share_any": 0,
+   "flagged": [
+    {
+     "inlet": 71,
+     "node": "J78",
+     "kind": "synthetic",
+     "W1_nlcd": 95,
+     "W2_line": false,
+     "D_drop_m": 0.15,
+     "grate_z_m": 1.876,
+     "node_ground_m": 1.876171588897705,
+     "volume_m3": 0,
+     "ll": [
+      -73.93779136315224,
+      40.78819183915409
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/PLUV-M-w-125th-st-12th-ave-1yji80-2025-10-30/runs/2026-12-10_121203_2025-10-30-Existing-conditions",
+   "project": "PLUV-M-w-125th-st-12th-ave-1yji80-2025-10-30",
+   "scenario": "Existing conditions",
+   "commit": "199176e72a59+dirty.9269db16",
+   "inlets": 97,
+   "synthetic": 97,
+   "real": 0,
+   "capture_m3": 7274.3,
+   "n_W": 3,
+   "n_D": 11,
+   "n_any": 14,
+   "share_W": 0.0005,
+   "share_D": 0.0255,
+   "share_any": 0.0259,
+   "flagged": [
+    {
+     "inlet": 7,
+     "node": "J7",
+     "kind": "synthetic",
+     "W1_nlcd": 11,
+     "W2_line": false,
+     "D_drop_m": 0.144,
+     "grate_z_m": 3.703,
+     "node_ground_m": 3.7025749683380127,
+     "volume_m3": 1.1,
+     "ll": [
+      -73.96254678348971,
+      40.81736985196712
+     ]
+    },
+    {
+     "inlet": 9,
+     "node": "J9",
+     "kind": "synthetic",
+     "W1_nlcd": 11,
+     "W2_line": false,
+     "D_drop_m": 0.085,
+     "grate_z_m": 5.945,
+     "node_ground_m": 5.944553852081299,
+     "volume_m3": 2.2,
+     "ll": [
+      -73.96347454029846,
+      40.81642331060384
+     ]
+    },
+    {
+     "inlet": 10,
+     "node": "J10",
+     "kind": "synthetic",
+     "W1_nlcd": 11,
+     "W2_line": false,
+     "D_drop_m": 0.003,
+     "grate_z_m": 5.823,
+     "node_ground_m": 5.823496341705322,
+     "volume_m3": 0,
+     "ll": [
+      -73.96356005304105,
+      40.816261929305306
+     ]
+    },
+    {
+     "inlet": 28,
+     "node": "J30",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.361,
+     "grate_z_m": 13.521,
+     "node_ground_m": 13.520576477050781,
+     "volume_m3": 22.6,
+     "ll": [
+      -73.9570402099116,
+      40.81767152529356
+     ]
+    },
+    {
+     "inlet": 35,
+     "node": "J37",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.38,
+     "grate_z_m": 18.443,
+     "node_ground_m": 18.443199157714844,
+     "volume_m3": 24.5,
+     "ll": [
+      -73.96120295430956,
+      40.816862302552224
+     ]
+    },
+    {
+     "inlet": 38,
+     "node": "J40",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 14.926,
+     "grate_z_m": 13.882,
+     "node_ground_m": 13.881658554077148,
+     "volume_m3": 0.4,
+     "ll": [
+      -73.9610824301026,
+      40.81698733355028
+     ]
+    },
+    {
+     "inlet": 49,
+     "node": "J51",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.351,
+     "grate_z_m": 11.731,
+     "node_ground_m": 11.730786323547363,
+     "volume_m3": 10.1,
+     "ll": [
+      -73.95747522733964,
+      40.81942306810951
+     ]
+    },
+    {
+     "inlet": 51,
+     "node": "J53",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.329,
+     "grate_z_m": 19.478,
+     "node_ground_m": 19.477603912353516,
+     "volume_m3": 0,
+     "ll": [
+      -73.95626266037259,
+      40.81886259759586
+     ]
+    },
+    {
+     "inlet": 56,
+     "node": "J60",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.373,
+     "grate_z_m": 15.013,
+     "node_ground_m": 15.013243675231934,
+     "volume_m3": 68,
+     "ll": [
+      -73.96055637566728,
+      40.81650515471998
+     ]
+    },
+    {
+     "inlet": 57,
+     "node": "J61",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.419,
+     "grate_z_m": 8.448,
+     "node_ground_m": 8.447590827941895,
+     "volume_m3": 50.1,
+     "ll": [
+      -73.9608210424805,
+      40.81702101258089
+     ]
+    },
+    {
+     "inlet": 63,
+     "node": "J67",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.901,
+     "grate_z_m": 6.585,
+     "node_ground_m": 6.58523416519165,
+     "volume_m3": 0,
+     "ll": [
+      -73.95840272165609,
+      40.820773682874524
+     ]
+    },
+    {
+     "inlet": 65,
+     "node": "J69",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 6.624,
+     "grate_z_m": 2.206,
+     "node_ground_m": 2.205552101135254,
+     "volume_m3": 0.3,
+     "ll": [
+      -73.96177958777862,
+      40.81790344863155
+     ]
+    },
+    {
+     "inlet": 92,
+     "node": "J103",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.338,
+     "grate_z_m": 9.667,
+     "node_ground_m": 9.666733741760254,
+     "volume_m3": 8.7,
+     "ll": [
+      -73.95760814915911,
+      40.81699202713536
+     ]
+    },
+    {
+     "inlet": 96,
+     "node": "J107",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 4.701,
+     "grate_z_m": 2.352,
+     "node_ground_m": 2.3515212535858154,
+     "volume_m3": 0.7,
+     "ll": [
+      -73.96168544314159,
+      40.817857559816325
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/PLUV-Q-133rd-st-97th-ave-21vxbc-2025-10-30/runs/2026-12-10_110045_2025-10-30-Existing-conditions",
+   "project": "PLUV-Q-133rd-st-97th-ave-21vxbc-2025-10-30",
+   "scenario": "Existing conditions",
+   "commit": "199176e72a59+dirty.9269db16",
+   "inlets": 128,
+   "synthetic": 128,
+   "real": 0,
+   "capture_m3": 12909.1,
+   "n_W": 0,
+   "n_D": 5,
+   "n_any": 5,
+   "share_W": 0,
+   "share_D": 0.0002,
+   "share_any": 0.0002,
+   "flagged": [
+    {
+     "inlet": 64,
+     "node": "J66",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.374,
+     "grate_z_m": 13.018,
+     "node_ground_m": 13.01810073852539,
+     "volume_m3": 0.4,
+     "ll": [
+      -73.81211762674583,
+      40.695279404277194
+     ]
+    },
+    {
+     "inlet": 101,
+     "node": "J105",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.682,
+     "grate_z_m": 9.757,
+     "node_ground_m": 9.75739860534668,
+     "volume_m3": 0.4,
+     "ll": [
+      -73.81262854622352,
+      40.695167551322356
+     ]
+    },
+    {
+     "inlet": 105,
+     "node": "J109",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.766,
+     "grate_z_m": 8.908,
+     "node_ground_m": 8.908088684082031,
+     "volume_m3": 0.6,
+     "ll": [
+      -73.81199930562065,
+      40.693944939934866
+     ]
+    },
+    {
+     "inlet": 111,
+     "node": "J115",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 5.043,
+     "grate_z_m": 8.395,
+     "node_ground_m": 8.395203590393066,
+     "volume_m3": 0.5,
+     "ll": [
+      -73.81341037550385,
+      40.69713041826973
+     ]
+    },
+    {
+     "inlet": 115,
+     "node": "J120",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.781,
+     "grate_z_m": 7.788,
+     "node_ground_m": 7.7876362800598145,
+     "volume_m3": 1.1,
+     "ll": [
+      -73.8138132051223,
+      40.69710753319508
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/PLUV-Q-51st-ave-jacobus-st-20q7k0-2025-10-30/runs/2026-12-10_175209_2025-10-30-Existing-conditions",
+   "project": "PLUV-Q-51st-ave-jacobus-st-20q7k0-2025-10-30",
+   "scenario": "Existing conditions",
+   "commit": "3466b29db91e+dirty.9269db16",
+   "inlets": 97,
+   "synthetic": 97,
+   "real": 0,
+   "capture_m3": 6542,
+   "n_W": 0,
+   "n_D": 1,
+   "n_any": 1,
+   "share_W": 0,
+   "share_D": 0,
+   "share_any": 0,
+   "flagged": [
+    {
+     "inlet": 96,
+     "node": "J104",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.319,
+     "grate_z_m": 8.836,
+     "node_ground_m": 8.83634090423584,
+     "volume_m3": 0,
+     "ll": [
+      -73.88812670379986,
+      40.739376087913705
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/PLUV-Q-bell-blvd-northern-blvd-2k-2025-10-30/runs/2026-12-10_180829_2025-10-30-Existing-conditions",
+   "project": "PLUV-Q-bell-blvd-northern-blvd-2k-2025-10-30",
+   "scenario": "Existing conditions",
+   "commit": "3466b29db91e+dirty.9269db16",
+   "inlets": 116,
+   "synthetic": 116,
+   "real": 0,
+   "capture_m3": 9706.4,
+   "n_W": 0,
+   "n_D": 3,
+   "n_any": 3,
+   "share_W": 0,
+   "share_D": 0.0004,
+   "share_any": 0.0004,
+   "flagged": [
+    {
+     "inlet": 28,
+     "node": "J28",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.863,
+     "grate_z_m": 18.551,
+     "node_ground_m": 18.55097770690918,
+     "volume_m3": 0.6,
+     "ll": [
+      -73.77075785069528,
+      40.763165712638695
+     ]
+    },
+    {
+     "inlet": 30,
+     "node": "J30",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.37,
+     "grate_z_m": 23.553,
+     "node_ground_m": 23.55274200439453,
+     "volume_m3": 1.4,
+     "ll": [
+      -73.76911616711166,
+      40.762886971856695
+     ]
+    },
+    {
+     "inlet": 31,
+     "node": "J31",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.412,
+     "grate_z_m": 23.512,
+     "node_ground_m": 23.511991500854492,
+     "volume_m3": 1.9,
+     "ll": [
+      -73.76914002387124,
+      40.76287821803296
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/PLUV-Q-whitestone-expressway-lind-2025-10-30/runs/2026-12-10_172544_2025-10-30-Existing-conditions",
+   "project": "PLUV-Q-whitestone-expressway-lind-2025-10-30",
+   "scenario": "Existing conditions",
+   "commit": "3466b29db91e+dirty.9269db16",
+   "inlets": 94,
+   "synthetic": 94,
+   "real": 0,
+   "capture_m3": 6872.1,
+   "n_W": 0,
+   "n_D": 9,
+   "n_any": 9,
+   "share_W": 0,
+   "share_D": 0.0073,
+   "share_any": 0.0073,
+   "flagged": [
+    {
+     "inlet": 23,
+     "node": "J24",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.376,
+     "grate_z_m": 3.463,
+     "node_ground_m": 3.4629783630371094,
+     "volume_m3": 0.4,
+     "ll": [
+      -73.83650834572933,
+      40.771558525015564
+     ]
+    },
+    {
+     "inlet": 37,
+     "node": "J39",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.311,
+     "grate_z_m": 2.779,
+     "node_ground_m": 2.779445171356201,
+     "volume_m3": 0.1,
+     "ll": [
+      -73.83594281417207,
+      40.769336774194734
+     ]
+    },
+    {
+     "inlet": 38,
+     "node": "J40",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.378,
+     "grate_z_m": 2.748,
+     "node_ground_m": 2.7481002807617188,
+     "volume_m3": 0,
+     "ll": [
+      -73.83595466089902,
+      40.769336893703716
+     ]
+    },
+    {
+     "inlet": 58,
+     "node": "J62",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.304,
+     "grate_z_m": 2.748,
+     "node_ground_m": 2.747788906097412,
+     "volume_m3": 1,
+     "ll": [
+      -73.83133966126285,
+      40.76966859529658
+     ]
+    },
+    {
+     "inlet": 74,
+     "node": "J82",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.261,
+     "grate_z_m": 5.813,
+     "node_ground_m": 5.8125810623168945,
+     "volume_m3": 0.4,
+     "ll": [
+      -73.83410397268557,
+      40.770822598961516
+     ]
+    },
+    {
+     "inlet": 75,
+     "node": "J83",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.33,
+     "grate_z_m": 5.498,
+     "node_ground_m": 5.497809410095215,
+     "volume_m3": 0.4,
+     "ll": [
+      -73.83259580323295,
+      40.77169016578328
+     ]
+    },
+    {
+     "inlet": 87,
+     "node": "J95",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.303,
+     "grate_z_m": 2.799,
+     "node_ground_m": 2.798628568649292,
+     "volume_m3": 47,
+     "ll": [
+      -73.83267224602824,
+      40.77138465631932
+     ]
+    },
+    {
+     "inlet": 88,
+     "node": "J96",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.519,
+     "grate_z_m": 2.481,
+     "node_ground_m": 2.48060941696167,
+     "volume_m3": 0.9,
+     "ll": [
+      -73.83317536724593,
+      40.77175007775447
+     ]
+    },
+    {
+     "inlet": 93,
+     "node": "J101",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.523,
+     "grate_z_m": 5.051,
+     "node_ground_m": 5.050583362579346,
+     "volume_m3": 0.3,
+     "ll": [
+      -73.83229221309576,
+      40.77211048484873
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-beach84-2024-11-15-I/runs/2026-12-11_044042_Tide-replay-Existing-condition",
+   "project": "TIDE-beach84-2024-11-15-I",
+   "scenario": "Existing conditions",
+   "commit": "83c64b6ef412",
+   "inlets": 111,
+   "synthetic": 111,
+   "real": 0,
+   "capture_m3": 2781.6,
+   "n_W": 0,
+   "n_D": 3,
+   "n_any": 3,
+   "share_W": 0,
+   "share_D": 0.0467,
+   "share_any": 0.0467,
+   "flagged": [
+    {
+     "inlet": 51,
+     "node": "J54",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.338,
+     "grate_z_m": 1.174,
+     "node_ground_m": 1.1743935346603394,
+     "volume_m3": 0,
+     "ll": [
+      -73.81048626376958,
+      40.589926206171285
+     ]
+    },
+    {
+     "inlet": 83,
+     "node": "J87",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.927,
+     "grate_z_m": 0.542,
+     "node_ground_m": 0.541763961315155,
+     "volume_m3": 130,
+     "ll": [
+      -73.81117138823106,
+      40.591275538541474
+     ]
+    },
+    {
+     "inlet": 101,
+     "node": "J105",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.521,
+     "grate_z_m": 1.784,
+     "node_ground_m": 1.7840665578842163,
+     "volume_m3": 0,
+     "ll": [
+      -73.80678425928542,
+      40.59210412935776
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-beach84-2024-11-15-SH/runs/2026-12-10_030537_Tide-replay-Existing-condition",
+   "project": "TIDE-beach84-2024-11-15-SH",
+   "scenario": "Existing conditions",
+   "commit": "854fd9f69c16",
+   "inlets": 109,
+   "synthetic": 109,
+   "real": 0,
+   "capture_m3": 646.1,
+   "n_W": 0,
+   "n_D": 3,
+   "n_any": 3,
+   "share_W": 0,
+   "share_D": 0.1685,
+   "share_any": 0.1685,
+   "flagged": [
+    {
+     "inlet": 51,
+     "node": "J54",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.338,
+     "grate_z_m": 1.174,
+     "node_ground_m": 1.1743935346603394,
+     "volume_m3": 7.3,
+     "ll": [
+      -73.81048626376958,
+      40.589926206171285
+     ]
+    },
+    {
+     "inlet": 83,
+     "node": "J87",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.927,
+     "grate_z_m": 0.542,
+     "node_ground_m": 0.541763961315155,
+     "volume_m3": 101.2,
+     "ll": [
+      -73.81117138823106,
+      40.591275538541474
+     ]
+    },
+    {
+     "inlet": 99,
+     "node": "J105",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.521,
+     "grate_z_m": 1.784,
+     "node_ground_m": 1.7840665578842163,
+     "volume_m3": 0.4,
+     "ll": [
+      -73.80678425928542,
+      40.59210412935776
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-beach84-2024-11-15-SH3/runs/2026-12-10_163507_Tide-replay-Existing-condition",
+   "project": "TIDE-beach84-2024-11-15-SH3",
+   "scenario": "Existing conditions",
+   "commit": "267b544d48d0",
+   "inlets": 110,
+   "synthetic": 110,
+   "real": 0,
+   "capture_m3": 620.6,
+   "n_W": 0,
+   "n_D": 3,
+   "n_any": 3,
+   "share_W": 0,
+   "share_D": 0.1715,
+   "share_any": 0.1715,
+   "flagged": [
+    {
+     "inlet": 51,
+     "node": "J54",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.338,
+     "grate_z_m": 1.174,
+     "node_ground_m": 1.1743935346603394,
+     "volume_m3": 4.2,
+     "ll": [
+      -73.81048626376958,
+      40.589926206171285
+     ]
+    },
+    {
+     "inlet": 83,
+     "node": "J87",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.927,
+     "grate_z_m": 0.542,
+     "node_ground_m": 0.541763961315155,
+     "volume_m3": 102.2,
+     "ll": [
+      -73.81117138823106,
+      40.591275538541474
+     ]
+    },
+    {
+     "inlet": 100,
+     "node": "J105",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.521,
+     "grate_z_m": 1.784,
+     "node_ground_m": 1.7840665578842163,
+     "volume_m3": 0,
+     "ll": [
+      -73.80678425928542,
+      40.59210412935776
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-beach84-2024-11-15/runs/2026-12-09_230220_Tide-replay-Existing-condition",
+   "project": "TIDE-beach84-2024-11-15",
+   "scenario": "Existing conditions",
+   "commit": "ace6383c97d6",
+   "inlets": 111,
+   "synthetic": 111,
+   "real": 0,
+   "capture_m3": 1205.7,
+   "n_W": 0,
+   "n_D": 3,
+   "n_any": 3,
+   "share_W": 0,
+   "share_D": 0,
+   "share_any": 0,
+   "flagged": [
+    {
+     "inlet": 51,
+     "node": "J54",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.338,
+     "grate_z_m": 1.174,
+     "node_ground_m": 1.1743935346603394,
+     "volume_m3": 0,
+     "ll": [
+      -73.81048626376958,
+      40.589926206171285
+     ]
+    },
+    {
+     "inlet": 83,
+     "node": "J87",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.927,
+     "grate_z_m": 0.542,
+     "node_ground_m": 0.541763961315155,
+     "volume_m3": 0,
+     "ll": [
+      -73.81117138823106,
+      40.591275538541474
+     ]
+    },
+    {
+     "inlet": 101,
+     "node": "J105",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.521,
+     "grate_z_m": 1.784,
+     "node_ground_m": 1.7840665578842163,
+     "volume_m3": 0,
+     "ll": [
+      -73.80678425928542,
+      40.59210412935776
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-beach84-2025-03-01-I/runs/2026-12-11_051651_Tide-replay-Existing-condition",
+   "project": "TIDE-beach84-2025-03-01-I",
+   "scenario": "Existing conditions",
+   "commit": "83c64b6ef412",
+   "inlets": 111,
+   "synthetic": 111,
+   "real": 0,
+   "capture_m3": 115.8,
+   "n_W": 0,
+   "n_D": 3,
+   "n_any": 3,
+   "share_W": 0,
+   "share_D": 0,
+   "share_any": 0,
+   "flagged": [
+    {
+     "inlet": 51,
+     "node": "J54",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.338,
+     "grate_z_m": 1.174,
+     "node_ground_m": 1.1743935346603394,
+     "volume_m3": 0,
+     "ll": [
+      -73.81048626376958,
+      40.589926206171285
+     ]
+    },
+    {
+     "inlet": 83,
+     "node": "J87",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.927,
+     "grate_z_m": 0.542,
+     "node_ground_m": 0.541763961315155,
+     "volume_m3": 0,
+     "ll": [
+      -73.81117138823106,
+      40.591275538541474
+     ]
+    },
+    {
+     "inlet": 101,
+     "node": "J105",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.521,
+     "grate_z_m": 1.784,
+     "node_ground_m": 1.7840665578842163,
+     "volume_m3": 0,
+     "ll": [
+      -73.80678425928542,
+      40.59210412935776
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-beach84-2025-03-01-SH3/runs/2026-12-10_171032_Tide-replay-Existing-condition",
+   "project": "TIDE-beach84-2025-03-01-SH3",
+   "scenario": "Existing conditions",
+   "commit": "267b544d48d0",
+   "inlets": 110,
+   "synthetic": 110,
+   "real": 0,
+   "capture_m3": 57.7,
+   "n_W": 0,
+   "n_D": 3,
+   "n_any": 3,
+   "share_W": 0,
+   "share_D": 1.0002,
+   "share_any": 1.0002,
+   "flagged": [
+    {
+     "inlet": 51,
+     "node": "J54",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.338,
+     "grate_z_m": 1.174,
+     "node_ground_m": 1.1743935346603394,
+     "volume_m3": 0,
+     "ll": [
+      -73.81048626376958,
+      40.589926206171285
+     ]
+    },
+    {
+     "inlet": 83,
+     "node": "J87",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.927,
+     "grate_z_m": 0.542,
+     "node_ground_m": 0.541763961315155,
+     "volume_m3": 57.7,
+     "ll": [
+      -73.81117138823106,
+      40.591275538541474
+     ]
+    },
+    {
+     "inlet": 100,
+     "node": "J105",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.521,
+     "grate_z_m": 1.784,
+     "node_ground_m": 1.7840665578842163,
+     "volume_m3": 0,
+     "ll": [
+      -73.80678425928542,
+      40.59210412935776
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-beach84-2025-03-01/runs/2026-12-10_000959_Tide-replay-Existing-condition",
+   "project": "TIDE-beach84-2025-03-01",
+   "scenario": "Existing conditions",
+   "commit": "ace6383c97d6",
+   "inlets": 111,
+   "synthetic": 111,
+   "real": 0,
+   "capture_m3": 0,
+   "n_W": 0,
+   "n_D": 3,
+   "n_any": 3,
+   "share_W": null,
+   "share_D": null,
+   "share_any": null,
+   "flagged": [
+    {
+     "inlet": 51,
+     "node": "J54",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.338,
+     "grate_z_m": 1.174,
+     "node_ground_m": 1.1743935346603394,
+     "volume_m3": 0,
+     "ll": [
+      -73.81048626376958,
+      40.589926206171285
+     ]
+    },
+    {
+     "inlet": 83,
+     "node": "J87",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.927,
+     "grate_z_m": 0.542,
+     "node_ground_m": 0.541763961315155,
+     "volume_m3": 0,
+     "ll": [
+      -73.81117138823106,
+      40.591275538541474
+     ]
+    },
+    {
+     "inlet": 101,
+     "node": "J105",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.521,
+     "grate_z_m": 1.784,
+     "node_ground_m": 1.7840665578842163,
+     "volume_m3": 0,
+     "ll": [
+      -73.80678425928542,
+      40.59210412935776
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-beach84-2026-04-18-I2/runs/2026-12-11_160838_Tide-replay-Existing-condition",
+   "project": "TIDE-beach84-2026-04-18-I2",
+   "scenario": "Existing conditions",
+   "commit": "2679acaed022",
+   "inlets": 111,
+   "synthetic": 111,
+   "real": 0,
+   "capture_m3": 1904.1,
+   "n_W": 0,
+   "n_D": 3,
+   "n_any": 3,
+   "share_W": 0,
+   "share_D": 0.0129,
+   "share_any": 0.0129,
+   "flagged": [
+    {
+     "inlet": 51,
+     "node": "J54",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.338,
+     "grate_z_m": 1.174,
+     "node_ground_m": 1.1743935346603394,
+     "volume_m3": 1.9,
+     "ll": [
+      -73.81048626376958,
+      40.589926206171285
+     ]
+    },
+    {
+     "inlet": 83,
+     "node": "J87",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.927,
+     "grate_z_m": 0.542,
+     "node_ground_m": 0.541763961315155,
+     "volume_m3": 22.6,
+     "ll": [
+      -73.81117138823106,
+      40.591275538541474
+     ]
+    },
+    {
+     "inlet": 101,
+     "node": "J105",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.521,
+     "grate_z_m": 1.784,
+     "node_ground_m": 1.7840665578842163,
+     "volume_m3": 0,
+     "ll": [
+      -73.80678425928542,
+      40.59210412935776
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-cityisland-2024-11-15/runs/2026-12-09_233635_Tide-replay-Existing-condition",
+   "project": "TIDE-cityisland-2024-11-15",
+   "scenario": "Existing conditions",
+   "commit": "ace6383c97d6",
+   "inlets": 145,
+   "synthetic": 145,
+   "real": 0,
+   "capture_m3": 20862.5,
+   "n_W": 0,
+   "n_D": 20,
+   "n_any": 20,
+   "share_W": 0,
+   "share_D": 0.7415,
+   "share_any": 0.7415,
+   "flagged": [
+    {
+     "inlet": 8,
+     "node": "J8",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.958,
+     "grate_z_m": 1.822,
+     "node_ground_m": 1.8224791288375854,
+     "volume_m3": 4404.6,
+     "ll": [
+      -73.78878480682584,
+      40.842998274426684
+     ]
+    },
+    {
+     "inlet": 11,
+     "node": "J11",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.37,
+     "grate_z_m": 9.526,
+     "node_ground_m": 9.525857925415039,
+     "volume_m3": 0,
+     "ll": [
+      -73.78490696270077,
+      40.84684001705317
+     ]
+    },
+    {
+     "inlet": 13,
+     "node": "J13",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.334,
+     "grate_z_m": 6.855,
+     "node_ground_m": 6.855127334594727,
+     "volume_m3": 0,
+     "ll": [
+      -73.78604853551244,
+      40.847338479162616
+     ]
+    },
+    {
+     "inlet": 52,
+     "node": "J52",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.878,
+     "grate_z_m": 1.901,
+     "node_ground_m": 1.9010038375854492,
+     "volume_m3": 0,
+     "ll": [
+      -73.79086044221711,
+      40.846272007358436
+     ]
+    },
+    {
+     "inlet": 66,
+     "node": "J66",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.837,
+     "grate_z_m": 1.826,
+     "node_ground_m": 1.8258668184280396,
+     "volume_m3": 5487.7,
+     "ll": [
+      -73.78270076827408,
+      40.848122940914635
+     ]
+    },
+    {
+     "inlet": 68,
+     "node": "J68",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.509,
+     "grate_z_m": 3.705,
+     "node_ground_m": 3.704869508743286,
+     "volume_m3": 0,
+     "ll": [
+      -73.78362391330145,
+      40.848889366871205
+     ]
+    },
+    {
+     "inlet": 76,
+     "node": "J76",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.532,
+     "grate_z_m": 2.265,
+     "node_ground_m": 2.264848470687866,
+     "volume_m3": 0,
+     "ll": [
+      -73.787093512136,
+      40.85248413430607
+     ]
+    },
+    {
+     "inlet": 77,
+     "node": "J77",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.371,
+     "grate_z_m": 2.625,
+     "node_ground_m": 2.6253767013549805,
+     "volume_m3": 0,
+     "ll": [
+      -73.79034032702599,
+      40.8455188744307
+     ]
+    },
+    {
+     "inlet": 85,
+     "node": "J86",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.396,
+     "grate_z_m": 1.804,
+     "node_ground_m": 1.80394446849823,
+     "volume_m3": 0,
+     "ll": [
+      -73.78865940183252,
+      40.85509494434407
+     ]
+    },
+    {
+     "inlet": 90,
+     "node": "J91",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.162,
+     "grate_z_m": 1.4,
+     "node_ground_m": 1.4001919031143188,
+     "volume_m3": 2701.5,
+     "ll": [
+      -73.78223757303242,
+      40.846856906356436
+     ]
+    },
+    {
+     "inlet": 97,
+     "node": "J98",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.305,
+     "grate_z_m": 6.784,
+     "node_ground_m": 6.783793926239014,
+     "volume_m3": 0,
+     "ll": [
+      -73.7851786791077,
+      40.85014888116712
+     ]
+    },
+    {
+     "inlet": 98,
+     "node": "J99",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.319,
+     "grate_z_m": 6.547,
+     "node_ground_m": 6.546944618225098,
+     "volume_m3": 0,
+     "ll": [
+      -73.78522431306735,
+      40.85024845174125
+     ]
+    },
+    {
+     "inlet": 102,
+     "node": "J103",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.389,
+     "grate_z_m": 3.883,
+     "node_ground_m": 3.8825395107269287,
+     "volume_m3": 0,
+     "ll": [
+      -73.78759629238523,
+      40.84963382817171
+     ]
+    },
+    {
+     "inlet": 112,
+     "node": "J113",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.335,
+     "grate_z_m": 3.916,
+     "node_ground_m": 3.9158999919891357,
+     "volume_m3": 0,
+     "ll": [
+      -73.78344699376015,
+      40.84559050675326
+     ]
+    },
+    {
+     "inlet": 114,
+     "node": "J115",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.532,
+     "grate_z_m": 3.431,
+     "node_ground_m": 3.431373357772827,
+     "volume_m3": 0,
+     "ll": [
+      -73.78345753605582,
+      40.845662683410545
+     ]
+    },
+    {
+     "inlet": 120,
+     "node": "J123",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.769,
+     "grate_z_m": 2.069,
+     "node_ground_m": 2.069396734237671,
+     "volume_m3": 0,
+     "ll": [
+      -73.79120290256809,
+      40.84766285732296
+     ]
+    },
+    {
+     "inlet": 128,
+     "node": "J132",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.382,
+     "grate_z_m": 2.08,
+     "node_ground_m": 2.07999324798584,
+     "volume_m3": 2875.8,
+     "ll": [
+      -73.78834513186523,
+      40.84239010796289
+     ]
+    },
+    {
+     "inlet": 130,
+     "node": "J134",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.453,
+     "grate_z_m": 2.683,
+     "node_ground_m": 2.6827306747436523,
+     "volume_m3": 0,
+     "ll": [
+      -73.78978153025616,
+      40.84493648882436
+     ]
+    },
+    {
+     "inlet": 139,
+     "node": "J143",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.381,
+     "grate_z_m": 5.907,
+     "node_ground_m": 5.907054901123047,
+     "volume_m3": 0,
+     "ll": [
+      -73.78360183737152,
+      40.84750187440167
+     ]
+    },
+    {
+     "inlet": 141,
+     "node": "J145",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.304,
+     "grate_z_m": 4.644,
+     "node_ground_m": 4.644419193267822,
+     "volume_m3": 0,
+     "ll": [
+      -73.78257509234682,
+      40.847211788329055
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-cityisland-2025-03-01/runs/2026-12-10_002631_Tide-replay-Existing-condition",
+   "project": "TIDE-cityisland-2025-03-01",
+   "scenario": "Existing conditions",
+   "commit": "ace6383c97d6",
+   "inlets": 145,
+   "synthetic": 145,
+   "real": 0,
+   "capture_m3": 1672.9,
+   "n_W": 0,
+   "n_D": 20,
+   "n_any": 20,
+   "share_W": 0,
+   "share_D": 0,
+   "share_any": 0,
+   "flagged": [
+    {
+     "inlet": 8,
+     "node": "J8",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.958,
+     "grate_z_m": 1.822,
+     "node_ground_m": 1.8224791288375854,
+     "volume_m3": 0,
+     "ll": [
+      -73.78878480682584,
+      40.842998274426684
+     ]
+    },
+    {
+     "inlet": 11,
+     "node": "J11",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.37,
+     "grate_z_m": 9.526,
+     "node_ground_m": 9.525857925415039,
+     "volume_m3": 0,
+     "ll": [
+      -73.78490696270077,
+      40.84684001705317
+     ]
+    },
+    {
+     "inlet": 13,
+     "node": "J13",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.334,
+     "grate_z_m": 6.855,
+     "node_ground_m": 6.855127334594727,
+     "volume_m3": 0,
+     "ll": [
+      -73.78604853551244,
+      40.847338479162616
+     ]
+    },
+    {
+     "inlet": 52,
+     "node": "J52",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.878,
+     "grate_z_m": 1.901,
+     "node_ground_m": 1.9010038375854492,
+     "volume_m3": 0,
+     "ll": [
+      -73.79086044221711,
+      40.846272007358436
+     ]
+    },
+    {
+     "inlet": 66,
+     "node": "J66",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.837,
+     "grate_z_m": 1.826,
+     "node_ground_m": 1.8258668184280396,
+     "volume_m3": 0,
+     "ll": [
+      -73.78270076827408,
+      40.848122940914635
+     ]
+    },
+    {
+     "inlet": 68,
+     "node": "J68",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.509,
+     "grate_z_m": 3.705,
+     "node_ground_m": 3.704869508743286,
+     "volume_m3": 0,
+     "ll": [
+      -73.78362391330145,
+      40.848889366871205
+     ]
+    },
+    {
+     "inlet": 76,
+     "node": "J76",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.532,
+     "grate_z_m": 2.265,
+     "node_ground_m": 2.264848470687866,
+     "volume_m3": 0,
+     "ll": [
+      -73.787093512136,
+      40.85248413430607
+     ]
+    },
+    {
+     "inlet": 77,
+     "node": "J77",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.371,
+     "grate_z_m": 2.625,
+     "node_ground_m": 2.6253767013549805,
+     "volume_m3": 0,
+     "ll": [
+      -73.79034032702599,
+      40.8455188744307
+     ]
+    },
+    {
+     "inlet": 85,
+     "node": "J86",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.396,
+     "grate_z_m": 1.804,
+     "node_ground_m": 1.80394446849823,
+     "volume_m3": 0,
+     "ll": [
+      -73.78865940183252,
+      40.85509494434407
+     ]
+    },
+    {
+     "inlet": 90,
+     "node": "J91",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.162,
+     "grate_z_m": 1.4,
+     "node_ground_m": 1.4001919031143188,
+     "volume_m3": 0,
+     "ll": [
+      -73.78223757303242,
+      40.846856906356436
+     ]
+    },
+    {
+     "inlet": 97,
+     "node": "J98",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.305,
+     "grate_z_m": 6.784,
+     "node_ground_m": 6.783793926239014,
+     "volume_m3": 0,
+     "ll": [
+      -73.7851786791077,
+      40.85014888116712
+     ]
+    },
+    {
+     "inlet": 98,
+     "node": "J99",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.319,
+     "grate_z_m": 6.547,
+     "node_ground_m": 6.546944618225098,
+     "volume_m3": 0,
+     "ll": [
+      -73.78522431306735,
+      40.85024845174125
+     ]
+    },
+    {
+     "inlet": 102,
+     "node": "J103",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.389,
+     "grate_z_m": 3.883,
+     "node_ground_m": 3.8825395107269287,
+     "volume_m3": 0,
+     "ll": [
+      -73.78759629238523,
+      40.84963382817171
+     ]
+    },
+    {
+     "inlet": 112,
+     "node": "J113",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.335,
+     "grate_z_m": 3.916,
+     "node_ground_m": 3.9158999919891357,
+     "volume_m3": 0,
+     "ll": [
+      -73.78344699376015,
+      40.84559050675326
+     ]
+    },
+    {
+     "inlet": 114,
+     "node": "J115",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.532,
+     "grate_z_m": 3.431,
+     "node_ground_m": 3.431373357772827,
+     "volume_m3": 0,
+     "ll": [
+      -73.78345753605582,
+      40.845662683410545
+     ]
+    },
+    {
+     "inlet": 120,
+     "node": "J123",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.769,
+     "grate_z_m": 2.069,
+     "node_ground_m": 2.069396734237671,
+     "volume_m3": 0,
+     "ll": [
+      -73.79120290256809,
+      40.84766285732296
+     ]
+    },
+    {
+     "inlet": 128,
+     "node": "J132",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.382,
+     "grate_z_m": 2.08,
+     "node_ground_m": 2.07999324798584,
+     "volume_m3": 0,
+     "ll": [
+      -73.78834513186523,
+      40.84239010796289
+     ]
+    },
+    {
+     "inlet": 130,
+     "node": "J134",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.453,
+     "grate_z_m": 2.683,
+     "node_ground_m": 2.6827306747436523,
+     "volume_m3": 0,
+     "ll": [
+      -73.78978153025616,
+      40.84493648882436
+     ]
+    },
+    {
+     "inlet": 139,
+     "node": "J143",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.381,
+     "grate_z_m": 5.907,
+     "node_ground_m": 5.907054901123047,
+     "volume_m3": 0,
+     "ll": [
+      -73.78360183737152,
+      40.84750187440167
+     ]
+    },
+    {
+     "inlet": 141,
+     "node": "J145",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.304,
+     "grate_z_m": 4.644,
+     "node_ground_m": 4.644419193267822,
+     "volume_m3": 0,
+     "ll": [
+      -73.78257509234682,
+      40.847211788329055
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-hamilton-2023-09-29-C/runs/2026-12-11_024632_Compound-replay-Existing-condi",
+   "project": "TIDE-hamilton-2023-09-29-C",
+   "scenario": "Existing conditions",
+   "commit": "80c440bfa63f",
+   "inlets": 212,
+   "synthetic": 212,
+   "real": 0,
+   "capture_m3": 382919.3,
+   "n_W": 0,
+   "n_D": 7,
+   "n_any": 7,
+   "share_W": 0,
+   "share_D": 0.737,
+   "share_any": 0.737,
+   "flagged": [
+    {
+     "inlet": 102,
+     "node": "J138",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.977,
+     "grate_z_m": 2.275,
+     "node_ground_m": 2.2748796939849854,
+     "volume_m3": 1,
+     "ll": [
+      -73.83050177015534,
+      40.65649652363345
+     ]
+    },
+    {
+     "inlet": 106,
+     "node": "J142",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.315,
+     "grate_z_m": 0.899,
+     "node_ground_m": 0.8989410400390625,
+     "volume_m3": 14097.4,
+     "ll": [
+      -73.83233219516492,
+      40.6559925574993
+     ]
+    },
+    {
+     "inlet": 108,
+     "node": "J144",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.37,
+     "grate_z_m": 1.079,
+     "node_ground_m": 1.0788840055465698,
+     "volume_m3": 1873.8,
+     "ll": [
+      -73.83197860853421,
+      40.655241276177165
+     ]
+    },
+    {
+     "inlet": 165,
+     "node": "J212",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.284,
+     "grate_z_m": 3.301,
+     "node_ground_m": 3.300893783569336,
+     "volume_m3": 1.6,
+     "ll": [
+      -73.83646938087016,
+      40.645944803172355
+     ]
+    },
+    {
+     "inlet": 173,
+     "node": "J220",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.96,
+     "grate_z_m": 3.021,
+     "node_ground_m": 3.0211682319641113,
+     "volume_m3": 1.6,
+     "ll": [
+      -73.83663555491454,
+      40.64591044355537
+     ]
+    },
+    {
+     "inlet": 208,
+     "node": "J255",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.839,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 132844.2,
+     "ll": [
+      -73.83260902466616,
+      40.655040456664125
+     ]
+    },
+    {
+     "inlet": 210,
+     "node": "J257",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.936,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 133386.6,
+     "ll": [
+      -73.83305304741644,
+      40.6567115163126
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-hamilton-2023-09-29-CI/runs/2026-12-11_150744_Compound-replay-Existing-condi",
+   "project": "TIDE-hamilton-2023-09-29-CI",
+   "scenario": "Existing conditions",
+   "commit": "6eb06d9bb755",
+   "inlets": 212,
+   "synthetic": 212,
+   "real": 0,
+   "capture_m3": 282780.5,
+   "n_W": 0,
+   "n_D": 7,
+   "n_any": 7,
+   "share_W": 0,
+   "share_D": 0.6214,
+   "share_any": 0.6214,
+   "flagged": [
+    {
+     "inlet": 102,
+     "node": "J138",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.977,
+     "grate_z_m": 2.275,
+     "node_ground_m": 2.2748796939849854,
+     "volume_m3": 1,
+     "ll": [
+      -73.83050177015534,
+      40.65649652363345
+     ]
+    },
+    {
+     "inlet": 106,
+     "node": "J142",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.315,
+     "grate_z_m": 0.899,
+     "node_ground_m": 0.8989410400390625,
+     "volume_m3": 12835.3,
+     "ll": [
+      -73.83233219516492,
+      40.6559925574993
+     ]
+    },
+    {
+     "inlet": 108,
+     "node": "J144",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.37,
+     "grate_z_m": 1.079,
+     "node_ground_m": 1.0788840055465698,
+     "volume_m3": 3811.2,
+     "ll": [
+      -73.83197860853421,
+      40.655241276177165
+     ]
+    },
+    {
+     "inlet": 165,
+     "node": "J212",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.284,
+     "grate_z_m": 3.301,
+     "node_ground_m": 3.300893783569336,
+     "volume_m3": 1.6,
+     "ll": [
+      -73.83646938087016,
+      40.645944803172355
+     ]
+    },
+    {
+     "inlet": 173,
+     "node": "J220",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.96,
+     "grate_z_m": 3.021,
+     "node_ground_m": 3.0211682319641113,
+     "volume_m3": 1.6,
+     "ll": [
+      -73.83663555491454,
+      40.64591044355537
+     ]
+    },
+    {
+     "inlet": 208,
+     "node": "J255",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.839,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 79337.4,
+     "ll": [
+      -73.83260902466616,
+      40.655040456664125
+     ]
+    },
+    {
+     "inlet": 210,
+     "node": "J257",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.936,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 79723.9,
+     "ll": [
+      -73.83305304741644,
+      40.6567115163126
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-hamilton-2023-09-29-CR/runs/2026-12-12_111308_Compound-replay-Existing-condi",
+   "project": "TIDE-hamilton-2023-09-29-CR",
+   "scenario": "Existing conditions",
+   "commit": "993fbbd75f55",
+   "inlets": 427,
+   "synthetic": 427,
+   "real": 0,
+   "capture_m3": 98110.4,
+   "n_W": 0,
+   "n_D": 21,
+   "n_any": 21,
+   "share_W": 0,
+   "share_D": 0.0382,
+   "share_any": 0.0382,
+   "flagged": [
+    {
+     "inlet": 14,
+     "node": "J12",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.313,
+     "grate_z_m": 2.206,
+     "node_ground_m": 2.205655813217163,
+     "volume_m3": 0,
+     "ll": [
+      -73.83038095789605,
+      40.655963798911735
+     ]
+    },
+    {
+     "inlet": 37,
+     "node": "J27",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.326,
+     "grate_z_m": 1.919,
+     "node_ground_m": 1.9189584255218506,
+     "volume_m3": 99.8,
+     "ll": [
+      -73.83944615082278,
+      40.648884509748946
+     ]
+    },
+    {
+     "inlet": 50,
+     "node": "J33",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.345,
+     "grate_z_m": 1.634,
+     "node_ground_m": 1.6339306831359863,
+     "volume_m3": 663.2,
+     "ll": [
+      -73.8391501678876,
+      40.65231377393887
+     ]
+    },
+    {
+     "inlet": 62,
+     "node": "J40",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.319,
+     "grate_z_m": 1.757,
+     "node_ground_m": 1.7566909790039062,
+     "volume_m3": 409.3,
+     "ll": [
+      -73.83960382336122,
+      40.65412003399114
+     ]
+    },
+    {
+     "inlet": 66,
+     "node": "J42",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.42,
+     "grate_z_m": 1.548,
+     "node_ground_m": 1.5484029054641724,
+     "volume_m3": 19,
+     "ll": [
+      -73.83949988354878,
+      40.65397485335342
+     ]
+    },
+    {
+     "inlet": 73,
+     "node": "J47",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.328,
+     "grate_z_m": 1.7,
+     "node_ground_m": 1.700326681137085,
+     "volume_m3": 28.4,
+     "ll": [
+      -73.83990828056226,
+      40.65566354642759
+     ]
+    },
+    {
+     "inlet": 154,
+     "node": "J108",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.376,
+     "grate_z_m": 1.191,
+     "node_ground_m": 1.1909536123275757,
+     "volume_m3": 48.7,
+     "ll": [
+      -73.83160598060549,
+      40.66032730188125
+     ]
+    },
+    {
+     "inlet": 181,
+     "node": "J130",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.977,
+     "grate_z_m": 2.275,
+     "node_ground_m": 2.2748796939849854,
+     "volume_m3": 0,
+     "ll": [
+      -73.83050177015534,
+      40.65649652363345
+     ]
+    },
+    {
+     "inlet": 185,
+     "node": "J134",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.315,
+     "grate_z_m": 0.899,
+     "node_ground_m": 0.8989410400390625,
+     "volume_m3": 0,
+     "ll": [
+      -73.83233219516492,
+      40.6559925574993
+     ]
+    },
+    {
+     "inlet": 186,
+     "node": "J135",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.37,
+     "grate_z_m": 1.079,
+     "node_ground_m": 1.0788840055465698,
+     "volume_m3": 0,
+     "ll": [
+      -73.83197860853421,
+      40.655241276177165
+     ]
+    },
+    {
+     "inlet": 208,
+     "node": "J154",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.308,
+     "grate_z_m": 1.688,
+     "node_ground_m": 1.6880239248275757,
+     "volume_m3": 47.6,
+     "ll": [
+      -73.84006963372904,
+      40.652494176208585
+     ]
+    },
+    {
+     "inlet": 219,
+     "node": "J165",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.398,
+     "grate_z_m": 1.103,
+     "node_ground_m": 0.9834919571876526,
+     "volume_m3": 588.6,
+     "ll": [
+      -73.8382800351773,
+      40.66088110803025
+     ]
+    },
+    {
+     "inlet": 220,
+     "node": "J165",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.518,
+     "grate_z_m": 0.983,
+     "node_ground_m": 0.9834919571876526,
+     "volume_m3": 321.1,
+     "ll": [
+      -73.83836298414339,
+      40.66087293415479
+     ]
+    },
+    {
+     "inlet": 227,
+     "node": "J174",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.323,
+     "grate_z_m": 1.943,
+     "node_ground_m": 1.943164348602295,
+     "volume_m3": 97,
+     "ll": [
+      -73.84017171212332,
+      40.6486485706919
+     ]
+    },
+    {
+     "inlet": 229,
+     "node": "J174",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.314,
+     "grate_z_m": 1.952,
+     "node_ground_m": 1.943164348602295,
+     "volume_m3": 13.2,
+     "ll": [
+      -73.84019255568842,
+      40.648810933177074
+     ]
+    },
+    {
+     "inlet": 245,
+     "node": "J188",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.367,
+     "grate_z_m": 1.325,
+     "node_ground_m": 1.3252393007278442,
+     "volume_m3": 231.3,
+     "ll": [
+      -73.83192859031233,
+      40.64997079979696
+     ]
+    },
+    {
+     "inlet": 258,
+     "node": "J196",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.31,
+     "grate_z_m": 1.486,
+     "node_ground_m": 1.486240029335022,
+     "volume_m3": 439.8,
+     "ll": [
+      -73.8331026177792,
+      40.64979349242426
+     ]
+    },
+    {
+     "inlet": 280,
+     "node": "J205",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.303,
+     "grate_z_m": 1.17,
+     "node_ground_m": 1.170041799545288,
+     "volume_m3": 280,
+     "ll": [
+      -73.83348227867458,
+      40.65312146486608
+     ]
+    },
+    {
+     "inlet": 308,
+     "node": "J224",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.284,
+     "grate_z_m": 3.301,
+     "node_ground_m": 3.300893783569336,
+     "volume_m3": 0,
+     "ll": [
+      -73.83646938087016,
+      40.645944803172355
+     ]
+    },
+    {
+     "inlet": 316,
+     "node": "J231",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.96,
+     "grate_z_m": 3.021,
+     "node_ground_m": 3.0211682319641113,
+     "volume_m3": 0,
+     "ll": [
+      -73.83663555491454,
+      40.64591044355537
+     ]
+    },
+    {
+     "inlet": 422,
+     "node": "J296",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.358,
+     "grate_z_m": 1.535,
+     "node_ground_m": 1.5347648859024048,
+     "volume_m3": 463.6,
+     "ll": [
+      -73.84009656159331,
+      40.652305268213375
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-hamilton-2023-09-29-R/runs/2026-12-11_031333_Compound-replay-Existing-condi",
+   "project": "TIDE-hamilton-2023-09-29-R",
+   "scenario": "Existing conditions",
+   "commit": "80c440bfa63f",
+   "inlets": 212,
+   "synthetic": 212,
+   "real": 0,
+   "capture_m3": 102555.5,
+   "n_W": 0,
+   "n_D": 7,
+   "n_any": 7,
+   "share_W": 0,
+   "share_D": 0.2281,
+   "share_any": 0.2281,
+   "flagged": [
+    {
+     "inlet": 102,
+     "node": "J138",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.977,
+     "grate_z_m": 2.275,
+     "node_ground_m": 2.2748796939849854,
+     "volume_m3": 1,
+     "ll": [
+      -73.83050177015534,
+      40.65649652363345
+     ]
+    },
+    {
+     "inlet": 106,
+     "node": "J142",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.315,
+     "grate_z_m": 0.899,
+     "node_ground_m": 0.8989410400390625,
+     "volume_m3": 12.3,
+     "ll": [
+      -73.83233219516492,
+      40.6559925574993
+     ]
+    },
+    {
+     "inlet": 108,
+     "node": "J144",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.37,
+     "grate_z_m": 1.079,
+     "node_ground_m": 1.0788840055465698,
+     "volume_m3": 3.9,
+     "ll": [
+      -73.83197860853421,
+      40.655241276177165
+     ]
+    },
+    {
+     "inlet": 165,
+     "node": "J212",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.284,
+     "grate_z_m": 3.301,
+     "node_ground_m": 3.300893783569336,
+     "volume_m3": 1.6,
+     "ll": [
+      -73.83646938087016,
+      40.645944803172355
+     ]
+    },
+    {
+     "inlet": 173,
+     "node": "J220",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.96,
+     "grate_z_m": 3.021,
+     "node_ground_m": 3.0211682319641113,
+     "volume_m3": 1.6,
+     "ll": [
+      -73.83663555491454,
+      40.64591044355537
+     ]
+    },
+    {
+     "inlet": 208,
+     "node": "J255",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.839,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 11646.1,
+     "ll": [
+      -73.83260902466616,
+      40.655040456664125
+     ]
+    },
+    {
+     "inlet": 210,
+     "node": "J257",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.936,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 11731.3,
+     "ll": [
+      -73.83305304741644,
+      40.6567115163126
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-hamilton-2023-09-29-T/runs/2026-12-11_040020_Compound-replay-Existing-condi",
+   "project": "TIDE-hamilton-2023-09-29-T",
+   "scenario": "Existing conditions",
+   "commit": "80c440bfa63f",
+   "inlets": 212,
+   "synthetic": 212,
+   "real": 0,
+   "capture_m3": 303567.1,
+   "n_W": 0,
+   "n_D": 7,
+   "n_any": 7,
+   "share_W": 0,
+   "share_D": 0.9292,
+   "share_any": 0.9292,
+   "flagged": [
+    {
+     "inlet": 102,
+     "node": "J138",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.977,
+     "grate_z_m": 2.275,
+     "node_ground_m": 2.2748796939849854,
+     "volume_m3": 0,
+     "ll": [
+      -73.83050177015534,
+      40.65649652363345
+     ]
+    },
+    {
+     "inlet": 106,
+     "node": "J142",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.315,
+     "grate_z_m": 0.899,
+     "node_ground_m": 0.8989410400390625,
+     "volume_m3": 14018.9,
+     "ll": [
+      -73.83233219516492,
+      40.6559925574993
+     ]
+    },
+    {
+     "inlet": 108,
+     "node": "J144",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.37,
+     "grate_z_m": 1.079,
+     "node_ground_m": 1.0788840055465698,
+     "volume_m3": 1867.7,
+     "ll": [
+      -73.83197860853421,
+      40.655241276177165
+     ]
+    },
+    {
+     "inlet": 165,
+     "node": "J212",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.284,
+     "grate_z_m": 3.301,
+     "node_ground_m": 3.300893783569336,
+     "volume_m3": 0,
+     "ll": [
+      -73.83646938087016,
+      40.645944803172355
+     ]
+    },
+    {
+     "inlet": 173,
+     "node": "J220",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.96,
+     "grate_z_m": 3.021,
+     "node_ground_m": 3.0211682319641113,
+     "volume_m3": 0,
+     "ll": [
+      -73.83663555491454,
+      40.64591044355537
+     ]
+    },
+    {
+     "inlet": 208,
+     "node": "J255",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.839,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 132821.1,
+     "ll": [
+      -73.83260902466616,
+      40.655040456664125
+     ]
+    },
+    {
+     "inlet": 210,
+     "node": "J257",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.936,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 133374.4,
+     "ll": [
+      -73.83305304741644,
+      40.6567115163126
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-hamilton-2024-11-15-I/runs/2026-12-11_042655_Tide-replay-Existing-condition",
+   "project": "TIDE-hamilton-2024-11-15-I",
+   "scenario": "Existing conditions",
+   "commit": "83c64b6ef412",
+   "inlets": 212,
+   "synthetic": 212,
+   "real": 0,
+   "capture_m3": 170559.9,
+   "n_W": 0,
+   "n_D": 7,
+   "n_any": 7,
+   "share_W": 0,
+   "share_D": 0.6872,
+   "share_any": 0.6872,
+   "flagged": [
+    {
+     "inlet": 102,
+     "node": "J138",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.977,
+     "grate_z_m": 2.275,
+     "node_ground_m": 2.2748796939849854,
+     "volume_m3": 0,
+     "ll": [
+      -73.83050177015534,
+      40.65649652363345
+     ]
+    },
+    {
+     "inlet": 106,
+     "node": "J142",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.315,
+     "grate_z_m": 0.899,
+     "node_ground_m": 0.8989410400390625,
+     "volume_m3": 7902.1,
+     "ll": [
+      -73.83233219516492,
+      40.6559925574993
+     ]
+    },
+    {
+     "inlet": 108,
+     "node": "J144",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.37,
+     "grate_z_m": 1.079,
+     "node_ground_m": 1.0788840055465698,
+     "volume_m3": 3184.2,
+     "ll": [
+      -73.83197860853421,
+      40.655241276177165
+     ]
+    },
+    {
+     "inlet": 165,
+     "node": "J212",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.284,
+     "grate_z_m": 3.301,
+     "node_ground_m": 3.300893783569336,
+     "volume_m3": 0,
+     "ll": [
+      -73.83646938087016,
+      40.645944803172355
+     ]
+    },
+    {
+     "inlet": 173,
+     "node": "J220",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.96,
+     "grate_z_m": 3.021,
+     "node_ground_m": 3.0211682319641113,
+     "volume_m3": 0,
+     "ll": [
+      -73.83663555491454,
+      40.64591044355537
+     ]
+    },
+    {
+     "inlet": 208,
+     "node": "J255",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.839,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 53087.9,
+     "ll": [
+      -73.83260902466616,
+      40.655040456664125
+     ]
+    },
+    {
+     "inlet": 210,
+     "node": "J257",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.936,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 53029.4,
+     "ll": [
+      -73.83305304741644,
+      40.6567115163126
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-hamilton-2024-11-15-SH/runs/2026-12-10_025214_Tide-replay-Existing-condition",
+   "project": "TIDE-hamilton-2024-11-15-SH",
+   "scenario": "Existing conditions",
+   "commit": "854fd9f69c16",
+   "inlets": 211,
+   "synthetic": 211,
+   "real": 0,
+   "capture_m3": 82355.1,
+   "n_W": 0,
+   "n_D": 7,
+   "n_any": 7,
+   "share_W": 0,
+   "share_D": 0.7671,
+   "share_any": 0.7671,
+   "flagged": [
+    {
+     "inlet": 102,
+     "node": "J138",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.977,
+     "grate_z_m": 2.275,
+     "node_ground_m": 2.2748796939849854,
+     "volume_m3": 0,
+     "ll": [
+      -73.83050177015534,
+      40.65649652363345
+     ]
+    },
+    {
+     "inlet": 106,
+     "node": "J142",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.315,
+     "grate_z_m": 0.899,
+     "node_ground_m": 0.8989410400390625,
+     "volume_m3": 6651.4,
+     "ll": [
+      -73.83233219516492,
+      40.6559925574993
+     ]
+    },
+    {
+     "inlet": 108,
+     "node": "J144",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.37,
+     "grate_z_m": 1.079,
+     "node_ground_m": 1.0788840055465698,
+     "volume_m3": 1871,
+     "ll": [
+      -73.83197860853421,
+      40.655241276177165
+     ]
+    },
+    {
+     "inlet": 165,
+     "node": "J212",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.284,
+     "grate_z_m": 3.301,
+     "node_ground_m": 3.300893783569336,
+     "volume_m3": 0,
+     "ll": [
+      -73.83646938087016,
+      40.645944803172355
+     ]
+    },
+    {
+     "inlet": 172,
+     "node": "J220",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.96,
+     "grate_z_m": 3.021,
+     "node_ground_m": 3.0211682319641113,
+     "volume_m3": 0,
+     "ll": [
+      -73.83663555491454,
+      40.64591044355537
+     ]
+    },
+    {
+     "inlet": 207,
+     "node": "J255",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.839,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 953.9,
+     "ll": [
+      -73.83260902466616,
+      40.655040456664125
+     ]
+    },
+    {
+     "inlet": 209,
+     "node": "J257",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.936,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 53698.7,
+     "ll": [
+      -73.83305304741644,
+      40.6567115163126
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-hamilton-2024-11-15-SH3/runs/2026-12-10_162033_Tide-replay-Existing-condition",
+   "project": "TIDE-hamilton-2024-11-15-SH3",
+   "scenario": "Existing conditions",
+   "commit": "267b544d48d0",
+   "inlets": 212,
+   "synthetic": 212,
+   "real": 0,
+   "capture_m3": 8218.2,
+   "n_W": 0,
+   "n_D": 7,
+   "n_any": 7,
+   "share_W": 0,
+   "share_D": 0.5609,
+   "share_any": 0.5609,
+   "flagged": [
+    {
+     "inlet": 102,
+     "node": "J138",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.977,
+     "grate_z_m": 2.275,
+     "node_ground_m": 2.2748796939849854,
+     "volume_m3": 0,
+     "ll": [
+      -73.83050177015534,
+      40.65649652363345
+     ]
+    },
+    {
+     "inlet": 106,
+     "node": "J142",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.315,
+     "grate_z_m": 0.899,
+     "node_ground_m": 0.8989410400390625,
+     "volume_m3": 1286.1,
+     "ll": [
+      -73.83233219516492,
+      40.6559925574993
+     ]
+    },
+    {
+     "inlet": 108,
+     "node": "J144",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.37,
+     "grate_z_m": 1.079,
+     "node_ground_m": 1.0788840055465698,
+     "volume_m3": 199.8,
+     "ll": [
+      -73.83197860853421,
+      40.655241276177165
+     ]
+    },
+    {
+     "inlet": 165,
+     "node": "J212",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.284,
+     "grate_z_m": 3.301,
+     "node_ground_m": 3.300893783569336,
+     "volume_m3": 0,
+     "ll": [
+      -73.83646938087016,
+      40.645944803172355
+     ]
+    },
+    {
+     "inlet": 173,
+     "node": "J220",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.96,
+     "grate_z_m": 3.021,
+     "node_ground_m": 3.0211682319641113,
+     "volume_m3": 0,
+     "ll": [
+      -73.83663555491454,
+      40.64591044355537
+     ]
+    },
+    {
+     "inlet": 208,
+     "node": "J255",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.839,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 1619.8,
+     "ll": [
+      -73.83260902466616,
+      40.655040456664125
+     ]
+    },
+    {
+     "inlet": 210,
+     "node": "J257",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.936,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 1504,
+     "ll": [
+      -73.83305304741644,
+      40.6567115163126
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-hamilton-2024-11-15-TR2/runs/2026-12-12_125132_Compound-replay-Existing-condi",
+   "project": "TIDE-hamilton-2024-11-15-TR2",
+   "scenario": "Existing conditions",
+   "commit": "f0aa64808c5f",
+   "inlets": 427,
+   "synthetic": 427,
+   "real": 0,
+   "capture_m3": 16004.8,
+   "n_W": 0,
+   "n_D": 21,
+   "n_any": 21,
+   "share_W": 0,
+   "share_D": 0.0327,
+   "share_any": 0.0327,
+   "flagged": [
+    {
+     "inlet": 14,
+     "node": "J12",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.313,
+     "grate_z_m": 2.206,
+     "node_ground_m": 2.205655813217163,
+     "volume_m3": 0,
+     "ll": [
+      -73.83038095789605,
+      40.655963798911735
+     ]
+    },
+    {
+     "inlet": 37,
+     "node": "J27",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.326,
+     "grate_z_m": 1.919,
+     "node_ground_m": 1.9189584255218506,
+     "volume_m3": 0,
+     "ll": [
+      -73.83944615082278,
+      40.648884509748946
+     ]
+    },
+    {
+     "inlet": 50,
+     "node": "J33",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.345,
+     "grate_z_m": 1.634,
+     "node_ground_m": 1.6339306831359863,
+     "volume_m3": 0,
+     "ll": [
+      -73.8391501678876,
+      40.65231377393887
+     ]
+    },
+    {
+     "inlet": 62,
+     "node": "J40",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.319,
+     "grate_z_m": 1.757,
+     "node_ground_m": 1.7566909790039062,
+     "volume_m3": 0,
+     "ll": [
+      -73.83960382336122,
+      40.65412003399114
+     ]
+    },
+    {
+     "inlet": 66,
+     "node": "J42",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.42,
+     "grate_z_m": 1.548,
+     "node_ground_m": 1.5484029054641724,
+     "volume_m3": 0,
+     "ll": [
+      -73.83949988354878,
+      40.65397485335342
+     ]
+    },
+    {
+     "inlet": 73,
+     "node": "J47",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.328,
+     "grate_z_m": 1.7,
+     "node_ground_m": 1.700326681137085,
+     "volume_m3": 0,
+     "ll": [
+      -73.83990828056226,
+      40.65566354642759
+     ]
+    },
+    {
+     "inlet": 154,
+     "node": "J108",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.376,
+     "grate_z_m": 1.191,
+     "node_ground_m": 1.1909536123275757,
+     "volume_m3": 0,
+     "ll": [
+      -73.83160598060549,
+      40.66032730188125
+     ]
+    },
+    {
+     "inlet": 181,
+     "node": "J130",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.977,
+     "grate_z_m": 2.275,
+     "node_ground_m": 2.2748796939849854,
+     "volume_m3": 0,
+     "ll": [
+      -73.83050177015534,
+      40.65649652363345
+     ]
+    },
+    {
+     "inlet": 185,
+     "node": "J134",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.315,
+     "grate_z_m": 0.899,
+     "node_ground_m": 0.8989410400390625,
+     "volume_m3": 0,
+     "ll": [
+      -73.83233219516492,
+      40.6559925574993
+     ]
+    },
+    {
+     "inlet": 186,
+     "node": "J135",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.37,
+     "grate_z_m": 1.079,
+     "node_ground_m": 1.0788840055465698,
+     "volume_m3": 0,
+     "ll": [
+      -73.83197860853421,
+      40.655241276177165
+     ]
+    },
+    {
+     "inlet": 208,
+     "node": "J154",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.308,
+     "grate_z_m": 1.688,
+     "node_ground_m": 1.6880239248275757,
+     "volume_m3": 0,
+     "ll": [
+      -73.84006963372904,
+      40.652494176208585
+     ]
+    },
+    {
+     "inlet": 219,
+     "node": "J165",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.398,
+     "grate_z_m": 1.103,
+     "node_ground_m": 0.9834919571876526,
+     "volume_m3": 236.2,
+     "ll": [
+      -73.8382800351773,
+      40.66088110803025
+     ]
+    },
+    {
+     "inlet": 220,
+     "node": "J165",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.518,
+     "grate_z_m": 0.983,
+     "node_ground_m": 0.9834919571876526,
+     "volume_m3": 229.6,
+     "ll": [
+      -73.83836298414339,
+      40.66087293415479
+     ]
+    },
+    {
+     "inlet": 227,
+     "node": "J174",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.323,
+     "grate_z_m": 1.943,
+     "node_ground_m": 1.943164348602295,
+     "volume_m3": 0,
+     "ll": [
+      -73.84017171212332,
+      40.6486485706919
+     ]
+    },
+    {
+     "inlet": 229,
+     "node": "J174",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.314,
+     "grate_z_m": 1.952,
+     "node_ground_m": 1.943164348602295,
+     "volume_m3": 0,
+     "ll": [
+      -73.84019255568842,
+      40.648810933177074
+     ]
+    },
+    {
+     "inlet": 245,
+     "node": "J188",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.367,
+     "grate_z_m": 1.325,
+     "node_ground_m": 1.3252393007278442,
+     "volume_m3": 23.9,
+     "ll": [
+      -73.83192859031233,
+      40.64997079979696
+     ]
+    },
+    {
+     "inlet": 258,
+     "node": "J196",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.31,
+     "grate_z_m": 1.486,
+     "node_ground_m": 1.486240029335022,
+     "volume_m3": 0.8,
+     "ll": [
+      -73.8331026177792,
+      40.64979349242426
+     ]
+    },
+    {
+     "inlet": 280,
+     "node": "J205",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.303,
+     "grate_z_m": 1.17,
+     "node_ground_m": 1.170041799545288,
+     "volume_m3": 33.6,
+     "ll": [
+      -73.83348227867458,
+      40.65312146486608
+     ]
+    },
+    {
+     "inlet": 308,
+     "node": "J224",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.284,
+     "grate_z_m": 3.301,
+     "node_ground_m": 3.300893783569336,
+     "volume_m3": 0,
+     "ll": [
+      -73.83646938087016,
+      40.645944803172355
+     ]
+    },
+    {
+     "inlet": 316,
+     "node": "J231",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.96,
+     "grate_z_m": 3.021,
+     "node_ground_m": 3.0211682319641113,
+     "volume_m3": 0,
+     "ll": [
+      -73.83663555491454,
+      40.64591044355537
+     ]
+    },
+    {
+     "inlet": 422,
+     "node": "J296",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.358,
+     "grate_z_m": 1.535,
+     "node_ground_m": 1.5347648859024048,
+     "volume_m3": 0,
+     "ll": [
+      -73.84009656159331,
+      40.652305268213375
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-hamilton-2024-11-15/runs/2026-12-09_203225_Tide-replay-Existing-condition",
+   "project": "TIDE-hamilton-2024-11-15",
+   "scenario": "Existing conditions",
+   "commit": "b321707e1ad1",
+   "inlets": 212,
+   "synthetic": 212,
+   "real": 0,
+   "capture_m3": 141208.1,
+   "n_W": 0,
+   "n_D": 7,
+   "n_any": 7,
+   "share_W": 0,
+   "share_D": 0.8669,
+   "share_any": 0.8669,
+   "flagged": [
+    {
+     "inlet": 102,
+     "node": "J138",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.977,
+     "grate_z_m": 2.275,
+     "node_ground_m": 2.2748796939849854,
+     "volume_m3": 0,
+     "ll": [
+      -73.83050177015534,
+      40.65649652363345
+     ]
+    },
+    {
+     "inlet": 106,
+     "node": "J142",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.315,
+     "grate_z_m": 0.899,
+     "node_ground_m": 0.8989410400390625,
+     "volume_m3": 6645.6,
+     "ll": [
+      -73.83233219516492,
+      40.6559925574993
+     ]
+    },
+    {
+     "inlet": 108,
+     "node": "J144",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.37,
+     "grate_z_m": 1.079,
+     "node_ground_m": 1.0788840055465698,
+     "volume_m3": 1866.5,
+     "ll": [
+      -73.83197860853421,
+      40.655241276177165
+     ]
+    },
+    {
+     "inlet": 165,
+     "node": "J212",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.284,
+     "grate_z_m": 3.301,
+     "node_ground_m": 3.300893783569336,
+     "volume_m3": 0,
+     "ll": [
+      -73.83646938087016,
+      40.645944803172355
+     ]
+    },
+    {
+     "inlet": 173,
+     "node": "J220",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.96,
+     "grate_z_m": 3.021,
+     "node_ground_m": 3.0211682319641113,
+     "volume_m3": 0,
+     "ll": [
+      -73.83663555491454,
+      40.64591044355537
+     ]
+    },
+    {
+     "inlet": 208,
+     "node": "J255",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.839,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 56969.8,
+     "ll": [
+      -73.83260902466616,
+      40.655040456664125
+     ]
+    },
+    {
+     "inlet": 210,
+     "node": "J257",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.936,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 56932.4,
+     "ll": [
+      -73.83305304741644,
+      40.6567115163126
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-hamilton-2025-03-01-I/runs/2026-12-11_050123_Tide-replay-Existing-condition",
+   "project": "TIDE-hamilton-2025-03-01-I",
+   "scenario": "Existing conditions",
+   "commit": "83c64b6ef412",
+   "inlets": 212,
+   "synthetic": 212,
+   "real": 0,
+   "capture_m3": 123356.5,
+   "n_W": 0,
+   "n_D": 7,
+   "n_any": 7,
+   "share_W": 0,
+   "share_D": 0.9436,
+   "share_any": 0.9436,
+   "flagged": [
+    {
+     "inlet": 102,
+     "node": "J138",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.977,
+     "grate_z_m": 2.275,
+     "node_ground_m": 2.2748796939849854,
+     "volume_m3": 0,
+     "ll": [
+      -73.83050177015534,
+      40.65649652363345
+     ]
+    },
+    {
+     "inlet": 106,
+     "node": "J142",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.315,
+     "grate_z_m": 0.899,
+     "node_ground_m": 0.8989410400390625,
+     "volume_m3": 4953.8,
+     "ll": [
+      -73.83233219516492,
+      40.6559925574993
+     ]
+    },
+    {
+     "inlet": 108,
+     "node": "J144",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.37,
+     "grate_z_m": 1.079,
+     "node_ground_m": 1.0788840055465698,
+     "volume_m3": 519.2,
+     "ll": [
+      -73.83197860853421,
+      40.655241276177165
+     ]
+    },
+    {
+     "inlet": 165,
+     "node": "J212",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.284,
+     "grate_z_m": 3.301,
+     "node_ground_m": 3.300893783569336,
+     "volume_m3": 0,
+     "ll": [
+      -73.83646938087016,
+      40.645944803172355
+     ]
+    },
+    {
+     "inlet": 173,
+     "node": "J220",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.96,
+     "grate_z_m": 3.021,
+     "node_ground_m": 3.0211682319641113,
+     "volume_m3": 0,
+     "ll": [
+      -73.83663555491454,
+      40.64591044355537
+     ]
+    },
+    {
+     "inlet": 208,
+     "node": "J255",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.839,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 55422.7,
+     "ll": [
+      -73.83260902466616,
+      40.655040456664125
+     ]
+    },
+    {
+     "inlet": 210,
+     "node": "J257",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.936,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 55505.1,
+     "ll": [
+      -73.83305304741644,
+      40.6567115163126
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-hamilton-2025-03-01-SH3/runs/2026-12-10_165625_Tide-replay-Existing-condition",
+   "project": "TIDE-hamilton-2025-03-01-SH3",
+   "scenario": "Existing conditions",
+   "commit": "267b544d48d0",
+   "inlets": 212,
+   "synthetic": 212,
+   "real": 0,
+   "capture_m3": 5103.1,
+   "n_W": 0,
+   "n_D": 7,
+   "n_any": 7,
+   "share_W": 0,
+   "share_D": 0.9421,
+   "share_any": 0.9421,
+   "flagged": [
+    {
+     "inlet": 102,
+     "node": "J138",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.977,
+     "grate_z_m": 2.275,
+     "node_ground_m": 2.2748796939849854,
+     "volume_m3": 0,
+     "ll": [
+      -73.83050177015534,
+      40.65649652363345
+     ]
+    },
+    {
+     "inlet": 106,
+     "node": "J142",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.315,
+     "grate_z_m": 0.899,
+     "node_ground_m": 0.8989410400390625,
+     "volume_m3": 1187.7,
+     "ll": [
+      -73.83233219516492,
+      40.6559925574993
+     ]
+    },
+    {
+     "inlet": 108,
+     "node": "J144",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.37,
+     "grate_z_m": 1.079,
+     "node_ground_m": 1.0788840055465698,
+     "volume_m3": 0,
+     "ll": [
+      -73.83197860853421,
+      40.655241276177165
+     ]
+    },
+    {
+     "inlet": 165,
+     "node": "J212",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.284,
+     "grate_z_m": 3.301,
+     "node_ground_m": 3.300893783569336,
+     "volume_m3": 0,
+     "ll": [
+      -73.83646938087016,
+      40.645944803172355
+     ]
+    },
+    {
+     "inlet": 173,
+     "node": "J220",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.96,
+     "grate_z_m": 3.021,
+     "node_ground_m": 3.0211682319641113,
+     "volume_m3": 0,
+     "ll": [
+      -73.83663555491454,
+      40.64591044355537
+     ]
+    },
+    {
+     "inlet": 208,
+     "node": "J255",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.839,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 1855.5,
+     "ll": [
+      -73.83260902466616,
+      40.655040456664125
+     ]
+    },
+    {
+     "inlet": 210,
+     "node": "J257",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.936,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 1764.4,
+     "ll": [
+      -73.83305304741644,
+      40.6567115163126
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-hamilton-2025-03-01/runs/2026-12-09_235621_Tide-replay-Existing-condition",
+   "project": "TIDE-hamilton-2025-03-01",
+   "scenario": "Existing conditions",
+   "commit": "ace6383c97d6",
+   "inlets": 212,
+   "synthetic": 212,
+   "real": 0,
+   "capture_m3": 115092.4,
+   "n_W": 0,
+   "n_D": 7,
+   "n_any": 7,
+   "share_W": 0,
+   "share_D": 0.9933,
+   "share_any": 0.9933,
+   "flagged": [
+    {
+     "inlet": 102,
+     "node": "J138",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.977,
+     "grate_z_m": 2.275,
+     "node_ground_m": 2.2748796939849854,
+     "volume_m3": 0,
+     "ll": [
+      -73.83050177015534,
+      40.65649652363345
+     ]
+    },
+    {
+     "inlet": 106,
+     "node": "J142",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.315,
+     "grate_z_m": 0.899,
+     "node_ground_m": 0.8989410400390625,
+     "volume_m3": 2091.3,
+     "ll": [
+      -73.83233219516492,
+      40.6559925574993
+     ]
+    },
+    {
+     "inlet": 108,
+     "node": "J144",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.37,
+     "grate_z_m": 1.079,
+     "node_ground_m": 1.0788840055465698,
+     "volume_m3": 0,
+     "ll": [
+      -73.83197860853421,
+      40.655241276177165
+     ]
+    },
+    {
+     "inlet": 165,
+     "node": "J212",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.284,
+     "grate_z_m": 3.301,
+     "node_ground_m": 3.300893783569336,
+     "volume_m3": 0,
+     "ll": [
+      -73.83646938087016,
+      40.645944803172355
+     ]
+    },
+    {
+     "inlet": 173,
+     "node": "J220",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.96,
+     "grate_z_m": 3.021,
+     "node_ground_m": 3.0211682319641113,
+     "volume_m3": 0,
+     "ll": [
+      -73.83663555491454,
+      40.64591044355537
+     ]
+    },
+    {
+     "inlet": 208,
+     "node": "J255",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.839,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 56100.3,
+     "ll": [
+      -73.83260902466616,
+      40.655040456664125
+     ]
+    },
+    {
+     "inlet": 210,
+     "node": "J257",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.936,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 56134.7,
+     "ll": [
+      -73.83305304741644,
+      40.6567115163126
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/TIDE-hamilton-2026-04-18-O2/runs/2026-12-11_065546_Tide-replay-Existing-condition",
+   "project": "TIDE-hamilton-2026-04-18-O2",
+   "scenario": "Existing conditions",
+   "commit": "d07bcd8f8132",
+   "inlets": 212,
+   "synthetic": 212,
+   "real": 0,
+   "capture_m3": 215848.4,
+   "n_W": 0,
+   "n_D": 7,
+   "n_any": 7,
+   "share_W": 0,
+   "share_D": 0.9643,
+   "share_any": 0.9643,
+   "flagged": [
+    {
+     "inlet": 102,
+     "node": "J138",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.977,
+     "grate_z_m": 2.275,
+     "node_ground_m": 2.2748796939849854,
+     "volume_m3": 0,
+     "ll": [
+      -73.83050177015534,
+      40.65649652363345
+     ]
+    },
+    {
+     "inlet": 106,
+     "node": "J142",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.315,
+     "grate_z_m": 0.899,
+     "node_ground_m": 0.8989410400390625,
+     "volume_m3": 5825.3,
+     "ll": [
+      -73.83233219516492,
+      40.6559925574993
+     ]
+    },
+    {
+     "inlet": 108,
+     "node": "J144",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.37,
+     "grate_z_m": 1.079,
+     "node_ground_m": 1.0788840055465698,
+     "volume_m3": 855.6,
+     "ll": [
+      -73.83197860853421,
+      40.655241276177165
+     ]
+    },
+    {
+     "inlet": 165,
+     "node": "J212",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.284,
+     "grate_z_m": 3.301,
+     "node_ground_m": 3.300893783569336,
+     "volume_m3": 0,
+     "ll": [
+      -73.83646938087016,
+      40.645944803172355
+     ]
+    },
+    {
+     "inlet": 173,
+     "node": "J220",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.96,
+     "grate_z_m": 3.021,
+     "node_ground_m": 3.0211682319641113,
+     "volume_m3": 0,
+     "ll": [
+      -73.83663555491454,
+      40.64591044355537
+     ]
+    },
+    {
+     "inlet": 208,
+     "node": "J255",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 2.839,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 100631.8,
+     "ll": [
+      -73.83260902466616,
+      40.655040456664125
+     ]
+    },
+    {
+     "inlet": 210,
+     "node": "J257",
+     "kind": "synthetic",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.936,
+     "grate_z_m": -1.62,
+     "node_ground_m": -1.6200000047683716,
+     "volume_m3": 100836.3,
+     "ll": [
+      -73.83305304741644,
+      40.6567115163126
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/PLUVCB-Q-whitestone-expressway-lind-2025-10-30/runs/2026-12-11_060318_2025-10-30-Existing-conditions",
+   "project": "PLUVCB-Q-whitestone-expressway-lind-2025-10-30",
+   "scenario": "Existing conditions",
+   "commit": "21ef90a454c1+dirty.9269db16",
+   "inlets": 131,
+   "synthetic": 0,
+   "real": 131,
+   "capture_m3": 6698.6,
+   "n_W": 0,
+   "n_D": 22,
+   "n_any": 23,
+   "share_W": 0,
+   "share_D": 0.2568,
+   "share_any": 0.2569,
+   "flagged": [
+    {
+     "inlet": 6,
+     "node": "J7",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.366,
+     "grate_z_m": 1.816,
+     "node_ground_m": 1.8155500888824463,
+     "volume_m3": 333.1,
+     "ll": [
+      -73.83070185245433,
+      40.773607776771144
+     ]
+    },
+    {
+     "inlet": 12,
+     "node": "J10",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.309,
+     "grate_z_m": 2.024,
+     "node_ground_m": 2.023980140686035,
+     "volume_m3": 312.1,
+     "ll": [
+      -73.83550474786604,
+      40.77067459411662
+     ]
+    },
+    {
+     "inlet": 14,
+     "node": "J11",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.486,
+     "grate_z_m": 2.058,
+     "node_ground_m": 2.057772159576416,
+     "volume_m3": 48.5,
+     "ll": [
+      -73.8354930581647,
+      40.77066546782445
+     ]
+    },
+    {
+     "inlet": 17,
+     "node": "J14",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.304,
+     "grate_z_m": 2.166,
+     "node_ground_m": 2.1663479804992676,
+     "volume_m3": 125.9,
+     "ll": [
+      -73.83584117926458,
+      40.77040773920444
+     ]
+    },
+    {
+     "inlet": 27,
+     "node": "J26",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.348,
+     "grate_z_m": 3.121,
+     "node_ground_m": 3.120875597000122,
+     "volume_m3": 40.7,
+     "ll": [
+      -73.83033679321994,
+      40.772802336816596
+     ]
+    },
+    {
+     "inlet": 34,
+     "node": "J31",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.502,
+     "grate_z_m": 2.973,
+     "node_ground_m": 2.9728376865386963,
+     "volume_m3": 80.5,
+     "ll": [
+      -73.83160316917085,
+      40.77153598583453
+     ]
+    },
+    {
+     "inlet": 35,
+     "node": "J31",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.439,
+     "grate_z_m": 3.036,
+     "node_ground_m": 2.9728376865386963,
+     "volume_m3": 6.6,
+     "ll": [
+      -73.83143730978925,
+      40.771534306270375
+     ]
+    },
+    {
+     "inlet": 53,
+     "node": "J43",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.465,
+     "grate_z_m": 2.967,
+     "node_ground_m": 2.966728925704956,
+     "volume_m3": 24.6,
+     "ll": [
+      -73.83024612519392,
+      40.770540330169084
+     ]
+    },
+    {
+     "inlet": 54,
+     "node": "J44",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.387,
+     "grate_z_m": 3.126,
+     "node_ground_m": 3.125764846801758,
+     "volume_m3": 46.7,
+     "ll": [
+      -73.83041735217783,
+      40.77023578300183
+     ]
+    },
+    {
+     "inlet": 55,
+     "node": "J44",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.371,
+     "grate_z_m": 3.142,
+     "node_ground_m": 3.125764846801758,
+     "volume_m3": 55.2,
+     "ll": [
+      -73.83044230943027,
+      40.770163969410746
+     ]
+    },
+    {
+     "inlet": 57,
+     "node": "J45",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.378,
+     "grate_z_m": 3.115,
+     "node_ground_m": 3.1154098510742188,
+     "volume_m3": 51.9,
+     "ll": [
+      -73.8306574476873,
+      40.77005804995599
+     ]
+    },
+    {
+     "inlet": 67,
+     "node": "J57",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.581,
+     "grate_z_m": 2.404,
+     "node_ground_m": 2.4035303592681885,
+     "volume_m3": 10.1,
+     "ll": [
+      -73.8373251534382,
+      40.77296304765408
+     ]
+    },
+    {
+     "inlet": 68,
+     "node": "J57",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.472,
+     "grate_z_m": 2.513,
+     "node_ground_m": 2.4035303592681885,
+     "volume_m3": 32.9,
+     "ll": [
+      -73.83708883415035,
+      40.77292463294202
+     ]
+    },
+    {
+     "inlet": 69,
+     "node": "J58",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.824,
+     "grate_z_m": 2.345,
+     "node_ground_m": 2.34490966796875,
+     "volume_m3": 47.6,
+     "ll": [
+      -73.8369596126253,
+      40.77286027231741
+     ]
+    },
+    {
+     "inlet": 70,
+     "node": "J58",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.802,
+     "grate_z_m": 2.368,
+     "node_ground_m": 2.34490966796875,
+     "volume_m3": 59.7,
+     "ll": [
+      -73.83717584893488,
+      40.77269129358453
+     ]
+    },
+    {
+     "inlet": 71,
+     "node": "J60",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.309,
+     "grate_z_m": 2.451,
+     "node_ground_m": 2.4507663249969482,
+     "volume_m3": 116.9,
+     "ll": [
+      -73.8368550285761,
+      40.77274210999266
+     ]
+    },
+    {
+     "inlet": 72,
+     "node": "J61",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.418,
+     "grate_z_m": 2.732,
+     "node_ground_m": 2.7323246002197266,
+     "volume_m3": 20.6,
+     "ll": [
+      -73.83695137801973,
+      40.77265299799376
+     ]
+    },
+    {
+     "inlet": 74,
+     "node": "J63",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.321,
+     "grate_z_m": 1.762,
+     "node_ground_m": 1.7618961334228516,
+     "volume_m3": 305.9,
+     "ll": [
+      -73.83364008370351,
+      40.77160163466265
+     ]
+    },
+    {
+     "inlet": 91,
+     "node": "J75",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.261,
+     "grate_z_m": 5.813,
+     "node_ground_m": 5.8125810623168945,
+     "volume_m3": 0,
+     "ll": [
+      -73.83410397268557,
+      40.770822598961516
+     ]
+    },
+    {
+     "inlet": 92,
+     "node": "J76",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.33,
+     "grate_z_m": 5.498,
+     "node_ground_m": 5.497809410095215,
+     "volume_m3": 0,
+     "ll": [
+      -73.83259580323295,
+      40.77169016578328
+     ]
+    },
+    {
+     "inlet": 99,
+     "node": "J83",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.064,
+     "grate_z_m": 1.304,
+     "node_ground_m": 1.3039790391921997,
+     "volume_m3": 1,
+     "ll": [
+      -73.83477443820482,
+      40.77449575663349
+     ]
+    },
+    {
+     "inlet": 100,
+     "node": "J83",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.3,
+     "grate_z_m": 2.068,
+     "node_ground_m": 1.3039790391921997,
+     "volume_m3": 0.2,
+     "ll": [
+      -73.83463116475757,
+      40.77455736791802
+     ]
+    },
+    {
+     "inlet": 130,
+     "node": "J107",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.523,
+     "grate_z_m": 5.051,
+     "node_ground_m": 5.050583362579346,
+     "volume_m3": 0,
+     "ll": [
+      -73.83229221309576,
+      40.77211048484873
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/PLUVCB-S1-e108-2025-10-30/runs/2026-12-11_142524_2025-10-30-Existing-conditions",
+   "project": "PLUVCB-S1-e108-2025-10-30",
+   "scenario": "Existing conditions",
+   "commit": "21ef90a454c1+dirty.9269db16",
+   "inlets": 138,
+   "synthetic": 0,
+   "real": 138,
+   "capture_m3": 6722.9,
+   "n_W": 1,
+   "n_D": 28,
+   "n_any": 29,
+   "share_W": 0,
+   "share_D": 0.2851,
+   "share_any": 0.2851,
+   "flagged": [
+    {
+     "inlet": 7,
+     "node": "J4",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.404,
+     "grate_z_m": 2.538,
+     "node_ground_m": 2.827582836151123,
+     "volume_m3": 90.5,
+     "ll": [
+      -73.93964062868933,
+      40.790406883665796
+     ]
+    },
+    {
+     "inlet": 11,
+     "node": "J5",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.408,
+     "grate_z_m": 2.366,
+     "node_ground_m": 2.6906142234802246,
+     "volume_m3": 138.8,
+     "ll": [
+      -73.94161925716409,
+      40.791947459588435
+     ]
+    },
+    {
+     "inlet": 13,
+     "node": "J7",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.318,
+     "grate_z_m": 2.481,
+     "node_ground_m": 2.7183825969696045,
+     "volume_m3": 184.2,
+     "ll": [
+      -73.93859253218224,
+      40.79146923893958
+     ]
+    },
+    {
+     "inlet": 16,
+     "node": "J8",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.532,
+     "grate_z_m": 2.607,
+     "node_ground_m": 3.076495885848999,
+     "volume_m3": 17.1,
+     "ll": [
+      -73.94010098892227,
+      40.78978052975711
+     ]
+    },
+    {
+     "inlet": 17,
+     "node": "J8",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.314,
+     "grate_z_m": 2.825,
+     "node_ground_m": 3.076495885848999,
+     "volume_m3": 82.8,
+     "ll": [
+      -73.94017238004055,
+      40.7897631688588
+     ]
+    },
+    {
+     "inlet": 18,
+     "node": "J8",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.307,
+     "grate_z_m": 2.831,
+     "node_ground_m": 3.076495885848999,
+     "volume_m3": 97.4,
+     "ll": [
+      -73.93988968057114,
+      40.789652471718476
+     ]
+    },
+    {
+     "inlet": 34,
+     "node": "J20",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.325,
+     "grate_z_m": 2.515,
+     "node_ground_m": 2.6870131492614746,
+     "volume_m3": 16.7,
+     "ll": [
+      -73.93804746535538,
+      40.79220290698326
+     ]
+    },
+    {
+     "inlet": 35,
+     "node": "J21",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.523,
+     "grate_z_m": 2.564,
+     "node_ground_m": 3.079033613204956,
+     "volume_m3": 85.3,
+     "ll": [
+      -73.94029289269005,
+      40.78963815900056
+     ]
+    },
+    {
+     "inlet": 50,
+     "node": "J33",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.301,
+     "grate_z_m": 3.259,
+     "node_ground_m": 3.515291452407837,
+     "volume_m3": 84.7,
+     "ll": [
+      -73.94109849437497,
+      40.792645331681115
+     ]
+    },
+    {
+     "inlet": 56,
+     "node": "J38",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.46,
+     "grate_z_m": 3.154,
+     "node_ground_m": 3.5526583194732666,
+     "volume_m3": 81.4,
+     "ll": [
+      -73.94072308719846,
+      40.79314635252178
+     ]
+    },
+    {
+     "inlet": 57,
+     "node": "J38",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.481,
+     "grate_z_m": 3.134,
+     "node_ground_m": 3.5526583194732666,
+     "volume_m3": 30.1,
+     "ll": [
+      -73.94053461066295,
+      40.793072555320464
+     ]
+    },
+    {
+     "inlet": 58,
+     "node": "J38",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.381,
+     "grate_z_m": 3.233,
+     "node_ground_m": 3.5526583194732666,
+     "volume_m3": 17.8,
+     "ll": [
+      -73.94043951333383,
+      40.793089698724025
+     ]
+    },
+    {
+     "inlet": 60,
+     "node": "J40",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.342,
+     "grate_z_m": 2.536,
+     "node_ground_m": 2.8557403087615967,
+     "volume_m3": 113.3,
+     "ll": [
+      -73.94224353725042,
+      40.79070102541468
+     ]
+    },
+    {
+     "inlet": 61,
+     "node": "J40",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.322,
+     "grate_z_m": 2.556,
+     "node_ground_m": 2.8557403087615967,
+     "volume_m3": 81.9,
+     "ll": [
+      -73.94244328836696,
+      40.790810956534976
+     ]
+    },
+    {
+     "inlet": 69,
+     "node": "J48",
+     "kind": "real",
+     "W1_nlcd": 95,
+     "W2_line": false,
+     "D_drop_m": 0.105,
+     "grate_z_m": 1.921,
+     "node_ground_m": 1.9210094213485718,
+     "volume_m3": 0,
+     "ll": [
+      -73.93780335717449,
+      40.788182941229536
+     ]
+    },
+    {
+     "inlet": 76,
+     "node": "J54",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.325,
+     "grate_z_m": 2.703,
+     "node_ground_m": 2.905596971511841,
+     "volume_m3": 36.4,
+     "ll": [
+      -73.94226781092874,
+      40.790665214585154
+     ]
+    },
+    {
+     "inlet": 81,
+     "node": "J57",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.338,
+     "grate_z_m": 2.691,
+     "node_ground_m": 2.9537808895111084,
+     "volume_m3": 64.5,
+     "ll": [
+      -73.94107037326266,
+      40.78844718769737
+     ]
+    },
+    {
+     "inlet": 84,
+     "node": "J60",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.419,
+     "grate_z_m": 2.68,
+     "node_ground_m": 3.030794382095337,
+     "volume_m3": 56.9,
+     "ll": [
+      -73.942674029515,
+      40.790461745995565
+     ]
+    },
+    {
+     "inlet": 85,
+     "node": "J60",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.489,
+     "grate_z_m": 2.609,
+     "node_ground_m": 3.030794382095337,
+     "volume_m3": 44.5,
+     "ll": [
+      -73.94243686841696,
+      40.790468580798034
+     ]
+    },
+    {
+     "inlet": 88,
+     "node": "J61",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.534,
+     "grate_z_m": 3.109,
+     "node_ground_m": 3.531669855117798,
+     "volume_m3": 98.9,
+     "ll": [
+      -73.94043793809155,
+      40.793188775939164
+     ]
+    },
+    {
+     "inlet": 89,
+     "node": "J61",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.369,
+     "grate_z_m": 3.274,
+     "node_ground_m": 3.531669855117798,
+     "volume_m3": 92.1,
+     "ll": [
+      -73.94063797988716,
+      40.79328069615452
+     ]
+    },
+    {
+     "inlet": 98,
+     "node": "J69",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.471,
+     "grate_z_m": 2.475,
+     "node_ground_m": 2.8800034523010254,
+     "volume_m3": 3.3,
+     "ll": [
+      -73.94128454148239,
+      40.7883951029946
+     ]
+    },
+    {
+     "inlet": 99,
+     "node": "J69",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.384,
+     "grate_z_m": 2.562,
+     "node_ground_m": 2.8800034523010254,
+     "volume_m3": 23.5,
+     "ll": [
+      -73.94119030950327,
+      40.788358204939804
+     ]
+    },
+    {
+     "inlet": 101,
+     "node": "J69",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.488,
+     "grate_z_m": 2.457,
+     "node_ground_m": 2.8800034523010254,
+     "volume_m3": 9.3,
+     "ll": [
+      -73.94115361324803,
+      40.78842993492598
+     ]
+    },
+    {
+     "inlet": 103,
+     "node": "J69",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.417,
+     "grate_z_m": 2.528,
+     "node_ground_m": 2.8800034523010254,
+     "volume_m3": 149.6,
+     "ll": [
+      -73.9412479883777,
+      40.78845782598206
+     ]
+    },
+    {
+     "inlet": 125,
+     "node": "J86",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.327,
+     "grate_z_m": 2.848,
+     "node_ground_m": 3.124091148376465,
+     "volume_m3": 68.9,
+     "ll": [
+      -73.94025848611182,
+      40.78956577627273
+     ]
+    },
+    {
+     "inlet": 127,
+     "node": "J86",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.314,
+     "grate_z_m": 2.861,
+     "node_ground_m": 3.124091148376465,
+     "volume_m3": 17.4,
+     "ll": [
+      -73.9400104800269,
+      40.78950944810929
+     ]
+    },
+    {
+     "inlet": 128,
+     "node": "J86",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.588,
+     "grate_z_m": 2.587,
+     "node_ground_m": 3.124091148376465,
+     "volume_m3": 79.2,
+     "ll": [
+      -73.9399632203571,
+      40.789500005593084
+     ]
+    },
+    {
+     "inlet": 130,
+     "node": "J87",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.37,
+     "grate_z_m": 2.634,
+     "node_ground_m": 2.9355084896087646,
+     "volume_m3": 50,
+     "ll": [
+      -73.94256251260282,
+      40.79076700756348
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/PLUVCB-S1-gunhill-2025-10-30/runs/2026-12-11_141355_2025-10-30-Existing-conditions",
+   "project": "PLUVCB-S1-gunhill-2025-10-30",
+   "scenario": "Existing conditions",
+   "commit": "21ef90a454c1+dirty.9269db16",
+   "inlets": 128,
+   "synthetic": 0,
+   "real": 128,
+   "capture_m3": 8419,
+   "n_W": 0,
+   "n_D": 10,
+   "n_any": 10,
+   "share_W": 0,
+   "share_D": 0.1393,
+   "share_any": 0.1393,
+   "flagged": [
+    {
+     "inlet": 4,
+     "node": "J4",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.398,
+     "grate_z_m": 4.743,
+     "node_ground_m": 5.086066246032715,
+     "volume_m3": 377.6,
+     "ll": [
+      -73.835920044619,
+      40.864914090807446
+     ]
+    },
+    {
+     "inlet": 12,
+     "node": "J11",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.356,
+     "grate_z_m": 7.61,
+     "node_ground_m": 7.807236194610596,
+     "volume_m3": 2.3,
+     "ll": [
+      -73.83687659521865,
+      40.86517597035752
+     ]
+    },
+    {
+     "inlet": 25,
+     "node": "J22",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.623,
+     "grate_z_m": 7.693,
+     "node_ground_m": 8.198390007019043,
+     "volume_m3": 12.6,
+     "ll": [
+      -73.83690982268793,
+      40.86531142813528
+     ]
+    },
+    {
+     "inlet": 30,
+     "node": "J26",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.73,
+     "grate_z_m": 8.392,
+     "node_ground_m": 8.964242935180664,
+     "volume_m3": 33.4,
+     "ll": [
+      -73.83711387108461,
+      40.86517836297813
+     ]
+    },
+    {
+     "inlet": 31,
+     "node": "J26",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.9,
+     "grate_z_m": 8.222,
+     "node_ground_m": 8.964242935180664,
+     "volume_m3": 42.9,
+     "ll": [
+      -73.83710468593088,
+      40.865025131310404
+     ]
+    },
+    {
+     "inlet": 44,
+     "node": "J38",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.302,
+     "grate_z_m": 4.715,
+     "node_ground_m": 4.9376349449157715,
+     "volume_m3": 40.9,
+     "ll": [
+      -73.83593495873379,
+      40.8627072369452
+     ]
+    },
+    {
+     "inlet": 47,
+     "node": "J40",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.336,
+     "grate_z_m": 4.304,
+     "node_ground_m": 4.579438209533691,
+     "volume_m3": 571.5,
+     "ll": [
+      -73.83395416863844,
+      40.866047279178076
+     ]
+    },
+    {
+     "inlet": 67,
+     "node": "J57",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.531,
+     "grate_z_m": 3.603,
+     "node_ground_m": 4.036223411560059,
+     "volume_m3": 26.2,
+     "ll": [
+      -73.83166764042585,
+      40.86246590889586
+     ]
+    },
+    {
+     "inlet": 96,
+     "node": "J83",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.303,
+     "grate_z_m": 7.714,
+     "node_ground_m": 7.92161226272583,
+     "volume_m3": 6.2,
+     "ll": [
+      -73.83702420621795,
+      40.865555802413965
+     ]
+    },
+    {
+     "inlet": 124,
+     "node": "J102",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.414,
+     "grate_z_m": 3.6,
+     "node_ground_m": 3.798232316970825,
+     "volume_m3": 59.3,
+     "ll": [
+      -73.83222044873328,
+      40.86679543293805
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/PLUVCB-S1-linden-2025-10-30/runs/2026-12-11_071113_2025-10-30-Existing-conditions",
+   "project": "PLUVCB-S1-linden-2025-10-30",
+   "scenario": "Existing conditions",
+   "commit": "21ef90a454c1+dirty.9269db16",
+   "inlets": 156,
+   "synthetic": 0,
+   "real": 156,
+   "capture_m3": 6720.2,
+   "n_W": 0,
+   "n_D": 26,
+   "n_any": 26,
+   "share_W": 0,
+   "share_D": 0.4477,
+   "share_any": 0.4477,
+   "flagged": [
+    {
+     "inlet": 7,
+     "node": "J6",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.427,
+     "grate_z_m": 1.506,
+     "node_ground_m": 1.856865644454956,
+     "volume_m3": 608.7,
+     "ll": [
+      -73.83362634636009,
+      40.7717095956259
+     ]
+    },
+    {
+     "inlet": 8,
+     "node": "J6",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.354,
+     "grate_z_m": 1.579,
+     "node_ground_m": 1.856865644454956,
+     "volume_m3": 277.8,
+     "ll": [
+      -73.8333887733982,
+      40.77174322722269
+     ]
+    },
+    {
+     "inlet": 14,
+     "node": "J10",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.467,
+     "grate_z_m": 2.626,
+     "node_ground_m": 2.9604451656341553,
+     "volume_m3": 131.3,
+     "ll": [
+      -73.83300900741393,
+      40.771099796451935
+     ]
+    },
+    {
+     "inlet": 21,
+     "node": "J16",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.89,
+     "grate_z_m": 5.938,
+     "node_ground_m": 5.937809467315674,
+     "volume_m3": 0,
+     "ll": [
+      -73.83258379844244,
+      40.7716990526467
+     ]
+    },
+    {
+     "inlet": 23,
+     "node": "J18",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.341,
+     "grate_z_m": 5.232,
+     "node_ground_m": 5.232241153717041,
+     "volume_m3": 0,
+     "ll": [
+      -73.83228020818855,
+      40.77211937167836
+     ]
+    },
+    {
+     "inlet": 32,
+     "node": "J26",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.84,
+     "grate_z_m": 6.234,
+     "node_ground_m": 6.233888149261475,
+     "volume_m3": 0,
+     "ll": [
+      -73.83411597711668,
+      40.77081371193368
+     ]
+    },
+    {
+     "inlet": 41,
+     "node": "J31",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.657,
+     "grate_z_m": 2.513,
+     "node_ground_m": 2.994152069091797,
+     "volume_m3": 32.9,
+     "ll": [
+      -73.83708883415035,
+      40.77292463294202
+     ]
+    },
+    {
+     "inlet": 45,
+     "node": "J35",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.544,
+     "grate_z_m": 2.973,
+     "node_ground_m": 3.5131125450134277,
+     "volume_m3": 297.8,
+     "ll": [
+      -73.83160316917085,
+      40.77153598583453
+     ]
+    },
+    {
+     "inlet": 46,
+     "node": "J35",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.481,
+     "grate_z_m": 3.036,
+     "node_ground_m": 3.5131125450134277,
+     "volume_m3": 6.6,
+     "ll": [
+      -73.83143730978925,
+      40.771534306270375
+     ]
+    },
+    {
+     "inlet": 60,
+     "node": "J44",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.308,
+     "grate_z_m": 3.531,
+     "node_ground_m": 3.530759811401367,
+     "volume_m3": 0,
+     "ll": [
+      -73.83644863869925,
+      40.77158494792239
+     ]
+    },
+    {
+     "inlet": 61,
+     "node": "J45",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.783,
+     "grate_z_m": 2.368,
+     "node_ground_m": 2.9642364978790283,
+     "volume_m3": 59.8,
+     "ll": [
+      -73.83717584893488,
+      40.77269129358453
+     ]
+    },
+    {
+     "inlet": 100,
+     "node": "J79",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.439,
+     "grate_z_m": 3.074,
+     "node_ground_m": 3.3990323543548584,
+     "volume_m3": 55.9,
+     "ll": [
+      -73.8306280690718,
+      40.7703820517261
+     ]
+    },
+    {
+     "inlet": 101,
+     "node": "J79",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.387,
+     "grate_z_m": 3.126,
+     "node_ground_m": 3.3990323543548584,
+     "volume_m3": 46.7,
+     "ll": [
+      -73.83041735217783,
+      40.77023578300183
+     ]
+    },
+    {
+     "inlet": 102,
+     "node": "J79",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.371,
+     "grate_z_m": 3.142,
+     "node_ground_m": 3.3990323543548584,
+     "volume_m3": 55.2,
+     "ll": [
+      -73.83044230943027,
+      40.770163969410746
+     ]
+    },
+    {
+     "inlet": 103,
+     "node": "J79",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.398,
+     "grate_z_m": 3.115,
+     "node_ground_m": 3.3990323543548584,
+     "volume_m3": 51.9,
+     "ll": [
+      -73.8306574476873,
+      40.77005804995599
+     ]
+    },
+    {
+     "inlet": 120,
+     "node": "J96",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.314,
+     "grate_z_m": 3.456,
+     "node_ground_m": 3.608447551727295,
+     "volume_m3": 31.9,
+     "ll": [
+      -73.8314184856668,
+      40.769903609922125
+     ]
+    },
+    {
+     "inlet": 121,
+     "node": "J96",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.456,
+     "grate_z_m": 3.313,
+     "node_ground_m": 3.608447551727295,
+     "volume_m3": 40.7,
+     "ll": [
+      -73.83160898129998,
+      40.769851489037244
+     ]
+    },
+    {
+     "inlet": 127,
+     "node": "J98",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.323,
+     "grate_z_m": 1.816,
+     "node_ground_m": 2.013214588165283,
+     "volume_m3": 333.1,
+     "ll": [
+      -73.83070185245433,
+      40.773607776771144
+     ]
+    },
+    {
+     "inlet": 128,
+     "node": "J99",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.443,
+     "grate_z_m": 2.345,
+     "node_ground_m": 2.7209129333496094,
+     "volume_m3": 47.6,
+     "ll": [
+      -73.8369596126253,
+      40.77286027231741
+     ]
+    },
+    {
+     "inlet": 129,
+     "node": "J99",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.338,
+     "grate_z_m": 2.451,
+     "node_ground_m": 2.7209129333496094,
+     "volume_m3": 116.9,
+     "ll": [
+      -73.8368550285761,
+      40.77274210999266
+     ]
+    },
+    {
+     "inlet": 130,
+     "node": "J100",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.308,
+     "grate_z_m": 1.762,
+     "node_ground_m": 1.946359395980835,
+     "volume_m3": 305.9,
+     "ll": [
+      -73.83364008370351,
+      40.77160163466265
+     ]
+    },
+    {
+     "inlet": 137,
+     "node": "J103",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.473,
+     "grate_z_m": 2.058,
+     "node_ground_m": 2.381387948989868,
+     "volume_m3": 48.5,
+     "ll": [
+      -73.8354930581647,
+      40.77066546782445
+     ]
+    },
+    {
+     "inlet": 138,
+     "node": "J104",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.393,
+     "grate_z_m": 2.166,
+     "node_ground_m": 2.500223398208618,
+     "volume_m3": 125.9,
+     "ll": [
+      -73.83584117926458,
+      40.77040773920444
+     ]
+    },
+    {
+     "inlet": 144,
+     "node": "J106",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.451,
+     "grate_z_m": 2.732,
+     "node_ground_m": 2.9970016479492188,
+     "volume_m3": 20.6,
+     "ll": [
+      -73.83695137801973,
+      40.77265299799376
+     ]
+    },
+    {
+     "inlet": 146,
+     "node": "J107",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.354,
+     "grate_z_m": 2.024,
+     "node_ground_m": 2.2911410331726074,
+     "volume_m3": 312.1,
+     "ll": [
+      -73.83550474786604,
+      40.77067459411662
+     ]
+    },
+    {
+     "inlet": 153,
+     "node": "J112",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.979,
+     "grate_z_m": 1.304,
+     "node_ground_m": 2.1624648571014404,
+     "volume_m3": 1,
+     "ll": [
+      -73.83477443820482,
+      40.77449575663349
+     ]
+    }
+   ]
+  },
+  {
+   "run": "C:/Users/kylew/Documents/FloodSim Projects/PLUVCB-S2-linden-2025-10-30/runs/2026-12-11_072255_2025-10-30-Existing-conditions",
+   "project": "PLUVCB-S2-linden-2025-10-30",
+   "scenario": "Existing conditions",
+   "commit": "c7a97227e441+dirty.9269db16",
+   "inlets": 140,
+   "synthetic": 0,
+   "real": 140,
+   "capture_m3": 6735.1,
+   "n_W": 0,
+   "n_D": 21,
+   "n_any": 22,
+   "share_W": 0,
+   "share_D": 0.2483,
+   "share_any": 0.2484,
+   "flagged": [
+    {
+     "inlet": 10,
+     "node": "J9",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.89,
+     "grate_z_m": 5.938,
+     "node_ground_m": 5.937809467315674,
+     "volume_m3": 0,
+     "ll": [
+      -73.83258379844244,
+      40.7716990526467
+     ]
+    },
+    {
+     "inlet": 12,
+     "node": "J11",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.341,
+     "grate_z_m": 5.232,
+     "node_ground_m": 5.232241153717041,
+     "volume_m3": 0,
+     "ll": [
+      -73.83228020818855,
+      40.77211937167836
+     ]
+    },
+    {
+     "inlet": 14,
+     "node": "J13",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.321,
+     "grate_z_m": 1.762,
+     "node_ground_m": 1.9520621299743652,
+     "volume_m3": 305.9,
+     "ll": [
+      -73.83364008370351,
+      40.77160163466265
+     ]
+    },
+    {
+     "inlet": 21,
+     "node": "J17",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.309,
+     "grate_z_m": 2.024,
+     "node_ground_m": 2.2716424465179443,
+     "volume_m3": 312.1,
+     "ll": [
+      -73.83550474786604,
+      40.77067459411662
+     ]
+    },
+    {
+     "inlet": 23,
+     "node": "J18",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.84,
+     "grate_z_m": 6.234,
+     "node_ground_m": 6.233888149261475,
+     "volume_m3": 0,
+     "ll": [
+      -73.83411597711668,
+      40.77081371193368
+     ]
+    },
+    {
+     "inlet": 33,
+     "node": "J26",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.502,
+     "grate_z_m": 2.973,
+     "node_ground_m": 3.274418354034424,
+     "volume_m3": 80.5,
+     "ll": [
+      -73.83160316917085,
+      40.77153598583453
+     ]
+    },
+    {
+     "inlet": 34,
+     "node": "J26",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.439,
+     "grate_z_m": 3.036,
+     "node_ground_m": 3.274418354034424,
+     "volume_m3": 6.6,
+     "ll": [
+      -73.83143730978925,
+      40.771534306270375
+     ]
+    },
+    {
+     "inlet": 47,
+     "node": "J33",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.486,
+     "grate_z_m": 2.058,
+     "node_ground_m": 2.330237865447998,
+     "volume_m3": 48.5,
+     "ll": [
+      -73.8354930581647,
+      40.77066546782445
+     ]
+    },
+    {
+     "inlet": 67,
+     "node": "J46",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.304,
+     "grate_z_m": 2.166,
+     "node_ground_m": 2.356046438217163,
+     "volume_m3": 125.9,
+     "ll": [
+      -73.83584117926458,
+      40.77040773920444
+     ]
+    },
+    {
+     "inlet": 81,
+     "node": "J58",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.783,
+     "grate_z_m": 2.368,
+     "node_ground_m": 2.9642364978790283,
+     "volume_m3": 59.7,
+     "ll": [
+      -73.83717584893488,
+      40.77269129358453
+     ]
+    },
+    {
+     "inlet": 90,
+     "node": "J64",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.366,
+     "grate_z_m": 1.816,
+     "node_ground_m": 1.9903298616409302,
+     "volume_m3": 333.1,
+     "ll": [
+      -73.83070185245433,
+      40.773607776771144
+     ]
+    },
+    {
+     "inlet": 102,
+     "node": "J71",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.387,
+     "grate_z_m": 3.126,
+     "node_ground_m": 3.3990323543548584,
+     "volume_m3": 46.7,
+     "ll": [
+      -73.83041735217783,
+      40.77023578300183
+     ]
+    },
+    {
+     "inlet": 106,
+     "node": "J75",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.378,
+     "grate_z_m": 3.115,
+     "node_ground_m": 3.4823570251464844,
+     "volume_m3": 51.9,
+     "ll": [
+      -73.8306574476873,
+      40.77005804995599
+     ]
+    },
+    {
+     "inlet": 114,
+     "node": "J81",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.3,
+     "grate_z_m": 2.068,
+     "node_ground_m": 2.2356016635894775,
+     "volume_m3": 0.2,
+     "ll": [
+      -73.83463116475757,
+      40.77455736791802
+     ]
+    },
+    {
+     "inlet": 115,
+     "node": "J81",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 1.064,
+     "grate_z_m": 1.304,
+     "node_ground_m": 2.2356016635894775,
+     "volume_m3": 1,
+     "ll": [
+      -73.83477443820482,
+      40.77449575663349
+     ]
+    },
+    {
+     "inlet": 119,
+     "node": "J85",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.581,
+     "grate_z_m": 2.404,
+     "node_ground_m": 2.7997450828552246,
+     "volume_m3": 10.1,
+     "ll": [
+      -73.8373251534382,
+      40.77296304765408
+     ]
+    },
+    {
+     "inlet": 120,
+     "node": "J85",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.472,
+     "grate_z_m": 2.513,
+     "node_ground_m": 2.7997450828552246,
+     "volume_m3": 32.9,
+     "ll": [
+      -73.83708883415035,
+      40.77292463294202
+     ]
+    },
+    {
+     "inlet": 123,
+     "node": "J88",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.415,
+     "grate_z_m": 2.345,
+     "node_ground_m": 2.7209129333496094,
+     "volume_m3": 47.6,
+     "ll": [
+      -73.8369596126253,
+      40.77286027231741
+     ]
+    },
+    {
+     "inlet": 124,
+     "node": "J88",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.309,
+     "grate_z_m": 2.451,
+     "node_ground_m": 2.7209129333496094,
+     "volume_m3": 116.9,
+     "ll": [
+      -73.8368550285761,
+      40.77274210999266
+     ]
+    },
+    {
+     "inlet": 134,
+     "node": "J100",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.314,
+     "grate_z_m": 3.456,
+     "node_ground_m": 3.608447551727295,
+     "volume_m3": 31.9,
+     "ll": [
+      -73.8314184856668,
+      40.769903609922125
+     ]
+    },
+    {
+     "inlet": 135,
+     "node": "J100",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.456,
+     "grate_z_m": 3.313,
+     "node_ground_m": 3.608447551727295,
+     "volume_m3": 40.7,
+     "ll": [
+      -73.83160898129998,
+      40.769851489037244
+     ]
+    },
+    {
+     "inlet": 137,
+     "node": "J102",
+     "kind": "real",
+     "W1_nlcd": null,
+     "W2_line": false,
+     "D_drop_m": 0.451,
+     "grate_z_m": 2.732,
+     "node_ground_m": 2.9970016479492188,
+     "volume_m3": 20.6,
+     "ll": [
+      -73.83695137801973,
+      40.77265299799376
+     ]
+    }
+   ]
+  }
+ ]
+}

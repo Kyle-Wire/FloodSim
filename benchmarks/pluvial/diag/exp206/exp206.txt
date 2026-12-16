@@ -1,0 +1,10 @@
+BK - Ocean Pkwy/Avenue W gap 6.47 d_H 1.8 runs 5
+BK - Utica Ave/Rutland Rd gap -8.71 d_H 2.7 runs 5
+BK - Wallabout St/Throop Ave gap 8.26 d_H 2.9 runs 2
+BX - E Gun Hill Rd/ Gunther Ave gap -13.15 d_H 6.4 runs 3
+M - E 108th St/1st Ave gap 2.89 d_H 1.3 runs 3
+M - W 125th St/12th Ave gap -6.35 d_H 2.0 runs 2
+Q - 133rd St/97th Ave gap 34.82 d_H 5.9 runs 2
+Q - 51st Ave/Jacobus St gap 18.56 d_H 9.0 runs 3
+Q - Bell Blvd / Northern Blvd gap 5.75 d_H 3.3 runs 5
+Q - Linden Pl/ 28th Ave gap 2.99 d_H 0.9 runs 4

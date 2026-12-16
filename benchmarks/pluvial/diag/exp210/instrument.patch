@@ -1,0 +1,46 @@
+diff --git a/app/map.js b/app/map.js
+index 669c137..075d6f5 100644
+--- a/app/map.js
++++ b/app/map.js
+@@ -124,7 +124,7 @@ let runGen = 0; // never reset: stopRun clears `run`, so a fresh run must not re
+ const ws = { last: null, busy: null }; // the area's watershed, once traced
+ 
+ // ------------------------------------------------------------------ WebGPU
+-async function initGPU() {
++async function initGPU() { device = { limits: { maxStorageBuffersPerShaderStage: 10, maxStorageBufferBindingSize: 2 ** 31, maxBufferSize: 2 ** 31 } }; setEngine(false, 'build-only stub: no GPU (EXP-2026-210)'); return;
+   try {
+     if (!navigator.gpu) throw new Error('WebGPU not available in this browser');
+     const a = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+@@ -4810,6 +4810,7 @@ const projects = initProjects({ capture: captureProject, layer: () => infra.laye
+   if (pf) projects.open(pf).then(built).then(() => batchUI.opened({ auto: qp.get('batch') === 'run' })).then(st => { window.__batchDone = { ok: true, study: st }; })
+     .catch(e => { log('Opening the project failed: ' + e.message, 'err'); window.__batchDone = { ok: false, error: e.message }; });
+ }
++window.__exp210 = { makeNetwork, utilityData, toCells, utilOpts: UTIL_OPTS, get run() { return run; }, get model() { return model; } };
+ window.__floodsim = { batchUI, analyzeRecord, eadFamily, checksOf, loadSaved, damageAssets, saveCheckpoint: () => saveCheckpoint(run), resumeCheckpoint: () => resumeCheckpoint(run), get run() { return run; }, get model() { return model; }, nc, rollLive, captureProject, get records() { return records; }, map, setArea, infra, design, projects, buildPackage, runFiles, rasFiles, reportUI, compareUI, runWindowPair,
+   // emulator studies driven headless (tools/emulator-runs.mjs): one training run with overrides, the parameters on offer, a design's build log
+   runAt, emuParams, designLog: (scName, values) => designAt(scName, values).log }; // console debugging
+diff --git a/server/server.mjs b/server/server.mjs
+index 2f24c35..fa50dc5 100644
+--- a/server/server.mjs
++++ b/server/server.mjs
+@@ -19,7 +19,7 @@ import { extname, join, normalize } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ 
+ const root = fileURLToPath(new URL('..', import.meta.url));
+-const cacheDir = join(root, '.cache');
++const cacheDir = process.env.FLOODSIM_CACHE_DIR || join(root, '.cache');
+ const port = Number(process.env.PORT || process.argv[2] || 8766);
+ 
+ const ALLOW = new Set([
+@@ -108,6 +108,11 @@ async function proxy(req, res) {
+     res.writeHead(200, { 'content-type': JSON.parse(meta).type, 'x-cache': 'hit' });
+     return res.end(data);
+   } catch { /* miss */ }
++  for (const src of (process.env.FLOODSIM_CACHE_SRC || '').split(';').filter(Boolean)) { try { const sf = join(src, key), [d, m] = await Promise.all([readFile(sf), readFile(sf + '.json', 'utf8')]);
++    await mkdir(cacheDir, { recursive: true }); await Promise.all([writeFile(file, d), writeFile(file + '.json', m)]);
++    if (process.env.FLOODSIM_CACHE_LOG) await appendFile(process.env.FLOODSIM_CACHE_LOG, JSON.stringify({ key, bytes: d.length, from: src, url: u.href.slice(0, 300) }) + '\n');
++    res.writeHead(200, { 'content-type': JSON.parse(m).type, 'x-cache': 'copied' }); return res.end(d); } catch { /* not in this source cache */ } }
++  console.warn('[exp210] cache miss ' + key + ' ' + method + ' ' + u.href.slice(0, 200));
+   // OpenStreetMap from extracts on this computer (FLOODSIM_OSM_DIR, tools/osm_local.py) before any public Overpass
+   // server: the answer is cached under the request's own key, so the app and its cache see an ordinary Overpass answer
+   if (OSM_DIR && /overpass/.test(host) && method === 'POST') {

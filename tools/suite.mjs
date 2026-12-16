@@ -78,6 +78,13 @@ export function runStudy(folder, jobs, { url = null, headed = false } = {}) {
   return JSON.parse(readFileSync(path, 'utf8'));
 }
 
+/** Core cycle 5: open the project headless, load its storm and run nothing (tools/batch.mjs --check). Call before the GPU
+ *  gate, so a failed data fetch (NWIS 502) stops the queue instead of starting a run with no storm. → { ok, status } */
+export function checkStorm(folder, { url = null } = {}) {
+  const r = spawnSync(process.execPath, [join(root, 'tools', 'batch.mjs'), folder, '--check', ...(url ? ['--url', url] : [])], { stdio: 'inherit' });
+  return { ok: r.status === 0, status: r.status };
+}
+
 /**
  * Whether a batch.json already in a project is this study: the same jobs (ids and labels in order) from the same project
  * inputs. A study of the same jobs made before the project's settings changed is not (the Charlotte cases, Nov 2026: a

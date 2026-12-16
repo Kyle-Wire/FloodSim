@@ -1,0 +1,7161 @@
+real basins (S1 rule): {"basins_in_file":157,"basins_used":146,"dropped_over_30m":4,"inlets":202,"nodes":166,"pipes":145,"outfalls":21,"run_nodes_matched_by_position":"117 of 117","max_abs_invert_diff_m":0.0005,"pipe_D_lists_equal":false,"pipes_run_vs_real":[96,124],"length_by_D_run":{"0.3":150.7,"0.525":859.7,"0.375":480.6,"0.6":460.1,"0.75":256.8,"0.45":655.5,"0.675":543.5,"0.9":401.9,"1.05":35.3},"length_by_D_real":{"0.3":149.7,"0.525":857.8,"0.375":480.3,"0.6":460.1,"0.75":256.8,"0.45":655.4,"0.675":543,"0.9":398.3,"1.05":35.1}}
+cache misses 0 soils 10 nlcd true inlets 202 nodes 166 returns 0
+toINP(assumed) vs run network.inp: {"lines_run":550,"lines_toINP":550,"differing":172,"first_diff":["J1               3.794      1.575      0          30         0","J1               3.719      1.650      0          30         0"]}
+EXP-211 lows: dip (road)  {"z":3.116182804107666,"d":6.916366692850756} read (open) {"z":3.0152013301849365,"d":6.653129506853737} offsite outlets 21 of 21 outfalls
+EXP-211 trunk: {"mode":"trunk hydrograph (A2 timing)","first_rain_s":0,"a_m":0.7,"dip_low_m":3.116,"dip_low_dist_m":6.9,"L_m":3.816,"rain_onset_s":48240,"peak_hour_s":[51840,55440],"peak_hour_mm":29.3,"rise_start_s":48240,"rise_end_s":57240,"hold_end_s":59040,"fall_end_s":66240,"storm_start_utc":"2025-10-30T04:04:00.000Z","outlets":21}
+coupler: twoWay true follow true capture true grate opt {"spacing":60,"splitLong":false,"gutterDrop":null,"cover":1.2,"minSlope":0.005,"n":0.013,"designARI":10,"inletTime":10,"pipeVel":1,"fallbackIntensity":100,"inletArea":0.2,"inletPerim":2,"Cw":0.5,"Co":0.6,"capture":"hec22","grateW":0.6,"grateL":0.9,"continuation":100,"grateMerge":12,"surDepth":0,"realInlets":[{"lon":-73.94512764231906,"lat":40.702654298562365,"open":1,"crest":null},{"lon":-73.94638261835158,"lat":40.70320015721883,"open":1,"crest":null},{"lon":-73.94426378554216,"lat":40.70370443627668,"open":1,"crest":null},{"lon":-73.94948574838445,"lat":40.70216153782817,"open":1,"crest":null},{"lon":-73.94991202384348,"lat":40.699918099355834,"open":1,"crest":null},{"lon":-73.94758004622436,"lat":40.703455665941185,"open":1,"crest":null},{"lon":-73.94554610338298,"lat":40.70164853118704,"open":1,"crest":null},{"lon":-73.94800736280901,"lat":40.701028634070525,"open":1,"crest":null},{"lon":-73.94625151348994,"lat":40.7031393771888,"open":1,"crest":null},{"lon":-73.9461284911401,"lat":40.70226026393428,"open":1,"crest":null},{"lon":-73.94545232554886,"lat":40.70269073842106,"open":1,"crest":null},{"lon":-73.94766462898357,"lat":40.703325847647804,"open":1,"crest":null},{"lon":-73.94563854187757,"lat":40.70173042710616,"open":1,"crest":null},{"lon":-73.94412875308689,"lat":40.70294972629966,"open":1,"crest":null},{"lon":-73.950186634517,"lat":40.70075043370377,"open":1,"crest":null},{"lon":-73.94574280497442,"lat":40.7016626188183,"open":1,"crest":null},{"lon":-73.94410889952084,"lat":40.70285538097965,"open":1,"crest":null},{"lon":-73.94691882153309,"lat":40.702709617468244,"open":1,"crest":null},{"lon":-73.94637375737075,"lat":40.702224373448786,"open":1,"crest":null},{"lon":-73.9503477062934,"lat":40.70339675199816,"open":1,"crest":null},{"lon":-73.95016246055621,"lat":40.701740870248436,"open":1,"crest":null},{"lon":-73.94728888389706,"lat":40.69999100918333,"open":1,"crest":null},{"lon":-73.94936435600587,"lat":40.70223885120834,"open":1,"crest":null},{"lon":-73.94628982090438,"lat":40.70214644635941,"open":1,"crest":null},{"lon":-73.94396102032655,"lat":40.70223455280163,"open":1,"crest":null},{"lon":-73.9441551240945,"lat":40.70357982065643,"open":1,"crest":null},{"lon":-73.94565593958224,"lat":40.701579453414475,"open":1,"crest":null},{"lon":-73.94500952617483,"lat":40.70116742457822,"open":1,"crest":null},{"lon":-73.94765691237667,"lat":40.703390431218956,"open":1,"crest":null},{"lon":-73.94737668174236,"lat":40.700462717486424,"open":1,"crest":null},{"lon":-73.94754006281121,"lat":40.703410096418594,"open":1,"crest":null},{"lon":-73.9455571300929,"lat":40.702751187163464,"open":1,"crest":null},{"lon":-73.94620568033281,"lat":40.70232349141178,"open":1,"crest":null},{"lon":-73.94747233166433,"lat":40.70345122081923,"open":1,"crest":null},{"lon":-73.94400294185417,"lat":40.70211027674493,"open":1,"crest":null},{"lon":-73.94416562072068,"lat":40.70365536718758,"open":1,"crest":null},{"lon":-73.9469292375693,"lat":40.70286886590031,"open":1,"crest":null},{"lon":-73.946844880609,"lat":40.7028817885821,"open":1,"crest":null},{"lon":-73.95038123859585,"lat":40.70045744778319,"open":1,"crest":null},{"lon":-73.95032028161386,"lat":40.702896083381006,"open":1,"crest":null},{"lon":-73.94688434098533,"lat":40.7026946999534,"open":1,"crest":null},{"lon":-73.94464266053333,"lat":40.70223721268339,"open":1,"crest":null},{"lon":-73.94858858805071,"lat":40.70154820439797,"open":1,"crest":null},{"lon":-73.95023496214658,"lat":40.69990700895126,"open":1,"crest":null},{"lon":-73.9444575066616,"lat":40.70066492048745,"open":1,"crest":null},{"lon":-73.9486306801508,"lat":40.69989149912254,"open":1,"crest":null},{"lon":-73.94479421154695,"lat":40.70226782126841,"open":1,"crest":null},{"lon":-73.94708550201715,"lat":40.703575597807095,"open":1,"crest":null},{"lon":-73.94700391303107,"lat":40.702792742387494,"open":1,"crest":null},{"lon":-73.94744950211926,"lat":40.70013901265955,"open":1,"crest":null},{"lon":-73.94636449080885,"lat":40.70026879608081,"open":1,"crest":null},{"lon":-73.94829272662591,"lat":40.70004340897289,"open":1,"crest":null},{"lon":-73.94491146147226,"lat":40.701085286385464,"open":1,"crest":null},{"lon":-73.94989508645628,"lat":40.70271481397649,"open":1,"crest":null},{"lon":-73.94991371638417,"lat":40.70285589453763,"open":1,"crest":null},{"lon":-73.9459993866757,"lat":40.70039724430891,"open":1,"crest":null},{"lon":-73.9481896085398,"lat":40.70091234611213,"open":1,"crest":null},{"lon":-73.948085663272,"lat":40.700918970979366,"open":1,"crest":null},{"lon":-73.95040155457237,"lat":40.705453920463995,"open":1,"crest":null},{"lon":-73.94437108631833,"lat":40.70499981842933,"open":1,"crest":null},{"lon":-73.94441797977011,"lat":40.70507129116076,"open":1,"crest":null},{"lon":-73.94449648581949,"lat":40.70511737302578,"open":1,"crest":null},{"lon":-73.9463279003837,"lat":40.70331802791217,"open":1,"crest":null},{"lon":-73.94776767433363,"lat":40.70471844431407,"open":1,"crest":null},{"lon":-73.9439500468211,"lat":40.70184779947529,"open":1,"crest":null},{"lon":-73.94627375675125,"lat":40.702277288722286,"open":1,"crest":null},{"lon":-73.94502749352687,"lat":40.70101559542395,"open":1,"crest":null},{"lon":-73.94885541794565,"lat":40.70159764397744,"open":1,"crest":null},{"lon":-73.9467524649731,"lat":40.70282928186386,"open":1,"crest":null},{"lon":-73.94805981104196,"lat":40.7039006718614,"open":1,"crest":null},{"lon":-73.94436183590065,"lat":40.70437049803111,"open":1,"crest":null},{"lon":-73.94430196705684,"lat":40.70289197611039,"open":1,"crest":null},{"lon":-73.94383783134465,"lat":40.70178628671445,"open":1,"crest":null},{"lon":-73.94443380810168,"lat":40.70369246374454,"open":1,"crest":null},{"lon":-73.95015712953592,"lat":40.702554896920255,"open":1,"crest":null},{"lon":-73.94423227220902,"lat":40.70350592395563,"open":1,"crest":null},{"lon":-73.94620332247207,"lat":40.70221920759008,"open":1,"crest":null},{"lon":-73.94736727787789,"lat":40.7000396740924,"open":1,"crest":null},{"lon":-73.94691052192496,"lat":40.702838817454406,"open":1,"crest":null},{"lon":-73.9442472235301,"lat":40.70060535399936,"open":1,"crest":null},{"lon":-73.94393820010627,"lat":40.70216248581451,"open":1,"crest":null},{"lon":-73.94439704766053,"lat":40.70345376776208,"open":1,"crest":null},{"lon":-73.94614594136641,"lat":40.702172097039494,"open":1,"crest":null},{"lon":-73.94746606953488,"lat":40.7005435214318,"open":1,"crest":null},{"lon":-73.94454405075138,"lat":40.70435982264114,"open":1,"crest":null},{"lon":-73.94677525132536,"lat":40.702732388169984,"open":1,"crest":null},{"lon":-73.95041526971849,"lat":40.70057085699087,"open":1,"crest":null},{"lon":-73.94827686888952,"lat":40.70392927069826,"open":1,"crest":null},{"lon":-73.9457444332796,"lat":40.70350529898657,"open":1,"crest":null},{"lon":-73.94702967989446,"lat":40.70371890131758,"open":1,"crest":null},{"lon":-73.94574617499657,"lat":40.70337315059567,"open":1,"crest":null},{"lon":-73.94816381331744,"lat":40.70008728482171,"open":1,"crest":null},{"lon":-73.9460025263855,"lat":40.703489742800734,"open":1,"crest":null},{"lon":-73.94791782638885,"lat":40.70451286493807,"open":1,"crest":null},{"lon":-73.94582921636844,"lat":40.70330164327281,"open":1,"crest":null},{"lon":-73.94510554025533,"lat":40.70268466599486,"open":1,"crest":null},{"lon":-73.94540073146779,"lat":40.702808179783105,"open":1,"crest":null},{"lon":-73.9481651555343,"lat":40.703996252556365,"open":1,"crest":null},{"lon":-73.94434611130615,"lat":40.70427045114305,"open":1,"crest":null},{"lon":-73.94583927249835,"lat":40.703548318171855,"open":1,"crest":null},{"lon":-73.94582009898824,"lat":40.70300897311988,"open":1,"crest":null},{"lon":-73.94683595380093,"lat":40.70278014687845,"open":1,"crest":null},{"lon":-73.94562969215856,"lat":40.70293631859003,"open":1,"crest":null},{"lon":-73.9442191054599,"lat":40.70036927479339,"open":1,"crest":null},{"lon":-73.94650535015269,"lat":40.70013651858819,"open":1,"crest":null},{"lon":-73.94428316016302,"lat":40.70031602797475,"open":1,"crest":null},{"lon":-73.9485847657197,"lat":40.70163207094438,"open":1,"crest":null},{"lon":-73.94596879751283,"lat":40.70031018736199,"open":1,"crest":null},{"lon":-73.94433674797682,"lat":40.700634370811926,"open":1,"crest":null},{"lon":-73.94700910570572,"lat":40.70358509193849,"open":1,"crest":null},{"lon":-73.94422631482551,"lat":40.70051020888372,"open":1,"crest":null},{"lon":-73.94698494525723,"lat":40.700081049724375,"open":1,"crest":null},{"lon":-73.94948036520657,"lat":40.70494617090685,"open":1,"crest":null},{"lon":-73.95005252096088,"lat":40.70284293148958,"open":1,"crest":null},{"lon":-73.94644239136267,"lat":40.70025515353649,"open":1,"crest":null},{"lon":-73.94771212150994,"lat":40.70395853411796,"open":1,"crest":null},{"lon":-73.95036074411989,"lat":40.702393857821875,"open":1,"crest":null},{"lon":-73.94602272323415,"lat":40.7032923940169,"open":1,"crest":null},{"lon":-73.94445052885784,"lat":40.70032078513247,"open":1,"crest":null},{"lon":-73.94695005502179,"lat":40.70269876726108,"open":1,"crest":null},{"lon":-73.94921160613009,"lat":40.7042687211738,"open":1,"crest":null},{"lon":-73.94778187702588,"lat":40.704804294385376,"open":1,"crest":null},{"lon":-73.9478699994193,"lat":40.705331998660235,"open":1,"crest":null},{"lon":-73.95027607768594,"lat":40.705399682474884,"open":1,"crest":null},{"lon":-73.95028685055348,"lat":40.70455008162565,"open":1,"crest":null},{"lon":-73.94960083385449,"lat":40.705006935723524,"open":1,"crest":null},{"lon":-73.94889504213349,"lat":40.70448651075323,"open":1,"crest":null},{"lon":-73.94849337155449,"lat":40.704405923819266,"open":1,"crest":null},{"lon":-73.94779484443197,"lat":40.705394020440124,"open":1,"crest":null},{"lon":-73.94881129435414,"lat":40.70440519088613,"open":1,"crest":null},{"lon":-73.94949826949002,"lat":40.705231132852944,"open":1,"crest":null},{"lon":-73.94913324586413,"lat":40.704206349658286,"open":1,"crest":null},{"lon":-73.94859994239906,"lat":40.70460101172845,"open":1,"crest":null},{"lon":-73.94612304016519,"lat":40.70442241320631,"open":1,"crest":null},{"lon":-73.94976686435521,"lat":40.70530843042731,"open":1,"crest":null},{"lon":-73.95032639342395,"lat":40.704388756458975,"open":1,"crest":null},{"lon":-73.94626104388348,"lat":40.70505576915091,"open":1,"crest":null},{"lon":-73.9481140553919,"lat":40.705364353056495,"open":1,"crest":null},{"lon":-73.9461397244615,"lat":40.70547267518493,"open":1,"crest":null},{"lon":-73.95030552556383,"lat":40.70357774970954,"open":1,"crest":null},{"lon":-73.94717091349808,"lat":40.70365346075009,"open":1,"crest":null},{"lon":-73.94958374968283,"lat":40.699889618507804,"open":1,"crest":null},{"lon":-73.9503271495648,"lat":40.70259662031956,"open":1,"crest":null},{"lon":-73.94761761205798,"lat":40.703355863054234,"open":1,"crest":null},{"lon":-73.94773422535407,"lat":40.70010305960051,"open":1,"crest":null},{"lon":-73.95010814693784,"lat":40.70371346955669,"open":1,"crest":null},{"lon":-73.94877102815238,"lat":40.701515074346226,"open":1,"crest":null},{"lon":-73.94873059872592,"lat":40.7016742783126,"open":1,"crest":null},{"lon":-73.94999952628804,"lat":40.702809644938924,"open":1,"crest":null},{"lon":-73.95019096479756,"lat":40.70157109107626,"open":1,"crest":null},{"lon":-73.94965900019135,"lat":40.69996864199135,"open":1,"crest":null},{"lon":-73.94716975768839,"lat":40.69999789141463,"open":1,"crest":null},{"lon":-73.94781153435359,"lat":40.70019719763661,"open":1,"crest":null},{"lon":-73.94759952798502,"lat":40.70325498001918,"open":1,"crest":null},{"lon":-73.95017875510203,"lat":40.701793731343066,"open":1,"crest":null},{"lon":-73.94817291192363,"lat":40.70383263536716,"open":1,"crest":null},{"lon":-73.95006610239705,"lat":40.7017720145188,"open":1,"crest":null}],"outfalls":[{"lon":-73.95057653312465,"lat":40.7013817258482,"boundary":true,"invert":0.199},{"lon":-73.94428155446143,"lat":40.69986538517947,"boundary":true,"invert":1.634},{"lon":-73.94329806739722,"lat":40.700558045592835,"boundary":true,"invert":4.211},{"lon":-73.94325971869198,"lat":40.70298436636546,"boundary":true,"invert":2.776},{"lon":-73.94897328705375,"lat":40.699908198606515,"boundary":true,"invert":1.576},{"lon":-73.95059089251187,"lat":40.700466855165715,"boundary":true,"invert":0.137},{"lon":-73.94323694850576,"lat":40.70442489465314,"boundary":true,"invert":2.581},{"lon":-73.9497407963139,"lat":40.69991518420004,"boundary":true,"invert":2.037},{"lon":-73.9505610419565,"lat":40.70236865770083,"boundary":true,"invert":2.073},{"lon":-73.94327108340364,"lat":40.702265352516214,"boundary":true,"invert":0.609},{"lon":-73.94463033798795,"lat":40.70541779407391,"boundary":true,"invert":4.111},{"lon":-73.94328234753007,"lat":40.70155267671617,"boundary":true,"invert":3.091},{"lon":-73.95054791251687,"lat":40.703205087008854,"boundary":true,"invert":2.423},{"lon":-73.95022221349274,"lat":40.70546878432234,"boundary":true,"invert":1.29},{"lon":-73.94720636245793,"lat":40.699892097293315,"boundary":true,"invert":0.784},{"lon":-73.94623701059068,"lat":40.70543247246797,"boundary":true,"invert":-0.047},{"lon":-73.94324843732953,"lat":40.70369808118074,"boundary":true,"invert":2.462},{"lon":-73.95054565478324,"lat":40.70334891553415,"boundary":true,"invert":2.226},{"lon":-73.94805328639701,"lat":40.705449038840776,"boundary":true,"invert":2.606},{"lon":-73.94798175574158,"lat":40.705448386945584,"boundary":true,"invert":-0.357},{"lon":-73.9505302279805,"lat":40.70433164941604,"boundary":true,"invert":2.594}],"clog":0} edits { pipes: 0, outfalls: 0 }
+t 0.5 h  sensor 0.00 in  max 0.00 in  to pipes 3 m3  surcharged 0  (119 s)
+t 1.0 h  sensor 0.00 in  max 0.00 in  to pipes 5 m3  surcharged 0  (343 s)
+t 1.5 h  sensor 0.00 in  max 0.00 in  to pipes 15 m3  surcharged 0  (571 s)
+t 2.0 h  sensor 0.00 in  max 0.00 in  to pipes 18 m3  surcharged 0  (792 s)
+t 2.5 h  sensor 0.00 in  max 0.00 in  to pipes 18 m3  surcharged 0  (1016 s)
+t 3.0 h  sensor 0.00 in  max 0.00 in  to pipes 18 m3  surcharged 0  (1287 s)
+t 3.5 h  sensor 0.00 in  max 0.00 in  to pipes 18 m3  surcharged 0  (1574 s)
+t 4.0 h  sensor 0.00 in  max 0.00 in  to pipes 18 m3  surcharged 0  (1849 s)
+t 4.5 h  sensor 0.00 in  max 0.00 in  to pipes 18 m3  surcharged 0  (2104 s)
+t 5.0 h  sensor 0.00 in  max 0.00 in  to pipes 32 m3  surcharged 0  (2363 s)
+t 5.5 h  sensor 0.00 in  max 0.00 in  to pipes 50 m3  surcharged 0  (2633 s)
+t 6.0 h  sensor 0.01 in  max 0.01 in  to pipes 167 m3  surcharged 0  (2896 s)
+t 6.5 h  sensor 0.00 in  max 0.01 in  to pipes 436 m3  surcharged 0  (3314 s)
+t 7.0 h  sensor 0.00 in  max 0.01 in  to pipes 513 m3  surcharged 0  (3856 s)
+t 7.5 h  sensor 0.00 in  max 0.01 in  to pipes 588 m3  surcharged 0  (4310 s)
+t 8.0 h  sensor 0.00 in  max 0.01 in  to pipes 608 m3  surcharged 0  (4743 s)
+t 8.5 h  sensor 0.00 in  max 0.01 in  to pipes 642 m3  surcharged 0  (5233 s)
+t 9.0 h  sensor 0.01 in  max 0.01 in  to pipes 809 m3  surcharged 0  (5734 s)
+t 9.5 h  sensor 0.00 in  max 0.01 in  to pipes 1106 m3  surcharged 0  (6330 s)
+t 10.0 h  sensor 0.00 in  max 0.01 in  to pipes 1184 m3  surcharged 0  (6828 s)
+t 10.5 h  sensor 0.00 in  max 0.01 in  to pipes 1202 m3  surcharged 0  (7332 s)
+t 11.0 h  sensor 0.00 in  max 0.01 in  to pipes 1212 m3  surcharged 0  (7838 s)
+t 11.5 h  sensor 0.00 in  max 0.01 in  to pipes 1383 m3  surcharged 0  (8416 s)
+t 12.0 h  sensor 0.00 in  max 0.01 in  to pipes 1505 m3  surcharged 0  (9138 s)
+t 12.5 h  sensor 0.00 in  max 0.01 in  to pipes 1670 m3  surcharged 0  (9918 s)
+t 13.0 h  sensor 0.00 in  max 0.01 in  to pipes 1947 m3  surcharged 0  (10754 s)
+t 13.5 h  sensor 0.01 in  max 0.01 in  to pipes 2142 m3  surcharged 0  (11552 s)
+t 14.0 h  sensor 0.01 in  max 0.01 in  to pipes 3161 m3  surcharged 0  (12419 s)
+t 14.5 h  sensor 0.01 in  max 0.02 in  to pipes 4440 m3  surcharged 0  (13310 s)
+t 15.0 h  sensor 0.05 in  max 0.05 in  to pipes 6173 m3  surcharged 1  (14251 s)
+t 15.5 h  sensor 0.01 in  max 0.05 in  to pipes 12443 m3  surcharged 4  (15399 s)
+t 16.0 h  sensor 2.64 in  max 2.64 in  to pipes 13301 m3  surcharged 41  (16426 s)
+t 16.5 h  sensor 4.57 in  max 4.65 in  to pipes 13689 m3  surcharged 24  (17416 s)
+t 17.0 h  sensor 0.00 in  max 4.65 in  to pipes 15224 m3  surcharged 2  (18382 s)
+t 17.5 h  sensor 0.00 in  max 4.65 in  to pipes 16106 m3  surcharged 2  (19293 s)
+t 18.0 h  sensor 0.00 in  max 4.65 in  to pipes 16922 m3  surcharged 0  (20373 s)
+t 18.5 h  sensor 0.00 in  max 4.65 in  to pipes 16941 m3  surcharged 0  (21372 s)
+t 19.0 h  sensor 0.00 in  max 4.65 in  to pipes 16948 m3  surcharged 0  (22317 s)
+t 19.5 h  sensor 0.00 in  max 4.65 in  to pipes 16953 m3  surcharged 0  (23234 s)
+t 20.0 h  sensor 0.00 in  max 4.65 in  to pipes 16955 m3  surcharged 0  (24111 s)
+{
+ "inlets": "real",
+ "real_stats": {
+  "basins_in_file": 157,
+  "basins_used": 146,
+  "dropped_over_30m": 4,
+  "inlets": 202,
+  "nodes": 166,
+  "pipes": 145,
+  "outfalls": 21,
+  "run_nodes_matched_by_position": "117 of 117",
+  "max_abs_invert_diff_m": 0.0005,
+  "pipe_D_lists_equal": false,
+  "pipes_run_vs_real": [
+   96,
+   124
+  ],
+  "length_by_D_run": {
+   "0.3": 150.7,
+   "0.525": 859.7,
+   "0.375": 480.6,
+   "0.6": 460.1,
+   "0.75": 256.8,
+   "0.45": 655.5,
+   "0.675": 543.5,
+   "0.9": 401.9,
+   "1.05": 35.3
+  },
+  "length_by_D_real": {
+   "0.3": 149.7,
+   "0.525": 857.8,
+   "0.375": 480.3,
+   "0.6": 460.1,
+   "0.75": 256.8,
+   "0.45": 655.4,
+   "0.675": 543,
+   "0.9": 398.3,
+   "1.05": 35.1
+  }
+ },
+ "inp_check": {
+  "lines_run": 550,
+  "lines_toINP": 550,
+  "differing": 172,
+  "first_diff": [
+   "J1               3.794      1.575      0          30         0",
+   "J1               3.719      1.650      0          30         0"
+  ]
+ },
+ "capture_approach": true,
+ "project": "PLUV-BK-wallabout-st-throop-ave-1-2025-10-30",
+ "run": "2026-12-10_111430_2025-10-30-Existing-conditions",
+ "pipes_x": 1,
+ "outfall_head_below_street_m": null,
+ "outfall_one_level_m": null,
+ "no_rain": false,
+ "inp_edits": {
+  "pipes": 0,
+  "outfalls": 0
+ },
+ "returns": 0,
+ "first_wet_s": 57465.522818582824,
+ "first_wet_1cm_s": 57201.405990525214,
+ "t_s": 72000,
+ "max_sensor_in": 4.6535579290604545,
+ "peak_sensor_t_s": 59576.23404975273,
+ "M15_in": 17.107802410696756,
+ "M15_dist_m": 8.94427190999916,
+ "nodes_near_sensor": [
+  {
+   "name": "J0",
+   "ground_m": 3.293093204498291,
+   "cpu_maxHead_m": 3.608728882236525,
+   "cpu_surchargedS": 6250,
+   "cpu_tMax_s": 59480,
+   "gpu_maxHead_m": null,
+   "gpu_surchargedS": null,
+   "gpu_tMax_s": null
+  },
+  {
+   "name": "J1",
+   "ground_m": 3.2140488624572754,
+   "cpu_maxHead_m": 3.6525463683792943,
+   "cpu_surchargedS": 6792,
+   "cpu_tMax_s": 58984,
+   "gpu_maxHead_m": 3.948593842717499,
+   "gpu_surchargedS": 0,
+   "gpu_tMax_s": 54278
+  },
+  {
+   "name": "J2",
+   "ground_m": 3.2057273387908936,
+   "cpu_maxHead_m": 3.6329391367951573,
+   "cpu_surchargedS": 5072,
+   "cpu_tMax_s": 59574,
+   "gpu_maxHead_m": 2.3187490980791714,
+   "gpu_surchargedS": 0,
+   "gpu_tMax_s": 54270
+  }
+ ],
+ "J103": {
+  "name": "J103",
+  "ground_m": 4.6490797996521,
+  "cpu_maxHead_m": 3.8194973502923992,
+  "cpu_surchargedS": 0,
+  "cpu_tMax_s": 57268,
+  "gpu_maxHead_m": 1.6877139612122611,
+  "gpu_surchargedS": 0,
+  "gpu_tMax_s": 54434
+ },
+ "all_nodes_maxHead_cpu_minus_gpu_m": {
+  "n": 120,
+  "mean": 1.5433171833978667,
+  "rmse": 1.8423914913142103,
+  "max_abs": 3.8447021492592066
+ },
+ "grates_within_60m": [
+  {
+   "node": "J0",
+   "dist_m": 6.3,
+   "intake_m3": 15.535655726225054,
+   "peak_m3s": 0.029674248769830745,
+   "max_depth_in": 19.250864573923213,
+   "backVol_m3": 40.663344481762664,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  },
+  {
+   "node": "J0",
+   "dist_m": 7.2,
+   "intake_m3": 24.63163549639282,
+   "peak_m3s": 0.029712179675649625,
+   "max_depth_in": 19.894436157636232,
+   "backVol_m3": 40.729753157032405,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  },
+  {
+   "node": "J0",
+   "dist_m": 8.5,
+   "intake_m3": 18.134406479790837,
+   "peak_m3s": 0.027174895629152845,
+   "max_depth_in": 16.61555081272313,
+   "backVol_m3": 40.6643410143879,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  },
+  {
+   "node": "J1",
+   "dist_m": 12.6,
+   "intake_m3": 76.41833419694545,
+   "peak_m3s": 0.03601005673402611,
+   "max_depth_in": 15.189948851557933,
+   "backVol_m3": 42.958520090642395,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  },
+  {
+   "node": "J1",
+   "dist_m": 14.1,
+   "intake_m3": 89.6413825538152,
+   "peak_m3s": 0.032428838312657714,
+   "max_depth_in": 12.334321778685274,
+   "backVol_m3": 41.86567874122711,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  },
+  {
+   "node": "J2",
+   "dist_m": 20,
+   "intake_m3": 432.5173513128575,
+   "peak_m3s": 0.18318343162470696,
+   "max_depth_in": 19.456559094500598,
+   "backVol_m3": 262.8470860324313,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  },
+  {
+   "node": "J0",
+   "dist_m": 20.1,
+   "intake_m3": 8.15354255836591,
+   "peak_m3s": 0.009870426729344886,
+   "max_depth_in": 11.651471079933396,
+   "backVol_m3": 39.01268222102484,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  },
+  {
+   "node": "J1",
+   "dist_m": 22.4,
+   "intake_m3": 51.357773940547006,
+   "peak_m3s": 0.032671552151590434,
+   "max_depth_in": 13.857583227064822,
+   "backVol_m3": 42.70978217121276,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  },
+  {
+   "node": "J2",
+   "dist_m": 24.3,
+   "intake_m3": 308.5755039077093,
+   "peak_m3s": 0.16901934146898437,
+   "max_depth_in": 13.803969969461756,
+   "backVol_m3": 258.46952083631635,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  },
+  {
+   "node": "J1",
+   "dist_m": 26.1,
+   "intake_m3": 59.930499218039046,
+   "peak_m3s": 0.03196671232592187,
+   "max_depth_in": 12.283182231815625,
+   "backVol_m3": 42.75770440119671,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  }
+ ],
+ "surface_books_m3": {
+  "rain_in": 21405.50277485201,
+  "infiltrated": 1693.6346241196923,
+  "to_pipes_net": 13726.42220675136,
+  "out_over_edge": 1001.7739899801296,
+  "clipped": 0,
+  "standing": 4983.671953999503,
+  "closing_error_m3": 1.3260432751849294e-9,
+  "closing_error_pct": 6.194870959736647e-12
+ },
+ "coupler_totals_m3": {
+  "toNetwork": 16955.248823156187,
+  "toSurface": 3228.8266164049414,
+  "overflowReturned": 0,
+  "overflowLost": 0,
+  "roofToSewer": 0,
+  "backflow": 3228.826616605169,
+  "latOut": 3226.604628753553,
+  "extra": 0,
+  "outfallReturned": 0
+ },
+ "gpu": {
+  "sensor_cell_max_in": null,
+  "network": {
+   "externalInflow": 13.468,
+   "dryWeatherInflow": 0,
+   "externalOutflow": 13.468,
+   "flooding": 0,
+   "initialStored": 0,
+   "finalStored": 0.001,
+   "errorPct": 0.001,
+   "combinedRel": 0.00007092943668949546
+  },
+  "exchange": {
+   "toNetwork": 13470.568400268356,
+   "toSurface": 0,
+   "overflowReturned": 0,
+   "overflowLost": 0,
+   "roofToSewer": 0,
+   "backflow": 0,
+   "latOut": 0,
+   "extra": 0,
+   "outfallReturned": 0
+  }
+ },
+ "water_outfalls_run_to_here": [],
+ "surcharged_nodes": {
+  "count": 42,
+  "total_s": 132792,
+  "max_s": 10438,
+  "list": [
+   [
+    "J27",
+    10438,
+    189
+   ],
+   [
+    "J28",
+    10224,
+    197
+   ],
+   [
+    "J1",
+    6792,
+    19
+   ],
+   [
+    "J0",
+    6250,
+    13
+   ],
+   [
+    "J31",
+    5384,
+    286
+   ],
+   [
+    "J2",
+    5072,
+    21
+   ],
+   [
+    "J53",
+    4192,
+    353
+   ],
+   [
+    "J29",
+    4058,
+    198
+   ],
+   [
+    "J45",
+    3390,
+    207
+   ],
+   [
+    "J44",
+    3330,
+    217
+   ],
+   [
+    "J119",
+    3274,
+    105
+   ],
+   [
+    "J128",
+    3126,
+    320
+   ],
+   [
+    "J134",
+    3052,
+    276
+   ],
+   [
+    "J14",
+    2914,
+    209
+   ],
+   [
+    "J47",
+    2900,
+    211
+   ],
+   [
+    "J137",
+    2704,
+    280
+   ],
+   [
+    "J92",
+    2694,
+    366
+   ],
+   [
+    "J98",
+    2662,
+    370
+   ],
+   [
+    "J11",
+    2644,
+    94
+   ],
+   [
+    "J95",
+    2622,
+    361
+   ],
+   [
+    "J125",
+    2596,
+    382
+   ],
+   [
+    "J38",
+    2538,
+    276
+   ],
+   [
+    "J3",
+    2484,
+    94
+   ],
+   [
+    "J130",
+    2458,
+    242
+   ],
+   [
+    "J105",
+    2422,
+    287
+   ],
+   [
+    "J16",
+    2406,
+    168
+   ],
+   [
+    "J48",
+    2276,
+    214
+   ],
+   [
+    "J18",
+    2214,
+    249
+   ],
+   [
+    "J63",
+    2200,
+    283
+   ],
+   [
+    "J33",
+    2182,
+    177
+   ],
+   [
+    "J114",
+    2180,
+    389
+   ],
+   [
+    "J5",
+    2152,
+    62
+   ],
+   [
+    "J7",
+    2144,
+    71
+   ],
+   [
+    "J84",
+    2072,
+    353
+   ],
+   [
+    "J123",
+    2032,
+    298
+   ],
+   [
+    "J110",
+    1996,
+    343
+   ],
+   [
+    "J120",
+    1954,
+    74
+   ],
+   [
+    "J83",
+    1930,
+    313
+   ],
+   [
+    "J118",
+    1884,
+    72
+   ],
+   [
+    "J32",
+    1822,
+    177
+   ],
+   [
+    "J49",
+    952,
+    209
+   ],
+   [
+    "J51",
+    176,
+    230
+   ]
+  ]
+ },
+ "outfall_heads": [
+  {
+   "name": "O60X",
+   "street_m": 5.278,
+   "invert_m": 2.08,
+   "head_m": 2.08,
+   "set_m": null
+  },
+  {
+   "name": "O72X",
+   "street_m": 5.469,
+   "invert_m": 2.275,
+   "head_m": 2.276,
+   "set_m": null
+  },
+  {
+   "name": "O81X",
+   "street_m": 5.838,
+   "invert_m": 2.591,
+   "head_m": 2.591,
+   "set_m": null
+  },
+  {
+   "name": "O87X",
+   "street_m": 6.909,
+   "invert_m": 3.611,
+   "head_m": 3.611,
+   "set_m": null
+  },
+  {
+   "name": "O100X",
+   "street_m": 4.601,
+   "invert_m": 1.923,
+   "head_m": 1.923,
+   "set_m": null
+  },
+  {
+   "name": "O102X",
+   "street_m": 4.243,
+   "invert_m": 2.106,
+   "head_m": 2.106,
+   "set_m": null
+  },
+  {
+   "name": "O109X",
+   "street_m": 6.384,
+   "invert_m": 3.711,
+   "head_m": 3.711,
+   "set_m": null
+  },
+  {
+   "name": "O110X",
+   "street_m": 3.582,
+   "invert_m": -0.651,
+   "head_m": -0.651,
+   "set_m": null
+  },
+  {
+   "name": "O112X",
+   "street_m": 4.244,
+   "invert_m": -0.862,
+   "head_m": -0.861,
+   "set_m": null
+  },
+  {
+   "name": "O114X",
+   "street_m": 3.617,
+   "invert_m": 1.535,
+   "head_m": 1.535,
+   "set_m": null
+  },
+  {
+   "name": "O115X",
+   "street_m": 4.489,
+   "invert_m": 0.788,
+   "head_m": 0.796,
+   "set_m": null
+  },
+  {
+   "name": "O116X",
+   "street_m": 5.711,
+   "invert_m": 0.109,
+   "head_m": 0.11,
+   "set_m": null
+  },
+  {
+   "name": "O104X",
+   "street_m": 4.468,
+   "invert_m": 1.726,
+   "head_m": 1.726,
+   "set_m": null
+  },
+  {
+   "name": "O111X",
+   "street_m": 3.941,
+   "invert_m": 0.28,
+   "head_m": 0.282,
+   "set_m": null
+  },
+  {
+   "name": "O69X",
+   "street_m": 5.193,
+   "invert_m": 1.961,
+   "head_m": 1.961,
+   "set_m": null
+  },
+  {
+   "name": "O106X",
+   "street_m": 3.82,
+   "invert_m": -0.373,
+   "head_m": -0.373,
+   "set_m": null
+  },
+  {
+   "name": "O84X",
+   "street_m": 3.621,
+   "invert_m": 1.076,
+   "head_m": 1.077,
+   "set_m": null
+  },
+  {
+   "name": "O76X",
+   "street_m": 6.214,
+   "invert_m": 1.134,
+   "head_m": 1.134,
+   "set_m": null
+  },
+  {
+   "name": "O107X",
+   "street_m": 4.388,
+   "invert_m": 1.573,
+   "head_m": 1.573,
+   "set_m": null
+  },
+  {
+   "name": "O103X",
+   "street_m": 4.649,
+   "invert_m": 2.094,
+   "head_m": 2.094,
+   "set_m": null
+  },
+  {
+   "name": "O82X",
+   "street_m": 5.044,
+   "invert_m": -0.547,
+   "head_m": -0.546,
+   "set_m": null
+  }
+ ],
+ "backVol_all_m3": 3228.8266166051635,
+ "intake_all_m3": 16955.248823157486,
+ "exp211": {
+  "trunk": {
+   "mode": "trunk hydrograph (A2 timing)",
+   "first_rain_s": 0,
+   "a_m": 0.7,
+   "dip_low_m": 3.116,
+   "dip_low_dist_m": 6.9,
+   "L_m": 3.816,
+   "rain_onset_s": 48240,
+   "peak_hour_s": [
+    51840,
+    55440
+   ],
+   "peak_hour_mm": 29.3,
+   "rise_start_s": 48240,
+   "rise_end_s": 57240,
+   "hold_end_s": 59040,
+   "fall_end_s": 66240,
+   "storm_start_utc": "2025-10-30T04:04:00.000Z",
+   "outlets": [
+    {
+     "name": "O60X",
+     "street_m": 5.278,
+     "invert_m": 2.08,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O72X",
+     "street_m": 5.469,
+     "invert_m": 2.275,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O81X",
+     "street_m": 5.838,
+     "invert_m": 2.591,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O87X",
+     "street_m": 6.909,
+     "invert_m": 3.611,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O100X",
+     "street_m": 4.601,
+     "invert_m": 1.923,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O102X",
+     "street_m": 4.243,
+     "invert_m": 2.106,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O109X",
+     "street_m": 6.384,
+     "invert_m": 3.711,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O110X",
+     "street_m": 3.582,
+     "invert_m": -0.651,
+     "top_m": 3.582,
+     "capped_at_street": true,
+     "never_above_invert": false
+    },
+    {
+     "name": "O112X",
+     "street_m": 4.244,
+     "invert_m": -0.862,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O114X",
+     "street_m": 3.617,
+     "invert_m": 1.535,
+     "top_m": 3.617,
+     "capped_at_street": true,
+     "never_above_invert": false
+    },
+    {
+     "name": "O115X",
+     "street_m": 4.489,
+     "invert_m": 0.788,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O116X",
+     "street_m": 5.711,
+     "invert_m": 0.109,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O104X",
+     "street_m": 4.468,
+     "invert_m": 1.726,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O111X",
+     "street_m": 3.941,
+     "invert_m": 0.28,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O69X",
+     "street_m": 5.193,
+     "invert_m": 1.961,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O106X",
+     "street_m": 3.82,
+     "invert_m": -0.373,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O84X",
+     "street_m": 3.621,
+     "invert_m": 1.076,
+     "top_m": 3.621,
+     "capped_at_street": true,
+     "never_above_invert": false
+    },
+    {
+     "name": "O76X",
+     "street_m": 6.214,
+     "invert_m": 1.134,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O107X",
+     "street_m": 4.388,
+     "invert_m": 1.573,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O103X",
+     "street_m": 4.649,
+     "invert_m": 2.094,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O82X",
+     "street_m": 5.044,
+     "invert_m": -0.547,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    }
+   ]
+  },
+  "max_depth_at_low_app_in": 22.52,
+  "max_depth_coarse_cell_in": 19.89,
+  "datum_reading_app_in": 13.39,
+  "read_low": {
+   "z_m": 3.015,
+   "dist_m": 6.7,
+   "coarse_cell_ground_m": 3.082
+  },
+  "dip_low": {
+   "z_m": 3.116,
+   "dist_m": 6.9
+  },
+  "H_in": 9.13,
+  "max_depth_at_low_in": 22.51,
+  "t_max_s": 58980,
+  "datum_reading_in": 13.38,
+  "floodnet_10mm": {
+   "first_above_s": 54180,
+   "peak_s": 58980,
+   "first_below_after_peak_s": 61020,
+   "last_above_s": 60960,
+   "onset_to_peak_min": 80,
+   "drain_min": 34,
+   "minutes_above": 103
+  },
+  "outlet_streets": [
+   {
+    "outlet": "O60X",
+    "street_node": "J60",
+    "street_m": 5.278,
+    "max_head_above_street_m": -1.456,
+    "t_s": 57404,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O72X",
+    "street_node": "J72",
+    "street_m": 5.469,
+    "max_head_above_street_m": -1.651,
+    "t_s": 57268,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O81X",
+    "street_node": "J81",
+    "street_m": 5.838,
+    "max_head_above_street_m": -2.015,
+    "t_s": 57272,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O87X",
+    "street_node": "J87",
+    "street_m": 6.909,
+    "max_head_above_street_m": -2.643,
+    "t_s": 54186,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O100X",
+    "street_node": "J100",
+    "street_m": 4.601,
+    "max_head_above_street_m": -0.782,
+    "t_s": 57264,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O102X",
+    "street_node": "J102",
+    "street_m": 4.243,
+    "max_head_above_street_m": -0.425,
+    "t_s": 57266,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O109X",
+    "street_node": "J109",
+    "street_m": 6.384,
+    "max_head_above_street_m": -2.173,
+    "t_s": 2,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O110X",
+    "street_node": "J110",
+    "street_m": 3.582,
+    "max_head_above_street_m": 0.005,
+    "t_s": 57324,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O112X",
+    "street_node": "J112",
+    "street_m": 4.244,
+    "max_head_above_street_m": -0.43,
+    "t_s": 57462,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O114X",
+    "street_node": "J114",
+    "street_m": 3.617,
+    "max_head_above_street_m": 0.003,
+    "t_s": 57262,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O115X",
+    "street_node": "J115",
+    "street_m": 4.489,
+    "max_head_above_street_m": -0.667,
+    "t_s": 57302,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O116X",
+    "street_node": "J116",
+    "street_m": 5.711,
+    "max_head_above_street_m": -1.893,
+    "t_s": 57350,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O104X",
+    "street_node": "J104",
+    "street_m": 4.468,
+    "max_head_above_street_m": -0.648,
+    "t_s": 57264,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O111X",
+    "street_node": "J111",
+    "street_m": 3.941,
+    "max_head_above_street_m": -0.131,
+    "t_s": 57634,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O69X",
+    "street_node": "J69",
+    "street_m": 5.193,
+    "max_head_above_street_m": -1.375,
+    "t_s": 57274,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O106X",
+    "street_node": "J106",
+    "street_m": 3.82,
+    "max_head_above_street_m": -0.126,
+    "t_s": 58824,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O84X",
+    "street_node": "J84",
+    "street_m": 3.621,
+    "max_head_above_street_m": -0.021,
+    "t_s": 59040,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O76X",
+    "street_node": "J76",
+    "street_m": 6.214,
+    "max_head_above_street_m": -2.394,
+    "t_s": 57284,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O107X",
+    "street_node": "J107",
+    "street_m": 4.388,
+    "max_head_above_street_m": -0.568,
+    "t_s": 57272,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O103X",
+    "street_node": "J103",
+    "street_m": 4.649,
+    "max_head_above_street_m": -0.83,
+    "t_s": 57268,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O82X",
+    "street_node": "J82",
+    "street_m": 5.044,
+    "max_head_above_street_m": -1.227,
+    "t_s": 57314,
+    "flood_m3": 0
+   }
+  ],
+  "outlet_street_floods": [
+   [
+    "J110",
+    0.005
+   ],
+   [
+    "J114",
+    0.003
+   ]
+  ],
+  "grate_backflow_m3": {
+   "grate_backVol_m3": 3228.8266166051635,
+   "coupler_backflow_m3": 3228.826616605169,
+   "overflow_returned_m3": 0
+  },
+  "step0": {
+   "max_abs_head_minus_stage_m": 0.009998660292024009,
+   "worst": [
+    "O115X",
+    70356,
+    0.788,
+    0.798
+   ],
+   "checked": 249480,
+   "head_above_stage_by_flow": 4697,
+   "surcharged_first_10s": [
+    [
+     2,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     10,
+     0
+    ]
+   ],
+   "surcharged_max_first_600s": 0
+  },
+  "trace_low_columns": [
+   "t_s",
+   "depth_at_low_1m_in (downscaled, every 60 s)",
+   "solver_cell_depth_in"
+  ],
+  "trace_low_every_s": 60,
+  "trace_low": [
+   [
+    2,
+    0,
+    0
+   ],
+   [
+    60,
+    0,
+    0
+   ],
+   [
+    120,
+    0,
+    0
+   ],
+   [
+    180,
+    0,
+    0
+   ],
+   [
+    240,
+    0,
+    0
+   ],
+   [
+    300,
+    0,
+    0
+   ],
+   [
+    360,
+    0,
+    0
+   ],
+   [
+    420,
+    0,
+    0
+   ],
+   [
+    480,
+    0,
+    0.001
+   ],
+   [
+    540,
+    0,
+    0.004
+   ],
+   [
+    600,
+    0,
+    0.007
+   ],
+   [
+    660,
+    0,
+    0.009
+   ],
+   [
+    720,
+    0,
+    0.011
+   ],
+   [
+    780,
+    0,
+    0.012
+   ],
+   [
+    840,
+    0,
+    0.014
+   ],
+   [
+    900,
+    0,
+    0.014
+   ],
+   [
+    960,
+    0,
+    0.014
+   ],
+   [
+    1020,
+    0,
+    0.015
+   ],
+   [
+    1080,
+    0,
+    0.016
+   ],
+   [
+    1140,
+    0,
+    0.018
+   ],
+   [
+    1200,
+    0,
+    0.019
+   ],
+   [
+    1260,
+    0,
+    0.019
+   ],
+   [
+    1320,
+    0,
+    0.018
+   ],
+   [
+    1380,
+    0,
+    0.016
+   ],
+   [
+    1440,
+    0,
+    0.015
+   ],
+   [
+    1500,
+    0,
+    0.014
+   ],
+   [
+    1560,
+    0,
+    0.013
+   ],
+   [
+    1620,
+    0,
+    0.011
+   ],
+   [
+    1680,
+    0,
+    0.009
+   ],
+   [
+    1740,
+    0,
+    0.008
+   ],
+   [
+    1800,
+    0,
+    0.007
+   ],
+   [
+    1860,
+    0,
+    0.006
+   ],
+   [
+    1920,
+    0,
+    0.004
+   ],
+   [
+    1980,
+    0,
+    0.003
+   ],
+   [
+    2040,
+    0,
+    0.002
+   ],
+   [
+    2100,
+    0,
+    0.002
+   ],
+   [
+    2160,
+    0,
+    0.003
+   ],
+   [
+    2220,
+    0,
+    0.004
+   ],
+   [
+    2280,
+    0,
+    0.007
+   ],
+   [
+    2340,
+    0,
+    0.009
+   ],
+   [
+    2400,
+    0,
+    0.01
+   ],
+   [
+    2460,
+    0,
+    0.011
+   ],
+   [
+    2520,
+    0,
+    0.01
+   ],
+   [
+    2580,
+    0,
+    0.01
+   ],
+   [
+    2640,
+    0,
+    0.009
+   ],
+   [
+    2700,
+    0,
+    0.008
+   ],
+   [
+    2760,
+    0,
+    0.007
+   ],
+   [
+    2820,
+    0,
+    0.005
+   ],
+   [
+    2880,
+    0,
+    0.004
+   ],
+   [
+    2940,
+    0,
+    0.004
+   ],
+   [
+    3000,
+    0,
+    0.004
+   ],
+   [
+    3060,
+    0,
+    0.004
+   ],
+   [
+    3120,
+    0,
+    0.005
+   ],
+   [
+    3180,
+    0,
+    0.005
+   ],
+   [
+    3240,
+    0,
+    0.006
+   ],
+   [
+    3300,
+    0,
+    0.006
+   ],
+   [
+    3360,
+    0,
+    0.006
+   ],
+   [
+    3420,
+    0,
+    0.006
+   ],
+   [
+    3480,
+    0,
+    0.006
+   ],
+   [
+    3540,
+    0,
+    0.006
+   ],
+   [
+    3600,
+    0,
+    0.006
+   ],
+   [
+    3660,
+    0,
+    0.005
+   ],
+   [
+    3720,
+    0,
+    0.004
+   ],
+   [
+    3780,
+    0,
+    0.003
+   ],
+   [
+    3840,
+    0,
+    0.003
+   ],
+   [
+    3900,
+    0,
+    0.002
+   ],
+   [
+    3960,
+    0,
+    0.001
+   ],
+   [
+    4020,
+    0,
+    0.002
+   ],
+   [
+    4080,
+    0,
+    0.002
+   ],
+   [
+    4140,
+    0,
+    0.004
+   ],
+   [
+    4200,
+    0,
+    0.006
+   ],
+   [
+    4260,
+    0,
+    0.009
+   ],
+   [
+    4320,
+    0,
+    0.013
+   ],
+   [
+    4380,
+    0,
+    0.016
+   ],
+   [
+    4440,
+    0,
+    0.019
+   ],
+   [
+    4500,
+    0,
+    0.021
+   ],
+   [
+    4560,
+    0,
+    0.022
+   ],
+   [
+    4620,
+    0,
+    0.024
+   ],
+   [
+    4680,
+    0,
+    0.025
+   ],
+   [
+    4740,
+    0,
+    0.026
+   ],
+   [
+    4800,
+    0,
+    0.027
+   ],
+   [
+    4860,
+    0,
+    0.028
+   ],
+   [
+    4920,
+    0,
+    0.03
+   ],
+   [
+    4980,
+    0,
+    0.03
+   ],
+   [
+    5040,
+    0,
+    0.03
+   ],
+   [
+    5100,
+    0,
+    0.028
+   ],
+   [
+    5160,
+    0,
+    0.026
+   ],
+   [
+    5220,
+    0,
+    0.023
+   ],
+   [
+    5280,
+    0,
+    0.02
+   ],
+   [
+    5340,
+    0,
+    0.016
+   ],
+   [
+    5400,
+    0,
+    0.013
+   ],
+   [
+    5460,
+    0,
+    0.01
+   ],
+   [
+    5520,
+    0,
+    0.008
+   ],
+   [
+    5580,
+    0,
+    0.006
+   ],
+   [
+    5640,
+    0,
+    0.004
+   ],
+   [
+    5700,
+    0,
+    0.003
+   ],
+   [
+    5760,
+    0,
+    0.002
+   ],
+   [
+    5820,
+    0,
+    0.001
+   ],
+   [
+    5880,
+    0,
+    0.001
+   ],
+   [
+    5940,
+    0,
+    0
+   ],
+   [
+    6000,
+    0,
+    0
+   ],
+   [
+    6060,
+    0,
+    0
+   ],
+   [
+    6120,
+    0,
+    0
+   ],
+   [
+    6180,
+    0,
+    0
+   ],
+   [
+    6240,
+    0,
+    0
+   ],
+   [
+    6300,
+    0,
+    0
+   ],
+   [
+    6360,
+    0,
+    0
+   ],
+   [
+    6420,
+    0,
+    0
+   ],
+   [
+    6480,
+    0,
+    0
+   ],
+   [
+    6540,
+    0,
+    0
+   ],
+   [
+    6600,
+    0,
+    0
+   ],
+   [
+    6660,
+    0,
+    0
+   ],
+   [
+    6720,
+    0,
+    0
+   ],
+   [
+    6780,
+    0,
+    0
+   ],
+   [
+    6840,
+    0,
+    0
+   ],
+   [
+    6900,
+    0,
+    0
+   ],
+   [
+    6960,
+    0,
+    0
+   ],
+   [
+    7020,
+    0,
+    0
+   ],
+   [
+    7080,
+    0,
+    0
+   ],
+   [
+    7140,
+    0,
+    0
+   ],
+   [
+    7200,
+    0,
+    0
+   ],
+   [
+    7260,
+    0,
+    0
+   ],
+   [
+    7320,
+    0,
+    0
+   ],
+   [
+    7380,
+    0,
+    0
+   ],
+   [
+    7440,
+    0,
+    0
+   ],
+   [
+    7500,
+    0,
+    0
+   ],
+   [
+    7560,
+    0,
+    0
+   ],
+   [
+    7620,
+    0,
+    0
+   ],
+   [
+    7680,
+    0,
+    0
+   ],
+   [
+    7740,
+    0,
+    0
+   ],
+   [
+    7800,
+    0,
+    0
+   ],
+   [
+    7860,
+    0,
+    0
+   ],
+   [
+    7920,
+    0,
+    0
+   ],
+   [
+    7980,
+    0,
+    0
+   ],
+   [
+    8040,
+    0,
+    0
+   ],
+   [
+    8100,
+    0,
+    0
+   ],
+   [
+    8160,
+    0,
+    0
+   ],
+   [
+    8220,
+    0,
+    0
+   ],
+   [
+    8280,
+    0,
+    0
+   ],
+   [
+    8340,
+    0,
+    0
+   ],
+   [
+    8400,
+    0,
+    0
+   ],
+   [
+    8460,
+    0,
+    0
+   ],
+   [
+    8520,
+    0,
+    0
+   ],
+   [
+    8580,
+    0,
+    0
+   ],
+   [
+    8640,
+    0,
+    0
+   ],
+   [
+    8700,
+    0,
+    0
+   ],
+   [
+    8760,
+    0,
+    0
+   ],
+   [
+    8820,
+    0,
+    0
+   ],
+   [
+    8880,
+    0,
+    0
+   ],
+   [
+    8940,
+    0,
+    0
+   ],
+   [
+    9000,
+    0,
+    0
+   ],
+   [
+    9060,
+    0,
+    0
+   ],
+   [
+    9120,
+    0,
+    0
+   ],
+   [
+    9180,
+    0,
+    0
+   ],
+   [
+    9240,
+    0,
+    0
+   ],
+   [
+    9300,
+    0,
+    0
+   ],
+   [
+    9360,
+    0,
+    0
+   ],
+   [
+    9420,
+    0,
+    0
+   ],
+   [
+    9480,
+    0,
+    0
+   ],
+   [
+    9540,
+    0,
+    0
+   ],
+   [
+    9600,
+    0,
+    0
+   ],
+   [
+    9660,
+    0,
+    0
+   ],
+   [
+    9720,
+    0,
+    0
+   ],
+   [
+    9780,
+    0,
+    0
+   ],
+   [
+    9840,
+    0,
+    0
+   ],
+   [
+    9900,
+    0,
+    0
+   ],
+   [
+    9960,
+    0,
+    0
+   ],
+   [
+    10020,
+    0,
+    0
+   ],
+   [
+    10080,
+    0,
+    0
+   ],
+   [
+    10140,
+    0,
+    0
+   ],
+   [
+    10200,
+    0,
+    0
+   ],
+   [
+    10260,
+    0,
+    0
+   ],
+   [
+    10320,
+    0,
+    0
+   ],
+   [
+    10380,
+    0,
+    0
+   ],
+   [
+    10440,
+    0,
+    0
+   ],
+   [
+    10500,
+    0,
+    0
+   ],
+   [
+    10560,
+    0,
+    0
+   ],
+   [
+    10620,
+    0,
+    0
+   ],
+   [
+    10680,
+    0,
+    0
+   ],
+   [
+    10740,
+    0,
+    0
+   ],
+   [
+    10800,
+    0,
+    0
+   ],
+   [
+    10860,
+    0,
+    0
+   ],
+   [
+    10920,
+    0,
+    0
+   ],
+   [
+    10980,
+    0,
+    0
+   ],
+   [
+    11040,
+    0,
+    0
+   ],
+   [
+    11100,
+    0,
+    0
+   ],
+   [
+    11160,
+    0,
+    0
+   ],
+   [
+    11220,
+    0,
+    0
+   ],
+   [
+    11280,
+    0,
+    0
+   ],
+   [
+    11340,
+    0,
+    0
+   ],
+   [
+    11400,
+    0,
+    0
+   ],
+   [
+    11460,
+    0,
+    0
+   ],
+   [
+    11520,
+    0,
+    0
+   ],
+   [
+    11580,
+    0,
+    0
+   ],
+   [
+    11640,
+    0,
+    0
+   ],
+   [
+    11700,
+    0,
+    0
+   ],
+   [
+    11760,
+    0,
+    0
+   ],
+   [
+    11820,
+    0,
+    0
+   ],
+   [
+    11880,
+    0,
+    0
+   ],
+   [
+    11940,
+    0,
+    0
+   ],
+   [
+    12000,
+    0,
+    0
+   ],
+   [
+    12060,
+    0,
+    0
+   ],
+   [
+    12120,
+    0,
+    0
+   ],
+   [
+    12180,
+    0,
+    0
+   ],
+   [
+    12240,
+    0,
+    0
+   ],
+   [
+    12300,
+    0,
+    0
+   ],
+   [
+    12360,
+    0,
+    0
+   ],
+   [
+    12420,
+    0,
+    0
+   ],
+   [
+    12480,
+    0,
+    0
+   ],
+   [
+    12540,
+    0,
+    0
+   ],
+   [
+    12600,
+    0,
+    0
+   ],
+   [
+    12660,
+    0,
+    0
+   ],
+   [
+    12720,
+    0,
+    0
+   ],
+   [
+    12780,
+    0,
+    0
+   ],
+   [
+    12840,
+    0,
+    0
+   ],
+   [
+    12900,
+    0,
+    0
+   ],
+   [
+    12960,
+    0,
+    0
+   ],
+   [
+    13020,
+    0,
+    0
+   ],
+   [
+    13080,
+    0,
+    0
+   ],
+   [
+    13140,
+    0,
+    0
+   ],
+   [
+    13200,
+    0,
+    0
+   ],
+   [
+    13260,
+    0,
+    0
+   ],
+   [
+    13320,
+    0,
+    0
+   ],
+   [
+    13380,
+    0,
+    0
+   ],
+   [
+    13440,
+    0,
+    0
+   ],
+   [
+    13500,
+    0,
+    0
+   ],
+   [
+    13560,
+    0,
+    0
+   ],
+   [
+    13620,
+    0,
+    0
+   ],
+   [
+    13680,
+    0,
+    0
+   ],
+   [
+    13740,
+    0,
+    0
+   ],
+   [
+    13800,
+    0,
+    0
+   ],
+   [
+    13860,
+    0,
+    0
+   ],
+   [
+    13920,
+    0,
+    0
+   ],
+   [
+    13980,
+    0,
+    0
+   ],
+   [
+    14040,
+    0,
+    0
+   ],
+   [
+    14100,
+    0,
+    0
+   ],
+   [
+    14160,
+    0,
+    0
+   ],
+   [
+    14220,
+    0,
+    0
+   ],
+   [
+    14280,
+    0,
+    0
+   ],
+   [
+    14340,
+    0,
+    0
+   ],
+   [
+    14400,
+    0,
+    0
+   ],
+   [
+    14460,
+    0,
+    0
+   ],
+   [
+    14520,
+    0,
+    0
+   ],
+   [
+    14580,
+    0,
+    0
+   ],
+   [
+    14640,
+    0,
+    0
+   ],
+   [
+    14700,
+    0,
+    0
+   ],
+   [
+    14760,
+    0,
+    0
+   ],
+   [
+    14820,
+    0,
+    0
+   ],
+   [
+    14880,
+    0,
+    0
+   ],
+   [
+    14940,
+    0,
+    0
+   ],
+   [
+    15000,
+    0,
+    0
+   ],
+   [
+    15060,
+    0,
+    0
+   ],
+   [
+    15120,
+    0,
+    0
+   ],
+   [
+    15180,
+    0,
+    0
+   ],
+   [
+    15240,
+    0,
+    0
+   ],
+   [
+    15300,
+    0,
+    0
+   ],
+   [
+    15360,
+    0,
+    0
+   ],
+   [
+    15420,
+    0,
+    0
+   ],
+   [
+    15480,
+    0,
+    0
+   ],
+   [
+    15540,
+    0,
+    0
+   ],
+   [
+    15600,
+    0,
+    0
+   ],
+   [
+    15660,
+    0,
+    0
+   ],
+   [
+    15720,
+    0,
+    0
+   ],
+   [
+    15780,
+    0,
+    0
+   ],
+   [
+    15840,
+    0,
+    0
+   ],
+   [
+    15900,
+    0,
+    0
+   ],
+   [
+    15960,
+    0,
+    0
+   ],
+   [
+    16020,
+    0,
+    0
+   ],
+   [
+    16080,
+    0,
+    0
+   ],
+   [
+    16140,
+    0,
+    0
+   ],
+   [
+    16200,
+    0,
+    0
+   ],
+   [
+    16260,
+    0,
+    0
+   ],
+   [
+    16320,
+    0,
+    0
+   ],
+   [
+    16380,
+    0,
+    0
+   ],
+   [
+    16440,
+    0,
+    0
+   ],
+   [
+    16500,
+    0,
+    0
+   ],
+   [
+    16560,
+    0,
+    0
+   ],
+   [
+    16620,
+    0,
+    0
+   ],
+   [
+    16680,
+    0,
+    0
+   ],
+   [
+    16740,
+    0,
+    0.001
+   ],
+   [
+    16800,
+    0,
+    0.004
+   ],
+   [
+    16860,
+    0,
+    0.01
+   ],
+   [
+    16920,
+    0,
+    0.018
+   ],
+   [
+    16980,
+    0,
+    0.025
+   ],
+   [
+    17040,
+    0,
+    0.031
+   ],
+   [
+    17100,
+    0,
+    0.03
+   ],
+   [
+    17160,
+    0,
+    0.027
+   ],
+   [
+    17220,
+    0,
+    0.027
+   ],
+   [
+    17280,
+    0,
+    0.03
+   ],
+   [
+    17340,
+    0,
+    0.033
+   ],
+   [
+    17400,
+    0,
+    0.034
+   ],
+   [
+    17460,
+    0,
+    0.034
+   ],
+   [
+    17520,
+    0,
+    0.034
+   ],
+   [
+    17580,
+    0,
+    0.034
+   ],
+   [
+    17640,
+    0,
+    0.034
+   ],
+   [
+    17700,
+    0,
+    0.033
+   ],
+   [
+    17760,
+    0,
+    0.031
+   ],
+   [
+    17820,
+    0,
+    0.03
+   ],
+   [
+    17880,
+    0,
+    0.029
+   ],
+   [
+    17940,
+    0,
+    0.03
+   ],
+   [
+    18000,
+    0,
+    0.031
+   ],
+   [
+    18060,
+    0,
+    0.03
+   ],
+   [
+    18120,
+    0,
+    0.027
+   ],
+   [
+    18180,
+    0,
+    0.023
+   ],
+   [
+    18240,
+    0,
+    0.02
+   ],
+   [
+    18300,
+    0,
+    0.017
+   ],
+   [
+    18360,
+    0,
+    0.015
+   ],
+   [
+    18420,
+    0,
+    0.014
+   ],
+   [
+    18480,
+    0,
+    0.015
+   ],
+   [
+    18540,
+    0,
+    0.016
+   ],
+   [
+    18600,
+    0,
+    0.017
+   ],
+   [
+    18660,
+    0,
+    0.02
+   ],
+   [
+    18720,
+    0,
+    0.023
+   ],
+   [
+    18780,
+    0,
+    0.023
+   ],
+   [
+    18840,
+    0,
+    0.021
+   ],
+   [
+    18900,
+    0,
+    0.018
+   ],
+   [
+    18960,
+    0,
+    0.016
+   ],
+   [
+    19020,
+    0,
+    0.014
+   ],
+   [
+    19080,
+    0,
+    0.012
+   ],
+   [
+    19140,
+    0,
+    0.01
+   ],
+   [
+    19200,
+    0,
+    0.009
+   ],
+   [
+    19260,
+    0,
+    0.008
+   ],
+   [
+    19320,
+    0,
+    0.007
+   ],
+   [
+    19380,
+    0,
+    0.006
+   ],
+   [
+    19440,
+    0,
+    0.005
+   ],
+   [
+    19500,
+    0,
+    0.004
+   ],
+   [
+    19560,
+    0,
+    0.004
+   ],
+   [
+    19620,
+    0,
+    0.003
+   ],
+   [
+    19680,
+    0,
+    0.003
+   ],
+   [
+    19740,
+    0,
+    0.003
+   ],
+   [
+    19800,
+    0,
+    0.005
+   ],
+   [
+    19860,
+    0,
+    0.008
+   ],
+   [
+    19920,
+    0,
+    0.011
+   ],
+   [
+    19980,
+    0,
+    0.015
+   ],
+   [
+    20040,
+    0,
+    0.019
+   ],
+   [
+    20100,
+    0,
+    0.019
+   ],
+   [
+    20160,
+    0,
+    0.018
+   ],
+   [
+    20220,
+    0,
+    0.016
+   ],
+   [
+    20280,
+    0,
+    0.014
+   ],
+   [
+    20340,
+    0,
+    0.015
+   ],
+   [
+    20400,
+    0,
+    0.018
+   ],
+   [
+    20460,
+    0,
+    0.023
+   ],
+   [
+    20520,
+    0,
+    0.029
+   ],
+   [
+    20580,
+    0,
+    0.035
+   ],
+   [
+    20640,
+    0,
+    0.039
+   ],
+   [
+    20700,
+    0,
+    0.048
+   ],
+   [
+    20760,
+    0,
+    0.059
+   ],
+   [
+    20820,
+    0,
+    0.068
+   ],
+   [
+    20880,
+    0,
+    0.074
+   ],
+   [
+    20940,
+    0,
+    0.076
+   ],
+   [
+    21000,
+    0,
+    0.076
+   ],
+   [
+    21060,
+    0,
+    0.079
+   ],
+   [
+    21120,
+    0,
+    0.082
+   ],
+   [
+    21180,
+    0,
+    0.088
+   ],
+   [
+    21240,
+    0,
+    0.094
+   ],
+   [
+    21300,
+    0,
+    0.102
+   ],
+   [
+    21360,
+    0,
+    0.108
+   ],
+   [
+    21420,
+    0,
+    0.109
+   ],
+   [
+    21480,
+    0,
+    0.107
+   ],
+   [
+    21540,
+    0,
+    0.111
+   ],
+   [
+    21600,
+    0,
+    0.116
+   ],
+   [
+    21660,
+    0,
+    0.12
+   ],
+   [
+    21720,
+    0,
+    0.122
+   ],
+   [
+    21780,
+    0,
+    0.115
+   ],
+   [
+    21840,
+    0,
+    0.105
+   ],
+   [
+    21900,
+    0,
+    0.09
+   ],
+   [
+    21960,
+    0,
+    0.075
+   ],
+   [
+    22020,
+    0,
+    0.064
+   ],
+   [
+    22080,
+    0,
+    0.056
+   ],
+   [
+    22140,
+    0,
+    0.05
+   ],
+   [
+    22200,
+    0,
+    0.045
+   ],
+   [
+    22260,
+    0,
+    0.042
+   ],
+   [
+    22320,
+    0,
+    0.04
+   ],
+   [
+    22380,
+    0,
+    0.039
+   ],
+   [
+    22440,
+    0,
+    0.038
+   ],
+   [
+    22500,
+    0,
+    0.036
+   ],
+   [
+    22560,
+    0,
+    0.034
+   ],
+   [
+    22620,
+    0,
+    0.032
+   ],
+   [
+    22680,
+    0,
+    0.031
+   ],
+   [
+    22740,
+    0,
+    0.029
+   ],
+   [
+    22800,
+    0,
+    0.028
+   ],
+   [
+    22860,
+    0,
+    0.027
+   ],
+   [
+    22920,
+    0,
+    0.027
+   ],
+   [
+    22980,
+    0,
+    0.026
+   ],
+   [
+    23040,
+    0,
+    0.026
+   ],
+   [
+    23100,
+    0,
+    0.026
+   ],
+   [
+    23160,
+    0,
+    0.026
+   ],
+   [
+    23220,
+    0,
+    0.025
+   ],
+   [
+    23280,
+    0,
+    0.025
+   ],
+   [
+    23340,
+    0,
+    0.024
+   ],
+   [
+    23400,
+    0,
+    0.022
+   ],
+   [
+    23460,
+    0,
+    0.02
+   ],
+   [
+    23520,
+    0,
+    0.018
+   ],
+   [
+    23580,
+    0,
+    0.017
+   ],
+   [
+    23640,
+    0,
+    0.015
+   ],
+   [
+    23700,
+    0,
+    0.014
+   ],
+   [
+    23760,
+    0,
+    0.013
+   ],
+   [
+    23820,
+    0,
+    0.012
+   ],
+   [
+    23880,
+    0,
+    0.011
+   ],
+   [
+    23940,
+    0,
+    0.01
+   ],
+   [
+    24000,
+    0,
+    0.01
+   ],
+   [
+    24060,
+    0,
+    0.01
+   ],
+   [
+    24120,
+    0,
+    0.011
+   ],
+   [
+    24180,
+    0,
+    0.013
+   ],
+   [
+    24240,
+    0,
+    0.014
+   ],
+   [
+    24300,
+    0,
+    0.019
+   ],
+   [
+    24360,
+    0,
+    0.024
+   ],
+   [
+    24420,
+    0,
+    0.03
+   ],
+   [
+    24480,
+    0,
+    0.035
+   ],
+   [
+    24540,
+    0,
+    0.039
+   ],
+   [
+    24600,
+    0,
+    0.041
+   ],
+   [
+    24660,
+    0,
+    0.04
+   ],
+   [
+    24720,
+    0,
+    0.038
+   ],
+   [
+    24780,
+    0,
+    0.036
+   ],
+   [
+    24840,
+    0,
+    0.034
+   ],
+   [
+    24900,
+    0,
+    0.033
+   ],
+   [
+    24960,
+    0,
+    0.033
+   ],
+   [
+    25020,
+    0,
+    0.035
+   ],
+   [
+    25080,
+    0,
+    0.037
+   ],
+   [
+    25140,
+    0,
+    0.04
+   ],
+   [
+    25200,
+    0,
+    0.042
+   ],
+   [
+    25260,
+    0,
+    0.043
+   ],
+   [
+    25320,
+    0,
+    0.042
+   ],
+   [
+    25380,
+    0,
+    0.041
+   ],
+   [
+    25440,
+    0,
+    0.04
+   ],
+   [
+    25500,
+    0,
+    0.037
+   ],
+   [
+    25560,
+    0,
+    0.033
+   ],
+   [
+    25620,
+    0,
+    0.03
+   ],
+   [
+    25680,
+    0,
+    0.027
+   ],
+   [
+    25740,
+    0,
+    0.026
+   ],
+   [
+    25800,
+    0,
+    0.026
+   ],
+   [
+    25860,
+    0,
+    0.025
+   ],
+   [
+    25920,
+    0,
+    0.023
+   ],
+   [
+    25980,
+    0,
+    0.021
+   ],
+   [
+    26040,
+    0,
+    0.02
+   ],
+   [
+    26100,
+    0,
+    0.018
+   ],
+   [
+    26160,
+    0,
+    0.017
+   ],
+   [
+    26220,
+    0,
+    0.015
+   ],
+   [
+    26280,
+    0,
+    0.014
+   ],
+   [
+    26340,
+    0,
+    0.013
+   ],
+   [
+    26400,
+    0,
+    0.012
+   ],
+   [
+    26460,
+    0,
+    0.012
+   ],
+   [
+    26520,
+    0,
+    0.011
+   ],
+   [
+    26580,
+    0,
+    0.01
+   ],
+   [
+    26640,
+    0,
+    0.01
+   ],
+   [
+    26700,
+    0,
+    0.009
+   ],
+   [
+    26760,
+    0,
+    0.009
+   ],
+   [
+    26820,
+    0,
+    0.008
+   ],
+   [
+    26880,
+    0,
+    0.008
+   ],
+   [
+    26940,
+    0,
+    0.007
+   ],
+   [
+    27000,
+    0,
+    0.007
+   ],
+   [
+    27060,
+    0,
+    0.007
+   ],
+   [
+    27120,
+    0,
+    0.006
+   ],
+   [
+    27180,
+    0,
+    0.006
+   ],
+   [
+    27240,
+    0,
+    0.006
+   ],
+   [
+    27300,
+    0,
+    0.005
+   ],
+   [
+    27360,
+    0,
+    0.005
+   ],
+   [
+    27420,
+    0,
+    0.005
+   ],
+   [
+    27480,
+    0,
+    0.004
+   ],
+   [
+    27540,
+    0,
+    0.004
+   ],
+   [
+    27600,
+    0,
+    0.004
+   ],
+   [
+    27660,
+    0,
+    0.004
+   ],
+   [
+    27720,
+    0,
+    0.003
+   ],
+   [
+    27780,
+    0,
+    0.003
+   ],
+   [
+    27840,
+    0,
+    0.003
+   ],
+   [
+    27900,
+    0,
+    0.003
+   ],
+   [
+    27960,
+    0,
+    0.003
+   ],
+   [
+    28020,
+    0,
+    0.003
+   ],
+   [
+    28080,
+    0,
+    0.002
+   ],
+   [
+    28140,
+    0,
+    0.002
+   ],
+   [
+    28200,
+    0,
+    0.002
+   ],
+   [
+    28260,
+    0,
+    0.002
+   ],
+   [
+    28320,
+    0,
+    0.002
+   ],
+   [
+    28380,
+    0,
+    0.004
+   ],
+   [
+    28440,
+    0,
+    0.01
+   ],
+   [
+    28500,
+    0,
+    0.017
+   ],
+   [
+    28560,
+    0,
+    0.024
+   ],
+   [
+    28620,
+    0,
+    0.026
+   ],
+   [
+    28680,
+    0,
+    0.024
+   ],
+   [
+    28740,
+    0,
+    0.022
+   ],
+   [
+    28800,
+    0,
+    0.019
+   ],
+   [
+    28860,
+    0,
+    0.017
+   ],
+   [
+    28920,
+    0,
+    0.015
+   ],
+   [
+    28980,
+    0,
+    0.014
+   ],
+   [
+    29040,
+    0,
+    0.015
+   ],
+   [
+    29100,
+    0,
+    0.015
+   ],
+   [
+    29160,
+    0,
+    0.015
+   ],
+   [
+    29220,
+    0,
+    0.016
+   ],
+   [
+    29280,
+    0,
+    0.016
+   ],
+   [
+    29340,
+    0,
+    0.016
+   ],
+   [
+    29400,
+    0,
+    0.016
+   ],
+   [
+    29460,
+    0,
+    0.016
+   ],
+   [
+    29520,
+    0,
+    0.016
+   ],
+   [
+    29580,
+    0,
+    0.016
+   ],
+   [
+    29640,
+    0,
+    0.014
+   ],
+   [
+    29700,
+    0,
+    0.013
+   ],
+   [
+    29760,
+    0,
+    0.012
+   ],
+   [
+    29820,
+    0,
+    0.011
+   ],
+   [
+    29880,
+    0,
+    0.01
+   ],
+   [
+    29940,
+    0,
+    0.012
+   ],
+   [
+    30000,
+    0,
+    0.014
+   ],
+   [
+    30060,
+    0,
+    0.018
+   ],
+   [
+    30120,
+    0,
+    0.022
+   ],
+   [
+    30180,
+    0,
+    0.026
+   ],
+   [
+    30240,
+    0,
+    0.029
+   ],
+   [
+    30300,
+    0,
+    0.031
+   ],
+   [
+    30360,
+    0,
+    0.033
+   ],
+   [
+    30420,
+    0,
+    0.033
+   ],
+   [
+    30480,
+    0,
+    0.032
+   ],
+   [
+    30540,
+    0,
+    0.032
+   ],
+   [
+    30600,
+    0,
+    0.031
+   ],
+   [
+    30660,
+    0,
+    0.032
+   ],
+   [
+    30720,
+    0,
+    0.033
+   ],
+   [
+    30780,
+    0,
+    0.035
+   ],
+   [
+    30840,
+    0,
+    0.036
+   ],
+   [
+    30900,
+    0,
+    0.038
+   ],
+   [
+    30960,
+    0,
+    0.039
+   ],
+   [
+    31020,
+    0,
+    0.039
+   ],
+   [
+    31080,
+    0,
+    0.038
+   ],
+   [
+    31140,
+    0,
+    0.037
+   ],
+   [
+    31200,
+    0,
+    0.036
+   ],
+   [
+    31260,
+    0,
+    0.036
+   ],
+   [
+    31320,
+    0,
+    0.037
+   ],
+   [
+    31380,
+    0,
+    0.039
+   ],
+   [
+    31440,
+    0,
+    0.041
+   ],
+   [
+    31500,
+    0,
+    0.045
+   ],
+   [
+    31560,
+    0,
+    0.049
+   ],
+   [
+    31620,
+    0,
+    0.052
+   ],
+   [
+    31680,
+    0,
+    0.055
+   ],
+   [
+    31740,
+    0,
+    0.057
+   ],
+   [
+    31800,
+    0,
+    0.058
+   ],
+   [
+    31860,
+    0,
+    0.063
+   ],
+   [
+    31920,
+    0,
+    0.069
+   ],
+   [
+    31980,
+    0,
+    0.076
+   ],
+   [
+    32040,
+    0,
+    0.082
+   ],
+   [
+    32100,
+    0,
+    0.087
+   ],
+   [
+    32160,
+    0,
+    0.092
+   ],
+   [
+    32220,
+    0,
+    0.093
+   ],
+   [
+    32280,
+    0,
+    0.093
+   ],
+   [
+    32340,
+    0,
+    0.092
+   ],
+   [
+    32400,
+    0,
+    0.092
+   ],
+   [
+    32460,
+    0,
+    0.09
+   ],
+   [
+    32520,
+    0,
+    0.088
+   ],
+   [
+    32580,
+    0,
+    0.086
+   ],
+   [
+    32640,
+    0,
+    0.085
+   ],
+   [
+    32700,
+    0,
+    0.085
+   ],
+   [
+    32760,
+    0,
+    0.085
+   ],
+   [
+    32820,
+    0,
+    0.083
+   ],
+   [
+    32880,
+    0,
+    0.08
+   ],
+   [
+    32940,
+    0,
+    0.076
+   ],
+   [
+    33000,
+    0,
+    0.071
+   ],
+   [
+    33060,
+    0,
+    0.065
+   ],
+   [
+    33120,
+    0,
+    0.059
+   ],
+   [
+    33180,
+    0,
+    0.055
+   ],
+   [
+    33240,
+    0,
+    0.052
+   ],
+   [
+    33300,
+    0,
+    0.052
+   ],
+   [
+    33360,
+    0,
+    0.053
+   ],
+   [
+    33420,
+    0,
+    0.056
+   ],
+   [
+    33480,
+    0,
+    0.059
+   ],
+   [
+    33540,
+    0,
+    0.06
+   ],
+   [
+    33600,
+    0,
+    0.059
+   ],
+   [
+    33660,
+    0,
+    0.057
+   ],
+   [
+    33720,
+    0,
+    0.055
+   ],
+   [
+    33780,
+    0,
+    0.052
+   ],
+   [
+    33840,
+    0,
+    0.049
+   ],
+   [
+    33900,
+    0,
+    0.044
+   ],
+   [
+    33960,
+    0,
+    0.04
+   ],
+   [
+    34020,
+    0,
+    0.036
+   ],
+   [
+    34080,
+    0,
+    0.033
+   ],
+   [
+    34140,
+    0,
+    0.031
+   ],
+   [
+    34200,
+    0,
+    0.029
+   ],
+   [
+    34260,
+    0,
+    0.027
+   ],
+   [
+    34320,
+    0,
+    0.027
+   ],
+   [
+    34380,
+    0,
+    0.025
+   ],
+   [
+    34440,
+    0,
+    0.024
+   ],
+   [
+    34500,
+    0,
+    0.023
+   ],
+   [
+    34560,
+    0,
+    0.022
+   ],
+   [
+    34620,
+    0,
+    0.021
+   ],
+   [
+    34680,
+    0,
+    0.019
+   ],
+   [
+    34740,
+    0,
+    0.018
+   ],
+   [
+    34800,
+    0,
+    0.017
+   ],
+   [
+    34860,
+    0,
+    0.016
+   ],
+   [
+    34920,
+    0,
+    0.015
+   ],
+   [
+    34980,
+    0,
+    0.014
+   ],
+   [
+    35040,
+    0,
+    0.014
+   ],
+   [
+    35100,
+    0,
+    0.013
+   ],
+   [
+    35160,
+    0,
+    0.012
+   ],
+   [
+    35220,
+    0,
+    0.011
+   ],
+   [
+    35280,
+    0,
+    0.011
+   ],
+   [
+    35340,
+    0,
+    0.01
+   ],
+   [
+    35400,
+    0,
+    0.01
+   ],
+   [
+    35460,
+    0,
+    0.009
+   ],
+   [
+    35520,
+    0,
+    0.009
+   ],
+   [
+    35580,
+    0,
+    0.008
+   ],
+   [
+    35640,
+    0,
+    0.008
+   ],
+   [
+    35700,
+    0,
+    0.007
+   ],
+   [
+    35760,
+    0,
+    0.007
+   ],
+   [
+    35820,
+    0,
+    0.007
+   ],
+   [
+    35880,
+    0,
+    0.007
+   ],
+   [
+    35940,
+    0,
+    0.007
+   ],
+   [
+    36000,
+    0,
+    0.007
+   ],
+   [
+    36060,
+    0,
+    0.007
+   ],
+   [
+    36120,
+    0,
+    0.007
+   ],
+   [
+    36180,
+    0,
+    0.007
+   ],
+   [
+    36240,
+    0,
+    0.006
+   ],
+   [
+    36300,
+    0,
+    0.006
+   ],
+   [
+    36360,
+    0,
+    0.006
+   ],
+   [
+    36420,
+    0,
+    0.006
+   ],
+   [
+    36480,
+    0,
+    0.006
+   ],
+   [
+    36540,
+    0,
+    0.006
+   ],
+   [
+    36600,
+    0,
+    0.006
+   ],
+   [
+    36660,
+    0,
+    0.006
+   ],
+   [
+    36720,
+    0,
+    0.006
+   ],
+   [
+    36780,
+    0,
+    0.006
+   ],
+   [
+    36840,
+    0,
+    0.006
+   ],
+   [
+    36900,
+    0,
+    0.006
+   ],
+   [
+    36960,
+    0,
+    0.006
+   ],
+   [
+    37020,
+    0,
+    0.005
+   ],
+   [
+    37080,
+    0,
+    0.005
+   ],
+   [
+    37140,
+    0,
+    0.005
+   ],
+   [
+    37200,
+    0,
+    0.005
+   ],
+   [
+    37260,
+    0,
+    0.005
+   ],
+   [
+    37320,
+    0,
+    0.005
+   ],
+   [
+    37380,
+    0,
+    0.005
+   ],
+   [
+    37440,
+    0,
+    0.005
+   ],
+   [
+    37500,
+    0,
+    0.005
+   ],
+   [
+    37560,
+    0,
+    0.005
+   ],
+   [
+    37620,
+    0,
+    0.005
+   ],
+   [
+    37680,
+    0,
+    0.005
+   ],
+   [
+    37740,
+    0,
+    0.005
+   ],
+   [
+    37800,
+    0,
+    0.005
+   ],
+   [
+    37860,
+    0,
+    0.005
+   ],
+   [
+    37920,
+    0,
+    0.005
+   ],
+   [
+    37980,
+    0,
+    0.005
+   ],
+   [
+    38040,
+    0,
+    0.005
+   ],
+   [
+    38100,
+    0,
+    0.005
+   ],
+   [
+    38160,
+    0,
+    0.005
+   ],
+   [
+    38220,
+    0,
+    0.005
+   ],
+   [
+    38280,
+    0,
+    0.005
+   ],
+   [
+    38340,
+    0,
+    0.005
+   ],
+   [
+    38400,
+    0,
+    0.005
+   ],
+   [
+    38460,
+    0,
+    0.005
+   ],
+   [
+    38520,
+    0,
+    0.005
+   ],
+   [
+    38580,
+    0,
+    0.005
+   ],
+   [
+    38640,
+    0,
+    0.005
+   ],
+   [
+    38700,
+    0,
+    0.005
+   ],
+   [
+    38760,
+    0,
+    0.005
+   ],
+   [
+    38820,
+    0,
+    0.005
+   ],
+   [
+    38880,
+    0,
+    0.005
+   ],
+   [
+    38940,
+    0,
+    0.005
+   ],
+   [
+    39000,
+    0,
+    0.005
+   ],
+   [
+    39060,
+    0,
+    0.005
+   ],
+   [
+    39120,
+    0,
+    0.005
+   ],
+   [
+    39180,
+    0,
+    0.005
+   ],
+   [
+    39240,
+    0,
+    0.005
+   ],
+   [
+    39300,
+    0,
+    0.005
+   ],
+   [
+    39360,
+    0,
+    0.005
+   ],
+   [
+    39420,
+    0,
+    0.006
+   ],
+   [
+    39480,
+    0,
+    0.009
+   ],
+   [
+    39540,
+    0,
+    0.014
+   ],
+   [
+    39600,
+    0,
+    0.02
+   ],
+   [
+    39660,
+    0,
+    0.027
+   ],
+   [
+    39720,
+    0,
+    0.033
+   ],
+   [
+    39780,
+    0,
+    0.036
+   ],
+   [
+    39840,
+    0,
+    0.037
+   ],
+   [
+    39900,
+    0,
+    0.043
+   ],
+   [
+    39960,
+    0,
+    0.05
+   ],
+   [
+    40020,
+    0,
+    0.057
+   ],
+   [
+    40080,
+    0,
+    0.062
+   ],
+   [
+    40140,
+    0,
+    0.061
+   ],
+   [
+    40200,
+    0,
+    0.058
+   ],
+   [
+    40260,
+    0,
+    0.055
+   ],
+   [
+    40320,
+    0,
+    0.053
+   ],
+   [
+    40380,
+    0,
+    0.052
+   ],
+   [
+    40440,
+    0,
+    0.051
+   ],
+   [
+    40500,
+    0,
+    0.054
+   ],
+   [
+    40560,
+    0,
+    0.058
+   ],
+   [
+    40620,
+    0,
+    0.065
+   ],
+   [
+    40680,
+    0,
+    0.076
+   ],
+   [
+    40740,
+    0,
+    0.083
+   ],
+   [
+    40800,
+    0,
+    0.088
+   ],
+   [
+    40860,
+    0,
+    0.084
+   ],
+   [
+    40920,
+    0,
+    0.077
+   ],
+   [
+    40980,
+    0,
+    0.068
+   ],
+   [
+    41040,
+    0,
+    0.058
+   ],
+   [
+    41100,
+    0,
+    0.052
+   ],
+   [
+    41160,
+    0,
+    0.047
+   ],
+   [
+    41220,
+    0,
+    0.042
+   ],
+   [
+    41280,
+    0,
+    0.039
+   ],
+   [
+    41340,
+    0,
+    0.036
+   ],
+   [
+    41400,
+    0,
+    0.034
+   ],
+   [
+    41460,
+    0,
+    0.032
+   ],
+   [
+    41520,
+    0,
+    0.03
+   ],
+   [
+    41580,
+    0,
+    0.029
+   ],
+   [
+    41640,
+    0,
+    0.027
+   ],
+   [
+    41700,
+    0,
+    0.025
+   ],
+   [
+    41760,
+    0,
+    0.024
+   ],
+   [
+    41820,
+    0,
+    0.023
+   ],
+   [
+    41880,
+    0,
+    0.021
+   ],
+   [
+    41940,
+    0,
+    0.02
+   ],
+   [
+    42000,
+    0,
+    0.019
+   ],
+   [
+    42060,
+    0,
+    0.017
+   ],
+   [
+    42120,
+    0,
+    0.016
+   ],
+   [
+    42180,
+    0,
+    0.015
+   ],
+   [
+    42240,
+    0,
+    0.014
+   ],
+   [
+    42300,
+    0,
+    0.016
+   ],
+   [
+    42360,
+    0,
+    0.02
+   ],
+   [
+    42420,
+    0,
+    0.027
+   ],
+   [
+    42480,
+    0,
+    0.036
+   ],
+   [
+    42540,
+    0,
+    0.045
+   ],
+   [
+    42600,
+    0,
+    0.051
+   ],
+   [
+    42660,
+    0,
+    0.051
+   ],
+   [
+    42720,
+    0,
+    0.048
+   ],
+   [
+    42780,
+    0,
+    0.043
+   ],
+   [
+    42840,
+    0,
+    0.038
+   ],
+   [
+    42900,
+    0,
+    0.035
+   ],
+   [
+    42960,
+    0,
+    0.034
+   ],
+   [
+    43020,
+    0,
+    0.034
+   ],
+   [
+    43080,
+    0,
+    0.036
+   ],
+   [
+    43140,
+    0,
+    0.038
+   ],
+   [
+    43200,
+    0,
+    0.04
+   ],
+   [
+    43260,
+    0,
+    0.038
+   ],
+   [
+    43320,
+    0,
+    0.035
+   ],
+   [
+    43380,
+    0,
+    0.032
+   ],
+   [
+    43440,
+    0,
+    0.03
+   ],
+   [
+    43500,
+    0,
+    0.028
+   ],
+   [
+    43560,
+    0,
+    0.026
+   ],
+   [
+    43620,
+    0,
+    0.024
+   ],
+   [
+    43680,
+    0,
+    0.023
+   ],
+   [
+    43740,
+    0,
+    0.021
+   ],
+   [
+    43800,
+    0,
+    0.02
+   ],
+   [
+    43860,
+    0,
+    0.019
+   ],
+   [
+    43920,
+    0,
+    0.018
+   ],
+   [
+    43980,
+    0,
+    0.017
+   ],
+   [
+    44040,
+    0,
+    0.016
+   ],
+   [
+    44100,
+    0,
+    0.016
+   ],
+   [
+    44160,
+    0,
+    0.015
+   ],
+   [
+    44220,
+    0,
+    0.021
+   ],
+   [
+    44280,
+    0,
+    0.032
+   ],
+   [
+    44340,
+    0,
+    0.047
+   ],
+   [
+    44400,
+    0,
+    0.061
+   ],
+   [
+    44460,
+    0,
+    0.072
+   ],
+   [
+    44520,
+    0,
+    0.083
+   ],
+   [
+    44580,
+    0,
+    0.088
+   ],
+   [
+    44640,
+    0,
+    0.091
+   ],
+   [
+    44700,
+    0,
+    0.091
+   ],
+   [
+    44760,
+    0,
+    0.091
+   ],
+   [
+    44820,
+    0,
+    0.087
+   ],
+   [
+    44880,
+    0,
+    0.083
+   ],
+   [
+    44940,
+    0,
+    0.077
+   ],
+   [
+    45000,
+    0,
+    0.072
+   ],
+   [
+    45060,
+    0,
+    0.072
+   ],
+   [
+    45120,
+    0,
+    0.074
+   ],
+   [
+    45180,
+    0,
+    0.078
+   ],
+   [
+    45240,
+    0,
+    0.082
+   ],
+   [
+    45300,
+    0,
+    0.081
+   ],
+   [
+    45360,
+    0,
+    0.079
+   ],
+   [
+    45420,
+    0,
+    0.075
+   ],
+   [
+    45480,
+    0,
+    0.072
+   ],
+   [
+    45540,
+    0,
+    0.069
+   ],
+   [
+    45600,
+    0,
+    0.065
+   ],
+   [
+    45660,
+    0,
+    0.062
+   ],
+   [
+    45720,
+    0,
+    0.06
+   ],
+   [
+    45780,
+    0,
+    0.06
+   ],
+   [
+    45840,
+    0,
+    0.061
+   ],
+   [
+    45900,
+    0,
+    0.06
+   ],
+   [
+    45960,
+    0,
+    0.06
+   ],
+   [
+    46020,
+    0,
+    0.056
+   ],
+   [
+    46080,
+    0,
+    0.052
+   ],
+   [
+    46140,
+    0,
+    0.047
+   ],
+   [
+    46200,
+    0,
+    0.043
+   ],
+   [
+    46260,
+    0,
+    0.039
+   ],
+   [
+    46320,
+    0,
+    0.035
+   ],
+   [
+    46380,
+    0,
+    0.032
+   ],
+   [
+    46440,
+    0,
+    0.029
+   ],
+   [
+    46500,
+    0,
+    0.027
+   ],
+   [
+    46560,
+    0,
+    0.025
+   ],
+   [
+    46620,
+    0,
+    0.024
+   ],
+   [
+    46680,
+    0,
+    0.022
+   ],
+   [
+    46740,
+    0,
+    0.021
+   ],
+   [
+    46800,
+    0,
+    0.02
+   ],
+   [
+    46860,
+    0,
+    0.019
+   ],
+   [
+    46920,
+    0,
+    0.018
+   ],
+   [
+    46980,
+    0,
+    0.017
+   ],
+   [
+    47040,
+    0,
+    0.016
+   ],
+   [
+    47100,
+    0,
+    0.015
+   ],
+   [
+    47160,
+    0,
+    0.015
+   ],
+   [
+    47220,
+    0,
+    0.014
+   ],
+   [
+    47280,
+    0,
+    0.013
+   ],
+   [
+    47340,
+    0,
+    0.012
+   ],
+   [
+    47400,
+    0,
+    0.012
+   ],
+   [
+    47460,
+    0,
+    0.011
+   ],
+   [
+    47520,
+    0,
+    0.01
+   ],
+   [
+    47580,
+    0,
+    0.01
+   ],
+   [
+    47640,
+    0,
+    0.009
+   ],
+   [
+    47700,
+    0,
+    0.009
+   ],
+   [
+    47760,
+    0,
+    0.008
+   ],
+   [
+    47820,
+    0,
+    0.009
+   ],
+   [
+    47880,
+    0,
+    0.01
+   ],
+   [
+    47940,
+    0,
+    0.013
+   ],
+   [
+    48000,
+    0,
+    0.019
+   ],
+   [
+    48060,
+    0,
+    0.039
+   ],
+   [
+    48120,
+    0,
+    0.067
+   ],
+   [
+    48180,
+    0,
+    0.106
+   ],
+   [
+    48240,
+    0,
+    0.137
+   ],
+   [
+    48300,
+    0,
+    0.145
+   ],
+   [
+    48360,
+    0,
+    0.143
+   ],
+   [
+    48420,
+    0,
+    0.14
+   ],
+   [
+    48480,
+    0,
+    0.137
+   ],
+   [
+    48540,
+    0,
+    0.141
+   ],
+   [
+    48600,
+    0,
+    0.149
+   ],
+   [
+    48660,
+    0,
+    0.147
+   ],
+   [
+    48720,
+    0,
+    0.154
+   ],
+   [
+    48780,
+    0,
+    0.163
+   ],
+   [
+    48840,
+    0,
+    0.172
+   ],
+   [
+    48900,
+    0,
+    0.166
+   ],
+   [
+    48960,
+    0,
+    0.156
+   ],
+   [
+    49020,
+    0,
+    0.144
+   ],
+   [
+    49080,
+    0,
+    0.136
+   ],
+   [
+    49140,
+    0,
+    0.142
+   ],
+   [
+    49200,
+    0,
+    0.139
+   ],
+   [
+    49260,
+    0,
+    0.133
+   ],
+   [
+    49320,
+    0,
+    0.131
+   ],
+   [
+    49380,
+    0,
+    0.143
+   ],
+   [
+    49440,
+    0,
+    0.152
+   ],
+   [
+    49500,
+    0,
+    0.166
+   ],
+   [
+    49560,
+    0,
+    0.179
+   ],
+   [
+    49620,
+    0,
+    0.177
+   ],
+   [
+    49680,
+    0,
+    0.171
+   ],
+   [
+    49740,
+    0,
+    0.161
+   ],
+   [
+    49800,
+    0,
+    0.153
+   ],
+   [
+    49860,
+    0,
+    0.143
+   ],
+   [
+    49920,
+    0,
+    0.137
+   ],
+   [
+    49980,
+    0,
+    0.132
+   ],
+   [
+    50040,
+    0,
+    0.137
+   ],
+   [
+    50100,
+    0,
+    0.126
+   ],
+   [
+    50160,
+    0,
+    0.122
+   ],
+   [
+    50220,
+    0,
+    0.133
+   ],
+   [
+    50280,
+    0,
+    0.151
+   ],
+   [
+    50340,
+    0,
+    0.159
+   ],
+   [
+    50400,
+    0,
+    0.161
+   ],
+   [
+    50460,
+    0,
+    0.151
+   ],
+   [
+    50520,
+    0,
+    0.14
+   ],
+   [
+    50580,
+    0,
+    0.138
+   ],
+   [
+    50640,
+    0,
+    0.139
+   ],
+   [
+    50700,
+    0,
+    0.147
+   ],
+   [
+    50760,
+    0,
+    0.164
+   ],
+   [
+    50820,
+    0,
+    0.188
+   ],
+   [
+    50880,
+    2.831,
+    0.204
+   ],
+   [
+    50940,
+    2.845,
+    0.218
+   ],
+   [
+    51000,
+    2.854,
+    0.227
+   ],
+   [
+    51060,
+    2.844,
+    0.217
+   ],
+   [
+    51120,
+    2.835,
+    0.207
+   ],
+   [
+    51180,
+    0,
+    0.195
+   ],
+   [
+    51240,
+    0,
+    0.181
+   ],
+   [
+    51300,
+    0,
+    0.173
+   ],
+   [
+    51360,
+    0,
+    0.167
+   ],
+   [
+    51420,
+    0,
+    0.164
+   ],
+   [
+    51480,
+    0,
+    0.159
+   ],
+   [
+    51540,
+    0,
+    0.151
+   ],
+   [
+    51600,
+    0,
+    0.143
+   ],
+   [
+    51660,
+    0,
+    0.146
+   ],
+   [
+    51720,
+    0,
+    0.131
+   ],
+   [
+    51780,
+    0,
+    0.125
+   ],
+   [
+    51840,
+    0,
+    0.122
+   ],
+   [
+    51900,
+    0,
+    0.117
+   ],
+   [
+    51960,
+    0,
+    0.113
+   ],
+   [
+    52020,
+    0,
+    0.118
+   ],
+   [
+    52080,
+    0,
+    0.128
+   ],
+   [
+    52140,
+    0,
+    0.14
+   ],
+   [
+    52200,
+    0,
+    0.147
+   ],
+   [
+    52260,
+    0,
+    0.157
+   ],
+   [
+    52320,
+    0,
+    0.165
+   ],
+   [
+    52380,
+    0,
+    0.16
+   ],
+   [
+    52440,
+    0,
+    0.153
+   ],
+   [
+    52500,
+    0,
+    0.146
+   ],
+   [
+    52560,
+    0,
+    0.142
+   ],
+   [
+    52620,
+    0,
+    0.136
+   ],
+   [
+    52680,
+    0,
+    0.131
+   ],
+   [
+    52740,
+    0,
+    0.137
+   ],
+   [
+    52800,
+    0,
+    0.12
+   ],
+   [
+    52860,
+    0,
+    0.116
+   ],
+   [
+    52920,
+    0,
+    0.115
+   ],
+   [
+    52980,
+    0,
+    0.113
+   ],
+   [
+    53040,
+    0,
+    0.111
+   ],
+   [
+    53100,
+    0,
+    0.108
+   ],
+   [
+    53160,
+    0,
+    0.106
+   ],
+   [
+    53220,
+    0,
+    0.104
+   ],
+   [
+    53280,
+    0,
+    0.104
+   ],
+   [
+    53340,
+    0,
+    0.113
+   ],
+   [
+    53400,
+    0,
+    0.126
+   ],
+   [
+    53460,
+    0,
+    0.16
+   ],
+   [
+    53520,
+    0,
+    0.18
+   ],
+   [
+    53580,
+    2.867,
+    0.24
+   ],
+   [
+    53640,
+    2.898,
+    0.27
+   ],
+   [
+    53700,
+    2.947,
+    0.32
+   ],
+   [
+    53760,
+    2.981,
+    0.354
+   ],
+   [
+    53820,
+    3.031,
+    0.404
+   ],
+   [
+    53880,
+    3.049,
+    0.422
+   ],
+   [
+    53940,
+    3.191,
+    0.563
+   ],
+   [
+    54000,
+    3.303,
+    0.675
+   ],
+   [
+    54060,
+    5.411,
+    2.721
+   ],
+   [
+    54120,
+    8.169,
+    5.537
+   ],
+   [
+    54180,
+    10.083,
+    7.456
+   ],
+   [
+    54240,
+    11.167,
+    8.542
+   ],
+   [
+    54300,
+    11.833,
+    9.212
+   ],
+   [
+    54360,
+    12.416,
+    9.795
+   ],
+   [
+    54420,
+    12.917,
+    10.297
+   ],
+   [
+    54480,
+    13.253,
+    10.634
+   ],
+   [
+    54540,
+    13.473,
+    10.853
+   ],
+   [
+    54600,
+    13.615,
+    10.997
+   ],
+   [
+    54660,
+    13.606,
+    10.984
+   ],
+   [
+    54720,
+    13.49,
+    10.869
+   ],
+   [
+    54780,
+    13.294,
+    10.675
+   ],
+   [
+    54840,
+    13.002,
+    10.382
+   ],
+   [
+    54900,
+    12.685,
+    10.066
+   ],
+   [
+    54960,
+    12.353,
+    9.732
+   ],
+   [
+    55020,
+    12.04,
+    9.419
+   ],
+   [
+    55080,
+    11.738,
+    9.116
+   ],
+   [
+    55140,
+    11.434,
+    8.811
+   ],
+   [
+    55200,
+    11.099,
+    8.473
+   ],
+   [
+    55260,
+    10.743,
+    8.117
+   ],
+   [
+    55320,
+    10.374,
+    7.747
+   ],
+   [
+    55380,
+    10.01,
+    7.381
+   ],
+   [
+    55440,
+    9.608,
+    6.979
+   ],
+   [
+    55500,
+    9.063,
+    6.433
+   ],
+   [
+    55560,
+    8.324,
+    5.694
+   ],
+   [
+    55620,
+    7.237,
+    4.608
+   ],
+   [
+    55680,
+    6.072,
+    3.435
+   ],
+   [
+    55740,
+    5.7,
+    3.069
+   ],
+   [
+    55800,
+    5.87,
+    3.248
+   ],
+   [
+    55860,
+    6.512,
+    3.885
+   ],
+   [
+    55920,
+    7.303,
+    4.674
+   ],
+   [
+    55980,
+    8.15,
+    5.524
+   ],
+   [
+    56040,
+    8.815,
+    6.189
+   ],
+   [
+    56100,
+    9.323,
+    6.697
+   ],
+   [
+    56160,
+    9.806,
+    7.182
+   ],
+   [
+    56220,
+    10.253,
+    7.628
+   ],
+   [
+    56280,
+    10.586,
+    7.961
+   ],
+   [
+    56340,
+    10.974,
+    8.348
+   ],
+   [
+    56400,
+    11.538,
+    8.913
+   ],
+   [
+    56460,
+    12.145,
+    9.522
+   ],
+   [
+    56520,
+    12.701,
+    10.075
+   ],
+   [
+    56580,
+    13.28,
+    10.653
+   ],
+   [
+    56640,
+    13.849,
+    11.228
+   ],
+   [
+    56700,
+    14.384,
+    11.759
+   ],
+   [
+    56760,
+    14.91,
+    12.287
+   ],
+   [
+    56820,
+    15.439,
+    12.819
+   ],
+   [
+    56880,
+    15.913,
+    13.292
+   ],
+   [
+    56940,
+    16.393,
+    13.774
+   ],
+   [
+    57000,
+    16.853,
+    14.233
+   ],
+   [
+    57060,
+    17.321,
+    14.701
+   ],
+   [
+    57120,
+    17.735,
+    15.115
+   ],
+   [
+    57180,
+    18.153,
+    15.534
+   ],
+   [
+    57240,
+    18.53,
+    15.91
+   ],
+   [
+    57300,
+    18.914,
+    16.294
+   ],
+   [
+    57360,
+    19.253,
+    16.633
+   ],
+   [
+    57420,
+    19.599,
+    16.979
+   ],
+   [
+    57480,
+    19.908,
+    17.287
+   ],
+   [
+    57540,
+    20.219,
+    17.598
+   ],
+   [
+    57600,
+    20.497,
+    17.876
+   ],
+   [
+    57660,
+    20.794,
+    18.174
+   ],
+   [
+    57720,
+    21.05,
+    18.429
+   ],
+   [
+    57780,
+    21.304,
+    18.683
+   ],
+   [
+    57840,
+    21.508,
+    18.887
+   ],
+   [
+    57900,
+    21.71,
+    19.088
+   ],
+   [
+    57960,
+    21.858,
+    19.236
+   ],
+   [
+    58020,
+    21.998,
+    19.376
+   ],
+   [
+    58080,
+    22.094,
+    19.473
+   ],
+   [
+    58140,
+    22.191,
+    19.569
+   ],
+   [
+    58200,
+    22.251,
+    19.629
+   ],
+   [
+    58260,
+    22.319,
+    19.697
+   ],
+   [
+    58320,
+    22.355,
+    19.733
+   ],
+   [
+    58380,
+    22.402,
+    19.779
+   ],
+   [
+    58440,
+    22.42,
+    19.798
+   ],
+   [
+    58500,
+    22.453,
+    19.831
+   ],
+   [
+    58560,
+    22.46,
+    19.839
+   ],
+   [
+    58620,
+    22.486,
+    19.863
+   ],
+   [
+    58680,
+    22.485,
+    19.864
+   ],
+   [
+    58740,
+    22.504,
+    19.882
+   ],
+   [
+    58800,
+    22.5,
+    19.878
+   ],
+   [
+    58860,
+    22.514,
+    19.892
+   ],
+   [
+    58920,
+    22.506,
+    19.884
+   ],
+   [
+    58980,
+    22.515,
+    19.892
+   ],
+   [
+    59040,
+    22.503,
+    19.881
+   ],
+   [
+    59100,
+    22.512,
+    19.889
+   ],
+   [
+    59160,
+    22.499,
+    19.877
+   ],
+   [
+    59220,
+    22.498,
+    19.875
+   ],
+   [
+    59280,
+    22.474,
+    19.851
+   ],
+   [
+    59340,
+    22.456,
+    19.833
+   ],
+   [
+    59400,
+    22.425,
+    19.801
+   ],
+   [
+    59460,
+    22.427,
+    19.803
+   ],
+   [
+    59520,
+    22.465,
+    19.839
+   ],
+   [
+    59580,
+    22.493,
+    19.866
+   ],
+   [
+    59640,
+    22.429,
+    19.8
+   ],
+   [
+    59700,
+    22.315,
+    19.686
+   ],
+   [
+    59760,
+    22.168,
+    19.538
+   ],
+   [
+    59820,
+    21.993,
+    19.362
+   ],
+   [
+    59880,
+    21.799,
+    19.168
+   ],
+   [
+    59940,
+    21.573,
+    18.942
+   ],
+   [
+    60000,
+    21.334,
+    18.703
+   ],
+   [
+    60060,
+    21.07,
+    18.439
+   ],
+   [
+    60120,
+    20.782,
+    18.151
+   ],
+   [
+    60180,
+    20.468,
+    17.836
+   ],
+   [
+    60240,
+    20.123,
+    17.491
+   ],
+   [
+    60300,
+    19.746,
+    17.113
+   ],
+   [
+    60360,
+    19.331,
+    16.699
+   ],
+   [
+    60420,
+    18.873,
+    16.241
+   ],
+   [
+    60480,
+    18.369,
+    15.737
+   ],
+   [
+    60540,
+    17.809,
+    15.177
+   ],
+   [
+    60600,
+    17.188,
+    14.556
+   ],
+   [
+    60660,
+    16.488,
+    13.855
+   ],
+   [
+    60720,
+    15.698,
+    13.065
+   ],
+   [
+    60780,
+    14.797,
+    12.163
+   ],
+   [
+    60840,
+    13.762,
+    11.13
+   ],
+   [
+    60900,
+    12.589,
+    9.96
+   ],
+   [
+    60960,
+    10.872,
+    8.24
+   ],
+   [
+    61020,
+    7.089,
+    4.424
+   ],
+   [
+    61080,
+    0,
+    0.143
+   ],
+   [
+    61140,
+    0,
+    0.067
+   ],
+   [
+    61200,
+    0,
+    0.048
+   ],
+   [
+    61260,
+    0,
+    0.038
+   ],
+   [
+    61320,
+    0,
+    0.032
+   ],
+   [
+    61380,
+    0,
+    0.027
+   ],
+   [
+    61440,
+    0,
+    0.023
+   ],
+   [
+    61500,
+    0,
+    0.02
+   ],
+   [
+    61560,
+    0,
+    0.018
+   ],
+   [
+    61620,
+    0,
+    0.016
+   ],
+   [
+    61680,
+    0,
+    0.014
+   ],
+   [
+    61740,
+    0,
+    0.013
+   ],
+   [
+    61800,
+    0,
+    0.012
+   ],
+   [
+    61860,
+    0,
+    0.011
+   ],
+   [
+    61920,
+    0,
+    0.01
+   ],
+   [
+    61980,
+    0,
+    0.009
+   ],
+   [
+    62040,
+    0,
+    0.009
+   ],
+   [
+    62100,
+    0,
+    0.008
+   ],
+   [
+    62160,
+    0,
+    0.007
+   ],
+   [
+    62220,
+    0,
+    0.007
+   ],
+   [
+    62280,
+    0,
+    0.007
+   ],
+   [
+    62340,
+    0,
+    0.006
+   ],
+   [
+    62400,
+    0,
+    0.006
+   ],
+   [
+    62460,
+    0,
+    0.006
+   ],
+   [
+    62520,
+    0,
+    0.005
+   ],
+   [
+    62580,
+    0,
+    0.005
+   ],
+   [
+    62640,
+    0,
+    0.005
+   ],
+   [
+    62700,
+    0,
+    0.004
+   ],
+   [
+    62760,
+    0,
+    0.004
+   ],
+   [
+    62820,
+    0,
+    0.004
+   ],
+   [
+    62880,
+    0,
+    0.004
+   ],
+   [
+    62940,
+    0,
+    0.004
+   ],
+   [
+    63000,
+    0,
+    0.003
+   ],
+   [
+    63060,
+    0,
+    0.003
+   ],
+   [
+    63120,
+    0,
+    0.003
+   ],
+   [
+    63180,
+    0,
+    0.003
+   ],
+   [
+    63240,
+    0,
+    0.003
+   ],
+   [
+    63300,
+    0,
+    0.003
+   ],
+   [
+    63360,
+    0,
+    0.002
+   ],
+   [
+    63420,
+    0,
+    0.002
+   ],
+   [
+    63480,
+    0,
+    0.002
+   ],
+   [
+    63540,
+    0,
+    0.002
+   ],
+   [
+    63600,
+    0,
+    0.002
+   ],
+   [
+    63660,
+    0,
+    0.002
+   ],
+   [
+    63720,
+    0,
+    0.002
+   ],
+   [
+    63780,
+    0,
+    0.002
+   ],
+   [
+    63840,
+    0,
+    0.002
+   ],
+   [
+    63900,
+    0,
+    0.002
+   ],
+   [
+    63960,
+    0,
+    0.001
+   ],
+   [
+    64020,
+    0,
+    0.001
+   ],
+   [
+    64080,
+    0,
+    0.001
+   ],
+   [
+    64140,
+    0,
+    0.001
+   ],
+   [
+    64200,
+    0,
+    0.001
+   ],
+   [
+    64260,
+    0,
+    0.001
+   ],
+   [
+    64320,
+    0,
+    0.001
+   ],
+   [
+    64380,
+    0,
+    0.001
+   ],
+   [
+    64440,
+    0,
+    0.001
+   ],
+   [
+    64500,
+    0,
+    0.001
+   ],
+   [
+    64560,
+    0,
+    0.001
+   ],
+   [
+    64620,
+    0,
+    0.001
+   ],
+   [
+    64680,
+    0,
+    0.001
+   ],
+   [
+    64740,
+    0,
+    0
+   ],
+   [
+    64800,
+    0,
+    0
+   ],
+   [
+    64860,
+    0,
+    0
+   ],
+   [
+    64920,
+    0,
+    0
+   ],
+   [
+    64980,
+    0,
+    0
+   ],
+   [
+    65040,
+    0,
+    0
+   ],
+   [
+    65100,
+    0,
+    0
+   ],
+   [
+    65160,
+    0,
+    0
+   ],
+   [
+    65220,
+    0,
+    0
+   ],
+   [
+    65280,
+    0,
+    0
+   ],
+   [
+    65340,
+    0,
+    0
+   ],
+   [
+    65400,
+    0,
+    0
+   ],
+   [
+    65460,
+    0,
+    0
+   ],
+   [
+    65520,
+    0,
+    0
+   ],
+   [
+    65580,
+    0,
+    0
+   ],
+   [
+    65640,
+    0,
+    0
+   ],
+   [
+    65700,
+    0,
+    0
+   ],
+   [
+    65760,
+    0,
+    0
+   ],
+   [
+    65820,
+    0,
+    0
+   ],
+   [
+    65880,
+    0,
+    0
+   ],
+   [
+    65940,
+    0,
+    0
+   ],
+   [
+    66000,
+    0,
+    0
+   ],
+   [
+    66060,
+    0,
+    0
+   ],
+   [
+    66120,
+    0,
+    0
+   ],
+   [
+    66180,
+    0,
+    0
+   ],
+   [
+    66240,
+    0,
+    0
+   ],
+   [
+    66300,
+    0,
+    0
+   ],
+   [
+    66360,
+    0,
+    0
+   ],
+   [
+    66420,
+    0,
+    0
+   ],
+   [
+    66480,
+    0,
+    0
+   ],
+   [
+    66540,
+    0,
+    0
+   ],
+   [
+    66600,
+    0,
+    0
+   ],
+   [
+    66660,
+    0,
+    0
+   ],
+   [
+    66720,
+    0,
+    0
+   ],
+   [
+    66780,
+    0,
+    0
+   ],
+   [
+    66840,
+    0,
+    0
+   ],
+   [
+    66900,
+    0,
+    0
+   ],
+   [
+    66960,
+    0,
+    0
+   ],
+   [
+    67020,
+    0,
+    0
+   ],
+   [
+    67080,
+    0,
+    0
+   ],
+   [
+    67140,
+    0,
+    0
+   ],
+   [
+    67200,
+    0,
+    0
+   ],
+   [
+    67260,
+    0,
+    0
+   ],
+   [
+    67320,
+    0,
+    0
+   ],
+   [
+    67380,
+    0,
+    0
+   ],
+   [
+    67440,
+    0,
+    0
+   ],
+   [
+    67500,
+    0,
+    0
+   ],
+   [
+    67560,
+    0,
+    0
+   ],
+   [
+    67620,
+    0,
+    0
+   ],
+   [
+    67680,
+    0,
+    0
+   ],
+   [
+    67740,
+    0,
+    0
+   ],
+   [
+    67800,
+    0,
+    0
+   ],
+   [
+    67860,
+    0,
+    0
+   ],
+   [
+    67920,
+    0,
+    0
+   ],
+   [
+    67980,
+    0,
+    0
+   ],
+   [
+    68040,
+    0,
+    0
+   ],
+   [
+    68100,
+    0,
+    0
+   ],
+   [
+    68160,
+    0,
+    0
+   ],
+   [
+    68220,
+    0,
+    0
+   ],
+   [
+    68280,
+    0,
+    0
+   ],
+   [
+    68340,
+    0,
+    0
+   ],
+   [
+    68400,
+    0,
+    0
+   ],
+   [
+    68460,
+    0,
+    0
+   ],
+   [
+    68520,
+    0,
+    0
+   ],
+   [
+    68580,
+    0,
+    0
+   ],
+   [
+    68640,
+    0,
+    0
+   ],
+   [
+    68700,
+    0,
+    0
+   ],
+   [
+    68760,
+    0,
+    0
+   ],
+   [
+    68820,
+    0,
+    0
+   ],
+   [
+    68880,
+    0,
+    0
+   ],
+   [
+    68940,
+    0,
+    0
+   ],
+   [
+    69000,
+    0,
+    0
+   ],
+   [
+    69060,
+    0,
+    0
+   ],
+   [
+    69120,
+    0,
+    0
+   ],
+   [
+    69180,
+    0,
+    0
+   ],
+   [
+    69240,
+    0,
+    0
+   ],
+   [
+    69300,
+    0,
+    0
+   ],
+   [
+    69360,
+    0,
+    0
+   ],
+   [
+    69420,
+    0,
+    0
+   ],
+   [
+    69480,
+    0,
+    0
+   ],
+   [
+    69540,
+    0,
+    0
+   ],
+   [
+    69600,
+    0,
+    0
+   ],
+   [
+    69660,
+    0,
+    0
+   ],
+   [
+    69720,
+    0,
+    0
+   ],
+   [
+    69780,
+    0,
+    0
+   ],
+   [
+    69840,
+    0,
+    0
+   ],
+   [
+    69900,
+    0,
+    0
+   ],
+   [
+    69960,
+    0,
+    0
+   ],
+   [
+    70020,
+    0,
+    0
+   ],
+   [
+    70080,
+    0,
+    0
+   ],
+   [
+    70140,
+    0,
+    0
+   ],
+   [
+    70200,
+    0,
+    0
+   ],
+   [
+    70260,
+    0,
+    0
+   ],
+   [
+    70320,
+    0,
+    0
+   ],
+   [
+    70380,
+    0,
+    0
+   ],
+   [
+    70440,
+    0,
+    0
+   ],
+   [
+    70500,
+    0,
+    0
+   ],
+   [
+    70560,
+    0,
+    0
+   ],
+   [
+    70620,
+    0,
+    0
+   ],
+   [
+    70680,
+    0,
+    0
+   ],
+   [
+    70740,
+    0,
+    0
+   ],
+   [
+    70800,
+    0,
+    0
+   ],
+   [
+    70860,
+    0,
+    0
+   ],
+   [
+    70920,
+    0,
+    0
+   ],
+   [
+    70980,
+    0,
+    0
+   ],
+   [
+    71040,
+    0,
+    0
+   ],
+   [
+    71100,
+    0,
+    0
+   ],
+   [
+    71160,
+    0,
+    0
+   ],
+   [
+    71220,
+    0,
+    0
+   ],
+   [
+    71280,
+    0,
+    0
+   ],
+   [
+    71340,
+    0,
+    0
+   ],
+   [
+    71400,
+    0,
+    0
+   ],
+   [
+    71460,
+    0,
+    0
+   ],
+   [
+    71520,
+    0,
+    0
+   ],
+   [
+    71580,
+    0,
+    0
+   ],
+   [
+    71640,
+    0,
+    0
+   ],
+   [
+    71700,
+    0,
+    0
+   ],
+   [
+    71760,
+    0,
+    0
+   ],
+   [
+    71820,
+    0,
+    0
+   ],
+   [
+    71880,
+    0,
+    0
+   ],
+   [
+    71940,
+    0,
+    0
+   ],
+   [
+    72000,
+    0,
+    0
+   ]
+  ]
+ },
+ "storm_start_utc": "2025-10-30T04:04:00.000Z",
+ "first_wet_utc": "2025-10-30T20:01:45.522Z",
+ "first_wet_1cm_utc": "2025-10-30T19:57:21.405Z",
+ "peak_sensor_utc": "2025-10-30T20:36:56.234Z",
+ "swmm_continuity": {
+  "externalInflow": 19.847,
+  "dryWeatherInflow": 0,
+  "externalOutflow": 19.856,
+  "flooding": 0,
+  "initialStored": 0,
+  "finalStored": 0.002,
+  "errorPct": -0.054
+ },
+ "swmm_unbooked_stage_fill_m3": 11
+}

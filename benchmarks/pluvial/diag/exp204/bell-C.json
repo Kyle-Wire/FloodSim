@@ -1,0 +1,651 @@
+{
+ "info": {
+  "inlets": "real",
+  "real_stats": {
+   "basins_in_file": 121,
+   "basins_used": 105,
+   "dropped_over_30m": 10,
+   "inlets": 171,
+   "nodes": 139,
+   "pipes": 125,
+   "outfalls": 14,
+   "run_nodes_matched_by_position": "118 of 118",
+   "max_abs_invert_diff_m": 0.0011,
+   "pipe_D_lists_equal": false,
+   "pipes_run_vs_real": [
+    104,
+    111
+   ],
+   "length_by_D_run": {
+    "0.45": 454.8,
+    "0.3": 107.4,
+    "0.525": 876.5,
+    "0.375": 367.1,
+    "0.6": 574.5,
+    "0.675": 650.7,
+    "0.75": 470.6,
+    "0.9": 348.6
+   },
+   "length_by_D_real": {
+    "0.45": 454.4,
+    "0.3": 107.4,
+    "0.525": 856.1,
+    "0.375": 363.3,
+    "0.6": 574.4,
+    "0.675": 650.7,
+    "0.75": 470.6,
+    "0.9": 347.6
+   }
+  },
+  "inp_check": {
+   "lines_run": 540,
+   "lines_toINP": 540,
+   "differing": 141,
+   "first_diff": [
+    "J0               16.083     3.958      0          30         0",
+    "J0               16.008     4.033      0          30         0"
+   ]
+  },
+  "capture_approach": true,
+  "project": "PLUV-Q-bell-blvd-northern-blvd-2k-2025-10-30",
+  "run": "2026-12-10_180829_2025-10-30-Existing-conditions",
+  "pipes_x": 1,
+  "outfall_head_below_street_m": null,
+  "outfall_one_level_m": null,
+  "no_rain": false,
+  "inp_edits": {
+   "pipes": 0,
+   "outfalls": 0
+  },
+  "returns": 0,
+  "first_wet_s": null,
+  "first_wet_1cm_s": null,
+  "t_s": 61200,
+  "max_sensor_in": 0.049842012580445336,
+  "peak_sensor_t_s": 56040,
+  "M15_in": 2.7342943609800496,
+  "M15_dist_m": 10.77032961426901,
+  "nodes_near_sensor": [
+   {
+    "name": "J1",
+    "ground_m": 17.867713928222656,
+    "cpu_maxHead_m": 16.568959930856565,
+    "cpu_surchargedS": 0,
+    "cpu_tMax_s": 56286,
+    "gpu_maxHead_m": 16.719313746545346,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56060
+   },
+   {
+    "name": "J4",
+    "ground_m": 17.689577102661133,
+    "cpu_maxHead_m": 16.676842400595117,
+    "cpu_surchargedS": 0,
+    "cpu_tMax_s": 56280,
+    "gpu_maxHead_m": 17.462900858734614,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56040
+   },
+   {
+    "name": "J123",
+    "ground_m": 17.747140884399414,
+    "cpu_maxHead_m": 16.623883005209834,
+    "cpu_surchargedS": 0,
+    "cpu_tMax_s": 56282,
+    "gpu_maxHead_m": 16.974477224476352,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56282
+   },
+   {
+    "name": "J6",
+    "ground_m": 17.95186424255371,
+    "cpu_maxHead_m": 17.126558222053387,
+    "cpu_surchargedS": 0,
+    "cpu_tMax_s": 56230,
+    "gpu_maxHead_m": 17.473704005425002,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56040
+   },
+   {
+    "name": "J5",
+    "ground_m": 17.92280387878418,
+    "cpu_maxHead_m": 17.288314587099368,
+    "cpu_surchargedS": 0,
+    "cpu_tMax_s": 56228,
+    "gpu_maxHead_m": 15.751617770582959,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56282
+   },
+   {
+    "name": "J10",
+    "ground_m": 17.856725692749023,
+    "cpu_maxHead_m": 16.517980922051038,
+    "cpu_surchargedS": 0,
+    "cpu_tMax_s": 56294,
+    "gpu_maxHead_m": 19.479049954420198,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56040
+   },
+   {
+    "name": "J7",
+    "ground_m": 17.773256301879883,
+    "cpu_maxHead_m": 16.878433147872716,
+    "cpu_surchargedS": 0,
+    "cpu_tMax_s": 56214,
+    "gpu_maxHead_m": 17.494449021499573,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56046
+   },
+   {
+    "name": "J0",
+    "ground_m": 18.15166664123535,
+    "cpu_maxHead_m": 16.75447948870384,
+    "cpu_surchargedS": 0,
+    "cpu_tMax_s": 55944,
+    "gpu_maxHead_m": 16.26220906639216,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56080
+   },
+   {
+    "name": "J3",
+    "ground_m": 18.11588478088379,
+    "cpu_maxHead_m": 16.74638037151515,
+    "cpu_surchargedS": 0,
+    "cpu_tMax_s": 56288,
+    "gpu_maxHead_m": 17.14030553759359,
+    "gpu_surchargedS": 0,
+    "gpu_tMax_s": 56042
+   }
+  ],
+  "J103": {
+   "name": "J103",
+   "ground_m": 20.040437698364258,
+   "cpu_maxHead_m": 16.415759250763163,
+   "cpu_surchargedS": 0,
+   "cpu_tMax_s": 56298,
+   "gpu_maxHead_m": 17.993741144039433,
+   "gpu_surchargedS": 2366,
+   "gpu_tMax_s": 56782
+  },
+  "all_nodes_maxHead_cpu_minus_gpu_m": {
+   "n": 122,
+   "mean": -0.006423362107575173,
+   "rmse": 2.4608904561784217,
+   "max_abs": 6.072973304207142
+  },
+  "grates_within_60m": [
+   {
+    "node": "J1",
+    "dist_m": 5.7,
+    "intake_m3": 135.0097169372647,
+    "peak_m3s": 0.05145457386995977,
+    "max_depth_in": 2.0193701360035115,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J4",
+    "dist_m": 8.5,
+    "intake_m3": 103.51348371867483,
+    "peak_m3s": 0.07608292251926929,
+    "max_depth_in": 2.620946004030867,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J123",
+    "dist_m": 24.1,
+    "intake_m3": 272.7543206689371,
+    "peak_m3s": 0.08684357255619495,
+    "max_depth_in": 2.862585027301666,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J6",
+    "dist_m": 24.3,
+    "intake_m3": 0,
+    "peak_m3s": 0,
+    "max_depth_in": 0.07095586260841329,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J5",
+    "dist_m": 30,
+    "intake_m3": 98.8347105123705,
+    "peak_m3s": 0.041689779609467854,
+    "max_depth_in": 1.755037257487124,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J10",
+    "dist_m": 30.5,
+    "intake_m3": 83.02725747072915,
+    "peak_m3s": 0.03476760309367732,
+    "max_depth_in": 0.006180652578567083,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J7",
+    "dist_m": 32.3,
+    "intake_m3": 125.44151500612169,
+    "peak_m3s": 0.05129981786041194,
+    "max_depth_in": 2.015319194834742,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J5",
+    "dist_m": 34.5,
+    "intake_m3": 57.31784361856383,
+    "peak_m3s": 0.027242964133677557,
+    "max_depth_in": 1.3216086243650325,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J5",
+    "dist_m": 34.9,
+    "intake_m3": 131.6890157904651,
+    "peak_m3s": 0.05781200155609287,
+    "max_depth_in": 2.182454912311615,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J0",
+    "dist_m": 39.7,
+    "intake_m3": 0,
+    "peak_m3s": 0,
+    "max_depth_in": 0.04991017737629437,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   },
+   {
+    "node": "J3",
+    "dist_m": 56.1,
+    "intake_m3": 120.09869075808535,
+    "peak_m3s": 0.07001611590362175,
+    "max_depth_in": 2.47969710158048,
+    "backVol_m3": 0,
+    "retVol_m3": 0,
+    "gpu_volume_m3": null,
+    "gpu_maxDepth_in": null,
+    "gpu_backVol_m3": null
+   }
+  ],
+  "surface_books_m3": {
+   "rain_in": 17681.541314833168,
+   "infiltrated": 2040.7701415552315,
+   "to_pipes_net": 10182.753579013217,
+   "out_over_edge": 1829.514590564836,
+   "clipped": 0,
+   "standing": 3628.503003699165,
+   "closing_error_m3": 7.180460670497268e-10,
+   "closing_error_pct": 4.060992502092298e-12
+  },
+  "coupler_totals_m3": {
+   "toNetwork": 10182.753579013217,
+   "toSurface": 0,
+   "overflowReturned": 0,
+   "overflowLost": 0,
+   "roofToSewer": 7231.590179701037,
+   "backflow": 0,
+   "latOut": 0,
+   "extra": 0,
+   "outfallReturned": 0
+  },
+  "gpu": {
+   "sensor_cell_max_in": null,
+   "network": {
+    "externalInflow": 17.362,
+    "dryWeatherInflow": 0,
+    "externalOutflow": 17.36,
+    "flooding": 0,
+    "initialStored": 0,
+    "finalStored": 0.002,
+    "errorPct": -0.005,
+    "combinedRel": 0.000029317353666004872
+   },
+   "exchange": {
+    "toNetwork": 9706.430692256137,
+    "toSurface": 0,
+    "overflowReturned": 0,
+    "overflowLost": 0,
+    "roofToSewer": 7656.285172537422,
+    "backflow": 0,
+    "latOut": 0,
+    "extra": 0,
+    "outfallReturned": 0
+   }
+  },
+  "water_outfalls_run_to_here": [],
+  "surcharged_nodes": {
+   "count": 0,
+   "total_s": 0,
+   "max_s": 0,
+   "list": []
+  },
+  "outfall_heads": [
+   {
+    "name": "O75X",
+    "street_m": 16.441,
+    "invert_m": 14.034,
+    "head_m": 14.1,
+    "set_m": null
+   },
+   {
+    "name": "O78X",
+    "street_m": 22.759,
+    "invert_m": 14.279,
+    "head_m": 14.306,
+    "set_m": null
+   },
+   {
+    "name": "O99X",
+    "street_m": 22.708,
+    "invert_m": 17.975,
+    "head_m": 18.045,
+    "set_m": null
+   },
+   {
+    "name": "O102X",
+    "street_m": 20.246,
+    "invert_m": 13.287,
+    "head_m": 13.328,
+    "set_m": null
+   },
+   {
+    "name": "O103X",
+    "street_m": 20.04,
+    "invert_m": 14.805,
+    "head_m": 14.881,
+    "set_m": null
+   },
+   {
+    "name": "O104X",
+    "street_m": 17.833,
+    "invert_m": 15.058,
+    "head_m": 15.157,
+    "set_m": null
+   },
+   {
+    "name": "O107X",
+    "street_m": 20.033,
+    "invert_m": 17.329,
+    "head_m": 17.36,
+    "set_m": null
+   },
+   {
+    "name": "O111X",
+    "street_m": 18.224,
+    "invert_m": 14,
+    "head_m": 14.08,
+    "set_m": null
+   },
+   {
+    "name": "O112X",
+    "street_m": 20.043,
+    "invert_m": 14.517,
+    "head_m": 14.603,
+    "set_m": null
+   },
+   {
+    "name": "O113X",
+    "street_m": 19.988,
+    "invert_m": 13.652,
+    "head_m": 13.694,
+    "set_m": null
+   },
+   {
+    "name": "O114X",
+    "street_m": 18.188,
+    "invert_m": 13.791,
+    "head_m": 13.893,
+    "set_m": null
+   },
+   {
+    "name": "O115X",
+    "street_m": 22.123,
+    "invert_m": 18.366,
+    "head_m": 18.41,
+    "set_m": null
+   },
+   {
+    "name": "O116X",
+    "street_m": 16.376,
+    "invert_m": 13.842,
+    "head_m": 13.934,
+    "set_m": null
+   },
+   {
+    "name": "O89X",
+    "street_m": 21.391,
+    "invert_m": 14.336,
+    "head_m": 14.407,
+    "set_m": null
+   }
+  ],
+  "backVol_all_m3": 0,
+  "intake_all_m3": 10182.753579013617,
+  "storm_start_utc": "2025-10-30T04:20:00.000Z",
+  "first_wet_utc": null,
+  "first_wet_1cm_utc": null,
+  "peak_sensor_utc": "2025-10-30T19:54:00.000Z",
+  "swmm_continuity": {
+   "externalInflow": 17.41,
+   "dryWeatherInflow": 0,
+   "externalOutflow": 17.343,
+   "flooding": 0,
+   "initialStored": 0,
+   "finalStored": 0.082,
+   "errorPct": -0.087
+  }
+ },
+ "series": [
+  [
+   1800,
+   0,
+   16.024483126938627
+  ],
+  [
+   3600,
+   0,
+   16.025608504724232
+  ],
+  [
+   5400,
+   0,
+   16.03812593664465
+  ],
+  [
+   7200,
+   0,
+   16.013410111094572
+  ],
+  [
+   9000,
+   0,
+   16.009142820362918
+  ],
+  [
+   10800,
+   0,
+   16.0080302871452
+  ],
+  [
+   12600,
+   0,
+   16.0080302871452
+  ],
+  [
+   14400,
+   0,
+   16.0080302871452
+  ],
+  [
+   16200,
+   0,
+   16.0080302871452
+  ],
+  [
+   18000,
+   0,
+   16.036539363853205
+  ],
+  [
+   19800,
+   0,
+   16.02421410242029
+  ],
+  [
+   21600,
+   0.000015936912343211475,
+   16.040234836588514
+  ],
+  [
+   23400,
+   0,
+   16.02118615625345
+  ],
+  [
+   25200,
+   0,
+   16.019985473402944
+  ],
+  [
+   27000,
+   0,
+   16.012803526650156
+  ],
+  [
+   28800,
+   0.000016200338747983515,
+   16.01768831643872
+  ],
+  [
+   30600,
+   0.00007393740025044884,
+   16.04870592427641
+  ],
+  [
+   32400,
+   0.00003888655024437122,
+   16.049521909827455
+  ],
+  [
+   34200,
+   0,
+   16.03518612481477
+  ],
+  [
+   36000,
+   0,
+   16.023948293850015
+  ],
+  [
+   37800,
+   0,
+   16.016194557572447
+  ],
+  [
+   39600,
+   0.000023195424106345783,
+   16.01588636421117
+  ],
+  [
+   41400,
+   0,
+   16.031331459419746
+  ],
+  [
+   43200,
+   0,
+   16.02823885893248
+  ],
+  [
+   45000,
+   0.00013483293168849752,
+   16.069711405028784
+  ],
+  [
+   46800,
+   0,
+   16.05215225005749
+  ],
+  [
+   48600,
+   0.0002928448187585212,
+   16.086688367165902
+  ],
+  [
+   50400,
+   0.0001523337601290509,
+   16.11383550385856
+  ],
+  [
+   52200,
+   0.00018627257475721667,
+   16.134899657243498
+  ],
+  [
+   54000,
+   0.00036820109826861077,
+   16.167540436520188
+  ],
+  [
+   55800,
+   0.0008770401814974145,
+   16.279639561518533
+  ],
+  [
+   57600,
+   0.000266674842948919,
+   16.246979727868094
+  ],
+  [
+   59400,
+   0.00008504428437443717,
+   16.109708629867118
+  ],
+  [
+   61200,
+   0.00008123230577480054,
+   16.083858538631727
+  ]
+ ],
+ "note": "slimmed: the per-node/pipe/inlet swmm_report stays in the full file on THE-COW"
+}
