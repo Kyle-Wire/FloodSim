@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # EXP-2026-211: the 5 trunk-head runs at once (CPU only, never the GPU), 0-72000 s, real basins (EXP-204 C's file), DEV storm 2025-10-30.
-# Wallabout a = 0.35 / 0.70 / 1.00, Wallabout a = 0.70 with no rain (control N), Linden a = 0.70 (tide kept on its water, as EXP-204 C).
+# Wallabout a = 0.35 / 0.70 / 1.00, Wallabout a = 0.70 with no rain (control N), Linden a = 0.70 (tide kept on its water, as EXP-204 C),
+# A2: Wallabout S (toStream, stage held at each invert) and the free-outlet real-basin replay to 72000 s (no saved one with this read exists).
 # No mid-run checkpoint (SWMM state is not saved): re-running skips finished runs, adopts live ones, restarts anything else at 0.
 export PATH="/usr/bin:/mingw64/bin:/c/Program Files/nodejs:/c/Python314:$PATH"
 cd /c/Users/kylew/FloodSim-pond3 || exit 1
 D=benchmarks/pluvial/diag/exp211; L=/c/Users/kylew/sparc-live/logs/Flood--pond3-exp211.log; P="C:/Users/kylew/Documents/FloodSim Projects"; END=72000
 declare -A R=([w]="$P/PLUV-BK-wallabout-st-throop-ave-1-2025-10-30/runs/2026-12-10_111430_2025-10-30-Existing-conditions"
   [l]="$P/PLUV-Q-whitestone-expressway-lind-2025-10-30/runs/2026-12-10_172544_2025-10-30-Existing-conditions")
-declare -A ENV=([w-T035]="TRUNK=0.35 H_IN=9.13" [w-T070]="TRUNK=0.70 H_IN=9.13" [w-T100]="TRUNK=1.00 H_IN=9.13" [w-T070dry]="TRUNK=0.70 H_IN=9.13 NORAIN=1" [l-T070]="TRUNK=0.70 H_IN=4.69 STIDE=1")
-J=(w-T035 w-T070 w-T100 w-T070dry l-T070); N=${#J[@]}; u() { date -u +%Y-%m-%dT%H:%M:%SZ; }; say() { echo "$(u)  $*" >> "$L"; }
+declare -A ENV=([w-S]="HOLD_INVERT=1 H_IN=9.13" [w-free]="H_IN=9.13" [w-T035]="TRUNK=0.35 H_IN=9.13" [w-T070]="TRUNK=0.70 H_IN=9.13" [w-T100]="TRUNK=1.00 H_IN=9.13" [w-T070dry]="TRUNK=0.70 H_IN=9.13 NORAIN=1" [l-T070]="TRUNK=0.70 H_IN=4.69 STIDE=1")
+J=(w-T035 w-T070 w-T100 w-T070dry l-T070 w-S w-free); N=${#J[@]}; u() { date -u +%Y-%m-%dT%H:%M:%SZ; }; say() { echo "$(u)  $*" >> "$L"; }
 [ -f "$L" ] || echo "Flood EXP-2026-211 trunk-head hydrograph at the off-site outlets, CPU coupled replay, real basins, ${END} s (thread: Improve street ponding for the Northeast, cycle 3): $N jobs. Run id: none (CHI tools/os not on THE-COW)" > "$L"
 say "start/resume, pid $$"
 fin() { grep -q '"swmm_continuity"' "$D/$1.json" 2>/dev/null; }

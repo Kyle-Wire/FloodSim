@@ -5,7 +5,8 @@
 //   the peak rain hour + 30 min; hold 30 min; linear fall to the invert over 2 h; L = dip low (lowest road cell within 15 m of
 //   the sensor, 1 m ground, EXP-210's rule) + a; capped at the outlet's own street. Until the hydrograph first rises above an
 //   outlet's invert, SWMM's own outfall (NORMAL, free) is left untouched; after that the stage is never set below the invert.
-//   Rain onset = first block with rain > 0; peak hour = the 60-min window of the run's area-mean series with the most rain.
+//   A2: the rise starts at the start of the peak rain hour - 60 min; peak hour = the 60-min window of the run's area-mean series
+//   with the most rain. HOLD_INVERT=1 (run S, A2): outlets marked toStream, stage set at each outlet's invert from t = 0 all run.
 // Also: the FloodNet-datum read at the 15 m low (EXP-206: lowest open 1 m cell within 15 m; depth = coarse-cell water level
 // minus that cell's ground; reading = depth - H), a 1-min trace there, outlet-street flooding, step-0 checks.
 // env as exp204 (INLETS, NORAIN, STIDE, ...) plus TRUNK, H_IN (FloodNet low_point offset, in), CACHES (';' list, read only).
@@ -109,25 +110,26 @@ let exNet = 0; const shim = { nx, dx: F, rainRate: 0, async readInlets() { const
 // gives them the tide: matched by position (within 2 m). Linden: the run's O73 is O85 here. Bell and Wallabout have none.
 const waterOutfalls = []; if (SET === 'real') for (const q of syn.nodes.filter(n => n.outfall && n.toStream)) { const n = net.nodes.filter(n => n.outfall && !n.offsite).map(n => [n, Math.hypot(n.p[0] - q.p[0], n.p[1] - q.p[1]) * fine.dx]).sort((a, b) => a[1] - b[1])[0]; if (!n || n[1] > 2) throw new Error('no outfall at the run\'s ' + q.name); n[0].toStream = true; waterOutfalls.push([q.name, n[0].name]); }
 // ---- EXP-211 TRUNK: off-site outlets, the hydrograph, and the two lows
-const TRUNK = process.env.TRUNK == null ? null : Number(process.env.TRUNK), IN_ = 0.0254, H_IN = process.env.H_IN == null ? null : Number(process.env.H_IN);
+const TRUNK = process.env.HOLD_INVERT ? 0 : process.env.TRUNK == null ? null : Number(process.env.TRUNK), IN_ = 0.0254, H_IN = process.env.H_IN == null ? null : Number(process.env.H_IN);
 const site0 = JSON.parse(fs.readFileSync(path.join(path.resolve(R, '..', '..'), 'sensor.json'))).site, [sE, sN] = toUTM(site0.lon, site0.lat, fine.zone), fx = sE - fine.x0, fy = fine.y1 - sN;
 const lowOf = (ok) => { let b = null; for (let j = Math.max(0, Math.floor(fy - 16)); j <= Math.min(fine.ny - 1, Math.ceil(fy + 16)); j++) for (let i = Math.max(0, Math.floor(fx - 16)); i <= Math.min(fine.nx - 1, Math.ceil(fx + 16)); i++) { const k = j * fine.nx + i, d = Math.hypot(i + .5 - fx, j + .5 - fy) * fine.dx; if (d > 15 || !ok(k)) continue; if (!b || f.z[k] < b.z) b = { z: f.z[k], k, i, j, d }; } return b; };
 const dipLow = lowOf(k => f.road[k] && !f.bld[k]), readLow = lowOf(k => !f.bld[k]); // EXP-210 dip (road) for L; EXP-206 low (open) for the reading
 const rainI = S.storm.intensityMMHR, BLK = S.storm.blockMin * 60, nHr = Math.round(3600 / BLK); let pk = 0, pkSum = -1; for (let k = 0; k + nHr <= rainI.length; k++) { let x = 0; for (let q = k; q < k + nHr; q++) x += rainI[q]; if (x > pkSum) { pkSum = x; pk = k; } }
-const tOn = Math.max(0, rainI.findIndex(v => v > 0)) * BLK, tPk1 = (pk + nHr) * BLK, tRise = tPk1 + 1800, tHold = tRise + 1800, tFall = tHold + 7200;
+const tOn = Math.max(0, pk * BLK - 3600), tFirstRain = Math.max(0, rainI.findIndex(v => v > 0)) * BLK, // A2: the rise starts 60 min before the peak rain hour
+  HOLD_INV = !!process.env.HOLD_INVERT,  tPk1 = (pk + nHr) * BLK, tRise = tPk1 + 1800, tHold = tRise + 1800, tFall = tHold + 7200;
 const L = TRUNK == null ? null : dipLow.z + TRUNK;
 const trunkFrac = t => t <= tOn ? 0 : t < tRise ? (t - tOn) / (tRise - tOn) : t <= tHold ? 1 : t < tFall ? 1 - (t - tHold) / 7200 : 0;
 const trunk = TRUNK == null ? [] : net.nodes.map((n, i) => n.outfall && n.offsite ? i : -1).filter(i => i >= 0);
-const trunkStage = (i, t) => { const n = net.nodes[i], top = Math.min(L, n.ground); return top <= n.invert ? n.invert : n.invert + (top - n.invert) * trunkFrac(t); };
+const trunkStage = (i, t) => { const n = net.nodes[i]; if (HOLD_INV) return n.invert; const top = Math.min(L, n.ground); return top <= n.invert ? n.invert : n.invert + (top - n.invert) * trunkFrac(t); };
 if (TRUNK != null) { if (!trunk.length) throw new Error('TRUNK: no off-site outlet in the network'); for (const i of trunk) net.nodes[i].toStream = true; }
-const trunkInfo = TRUNK == null ? null : { a_m: TRUNK, dip_low_m: +dipLow.z.toFixed(3), dip_low_dist_m: +dipLow.d.toFixed(1), L_m: +L.toFixed(3), rain_onset_s: tOn, peak_hour_s: [pk * BLK, tPk1], peak_hour_mm: +(pkSum / nHr).toFixed(2), rise_end_s: tRise, hold_end_s: tHold, fall_end_s: tFall,
+const trunkInfo = TRUNK == null ? null : { mode: HOLD_INV ? 'S: toStream, stage held at each outlet invert all run (A2)' : 'trunk hydrograph (A2 timing)', first_rain_s: tFirstRain, a_m: HOLD_INV ? null : TRUNK, dip_low_m: +dipLow.z.toFixed(3), dip_low_dist_m: +dipLow.d.toFixed(1), L_m: +L.toFixed(3), rain_onset_s: tOn, peak_hour_s: [pk * BLK, tPk1], peak_hour_mm: +(pkSum / nHr).toFixed(2), rise_start_s: tOn, rise_end_s: tRise, hold_end_s: tHold, fall_end_s: tFall,
   storm_start_utc: S.storm.startUTC, outlets: trunk.map(i => ({ name: net.nodes[i].name, street_m: +net.nodes[i].ground.toFixed(3), invert_m: +net.nodes[i].invert.toFixed(3), top_m: +Math.min(L, net.nodes[i].ground).toFixed(3), capped_at_street: L > net.nodes[i].ground, never_above_invert: Math.min(L, net.nodes[i].ground) <= net.nodes[i].invert })) };
 console.log('EXP-211 lows: dip (road) ', JSON.stringify(dipLow && { z: dipLow.z, d: dipLow.d }), 'read (open)', JSON.stringify(readLow && { z: readLow.z, d: readLow.d }), 'offsite outlets', net.nodes.filter(n => n.outfall && n.offsite).length, 'of', net.nodes.filter(n => n.outfall).length, 'outfalls');
 if (trunkInfo) console.log('EXP-211 trunk:', JSON.stringify({ ...trunkInfo, outlets: trunkInfo.outlets.length }));
 const cp = new Coupler(shim, net, swmm, c.z, { interval: 2, roofArea: roof.roofArea, twoWay: !!inp.twoWay, returns, nodeArea: +inp.swmmMinArea || 1.2, tailwater: 'stage', stageRamp: 0 });
 // the coupler hands every streamOutfall one stage; the trunk outlets take their own hydrograph value instead (per outlet, capped)
 let tNow = 0; const trunkSw = new Map(trunk.map(i => [cp.swIdx[i], i])), active = new Set(), setStage0 = swmm.setOutfallStage.bind(swmm), lastSet = new Map();
-swmm.setOutfallStage = (si, z) => { const i = trunkSw.get(si); if (i == null) return setStage0(si, z); const v = trunkStage(i, tNow); if (!active.has(i)) { if (v <= net.nodes[i].invert + 1e-9) return; active.add(i); } const w = Math.max(v, net.nodes[i].invert); lastSet.set(i, w); return setStage0(si, w); };
+swmm.setOutfallStage = (si, z) => { const i = trunkSw.get(si); if (i == null) return setStage0(si, z); const v = trunkStage(i, tNow); if (!active.has(i)) { if (!HOLD_INV && v <= net.nodes[i].invert + 1e-9) return; active.add(i); } /* S (HOLD_INVERT): set at the invert from the first exchange */ const w = Math.max(v, net.nodes[i].invert); lastSet.set(i, w); return setStage0(si, w); };
 const step0 = { max_abs_head_minus_stage_m: 0, worst: null, checked: 0, head_above_stage_by_flow: 0, surcharged_first_10s: [], surcharged_max_first_600s: 0 };
 const outStreet = trunk.map(i => ({ i, up: net.pipes.find(q => q.to === i)?.from ?? -1 })).map(o => ({ ...o, max: -Infinity, t: null }));
 const lowK = readLow ? Math.floor(readLow.j / F) * nx + Math.floor(readLow.i / F) : null; let lowMax = 0, lowMaxT = null; const lowTrace = []; let lowNext = 0, hc = new Float64Array(nx * ny);
@@ -164,7 +166,8 @@ const save = (final = false) => { const rep = cp.report(), hgl = J('hgl.json'), 
       outlet_streets: outStreet.filter(o => o.up >= 0).map(o => ({ outlet: net.nodes[o.i].name, street_node: net.nodes[o.up].name, street_m: +net.nodes[o.up].ground.toFixed(3), max_head_above_street_m: +o.max.toFixed(3), t_s: o.t, flood_m3: cp.report().nodes[o.up]?.floodVol ?? null })),
       outlet_street_floods: outStreet.filter(o => o.up >= 0 && o.max > 0).map(o => [net.nodes[o.up].name, +o.max.toFixed(3)]),
       grate_backflow_m3: rep_backflow(), step0, trace_low_columns: ['t_s', 'depth_at_low_1m_in (downscaled, every 60 s)', 'solver_cell_depth_in'], trace_low_every_s: 60, trace_low: lowTrace }; }
-  if (final) info.swmm_continuity = SWMM_CONT;
+  if (final) { info.swmm_continuity = SWMM_CONT; const q = SWMM_CONT ?? {}; // volumes in 10^6 L; the stored water no booked inflow explains (A2: a set outfall stage fills its pipe unbooked)
+    info.swmm_unbooked_stage_fill_m3 = q.finalStored == null ? null : +(((q.finalStored ?? 0) + (q.externalOutflow ?? 0) + (q.flooding ?? 0) - (q.externalInflow ?? 0) - (q.dryWeatherInflow ?? 0) - (q.initialStored ?? 0)) * 1000).toFixed(1); }
   fs.writeFileSync(out, JSON.stringify({ info, series, swmm_report: final ? rep : undefined }, null, 1)); };
 let SWMM_CONT = null; cp.tNext = 2; function rep_backflow() { const r = cp.report(); return { grate_backVol_m3: r.inlets.reduce((a, g) => a + (g.backVol || 0), 0), coupler_backflow_m3: cp.totals.backflow, overflow_returned_m3: cp.totals.overflowReturned }; }
 // TIDE=1: the run's observed water level (summary.tide.pts, the NOAA CO-OPS series it used, s from the storm start) is
