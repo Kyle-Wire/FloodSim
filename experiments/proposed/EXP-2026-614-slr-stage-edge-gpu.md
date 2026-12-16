@@ -29,3 +29,24 @@ the GPU.
    proposal pushed before the run. No run id (cloud container; the catalog is on THE-COW).
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026, cloud CPU, Chromium WebGPU on SwiftShader ("google swiftshader", real WGSL, fp32), T = 3600 s per case,
+54 min. Results `results/exp614-2026-12-16T17-42-30-840Z.json` (under `benchmarks/slr/sandbox/`). Harness check: lake at rest against the stage
+edge, max |u| = 0 on and off (pass). Added before the full run and reported, not judged: three rows with `stageHead`
+(the surge option, where Core saw `stageEdge` matter), which also show the flag reaches the kernel (off ≠ on in the
+6th digit).
+
+| case | GPU/CPU, stageEdge off | on | GPU books off / on |
+|---|---|---|---|
+| lip S (3 m crest), H 0.02 / 0.05 / 0.1 / 0.2 m | 1.0000 / 1.0000 / 1.0000 / 1.0000 | same | 1.9e-6 / -4.8e-6 / 7.6e-6 / -1.0e-6 |
+| lip L (60 m crest), H 0.02 / 0.05 / 0.1 / 0.2 m | 1.0000 / 1.0000 / 1.0000 / 1.0000 | same | 2.7e-6 / -2.4e-6 / 8.8e-7 / -2.7e-6 |
+| plain, tide in one walled edge cell, stored volume at 1 h (2,171 m³) | 1.0000 | 1.0000 | 4.8e-7 |
+| + stageHead: lip S H 0.05 / 0.2 | 1.00002 / 1.00008 | 1.00001 / 1.00000 | 9.4e-6 / 1.5e-5 (H 0.2) |
+| + stageHead: plain | 1.0000 | 1.0000 | 1.0e-5 |
+
+**PASS**: with `stageEdge` on every row is within 0.01 % of the CPU (lines 1 % and 2 %). The prediction for off was
+wrong: off is as good as on here (largest gap 0.008 %, with stageHead). In these boxes the edge cell and the second
+interior cell move together (a lake feeding a lip, a single inflow cell), so the mirrored ghost carries the same
+velocity; Core's 1.2 % and 3.1× gaps came from a step right at the edge and a corner jet. Books: 1.5e-5 on one stageHead
+row, above the 1e-5 predicted (FLD-E2 family, GPU only; the CPU closes to ~1e-12).
+For Core and Kyle: sea level's stageEdge rerun is done. It changes nothing on sea level's tide-on-land boxes, so it
+neither helps nor blocks the default flip from this side.

@@ -412,7 +412,23 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
   hashes, cityDrains), then the Beach 35 T3 with tidal's twin (cap 1 GPU h); consider a CPU look at CI with gutterDrop.
 
 ## Sea-level rise
-Owner: the sea-level rise thread of the current cycle. Cycles 1-3 CLOSED (12-16 Dec 2026). **Cycle 4 ("Improve sea-level rise flooding for the Northeast", 16 Dec 2026)**: EXP 610-612, region northeast-1. Record: `benchmarks/slr/FASTLOOP.md` (A1-A7), `benchmarks/slr/northeast/`, `benchmarks/slr/REPORT-RULE.md` (proposed), experiments 600-612.
+Owner: the sea-level rise thread of the current cycle. Cycles 1-4 CLOSED (12-16 Dec 2026). **Cycle 5 ("Improve sea-level rise flooding for Northeast reports", 16 Dec 2026)**: EXP 613-615, region northeast-1. Record: `benchmarks/slr/FASTLOOP.md` (A1-A7), `benchmarks/slr/northeast/`, `benchmarks/slr/REPORT-RULE.md` (proposed, clause 1 revised), experiments 600-615.
+
+Cycle 5 (16 Dec 2026, northeast-1)
+- EXP-2026-613 (T0, cloud CPU): NYC tide reach on 1 m lidar, whole mosaic (`northeast/reach1m.py` + `pflood.cpp`,
+  priority flood, 3.5 min). PASS after A1 (NY_CMPG_2013 leaves the east Rockaways empty; filled from
+  NY_LongIsland_Z18_2014): coverage 100 %, 610 spot checks exact. Land reached at 2100 Int 26.8 km² (10 m: 35.5), behind a
+  spill 4.0, bathtub-only 6.2; 2050 Int 7.5 (11.0).
+- EXP-2026-615 (T0): the same for Philadelphia / Camden. PASS by the line (coverage 100 %; 2100 Int 5.26 vs 6.75 km²,
+  −22 %; Camden 4.96 vs 5.24). Eastwick / Tinicum's spill is 2.33 m on the whole mosaic, not 2.08: EXP-610's 1 m crop
+  check held crop edges at the 10 m level and echoed the 10 m answer (finding; the other three places hold). At 2100 Int
+  (W 2.28 m) Eastwick is not reached over land; its spill cell is a channel end (culvert / tide gate question).
+  Report rule clause 1 now: 1 m everywhere, 10 m never classes an address; channel-end flag.
+- EXP-2026-614 (T2, cloud SwiftShader WebGPU): sea level's walled tide boxes (EXP-602 lips, EXP-600 one-cell plain), GPU
+  `stageEdge` off/on vs CPU: PASS, on within 0.01 % everywhere, and off is the same (these boxes have no step or corner
+  jet at the edge). Sea level's stageEdge rerun for the default flip is done: no change on its cases.
+- Nothing kept or pinned; no engine code changed. CHI: SEA-LEVEL-RISE.md + ledger row `flood/slr-ne-tide-reach-1m`
+  on the CHI cycle 5 branch (includes CHI PR 252).
 
 Cycle 4 (16 Dec 2026, northeast-1)
 - EXP-2026-610 (T0, cloud): where the daily high tide reaches land, connected fill on the 3DEP 10 m DEM, NOAA MHHW +
