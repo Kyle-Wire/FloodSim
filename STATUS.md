@@ -478,6 +478,21 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
   - batch.mjs page settings (compound EXP-520 voided: `?utilities=all` could not reach a headless run, it fell back to synthetic drains): `--param k=v` (repeatable) and `FLOODSIM_URL_PARAMS` reach the app page; `--require utilities,buildings,roads,landcover,soils` (and utilities=all by itself) fails a headless open before any run when a layer did not load, retried like a failed build; `--check` exits 3 on it. Not run in a browser here (no project data in the cloud).
   - EXP-2026-710 `stageEdge` default flip waits on one saved-case GPU rerun (on vs off) from each of tidal, surge, compound and sea level; the sea-level cycle is closed, so its rerun goes to the next sea-level agent. Relayed 16 Dec ~03:20Z; none received yet. EXP-2026-712 real-GPU `test:gpu` (RTX 5070 Ti, 16 Dec 14:13Z, 0.08 GPU h, Kyle's card) FAILED at the bridge section: BR-4 still box drift 4.5e-6 m/s vs an absolute 1e-6 limit (afflux GPU = CPU 0.0774 m); stoker, ritter, F26 pass; later sections incl. stepEnergy/stageEdge NOT RUN, so 707/710 remain SwiftShader-only. EXP-2026-714 (cloud SwiftShader): the bed alone drifts ~6e-6 m/s on fp32, band adds 2e-7, so the absolute limit was unpassable on fp32; BR-4 now judged against its own no-band drift (712 A1). EXP-2026-715 = THE-COW rerun (needs approval).
   - EXP-2026-713 (tidal EXP-305 A3 -40.9 % books; compound EXP-520 CB/TB): SWMM books its starting storage BEFORE the coupler or tool sets the tide on the outfalls (NORMAL outfall at about 0 depth at swmm_start), and the first routing step fills the outfall half of every tide-outfall conduit unbooked: 1,070 m3 of the 1,155 m3 gap on A3 (native instrumented SWMM build). Option `startStage` (off): `SWMM.open(inp, { outfallStages })` + `startStages(net, stage)` (coupler.js), app checkbox `startStage`, compound `COMPOUND_STARTSTAGE=1`. A3 -40.9 -> -2.1 % raw, -1.5 % corrected; heads after 1 h within 1.3 cm. FAIL as written on the compound sandbox pass line: gated K7/K14 books -1.17 -> +1.57 %, sag 1.2-1.45 cm on K3/K6/K12. Next: A1 gated outfalls. Default flip = tidal and compound owners' reruns. Chart: project files flood-core/06-exp713-start-books.png.
+- **Cycle 6 (16 Dec, thread "Fix shared FloodSim solver faults, cycle 6", branch nzg9bn on tidal gx33xv = PR 106).**
+  - EXP-2026-716 (tidal EXP-312's ~50 m3 with startStage, native per-node replay): the residual is SWMM's START STATE,
+    not the J115/J169/J202 manholes (they hold < 0.4 m3 net; SWMM's per-node % is relative to small throughput). 41.0 of
+    ~52 m3 appears in the first routing step: SWMM starts each conduit at the capped average end depth, a(ybar)·L, then
+    stores (a1 + a2)/2·L with the slot above the crown. EXTRAN variant 41.0 -> 15.3 m3 (slot ~26, depth-average ~15).
+    Junctions swing ~±200 m3 over the tide and net +7.6. Prediction (H1 crown crossing) FAIL; cause found. Chart: project
+    files flood-core/07-exp716-startstage-residual.png.
+  - EXP-2026-717 PASS: reading-only term `startJumpM3` + `bookedPct` in `SWMM.continuity` (src/swmm.js startJump,
+    slotArea; no flow changes; existing fields identical). A3 S -1.51 -> -0.31 %, H -1.27 -> -0.08 % (H still carries the
+    held rule's sea-water deletion inside the edge term). Owners may read bookedPct by their own amendment.
+  - EXP-2026-708 A2/A3 FAIL: a coupler-side shut gate cannot work on an OUTFALL node (no volume balance). Mirroring the
+    pipe head leaks 68 % through the shut gate; +1 cm margin ratchets the pipe full (J0 0.932 vs control 0.454).
+    Next lead A4: SWMM dynwave patch (flap-gated outfall above the pipe head = closed end), native T1 first, then a
+    swmm-wasm rebuild; a vendor change needs a decision line and Kyle.
+  - Still owed: stageEdge reruns from tidal (EXP-314), surge, compound, sea level before Kyle's default call.
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads
