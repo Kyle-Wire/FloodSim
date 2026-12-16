@@ -1,6 +1,6 @@
 # EXP-2026-115: How wide must each test box be to hold a flood peak? (short proposal, T1, CPU sizing)
 
-Model / component: river test boxes (RT-3 builder)   Owner: Improve river flooding, cycle 2   Date: 16 Dec 2026   Status: Proposed
+Model / component: river test boxes (RT-3 builder)   Owner: Improve river flooding, cycle 2   Date: 16 Dec 2026   Status: Done (FAIL)
 Champion commit: main ea6fae7   Candidate: none (builder option only)   Flood type: river
 
 1. **Question.** EXP-114 failed because RT-3 boxes are cut for the highest *measured* level (~1-2 × Q2), and flood peaks
@@ -22,3 +22,13 @@ Champion commit: main ea6fae7   Candidate: none (builder option only)   Flood ty
    (the cloud cannot read 3DEP).
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~01:40Z, THE-COW CPU (plan only), commit 9124d01 (`benchmarks/cycles/c4/sizing/`, opt-in `RT_SIZE_LEVEL` in rt3/build.mjs).
+**FAIL: 3 of 14 fit with edgeLow empty (needed 8; predicted 9-12, wrong).** Fit: PA 01452000 (half 376 m, est 0.47 GPU h),
+WV 03202750 (994 m, 0.22 h), CA 10265150 (442 m, 0.46 h). The other 11 reach the builder's 1,500 m half-width cap and still
+have low edges 1.3-11 m below the sizing level: at a flood peak + 1 m the water spreads across the whole valley floor. Cells
+stay under 20 M (max 19.1 M) only because the cap stops them, so my 15-30 GPU h figure was moot (all 14 as capped: 20.9 h).
+Also found: 9 of the 14 filed RT-3 plans already had low edges at their own measured level, and edgeLow 0 did not stop EXP-114's
+leaks (the check reads ground 0.5 m above the sizing level, not the model's water surface).
+Per line 4: no flood-flow T4 with fewer than 6 gauges. The range keeps its "checked near bankfull flows" label.
+What would reopen it: boxes that hold a whole valley (half-widths of 2-5 km) need either a coarser grid (4 m cells: 16× fewer
+cells, but a different configuration from the one the range was measured on) or a raised cell limit; both are new proposals.

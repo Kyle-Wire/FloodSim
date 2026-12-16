@@ -151,6 +151,8 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   - EXP-2026-114 (GPU probe, 1.09 h): FAIL, water leaves the RT-3 boxes' sides at flood peaks (PA 30 % lost at 478.6 m³/s).
     The range keeps its "checked near bankfull flows" label; a flood-flow test needs boxes cut for the peak (more GPU, Kyle-sized).
     Tool gaps found: `steady` ignores outlet vs inflow; edge counts are whole-run; run-dry.mjs hides "Land cover unavailable".
+  - EXP-2026-115 (CPU sizing, 16 Dec): only 3 of 14 gauges hold a flood peak inside a box (PA, WV, CA); 11 fill the valley past
+    the 1,500 m half-width cap. No flood-flow T4 (needs >= 6). Reopens only with valley-wide boxes (4 m cells or a higher cell limit).
 
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread (last: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11).
