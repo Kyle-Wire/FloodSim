@@ -27,6 +27,10 @@ into the runner checkout by fast-forward on 5 Dec 2026. A later app change is re
   new field is empty there; EXP-120's own check (`cycles/c5/exp120/check.mjs`) computes the same share (outlet section flow /
   step inflow) and does not score a step outside 0.95-1.05.
 
+- EXP-2026-120, 16 Dec 2026 about 03:22 UTC, before any EXP-120 run (runner queued behind EXP-305, no GPU job started):
+  `rt2/score.mjs` taken from FloodSim eb8ec63 (Core): `outletShare` per step, a reported field only; no steady, threshold or
+  verdict change. EXP-120's check loads the scorer in its own process after each run, so the queued runner was not restarted.
+
 ## The draw (registration item 3)
 
 - `rt3/draw.mjs` is `rt2/screen.mjs` with the per-state cap at 3. It excludes RT-1 rows and
