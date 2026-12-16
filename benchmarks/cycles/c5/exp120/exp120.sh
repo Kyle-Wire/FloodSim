@@ -25,7 +25,10 @@ commit() { git add $X; git commit -q -m "$1
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && push; }
 state() { $SPARC_PYTHON $CHI/tools/exp/exp.py show "$1" 2>/dev/null | $SPARC_PYTHON -c "import sys,json; print(json.load(sys.stdin)['state'])" 2>/dev/null || echo none; }
-ahead() { local s r=""; for k in FloodSim/EXP-2026-305; do s=$(state $k); case $s in proposed|approved|running) r="$r ${k##*/} $s;";; esac; done; echo "$r"; }
+# 03:50Z (coordinator): 305 crashed and is requeued behind 120. Once 305's record has left "running" (failed/done/...) once, the
+# wait is dropped for good ($L/305.cleared) and only wait_for_gpu.sh decides, so a requeued 305 (approved again) cannot block 120.
+ahead() { local s r=""; [ -f $L/305.cleared ] && { echo ""; return; }
+  for k in FloodSim/EXP-2026-305; do s=$(state $k); case $s in proposed|approved|running) r="$r ${k##*/} $s;";; *) echo "$s $(date -u +%FT%TZ)" > $L/305.cleared; say "queue: EXP-2026-305 is $s; its wait is dropped for good (305 requeues behind 120; coordinator 03:50Z); wait_for_gpu.sh alone decides now";; esac; done; echo "$r"; }
 wait_queue() { local t0=$(date +%s) a last=0; while a=$(ahead); [ -n "$a" ]; do
     [ $(( $(date +%s) - last )) -ge 900 ] && { say "queue: waiting for$a (they go first)"; last=$(date +%s); }
     [ $(( $(date +%s) - t0 )) -gt 43200 ] && { say "STOP: still waiting for$a after 12 h"; say "rc=5"; exit 5; }
