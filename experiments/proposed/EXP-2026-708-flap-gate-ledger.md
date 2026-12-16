@@ -473,3 +473,21 @@ it stores on halves + MIN_SURFAREA and books its column; above, halves only, col
 - What this settles: on held tides the A10 patch closes to SWMM's own floor; the open item for the patch is V4 (a
   reopening gate), then stage-0 single pipe -1.70 %. Next amendment (A12, proposal first): A9's uncapped column on
   the reopening phase only, or the cap released as the gate opens, scored on V4 + W1-W6 by the A11 pair rule.
+
+## A12 (16 Dec 2026 ~21:50Z, Core cycle 11; written and pushed before the control is built or run; seen: A11 result, and one diagnostic replay of V4's coupled exchange log through SWMM alone on the A9 and A10 wasm)
+Seen in that replay (benchmarks/core/exp708/a8/k5-trace.mjs, same latflows and stages): while the falling tide reopens
+the gate (8400-10800 s), A10's end head O1 sits 0.05-0.44 m ABOVE the upstream manhole J0 and J0 drains slowly
+(10500 s: J0 0.927 m; A9 0.511 m); C0 carries 202 m3 of 223 m3 (A9 224). Books: A9 -0.44 %, A10 -0.66 % (replay).
+Question: which drain-out is right? Neither patch can be its own reference, so A12 first builds an unpatched control.
+1. **Control (vendored SWMM, no patch).** O1 replaced by junction J1 (invert -0.60 m, as the A11 twin) + a bottom
+   orifice (0.6 m square, Cd 0.65, no flap) to an ungated outfall OX that takes the same stage series, and a control
+   rule: orifice setting 1 when J1 HEAD > OX HEAD, else 0. Replayed with V4's exchange log (SWMM alone, seconds).
+2. **Prediction.** H1 (A10's slot-only end column above the crown throttles the reopening): the control's J0 trace
+   follows A9 within 0.10 m over 8400-10800 s and is >= 0.20 m below A10 at 9600-10500 s. H2 (A10 is right): control
+   within 0.10 m of A10. Neither: report, no candidate from this amendment.
+3. **Then (only if H1).** A12 patch = A10 below/at held tide, with the cap released while the gate discharges (the end
+   switches to A9's rule at a volume-preserving depth, back to A10's when it shuts). Pass line: V4 replay J0 within
+   0.10 m of the control over the reopening, |books| <= A9's 0.44 % + 0.1 pt; W1-W6 by the A11 pair rule (|E| <= 0.10
+   m3, case checks); single pipe, falling tide, TB523, window, npm unchanged from A10's passes.
+4. **Cost.** Cloud CPU < 1 h (replays seconds; W1-W6 coupled ~40 min only if step 3 builds). No GPU. Standing approval
+   12 Dec (T1, DEV). Forecast: gridzip-lab Protocol 53F (A3 already there covers the gate; no new forecast line).
