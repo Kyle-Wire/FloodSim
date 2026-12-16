@@ -28,4 +28,12 @@ affordable (EXP-300: ~2.4 h CPU for a smaller window), so the CPU reference is t
 5. **Cost.** T0 minutes; one GPU run ~0.75 h (EXP-305's actual time decides; cap 1 GPU h); CPU cut ~20 min. Coordinator
    approval needed (GPU). Independent verifier: a fresh subagent reads the two summary.json files and the cut output.
 
+## A1 (16 Dec 2026 ~03:25Z, before any run; approved by the coordinator 03:21Z, cap 1 GPU h)
+- Outputs aligned with compound's EXP-521 (TB520 rerun) so Core gets one combined answer: depth at every stage-edge cell
+  and the 2 rows in, off vs on, at each checkpoint; GPU/CPU edge ratio by EXP-710's method from 3 checkpoints (added to the
+  CPU cut of section 3); sensor A5 change; books. Compound's line (ratio 0.98-1.02 at >= 95 % of edge cells, sensor
+  <= 0.2 in, balance change <= 0.02 points) is printed beside ours; the verdict uses section 4 as written.
+- stageEdge has no app input on this branch: take compound's off-by-default checkbox (boska2 405c7be, id stageEdge) or
+  the same wiring, and show in the T0 that absent and unchecked are bit-identical.
+
 ## Result (append only, never edit the lines above)
