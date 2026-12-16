@@ -60,3 +60,7 @@ possibly a stray kerb cell as in A6.3); joins equal EXP-706 MISSED at 3 boxes.
 **What was learned.** Every ponding box can now be built on real city basins with proof; the CPU replays' basin files are
 the same data. Wallabout drains only through free edge outlets, and four dip manholes sit lower than every outlet street:
 any trunk head above ~3.0-3.1 m at the box edge must come up through those grates first. Next: EXP-2026-211.
+- Note (16 Dec ~02:50Z, from Core): the join "differences" were against EXP-706's first (pre-A1) table; Core's A1 join lists
+  (CHI branch claude/core-exp706a1-1797385600) match ours id for id at Linden, W 125th, E 108th and Gun Hill. Forecast (iii)'s
+  join clause therefore HELD. Core's verify.mjs (EXP-711, FloodSim PR 93) now checks layer basins by hash; the 4 S1/S2 runs
+  are re-checked with it (result appended below).
