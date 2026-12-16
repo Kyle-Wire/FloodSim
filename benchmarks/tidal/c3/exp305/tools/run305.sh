@@ -32,6 +32,12 @@ for k in ('FloodSim__EXP-2026-120','FloodSim__EXP-2026-520'):
     if s in ('proposed','approved','running'): o.append(k[10:]+' '+s)
 print('; '.join(o))" | tr -d '\r'; }
 i=0; while a=$(ahead); [ -n "$a" ]; do [ -e "$STOP" ] && { say "stopped by its STOP file before start"; say "rc=3"; exit 3; }; [ $((i%15)) = 0 ] && say "queued behind: $a"; i=$((i+1)); sleep 60; done
+# Core storm check (e61bd3d, coordinator 04:02Z): open the project with NWIS cache-only, load the storm, run nothing.
+# Must exit 0 and show the Inwood water level; exit 3 (no storm) or 1 (did not open) = stop, no GPU.
+CO=$(mktemp); node tools/batch.mjs "$PJ" --check > "$CO" 2>&1; c=$?; cat "$CO" >> "$L"
+if [ "$c" != 0 ]; then say "storm check FAILED (exit $c): not starting, no GPU used"; say "rc=5"; exit 5; fi
+grep -q "water level" "$CO" || { say "storm check exit 0 but no water level in the storm: not starting, no GPU used"; say "rc=5"; exit 5; }
+say "storm check OK: $(grep 'storm (' "$CO" | tail -1 | sed 's/^[^ ]*  //')"; rm -f "$CO"
 y=0
 while :; do
   while [ "$(others)" != 0 ] || [ "$(busy)" != 0 ]; do [ $y = 0 ] && { y=1; say "yields: another flood job is at the gate or running"; }; sleep 60; done
