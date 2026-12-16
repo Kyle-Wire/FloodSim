@@ -8,7 +8,7 @@ struct Params {
   secondOrder: u32, limiter: u32, bcW: u32, bcE: u32,
   bcS: u32, bcN: u32, nInlets: u32, stage: f32,
   tilesX: u32, tilesY: u32, tiles: u32, nBar: u32,
-  nLine: u32, lts: u32, flags: u32, nLoss: u32, // flags: 1 implicitFriction, 2 stepFlux (F26; stepFlux off under lts); nLoss: form-loss cells
+  nLine: u32, lts: u32, flags: u32, nLoss: u32, // flags: 1 implicitFriction, 2 stepFlux (F26; stepFlux off under lts), 4 stageHead; nLoss: form-loss cells
   nWall: u32, pw0: u32, pw1: u32, pw2: u32,     // cycle 1 F5: cells with a higher interior neighbour (wallFriction kernel)
 };
 const GH: i32 = 2;
@@ -157,7 +157,15 @@ fn primAt(i: i32, j: i32) {
   if (STG[c] > 0.5 && P.stage - S[c].x > P.hdry) {
     let hs = P.stage - S[c].x;
     if (q.x <= P.hdry) { u = 0.0; v = 0.0; } else { u = q.y / q.x; v = q.z / q.x; }
-    W[c] = vec4f(hs, P.stage, u, v);
+    // stageHead (flags bit 4, as CPUSolver; off by default): water entering at speed un stands un²/2g below the still
+    // water outside, capped at a third of the depth
+    var dz = 0.0;
+    if ((P.flags & 4u) != 0u) {
+      var un = 0.0;
+      if (i < GH) { un = u; } else if (i >= NX - GH) { un = -u; } else if (j < GH) { un = v; } else { un = -v; }
+      if (un > 0.0) { dz = min(un * un / (2.0 * P.g), hs / 3.0); }
+    }
+    W[c] = vec4f(hs - dz, P.stage - dz, u, v);
     return;
   }
   W[c] = vec4f(q.x, q.x + S[c].x, u, v);

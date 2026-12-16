@@ -68,8 +68,9 @@ export function pixelWindow([w, s, e, n]) {
 }
 
 /**
- * Pixel values of rows [r0, r1) × columns [c0, c1) of an 8-bit palette PNG (→ Uint8Array of indices) or a 16-bit grey
- * one (→ Uint16Array), not interlaced. Inflates only as far as row r1, so a window near the top of the US costs a
+ * Pixel values of rows [r0, r1) × columns [c0, c1) of an 8-bit palette PNG (→ Uint8Array of indices), an 8-bit grey one
+ * (→ Uint8Array; the gauge-corrected GRIB2 files pack some hours this way, EXP-2026-513) or a 16-bit grey one
+ * (→ Uint16Array), not interlaced. Inflates only as far as row r1, so a window near the top of the US costs a
  * fraction of the file.
  */
 export async function decodeWindow(bytes, { r0, r1, c0, c1 }) {
@@ -82,7 +83,7 @@ export async function decodeWindow(bytes, { r0, r1, c0, c1 }) {
     if (type === 'IHDR') {
       W = dv.getUint32(p + 8); H = dv.getUint32(p + 12);
       const depth = u8[p + 16], ct = u8[p + 17];
-      if (!((depth === 8 && ct === 3) || (depth === 16 && ct === 0)) || u8[p + 20] !== 0) throw new Error('expected an 8-bit palette or 16-bit grey PNG, not interlaced');
+      if (!((depth === 8 && (ct === 3 || ct === 0)) || (depth === 16 && ct === 0)) || u8[p + 20] !== 0) throw new Error('expected an 8-bit palette, 8-bit grey or 16-bit grey PNG, not interlaced');
       bpp = depth / 8;
     } else if (type === 'IDAT') idat.push(u8.subarray(p + 8, p + 8 + n));
     else if (type === 'IEND') break;

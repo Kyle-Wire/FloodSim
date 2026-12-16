@@ -1,0 +1,82 @@
+[
+ {
+  "case": "through-flow L=0.5",
+  "stageHead": false,
+  "cpuEdge": 0.49881663065525883,
+  "gpuRuleEdge": 0.49881663065525866,
+  "dEdge": -1.6653345369377348e-16,
+  "cpuStag": 0.6252887066281674,
+  "gpuRuleStag": 0.6252887066281643,
+  "dStag": -3.1086244689504383e-15,
+  "speed": 2.355403213590101
+ },
+ {
+  "case": "through-flow L=1",
+  "stageHead": false,
+  "cpuEdge": 0.9988482984158462,
+  "gpuRuleEdge": 0.9988482984158459,
+  "dEdge": -3.3306690738754696e-16,
+  "cpuStag": 1.1799686083556908,
+  "gpuRuleStag": 1.1799686083556908,
+  "dStag": 0,
+  "speed": 2.633213422489081
+ },
+ {
+  "case": "through-flow L=2",
+  "stageHead": false,
+  "cpuEdge": 1.9989139175238022,
+  "gpuRuleEdge": 1.9989139175238022,
+  "dEdge": 0,
+  "cpuStag": 2.2882503792562616,
+  "gpuRuleStag": 2.2882503792562616,
+  "dStag": 0,
+  "speed": 3.10944476916801
+ },
+ {
+  "case": "closed basin",
+  "stageHead": false,
+  "cpuPeak": 3.0077623182504976,
+  "gpuRulePeak": 3.0077623182504976,
+  "dPeak": 0
+ },
+ {
+  "case": "through-flow L=0.5",
+  "stageHead": true,
+  "cpuEdge": 0.25185795890093504,
+  "gpuRuleEdge": 0.25185795889691914,
+  "dEdge": -4.015898724674116e-12,
+  "cpuStag": 0.35124718950054223,
+  "gpuRuleStag": 0.3512471895016813,
+  "dStag": 1.1390888232654106e-12,
+  "speed": 2.2005899288049053
+ },
+ {
+  "case": "through-flow L=1",
+  "stageHead": true,
+  "cpuEdge": 0.6889267912545248,
+  "gpuRuleEdge": 0.6889267912687944,
+  "dEdge": 1.4269585513204674e-11,
+  "cpuStag": 0.8362236521054536,
+  "gpuRuleStag": 0.8362236521041555,
+  "dStag": -1.298072760391733e-12,
+  "speed": 2.465296209259579
+ },
+ {
+  "case": "through-flow L=2",
+  "stageHead": true,
+  "cpuEdge": 1.5661148449664801,
+  "gpuRuleEdge": 1.5661148449694684,
+  "dEdge": 2.9882762930810713e-12,
+  "cpuStag": 1.808824497915848,
+  "gpuRuleStag": 1.8088244979150114,
+  "dStag": -8.36664071357518e-13,
+  "speed": 2.913495781917542
+ },
+ {
+  "case": "closed basin",
+  "stageHead": true,
+  "cpuPeak": 3.003398033260919,
+  "gpuRulePeak": 3.003395440573385,
+  "dPeak": -0.000002592687533997662
+ }
+]

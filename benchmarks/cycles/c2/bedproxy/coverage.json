@@ -1,0 +1,24 @@
+{
+ "n": 23,
+ "coverage": {
+  "surveyed_deficit_m": 23,
+  "n_survey": 23,
+  "survey_how": 23,
+  "lidar_flat_width_m": 23,
+  "flat_reach_len_m": 23,
+  "lidar_ws_slope": 23,
+  "lidar_date": 23,
+  "q_flight_nwm": 17,
+  "q_flight_over_nwm_mean": 17,
+  "q_flight_over_q2": 17,
+  "drainage_km2": 23,
+  "reach_slope": 23,
+  "bank_landcover": 23,
+  "bridge_within_200m": 23,
+  "lidar_year": 23,
+  "lidar_pts_per_m2": 14,
+  "bucket": 23
+ },
+ "exact_flight_day": 14,
+ "flat_at_gauge_nonzero": 4
+}
