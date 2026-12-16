@@ -1,0 +1,135 @@
+{
+ "exp": "EXP-2026-613",
+ "lidar": "NY_CMPG_2013 (3DEP 1 m, UTM 18N)",
+ "blocks": 263,
+ "mosaic": [
+  52000,
+  46000
+ ],
+ "utm_box": [
+  562000,
+  4480000,
+  608000,
+  4532000
+ ],
+ "cap_m": 4.5,
+ "levels": {
+  "today-2026": {
+   "8518750": 0.862,
+   "8516945": 1.262,
+   "8531680": 0.912
+  },
+  "Intermediate-2050": {
+   "8518750": 1.105,
+   "8516945": 1.495,
+   "8531680": 1.185
+  },
+  "Intermediate-2100": {
+   "8518750": 1.895,
+   "8516945": 2.265,
+   "8531680": 2.025
+  },
+  "High-2100": {
+   "8518750": 2.705,
+   "8516945": 3.075,
+   "8531680": 2.835
+  }
+ },
+ "nyc": {
+  "today-2026": {
+   "reached_km2": 3.047,
+   "behind_km2": 0.023,
+   "bath_only_km2": 0.976,
+   "bathtub_km2": 4.023
+  },
+  "Intermediate-2050": {
+   "reached_km2": 7.366,
+   "behind_km2": 0.121,
+   "bath_only_km2": 2.301,
+   "bathtub_km2": 9.668
+  },
+  "Intermediate-2100": {
+   "reached_km2": 25.737,
+   "behind_km2": 3.85,
+   "bath_only_km2": 6.169,
+   "bathtub_km2": 31.907
+  },
+  "High-2100": {
+   "reached_km2": 69.045,
+   "behind_km2": 13.335,
+   "bath_only_km2": 11.667,
+   "bathtub_km2": 80.712
+  }
+ },
+ "coverage": {
+  "reached_hi_10m_cells": 84489600,
+  "with_1m": 82590616,
+  "share": 0.9775,
+  "domain_nyc_km2": 476.45,
+  "domain_nyc_with_1m_km2": 389.84,
+  "gaps": [
+   {
+    "block": [
+     17,
+     21
+    ],
+    "lon": -73.7587,
+    "lat": 40.6172,
+    "missing_land_m2": 922065
+   },
+   {
+    "block": [
+     16,
+     22
+    ],
+    "lon": -73.7347,
+    "lat": 40.6349,
+    "missing_land_m2": 479781
+   },
+   {
+    "block": [
+     17,
+     22
+    ],
+    "lon": -73.735,
+    "lat": 40.6169,
+    "missing_land_m2": 188215
+   },
+   {
+    "block": [
+     15,
+     22
+    ],
+    "lon": -73.7344,
+    "lat": 40.6529,
+    "missing_land_m2": 175923
+   },
+   {
+    "block": [
+     16,
+     21
+    ],
+    "lon": -73.7583,
+    "lat": 40.6352,
+    "missing_land_m2": 130300
+   }
+  ]
+ },
+ "land_in_domain_km2": 193.14,
+ "spot": {
+  "nyc-staten-east-shore": {
+   "spill_10m": 1.778,
+   "spill_1m_crop_610": 1.96,
+   "spill_1m_mosaic": 1.96,
+   "diff_vs_610_crop": 0.0,
+   "behind_cells": 156402
+  },
+  "nyc-broad-channel": {
+   "spill_10m": 1.266,
+   "spill_1m_crop_610": 1.83,
+   "spill_1m_mosaic": 1.83,
+   "diff_vs_610_crop": 0.0,
+   "behind_cells": 378052
+  }
+ }
+}

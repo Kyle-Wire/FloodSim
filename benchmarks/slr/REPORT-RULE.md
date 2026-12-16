@@ -1,4 +1,4 @@
-# Tide on land: the report rule (PROPOSED, 16 Dec 2026)
+# Tide on land: the report rule (PROPOSED, 16 Dec 2026; clause 1 revised in cycle 5)
 
 Sea-level rise thread, "Improve sea-level rise flooding for the Northeast". Not in force in any report until Climate Home
 Inspection records it with Kyle's OK (a D97 amendment). Evidence: EXP-2026-601 to 612 (`experiments/`), `FASTLOOP.md` A7,
@@ -11,8 +11,14 @@ the validation domain with the known answer.
    path from tidal water, connected fill) is at or below W. Low ground that is not connected ("bathtub-only") is never
    shown as tidal flooding; it is shown as "low ground the tide cannot reach over the land surface (drains, gates and
    culverts not modelled)".
-   - Spill levels come from 1 m lidar. The 10 m DEM may pick places in Philadelphia and Camden County (spill levels
-     within 0.12 m on 1 m at four places), **never in NYC** (berms and boardwalks: +0.18 and +0.56 m on 1 m) (EXP-610).
+   - Spill levels come from 1 m lidar **everywhere** (cycle 5: EXP-613 NYC, EXP-615 Philadelphia / Camden), by the
+     whole-mosaic connected fill `northeast/reach1m.py` (priority flood, ~4 min a box on a cloud CPU). The 10 m DEM is
+     never used to class an address: it overstates reach by 25 % in NYC and 22 % in Philadelphia at 2100 Intermediate,
+     and it put the Eastwick / Tinicum spill 0.25 m too low (2.08 vs 2.33 m). (Cycle 4's "10 m may pick places in PA/NJ"
+     is withdrawn: its 1 m check held crop edges at the 10 m level and so could not see a rim outside the crop.)
+   - **Channel-end flag.** Where a hollow's 1 m spill cell sits at the end of a low channel against a road, rail or
+     levee embankment (Eastwick), a culvert, tide gate or pump the bare-earth lidar cannot see may carry or stop the
+     tide; the address's class is printed with that caveat.
 2. **Open ground** (spill level = ground, no hollow): bathtub at W is the answer. A sheet front crosses flat ground in
    minutes to hours (EXP-607), well inside one high tide.
 3. **Ground behind a spill** (a hollow, spill level S below W):
@@ -39,9 +45,9 @@ the validation domain with the known answer.
 ## What it changes in a report
 
 Nothing yet. No northeast-1 sample house is reached by the tide (Philadelphia samples, F8). The first report that needs
-it is a tide-on-land address: in northeast-1 that is mostly NYC (35.5 km² of land reached at 2100 Intermediate,
-Philadelphia 6.8, Camden County 5.2; EXP-610) and the Eastwick / Tinicum hollow in Philadelphia (S 2.08 m on 1 m lidar,
-~2 M m³).
+it is a tide-on-land address: on 1 m lidar at 2100 Intermediate that is NYC 26.8 km² of land reached (4.0 behind a
+spill), Philadelphia 5.3 (2.3), Camden County 5.0 (0.9) (EXP-613/615). The Eastwick / Tinicum hollow (S 2.33 m on the
+whole 1 m mosaic, 3.5 km²) is reached only above 2100 Intermediate (2100 High), and carries the channel-end flag.
 
 ## What would change the rule
 

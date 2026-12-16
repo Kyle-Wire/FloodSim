@@ -46,3 +46,32 @@ Where NY_CMPG_2013 has no cell, fill from `NY_LongIsland_Z18_2014` (3DEP 1 m, 20
 x60y451). Nothing else changes; the pass line is the same, judged on run 2. Disclosed: chosen after seeing run 1's gap.
 The script is generalized to `reach1m.py --box nyc|phl-camden` for EXP-615 at the same time; run 2 with
 `ONLY_FIRST_PROJECT=1` must reproduce run 1 exactly before run 2's numbers are read.
+
+### Run 2 result (16 Dec 2026 ~17:25Z, after A1): **PASS**
+Cloud CPU, 3.4 min per run (read 263 blocks of 2 km, 1.05 G domain cells; priority flood 37 s in `pflood.cpp`, bucket queue
+on integer centimetres, after Barnes et al. 2014; the first block-iterated design was ~2 h and was replaced before any
+result). Results `benchmarks/slr/northeast/results/exp613-nyc-1m.json` (run 1: `exp613-nyc-1m-run1-cmpg-only.json`), chart
+`results/exp613-615-tide-reach-1m.png`. Run 2 with only the first project reproduced run 1 exactly (all km², both spot
+checks) before run 2 was read.
+
+| check | line | result |
+|---|---|---|
+| planted: 610 DEM, flood = reconstruction | 1e-6 m | 1.1e-16: pass |
+| planted: snaking channel 1.20 m, walled basin = cap | exact | exact: pass |
+| 610 spot checks reproduced | 0.05 m | Staten Island east shore 1.96 = 1.96, Broad Channel 1.83 = 1.83: pass |
+| 1 m data on 10 m reached land at High-2100 | ≥ 98 % | 100.0 % (run 1, CMPG alone: 97.75 %): pass |
+
+NYC land above today's MHHW that the daily high tide reaches (km²; 10 m EXP-610 in brackets), against the prediction:
+
+| level | reached | behind a spill | bathtub-only |
+|---|---|---|---|
+| today 2026 | 3.10 (4.11) | 0.02 | 0.99 |
+| 2050 Int | 7.54 (10.99): −31 %, predicted ±40 % ✓ | 0.13 | 2.33 |
+| 2100 Int | **26.76 (35.51): −25 %**, predicted 20-32 ✓ | 3.97 (1.76), predicted 1-6 ✓ | 6.19 (4.89), predicted 6-15 ✓ |
+| 2100 High | 70.91 (84.50) | 13.49 | 11.69 |
+
+Not checked: the prediction that 10 places carry ≥ 60 % of the loss (no per-place breakdown was computed; left open).
+Most of the 10 m "reached" land that the 1 m map drops is higher ground on 1 m (above W), not cut off: bathtub-only grew
+only 1.3 km² while reach fell 8.8 km². What it means: the 1 m map is the NYC reach layer the report rule asks for
+(`<scratch>/reach1m-nyc-cls8.npz` 8 m classes for charts; the full 1 m fill is rebuilt in ~3.5 min, no need to keep 5 GB).
+The 10 m screen overstates NYC tide reach by about a quarter at every level.

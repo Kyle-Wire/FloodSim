@@ -221,7 +221,7 @@ def run_box(name, outdir):
                         transform=np.array([tr.c, tr.a * 4, tr.f, tr.e * 4]))
     if os.environ.get('SCREEN_DUMP'):  # full-resolution spill + seeds for the 1 m check (scratch, not committed)
         np.savez_compressed(os.path.join(os.environ['SCREEN_DUMP'], f'exp610-{name}-full.npz'), spill=spill.astype(np.float32),
-                            seeds=np.packbits(seeds), shape=np.array(z.shape), transform=np.array([tr.c, tr.a, tr.f, tr.e]))
+                            seeds=np.packbits(seeds), z=zf.astype(np.float32), creg=creg, regids=np.array(regids), shape=np.array(z.shape), transform=np.array([tr.c, tr.a, tr.f, tr.e]))
     print(json.dumps(out['regions'], indent=1), flush=True)
     print(f'  done in {time.time()-t0:.0f} s', flush=True)
 

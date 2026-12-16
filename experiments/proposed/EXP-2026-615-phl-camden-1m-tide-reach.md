@@ -27,3 +27,39 @@ whole Philadelphia / Camden low band, which would give every northeast-1 address
 5. **Cost.** < 1 h cloud CPU, 0 GPU. Standing approval (rule 9). No run id (cloud container; the catalog is on THE-COW).
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~18:05Z, cloud CPU. Windowed S3 reads stalled (a hung /vsicurl read, no data for minutes), so the 26 tiles
+of the two projects over the box were downloaded (10.3 GB, sizes checked against the listing) and read locally; the
+method is unchanged. 105 blocks, 0.42 G domain cells, 73 s. Generalization check first: `reach1m.py --box nyc` with only
+the first project reproduced EXP-613 run 1 exactly. Results `benchmarks/slr/northeast/results/exp615-phl-camden-1m.json`,
+charts `results/exp613-615-tide-reach-1m.png`, `results/exp615-eastwick-spill.png`.
+
+Land reached (km²; 10 m EXP-610 in brackets):
+
+| region | today 2026 | 2050 Int | 2100 Int (behind / bathtub-only) | 2100 High |
+|---|---|---|---|---|
+| philadelphia-pa | 0.11 (0.13) | 0.35 (0.42) | **5.26 (6.75): −22 %** (2.26 / 3.83) | 20.23 (20.45) |
+| camden-nj | 0.45 (0.51) | 1.15 (1.25) | **4.96 (5.24): −5 %** (0.87 / 2.09) | 12.95 (13.24) |
+
+| check | line | result |
+|---|---|---|
+| 1 m data on 10 m reached land at High-2100 | ≥ 98 % | 100 % both: pass |
+| 2100 Int reach within ±25 % of 10 m | each region | −22 %, −5 %: pass |
+| NYC rerun = EXP-613 | exact | exact: pass |
+
+**PASS by the line.** Against the rest of the prediction: smaller rather than larger, yes in both; behind-spill share
+Philadelphia 43 % (10 m 41 %), Camden 17 % (16 %), both within ±15 points ✓; Eastwick spill 2.08 m reproduced within
+0.03 m: **no** (below).
+
+**Eastwick / Tinicum moves by +0.25 m.** On the whole 1 m mosaic the hollow's spill level is **2.33 m**, not 2.08: the
+lowest way in from tidal water is one cell at about 39.8945 N, 75.2239 W, where a low channel from the Schuylkill (blue
+on the chart) ends against higher ground. At 2100 Intermediate (W 2.28 m) the tide does not reach the hollow over the
+land surface; at 2100 High it does (3.5 km², ~4.9 M m³ to W). EXP-610's 1 m check had reported 2.083 = 2.083 because
+its crop edges were held at the 10 m spill level, so a rim outside the crop was invisible: that check echoed the 10 m
+answer back whenever the true rim lay outside its 400 m margin. The other three 610 places hold on the whole mosaic
+(−0.004, −0.003, +0.005 m against the crop).
+
+What it means: the 10 m clause of the report rule stands by the letter in PA/NJ but rests on a flawed check at its
+largest place, and the 1 m map is now as cheap as the screen (≤ 4 min a box). **Recommendation: withdraw the 10 m clause
+everywhere; every northeast-1 address is classed from the 1 m map.** A channel ending against a road or levee in bare-earth
+lidar is exactly where a culvert, tide gate or pump may carry or stop the tide; at Eastwick (and any place whose spill
+cell sits at a channel end) the report must say the class depends on a structure the lidar cannot see.
