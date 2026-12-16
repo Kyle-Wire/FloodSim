@@ -31,3 +31,6 @@ Champion commit: main 1c83f7c (run from a worktree at this branch's head; the en
    (tools/os/runs.py new), wait_for_gpu.sh with SPARC_EXP and SPARC_RUN_ID, Live log Flood--<run_id>.log.
 
 ## Result (append only, never edit the lines above)
+### A1 (16 Dec 2026 ~19:05Z, before any build or run). Seen: EXP-217's gate result (no power; across the DEV sites a
+larger box cut goes with a too-WET read, the opposite of H8's sign, Wallabout the exception). Prediction revised:
+P(Throop >= 6 in) 55 % -> 40 %; central value 9 -> 6 in. Pass line, cost and stop rule unchanged.

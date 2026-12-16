@@ -24,3 +24,23 @@ Champion commit: main 1c83f7c   Candidate: none   Flood type: Street ponding   R
    only). Standing approval (T0, CPU, DEV).
 
 ## Result (append only, never edit the lines above)
+### Result (16 Dec 2026 ~19:05Z, cloud CPU 2.5 min; files `benchmarks/pluvial/diag/exp217/` rows.csv, rows.meta.json, gate.json)
+gridzip-lab `physlib.residuals.gate` (main, n 10, groups 10, bar 1.0 in, typical miss 3.65 in):
+
+| input | rho with residual | family p | status |
+|---|---|---|---|
+| cut_share | +0.33 | 0.48 | not found |
+| catch_km2 | +0.42 | 0.34 | not found |
+
+Planted power 0.125: this table would miss a moderate effect 7 times in 8. **By the pass line: no power, NO VERDICT.**
+The sign is the OPPOSITE of the prediction: sites whose upper-bound catchment the box cuts most are read too WET, not too
+dry (Linden +12.0, Utica +10.2, Gun Hill +5.8, 51st +3.9 all have cut_share 0.88-0.92). Without Wallabout the sign holds
+and grows (cut_share +0.48; catch_km2 +0.70, unadjusted p 0.04, post hoc and not gated: shown only).
+cut_share is near 0.9 at 7 of 10 sites, and 7 of 10 catchments reach the 3.2 km window edge: the fill-and-spill upper
+bound mostly measures "sits on a valley floor", and so cannot separate the sites.
+
+**Learned.** The box cut is not a fleet-wide cause of too-dry reads: across the DEV sites the valley-floor sensors lean
+too wet in their 600 m boxes. Wallabout is the exception, so whatever keeps it dry is local to it. EXP-216 stays the
+direct test there (A1 lowers its odds). Next for the compressor: the Aug 2026 DEV storm's rows (a second event per
+place doubles the groups) with a bounded catchment (hollows that rain alone can fill stay sinks), so a later table has
+the power this one lacked.

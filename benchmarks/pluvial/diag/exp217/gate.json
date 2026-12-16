@@ -1,0 +1,24 @@
+{
+ "n": 10,
+ "groups": 10,
+ "tiled": false,
+ "typical": 3.65,
+ "bar": 1.0,
+ "inputs": {
+  "cut_share": {
+   "rho": 0.33333333333325993,
+   "fam_p": 0.481,
+   "uses_obs": false,
+   "status": "not found"
+  },
+  "catch_km2": {
+   "rho": 0.4181818181817261,
+   "fam_p": 0.343,
+   "uses_obs": false,
+   "status": "not found"
+  }
+ },
+ "leads": [],
+ "planted_power": 0.125,
+ "note": "this table would miss a moderate effect more often than not: 'not found' here is weak evidence; add independent groups"
+}
