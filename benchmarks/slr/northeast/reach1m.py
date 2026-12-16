@@ -209,6 +209,33 @@ def read_block(tps, e0, n1):
     return out
 
 
+def burn_lines(zp, out, shape, e_min, n_max, lines, log, end_r=3):
+    """EXP-2026-618: copy z to `out` and lower it along each polyline (UTM 18N, metres) to the lower of the lowest ground
+    within end_r cells of its two ends (an open, ungated culvert). Only lowers; cells at the wall level CAP stay walls."""
+    import shutil
+    shutil.copyfile(zp, out)
+    Z = np.memmap(out, np.int16, 'r+', shape=shape); ny, nx = shape; wall = int(CAP * 100); n_burn = cells = 0
+    for xy in lines['lines']:
+        xy = np.asarray(xy, float)
+        seg = np.hypot(*np.diff(xy, axis=0).T); L = np.concatenate([[0], np.cumsum(seg)])
+        if L[-1] < 1:
+            continue
+        s = np.arange(0, L[-1] + 0.5, 0.5)
+        E = np.interp(s, L, xy[:, 0]); N = np.interp(s, L, xy[:, 1])
+        ii = (n_max - N).astype(int); jj = (E - e_min).astype(int)
+        ok = (ii >= end_r) & (ii < ny - end_r) & (jj >= end_r) & (jj < nx - end_r)
+        if ok.sum() < 2:
+            continue
+        ii, jj = ii[ok], jj[ok]
+        ends = [Z[i - end_r:i + end_r + 1, j - end_r:j + end_r + 1].min() for i, j in ((ii[0], jj[0]), (ii[-1], jj[-1]))]
+        lev = int(min(ends))
+        if lev >= wall:
+            continue
+        cur = Z[ii, jj]; m = (cur > lev) & (cur < wall)
+        Z[ii[m], jj[m]] = lev; n_burn += 1; cells += int(m.sum())
+    Z.flush(); log(f'burned {n_burn} of {len(lines["lines"])} lines, {cells} cells lowered')
+
+
 def main(box, outdir, workers):
     import subprocess
     import screen
@@ -266,8 +293,12 @@ def main(box, outdir, workers):
             AUX[(bi, bj)] = dict(e0=e0, n1=n1, have=np.packbits(have & D), dom=np.packbits(D), near=near_c,
                                  reg=creg[ic, jc], s10=sp10[ic, jc].astype(np.float32), z10=z10[ic, jc].astype(np.float32))
     ZM.flush(); SM.flush(); del ZM, SM
+    zflood = zp
+    if os.environ.get('BURN'):   # EXP-2026-618: mapped conduits burned into the flood surface only (z.bin stays bare earth)
+        zflood = os.path.join(work, 'zburn.bin')
+        burn_lines(zp, zflood, (NY_, NX_), e_min, n_max, np.load(os.environ['BURN'], allow_pickle=True), log)
     log(f'{len(AUX)} active blocks read; priority flood ...')
-    r = subprocess.run([os.environ.get('PFLOOD', '/tmp/pflood'), zp, sp_, fp, str(NY_), str(NX_), str(int(CAP * 100))],
+    r = subprocess.run([os.environ.get('PFLOOD', '/tmp/pflood'), zflood, sp_, fp, str(NY_), str(NX_), str(int(CAP * 100))],
                        check=True, capture_output=True, text=True)
     log('flood: ' + r.stderr.strip().replace('\n', '; '))
     ZM = np.memmap(zp, np.int16, 'r', shape=(NY_, NX_)); FM = np.memmap(fp, np.int16, 'r', shape=(NY_, NX_)); SM = np.memmap(sp_, np.uint8, 'r', shape=(NY_, NX_))

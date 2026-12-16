@@ -21,3 +21,17 @@ bound nowhere. The input-before-physics rule asks how large this input's effect 
 5. **Cost.** < 1 h cloud CPU. Standing approval (rule 9).
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~19:30Z, cloud CPU. `reach1m.py` with `BURN=<npz>` (new; burns a copy used only by the flood, `z.bin` stays
+bare earth so land counts do not move) and `exp618_lines.py` (NHD HU8s 0203010x, 0203020x, 0204020x; 334 Connector,
+428 Pipeline; no 420 in these HU8s). Unburned reruns reproduce EXP-613 and EXP-615 exactly. Summary
+`results/exp618-burn-summary.json`.
+
+**Under 3 % everywhere: the flag stays a caveat.** Only lines inside the low (≤ 4 m) domain can matter: Philadelphia /
+Camden 39 of 1,351 connectors (67 of 1,854 with pipelines), NYC 6 of 472 (6 of 861). Land reached at 2100 Intermediate,
+closed → open: Philadelphia 5.263 → 5.269 km² (both sets); Camden County 4.961 → 4.961 (connectors) / 5.102 (with
+pipelines, +2.8 %); NYC 26.76 → 26.76. Today and 2050: NYC 3.10 → 3.16 and 7.54 → 7.73 (+2.5 %), the largest relative
+change. Spot spills (Eastwick 2.33, south Delaware 1.92, Cooper mouth 2.04, Pennsauken 2.19, Staten Island east 1.96,
+Broad Channel 1.83 m) do not move. Prediction wrong: Philadelphia did not grow 20-80 % (Eastwick did not flip, because
+NHD maps no conduit through its rim, EXP-617). Reading: in these cities the buried creeks are storm sewers, which NHD
+does not map, so "burn the mapped culverts" is not where the missing paths are. EXP-616/621 point to the same place:
+pipes under the street.

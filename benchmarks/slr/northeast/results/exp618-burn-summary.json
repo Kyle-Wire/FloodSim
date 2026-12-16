@@ -1,0 +1,97 @@
+{
+ "camden-nj": {
+  "today-2026": {
+   "none": 0.445,
+   "334": 0.446,
+   "334_428": 0.452
+  },
+  "Intermediate-2050": {
+   "none": 1.151,
+   "334": 1.151,
+   "334_428": 1.171
+  },
+  "Intermediate-2100": {
+   "none": 4.961,
+   "334": 4.961,
+   "334_428": 5.102
+  },
+  "High-2100": {
+   "none": 12.952,
+   "334": 12.952,
+   "334_428": 13.014
+  }
+ },
+ "philadelphia-pa": {
+  "today-2026": {
+   "none": 0.111,
+   "334": 0.111,
+   "334_428": 0.111
+  },
+  "Intermediate-2050": {
+   "none": 0.35,
+   "334": 0.35,
+   "334_428": 0.35
+  },
+  "Intermediate-2100": {
+   "none": 5.263,
+   "334": 5.269,
+   "334_428": 5.269
+  },
+  "High-2100": {
+   "none": 20.226,
+   "334": 20.226,
+   "334_428": 20.226
+  }
+ },
+ "spot": {
+  "phl-334": {
+   "phl-eastwick": 2.33,
+   "phl-south-delaware": 1.92,
+   "camden-cooper-mouth": 2.04,
+   "camden-pennsauken": 2.19
+  },
+  "phl-334_428": {
+   "phl-eastwick": 2.33,
+   "phl-south-delaware": 1.92,
+   "camden-cooper-mouth": 2.04,
+   "camden-pennsauken": 2.19
+  },
+  "nyc-334": {
+   "nyc-staten-east-shore": 1.96,
+   "nyc-broad-channel": 1.83
+  },
+  "nyc-334_428": {
+   "nyc-staten-east-shore": 1.96,
+   "nyc-broad-channel": 1.83
+  }
+ },
+ "nyc-ny": {
+  "today-2026": {
+   "none": 3.097,
+   "334": 3.155,
+   "334_428": 3.155
+  },
+  "Intermediate-2050": {
+   "none": 7.539,
+   "334": 7.726,
+   "334_428": 7.726
+  },
+  "Intermediate-2100": {
+   "none": 26.764,
+   "334": 26.764,
+   "334_428": 26.764
+  },
+  "High-2100": {
+   "none": 70.911,
+   "334": 70.911,
+   "334_428": 70.911
+  }
+ },
+ "burned": {
+  "phl-camden 334": "39 of 1351 lines in the low domain, 822 cells",
+  "phl-camden 334+428": "67 of 1854, 2464 cells",
+  "nyc 334": "6 of 472, 3136 cells",
+  "nyc 334+428": "6 of 861, 3136 cells"
+ },
+ "exp": "EXP-2026-618"
+}

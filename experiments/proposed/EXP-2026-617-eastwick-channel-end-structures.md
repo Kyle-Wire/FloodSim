@@ -23,3 +23,11 @@ culvert, tide gate or pump decides. The report rule carries a channel-end flag f
 5. **Cost.** < 30 min cloud CPU after the tiles are down (10 GB). Standing approval (rule 9).
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~19:20Z, cloud CPU. USGS NHD HU8 02040202 and 02040201 shapefiles (NHDFlowline, NHDLine, NHDPoint) within
+~2.5 km of the spill cell (39.8945 N, 75.2239 W). **FAIL by the line: NHD maps no water path within 300 m.** The nearest
+flowline is the Schuylkill River's artificial path about 1.0 km away; the nearest Connector (334) about 2.1 km; no
+Gate, Dam or Pipeline feature nearby (distances from degree offsets, approximate). So there is nothing to burn there and
+the burned spill was not computed (EXP-618's region-wide burn leaves Eastwick's spill at 2.33 m with every mapped
+conduit open). The channel-end flag rests on the terrain alone. Whether a culvert, tide gate or pump sits at that
+channel end needs a source NHD does not have (a Kyle-approved open dataset or a site look); City of Philadelphia data
+stays off limits.
