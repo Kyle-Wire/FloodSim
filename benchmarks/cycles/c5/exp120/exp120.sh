@@ -33,9 +33,13 @@ wait_queue() { local t0=$(date +%s) a last=0; while a=$(ahead); [ -n "$a" ]; do
     [ $(( $(date +%s) - last )) -ge 900 ] && { say "queue: waiting for$a (they go first)"; last=$(date +%s); }
     [ $(( $(date +%s) - t0 )) -gt 43200 ] && { say "STOP: still waiting for$a after 12 h"; say "rc=5"; exit 5; }
     sleep 120; done; }
-# estimate (s) of a job's GPU wall time: P1 GPU estimate (c5/screen) for P3, scaled by Pennypack's actual/estimate once known; P2 = 1/8 of it + 10 min set-up
-EST_P3=( [1]=0.26 [2]=1.17 )
-est_s() { local n=$1 stage=$2 r=1; [ -f $L/ratio ] && r=$(cat $L/ratio); awk -v e=${EST_P3[$n]} -v r=$r -v s=$stage 'BEGIN{ x = e*3600*(r>1?r:1); if (s=="p2") x = x/8 + 600; printf "%d", x }'; }
+# estimate (s) of a job's GPU wall time (revised 16 Dec 04:30Z, before the P2 rerun): the P1 figure (0.26 / 1.17 GPU h) was too low.
+# Measured: EXP-114's two 2 m runs took 26.7 and 31.1 s per million 1 m cells per simulated hour, and the stopped 4 m P2 here ran
+# about 25 (these small grids are overhead-bound, so 4 m is no cheaper per cell). Estimate = rate x M cells x simulated h + 600 s
+# set-up, for P2 and P3 alike; rate = 30, or the largest rate measured by an earlier job of this experiment if higher.
+CELLS=( [1]=2.377364 [2]=9.289228 ); HOURS=( [1]=29.17 [2]=34.17 )
+est_s() { local n=$1 r=30; [ -f $L/rate ] && r=$(cat $L/rate); awk -v c=${CELLS[$n]} -v h=${HOURS[$n]} -v r=$r 'BEGIN{ printf "%d", (r>30?r:30)*c*h + 600 }'; }
+rate_up() { awk -v w=$1 -v c=${CELLS[$2]} -v h=${HOURS[$2]} -v o=$(cat $L/rate 2>/dev/null || echo 0) 'BEGIN{ x=(w-600)/(c*h); printf "%.1f", (x>o?x:o) }' > $L/rate.new && mv $L/rate.new $L/rate; }
 # 0 filed, 2 tool failure (rerun allowed), 3 saved without gauge_cells.json, 7 stopped at the cap
 run1() { local id=$1 dx=$2 stage=$3 k=$4 log=$L/$1.$3.log t0 base pid r proj mt="" since m age g1 g2 g3
   wait_queue
@@ -80,7 +84,7 @@ for id in 01467048 01410784; do n=$((n+1)); D=$X/$id; mkdir -p $D
     mkdir -p $D/p2; cp $L/$id.p2.log $D/p2/run.log; cp $L/$id.p2.log.server $D/p2/server.log 2>/dev/null; echo $RUN > $D/p2/RUN
     node $X/check.mjs "$PROJ" --run $RUN --out $D/p2 --stage p2 > $L/$id.p2.check 2>&1; while read -r l; do say "[$k/4] $l"; done < $L/$id.p2.check
     logcheck $id p2 > $D/p2/logcheck.json; say "[$k/4] $id P2 log check: $(cat $D/p2/logcheck.json | cut -c1-80)"
-    say "[$k/4] $id P2 done in $WALL s (run $RUN); GPU time so far $(used) s"
+    rate_up $WALL $n; say "[$k/4] $id P2 done in $WALL s (run $RUN); GPU time so far $(used) s; rate now $(cat $L/rate) s per M cell-h"
     commit "EXP-2026-120 $id P2: dry run at 4 m filed, tool fields only; no level read"
   fi
   pass=$(node -e "const j=require('./$D/p2/p2-tools.json');console.log(j.p2&&j.p2.pass?1:0)")
@@ -96,7 +100,7 @@ for id in 01467048 01410784; do n=$((n+1)); D=$X/$id; mkdir -p $D
   cp $L/$id.p3.log $D/run.log; cp $L/$id.p3.log.server $D/server.log 2>/dev/null
   node $X/check.mjs "$PROJ" --run $RUN --out $D --stage p3 > $L/$id.p3.check 2>&1; while read -r l; do say "[$k/4] $l"; done < $L/$id.p3.check
   logcheck $id p3 > $D/logcheck.json; say "[$k/4] $id P3 log check: $(cat $D/logcheck.json | cut -c1-80)"
-  [ $n -eq 1 ] && awk -v w=$WALL 'BEGIN{ printf "%.3f", w/(0.26*3600) }' > $L/ratio
+  rate_up $WALL $n
   say "[$k/4] $id P3 done in $WALL s (run $RUN); GPU time so far $(used) s"
   commit "EXP-2026-120 $id P3: run at 2 m filed (outputs only, not scored); no level read"
 done
