@@ -1,0 +1,668 @@
+{
+ "box": "wallabout",
+ "mode": "nocity",
+ "sensor": "BK-wallabout-st-throop-ave-19qu40",
+ "name": "BK - Wallabout St/Throop Ave",
+ "lat": 40.702661,
+ "lon": -73.946878,
+ "src": "PLUV-BK-wallabout-st-throop-ave-1-2025-10-30",
+ "area": [
+  -73.950433,
+  40.699966,
+  -73.943323,
+  40.705356
+ ],
+ "drainSrc": "network",
+ "dxSel": "2",
+ "spacing": "60",
+ "designAri": "10",
+ "csoOn": false,
+ "shoreOutfalls": false,
+ "downspout": "100",
+ "built": "2026-12-16T02:24:14.443Z",
+ "seconds": 3,
+ "cityDrains": {
+  "ok": false,
+  "why": "summary has no utilityData record"
+ },
+ "copiedEntries": 0,
+ "copiedBytes": 0,
+ "copiedHosts": [],
+ "copiedFrom": {
+  "C:/Users/kylew/FloodSim-pluvial/.cache": 0,
+  "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 0,
+  "C:/Users/kylew/FloodSim/.cache": 0
+ },
+ "cacheMisses": [
+  "[offline] cache only, nothing sent, for: all hosts",
+  "[exp210] cache miss f6bf2fb612c87327ee7bf903c05ba2217907aaa3 GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.70547142244054%2C-73.95059942840568%2C40.69985648787943%2C-73.94322145670355%29&%24limit=50000&%24offset=0&%24",
+  "[offline] not in the cache, not sent: GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.70547142244054%2C-73.95059942840568%2C40.69985648787943%2C-73.94322145670355%29&%24limit=50000&%24offset=0&%24",
+  "[exp210] cache miss 834407358b578769462ebd9afa8edfb47b8efc8a GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.70697142244054%2C-73.95209942840567%2C40.69835648787943%2C-73.94172145670356%29&%24limit=50000&%24offset=0&%24",
+  "[offline] not in the cache, not sent: GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.70697142244054%2C-73.95209942840567%2C40.69835648787943%2C-73.94172145670356%29&%24limit=50000&%24offset=0&%24",
+  "[exp210] cache miss b8029d5943fce3ac1f4e010d6e0c9915d3516873 GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.703/-73.947/json",
+  "[offline] not in the cache, not sent: GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.703/-73.947/json",
+  "[exp210] cache miss cc6d3ab34b727fc5ae8dbc9818b8aa825ba7cf25 GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.97060,40.67986,-73.92322,40.72547&siteType=ST,LK,ES&parameterCd=62614,62615,62620,63160,00065&hasDataTypeCd=iv&siteOutput=expanded",
+  "[offline] not in the cache, not sent: GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.97060,40.67986,-73.92322,40.72547&siteType=ST,LK,ES&parameterCd=62614,62615,62620,63160,00065&hasDataTypeCd=iv&siteOutput=expanded",
+  "[exp210] cache miss 0903e5913c694bf5ec002063148e389e542b7f2a GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=NYC&year1=1995&month1=1&day1=1&year2=2026&month2=12&day2=14&var=precip_in&na=blank&format=csv",
+  "[offline] not in the cache, not sent: GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=NYC&year1=1995&month1=1&day1=1&year2=2026&month2=12&day2=14&var=precip_in&na=blank&format=csv"
+ ],
+ "solver": false,
+ "settings": {
+  "outfallCity": true,
+  "outfallReach": "75",
+  "downspout": "100",
+  "designAri": "10",
+  "spacing": "60",
+  "csoOn": false,
+  "dxSel": "2",
+  "utilitiesAll": true
+ },
+ "fine": {
+  "nx": 616,
+  "ny": 616,
+  "dx": 1,
+  "zone": 18
+ },
+ "utility": null,
+ "utilityData": null,
+ "stats": {
+  "junctions": 117,
+  "outfalls": 21,
+  "pipes": 117,
+  "inlets": 96,
+  "grates": 96,
+  "lids": 21,
+  "realInlets": false,
+  "unconnectedGrates": 0,
+  "realOutfalls": 0,
+  "offsiteOutlets": 21,
+  "outfallJoins": [],
+  "skippedOutfalls": 0,
+  "pipeLength": 3844.31566810756,
+  "streetLength": 7560.062820564162,
+  "drainedFraction": 1,
+  "minD": 0.3,
+  "maxD": 1.05,
+  "served": 406640
+ },
+ "rebuildSame": true,
+ "netKind": "synth",
+ "utilLog": [],
+ "wallabout": {
+  "sensor": {
+   "lon": -73.946878,
+   "lat": 40.702661,
+   "cell": [
+    310.8,
+    308.3
+   ],
+   "ground_m": 3.457,
+   "road": false
+  },
+  "dip_low_15m": {
+   "z": 3.116,
+   "cell": [
+    309,
+    301
+   ],
+   "dist": 6.9
+  },
+  "box_lowest_street_m": 2.838,
+  "box_lowest_street_cell": [
+   131,
+   451
+  ],
+  "box_lowest_street_dist_to_sensor_m": 229.4,
+  "box_lowest_street_edge": {
+   "side": "W",
+   "m": 131
+  },
+  "dip_low_is_box_lowest_street": false,
+  "outlets": [
+   {
+    "name": "O7X",
+    "street_node": "J7",
+    "street_ground_m": 3.569,
+    "invert_m": -0.649,
+    "D_m": 0.675,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "W",
+     "m": 0
+    },
+    "dist_to_sensor_m": 343.2
+   },
+   {
+    "name": "O61X",
+    "street_node": "J61",
+    "street_ground_m": 3.615,
+    "invert_m": 1.076,
+    "D_m": 0.45,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "S",
+     "m": 0
+    },
+    "dist_to_sensor_m": 353.2
+   },
+   {
+    "name": "O73X",
+    "street_node": "J73",
+    "street_ground_m": 3.615,
+    "invert_m": 1.537,
+    "D_m": 0.375,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "S",
+     "m": 0
+    },
+    "dist_to_sensor_m": 389.1
+   },
+   {
+    "name": "O65X",
+    "street_node": "J65",
+    "street_ground_m": 3.814,
+    "invert_m": -0.363,
+    "D_m": 0.675,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "W",
+     "m": 0
+    },
+    "dist_to_sensor_m": 397.2
+   },
+   {
+    "name": "O108X",
+    "street_node": "J108",
+    "street_ground_m": 3.877,
+    "invert_m": 0.284,
+    "D_m": 1.05,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "S",
+     "m": 0
+    },
+    "dist_to_sensor_m": 308.6
+   },
+   {
+    "name": "O118X",
+    "street_node": "J118",
+    "street_ground_m": 4.232,
+    "invert_m": 2.106,
+    "D_m": 0.375,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "N",
+     "m": 0
+    },
+    "dist_to_sensor_m": 325
+   },
+   {
+    "name": "O121X",
+    "street_node": "J121",
+    "street_ground_m": 4.244,
+    "invert_m": -0.857,
+    "D_m": 1.05,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "N",
+     "m": 0
+    },
+    "dist_to_sensor_m": 323.2
+   },
+   {
+    "name": "O75X",
+    "street_node": "J75",
+    "street_ground_m": 4.347,
+    "invert_m": 1.573,
+    "D_m": 0.525,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "W",
+     "m": 0
+    },
+    "dist_to_sensor_m": 312.9
+   },
+   {
+    "name": "O103X",
+    "street_node": "J103",
+    "street_ground_m": 4.446,
+    "invert_m": 0.79,
+    "D_m": 0.675,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "N",
+     "m": 0
+    },
+    "dist_to_sensor_m": 420.7
+   },
+   {
+    "name": "O115X",
+    "street_node": "J115",
+    "street_ground_m": 4.468,
+    "invert_m": 1.726,
+    "D_m": 0.6,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "W",
+     "m": 0
+    },
+    "dist_to_sensor_m": 319.1
+   },
+   {
+    "name": "O99X",
+    "street_node": "J99",
+    "street_ground_m": 4.592,
+    "invert_m": 1.923,
+    "D_m": 0.45,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "W",
+     "m": 0
+    },
+    "dist_to_sensor_m": 315.9
+   },
+   {
+    "name": "O124X",
+    "street_node": "J124",
+    "street_ground_m": 4.63,
+    "invert_m": 2.094,
+    "D_m": 0.525,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "W",
+     "m": 0
+    },
+    "dist_to_sensor_m": 360
+   },
+   {
+    "name": "O111X",
+    "street_node": "J111",
+    "street_ground_m": 4.997,
+    "invert_m": -0.547,
+    "D_m": 0.9,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "N",
+     "m": 0
+    },
+    "dist_to_sensor_m": 312.4
+   },
+   {
+    "name": "O113X",
+    "street_node": "J113",
+    "street_ground_m": 5.193,
+    "invert_m": 1.962,
+    "D_m": 0.6,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "E",
+     "m": 0
+    },
+    "dist_to_sensor_m": 327.5
+   },
+   {
+    "name": "O67X",
+    "street_node": "J67",
+    "street_ground_m": 5.237,
+    "invert_m": 2.081,
+    "D_m": 0.525,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "E",
+     "m": 0
+    },
+    "dist_to_sensor_m": 364.7
+   },
+   {
+    "name": "O44X",
+    "street_node": "J44",
+    "street_ground_m": 5.463,
+    "invert_m": 2.276,
+    "D_m": 0.525,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "E",
+     "m": 0
+    },
+    "dist_to_sensor_m": 307.8
+   },
+   {
+    "name": "O80X",
+    "street_node": "J80",
+    "street_ground_m": 5.664,
+    "invert_m": 0.109,
+    "D_m": 0.9,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "E",
+     "m": 0
+    },
+    "dist_to_sensor_m": 307.9
+   },
+   {
+    "name": "O86X",
+    "street_node": "J86",
+    "street_ground_m": 5.773,
+    "invert_m": 2.591,
+    "D_m": 0.525,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "E",
+     "m": 0
+    },
+    "dist_to_sensor_m": 327.8
+   },
+   {
+    "name": "O40X",
+    "street_node": "J40",
+    "street_ground_m": 6.172,
+    "invert_m": 1.134,
+    "D_m": 0.675,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "S",
+     "m": 0
+    },
+    "dist_to_sensor_m": 380.1
+   },
+   {
+    "name": "O42X",
+    "street_node": "J42",
+    "street_ground_m": 6.343,
+    "invert_m": 3.711,
+    "D_m": 0.45,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "E",
+     "m": 0
+    },
+    "dist_to_sensor_m": 382.1
+   },
+   {
+    "name": "O83X",
+    "street_node": "J83",
+    "street_ground_m": 6.904,
+    "invert_m": 3.611,
+    "D_m": 0.525,
+    "L_m": 100,
+    "kind": "offsite (builder edge outlet, NORMAL)",
+    "outfallType": "NORMAL",
+    "city_id": null,
+    "edge": {
+     "side": "N",
+     "m": 0
+    },
+    "dist_to_sensor_m": 360.2
+   }
+  ],
+  "lowest_outlet_street": {
+   "name": "O7X",
+   "street_ground_m": 3.569
+  },
+  "lowest_outlet_invert_m": -0.857,
+  "manholes_ground_below_lowest_outlet_street": [
+   {
+    "name": "J33",
+    "ground_m": 2.909,
+    "invert_m": 1.184,
+    "dist_to_sensor_m": 188.9,
+    "edge": {
+     "side": "W",
+     "m": 160.6
+    }
+   },
+   {
+    "name": "J19",
+    "ground_m": 2.998,
+    "invert_m": 1.348,
+    "dist_to_sensor_m": 198.2,
+    "edge": {
+     "side": "W",
+     "m": 148.2
+    }
+   },
+   {
+    "name": "J20",
+    "ground_m": 3.05,
+    "invert_m": 1.142,
+    "dist_to_sensor_m": 197.5,
+    "edge": {
+     "side": "W",
+     "m": 154.2
+    }
+   },
+   {
+    "name": "J22",
+    "ground_m": 3.147,
+    "invert_m": 1.422,
+    "dist_to_sensor_m": 21.9,
+    "edge": {
+     "side": "N",
+     "m": 288.1
+    }
+   },
+   {
+    "name": "J38",
+    "ground_m": 3.161,
+    "invert_m": 0.697,
+    "dist_to_sensor_m": 286.3,
+    "edge": {
+     "side": "W",
+     "m": 87.2
+    }
+   },
+   {
+    "name": "J30",
+    "ground_m": 3.164,
+    "invert_m": 1.589,
+    "dist_to_sensor_m": 19.1,
+    "edge": {
+     "side": "N",
+     "m": 289.5
+    }
+   },
+   {
+    "name": "J23",
+    "ground_m": 3.283,
+    "invert_m": 1.783,
+    "dist_to_sensor_m": 13.9,
+    "edge": {
+     "side": "N",
+     "m": 294.7
+    }
+   },
+   {
+    "name": "J39",
+    "ground_m": 3.373,
+    "invert_m": 0.359,
+    "dist_to_sensor_m": 353.8,
+    "edge": {
+     "side": "W",
+     "m": 36.4
+    }
+   },
+   {
+    "name": "J74",
+    "ground_m": 3.484,
+    "invert_m": 1.834,
+    "dist_to_sensor_m": 216.9,
+    "edge": {
+     "side": "S",
+     "m": 120
+    }
+   },
+   {
+    "name": "J36",
+    "ground_m": 3.502,
+    "invert_m": 1.852,
+    "dist_to_sensor_m": 206.7,
+    "edge": {
+     "side": "S",
+     "m": 131.2
+    }
+   },
+   {
+    "name": "J11",
+    "ground_m": 3.511,
+    "invert_m": 2.011,
+    "dist_to_sensor_m": 361.3,
+    "edge": {
+     "side": "W",
+     "m": 25
+    }
+   },
+   {
+    "name": "J12",
+    "ground_m": 3.539,
+    "invert_m": 0.297,
+    "dist_to_sensor_m": 366.2,
+    "edge": {
+     "side": "W",
+     "m": 27.1
+    }
+   },
+   {
+    "name": "J60",
+    "ground_m": 3.547,
+    "invert_m": 1.521,
+    "dist_to_sensor_m": 211.5,
+    "edge": {
+     "side": "S",
+     "m": 120.3
+    }
+   },
+   {
+    "name": "J64",
+    "ground_m": 3.563,
+    "invert_m": 2.063,
+    "dist_to_sensor_m": 370.7,
+    "edge": {
+     "side": "W",
+     "m": 28.9
+    }
+   }
+  ],
+  "manholes_invert_below_lowest_outlet_street": 108,
+  "manholes_invert_below_lowest_outlet_invert": [],
+  "within30": {
+   "manholes": 3,
+   "manhole_list": [
+    {
+     "name": "J23",
+     "ground_m": 3.283,
+     "invert_m": 1.783,
+     "dist_to_sensor_m": 13.9,
+     "edge": {
+      "side": "N",
+      "m": 294.7
+     }
+    },
+    {
+     "name": "J30",
+     "ground_m": 3.164,
+     "invert_m": 1.589,
+     "dist_to_sensor_m": 19.1,
+     "edge": {
+      "side": "N",
+      "m": 289.5
+     }
+    },
+    {
+     "name": "J22",
+     "ground_m": 3.147,
+     "invert_m": 1.422,
+     "dist_to_sensor_m": 21.9,
+     "edge": {
+      "side": "N",
+      "m": 288.1
+     }
+    }
+   ],
+   "inlet_structures": 3,
+   "grates": 3,
+   "real_inlets": 0,
+   "grate_list": [
+    {
+     "grates": 1,
+     "real": false,
+     "dist": 11.6,
+     "z": 3.283
+    },
+    {
+     "grates": 1,
+     "real": false,
+     "dist": 16.8,
+     "z": 3.164
+    },
+    {
+     "grates": 1,
+     "real": false,
+     "dist": 20.2,
+     "z": 3.147
+    }
+   ]
+  },
+  "manholes_total": 117
+ }
+}

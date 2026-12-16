@@ -1,0 +1,171 @@
+{
+ "box": "w125",
+ "mode": "warm",
+ "sensor": "M-w-125th-st-12th-ave-1yji80",
+ "name": "M - W 125th St/12th Ave",
+ "lat": 40.818058,
+ "lon": -73.959927,
+ "src": "PLUV-M-w-125th-st-12th-ave-1yji80-2025-10-30",
+ "area": [
+  -73.963488,
+  40.815363,
+  -73.956366,
+  40.820753
+ ],
+ "drainSrc": "network",
+ "dxSel": "2",
+ "spacing": "60",
+ "designAri": "10",
+ "csoOn": false,
+ "shoreOutfalls": false,
+ "downspout": "100",
+ "built": "2026-12-16T02:23:44.027Z",
+ "seconds": 3,
+ "cityDrains": {
+  "ok": true,
+  "why": "99 city inlets, 22 city outfalls, inlet hash 185fce67"
+ },
+ "copiedEntries": 21,
+ "copiedBytes": 4009517,
+ "copiedHosts": [
+  "hazards.fema.gov",
+  "overpass-api.de",
+  "www.mrlc.gov",
+  "elevation.nationalmap.gov",
+  "sdmdataaccess.sc.egov.usda.gov",
+  "data.cityofnewyork.us",
+  "hdsc.nws.noaa.gov",
+  "geodesy.noaa.gov",
+  "gis.charlottenc.gov",
+  "api.waterdata.usgs.gov"
+ ],
+ "copiedFrom": {
+  "C:/Users/kylew/FloodSim-pluvial/.cache": 16,
+  "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 5,
+  "C:/Users/kylew/FloodSim/.cache": 0
+ },
+ "cacheMisses": [
+  "[offline] cache only, nothing sent, for: all hosts",
+  "[exp210] cache miss 55523d97efe6ab02116066b0bb4cd2ebecb33a1b GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.818/-73.960/json",
+  "[offline] not in the cache, not sent: GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.818/-73.960/json",
+  "[exp210] cache miss 950f2483ca1bb3606ecc5c4fdd2d468f24fd28ab GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.98358,40.79528,-73.93619,40.84082&siteType=ST,LK,ES&parameterCd=62614,62615,62620,63160,00065&hasDataTypeCd=iv&siteOutput=expanded",
+  "[offline] not in the cache, not sent: GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.98358,40.79528,-73.93619,40.84082&siteType=ST,LK,ES&parameterCd=62614,62615,62620,63160,00065&hasDataTypeCd=iv&siteOutput=expanded",
+  "[exp210] cache miss 0903e5913c694bf5ec002063148e389e542b7f2a GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=NYC&year1=1995&month1=1&day1=1&year2=2026&month2=12&day2=14&var=precip_in&na=blank&format=csv",
+  "[offline] not in the cache, not sent: GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=NYC&year1=1995&month1=1&day1=1&year2=2026&month2=12&day2=14&var=precip_in&na=blank&format=csv"
+ ],
+ "solver": false,
+ "settings": {
+  "outfallCity": true,
+  "outfallReach": "75",
+  "downspout": "100",
+  "designAri": "10",
+  "spacing": "60",
+  "csoOn": false,
+  "dxSel": "2",
+  "utilitiesAll": true
+ },
+ "fine": {
+  "nx": 616,
+  "ny": 608,
+  "dx": 1,
+  "zone": 18
+ },
+ "utility": {
+  "name": "NYC Department of Environmental Protection",
+  "id": "nycdep",
+  "combined": true,
+  "inlets": 99,
+  "outfalls": 22
+ },
+ "utilityData": {
+  "utilityInlets": {
+   "n": 99,
+   "hash": "185fce67"
+  },
+  "utilityOutfalls": {
+   "n": 22,
+   "hash": "5d90baaf"
+  }
+ },
+ "stats": {
+  "junctions": 107,
+  "outfalls": 18,
+  "pipes": 107,
+  "inlets": 97,
+  "grates": 97,
+  "lids": 45,
+  "realInlets": true,
+  "unconnectedGrates": 0,
+  "realOutfalls": 3,
+  "offsiteOutlets": 15,
+  "outfallJoins": [
+   {
+    "id": "NR-043",
+    "type": "CSO",
+    "size": "DBL 8' 8\" X 7'",
+    "joined": true,
+    "node": "J4",
+    "outfallNodes": 1,
+    "dist": 20.9,
+    "rule": "50 m",
+    "section": {
+     "shape": "RECT_CLOSED",
+     "rise": 2.1336,
+     "span": 2.6416,
+     "barrels": 2,
+     "flap": false
+    },
+    "outletInvert": -1.143,
+    "outletCrown": 0.991
+   },
+   {
+    "id": "NR-824",
+    "type": "HIGHWAY",
+    "size": "12\" DIA",
+    "joined": true,
+    "node": "J68",
+    "outfallNodes": 1,
+    "dist": 42.1,
+    "rule": "50 m",
+    "section": {
+     "shape": "CIRCULAR",
+     "rise": 0.30479999999999996,
+     "span": 0.30479999999999996,
+     "barrels": 1,
+     "flap": false
+    },
+    "outletInvert": -0.006,
+    "outletCrown": 0.299
+   },
+   {
+    "id": "NR-808",
+    "type": "HIGHWAY",
+    "size": "12\" DIA",
+    "joined": true,
+    "node": "J7",
+    "outfallNodes": 1,
+    "dist": 22.4,
+    "rule": "50 m",
+    "section": {
+     "shape": "CIRCULAR",
+     "rise": 0.30479999999999996,
+     "span": 0.30479999999999996,
+     "barrels": 1,
+     "flap": false
+    },
+    "outletInvert": -0.785,
+    "outletCrown": -0.48
+   }
+  ],
+  "skippedOutfalls": 19,
+  "pipeLength": 3846.130829182548,
+  "streetLength": 6475.229410032406,
+  "drainedFraction": 1,
+  "minD": 0.3,
+  "maxD": 2.1336,
+  "served": 351728
+ },
+ "rebuildSame": true,
+ "netKind": "synth",
+ "utilLog": []
+}
