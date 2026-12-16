@@ -417,3 +417,18 @@ cannot hold: there is no shaft at a flap gate, so above the crown the head is pr
    stage-0 miss and CHI D102's steps.
 5. **Cost.** Cloud CPU ~45 min (each K run ~2 min); no GPU, no THE-COW job. Standing approval 12 Dec (T1-T2, DEV).
    Forecast: gridzip-lab Protocol 53F A2.
+
+## A10 result (append only; 16 Dec 2026 ~20:25Z, cloud CPU ~35 min; `benchmarks/core/exp708/a10/`, patch `../a4/flap-dead-end-a10.patch`)
+**FAIL.** H2: the leftover is not in the gate end.
+- W1-W4, both rules: every case check passes (sag 1.196 m in the bowl band, 0.0 % of the rain through the shut gate,
+  surface books 1e-12), but SWMM books after shaft water **+2.41 to +2.46 %** (raw 9.6 %; line 1 %). SWMM's inflow
+  fell from ~16 to ~15 m3 as H1 predicted (the end's column above the crown is gone), but ~0.37 m3 stays, as H2
+  predicted (~2.3 %). The number is the same to 0.05 pt on scene A and scene B and for tides 1.25-1.8 m: it belongs to
+  the pipe system at a J0 head of 1.196 m, not to the tide or the gate.
+- Implementation guard not triggered: a replay of V1's exchange log on the A10 build holds the end steady (1.300-1.305 m,
+  no ringing).
+- Regressions: single pipe stage 1.5 raw -0.522 % (A9 -0.52), falling tide 0.000 %, TB523 G +0.001 % (A9 +0.002),
+  window 2026-04-19 14:30Z G -0.003 % (unchanged), npm 65/65 with the A10 wasm: all pass. **V4 FAILS its regression
+  line: -0.66 % (A9 +0.05 %), moved 0.71 pt** (still inside 1 %, case checks pass); the capped column changes the
+  books when a falling tide reopens the gate. Stage-0 single pipe -1.70 % (open, unchanged).
+- Next: EXP-718 (gate-free control of the same pipe and inflow) before any more patch work.
