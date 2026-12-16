@@ -1,0 +1,142 @@
+{
+ "break": "2023-10-02T14:42:00+00:00",
+ "gauge_only": {
+  "rk_minus_bat": 0.03964999999999991,
+  "inw_minus_bat": -0.023850000000000038,
+  "inw_minus_rk": -0.05804999999999999
+ },
+ "n_pre": 706,
+ "n_post": 704,
+ "street": {
+  "russell1": {
+   "n_pre": 54,
+   "n_post": 49,
+   "d_battery": {
+    "change_m": 0.015582000000000207,
+    "ci90": [
+     -0.007534399999999797,
+     0.028573849999999956
+    ]
+   },
+   "d_inwood": {
+    "change_m": 0.014722000000000013,
+    "ci90": [
+     0.009155999999999942,
+     0.022896000000000027
+    ]
+   },
+   "d_rockaway": {
+    "change_m": -0.02443099999999987,
+    "ci90": [
+     -0.030907250000000126,
+     -0.013479999999999936
+    ]
+   }
+  },
+  "pooled_from_jun2023_sensor_centred": {
+   "n_pre": 36,
+   "n_post": 103,
+   "d_battery": {
+    "change_m": -0.0010819999999999164,
+    "ci90": [
+     -0.029993999999999854,
+     0.035893200000000035
+    ]
+   },
+   "d_inwood": {
+    "change_m": 0.007882000000000056,
+    "ci90": [
+     0.0020397000000000444,
+     0.01930200000000005
+    ]
+   },
+   "d_rockaway": {
+    "change_m": -0.030119000000000007,
+    "ci90": [
+     -0.05555399999999966,
+     -0.013068350000000062
+    ]
+   }
+  }
+ },
+ "verdict": "no verdict",
+ "exp301_rescore": {
+  "as_recorded": {
+   "wet_median_abs_in": 1.6378740157480298,
+   "wet_bias_in": 0.393464566929135,
+   "false_wet_rows": 173
+  },
+  "pre_as_reference": {
+   "wet_median_abs_in": 1.5726377952755923,
+   "wet_bias_in": -0.4464960629921262,
+   "false_wet_rows": 126
+  },
+  "post_as_reference": {
+   "wet_median_abs_in": 1.7552755905511797,
+   "wet_bias_in": 1.1145275590551165,
+   "false_wet_rows": 232
+  },
+  "note": "rows are EXP-301 floods + predicted-wet tides only: false_wet_rows is a count on those rows, not a share of all tides",
+  "inwood": {
+   "wet_median_abs_in": 2.365984251968507,
+   "wet_bias_in": 1.9086220472440953,
+   "false_wet_rows": 341
+  },
+  "battery": {
+   "wet_median_abs_in": 4.210551181102362,
+   "wet_bias_in": -3.797992125984253,
+   "false_wet_rows": 38
+  }
+ },
+ "gate_step_removed": {
+  "wind_axis": {
+   "rho": -0.5090604219172046,
+   "fam_p": 0.001,
+   "gain": 0.14052047278217739,
+   "status": "LEAD"
+  },
+  "wind_axis_12h": {
+   "rho": -0.45719689930808505,
+   "fam_p": 0.001,
+   "gain": 0.10992437030089841,
+   "status": "LEAD"
+  },
+  "wind_cross": {
+   "rho": 0.09515670442629091,
+   "fam_p": 1.0,
+   "gain": null,
+   "status": "not found"
+  },
+  "grad_in": {
+   "rho": -0.6408045227393697,
+   "fam_p": 0.001,
+   "gain": 0.06549735505758458,
+   "status": "real but small: fixing it buys less than the bar"
+  },
+  "amp": {
+   "rho": -0.12911104273271556,
+   "fam_p": 1.0,
+   "gain": null,
+   "status": "not found"
+  },
+  "excess": {
+   "rho": 0.5156808546357698,
+   "fam_p": 0.001,
+   "gain": 0.08499767948551407,
+   "status": "real but small: fixing it buys less than the bar"
+  },
+  "year": {
+   "rho": -0.17034129826985633,
+   "fam_p": 0.678,
+   "gain": null,
+   "status": "not found"
+  },
+  "typical": 1.0053543307086603,
+  "bar": 0.10053543307086604,
+  "leads": [
+   "wind_axis",
+   "wind_axis_12h"
+  ],
+  "planted_power": 1.0
+ }
+}

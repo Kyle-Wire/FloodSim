@@ -266,14 +266,64 @@ Owner: the ponding thread ("Improve street ponding under the new standard" from 
     minutes, a rain-timed trunk head proposal. Cycle 3 CLOSED 16 Dec.
 
 ## Tidal (sunny-day flooding)
-Owner: the tidal thread (last: "Build and test tidal flooding"). Record: `benchmarks/tidal/FASTLOOP.md` (through A6.1), open PR 53.
+Owner: "Improve tidal flooding with the fixed drain books" (cycle 4, from 16 Dec 16:34Z; cycle 3 was "Improve tidal flooding for the Northeast"; EXP 300s; cycle 2 was "Improve tidal flooding, cycle 2"). Record: `benchmarks/tidal/FASTLOOP.md` (through A7.1),
+`benchmarks/tidal/STAGES-1-4.md`, branches claude/project-thread-xqkrke (PR 85) and claude/project-thread-727kyj (cycle 2). Updated 16 Dec 2026.
 
-- 14 tide-driven NYC sensors. Model wet median miss ~5.9 in (5 m read); lidar bathtub 2.4 in. TSH3, TI not kept.
-- Read rule fixed (A5): median water surface on open wet cells within 5 m minus lidar ground at the point.
-- Inputs check: no per-gauge datum offset; 3DEP vs NYC 2017 lidar differ 0.6-3.4 in (split-half test fails, ground stays 3DEP);
-  6 of 13 sensors flood through drains before any land path opens.
-- Specified, not run: probe TD (5 runs, 19 Apr 2026 tide; TI + `shoreOutfalls` at beach84/edgemere, Hamilton control) with forecast.
-- Marsh streets (Snake Rd, Church Rd) lose height across marsh: keep out of drain verdicts.
+- Read rule (A5) kept: median water surface on open wet cells within 5 m minus raw lidar ground at the mapped point.
+  EXP-303: FloodNet "height above local low" fails as an anchor (1 of 4 within 2 in); printed flag only (>0.10 m).
+- Edge level is the lever at open streets. EXP-301 (connected bathtub, 3,932 DEV tides): wet median miss Battery 4.21,
+  Inwood 2.37, Rockaway Inlet 1.64 in at Hamilton; Rockaway Inlet recommended for west Jamaica Bay (not a default).
+- EXP-304 (T4, 0.41 GPU h, real NYC drains + stageNet, 15 Nov 2024): NOT KEPT. Model = bathtub at the edge within 0.2 in at
+  every Hamilton sensor; misses +1.9..+4.8 in, wet median 3.89 in (limit 2.0). Combined books -0.021 % (PR 78 works);
+  SWMM's own corrected continuity undetermined (start state not recorded). Real drains are neutral on open streets.
+- Drain-path sensors (flood before any land path): Beach 84 x2, Beach 59th, Beach 35th, Beach 38th (+ Church Rd, marsh).
+  Compound's build checks: Beach 84 and 59th not fit; Beach 35th fit but its real trunk ROC-651 is beyond the builder's
+  50 m outfall join, so EXP-305 (tide-only twin at Beach 35th, 19 Apr 2026, Inwood) waits for the shared outfall-join fix.
+- Excluded from verdicts: 1st St/104th (closed hollow), Russell St 2 (position), Snake Rd / Church Rd (marsh).
+  Beach 35 St rows on 13 Jan 2024 TEST and 9 Mar 2024 SEALED are spent (A7.1).
+- Cycle 2 (16 Dec, desk tests, no GPU; chart project files flood-tidal/14-exp306-307-street-below-gauge.png):
+  EXP-306: at open streets the leftover miss is ~1.0 in typical and 84 % of its tide-to-tide part is shared by every
+  sensor on the tide (edge level, not ground). Gate leads: along-bay wind (forecast 0.14 in) and the Inwood-Rockaway
+  gradient. EXP-307: the gradient lead is a STEP in the Rockaway Inlet record, +0.040 m against the Battery on 2 Oct 2023,
+  that the streets show at most +0.016 m of (no verdict by the rule, by a hair; FASTLOOP A8 flags replays after that
+  date). EXP-308: wind set-up term on the edge DROPPED as recorded (held-out gain 0.08 in, interval through 0); with the
+  step removed it would buy 0.17 in (0.07-0.34). Next: USGS site record for 01311875 (THE-COW), then EXP-305.
+- Cycle 3 (16 Dec, region new-york-city-ny, branch claude/project-thread-c3zw4v = PR 87 + PR 90): proposed EXP-309
+  (USGS site record, T0), EXP-310 (edgemere build check incl. gutterDrop, T0), then EXP-305 (Beach 35 tide-only twin, GPU cap 1 h).
+
+  EXP-309 done (THE-COW, 16 Dec): UNEXPLAINED. USGS machine records show no datum, method, sensor or approval change at
+  01311875 or Inwood, Aug-Nov 2023 (approved throughout, one method, 0 revision notes); the station manuscript is not
+  reachable from THE-COW (waterdata.usgs.gov 403). A8 stays. EXP-310 done: (a) options-off build = CR (sha b364cfb6 =
+  Core A1 A), (b) A1 build sha fe923cc1 = Core B, J225 -> J331 (ROC-651) -> O331X; (c) 42 flagged grates, J216 and J303
+  on the J225 tree within 100 m of the sensor, all real DEP basins that gutterDrop 0.3 does not move (305 A2: gutterDrop
+  off, no app input; build B shared with compound EXP-520).
+  EXP-305 (T3 GPU, coordinator-approved, cap 1 GPU h) NOT RUN, no verdict: attempt 1 died before solving (NWIS 502, null
+  storm; Core's storm check now refuses that before the gate, cherry-picked here); 305-r2 HELD before its gate (A3) after
+  compound's TB520 on the same build showed SWMM continuity -10.4 %. A3 precondition (SWMM alone, build B, 19 Apr Inwood
+  tide on all 36 tide outfalls, no surface): FAIL, raw -40.9 %, shaft-corrected -41.0 %, edge-half -11.4 %; inflow and
+  outflow differ by 39 m3 but storage ends 1,155 m3 higher; heads follow the tide within 1-2 cm and stand above ground at
+  J225/J216 (benchmarks/tidal/c3/exp305/a3/, chart project files flood-tidal/15-exp305-a3-swmm-books.png). Handed to Core
+  as a second case. 305-r2 and EXP-311 (stageEdge rerun, approved) wait for Core's fix; approvals kept, GPU unused.
+  Cycle 3 CLOSED 16 Dec. Next owner: on Core's fix, rerun A3 (CPU, 11 s), then 305-r2. Rethink 311 first: compound's
+  EXP-521 (CPU, 0 GPU h) found stageEdge makes no difference at edgemere (ratio median 0.9996) because the box has no
+  wall-bounded stage side, so 311 on this box would likely teach Core nothing; pick a tidal box with a walled stage edge.
+  Core EXP-713 (16 Dec): 1,070 of A3's 1,155 m3 gap is a start-up booking artefact (initial storage booked before
+  outfall stages are set). Diagnostic switch startStage (SWMM.open(inp, { outfallStages })) on fkopqq 7e4b0aa / PR 95,
+  off, fails Core's gated-outfall line. Next owner: rerun A3 with it as a diagnostic (the ~85 m3 left decides); 305-r2
+  waits for a default-safe fix, not the diagnostic switch.
+- Cycle 4 (16 Dec, thread "Improve tidal flooding with the fixed drain books", branch claude/project-thread-gx33xv = main + PR 97).
+  EXP-312 (T2, cloud CPU, 22 s, `benchmarks/tidal/c4/exp312/run312.mjs` on the committed A3 .inp): A3 reproduced
+  (-40.93 %); Core's startStage takes raw to -2.12 %, fully corrected -1.51 %; with the app's held rule on the 32 gated
+  off-site outlets (held at invert 99.9 % of steps) raw +12.15 %, fully corrected -1.27 %. FAIL by 0.3-0.5 pt against
+  +-1 %: start-up booking was 97 % of the gap; a ~50 m3 residual stays (worst nodes J115, J169, J202; barely moves with
+  step size) -> Core. 305-r2 stays held; a run with startStage needs a new line written with that residual in view.
+  Chart project files flood-tidal/16-exp312-startstage-books.png.
+  EXP-313 (T0, browser): USGS 01311875 manuscript names no 2023 change (radar sensor since Mar 2019, not density
+  corrected); the 2 Oct 2023 step stays UNEXPLAINED, A8 flag stays, no more spend on it.
+  EXP-314 (T3 GPU, proposed, cap 1.0 GPU h, waits on coordinator approval): stageEdge off/on on Hamilton (EXP-304 set-up)
+  with Other edges = closed, the wall-bounded tide edge Core needs for the default flip (replaces EXP-311's rethink).
+- Lessons: build every tidal run with watch_points.json and keep its first checkpoint; time 100 steps on the real box
+  before quoting a CPU budget; tideSite has no spike screen (one bad Inwood point found, 30 Oct 2025, none in scored runs).
 
 ## Storm surge
 Owner: "Improve storm surge flooding under the new standard" (11 Dec; before: "Build and test storm surge flooding").
