@@ -20,3 +20,21 @@ Date: 2026-12-16   Status: Proposed   Champion: vendored wasm (no patch)   Flood
    a gate-free control (a change to that line needs its own amendment before any rescoring). H2 kept if |base| <= 0.5 %.
    Neither = report and stop.
 5. **Cost.** Seconds of CPU; no GPU. Standing approval 12 Dec (T0-T2, CPU, DEV). Cheaper than any more patch builds.
+
+## Result (append only; 16 Dec 2026 ~20:35Z, cloud CPU seconds; `benchmarks/core/exp718/run718.{mjs,jsonl}`)
+**Neither hypothesis as written; report and stop. A gate-free pipe misses the 1 % line by itself.**
+- base (16.3 m3, no gate, two shafts): raw +21.0 %, after shaft **-2.43 %** (the shaft term over-reads by ~0.4 m3).
+  Caveat: with no surface to take water back, J0 climbs to 1.72 m, not V1's 1.196 m, so it is not head-matched.
+- below8 (8 m3, never surcharged): **+1.55 %** (H1 wanted < 0.3 %). MIN_SURFAREA 0.1: shaft -11.1 % (head 12 m,
+  stiff). EXTRAN: J0 at its rim (29.4 m), -431 % after shaft; not a usable control.
+- Post hoc, not scored (`posthoc718.mjs`, `wedge718.mjs`): the unsurcharged error does not move with the routing step
+  (1 s vs 0.25 s fixed: +1.552 both) or MIN_SURFAREA (+1.505); it changes with the fill and sign: 2 m3 -13.9 %,
+  4 m3 -4.5 %, 6 m3 0.0 %, 8 m3 +1.55 %, 10 m3 +3.7 %, 12 m3 +4.4 %. A hand formula tracks it: SWMM books a conduit as
+  L (a1 + a2) / 2 from its end depths, but a level pool in a sloped pipe holds the integral of a(y(x)); that gap
+  ("wedge") is -0.38, -0.24, -0.02, +0.18, +0.56, +0.70 m3 against losses of -0.28, -0.18, 0.00, +0.12, +0.37, +0.53 m3
+  (same sign every time, loss ~0.75 x wedge). So on this 44 m x 0.6 m pipe SWMM's own books swing by several per cent
+  with no gate and no surcharge; the held-tide sandbox's 1 % line is below the control's floor.
+- Reading: EXP-708's held-tide remainder (~0.37 m3) cannot be pinned on the gate from absolute books on this pipe.
+  Next: EXP-719 (wedge reading term, scored on an unseen pipe) and EXP-708 A11 (held-tide gated cases scored as a
+  paired difference against the same coupled scene with a dead-end junction in place of the gated outfall), each with
+  its own proposal first.
