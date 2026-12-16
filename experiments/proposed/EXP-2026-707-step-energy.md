@@ -167,3 +167,11 @@ printed. stepEnergy itself is ported faithfully: with it on, the step faces go f
 - Same cases, scene, T and pass line as A3, the GPU runs with `stageEdge: true` (EXP-2026-710); plus stageEdge absent vs
   false bit-identical. Cases are spent (A3 ran them); nothing in stepEnergy or stageEdge is tuned on them.
 - Prediction: every GPU/CPU within 0.999-1.001 on and off, the 45-degree scene included; A3 is then passed by A5.
+
+## A5 result (16 Dec 2026 ~02:50Z, cloud SwiftShader WebGPU, `--only stepenergy`, 417 s): **PASS**
+GPU/CPU with stepEnergy on 0.9992-1.0001 on all six step-weir cases, off 0.9997-1.0000 (H 0.2 / dz 0.1 off 0.9930 vs
+0.9930, was 1.0115 in A3); 45-degree scene off 0.9997, on 1.0000, on/off GPU 1.392 vs CPU 1.391; volume 1.0000. Still
+water 3.1e-7 off / 2.3e-7 on; absent = false bit-identical for both stepEnergy and stageEdge; GPU books <= 3.0e-6.
+Prediction (0.999-1.001) held except H 0.05 / dz 2.0 on, 0.9992 (fp32 Newton near the critical branch), inside the 1 %
+line. The port is faithful on SwiftShader; a real-GPU `test:gpu` on THE-COW is still owed. The independent read of the
+WGSL (A3's second check) is below when done.

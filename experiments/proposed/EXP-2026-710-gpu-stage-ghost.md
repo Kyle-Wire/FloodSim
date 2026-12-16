@@ -22,3 +22,6 @@ Decision for after: stageEdge stays OFF until the tidal, surge, sea-level and co
 the GPU with it (their numbers move near stage edges); then a default flip is Kyle's call.
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~02:50Z, section part (A5 of EXP-707): **PASS** for the section: with stageEdge the 1D step-weir off rows
+are GPU/CPU 0.9997-1.0000 (H 0.2 / dz 0.1: 1.0115 -> 1.0000) and the 45-degree scene 3.10 -> 0.9997; stageEdge absent vs
+false bit-identical. Whole-suite part below.
