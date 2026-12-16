@@ -223,8 +223,9 @@ def main(box, outdir, workers):
     REG = sorted(set(regids) - {'outside'})
     inreg = np.isin(creg, [i + 1 for i, r in enumerate(regids) if r in REG])
     dom10 = ndimage.binary_dilation(((z10 <= CAP_DOMAIN) | (sp10 <= CAP_DOMAIN)) & ndimage.binary_dilation(inreg, iterations=10), iterations=5)
-    gs = screen.BOXES[box]['gauges']
-    gl = {'8545240': (-75.1417, 39.9333), '8518750': (-74.0142, 40.7006), '8516945': (-73.7650, 40.8103), '8531680': (-74.0094, 40.4669)}
+    gs = list(d['gauges']) if 'gauges' in d.files else screen.BOXES[box]['gauges']
+    gl = screen.GAUGE_LL
+    near10 = d['near'] if (screen.WATER_PATH and 'near' in d.files) else None   # EXP-2026-619 water-path gauge map
     MH = np.array([screen.GAUGES[g]['MHHW_navd'] for g in gs], np.float32)
     LEV = ['today-2026', 'Intermediate-2050', 'Intermediate-2100', 'High-2100']
     tp = tile_paths(box, os.environ.get('TILES', '/tmp/ny1m'))
@@ -255,7 +256,7 @@ def main(box, outdir, workers):
             have = ~np.isnan(z1)
             D = rep(dm); s10 = rep(sp10[ic, jc]); w10 = rep(sd10[ic, jc])
             dg = np.stack([np.hypot((lo - gl[g][0]) * math.cos(math.radians(40.5)), la - gl[g][1]) for g in gs])
-            near_c = np.argmin(dg, 0).astype(np.int8)
+            near_c = np.argmin(dg, 0).astype(np.int8) if near10 is None else near10[ic, jc].astype(np.int8)
             mhhw0 = MH[rep(near_c)]
             zb = np.where(have, z1, np.where(w10, np.minimum(s10, mhhw0), s10))
             zb = np.where(D, np.minimum(zb, CAP), CAP)

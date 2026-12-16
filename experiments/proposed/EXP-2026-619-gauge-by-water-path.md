@@ -27,3 +27,21 @@ So W there is ~0.27 m too high at every scenario: an input fault, fixed before a
 5. **Cost.** < 30 min cloud CPU, 0 GPU. Standing approval (rule 9).
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~19:05Z, cloud CPU. `screen.py` / `reach1m.py` with `GAUGE_BY=water` (geodesic nearest gauge on 200 m blocks
+whose lowest ground is ≤ 4 m; North Channel 8517201 added, MHHW 0.83 m NAVD88 from NOAA mdapi, Sandy Hook's 2022
+Interagency rise). Default (unset) rerun reproduces EXP-610 and EXP-613 exactly. Files `results/exp619-nyc-1m-waterpath.json`,
+`results/exp619-alarms.json`, readouts `exp619_alarms.py`, `exp619_jamaica_bay.py`.
+
+**PASS by the line**, with the prediction's sign wrong. The straight-line map gave most of Jamaica Bay and the Rockaways
+the **Battery** (MHHW 0.695 m, the lowest of the three) and its east end Kings Point (1.095 m); the water-path map gives
+all of it North Channel (0.83 m), as the tidal thread's best-fit gauge (Sandy Hook-like) also implies for its sensors.
+NYC land reached at 2100 Intermediate: 26.76 → **28.08 km² (+4.9 %)**; today 3.10 → 3.42; 2050 Int 7.54 → 7.30 (more
+low ground counts as below today's high tide); 2100 High 70.9 → 71.8. In the North Channel cells: 11.5 → 13.1 km²
+(**+13.8 %**, over the 10 % line). Outside them: gross change 0.41 km² (under 0.5). EXP-616's never-wet alarms 2 → 1
+(Brookville Blvd / 149th Ave stays: S 1.83 m vs a North Channel high-water proxy of 1.90 m = Sandy Hook's DEV maximum +
+0.095 m, stated; North Channel has no recent water levels). 616's primary residuals do not change (S does not use the gauge).
+Limits: the geodesic rule also hands the Rockaways' ocean shore to North Channel (through the inlet) though its tide is
+the open Atlantic's; that shore is dune and boardwalk, little reach either way. The bay's tide is not uniform (NOAA's
+Jamaica Bay stations range more than this); one datum station is a first step.
+Consequence by the line: the water-path gauge map should become the screen's default for NYC (a REPORT-RULE data line,
+proposed, waiting with the rest of the rule for Kyle). Not flipped in code here so earlier results stay reproducible.

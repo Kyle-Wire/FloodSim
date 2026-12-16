@@ -133,5 +133,29 @@
    "Intermediate-High-2100": 156.0,
    "High-2100": 200.0
   }
+ },
+ "8517201": {
+  "name": "North Channel, Jamaica Bay (datum station)",
+  "epoch": "1983-2001",
+  "MHHW_navd": 0.83,
+  "source": "NOAA CO-OPS mdapi stations/8517201/datums.json (MHHW minus NAVD88), read 16 Dec 2026 (EXP-2026-619)",
+  "proj": {
+   "Low-2020": 11.0,
+   "Intermediate-Low-2020": 12.0,
+   "Intermediate-2020": 12.0,
+   "Intermediate-High-2020": 12.0,
+   "High-2020": 12.0,
+   "Low-2050": 35.0,
+   "Intermediate-Low-2050": 39.0,
+   "Intermediate-2050": 42.0,
+   "Intermediate-High-2050": 48.0,
+   "High-2050": 52.0,
+   "Low-2100": 61.0,
+   "Intermediate-Low-2100": 80.0,
+   "Intermediate-2100": 126.0,
+   "Intermediate-High-2100": 163.0,
+   "High-2100": 207.0
+  },
+  "proj_note": "no 2022 Interagency projection at this station: Sandy Hook 8531680 rise used (nearest gauge with one), stated"
  }
 }

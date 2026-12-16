@@ -44,6 +44,36 @@ BOXES = {
 }
 
 
+GAUGE_LL = {'8545240': (-75.1417, 39.9333), '8518750': (-74.0142, 40.7006), '8516945': (-73.7650, 40.8103),
+            '8531680': (-74.0094, 40.4669), '8517201': (-73.8367, 40.645)}
+# EXP-2026-619 (GAUGE_BY=water): each cell takes the gauge nearest along a path through water and low ground, and NYC
+# gains NOAA's Jamaica Bay datum station North Channel 8517201. Default (unset) keeps EXP-610/613/615 reproducible.
+WATER_PATH = os.environ.get('GAUGE_BY') == 'water'
+EXTRA_GAUGES = {'nyc': ['8517201']}
+PASSABLE_M = 4.0   # coarse cells whose lowest ground is at or below this (or nodata) carry the water path
+
+
+def gauges_for(box):
+    return BOXES[box]['gauges'] + (EXTRA_GAUGES.get(box, []) if WATER_PATH else [])
+
+
+def water_path_near(z, nod, lon, lat, gs, fallback, k=20):
+    """Nearest gauge by geodesic cost on k x k blocks (block passable if its lowest cell is <= PASSABLE_M or nodata)."""
+    from skimage.graph import MCP_Geometric
+    ny, nx = z.shape; by, bx = -(-ny // k), -(-nx // k)
+    zp = np.full((by * k, bx * k), np.inf); zp[:ny, :nx] = np.where(nod, -50.0, z)
+    zmin = zp.reshape(by, k, bx, k).min(axis=(1, 3))
+    cost = np.where(zmin <= PASSABLE_M, 1.0, np.inf)
+    D = []
+    for g in gs:
+        gi = int(np.clip((GAUGE_LL[g][1] - lat[0]) / (lat[1] - lat[0]) / k, 0, by - 1)); gj = int(np.clip((GAUGE_LL[g][0] - lon[0]) / (lon[1] - lon[0]) / k, 0, bx - 1))
+        pi, pj = np.nonzero(np.isfinite(cost)); q = np.argmin((pi - gi) ** 2 + (pj - gj) ** 2)   # nearest passable block
+        cum, _ = MCP_Geometric(cost, fully_connected=True).find_costs([(int(pi[q]), int(pj[q]))]); D.append(cum)
+    D = np.stack(D); best = np.argmin(D, 0).astype(np.int8)
+    fb = fallback[:by, :bx]
+    return np.where(np.isfinite(D.min(0)), best, fb).astype(np.int8)
+
+
 def level(gauge, name):
     g = GAUGES[gauge]
     if name == 'today-2026':
@@ -121,11 +151,13 @@ def run_box(name, outdir):
     lon = tr.c + (np.arange(nx) + 0.5) * tr.a
     lat = tr.f + (np.arange(ny) + 0.5) * tr.e
     # nearest gauge per cell (coarse lookup then repeat; gauges are > 10 km apart)
-    gl = {'8545240': (-75.1417, 39.9333), '8518750': (-74.0142, 40.7006), '8516945': (-73.7650, 40.8103), '8531680': (-74.0094, 40.4669)}
-    gs = cfg['gauges']
+    gl = GAUGE_LL
+    gs = gauges_for(name)
     LON, LAT = np.meshgrid(lon[::20], lat[::20])
     d = np.stack([np.hypot((LON - gl[g][0]) * math.cos(math.radians(40.5)), LAT - gl[g][1]) for g in gs])
     near_c = np.argmin(d, 0).astype(np.int8)
+    if WATER_PATH and len(gs) > 1:   # EXP-2026-619: nearest gauge along water and low ground, not a straight line
+        near_c = water_path_near(z, nod, lon, lat, gs, near_c)
     near = np.repeat(np.repeat(near_c, 20, 0), 20, 1)[:ny, :nx]
     def grid(lname):
         vals = np.array([level(g, lname) for g in gs])
@@ -221,7 +253,7 @@ def run_box(name, outdir):
                         transform=np.array([tr.c, tr.a * 4, tr.f, tr.e * 4]))
     if os.environ.get('SCREEN_DUMP'):  # full-resolution spill + seeds for the 1 m check (scratch, not committed)
         np.savez_compressed(os.path.join(os.environ['SCREEN_DUMP'], f'exp610-{name}-full.npz'), spill=spill.astype(np.float32),
-                            seeds=np.packbits(seeds), z=zf.astype(np.float32), creg=creg, regids=np.array(regids), shape=np.array(z.shape), transform=np.array([tr.c, tr.a, tr.f, tr.e]))
+                            seeds=np.packbits(seeds), z=zf.astype(np.float32), creg=creg, regids=np.array(regids), gauges=np.array(gs), near=near.astype(np.int8), shape=np.array(z.shape), transform=np.array([tr.c, tr.a, tr.f, tr.e]))
     print(json.dumps(out['regions'], indent=1), flush=True)
     print(f'  done in {time.time()-t0:.0f} s', flush=True)
 
