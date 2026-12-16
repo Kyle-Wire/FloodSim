@@ -261,7 +261,8 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
   const southStreet = [-75.1590, 39.9405, -75.1525, 39.9440], forestHills = [-73.855, 40.715, -73.845, 40.722];
   check('Philadelphia Water (no commercial use) is skipped by default', utilityFor(southStreet) === null);
   check('?utilities=all still reaches it for research', utilityFor(southStreet, { all: true })?.id === 'pwd');
-  check('a utility whose terms are unread is skipped too', utilityFor(forestHills) === null && utilityFor(forestHills, { all: true })?.id === 'nycdep');
+  check('NYC DEP (commercial use allowed, 11 Dec 2026) is used by default', utilityFor(forestHills)?.id === 'nycdep');
+  check('?utilities=none turns every utility off (own placement, for A/B tests)', utilityFor(forestHills, { none: true }) === null && utilityFor(southStreet, { all: true, none: true }) === null);
 }
 
 // ---- roofs to sewer, linked pipe layers, tier-1 builder, continuation outlets
@@ -344,6 +345,15 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
     sec(on, 'XSECTIONS').filter(l => l.startsWith('C0')).length === 2 && sec(on, 'COORDINATES').length === 5, JSON.stringify({ C0: cond.C0, C0_s: cond.C0_s }));
   let threw = false; try { toINP(net, g, { outfallStub: -1 }); } catch { threw = true; }
   check('outfallStub rejects a negative length', threw);
+  // Core EXP-2026-701: outfallStubNode 'storage' books the stub node's water (a storage unit of the minimum node area)
+  const st = toINP(net, g, { outfallStub: 2, outfallStubNode: 'storage' }), stL = sec(st, 'STORAGE');
+  check('outfallStubNode storage: the stub node is a 1.2 m² storage unit, not a junction; the rest as with junction',
+    !sec(st, 'JUNCTIONS').some(l => l.startsWith('O1_s0')) && stL.length === 1 && stL[0].startsWith('O1_s0') && +stL[0].trim().split(/\s+/)[7] === 1.2 &&
+    sec(st, 'CONDUITS').join() === sec(on, 'CONDUITS').join() && toINP(net, g, { outfallStub: 2, outfallStubNode: 'junction' }) === on, stL.join(' | '));
+  const tank = { ...net, nodes: net.nodes.map((n, i) => (i === 2 ? { ...n, storageArea: 5 } : n)) }, tL = sec(toINP(tank, g, { outfallStub: 2, outfallStubNode: 'storage' }), 'STORAGE');
+  check('outfallStubNode storage with tanks: one [STORAGE] section holding both', tL.length === 2 && tL.some(l => l.startsWith('O1_s0')));
+  threw = false; try { toINP(net, g, { outfallStub: 2, outfallStubNode: 'tank' }); } catch { threw = true; }
+  check('outfallStubNode rejects an unknown kind', threw);
 }
 
 // ---- site-record design storms (where Atlas 14 has none)

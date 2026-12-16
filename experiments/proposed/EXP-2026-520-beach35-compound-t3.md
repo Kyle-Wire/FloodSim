@@ -22,4 +22,25 @@ Why this and not a lighter test: EXP-516/517/519 answer rain share in the networ
 - Build identity (replaces the single sha check in section 3): the same worktree built with gutterDrop OFF must give .inp sha256 fe923cc1...c76 (build B); the run build is then the gutterDrop 0.3 build (310 saw d4563936...), recorded in the result. Any other difference: stop.
 - Replay window: the app's dated replay runs from 12 h before to 6 h after the edge gauge peak (app/map.js padForSurge), about 07:54Z 30 Oct to 01:54Z 31 Oct, not 13:00-23:00Z. Accepted as is (no code change). Before queuing, estimate GPU time by scaling TR2 (EXP-304, same window rule, 0.41 GPU h) by wet-cell count of the edgemere box vs Hamilton; if either run is estimated > 0.5 GPU h, do not queue and report. The 0.5 GPU h stop per run stays.
 
+## A3 (16 Dec 2026 ~02:36Z, before any build or run; tidal EXP-310 closed 27f6388, printed items only)
+- 310 holds J216 and flags six real basins on J225's tree (J216, J303, J221, J222, J315, J261). gutterDrop 0.3 moves only synthetic gutter points (J341, J274, J326), not these, so it does not test J216. As tidal does for 305: print J216 + J303's share of grate exchange near the sensor for CB and TB; if > 50 %, label the result "grate-placement-sensitive". No role in the line.
+- The build must be opened with `?utilities=all` (else the 263-node synthetic fallback); cityDrains check stays.
+
+## A4 (16 Dec 2026 ~02:50Z, before any build or run; replaces A2's gutterDrop item)
+- gutterDrop OFF for CB and TB. Reasons, all seen before any run: (1) the app cannot set it (PR 88 has it only as a src/drainage.js option, no input in map.html/map.js; 310's build used a scratch hook), so it would need new code on the run branch; (2) 310 shows it moves only synthetic gutter points (J341, J274, J326), none on the J225 path, and leaves the six flagged real basins (J216 etc.) where they are, so turning it on does not address what 310 flagged. The run build is therefore build B (.inp fe923cc1...c76) and A2's two-build identity check reduces to that one sha. A3's J216 + J303 grate-share label carries the J216 question instead.
+
+## A5 (16 Dec 2026 ~02:50Z, before any run; Core inputs, printed caveats only, no setting or line change)
+- Core EXP-708: a shut SWMM flap gate under high tide fills its outlet pipe from the stage (manhole 0.49 m too high vs a dead-end control); fix due next Core cycle. The sensor's connected part drains through gated O157X: print O157X's gate state and flow over time and the head at its upstream manhole for CB and TB; if that manhole stands above the tide-only street level near the sensor at any time, label the result "flap-gate fault may apply".
+- Core EXP-710: GPU stage-edge ghosts differ from CPU (up to 3x at a corner cell); stageEdge stays off (not a default). Print the edge-cell distance to the sensor beside the result.
+
 ## Result (append only, never edit the lines above)
+
+### Attempt 1 VOID (16 Dec 2026, CB520 05:52-06:14Z, 1,349 GPU s = 0.37 GPU h; nothing scored, no sensor depths read)
+The run itself completed (52 mm rain, Inwood 01311850 peak 1.59 m, 362 edge cells), but `verify.mjs --want cityDrains` FAILED: 0 city inlets / 0 city outfalls, synthetic network (205 inlets, 30 outfalls) instead of build B (472 city basins, ROC-651). Cause: the NYC DEP layer loads only with `?utilities=all` (src/utilities.js `commercial: null`), and the batch runner (tools/batch.mjs via probe-run.mjs) opens `map.html?project=..&batch=run` with no way to pass it; the pre-run identity check had opened the page with the flag, so it matched while the run did not. TB520 did not start. Record keeping: the spurious exp.py gate lines of 03:04-03:05Z were removed by restoring the pre-check record with Kyle's go-ahead at the prompt (copy kept as exp520-record-wrongly-running.json); the relayed approval was recorded at 04:57Z. The void run is kept, moved to a dated folder beside the project (not deleted).
+
+### A6 (before any rerun)
+- Fix: this branch merges FloodSim PR 67 (304701b): `nycdep.commercial` = true on Kyle's 11 Dec licence decision (NYC Open Data FAQ: no restrictions on use; credit NYC DEP / NYC Open Data), so batch runs load the city layer by default. phase 1 tests pass in the cloud.
+- Identity check is now done the way the run is made: a batch-runner `--check` build (no URL flag) must give .inp fe923cc1...c76 and cityDrains OK before the gate.
+- GPU: 0.37 GPU h spent on the void attempt. Rerun CB + TB each with the 0.5 GPU h stop; total cap requested from the coordinator: 1.4 GPU h (0.37 + 2 x 0.5).
+- Coordinator raised the total cap to 1.4 GPU h (cmsg_013HE6sc1CeGVyUp17zsv9Um9HnPbq1oK16q1iwy4GiDJb, 06:17Z), on condition of a CPU check that the city layer loads through batch.mjs before the rerun.
+- exp.py amend-cap (CHI PR 251 d4b51f2) was blocked by THE-COW's permission check (06:3xZ); the record still shows cap 1.0. The 1.4 cap stands by the coordinator message above; coordinator may record it via the inbox fallback.
