@@ -1710,7 +1710,7 @@ function setDrainSource(d) {
   if (model) resetRun();
 }
 $('drainSrc').onclick = (e) => { const b = e.target.closest('button'); if (b && !(run?.solver)) setDrainSource(b.dataset.d); };
-for (const id of ['designAri', 'spacing', 'lumpRate', 'downspout', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'localTail', 'shoreOutfalls', 'shoreLow', 'stageNet', 'infraAddInlets', 'inletType', 'inletArea', 'inletPerim', 'inletCw', 'inletCo', 'inletCrest', 'inletStd', 'inletTypePicks', 'swmmPreset', 'swmmStep', 'swmmVarStep', 'swmmHeadTol', 'swmmTrials', 'swmmMinArea', 'swmmSurcharge', 'swmmDamping', 'swmmNormal', 'swmmMinSlope', 'swmmLengthen', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates']) $(id).addEventListener('change', () => { if (model && !(run?.solver)) resetRun(); });
+for (const id of ['designAri', 'spacing', 'lumpRate', 'downspout', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'localTail', 'shoreOutfalls', 'shoreLow', 'outfallCity', 'outfallReach', 'stageNet', 'infraAddInlets', 'inletType', 'inletArea', 'inletPerim', 'inletCw', 'inletCo', 'inletCrest', 'inletStd', 'inletTypePicks', 'swmmPreset', 'swmmStep', 'swmmVarStep', 'swmmHeadTol', 'swmmTrials', 'swmmMinArea', 'swmmSurcharge', 'swmmDamping', 'swmmNormal', 'swmmMinSlope', 'swmmLengthen', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates']) $(id).addEventListener('change', () => { if (model && !(run?.solver)) resetRun(); });
 for (const [id, fmt] of [['giPave', v => v + ' %'], ['giGarden', v => v + ' %'], ['giRoof', v => v + ' %'], ['giTank', v => (v > 0 ? Number(v).toLocaleString() + ' m³' : 'none')]]) {
   const show = () => { $(id + 'Out').textContent = fmt($(id).value); }; $(id).addEventListener('input', show); show();
 }
@@ -1755,7 +1755,10 @@ function makeNetwork(c, F, { ignoreLayer = false } = {}) {
   // infraAddInlets (on by default since 12 Dec 2026, Kyle): drawn inlets join the linked / utility basins instead of replacing them (EXP-2026-705)
   const inlets0 = pickInlets(lay?.inlets, L?.inlets, model.util?.inlets, { add: !!$('infraAddInlets')?.checked }).inlets;
   const inlets = applyInletKinds(inlets0, inletKinds(inlets0)); // each grate its own hydraulics where its type has a kind of inlet
-  const outfalls = lay?.outfalls.length ? lay.outfalls : L?.outfalls.length ? L.outfalls : model.util?.outfalls;
+  const outfalls0 = lay?.outfalls.length ? lay.outfalls : L?.outfalls.length ? L.outfalls : model.util?.outfalls;
+  // outfallCity / outfallReach (EXP-2026-706, off by default): city outfalls carry their published size and id to the builder
+  const cityOut = !!$('outfallCity')?.checked, outReach = Number($('outfallReach')?.value) || 50;
+  const outfalls = cityOut && outfalls0 === model.util?.outfalls && model.util?.outfallAttrs ? outfalls0.map((q, i) => ({ ...q, ...model.util.outfallAttrs[i] })) : outfalls0;
   const combined = $('csoOn').checked; // combined sewer: interior pipe ends no outfall claims leave the model (src/network-real.js)
   const withQ = (net) => { if (net) for (const p of net.pipes) p.Qfull = 0.3117 / (p.n ?? net.opts.n) * p.D ** (8 / 3) * Math.sqrt(p.S); return net; };
   if (lay?.pipes.length) { // tier 1: pipes the user drew or imported
@@ -1767,7 +1770,7 @@ function makeNetwork(c, F, { ignoreLayer = false } = {}) {
     if (net) return withQ(net);
   }
   return withQ(synthNetwork(model.fine, model.f, model.osm, model.atlas14, { ...c, F }, { designARI: Number($('designAri').value), spacing: Number($('spacing').value),
-    realInlets: inlets, realOutfalls: outfalls, shoreWater: $('shoreOutfalls')?.checked ? shoreMask() : null }));
+    realInlets: inlets, realOutfalls: outfalls, shoreWater: $('shoreOutfalls')?.checked ? shoreMask() : null, ...(cityOut ? { outfallCity: true } : {}), ...(outReach > 50 ? { outfallReach: outReach } : {}) }));
 }
 const nodeLL = (n) => { const fine = model.fine; return fromUTM(fine.x0 + n.p[0] * fine.dx, fine.y1 - n.p[1] * fine.dx, fine.zone); };
 function drawNetwork(net) {
@@ -2508,7 +2511,7 @@ function forcingRecord(r) {
     solver: { hdry: 1e-5, hfront: 1e-3, dtDry: 2, quantum: STEP_QUANTUM, ...(r.thinFilm ? { thinFilm: true, implicitFriction: true, stepFlux: !r.solver?.lts } : {}), ...(r.bridgeLoss ? { bridgeLoss: r.bridgeLoss.K } : {}), ...(r.sides && r.sides !== 'free' ? { sides: r.sides } : {}) },
     runLength: { stop: tStop(), ...(r.warm ? { warmUpH: r.warm.hours } : {}), ...(r.warm?.settle ? { settle: r.warm.settle } : {}) },
     options: { sediment: !!r.sed, debris: !!r.debris, ...val('topsoil'), banks: !!r.banks },
-    drainage: { src: drainSrc, ...linkedPart(), ...val('designAri', 'spacing', 'downspout', 'roof', 'lumpRate', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates', 'csoIet'), ...($('shoreOutfalls')?.checked ? { shoreOutfalls: true, ...(Number.isFinite(Number.parseFloat($('shoreLow')?.value ?? '')) ? { shoreLow: Number.parseFloat($('shoreLow').value) } : {}) } : {}), infra: CMP.hashOf(infra.layer), linked: linkedLinks(), cal: cal() },
+    drainage: { src: drainSrc, ...linkedPart(), ...val('designAri', 'spacing', 'downspout', 'roof', 'lumpRate', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates', 'csoIet'), ...($('shoreOutfalls')?.checked ? { shoreOutfalls: true, ...(Number.isFinite(Number.parseFloat($('shoreLow')?.value ?? '')) ? { shoreLow: Number.parseFloat($('shoreLow').value) } : {}) } : {}), ...($('outfallCity')?.checked ? { outfallCity: true } : {}), ...((Number($('outfallReach')?.value) || 50) > 50 ? { outfallReach: Number($('outfallReach').value) } : {}), infra: CMP.hashOf(infra.layer), linked: linkedLinks(), cal: cal() },
     drainSettings: drainSettings(),
     utilityData: utilityData(),
     area: { box: S.area, poly: S.poly, curb: model.curb, curbSel: $('curbSel').value, ...(model.bathy ? { bathy: model.bathy.curve, bathyVol: Math.round(model.bathy.volume), ...(model.bathy.surveyed ? { bathySurveyed: { source: 'NOAA BlueTopo', tiles: model.bathy.surveyed.tiles, volume: Math.round(model.bathy.surveyed.volume) } } : {}), ...(model.bathy.xs ? { bathyXS: { source: model.bathy.xs.source, volume: Math.round(model.bathy.xs.volume) } } : {}) } : {}) },

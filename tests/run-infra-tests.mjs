@@ -2,7 +2,7 @@
 // layer → tier-1 builder gives the same network), placed outfalls, storage units in SWMM, shapefile / dbf / zip import.
 // Usage: node tests/run-infra-tests.mjs
 import { GridRef, fromUTM } from '../src/geo.js';
-import { synthNetwork, toINP, returnsHere } from '../src/drainage.js';
+import { synthNetwork, toINP, returnsHere, parseOutfallSize } from '../src/drainage.js';
 import { realNetwork } from '../src/network-real.js';
 import { detectPipeFields, pipeRecords } from '../src/linked.js';
 import { storageCapacity, ringArea, lineLength, layerInputs, networkToLayer, attachStorage, feature, parseShp, parseDbf, unzip, toLayer, summarize } from '../src/infra.js';
@@ -109,6 +109,57 @@ const fc = (features) => ({ type: 'FeatureCollection', features });
     one ? `${tidal(one).length} tidal, ${one.nodes.filter(x => !x.outfall).length} manholes` : 'no network');
   const dry = build({ realOutfalls: inland, shoreWater: water });
   check('mapped outfall 34 m from the water, shore outfalls on: stays a free outfall (shore distance respected)', tidal(dry).length === 0 && free(dry).length === 1);
+}
+
+// ---- Core EXP-2026-706: city outfalls beyond 50 m (outfallReach), abandoned ones skipped and published sizes
+// (outfallCity). Compound EXP-509/517: Rockaway trunks 65-121 m from the nearest street node were dropped. Off = as before.
+{
+  const roads = [{ line: [ll(-5, 100), ll(100, 100), ll(140, 100)], kind: 'residential', width: 8 }]; // dead end at x = 140
+  const at = (x, y, system, size, id) => { const [lon, lat] = ll(x, y); return { lon, lat, system, size, id }; };
+  const build = (o, ff = f) => synthNetwork(g, ff, { roads, waterways: [] }, null, sim, o);
+  const trunk = at(195, 100, 'MS4', 'DBL 12\' 9" X 6\'', 'ROC-651'), dead = at(160, 100, 'ABND', '48" DIA', 'ROC-640X');
+  const same = (a, b) => JSON.stringify(a.nodes) === JSON.stringify(b.nodes) && JSON.stringify(a.pipes) === JSON.stringify(b.pipes) && JSON.stringify(a.stats) === JSON.stringify(b.stats) && toINP(a, g) === toINP(b, g);
+  const base = build({ realOutfalls: [trunk, dead] });
+  check('706 off: reach 50 and outfallCity false give the same network, stats and .inp', same(base, build({ realOutfalls: [trunk, dead], outfallReach: 50, outfallCity: false })) && !('outfallJoins' in base.stats));
+  check('706 off: the abandoned outfall 20 m away is joined as before, the trunk 55 m away is not', base.stats.realOutfalls === 1);
+  const r = build({ realOutfalls: [trunk], outfallReach: 75 }), j = r.stats.outfallJoins?.[0];
+  check('706 reach 75: the trunk 55 m from the dead end joins it, logged with its distance', r.stats.realOutfalls === 1 && j?.joined && j.rule === 'reach' && near(j.dist, 55, 1.5) && j.id === 'ROC-651', JSON.stringify(j));
+  const wall = new Uint8Array(N); for (let jj = 80; jj < 120; jj++) for (let i = 165; i < 170; i++) wall[jj * 200 + i] = 1;
+  const blocked = build({ realOutfalls: [trunk], outfallReach: 75 }, { ...f, bld: wall });
+  check('706 reach: never across a building', blocked === null || (blocked.stats.realOutfalls === 0 && blocked.stats.outfallJoins[0].joined === false));
+  const city = build({ realOutfalls: [dead, trunk], outfallReach: 75, outfallCity: true });
+  const cj = city.stats.outfallJoins, x = city.pipes.find(q => q.citySection), xo = x && city.nodes[x.to], xn = x && city.nodes[x.from];
+  check('706 city: the abandoned outfall is skipped and the trunk takes the dead end', city.stats.skippedOutfalls === 1 && cj.length === 1 && cj[0].id === 'ROC-651' && cj[0].joined, JSON.stringify(cj));
+  check('706 city: the outlet has the published section (2 barrels, 3.89 m x 1.83 m box) and runs to the mapped point', !!x && x.shape === 'RECT_CLOSED' && x.barrels === 2 && near(x.D, 1.8288, 1e-6) && near(x.W, 3.8862, 1e-6) && near(x.L, 55, 1.5) && near(xo.p[0], 195.5, 1),
+    x ? `L ${x.L.toFixed(1)} m, outlet at x ${xo.p[0].toFixed(1)}` : 'no outlet');
+  check('706 city: rule R0, the outlet invert carries on at the minimum slope; crown logged', near(xo.invert, xn.invert - 0.005 * x.L, 1e-9) && near(cj[0].outletCrown, xo.invert + x.D, 1e-3), `invert ${xo.invert.toFixed(3)}, crown ${cj[0].outletCrown}`);
+  const inp = toINP(city, g);
+  check('706 city: the .inp writes the box with 2 barrels', new RegExp(`^${x.name}\\s+RECT_CLOSED\\s+1\\.829\\s+3\\.886\\s+0\\s+0\\s+2$`, 'm').test(inp));
+  const unread = build({ realOutfalls: [at(195, 100, 'MS4', '30\' CANAL', 'X1')], outfallReach: 75, outfallCity: true });
+  check('706 city: an unreadable size keeps the builder\'s own outlet and logs no section', unread.stats.outfallJoins[0].joined && unread.stats.outfallJoins[0].section === null && !unread.pipes.some(q => q.citySection));
+  // A1 (16 Dec 2026): DEP drainage outfalls only (DIRECT left out); one node per mapped outfall; no node or grate dropped
+  const direct = build({ realOutfalls: [at(150, 100, 'DIRECT', '6" DIA', 'D1')], outfallCity: true });
+  check('706 A1: a DIRECT (private) outfall is left out of the join', direct.stats.skippedOutfalls === 1 && direct.stats.realOutfalls === 0 && direct.stats.outfallJoins.length === 0);
+  const ms4 = at(149, 100, 'MS4', '48" DIA', 'M1'), one = build({ realOutfalls: [ms4], outfallCity: true }), none = build({});
+  check('706 A1: an outfall 9 m and 49 m from two nodes is ONE outfall (off: both nodes outfalls, no network); the other node drains to it, every grate kept',
+    build({ realOutfalls: [ms4] }) === null && !!one && one.stats.outfallJoins[0].outfallNodes === 1 && one.stats.realOutfalls === 1 && one.stats.grates === none.stats.grates,
+    one ? `${one.stats.outfallJoins[0].outfallNodes} outfall node(s), grates ${one.stats.grates} vs ${none.stats.grates}` : 'no network');
+  { // two outfalls on neighbouring nodes (x = 100 and the dead end 140): off, the dead end (an outfall no pipe reaches) is dropped
+    // with its grates; A1 keeps it, with an outlet of its own to its mapped point
+    const r2 = [{ line: [ll(-5, 100), ll(30, 100), ll(100, 100), ll(140, 100)], kind: 'residential', width: 8 }]; // manholes at -5, 30, 100, 140 (spacing 30)
+    const b2 = (o) => synthNetwork(g, f, { roads: r2, waterways: [] }, null, sim, { spacing: 30, ...o });
+    const pair = [at(99, 100, 'MS4', '24" DIA', 'P1'), at(143, 100, 'CSO', '36" DIA', 'P2')], off = b2({ realOutfalls: pair }), on = b2({ realOutfalls: pair, outfallCity: true }), free = b2({});
+    const deadEnd = (n) => n.nodes.find(x => !x.outfall && Math.abs(x.p[0] - 140) < 1.5);
+    check('706 A1: neighbouring outfall nodes are both kept with their grates (off drops the dead end)', !!on && !!deadEnd(on) && deadEnd(on).inletFine.length > 0 && on.stats.grates === free.stats.grates &&
+      on.stats.outfallJoins.every(j => j.joined && j.outfallNodes === 1) && (!off || off.stats.grates < free.stats.grates),
+      `grates on ${on?.stats.grates}, off ${off?.stats.grates}, none ${free.stats.grates}`);
+  }
+  const P = (t) => JSON.stringify(parseOutfallSize(t));
+  check('706 of_size parser: Rockaway forms', P('DBL 12\' 9" X 6\'') === JSON.stringify({ shape: 'RECT_CLOSED', rise: 6 * 0.3048, span: 12 * 0.3048 + 9 * 0.0254, barrels: 2, flap: false }) &&
+    parseOutfallSize('9\' X 4\' FT')?.rise === 4 * 0.3048 && parseOutfallSize('54" DIA')?.shape === 'CIRCULAR' && near(parseOutfallSize('54" DIA').rise, 1.3716, 1e-9) &&
+    parseOutfallSize('7\' X  5\'')?.span === 7 * 0.3048 && parseOutfallSize('3BL 7\' 4" X 7\' 4"')?.barrels === 3 && parseOutfallSize('4\' X 2\' 4" EGG')?.shape === 'EGG' &&
+    parseOutfallSize('12" DIA FLAP')?.flap === true && parseOutfallSize('18" SQUARE')?.shape === 'RECT_CLOSED');
+  check('706 of_size parser: unreadable forms are null', ['76x48', '24', '4 pipes of 10"', '30\' CANAL', '72BL 7\'6" X 2\'5"', 'UNKNOWN', null, ''].every(t => parseOutfallSize(t) === null));
 }
 
 // ---- direction: a rising placeholder invert must not cut a main; a culvert head at an endwall takes water
