@@ -1,6 +1,6 @@
 # EXP-2026-522: Beach 35 St, 30 Oct 2025: EXP-520 TB/CB rerun with Core's startStage on (do the drain books close?)  (short proposal, T3)
 
-Model / component: FloodSim coupled 2D + SWMM (swmm.open start state, Core EXP-2026-713 `startStage`)   Owner: compound   Date: 16 Dec 2026   Status: Proposed
+Model / component: FloodSim coupled 2D + SWMM (swmm.open start state, Core EXP-2026-713 `startStage`)   Owner: compound   Date: 16 Dec 2026   Status: Approved (coordinator 16 Dec 10:12Z, ref "coordinator approval 16 Dec 10:12Z, compound thread"; cap 1.0 GPU h, each run stopped at 0.5 GPU h)
 Champion: EXP-520 TB520 / CB520R (startStage off, books CB -4.0 % / TB -10.4 %)   Candidate: same build + app input `startStage` on (branch claude/project-thread-boska2 with Core fkopqq 7e4b0aa merged)   Flood type: compound   Bucket: DEV (30 Oct 2025, already DEV and scored in 520; no TEST/SEALED day within +-1 day)   Region: new-york-ny, capability `new-york-ny.flood-compound` (gate D, T3)
 
 Why this and not a lighter test: the SWMM-alone CPU check is done (tidal EXP-305 A3 on build B: -40.9 % -> -2.1 % with startStage, Core EXP-713). What it can't say is whether the coupled run (2D street + pipes + stage edge) books close, and whether the start-up fill fed the street. A full coupled box on CPU is >2 h (EXP-300 lesson). Known caution: Core's 713 failed as written on the compound sandbox (K7/K14 books -1.17 -> +1.57 %, start sag 1.2-1.45 cm on K3/K6/K12), so this is a test of the option, not a fix being adopted. Not a final exam.
