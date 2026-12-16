@@ -480,8 +480,8 @@ Cycle 6 (16 Dec 2026, northeast-1; branch claude/project-thread-825n73, built on
 - EXP-2026-617 (T0): NHD maps no conduit within 300 m of Eastwick's spill cell (nearest flowline ~1 km). FAIL; the
   channel-end flag rests on terrain.
 - EXP-2026-618 (T0): NHD connectors/pipelines burned open: reach changes < 3 % in every region; spot spills unchanged.
-- Report rule: Kyle chose (card, 16 Dec 17:56Z) to wait for these checks. Proposed amendments A (unconnected low ground
-  = a range, bathtub upper bound) and B (gauge by water path in NYC) in `benchmarks/slr/REPORT-RULE.md`.
+- Report rule IN FORCE (Kyle's card 16 Dec 18:37Z, "Yes, with both fixes"; CHI D97 A2) with fixes A (unconnected low
+  ground = a range, bathtub upper bound) and B (gauge by water path in NYC), `benchmarks/slr/REPORT-RULE.md`. Owed: A on new sensors.
 - Nothing kept or pinned; no engine code changed (benchmark scripts only: `exp616_floodnet.py`, `exp619_*.py`,
   `exp620_basins.py`, `exp621_spill_cells.py`, `exp618_lines.py`, `reach1m.py BURN`, `GAUGE_BY=water`).
 - Next: check amendment A on sensors not used to find it (FloodNet's 44 other tide-flagged sensors with fewer floods, or
