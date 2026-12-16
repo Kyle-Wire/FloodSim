@@ -148,6 +148,12 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   - NY unscored: needs USGS daily values on a lidar flight day (new lidar or recovered record).
   - Carve impact on water level never run on GPU: only if a gauge-free bed estimate passes its worst-site rule.
   - App: a gauge on a wall cell is dropped silently (core EXP-700 warning + gaugeSnap off by default).
+  Sicklerville cycle (16 Dec, thread "Score the Sicklerville river test", `benchmarks/cycles/c6/`): EXP-2026-123 PASS, a frames rule
+  tied to the read windows (`c6/frames.mjs`, registered first, 8/8 planted faults). EXP-124 and EXP-125 (same run as EXP-122-r2) both
+  STOPPED AT THEIR GPU CAPS (1.5 h, 2.0 h): the 22 h low fill took 3817 s and 6492 s against r2's 2453 s, wall-clock bound with the GPU
+  mostly idle; the steps run fast. NOT SCORED; Sicklerville closed for the probe. Checkpoints kept in the project (19.1 h and 11.2 h
+  step time). Next: why the fill is wall-clock bound (CPU load on THE-COW?), and a checked resume path for steady-fill runs in the
+  RT-3 runner, then resume the 19.1 h checkpoint (minutes of GPU). Pennypack's +1.43 m (EXP-120) stays the only Northeast read.
   STANDARD CYCLE 2 (from 12 Dec 2026, thread "Improve river flooding, cycle 2", `benchmarks/cycles/c4/STAGES-1-4.md`):
   - D1: the low readers CO and SD sit inside the model's own ±50 m level spread (steep: 30 m of gauge position = 2.0 / 0.5 m)
     and measure in sections 12-25× smaller than the model channel (gauge control sections). CA = flume, RI = structure. The

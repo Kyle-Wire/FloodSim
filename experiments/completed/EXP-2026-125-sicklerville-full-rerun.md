@@ -1,6 +1,6 @@
 # EXP-2026-125: Sicklerville rerun to the end, cap 2.0 GPU h (short proposal, T3 GPU, coordinator approval)
 
-Model / component: river level range   Owner: Score the Sicklerville river test   Date: 16 Dec 2026   Status: Proposed
+Model / component: river level range   Owner: Score the Sicklerville river test   Date: 16 Dec 2026   Status: Stopped
 Champion commit: main 226a38b   Candidate: none   Flood type: river   Region: camden-nj (01410784, DEV)
 
 1. **Question.** As EXP-2026-124 (same question, prediction, test, rules and pass line, all unchanged): is Sicklerville's median level
@@ -18,3 +18,17 @@ Champion commit: main 226a38b   Candidate: none   Flood type: river   Region: ca
    different model from the one the rule and prediction were written for).
 
 ## Result (append only, never edit the lines above)
+
+**16 Dec 2026, STOPPED AT THE GPU CAP -> NOT SCORED; Sicklerville closed for this probe (pass line item 4). 2.00 GPU h (7203 s).**
+Run FLOOD-CAM-20261216-0005 (FloodSim-c6 afb4aef), outputs `c6/exp125/01410784/` (440cbdf); queued 18:34Z, GPU 20:27Z, stopped
+22:27:44Z at step time 11.2 of 20 h. Checkpoint kept (the cap-path fix worked); EXP-124's 19.1 h checkpoint set aside beside it.
+exp.py closed `stopped`; run manifest cancelled. No check line, no frames answer, no level read.
+- Where the time went: the 22 h low fill took **6492 s** (r2 2453 s, EXP-124 3817 s), a steady ~5 min of wall time per fill hour
+  with the GPU at 30-55 %, P0, no throttle, nothing else on it. The steps then ran fast: step hours 1.1 -> 11.2 in 9 min, as in
+  r2. So the cost of this test is set by the fill, and the fill's speed is not the GPU's: it tracked something on the host (THE-COW
+  had surge, heat and fire CPU jobs running through EXP-124 and 125 but not r2 at 04:00Z; not tested). The proposal's cost line
+  (3850-5600 s) was wrong by the fill alone.
+- Cost prediction: miss. Hydraulic and level predictions: not tested.
+- For the next river cycle (not run): (1) find why the fill phase is wall-clock bound (time a fill hour with the CPU idle vs loaded,
+  T2, minutes of GPU); (2) a checked resume path for steady-fill runs in the RT-3 runner, then resume EXP-124's 19.1 h checkpoint
+  (~0.9 step h, minutes of GPU), registered before it runs. Both need a new proposal; Sicklerville is closed for this probe.
