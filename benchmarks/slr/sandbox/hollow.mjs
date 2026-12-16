@@ -2,7 +2,8 @@
 // EXP-2026-603 crop) fill behind a rim held at 1.91 m on the CPU reference solver, with and without infiltration?
 // Written after the proposal, before any run. Terrain: benchmarks/slr/results/lip-profile-crop.npz, exported to JSON by
 // lip_crop_export.py (z, hollow, lake_before; 1 m cells, row 0 = north).
-//   node benchmarks/slr/sandbox/hollow.mjs --case A|B [--hours 12] [--n 0.035] [--infil-mmh 1.8]
+//   node benchmarks/slr/sandbox/hollow.mjs --case A|B [--hours 12] [--n 0.035] [--infil-mmh 1.8] [--thin]
+// --thin (EXP-2026-606, added before that run): F26 thinFilm = implicitFriction + stepFlux on the CPU solver; default off.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +12,7 @@ import { CPUSolver } from '../../../src/solver-cpu.js';
 const here = path.dirname(fileURLToPath(import.meta.url)), LAKE = 1.91;
 const args = process.argv.slice(2), opt = (k, d) => (args.includes('--' + k) ? args[args.indexOf('--' + k) + 1] : d);
 const kase = opt('case', 'A'), hours = +opt('hours', 12), nMan = +opt('n', 0.035), mmh = kase === 'B' ? +opt('infil-mmh', 1.8) : 0;
+const thin = args.includes('--thin');
 const T = JSON.parse(fs.readFileSync(path.join(here, '../results/lip-profile-crop.json')));
 const ny = T.ny, nx = T.nx; // the solver's j runs south->north: flip rows
 const z = new Float64Array(nx * ny), hollow = new Uint8Array(nx * ny), held = new Uint8Array(nx * ny);
@@ -22,7 +24,7 @@ const RING = +opt('ring', 3), mask = new Uint8Array(nx * ny);
   for (let h = 0; h < qq.length; h++) { const k = qq[h], i = k % nx, j = (k / nx) | 0; if (d0[k] >= RING) continue;
     for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const i2 = i + a, j2 = j + b, k2 = j2 * nx + i2; if (i2 >= 0 && j2 >= 0 && i2 < nx && j2 < ny && d0[k2] < 0 && held[k2]) { d0[k2] = d0[k] + 1; mask[k2] = 1; qq.push(k2); } } } }
 for (let k = 0; k < nx * ny; k++) if (!mask[k]) held[k] = 0;
-const s = new CPUSolver({ nx, ny, dx: 1, z, manning: nMan, mask, bc: { west: 'wall', east: 'wall', south: 'wall', north: 'wall' }, hdry: 1e-5, hfront: 1e-3, dtDry: 2 });
+const s = new CPUSolver({ nx, ny, dx: 1, z, manning: nMan, mask, bc: { west: 'wall', east: 'wall', south: 'wall', north: 'wall' }, hdry: 1e-5, hfront: 1e-3, dtDry: 2, implicitFriction: thin, stepFlux: thin });
 if (mmh > 0) for (let k = 0; k < nx * ny; k++) s.infil[s.idx(k % nx, (k / nx) | 0)] = mmh / 1000 / 3600;
 const heldC = [], hollowC = []; for (let k = 0; k < nx * ny; k++) { const c = s.idx(k % nx, (k / nx) | 0); if (held[k]) heldC.push([c, Math.max(0, LAKE - z[k])]); if (hollow[k]) hollowC.push([c, k]); }
 s.setDepth((x, y, zz) => 0); for (const [c, d] of heldC) s.h[c] = d; s.vol.initial = s.volume();
@@ -46,6 +48,6 @@ for (let Tt = every; Tt <= hours * 3600 + 1e-6; Tt += every) {
   while (s.t < Tt - 1e-9) { s.step(Tt - s.t); for (const [c, d] of heldC) { injected += d - s.h[c]; s.h[c] = d; } }
   sample();
 }
-const out = { exp: 'FloodSim/EXP-2026-605', case: kase, n: nMan, infilMmH: mmh, still, bands, series, engine: `CPUSolver fp64, node ${process.version}` };
-const file = path.join(here, 'results', `hollow-${kase}-n${nMan}-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
+const out = { exp: thin ? 'FloodSim/EXP-2026-606' : 'FloodSim/EXP-2026-605', case: kase, thin, n: nMan, infilMmH: mmh, still, bands, series, engine: `CPUSolver fp64, node ${process.version}` };
+const file = path.join(here, 'results', `hollow-${kase}${thin ? '-thin' : ''}-n${nMan}-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
 fs.writeFileSync(file, JSON.stringify(out)); console.log('wrote', path.relative(process.cwd(), file));

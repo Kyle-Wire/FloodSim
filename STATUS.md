@@ -270,12 +270,8 @@ What would reopen it
 ## Core (shared solver, ingest, GPU)
 Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` (F1-F34), `benchmarks/physics/`.
 
-<<<<<<< HEAD
-- Open: FLD-E2 tide-edge books (GPU only?); FLD-E5 gated-outfall leak and SWMM books (EXP-2026-600); coarse 2 m runs lose gutters and kerbs (F22); stage-ghost "stale water" claim checked and not real.
-=======
-- Open: FLD-E2 tide-edge books; coarse 2 m runs lose gutters and kerbs (F22); stage-ghost "stale water" claim checked and not real.
+- Open: FLD-E2 tide-edge books (GPU only?); FLD-E5 gated-outfall leak and SWMM books (EXP-2026-600); FLD-E6 bed-step starvation (EXP-2026-602); coarse 2 m runs lose gutters and kerbs (F22); stage-ghost "stale water" claim checked and not real.
 - EXP-2026-513 side finding (compound, 12 Dec): `decodeWindow` refused gauge-corrected GRIB2 hours packed as 8-bit grey PNG (40 of 836 hours over Beach 35 St, 2023-2026), which would stop a historic build. Fixed: 8-bit grey accepted; every file that read before reads the same.
->>>>>>> origin/main
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads
