@@ -23,3 +23,14 @@ Region: validation domain (Westport CT, Sandy DEV); asked by Core before any sta
    CPU reference ~20-40 min on THE-COW. Queued after tidal 305, river 120 and compound 520 (coordinator).
 
 ## Result (append only, never edit the lines above)
+
+## Amendment A1 (16 Dec 2026 ~09:00Z, before any 417 run)
+- Coordinator approval cmsg_013HE6sc1CeGVyUp17zsv9Um87NRMMbZj1xH9YPydoCZxY: run BOTH stageEdge off and on on the same
+  commit (Core PR 93 branch claude/project-thread-uuzfjw + local wiring 296bcd9 that exposes stageEdge to the app,
+  off by default), cap 1.8 GPU h total. Reason: the saved S7 run (2c5ad67) is not one-commit clean against PR 93.
+- Project "Surge CT-1371--1835 S7E" = S7 with replayInflow 'none' (the saved S7 ran with no river; on PR 93 'recorded'
+  falls back to daily flows), stageEdge false then true. The saved 2c5ad67 S7 is reported as a third column, no line.
+- Pass line unchanged, read on surface stage (marks, map, edge-cell depth), not drain books. SWMM continuity is
+  reported for both runs (Core's open tide-outfall continuity fault).
+- Run id FLOOD-VDSANDYM-20261216-0001 (runs.py refused region vd-westport-ct; vd-sandy-marks used). Pre-checks: 736
+  buildings / 259 roads in the box (no state-line OSM bug); `batch.mjs --check` OK. Queue after river 122.
