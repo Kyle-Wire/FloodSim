@@ -28,8 +28,10 @@ it is not measured here. The Pennypack P2 and P3 walls below answer this for one
 
 | Pennypack 01467048 | wall (s) | s per M 1 m cell-h |
 |---|---|---|
-| P2 at 4 m | (filled when filed) | |
-| P3 at 2 m | (filled when filed) | |
+| P2 at 4 m | 1596 (incl. a ~5 min map-file read) | 14.4 (wall less 600 s set-up) |
+| P3 at 2 m | 2408 | 26.1 |
+
+So at Pennypack's size a 4 m dry run cost about 0.55 of the 2 m run per cell, not the 1/8 the cell count and time step suggest: fixed per-step work dominates. The stopped first P2's ~25 s per M cell-h above was taken during its early fill and is superseded. At 14.4 (P2) and 26.1 (P3), Sicklerville as filed is about 1.4 + 2.5 = 3.9 GPU h for both runs.
 
 ## Cheaper variants (sized, not run; each would be a new registration before use)
 
