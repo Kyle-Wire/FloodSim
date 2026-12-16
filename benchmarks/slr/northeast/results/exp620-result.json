@@ -1,0 +1,138 @@
+{
+ "exp": "EXP-2026-620",
+ "n_core": 12,
+ "best": {
+  "column": "basins50",
+  "threshold": 5,
+  "right": 9
+ },
+ "verdict": "FAIL",
+ "rows": [
+  {
+   "name": "Q - 161st Ave/99th St",
+   "nta": "QN1003",
+   "y": -0.003,
+   "kind": "land",
+   "basins50": 6,
+   "basins100": 12,
+   "outfalls500": 66
+  },
+  {
+   "name": "Q - Beach Channel Dr/Beach 38th St",
+   "nta": "QN1401",
+   "y": 0.415,
+   "kind": "drain",
+   "basins50": 13,
+   "basins100": 29,
+   "outfalls500": 7
+  },
+  {
+   "name": "Q - 102nd St/160th Ave",
+   "nta": "QN1003",
+   "y": -0.027,
+   "kind": "land",
+   "basins50": 4,
+   "basins100": 12,
+   "outfalls500": 21
+  },
+  {
+   "name": "Q - Beach 35 St/Beach Channel Dr",
+   "nta": "QN1401",
+   "y": 0.438,
+   "kind": "drain",
+   "basins50": 8,
+   "basins100": 32,
+   "outfalls500": 6
+  },
+  {
+   "name": "Q - Beach 84 St (2)",
+   "nta": "QN1402",
+   "y": 0.578,
+   "kind": "drain",
+   "basins50": 0,
+   "basins100": 0,
+   "outfalls500": 9
+  },
+  {
+   "name": "Q - Beach 84 St",
+   "nta": "QN1402",
+   "y": 0.534,
+   "kind": "drain",
+   "basins50": 0,
+   "basins100": 5,
+   "outfalls500": 9
+  },
+  {
+   "name": "Q - Church Rd/E 6th Rd",
+   "nta": "QN1403",
+   "y": 0.293,
+   "kind": "drain",
+   "basins50": 5,
+   "basins100": 11,
+   "outfalls500": 11
+  },
+  {
+   "name": "Q - 1st St/104th St",
+   "nta": "QN1003",
+   "y": 0.075,
+   "kind": "land",
+   "basins50": 4,
+   "basins100": 6,
+   "outfalls500": 35
+  },
+  {
+   "name": "Q - Davenport Ct 2",
+   "nta": "QN1003",
+   "y": -0.016,
+   "kind": "land",
+   "basins50": 3,
+   "basins100": 4,
+   "outfalls500": 29
+  },
+  {
+   "name": "BX - Ditmars St/Hunter Ave 2",
+   "nta": "BX1003",
+   "y": -0.176,
+   "kind": "early",
+   "basins50": 0,
+   "basins100": 0,
+   "outfalls500": 6
+  },
+  {
+   "name": "Q - Brookville Blvd/ Snake Rd 1",
+   "nta": "QN1307",
+   "y": -0.504,
+   "kind": "early",
+   "basins50": 0,
+   "basins100": 0,
+   "outfalls500": 3
+  },
+  {
+   "name": "Q - Russell St 1",
+   "nta": "QN1003",
+   "y": -0.001,
+   "kind": "land",
+   "basins50": 0,
+   "basins100": 1,
+   "outfalls500": 39
+  },
+  {
+   "name": "Q - Davenport Ct 1",
+   "nta": "QN1003",
+   "y": -0.032,
+   "kind": "land",
+   "basins50": 3,
+   "basins100": 4,
+   "outfalls500": 29
+  },
+  {
+   "name": "Q - Beach Chn Dr/ Beach 59th St",
+   "nta": "QN1402",
+   "y": 0.544,
+   "kind": "drain",
+   "basins50": 7,
+   "basins100": 8,
+   "outfalls500": 3
+  }
+ ]
+}

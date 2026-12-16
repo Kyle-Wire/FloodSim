@@ -1,0 +1,47 @@
+{
+ "exp": "EXP-2026-616",
+ "r_low_m": 10,
+ "tol_m": 0.15,
+ "csi_min": 0.4,
+ "primary": {
+  "n": 14,
+  "within_tol": 6,
+  "miss_high": 6,
+  "early": 2,
+  "median_abs_y": 0.234,
+  "median_y": 0.037,
+  "bathtub_within_tol": 4,
+  "median_abs_bathtub": 0.174,
+  "median_bathtub": -0.174,
+  "behind": 12
+ },
+ "negatives": {
+  "n_never_wet": 172,
+  "n_low": 22,
+  "alarms": 2,
+  "alarms_bathtub": 6,
+  "alarm_share_of_S_below_hw": 0.012,
+  "alarm_rows": [
+   {
+    "sid": "Q-149th-ave-brookville-blvd-1f54k0",
+    "gauge": "kingspt",
+    "hw_max": 2.173,
+    "z_low": 1.66,
+    "S": 1.83
+   },
+   {
+    "sid": "Q-147th-st-235th-st-1w2dw0",
+    "gauge": "kingspt",
+    "hw_max": 1.676,
+    "z_low": 1.5,
+    "S": 1.53
+   }
+  ]
+ },
+ "hw_max_dev": {
+  "battery": 1.795,
+  "kingspt": 2.291,
+  "sandyhook": 1.92
+ },
+ "verdict": "FAIL"
+}

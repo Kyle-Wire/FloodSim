@@ -1,0 +1,132 @@
+{
+ "exp": "EXP-2026-619",
+ "alarms_straight": 2,
+ "alarms_water": 1,
+ "alarm_rows": [
+  {
+   "sid": "Q-149th-ave-brookville-blvd-1f54k0",
+   "gauge": "kingspt",
+   "gauge_water": "northchannel",
+   "hw_max": 2.173,
+   "hw_water": 1.8969999999999998,
+   "S": 1.83
+  },
+  {
+   "sid": "Q-147th-st-235th-st-1w2dw0",
+   "gauge": "kingspt",
+   "gauge_water": "northchannel",
+   "hw_max": 1.676,
+   "hw_water": 1.3999999999999997,
+   "S": 1.53
+  }
+ ],
+ "gauge_moves_negatives": [
+  [
+   "battery",
+   "battery",
+   61
+  ],
+  [
+   "battery",
+   "northchannel",
+   10
+  ],
+  [
+   "battery",
+   "sandyhook",
+   5
+  ],
+  [
+   "kingspt",
+   "battery",
+   2
+  ],
+  [
+   "kingspt",
+   "kingspt",
+   55
+  ],
+  [
+   "kingspt",
+   "northchannel",
+   29
+  ],
+  [
+   "sandyhook",
+   "sandyhook",
+   10
+  ]
+ ],
+ "primary_gauges": [
+  [
+   "Q - 161st Ave/99th St",
+   "sandyhook",
+   "northchannel"
+  ],
+  [
+   "Q - Beach Channel Dr/Beach 38th St",
+   "battery",
+   "northchannel"
+  ],
+  [
+   "Q - 102nd St/160th Ave",
+   "sandyhook",
+   "northchannel"
+  ],
+  [
+   "Q - Beach 35 St/Beach Channel Dr",
+   "sandyhook",
+   "northchannel"
+  ],
+  [
+   "Q - Beach 84 St (2)",
+   "sandyhook",
+   "northchannel"
+  ],
+  [
+   "Q - Beach 84 St",
+   "sandyhook",
+   "northchannel"
+  ],
+  [
+   "Q - Church Rd/E 6th Rd",
+   "sandyhook",
+   "northchannel"
+  ],
+  [
+   "Q - 1st St/104th St",
+   "sandyhook",
+   "northchannel"
+  ],
+  [
+   "Q - Davenport Ct 2",
+   "sandyhook",
+   "northchannel"
+  ],
+  [
+   "BX - Ditmars St/Hunter Ave 2",
+   "kingspt",
+   "kingspt"
+  ],
+  [
+   "Q - Brookville Blvd/ Snake Rd 1",
+   "sandyhook",
+   "northchannel"
+  ],
+  [
+   "Q - Russell St 1",
+   "sandyhook",
+   "northchannel"
+  ],
+  [
+   "Q - Davenport Ct 1",
+   "sandyhook",
+   "northchannel"
+  ],
+  [
+   "Q - Beach Chn Dr/ Beach 59th St",
+   "sandyhook",
+   "northchannel"
+  ]
+ ]
+}

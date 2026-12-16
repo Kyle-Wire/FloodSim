@@ -1,0 +1,296 @@
+{
+ "phl-eastwick": {
+  "hollow_10m": {
+   "rank_area": 1,
+   "lon": -75.24248,
+   "lat": 39.89752,
+   "region": "philadelphia-pa",
+   "area_km2": 1.0436,
+   "spill_m": 2.083,
+   "W_m": 2.284,
+   "head_m": 0.201,
+   "vol_at_spill_m3": 451248,
+   "floor_m": 1.095,
+   "bbox": [
+    -75.25333,
+    39.88222,
+    -75.22843,
+    39.90861
+   ],
+   "name": "phl-eastwick"
+  },
+  "check_1m": {
+   "project": "PA_17County_D24",
+   "crop_m": [
+    2938,
+    3736
+   ],
+   "footprint_m2": 1860737,
+   "behind_1m_share": 1.0,
+   "spill_10m": 2.083,
+   "spill_1m": 2.083,
+   "diff_m": 0.0,
+   "W": 2.284,
+   "head_1m": 0.201,
+   "reached_1m_share": 0.999,
+   "vol_to_min(S,W)_1m_m3": 1975814,
+   "vol_to_min(S,W)_10m_on_1m_m3": 1869131,
+   "floor_1m": -3.6
+  }
+ },
+ "phl-south-delaware": {
+  "hollow_10m": {
+   "rank_area": 7,
+   "lon": -75.12728,
+   "lat": 39.92973,
+   "region": "philadelphia-pa",
+   "area_km2": 0.1,
+   "spill_m": 1.911,
+   "W_m": 2.284,
+   "head_m": 0.373,
+   "vol_at_spill_m3": 28490,
+   "floor_m": 1.103,
+   "bbox": [
+    -75.1313,
+    39.92528,
+    -75.12306,
+    39.93426
+   ],
+   "name": "phl-south-delaware"
+  },
+  "check_1m": {
+   "first": {
+    "project": "PA_17County_D24",
+    "crop_m": [
+     1506,
+     1799
+    ],
+    "footprint_m2": 0,
+    "behind_1m_share": 0.0,
+    "spill_10m": 1.911,
+    "spill_1m": NaN,
+    "diff_m": NaN,
+    "W": 2.284,
+    "head_1m": NaN,
+    "reached_1m_share": 0.0,
+    "vol_to_min(S,W)_1m_m3": 0,
+    "vol_to_min(S,W)_10m_on_1m_m3": 0,
+    "floor_1m": null
+   },
+   "second": {
+    "project": "DE_DelawareValley_HD_2015",
+    "crop_m": [
+     1506,
+     1799
+    ],
+    "footprint_m2": 116072,
+    "behind_1m_share": 0.999,
+    "spill_10m": 1.911,
+    "spill_1m": 1.924,
+    "diff_m": 0.013,
+    "W": 2.284,
+    "head_1m": 0.36,
+    "reached_1m_share": 1.0,
+    "vol_to_min(S,W)_1m_m3": 35097,
+    "vol_to_min(S,W)_10m_on_1m_m3": 33682,
+    "floor_1m": -1.24
+   }
+  }
+ },
+ "camden-cooper-mouth": {
+  "hollow_10m": {
+   "rank_area": 4,
+   "lon": -75.1039,
+   "lat": 39.94888,
+   "region": "camden-nj",
+   "area_km2": 0.1453,
+   "spill_m": 2.097,
+   "W_m": 2.284,
+   "head_m": 0.187,
+   "vol_at_spill_m3": 51355,
+   "floor_m": 1.126,
+   "bbox": [
+    -75.10843,
+    39.94602,
+    -75.09796,
+    39.95287
+   ],
+   "name": "camden-cooper-mouth"
+  },
+  "check_1m": {
+   "first": {
+    "project": "PA_17County_D24",
+    "crop_m": [
+     1696,
+     1562
+    ],
+    "footprint_m2": 0,
+    "behind_1m_share": 0.0,
+    "spill_10m": 2.097,
+    "spill_1m": NaN,
+    "diff_m": NaN,
+    "W": 2.284,
+    "head_1m": NaN,
+    "reached_1m_share": 0.0,
+    "vol_to_min(S,W)_1m_m3": 0,
+    "vol_to_min(S,W)_10m_on_1m_m3": 0,
+    "floor_1m": null
+   },
+   "second": {
+    "project": "DE_DelawareValley_HD_2015",
+    "crop_m": [
+     1696,
+     1562
+    ],
+    "footprint_m2": 149934,
+    "behind_1m_share": 0.867,
+    "spill_10m": 2.097,
+    "spill_1m": 2.043,
+    "diff_m": -0.054,
+    "W": 2.284,
+    "head_1m": 0.241,
+    "reached_1m_share": 0.97,
+    "vol_to_min(S,W)_1m_m3": 49479,
+    "vol_to_min(S,W)_10m_on_1m_m3": 56546,
+    "floor_1m": 0.451
+   }
+  }
+ },
+ "camden-pennsauken": {
+  "hollow_10m": {
+   "rank_area": 24,
+   "lon": -75.05222,
+   "lat": 39.98625,
+   "region": "camden-nj",
+   "area_km2": 0.0431,
+   "spill_m": 2.07,
+   "W_m": 2.284,
+   "head_m": 0.214,
+   "vol_at_spill_m3": 25582,
+   "floor_m": 1.094,
+   "bbox": [
+    -75.05537,
+    39.98343,
+    -75.05,
+    39.98954
+   ],
+   "name": "camden-pennsauken"
+  },
+  "check_1m": {
+   "first": {
+    "project": "PA_17County_D24",
+    "crop_m": [
+     1260,
+     1479
+    ],
+    "footprint_m2": 0,
+    "behind_1m_share": 0.0,
+    "spill_10m": 2.07,
+    "spill_1m": NaN,
+    "diff_m": NaN,
+    "W": 2.284,
+    "head_1m": NaN,
+    "reached_1m_share": 0.0,
+    "vol_to_min(S,W)_1m_m3": 0,
+    "vol_to_min(S,W)_10m_on_1m_m3": 0,
+    "floor_1m": null
+   },
+   "second": {
+    "project": "DE_DelawareValley_HD_2015",
+    "crop_m": [
+     1260,
+     1479
+    ],
+    "footprint_m2": 148268,
+    "behind_1m_share": 0.999,
+    "spill_10m": 2.07,
+    "spill_1m": 2.185,
+    "diff_m": 0.115,
+    "W": 2.284,
+    "head_1m": 0.099,
+    "reached_1m_share": 1.0,
+    "vol_to_min(S,W)_1m_m3": 264893,
+    "vol_to_min(S,W)_10m_on_1m_m3": 247953,
+    "floor_1m": -2.733
+   }
+  }
+ },
+ "nyc-staten-east-shore": {
+  "hollow_10m": {
+   "rank_area": 13,
+   "lon": -74.10229,
+   "lat": 40.55974,
+   "region": "nyc-ny",
+   "area_km2": 0.1569,
+   "spill_m": 1.778,
+   "W_m": 2.025,
+   "head_m": 0.247,
+   "vol_at_spill_m3": 85464,
+   "floor_m": 0.736,
+   "bbox": [
+    -74.10685,
+    40.55676,
+    -74.0975,
+    40.56259
+   ],
+   "name": "nyc-staten-east-shore"
+  },
+  "check_1m": {
+   "project": "NY_CMPG_2013",
+   "crop_m": [
+    1599,
+    1456
+   ],
+   "footprint_m2": 159767,
+   "behind_1m_share": 0.998,
+   "spill_10m": 1.778,
+   "spill_1m": 1.96,
+   "diff_m": 0.182,
+   "W": 2.025,
+   "head_1m": 0.065,
+   "reached_1m_share": 1.0,
+   "vol_to_min(S,W)_1m_m3": 118142,
+   "vol_to_min(S,W)_10m_on_1m_m3": 89488,
+   "floor_1m": 0.2
+  }
+ },
+ "nyc-broad-channel": {
+  "hollow_10m": {
+   "rank_area": 24,
+   "lon": -73.82492,
+   "lat": 40.62681,
+   "region": "nyc-ny",
+   "area_km2": 0.0843,
+   "spill_m": 1.266,
+   "W_m": 1.895,
+   "head_m": 0.629,
+   "vol_at_spill_m3": 26225,
+   "floor_m": 0.695,
+   "bbox": [
+    -73.82843,
+    40.6175,
+    -73.82204,
+    40.63528
+   ],
+   "name": "nyc-broad-channel"
+  },
+  "check_1m": {
+   "project": "NY_CMPG_2013",
+   "crop_m": [
+    1367,
+    2782
+   ],
+   "footprint_m2": 678305,
+   "behind_1m_share": 0.993,
+   "spill_10m": 1.266,
+   "spill_1m": 1.83,
+   "diff_m": 0.564,
+   "W": 1.895,
+   "head_1m": 0.065,
+   "reached_1m_share": 1.0,
+   "vol_to_min(S,W)_1m_m3": 992726,
+   "vol_to_min(S,W)_10m_on_1m_m3": 615312,
+   "floor_1m": -1.62
+  }
+ }
+}

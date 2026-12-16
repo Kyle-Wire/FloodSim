@@ -1,0 +1,1 @@
+{"exp": "FloodSim/EXP-2026-609", "case": "strip", "n": 0.035, "alpha": 0.7, "ref": "local inertial (de Almeida 2012 eq. 23), numpy", "series": [{"t": 60, "front": 25.74, "wall": 0.0}, {"t": 300, "front": 71.98, "wall": 0.1}, {"t": 600, "front": 113.08, "wall": 0.1}, {"t": 1800, "front": 232.79, "wall": 0.3}, {"t": 3600, "front": 368.09, "wall": 0.7}]}
