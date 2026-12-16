@@ -34,7 +34,7 @@ Classifications follow Section 14 of the standard; evidence is the climate-home-
 | Street ponding at sensors | Experimental | Low | 10 FloodNet sensors: typical miss 3.5-4.8 in, wet/dry 3-4 of 10; model hardly changes between storms |
 | Tidal (sunny-day) | Experimental | Low | wet median miss ~5.9 in; lidar bathtub still beats the model (2.4 in) |
 | Storm surge | Experimental | Low-medium | gauge level on the edge: 0.34 to 0.15 m median miss on 3 practice sites (11 marks); Keyport rerun failed its rule |
-| Compound (rain + tide) | Experimental | Low | one box (Hamilton Beach), one storm: bay-gauge edge 4.33 to 1.89 in, 5 sensors, DEV |
+| Compound (rain + tide) | Experimental | Low | one box (Hamilton Beach), one storm: bay-gauge edge 4.33 to 1.89 in, 5 sensors, DEV; 102nd St miss traced to synthetic drains (EXP-2026-500) |
 | Sea-level rise, still water at tide gauges | Independently Validated (narrow) | Medium | held-out 12 gauges pass (today's level 0.022 m high); overland tide on land (LaPlace) failed its rule |
 | What-if emulator | Numerically Verified | Medium | both fixed rules pass against its own FloodSim runs; not against observations |
 
@@ -223,7 +223,48 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
 - Hamilton Beach 29 Sep 2023: C = max(R, T) (no addition); bay-gauge edge (Rockaway Inlet) passes A9, 4.33 to 1.89 in on 5
   sensors (DEV, one box). Rain used 157 mm vs gauge-corrected MRMS 165 mm.
 - A10 order: inputs, then components (tide-only on dry tides, rain-only inland), then coupled, then held-out (3+ boxes).
-- Owed: sandbox case for thin-sheet tide advance over a flat street (102nd St).
+- 11 Dec (new owner, under the standard): EXP-2026-500 (CPU sandbox) clears the solver for a thin tide sheet on a flat
+  street (S1 level = tide at the sensor) and reproduces the 102nd St drop only with street inlets draining off the map
+  (S2 −0.062 m). Real NYC drains there: 18 in city outfall JAM-656 84 m away, 4 catch basins within 50 m.
+- Remaining Hamilton misses by cause: 161st Ave = edge gauge (Inwood fits); 1st St = rain-filled hollow (rain total or
+  spill height); 102nd St = drains (H1/H3 above); Davenport 1.9 in over, open. Russell St 2 out (ground in doubt).
+- Hypotheses kept open: H1 synthetic inlets sink the tide sheet; H3 real drains bring the tide up (needs real network);
+  H4 Inwood vs Rockaway edge gauge (tidal's call). Small-volume SWMM books through submerged ends fail 1 % (K7, K14,
+  S3 −3.4 %, sea-level EXP-600 −15.8 %). EXP-501/502 (11 Dec): cause found on CPU = the outfall half of the last pipe fills
+  by the stage imposed at its end with no flow booked (scales with that pipe's length); a 2 m stub pipe at the outfall
+  takes S3 from −3.44 % to +0.06 %. EXP-503: built as toINP `outfallStub` (off by default, .inp unchanged when off); fixes
+  S3/K7/K14 but breaks K1/K5/K9 books (+3.8 to +13 %): dropped as built, not for use in runs. FLD-E5 (sea level): shut
+  gate passes ~77 m³ forward at start-up, separate.
+- EXP-505 (12 Dec, T0): on the 412 m path to 102nd St the CI build has 13 inlets vs 16 real basins (count fair), but all 13
+  drain to off-site free outlets (0 feel the tide; box 19/19 off-site, all below 1.40 m), while real basins sit 7-93 m from
+  MS4 JAM-656 into Hawtree Basin. Two model inlets (J255, J257) have rims at the canal bed (-1.62 m) and took 56 % of all
+  inlet capture in the CI run: synthetic inlets placed on water drain the canal.
+- EXP-506 (12 Dec, T3, 0.68 GPU h): CR = CI + real NYC drains + shoreOutfalls + shoreLow -0.5 (canals as shore water) + shore
+  grate guard. NOT KEPT (median miss 3.13 vs 1.89 in; 1st St rain hollow drained dry by real grates 3-7 m away; 102nd St 6.2 in
+  at the storm tide where the sensor logged none). Off-site loss 312,554 -> 68 m³. Combined balance -0.42 %: tide backflow
+  through stage shore outfalls is not drawn from the canal (Core). Independent check by a fresh subagent agrees.
+- EXP-507 (T0): 1st St "dry" is the scoring cell (1.397 m) sitting 0.4 m above the street grates (water 15-17 in there);
+  grates under capacity. FloodNet lowest_point_height_delta (11.89 in) puts the sensor surface ~1.27 m -> measured level ~1.49.
+- Tidal EXP-2026-303: the delta form fails (1 of 4 known-good sensors within 2 in), so reads keep point lidar; flag "mapped
+  position suspect" (102nd, 161st, 1st St/104th) is printed only and removes no sensor. Compound adopts the same: only 1st
+  St/104th leaves compound verdicts (closed hollow, as tidal A6.2; decided 12 Dec before any rescoring; a curb survey would
+  settle it). A Hamilton verdict rests on 102nd, 161st, Russell 1 and Davenport 1; a second box is still wanted before the
+  next compound GPU test (A10: held-out >= 3 boxes).
+- EXP-508 (T0): beach84 has no real grate within 50 m of the Beach 84 St sensor (nearest 88 m, above the tide); real manhole J98
+  under the pocket is tide-connected but closed. Dropped for H3 unless outside evidence (street photo) shows a basin there.
+- Core's stageNet (PR 78) fixed the stage backflow books. Tidal's TR2 (EXP-2026-304, Hamilton tide-only, 0.41 GPU h): combined
+  -0.021 %; real drains neutral (matches bathtub at Rockaway Inlet within 0.2 in); misses are the edge level. Read CR against TR2.
+- Second H3 box search (12 Dec, all CPU): EXP-509 Beach 59th not fit (every near grate ends at a flap-gated outlet; 4 city
+  outfalls 65-121 m from street nodes, beyond the 50 m join). EXP-510 Beach 84: Kyle's Street View grate (2022) gives a real
+  tide path but sits 75.5 m from sensor 1 (limit 50), so beach84 stays out. EXP-511 Beach 35th fit (distant low grate is real
+  ground, separate pipes). EXP-512 closed: both picked tides dry. EXP-513: 10 rain+tide floods qualify; best 30 Oct 2025 (46 mm).
+  EXP-514 invalid method, EXP-515 void books. EXP-516: in the SWMM-only model rain adds 2.2-3.8 in (passes). EXP-517: passes on
+  local tide timing (-20..+10 min) but fails on the outfall: the real trunk ROC-651 (12.6x the area of app-placed O341X) is
+  69 m from the nearest node, beyond the 50 m join. Chart project files flood-compound/11-beach35-rain-share.png.
+- Held-out hygiene: Beach 35 St is SEEN for the 13 Jan 2024 TEST and 9 Mar 2024 SEALED episodes (spent, coordinator 12 Dec).
+  Every event search filters dates first (tidal + compound held-out days, each +-1 day).
+- Next: the Beach 35th T3 (30 Oct 2025, rain + tide with tidal's twin) waits for the shared outfall-join fix (Core/ponding:
+  join city outfalls beyond 50 m, use city size, skip abandoned ones; inverts are not in open data). No compound GPU before it.
 
 ## Sea-level rise
 Owner: the sea-level thread (last: "Build and test sea-level rise flooding"). Record: `benchmarks/slr/FASTLOOP.md` (A1-A7).
@@ -237,6 +278,11 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
 
 - Open: FLD-E2 tide-edge books; coarse 2 m runs lose gutters and kerbs (F22); stage-ghost "stale water" claim checked and not real.
 - EXP-2026-513 side finding (compound, 12 Dec): `decodeWindow` refused gauge-corrected GRIB2 hours packed as 8-bit grey PNG (40 of 836 hours over Beach 35 St, 2023-2026), which would stop a historic build. Fixed: 8-bit grey accepted; every file that read before reads the same.
+- EXP-2026-706 T0 FAIL (12 Dec, THE-COW): ROC-651 joins Beach 35th as built, defaults identical, but DIRECT pipes joined, Linden drops nodes, WIM-024 built 3 times. A1 written (DEP types only, one node per outfall, no dropped nodes). Options stay off.
+- EXP-2026-706 (was proposed, T0): city outfalls beyond 50 m (`outfallReach`) and published sizes, ABND/INLT skipped (`outfallCity`), both off by default. Asked by compound (Beach 35th ROC-651 at 68.9 m); street ponding's conditions: downhill, never across a block, every join logged, static before/after join list on its 10 sensor boxes before any default flips.
+- EXP-2026-707 (FLD-E6, sea level's bed-step starvation): CPU option `stepEnergy` (off by default) keeps discharge and head on a step's top; held-out 8 of 9 step cases 1.000-1.019 of the ideal weir (off 0.53-0.95), FAIL on one dz/H 0.5 case (1.072, reference ignores approach speed). Next: A1 fair reference, then GPU port + independent check.
+- EXP-2026-707 A1 (16 Dec): total-head reference FAIL (the held stage carries the edge speed, so neither reference fits at dz/H <= 1). A2 (stageHead reservoir, from-rest reference): PASS, 18 step cases 0.987-1.035 (off 0.53-1.03), 18 ramps within 2 % of off, still water 2e-17. stepEnergy stays off; next GPU port + independent check.
+- EXP-2026-706 A1 (16 Dec): built on a merge with compound PR 73 (DIRECT/INLT/ABND skipped, one node per outfall, a city outfall's node kept with its grates); unit tests and 63/63 suites pass; 13-box T0 on THE-COW: every check passes but one worded clause (Linden's 3 joins were DIRECT); ponding boxes' saved runs had no city drains. Options stay off.
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads

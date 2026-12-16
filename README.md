@@ -1374,6 +1374,27 @@ that ends in an open tidal outfall start filled to the starting tide (`toINP` op
 start empty under a standing tide fill in a rush and surge at their far ends. Off is identical to before. Known
 answers: `benchmarks/tidal/sandbox` (`run.mjs --check`, `surge.mjs --check`). Real-tide tests so far do not keep it
 (`benchmarks/tidal/FASTLOOP.md`): it floods Beach 84 St through its drain but does not lower the typical miss.
+*Shore low ground below* (`shoreLow`, m NAVD88, blank = off): the tidal-water mask is NLCD open water and mapped
+streams, which misses narrow canals (30 m pixels) where OSM maps none; with a level set, every cell below it that is
+8-connected through such cells to open water joins the mask (`tidalLow` in `src/waterlevels.js`; a dry pit not joined
+to water, and buildings, stay land). Hamilton Beach (compound EXP-2026-506): at -0.5 m the canal outfalls JAM-656/635/636
+become shore outfalls instead of free inland ones.
+With shore water given, a real grate also does not snap onto it: it skips shore-water cells, cells more than
+`grateDrop` (0.3 m) below the ground at its mapped point and cells whose solver cell holds any shore water, widening to
+`grateReach` (3 m) if needed (Hamilton J181 had snapped 1.1 m down a canal wall). Without shore water, unchanged.
+
+**City outfalls beyond 50 m, with their size (experimental, off by default; Drainage → *City outfalls* and *Outfall join
+reach*; Core EXP-2026-706, 12 Dec 2026).** A mapped utility outfall joins the street network only through a node within
+50 m of it; farther ones were dropped and the network drained to outlets the builder made itself (compound EXP-509/517:
+Rockaway trunks 65-121 m from the nearest node). `outfallReach` (m, 50 = as before) lets an outfall no node reached
+join the one nearest node within the reach whose straight line to it crosses no building. `outfallCity`: abandoned
+(ABND) and inlet (INLT) records are left out, and a joined outfall with a readable published size (NYC `of_size`,
+`parseOutfallSize` in `src/drainage.js`: DIA circle, A X B box with span A and rise B, EGG, DBL/nBL barrels; 99.6 % of
+the city's sizes read) gets an outlet conduit of that section to its mapped point (or the shore cell), laid at the
+network's own invert and the minimum slope (rule R0: open data has no inverts). "FLAP" in a size is logged, not acted
+on. With either on, `net.stats.outfallJoins` lists every mapped outfall: joined or not, node, distance, rule, section,
+outlet invert and crown. Off is identical to before (network, stats, .inp, run fingerprint). Test:
+`tests/run-infra-tests.mjs`.
 
   "Use" sets a pair as the storm: Atlas 14 24 h at the rain's return period (annual maximum converted to partial
   duration, nearest offered), with a still design tide at the pair's water level.
