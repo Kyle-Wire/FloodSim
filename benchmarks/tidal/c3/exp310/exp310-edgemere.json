@@ -1,0 +1,5690 @@
+{
+ "experiment": "FloodSim/EXP-2026-310",
+ "box": "edgemere",
+ "code": "FloodSim acc8025 (branch claude/project-thread-c3zw4v head) + read-only hooks + ponding d262de1 gutterDrop hunk (scratch only)",
+ "settings": {
+  "shoreOutfalls": true,
+  "shoreLow": "-0.5",
+  "downspout": "100",
+  "csoOn": false,
+  "localTail": false,
+  "tideSite": "01311875",
+  "designAri": "10",
+  "spacing": "60",
+  "dxSel": "2",
+  "twoWay": true,
+  "csoGates": true,
+  "infraAddInlets": false,
+  "stageNet": false,
+  "outfallCity": false,
+  "outfallReach": "50"
+ },
+ "util": {
+  "name": "NYC Department of Environmental Protection",
+  "combined": false,
+  "inlets": 472,
+  "outfalls": 12
+ },
+ "utilityData": {
+  "utilityInlets": {
+   "n": 472,
+   "hash": "faec1a20"
+  },
+  "utilityOutfalls": {
+   "n": 12,
+   "hash": "31651a87"
+  }
+ },
+ "solver": false,
+ "sensorCell": [
+  708.3945503444411,
+  724.9942356841639
+ ],
+ "inp_sha256": {
+  "mine": {
+   "H": "b364cfb6bf773d9a5b6f48dfd01cf8168d1bfeff072a8e6dbf67ef1340e1ce03",
+   "i": "b364cfb6bf773d9a5b6f48dfd01cf8168d1bfeff072a8e6dbf67ef1340e1ce03",
+   "ii": "fe923cc1206ff23603988e99931bf8e804268e830485a6371576e668fc348c76",
+   "iii": "d4563936858fc4a48bc6e8d1e95ac5aab8527367e47d9e8f437fd41d04723a32"
+  },
+  "core_A1": {
+   "A": "b364cfb6bf773d9a5b6f48dfd01cf8168d1bfeff072a8e6dbf67ef1340e1ce03",
+   "B": "fe923cc1206ff23603988e99931bf8e804268e830485a6371576e668fc348c76"
+  },
+  "i_eq_coreA": true,
+  "ii_eq_coreB": true,
+  "H_eq_i": true,
+  "iii_eq_ii": false
+ },
+ "vs_CR_net_json": {
+  "H": {
+   "nodes": true,
+   "pipes": true,
+   "inlets": false
+  },
+  "i": {
+   "nodes": true,
+   "pipes": true,
+   "inlets": false
+  }
+ },
+ "counts": {
+  "H": {
+   "nodes": 384,
+   "pipes": 349,
+   "inlets": 541,
+   "grates": 446,
+   "realOutfalls": 1,
+   "offsiteOutlets": 32
+  },
+  "i": {
+   "nodes": 384,
+   "pipes": 349,
+   "inlets": 541,
+   "grates": 446,
+   "realOutfalls": 1,
+   "offsiteOutlets": 32
+  },
+  "ii": {
+   "nodes": 385,
+   "pipes": 349,
+   "inlets": 541,
+   "grates": 446,
+   "realOutfalls": 2,
+   "offsiteOutlets": 32
+  },
+  "iii": {
+   "nodes": 385,
+   "pipes": 349,
+   "inlets": 541,
+   "grates": 446,
+   "realOutfalls": 2,
+   "offsiteOutlets": 32
+  },
+  "CR": {
+   "nodes": 384,
+   "pipes": 349,
+   "inlets": 541
+  }
+ },
+ "outfallJoins": {
+  "i": null,
+  "ii": [
+   {
+    "id": "ROC-637",
+    "type": "MS4",
+    "size": "7' X  5'",
+    "joined": false,
+    "node": null,
+    "outfallNodes": 0,
+    "dist": null,
+    "rule": null,
+    "section": null,
+    "outletInvert": null,
+    "outletCrown": null
+   },
+   {
+    "id": "ROC-638",
+    "type": "MS4",
+    "size": "54\" DIA",
+    "joined": false,
+    "node": null,
+    "outfallNodes": 0,
+    "dist": null,
+    "rule": null,
+    "section": null,
+    "outletInvert": null,
+    "outletCrown": null
+   },
+   {
+    "id": "ROC-651",
+    "type": "MS4",
+    "size": "DBL 12' 9\" X 6'",
+    "joined": true,
+    "node": "J331",
+    "outfallNodes": 1,
+    "dist": 68.9,
+    "rule": "reach",
+    "section": {
+     "shape": "RECT_CLOSED",
+     "rise": 1.8288000000000002,
+     "span": 3.8862000000000005,
+     "barrels": 2,
+     "flap": false
+    },
+    "outletInvert": -3.084,
+    "outletCrown": -1.255
+   },
+   {
+    "id": "ROC-670",
+    "type": "MS4",
+    "size": "9' X 4' FT",
+    "joined": true,
+    "node": "J341",
+    "outfallNodes": 1,
+    "dist": 69.5,
+    "rule": "reach",
+    "section": {
+     "shape": "RECT_CLOSED",
+     "rise": 1.2192,
+     "span": 2.7432000000000003,
+     "barrels": 1,
+     "flap": false
+    },
+    "outletInvert": -2.395,
+    "outletCrown": -1.176
+   },
+   {
+    "id": "ROC-694",
+    "type": "MS4",
+    "size": "42\" DIA",
+    "joined": false,
+    "node": null,
+    "outfallNodes": 0,
+    "dist": null,
+    "rule": null,
+    "section": null,
+    "outletInvert": null,
+    "outletCrown": null
+   }
+  ],
+  "iii": [
+   {
+    "id": "ROC-637",
+    "type": "MS4",
+    "size": "7' X  5'",
+    "joined": false,
+    "node": null,
+    "outfallNodes": 0,
+    "dist": null,
+    "rule": null,
+    "section": null,
+    "outletInvert": null,
+    "outletCrown": null
+   },
+   {
+    "id": "ROC-638",
+    "type": "MS4",
+    "size": "54\" DIA",
+    "joined": false,
+    "node": null,
+    "outfallNodes": 0,
+    "dist": null,
+    "rule": null,
+    "section": null,
+    "outletInvert": null,
+    "outletCrown": null
+   },
+   {
+    "id": "ROC-651",
+    "type": "MS4",
+    "size": "DBL 12' 9\" X 6'",
+    "joined": true,
+    "node": "J331",
+    "outfallNodes": 1,
+    "dist": 68.9,
+    "rule": "reach",
+    "section": {
+     "shape": "RECT_CLOSED",
+     "rise": 1.8288000000000002,
+     "span": 3.8862000000000005,
+     "barrels": 2,
+     "flap": false
+    },
+    "outletInvert": -3.084,
+    "outletCrown": -1.255
+   },
+   {
+    "id": "ROC-670",
+    "type": "MS4",
+    "size": "9' X 4' FT",
+    "joined": true,
+    "node": "J341",
+    "outfallNodes": 1,
+    "dist": 69.5,
+    "rule": "reach",
+    "section": {
+     "shape": "RECT_CLOSED",
+     "rise": 1.2192,
+     "span": 2.7432000000000003,
+     "barrels": 1,
+     "flap": false
+    },
+    "outletInvert": -2.395,
+    "outletCrown": -1.176
+   },
+   {
+    "id": "ROC-694",
+    "type": "MS4",
+    "size": "42\" DIA",
+    "joined": false,
+    "node": null,
+    "outfallNodes": 0,
+    "dist": null,
+    "rule": null,
+    "section": null,
+    "outletInvert": null,
+    "outletCrown": null
+   }
+  ]
+ },
+ "skippedOutfalls": {
+  "i": null,
+  "ii": 7,
+  "iii": 7
+ },
+ "diff_i_ii": {
+  "nodes_added": [
+   "O331X"
+  ],
+  "nodes_removed": [],
+  "nodes_changed": [
+   {
+    "node": "J50",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.5178099708941089,
+     0.5678175217092449
+    ]
+   },
+   {
+    "node": "J52",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -1.554973466911565,
+     -0.4693459743082111
+    ]
+   },
+   {
+    "node": "J53",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.048160347292145245,
+     1.0374671453112085
+    ]
+   },
+   {
+    "node": "J55",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     0.9759223286500129,
+     2.0407020204045794
+    ]
+   },
+   {
+    "node": "J57",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     0.8881935898652229,
+     1.9529732816197893
+    ]
+   },
+   {
+    "node": "J58",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     1.0057497214686997,
+     2.0705294132232663
+    ]
+   },
+   {
+    "node": "J70",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.19241666793823237,
+     -0.5326671340646933
+    ]
+   },
+   {
+    "node": "J71",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.0504253577833394,
+     -0.3140425422373007
+    ]
+   },
+   {
+    "node": "J72",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.8345995597523114,
+     -1.6065596668536215
+    ]
+   },
+   {
+    "node": "J73",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.2573450333809166,
+     -0.5975954995073776
+    ]
+   },
+   {
+    "node": "J74",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -1.2238657350688973,
+     -1.7032011592283103
+    ]
+   },
+   {
+    "node": "J75",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -1.0687281920294356,
+     -1.3895762000251326
+    ]
+   },
+   {
+    "node": "J76",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.6101439647358319,
+     -1.382104071837142
+    ]
+   },
+   {
+    "node": "J77",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     0.095475012241133,
+     0.170475012241133
+    ]
+   },
+   {
+    "node": "J78",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     0.11786942481994633,
+     0.19286942481994634
+    ]
+   },
+   {
+    "node": "J80",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     0.028383463482452576,
+     0.10338346348245259
+    ]
+   },
+   {
+    "node": "J82",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     0.5569172614552503,
+     0.17069676350799154
+    ]
+   },
+   {
+    "node": "J84",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     0.5948073863983154,
+     -0.0588016228750651
+    ]
+   },
+   {
+    "node": "J136",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -2.1997550147740337,
+     -1.5009829080624444
+    ]
+   },
+   {
+    "node": "J140",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -2.130601259219161,
+     -1.431829152507572
+    ]
+   },
+   {
+    "node": "J141",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -2.431120576259324,
+     -1.732348469547735
+    ]
+   },
+   {
+    "node": "J148",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -1.8316015051544097,
+     -1.1328293984428202
+    ]
+   },
+   {
+    "node": "J149",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -1.5332277587307452,
+     -0.8344556520191556
+    ]
+   },
+   {
+    "node": "J151",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -1.2496721318615436,
+     -0.550900025149954
+    ]
+   },
+   {
+    "node": "J152",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -1.2044319435686932,
+     -0.5056598368571035
+    ]
+   },
+   {
+    "node": "J155",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.9625676199526654,
+     -0.2637955132410756
+    ]
+   },
+   {
+    "node": "J156",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.6696323018715018,
+     0.029139804840087935
+    ]
+   },
+   {
+    "node": "J200",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.4836311719659904,
+     -0.19295942783355707
+    ]
+   },
+   {
+    "node": "J204",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -2.751606104410936,
+     -1.800512319533524
+    ]
+   },
+   {
+    "node": "J206",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -2.712332769492351,
+     -0.06576478481292719
+    ]
+   },
+   {
+    "node": "J207",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -3.0893723941219347,
+     -2.1382786092445225
+    ]
+   },
+   {
+    "node": "J215",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -1.5282961006313363,
+     -2.0076315247907495
+    ]
+   },
+   {
+    "node": "J217",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.6240034196442419,
+     -1.443628264095765
+    ]
+   },
+   {
+    "node": "J218",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.9614798939992031,
+     -1.2823279019949
+    ]
+   },
+   {
+    "node": "J221",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.047732720143204316,
+     -0.8673575645947273
+    ]
+   },
+   {
+    "node": "J222",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     0.17204142139598455,
+     0.02204142139598453
+    ]
+   },
+   {
+    "node": "J224",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     0.5955415725708009,
+     -0.2853998651637657
+    ]
+   },
+   {
+    "node": "J225",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -1.745935308471302,
+     -2.2252707326307153
+    ]
+   },
+   {
+    "node": "J240",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -1.9890029993130722,
+     -2.468338423472485
+    ]
+   },
+   {
+    "node": "J259",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     0.9525514125823975,
+     0.6452491784790961
+    ]
+   },
+   {
+    "node": "J260",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     2.5323150634765623,
+     2.225012829373261
+    ]
+   },
+   {
+    "node": "J261",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     0.4955844402313233,
+     0.3455844402313233
+    ]
+   },
+   {
+    "node": "J262",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     0.4599992776260289,
+     0.30999927762602886
+    ]
+   },
+   {
+    "node": "J263",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.09790070608512866,
+     0.966878985669438
+    ]
+   },
+   {
+    "node": "J264",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     0.0048490083078121665,
+     1.0696287000623788
+    ]
+   },
+   {
+    "node": "J265",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     0.04222451107183306,
+     1.1070042028263996
+    ]
+   },
+   {
+    "node": "J266",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     0.3516779509818214,
+     1.416457642736388
+    ]
+   },
+   {
+    "node": "J268",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     1.4586765956294663,
+     2.598456287384033
+    ]
+   },
+   {
+    "node": "J269",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     2.1889984130859372,
+     2.2639984130859374
+    ]
+   },
+   {
+    "node": "J275",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.5988194859791836,
+     -0.9196674939748806
+    ]
+   },
+   {
+    "node": "J276",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.388444607703056,
+     -1.1604047148043661
+    ]
+   },
+   {
+    "node": "J282",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.45014116551305755,
+     -0.10989069938659662
+    ]
+   },
+   {
+    "node": "J299",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.8642169154454311,
+     -1.1850649234411281
+    ]
+   },
+   {
+    "node": "J300",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.19745885499010885,
+     -0.5183068629858059
+    ]
+   },
+   {
+    "node": "J315",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.08217203617095942,
+     -0.8541321432722695
+    ]
+   },
+   {
+    "node": "J316",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.03606152534484858,
+     -0.7329516746697535
+    ]
+   },
+   {
+    "node": "J323",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.0656356811523437,
+     -0.38648368914804077
+    ]
+   },
+   {
+    "node": "J328",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -1.7470088312284742,
+     -1.6720088312284744
+    ]
+   },
+   {
+    "node": "J329",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -1.2369078581960462,
+     -1.1619078581960463
+    ]
+   },
+   {
+    "node": "J330",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -2.1901809274052564,
+     -2.6695163515646696
+    ]
+   },
+   {
+    "node": "J331",
+    "fields": [
+     "city",
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -2.2429267464970533,
+     -2.7222621706564665
+    ]
+   },
+   {
+    "node": "J335",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -2.884162365876573,
+     -2.1853902591649836
+    ]
+   },
+   {
+    "node": "J336",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -2.7313187713254865,
+     -2.032546664613897
+    ]
+   },
+   {
+    "node": "J337",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -2.6910818592928365,
+     -1.9923097525812472
+    ]
+   },
+   {
+    "node": "J341",
+    "fields": [
+     "city",
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -3.1957510254172448,
+     -2.2446572405398326
+    ]
+   },
+   {
+    "node": "O52X",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -2.2190339988263172,
+     -1.1334065062229632
+    ]
+   },
+   {
+    "node": "O328X",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -2.247008831228474,
+     -2.1720088312284744
+    ]
+   },
+   {
+    "node": "O341X",
+    "fields": [
+     "city",
+     "depth",
+     "invert",
+     "realOutfall"
+    ],
+    "invert": [
+     -3.346344495048803,
+     -2.395250710171391
+    ],
+    "realOutfall": [
+     false,
+     true
+    ]
+   },
+   {
+    "node": "O17X",
+    "fields": [
+     "realOutfall"
+    ],
+    "realOutfall": [
+     true,
+     false
+    ]
+   },
+   {
+    "node": "O335X",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -3.589887176585096,
+     -2.891115069873506
+    ]
+   },
+   {
+    "node": "O263X",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.5979007060851287,
+     0.466878985669438
+    ]
+   }
+  ],
+  "pipes_added": [
+   [
+    "J81",
+    "J82"
+   ],
+   [
+    "J269",
+    "J260"
+   ],
+   [
+    "J260",
+    "J259"
+   ],
+   [
+    "J82",
+    "J84"
+   ],
+   [
+    "J84",
+    "J224"
+   ],
+   [
+    "J317",
+    "J316"
+   ],
+   [
+    "J322",
+    "J323"
+   ],
+   [
+    "J316",
+    "J315"
+   ],
+   [
+    "J282",
+    "J284"
+   ],
+   [
+    "J284",
+    "J71"
+   ],
+   [
+    "J71",
+    "J70"
+   ],
+   [
+    "J216",
+    "J74"
+   ],
+   [
+    "J331",
+    "O331X"
+   ]
+  ],
+  "pipes_removed": [
+   [
+    "J260",
+    "J269"
+   ],
+   [
+    "J269",
+    "J268"
+   ],
+   [
+    "J81",
+    "J78"
+   ],
+   [
+    "J84",
+    "J82"
+   ],
+   [
+    "J82",
+    "J53"
+   ],
+   [
+    "J316",
+    "J317"
+   ],
+   [
+    "J322",
+    "J156"
+   ],
+   [
+    "J317",
+    "J156"
+   ],
+   [
+    "J71",
+    "J284"
+   ],
+   [
+    "J284",
+    "J282"
+   ],
+   [
+    "J216",
+    "J200"
+   ],
+   [
+    "J282",
+    "J279"
+   ],
+   [
+    "J331",
+    "J206"
+   ]
+  ],
+  "pipes_changed": [
+   {
+    "pipe": [
+     "J259",
+     "J261"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area",
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J224",
+     "J221"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area",
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J261",
+     "J262"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J262",
+     "J222"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J83",
+     "J82"
+    ],
+    "fields": [
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J78",
+     "J77"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J315",
+     "J276"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J77",
+     "J80"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J323",
+     "J300"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J222",
+     "J221"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area",
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J80",
+     "J329"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J324",
+     "J300"
+    ],
+    "fields": [
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J300",
+     "J275"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J301",
+     "J275"
+    ],
+    "fields": [
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J289",
+     "J71"
+    ],
+    "fields": [
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J221",
+     "J217"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J275",
+     "J299"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J276",
+     "J76"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J156",
+     "J155"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J299",
+     "J218"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J76",
+     "J72"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J218",
+     "J75"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J219",
+     "J75"
+    ],
+    "fields": [
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J268",
+     "J58"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area",
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J70",
+     "J73"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J220",
+     "J53"
+    ],
+    "fields": [
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J75",
+     "J74"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area",
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J73",
+     "J74"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area",
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J72",
+     "J74"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area",
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J155",
+     "J152"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J154",
+     "J151"
+    ],
+    "fields": [
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J152",
+     "J151"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J74",
+     "J215"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J53",
+     "J50"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J217",
+     "J225"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area",
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J58",
+     "J55"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J151",
+     "J149"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J215",
+     "J225"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J149",
+     "J148"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J55",
+     "J57"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J57",
+     "J266"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J225",
+     "J240"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J279",
+     "J283"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J283",
+     "J294"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J200",
+     "J197"
+    ],
+    "fields": [
+     "Q",
+     "area",
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J197",
+     "J198"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J150",
+     "J148"
+    ],
+    "fields": [
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J240",
+     "J330"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J198",
+     "J201"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J201",
+     "J202"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J148",
+     "J140"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J51",
+     "J50"
+    ],
+    "fields": [
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J50",
+     "J52"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J330",
+     "J331"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J140",
+     "J136"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J202",
+     "J203"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J139",
+     "J136"
+    ],
+    "fields": [
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J266",
+     "J265"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J329",
+     "J328"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J294",
+     "J293"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J136",
+     "J141"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J141",
+     "J337"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J203",
+     "J204"
+    ],
+    "fields": [
+     "Q",
+     "area",
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J205",
+     "J204"
+    ],
+    "fields": [
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J338",
+     "J336"
+    ],
+    "fields": [
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J206",
+     "J204"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area",
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J337",
+     "J336"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J265",
+     "J264"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J204",
+     "J207"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J264",
+     "J263"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J336",
+     "J335"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J207",
+     "J341"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J52",
+     "O52X"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J328",
+     "O328X"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J293",
+     "O293X"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J263",
+     "O263X"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J335",
+     "O335X"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J341",
+     "O341X"
+    ],
+    "fields": [
+     "D",
+     "Q",
+     "Qfull",
+     "W",
+     "area",
+     "barrels",
+     "citySection",
+     "shape"
+    ]
+   }
+  ]
+ },
+ "diff_ii_iii": {
+  "nodes_added": [],
+  "nodes_removed": [],
+  "nodes_changed": [
+   {
+    "node": "J12",
+    "fields": [
+     "gutter"
+    ],
+    "gutter": [
+     549725,
+     550933
+    ]
+   },
+   {
+    "node": "J14",
+    "fields": [
+     "gutter"
+    ],
+    "gutter": [
+     480863,
+     483279
+    ]
+   },
+   {
+    "node": "J50",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     0.5678175217092449,
+     1.7521344912356829
+    ]
+   },
+   {
+    "node": "J52",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -0.4693459743082111,
+     0.7149709952182268
+    ]
+   },
+   {
+    "node": "J53",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     1.0374671453112085,
+     2.2217841148376465
+    ]
+   },
+   {
+    "node": "J220",
+    "fields": [
+     "CA",
+     "area",
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     1.4834486478441675,
+     2.753188275682302
+    ]
+   },
+   {
+    "node": "J229",
+    "fields": [
+     "CA",
+     "area"
+    ]
+   },
+   {
+    "node": "J274",
+    "fields": [
+     "CA",
+     "area",
+     "depth",
+     "fineCell",
+     "ground",
+     "gutter",
+     "invert"
+    ],
+    "ground": [
+     3.2411956787109375,
+     4.510935306549072
+    ],
+    "invert": [
+     1.5911956787109374,
+     2.860935306549072
+    ],
+    "gutter": [
+     617123,
+     621954
+    ]
+   },
+   {
+    "node": "J315",
+    "fields": [
+     "gutter"
+    ],
+    "gutter": [
+     957576,
+     956368
+    ]
+   },
+   {
+    "node": "J326",
+    "fields": [
+     "CA",
+     "area",
+     "depth",
+     "fineCell",
+     "ground",
+     "gutter"
+    ],
+    "ground": [
+     2.615170478820801,
+     2.873662233352661
+    ],
+    "gutter": [
+     584607,
+     583397
+    ]
+   },
+   {
+    "node": "J341",
+    "fields": [
+     "depth",
+     "fineCell",
+     "ground",
+     "gutter"
+    ],
+    "ground": [
+     1.3920397758483887,
+     1.5136569738388062
+    ],
+    "gutter": [
+     707277,
+     707279
+    ]
+   },
+   {
+    "node": "J349",
+    "fields": [
+     "gutter"
+    ],
+    "gutter": [
+     309312,
+     311728
+    ]
+   },
+   {
+    "node": "O52X",
+    "fields": [
+     "depth",
+     "invert"
+    ],
+    "invert": [
+     -1.1334065062229632,
+     0.05091046330347471
+    ]
+   },
+   {
+    "node": "O341X",
+    "fields": [
+     "depth",
+     "fineCell",
+     "ground",
+     "gutter"
+    ],
+    "ground": [
+     1.3920397758483887,
+     1.5136569738388062
+    ],
+    "gutter": [
+     707277,
+     707279
+    ]
+   }
+  ],
+  "pipes_added": [],
+  "pipes_removed": [],
+  "pipes_changed": [
+   {
+    "pipe": [
+     "J274",
+     "J220"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J273",
+     "J220"
+    ],
+    "fields": [
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J220",
+     "J53"
+    ],
+    "fields": [
+     "Q",
+     "area",
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J53",
+     "J50"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J51",
+     "J50"
+    ],
+    "fields": [
+     "outOffset"
+    ]
+   },
+   {
+    "pipe": [
+     "J50",
+     "J52"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J326",
+     "J325"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J229",
+     "J231"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J52",
+     "O52X"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J325",
+     "O325X"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   },
+   {
+    "pipe": [
+     "J231",
+     "O231X"
+    ],
+    "fields": [
+     "Q",
+     "area"
+    ]
+   }
+  ]
+ },
+ "inlets_moved_ii_iii": [
+  {
+   "node": "J274",
+   "grates": 0,
+   "from_cell": 617123,
+   "to_cell": 621954,
+   "drop_before": 1.545,
+   "drop_after": 0.275,
+   "water_before": false,
+   "water_after": false
+  },
+  {
+   "node": "J326",
+   "grates": 0,
+   "from_cell": 584607,
+   "to_cell": 583397,
+   "drop_before": 0.528,
+   "drop_after": 0.269,
+   "water_before": false,
+   "water_after": false
+  },
+  {
+   "node": "J341",
+   "grates": 0,
+   "from_cell": 707277,
+   "to_cell": 707279,
+   "drop_before": 0.4,
+   "drop_after": 0.279,
+   "water_before": false,
+   "water_after": false
+  }
+ ],
+ "flagged": {
+  "i": [
+   {
+    "node": "J216",
+    "grates": 1,
+    "real": true,
+    "fineCell": 911532,
+    "drop_m": 0.397,
+    "z": 1.339,
+    "zNode": 1.736,
+    "water": false,
+    "dist_sensor_m": 30.5,
+    "dist_node_m": 7.8,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": true
+   },
+   {
+    "node": "J303",
+    "grates": 1,
+    "real": true,
+    "fineCell": 853617,
+    "drop_m": 0.308,
+    "z": 1.589,
+    "zNode": 1.897,
+    "water": false,
+    "dist_sensor_m": 63.8,
+    "dist_node_m": 7.6,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": true
+   },
+   {
+    "node": "J200",
+    "grates": 1,
+    "real": true,
+    "fineCell": 918719,
+    "drop_m": 0.371,
+    "z": 1.307,
+    "zNode": 1.678,
+    "water": false,
+    "dist_sensor_m": 77.5,
+    "dist_node_m": 6.9,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": true
+   },
+   {
+    "node": "J199",
+    "grates": 1,
+    "real": true,
+    "fineCell": 938026,
+    "drop_m": 0.328,
+    "z": 1.27,
+    "zNode": 1.598,
+    "water": false,
+    "dist_sensor_m": 103.6,
+    "dist_node_m": 6.9,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J221",
+    "grates": 1,
+    "real": true,
+    "fineCell": 772681,
+    "drop_m": 0.341,
+    "z": 2.25,
+    "zNode": 2.591,
+    "water": false,
+    "dist_sensor_m": 105.1,
+    "dist_node_m": 11.8,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J222",
+    "grates": 1,
+    "real": true,
+    "fineCell": 732806,
+    "drop_m": 0.307,
+    "z": 2.186,
+    "zNode": 2.493,
+    "water": false,
+    "dist_sensor_m": 128.7,
+    "dist_node_m": 7.3,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J315",
+    "grates": 1,
+    "real": true,
+    "fineCell": 957575,
+    "drop_m": 0.362,
+    "z": 1.418,
+    "zNode": 1.78,
+    "water": false,
+    "dist_sensor_m": 147.5,
+    "dist_node_m": 4.7,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J205",
+    "grates": 1,
+    "real": true,
+    "fineCell": 751972,
+    "drop_m": 0.432,
+    "z": 1.448,
+    "zNode": 1.88,
+    "water": false,
+    "dist_sensor_m": 151.7,
+    "dist_node_m": 4.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J207",
+    "grates": 1,
+    "real": true,
+    "fineCell": 732656,
+    "drop_m": 0.34,
+    "z": 1.402,
+    "zNode": 1.742,
+    "water": false,
+    "dist_sensor_m": 155.0,
+    "dist_node_m": 6.0,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J207",
+    "grates": 1,
+    "real": true,
+    "fineCell": 733855,
+    "drop_m": 0.337,
+    "z": 1.405,
+    "zNode": 1.742,
+    "water": false,
+    "dist_sensor_m": 160.2,
+    "dist_node_m": 4.7,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J168",
+    "grates": 1,
+    "real": true,
+    "fineCell": 950047,
+    "drop_m": 0.355,
+    "z": 1.213,
+    "zNode": 1.568,
+    "water": false,
+    "dist_sensor_m": 161.1,
+    "dist_node_m": 9.0,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J341",
+    "grates": 0,
+    "real": false,
+    "fineCell": 707277,
+    "drop_m": 0.4,
+    "z": 1.392,
+    "zNode": 1.792,
+    "water": false,
+    "dist_sensor_m": 178.2,
+    "dist_node_m": 4.3,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J167",
+    "grates": 1,
+    "real": true,
+    "fineCell": 937941,
+    "drop_m": 0.346,
+    "z": 1.272,
+    "zNode": 1.618,
+    "water": false,
+    "dist_sensor_m": 182.3,
+    "dist_node_m": 7.0,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J167",
+    "grates": 1,
+    "real": true,
+    "fineCell": 954854,
+    "drop_m": 0.319,
+    "z": 1.299,
+    "zNode": 1.618,
+    "water": false,
+    "dist_sensor_m": 185.8,
+    "dist_node_m": 8.5,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J261",
+    "grates": 1,
+    "real": true,
+    "fineCell": 661565,
+    "drop_m": 0.328,
+    "z": 2.296,
+    "zNode": 2.623,
+    "water": false,
+    "dist_sensor_m": 195.1,
+    "dist_node_m": 7.3,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J345",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1109594,
+    "drop_m": 0.347,
+    "z": 0.922,
+    "zNode": 1.268,
+    "water": false,
+    "dist_sensor_m": 202.0,
+    "dist_node_m": 14.2,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J318",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1003551,
+    "drop_m": 0.453,
+    "z": 1.416,
+    "zNode": 1.869,
+    "water": false,
+    "dist_sensor_m": 228.9,
+    "dist_node_m": 16.3,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J318",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1010802,
+    "drop_m": 0.609,
+    "z": 1.259,
+    "zNode": 1.869,
+    "water": false,
+    "dist_sensor_m": 234.3,
+    "dist_node_m": 22.5,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J118",
+    "grates": 1,
+    "real": true,
+    "fineCell": 948756,
+    "drop_m": 0.426,
+    "z": 1.162,
+    "zNode": 1.587,
+    "water": false,
+    "dist_sensor_m": 239.7,
+    "dist_node_m": 6.9,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J117",
+    "grates": 1,
+    "real": true,
+    "fineCell": 949946,
+    "drop_m": 0.359,
+    "z": 1.325,
+    "zNode": 1.684,
+    "water": false,
+    "dist_sensor_m": 257.4,
+    "dist_node_m": 9.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J117",
+    "grates": 1,
+    "real": true,
+    "fineCell": 969278,
+    "drop_m": 0.448,
+    "z": 1.237,
+    "zNode": 1.684,
+    "water": false,
+    "dist_sensor_m": 257.8,
+    "dist_node_m": 10.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J187",
+    "grates": 1,
+    "real": true,
+    "fineCell": 999979,
+    "drop_m": 0.482,
+    "z": 1.174,
+    "zNode": 1.657,
+    "water": false,
+    "dist_sensor_m": 274.9,
+    "dist_node_m": 9.2,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J162",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1173547,
+    "drop_m": 0.367,
+    "z": 1.357,
+    "zNode": 1.724,
+    "water": false,
+    "dist_sensor_m": 278.2,
+    "dist_node_m": 10.1,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J149",
+    "grates": 1,
+    "real": true,
+    "fineCell": 952887,
+    "drop_m": 0.358,
+    "z": 1.257,
+    "zNode": 1.615,
+    "water": false,
+    "dist_sensor_m": 282.3,
+    "dist_node_m": 7.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J186",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1007239,
+    "drop_m": 0.432,
+    "z": 1.064,
+    "zNode": 1.496,
+    "water": false,
+    "dist_sensor_m": 288.3,
+    "dist_node_m": 8.8,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J186",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1007249,
+    "drop_m": 0.383,
+    "z": 1.113,
+    "zNode": 1.496,
+    "water": false,
+    "dist_sensor_m": 297.6,
+    "dist_node_m": 9.6,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J180",
+    "grates": 1,
+    "real": true,
+    "fineCell": 995176,
+    "drop_m": 0.375,
+    "z": 1.305,
+    "zNode": 1.681,
+    "water": false,
+    "dist_sensor_m": 300.7,
+    "dist_node_m": 9.2,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J214",
+    "grates": 1,
+    "real": true,
+    "fineCell": 992110,
+    "drop_m": 0.413,
+    "z": 1.222,
+    "zNode": 1.635,
+    "water": false,
+    "dist_sensor_m": 378.4,
+    "dist_node_m": 10.5,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J258",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1001766,
+    "drop_m": 0.318,
+    "z": 1.233,
+    "zNode": 1.551,
+    "water": false,
+    "dist_sensor_m": 388.2,
+    "dist_node_m": 5.5,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J274",
+    "grates": 0,
+    "real": false,
+    "fineCell": 617123,
+    "drop_m": 1.545,
+    "z": 3.241,
+    "zNode": 4.786,
+    "water": false,
+    "dist_sensor_m": 397.9,
+    "dist_node_m": 3.8,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J337",
+    "grates": 1,
+    "real": true,
+    "fineCell": 916836,
+    "drop_m": 0.36,
+    "z": 1.361,
+    "zNode": 1.721,
+    "water": false,
+    "dist_sensor_m": 465.3,
+    "dist_node_m": 9.7,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J326",
+    "grates": 0,
+    "real": false,
+    "fineCell": 584607,
+    "drop_m": 0.528,
+    "z": 2.615,
+    "zNode": 3.143,
+    "water": false,
+    "dist_sensor_m": 497.6,
+    "dist_node_m": 3.8,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J3",
+    "grates": 1,
+    "real": true,
+    "fineCell": 984715,
+    "drop_m": 0.322,
+    "z": 1.329,
+    "zNode": 1.651,
+    "water": false,
+    "dist_sensor_m": 520.8,
+    "dist_node_m": 7.7,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J22",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1234800,
+    "drop_m": 0.312,
+    "z": 1.148,
+    "zNode": 1.46,
+    "water": false,
+    "dist_sensor_m": 568.0,
+    "dist_node_m": 12.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J22",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1249298,
+    "drop_m": 0.32,
+    "z": 1.14,
+    "zNode": 1.46,
+    "water": false,
+    "dist_sensor_m": 572.7,
+    "dist_node_m": 11.8,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J12",
+    "grates": 1,
+    "real": true,
+    "fineCell": 553350,
+    "drop_m": 0.34,
+    "z": 1.328,
+    "zNode": 1.668,
+    "water": false,
+    "dist_sensor_m": 676.6,
+    "dist_node_m": 4.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J107",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1002668,
+    "drop_m": 0.301,
+    "z": 1.393,
+    "zNode": 1.694,
+    "water": false,
+    "dist_sensor_m": 688.0,
+    "dist_node_m": 7.5,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J14",
+    "grates": 1,
+    "real": true,
+    "fineCell": 483280,
+    "drop_m": 0.355,
+    "z": 1.286,
+    "zNode": 1.64,
+    "water": false,
+    "dist_sensor_m": 706.8,
+    "dist_node_m": 4.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J109",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1289012,
+    "drop_m": 0.312,
+    "z": 1.352,
+    "zNode": 1.664,
+    "water": false,
+    "dist_sensor_m": 718.7,
+    "dist_node_m": 4.7,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J100",
+    "grates": 1,
+    "real": true,
+    "fineCell": 567773,
+    "drop_m": 0.331,
+    "z": 1.338,
+    "zNode": 1.669,
+    "water": false,
+    "dist_sensor_m": 740.0,
+    "dist_node_m": 5.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J349",
+    "grates": 1,
+    "real": true,
+    "fineCell": 310522,
+    "drop_m": 0.402,
+    "z": 1.059,
+    "zNode": 1.461,
+    "water": false,
+    "dist_sensor_m": 794.1,
+    "dist_node_m": 4.9,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J305",
+    "grates": 1,
+    "real": true,
+    "fineCell": 67610,
+    "drop_m": 0.326,
+    "z": 6.387,
+    "zNode": 6.713,
+    "water": false,
+    "dist_sensor_m": 813.5,
+    "dist_node_m": 4.5,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   }
+  ],
+  "ii": [
+   {
+    "node": "J216",
+    "grates": 1,
+    "real": true,
+    "fineCell": 911532,
+    "drop_m": 0.397,
+    "z": 1.339,
+    "zNode": 1.736,
+    "water": false,
+    "dist_sensor_m": 30.5,
+    "dist_node_m": 7.8,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": true
+   },
+   {
+    "node": "J303",
+    "grates": 1,
+    "real": true,
+    "fineCell": 853617,
+    "drop_m": 0.308,
+    "z": 1.589,
+    "zNode": 1.897,
+    "water": false,
+    "dist_sensor_m": 63.8,
+    "dist_node_m": 7.6,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": true
+   },
+   {
+    "node": "J200",
+    "grates": 1,
+    "real": true,
+    "fineCell": 918719,
+    "drop_m": 0.371,
+    "z": 1.307,
+    "zNode": 1.678,
+    "water": false,
+    "dist_sensor_m": 77.5,
+    "dist_node_m": 6.9,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": true
+   },
+   {
+    "node": "J199",
+    "grates": 1,
+    "real": true,
+    "fineCell": 938026,
+    "drop_m": 0.328,
+    "z": 1.27,
+    "zNode": 1.598,
+    "water": false,
+    "dist_sensor_m": 103.6,
+    "dist_node_m": 6.9,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J221",
+    "grates": 1,
+    "real": true,
+    "fineCell": 772681,
+    "drop_m": 0.341,
+    "z": 2.25,
+    "zNode": 2.591,
+    "water": false,
+    "dist_sensor_m": 105.1,
+    "dist_node_m": 11.8,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J222",
+    "grates": 1,
+    "real": true,
+    "fineCell": 732806,
+    "drop_m": 0.307,
+    "z": 2.186,
+    "zNode": 2.493,
+    "water": false,
+    "dist_sensor_m": 128.7,
+    "dist_node_m": 7.3,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J315",
+    "grates": 1,
+    "real": true,
+    "fineCell": 957575,
+    "drop_m": 0.362,
+    "z": 1.418,
+    "zNode": 1.78,
+    "water": false,
+    "dist_sensor_m": 147.5,
+    "dist_node_m": 4.7,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J205",
+    "grates": 1,
+    "real": true,
+    "fineCell": 751972,
+    "drop_m": 0.432,
+    "z": 1.448,
+    "zNode": 1.88,
+    "water": false,
+    "dist_sensor_m": 151.7,
+    "dist_node_m": 4.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J207",
+    "grates": 1,
+    "real": true,
+    "fineCell": 732656,
+    "drop_m": 0.34,
+    "z": 1.402,
+    "zNode": 1.742,
+    "water": false,
+    "dist_sensor_m": 155.0,
+    "dist_node_m": 6.0,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J207",
+    "grates": 1,
+    "real": true,
+    "fineCell": 733855,
+    "drop_m": 0.337,
+    "z": 1.405,
+    "zNode": 1.742,
+    "water": false,
+    "dist_sensor_m": 160.2,
+    "dist_node_m": 4.7,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J168",
+    "grates": 1,
+    "real": true,
+    "fineCell": 950047,
+    "drop_m": 0.355,
+    "z": 1.213,
+    "zNode": 1.568,
+    "water": false,
+    "dist_sensor_m": 161.1,
+    "dist_node_m": 9.0,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J341",
+    "grates": 0,
+    "real": false,
+    "fineCell": 707277,
+    "drop_m": 0.4,
+    "z": 1.392,
+    "zNode": 1.792,
+    "water": false,
+    "dist_sensor_m": 178.2,
+    "dist_node_m": 4.3,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J167",
+    "grates": 1,
+    "real": true,
+    "fineCell": 937941,
+    "drop_m": 0.346,
+    "z": 1.272,
+    "zNode": 1.618,
+    "water": false,
+    "dist_sensor_m": 182.3,
+    "dist_node_m": 7.0,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J167",
+    "grates": 1,
+    "real": true,
+    "fineCell": 954854,
+    "drop_m": 0.319,
+    "z": 1.299,
+    "zNode": 1.618,
+    "water": false,
+    "dist_sensor_m": 185.8,
+    "dist_node_m": 8.5,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J261",
+    "grates": 1,
+    "real": true,
+    "fineCell": 661565,
+    "drop_m": 0.328,
+    "z": 2.296,
+    "zNode": 2.623,
+    "water": false,
+    "dist_sensor_m": 195.1,
+    "dist_node_m": 7.3,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J345",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1109594,
+    "drop_m": 0.347,
+    "z": 0.922,
+    "zNode": 1.268,
+    "water": false,
+    "dist_sensor_m": 202.0,
+    "dist_node_m": 14.2,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J318",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1003551,
+    "drop_m": 0.453,
+    "z": 1.416,
+    "zNode": 1.869,
+    "water": false,
+    "dist_sensor_m": 228.9,
+    "dist_node_m": 16.3,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J318",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1010802,
+    "drop_m": 0.609,
+    "z": 1.259,
+    "zNode": 1.869,
+    "water": false,
+    "dist_sensor_m": 234.3,
+    "dist_node_m": 22.5,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J118",
+    "grates": 1,
+    "real": true,
+    "fineCell": 948756,
+    "drop_m": 0.426,
+    "z": 1.162,
+    "zNode": 1.587,
+    "water": false,
+    "dist_sensor_m": 239.7,
+    "dist_node_m": 6.9,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J117",
+    "grates": 1,
+    "real": true,
+    "fineCell": 949946,
+    "drop_m": 0.359,
+    "z": 1.325,
+    "zNode": 1.684,
+    "water": false,
+    "dist_sensor_m": 257.4,
+    "dist_node_m": 9.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J117",
+    "grates": 1,
+    "real": true,
+    "fineCell": 969278,
+    "drop_m": 0.448,
+    "z": 1.237,
+    "zNode": 1.684,
+    "water": false,
+    "dist_sensor_m": 257.8,
+    "dist_node_m": 10.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J187",
+    "grates": 1,
+    "real": true,
+    "fineCell": 999979,
+    "drop_m": 0.482,
+    "z": 1.174,
+    "zNode": 1.657,
+    "water": false,
+    "dist_sensor_m": 274.9,
+    "dist_node_m": 9.2,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J162",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1173547,
+    "drop_m": 0.367,
+    "z": 1.357,
+    "zNode": 1.724,
+    "water": false,
+    "dist_sensor_m": 278.2,
+    "dist_node_m": 10.1,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J149",
+    "grates": 1,
+    "real": true,
+    "fineCell": 952887,
+    "drop_m": 0.358,
+    "z": 1.257,
+    "zNode": 1.615,
+    "water": false,
+    "dist_sensor_m": 282.3,
+    "dist_node_m": 7.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J186",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1007239,
+    "drop_m": 0.432,
+    "z": 1.064,
+    "zNode": 1.496,
+    "water": false,
+    "dist_sensor_m": 288.3,
+    "dist_node_m": 8.8,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J186",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1007249,
+    "drop_m": 0.383,
+    "z": 1.113,
+    "zNode": 1.496,
+    "water": false,
+    "dist_sensor_m": 297.6,
+    "dist_node_m": 9.6,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J180",
+    "grates": 1,
+    "real": true,
+    "fineCell": 995176,
+    "drop_m": 0.375,
+    "z": 1.305,
+    "zNode": 1.681,
+    "water": false,
+    "dist_sensor_m": 300.7,
+    "dist_node_m": 9.2,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J214",
+    "grates": 1,
+    "real": true,
+    "fineCell": 992110,
+    "drop_m": 0.413,
+    "z": 1.222,
+    "zNode": 1.635,
+    "water": false,
+    "dist_sensor_m": 378.4,
+    "dist_node_m": 10.5,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J258",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1001766,
+    "drop_m": 0.318,
+    "z": 1.233,
+    "zNode": 1.551,
+    "water": false,
+    "dist_sensor_m": 388.2,
+    "dist_node_m": 5.5,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J274",
+    "grates": 0,
+    "real": false,
+    "fineCell": 617123,
+    "drop_m": 1.545,
+    "z": 3.241,
+    "zNode": 4.786,
+    "water": false,
+    "dist_sensor_m": 397.9,
+    "dist_node_m": 3.8,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J337",
+    "grates": 1,
+    "real": true,
+    "fineCell": 916836,
+    "drop_m": 0.36,
+    "z": 1.361,
+    "zNode": 1.721,
+    "water": false,
+    "dist_sensor_m": 465.3,
+    "dist_node_m": 9.7,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J326",
+    "grates": 0,
+    "real": false,
+    "fineCell": 584607,
+    "drop_m": 0.528,
+    "z": 2.615,
+    "zNode": 3.143,
+    "water": false,
+    "dist_sensor_m": 497.6,
+    "dist_node_m": 3.8,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J3",
+    "grates": 1,
+    "real": true,
+    "fineCell": 984715,
+    "drop_m": 0.322,
+    "z": 1.329,
+    "zNode": 1.651,
+    "water": false,
+    "dist_sensor_m": 520.8,
+    "dist_node_m": 7.7,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J22",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1234800,
+    "drop_m": 0.312,
+    "z": 1.148,
+    "zNode": 1.46,
+    "water": false,
+    "dist_sensor_m": 568.0,
+    "dist_node_m": 12.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J22",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1249298,
+    "drop_m": 0.32,
+    "z": 1.14,
+    "zNode": 1.46,
+    "water": false,
+    "dist_sensor_m": 572.7,
+    "dist_node_m": 11.8,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J12",
+    "grates": 1,
+    "real": true,
+    "fineCell": 553350,
+    "drop_m": 0.34,
+    "z": 1.328,
+    "zNode": 1.668,
+    "water": false,
+    "dist_sensor_m": 676.6,
+    "dist_node_m": 4.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J107",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1002668,
+    "drop_m": 0.301,
+    "z": 1.393,
+    "zNode": 1.694,
+    "water": false,
+    "dist_sensor_m": 688.0,
+    "dist_node_m": 7.5,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J14",
+    "grates": 1,
+    "real": true,
+    "fineCell": 483280,
+    "drop_m": 0.355,
+    "z": 1.286,
+    "zNode": 1.64,
+    "water": false,
+    "dist_sensor_m": 706.8,
+    "dist_node_m": 4.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J109",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1289012,
+    "drop_m": 0.312,
+    "z": 1.352,
+    "zNode": 1.664,
+    "water": false,
+    "dist_sensor_m": 718.7,
+    "dist_node_m": 4.7,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J100",
+    "grates": 1,
+    "real": true,
+    "fineCell": 567773,
+    "drop_m": 0.331,
+    "z": 1.338,
+    "zNode": 1.669,
+    "water": false,
+    "dist_sensor_m": 740.0,
+    "dist_node_m": 5.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J349",
+    "grates": 1,
+    "real": true,
+    "fineCell": 310522,
+    "drop_m": 0.402,
+    "z": 1.059,
+    "zNode": 1.461,
+    "water": false,
+    "dist_sensor_m": 794.1,
+    "dist_node_m": 4.9,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J305",
+    "grates": 1,
+    "real": true,
+    "fineCell": 67610,
+    "drop_m": 0.326,
+    "z": 6.387,
+    "zNode": 6.713,
+    "water": false,
+    "dist_sensor_m": 813.5,
+    "dist_node_m": 4.5,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   }
+  ],
+  "iii": [
+   {
+    "node": "J216",
+    "grates": 1,
+    "real": true,
+    "fineCell": 911532,
+    "drop_m": 0.397,
+    "z": 1.339,
+    "zNode": 1.736,
+    "water": false,
+    "dist_sensor_m": 30.5,
+    "dist_node_m": 7.8,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": true
+   },
+   {
+    "node": "J303",
+    "grates": 1,
+    "real": true,
+    "fineCell": 853617,
+    "drop_m": 0.308,
+    "z": 1.589,
+    "zNode": 1.897,
+    "water": false,
+    "dist_sensor_m": 63.8,
+    "dist_node_m": 7.6,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": true
+   },
+   {
+    "node": "J200",
+    "grates": 1,
+    "real": true,
+    "fineCell": 918719,
+    "drop_m": 0.371,
+    "z": 1.307,
+    "zNode": 1.678,
+    "water": false,
+    "dist_sensor_m": 77.5,
+    "dist_node_m": 6.9,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": true
+   },
+   {
+    "node": "J199",
+    "grates": 1,
+    "real": true,
+    "fineCell": 938026,
+    "drop_m": 0.328,
+    "z": 1.27,
+    "zNode": 1.598,
+    "water": false,
+    "dist_sensor_m": 103.6,
+    "dist_node_m": 6.9,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J221",
+    "grates": 1,
+    "real": true,
+    "fineCell": 772681,
+    "drop_m": 0.341,
+    "z": 2.25,
+    "zNode": 2.591,
+    "water": false,
+    "dist_sensor_m": 105.1,
+    "dist_node_m": 11.8,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J222",
+    "grates": 1,
+    "real": true,
+    "fineCell": 732806,
+    "drop_m": 0.307,
+    "z": 2.186,
+    "zNode": 2.493,
+    "water": false,
+    "dist_sensor_m": 128.7,
+    "dist_node_m": 7.3,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J315",
+    "grates": 1,
+    "real": true,
+    "fineCell": 957575,
+    "drop_m": 0.362,
+    "z": 1.418,
+    "zNode": 1.78,
+    "water": false,
+    "dist_sensor_m": 147.5,
+    "dist_node_m": 4.7,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J205",
+    "grates": 1,
+    "real": true,
+    "fineCell": 751972,
+    "drop_m": 0.432,
+    "z": 1.448,
+    "zNode": 1.88,
+    "water": false,
+    "dist_sensor_m": 151.7,
+    "dist_node_m": 4.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J207",
+    "grates": 1,
+    "real": true,
+    "fineCell": 732656,
+    "drop_m": 0.34,
+    "z": 1.402,
+    "zNode": 1.742,
+    "water": false,
+    "dist_sensor_m": 155.0,
+    "dist_node_m": 6.0,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J207",
+    "grates": 1,
+    "real": true,
+    "fineCell": 733855,
+    "drop_m": 0.337,
+    "z": 1.405,
+    "zNode": 1.742,
+    "water": false,
+    "dist_sensor_m": 160.2,
+    "dist_node_m": 4.7,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J168",
+    "grates": 1,
+    "real": true,
+    "fineCell": 950047,
+    "drop_m": 0.355,
+    "z": 1.213,
+    "zNode": 1.568,
+    "water": false,
+    "dist_sensor_m": 161.1,
+    "dist_node_m": 9.0,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J167",
+    "grates": 1,
+    "real": true,
+    "fineCell": 937941,
+    "drop_m": 0.346,
+    "z": 1.272,
+    "zNode": 1.618,
+    "water": false,
+    "dist_sensor_m": 182.3,
+    "dist_node_m": 7.0,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J167",
+    "grates": 1,
+    "real": true,
+    "fineCell": 954854,
+    "drop_m": 0.319,
+    "z": 1.299,
+    "zNode": 1.618,
+    "water": false,
+    "dist_sensor_m": 185.8,
+    "dist_node_m": 8.5,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J261",
+    "grates": 1,
+    "real": true,
+    "fineCell": 661565,
+    "drop_m": 0.328,
+    "z": 2.296,
+    "zNode": 2.623,
+    "water": false,
+    "dist_sensor_m": 195.1,
+    "dist_node_m": 7.3,
+    "on_J225_tree": true,
+    "same_outlet_as_J225": true,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J345",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1109594,
+    "drop_m": 0.347,
+    "z": 0.922,
+    "zNode": 1.268,
+    "water": false,
+    "dist_sensor_m": 202.0,
+    "dist_node_m": 14.2,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J318",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1003551,
+    "drop_m": 0.453,
+    "z": 1.416,
+    "zNode": 1.869,
+    "water": false,
+    "dist_sensor_m": 228.9,
+    "dist_node_m": 16.3,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J318",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1010802,
+    "drop_m": 0.609,
+    "z": 1.259,
+    "zNode": 1.869,
+    "water": false,
+    "dist_sensor_m": 234.3,
+    "dist_node_m": 22.5,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J118",
+    "grates": 1,
+    "real": true,
+    "fineCell": 948756,
+    "drop_m": 0.426,
+    "z": 1.162,
+    "zNode": 1.587,
+    "water": false,
+    "dist_sensor_m": 239.7,
+    "dist_node_m": 6.9,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J117",
+    "grates": 1,
+    "real": true,
+    "fineCell": 949946,
+    "drop_m": 0.359,
+    "z": 1.325,
+    "zNode": 1.684,
+    "water": false,
+    "dist_sensor_m": 257.4,
+    "dist_node_m": 9.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J117",
+    "grates": 1,
+    "real": true,
+    "fineCell": 969278,
+    "drop_m": 0.448,
+    "z": 1.237,
+    "zNode": 1.684,
+    "water": false,
+    "dist_sensor_m": 257.8,
+    "dist_node_m": 10.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J187",
+    "grates": 1,
+    "real": true,
+    "fineCell": 999979,
+    "drop_m": 0.482,
+    "z": 1.174,
+    "zNode": 1.657,
+    "water": false,
+    "dist_sensor_m": 274.9,
+    "dist_node_m": 9.2,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J162",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1173547,
+    "drop_m": 0.367,
+    "z": 1.357,
+    "zNode": 1.724,
+    "water": false,
+    "dist_sensor_m": 278.2,
+    "dist_node_m": 10.1,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J149",
+    "grates": 1,
+    "real": true,
+    "fineCell": 952887,
+    "drop_m": 0.358,
+    "z": 1.257,
+    "zNode": 1.615,
+    "water": false,
+    "dist_sensor_m": 282.3,
+    "dist_node_m": 7.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J186",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1007239,
+    "drop_m": 0.432,
+    "z": 1.064,
+    "zNode": 1.496,
+    "water": false,
+    "dist_sensor_m": 288.3,
+    "dist_node_m": 8.8,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J186",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1007249,
+    "drop_m": 0.383,
+    "z": 1.113,
+    "zNode": 1.496,
+    "water": false,
+    "dist_sensor_m": 297.6,
+    "dist_node_m": 9.6,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J180",
+    "grates": 1,
+    "real": true,
+    "fineCell": 995176,
+    "drop_m": 0.375,
+    "z": 1.305,
+    "zNode": 1.681,
+    "water": false,
+    "dist_sensor_m": 300.7,
+    "dist_node_m": 9.2,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J214",
+    "grates": 1,
+    "real": true,
+    "fineCell": 992110,
+    "drop_m": 0.413,
+    "z": 1.222,
+    "zNode": 1.635,
+    "water": false,
+    "dist_sensor_m": 378.4,
+    "dist_node_m": 10.5,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J258",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1001766,
+    "drop_m": 0.318,
+    "z": 1.233,
+    "zNode": 1.551,
+    "water": false,
+    "dist_sensor_m": 388.2,
+    "dist_node_m": 5.5,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J337",
+    "grates": 1,
+    "real": true,
+    "fineCell": 916836,
+    "drop_m": 0.36,
+    "z": 1.361,
+    "zNode": 1.721,
+    "water": false,
+    "dist_sensor_m": 465.3,
+    "dist_node_m": 9.7,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J3",
+    "grates": 1,
+    "real": true,
+    "fineCell": 984715,
+    "drop_m": 0.322,
+    "z": 1.329,
+    "zNode": 1.651,
+    "water": false,
+    "dist_sensor_m": 520.8,
+    "dist_node_m": 7.7,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J22",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1234800,
+    "drop_m": 0.312,
+    "z": 1.148,
+    "zNode": 1.46,
+    "water": false,
+    "dist_sensor_m": 568.0,
+    "dist_node_m": 12.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J22",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1249298,
+    "drop_m": 0.32,
+    "z": 1.14,
+    "zNode": 1.46,
+    "water": false,
+    "dist_sensor_m": 572.7,
+    "dist_node_m": 11.8,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J12",
+    "grates": 1,
+    "real": true,
+    "fineCell": 553350,
+    "drop_m": 0.34,
+    "z": 1.328,
+    "zNode": 1.668,
+    "water": false,
+    "dist_sensor_m": 676.6,
+    "dist_node_m": 4.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J107",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1002668,
+    "drop_m": 0.301,
+    "z": 1.393,
+    "zNode": 1.694,
+    "water": false,
+    "dist_sensor_m": 688.0,
+    "dist_node_m": 7.5,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J14",
+    "grates": 1,
+    "real": true,
+    "fineCell": 483280,
+    "drop_m": 0.355,
+    "z": 1.286,
+    "zNode": 1.64,
+    "water": false,
+    "dist_sensor_m": 706.8,
+    "dist_node_m": 4.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J109",
+    "grates": 1,
+    "real": true,
+    "fineCell": 1289012,
+    "drop_m": 0.312,
+    "z": 1.352,
+    "zNode": 1.664,
+    "water": false,
+    "dist_sensor_m": 718.7,
+    "dist_node_m": 4.7,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J100",
+    "grates": 1,
+    "real": true,
+    "fineCell": 567773,
+    "drop_m": 0.331,
+    "z": 1.338,
+    "zNode": 1.669,
+    "water": false,
+    "dist_sensor_m": 740.0,
+    "dist_node_m": 5.4,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J349",
+    "grates": 1,
+    "real": true,
+    "fineCell": 310522,
+    "drop_m": 0.402,
+    "z": 1.059,
+    "zNode": 1.461,
+    "water": false,
+    "dist_sensor_m": 794.1,
+    "dist_node_m": 4.9,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   },
+   {
+    "node": "J305",
+    "grates": 1,
+    "real": true,
+    "fineCell": 67610,
+    "drop_m": 0.326,
+    "z": 6.387,
+    "zNode": 6.713,
+    "water": false,
+    "dist_sensor_m": 813.5,
+    "dist_node_m": 4.5,
+    "on_J225_tree": false,
+    "same_outlet_as_J225": false,
+    "within_100m_sensor": false
+   }
+  ]
+ },
+ "J225_tree": {
+  "i": {
+   "path": [
+    {
+     "node": "J225",
+     "ground": 1.136,
+     "invert": -1.746,
+     "outfall": false,
+     "realOutfall": false,
+     "shore": null,
+     "city": null,
+     "pipe": {
+      "name": "C121",
+      "to": "J240",
+      "L": 48.6,
+      "D": 1.05,
+      "shape": "CIRCULAR",
+      "W": null,
+      "barrels": 1
+     },
+     "n_down": 1
+    },
+    {
+     "node": "J240",
+     "ground": 1.24,
+     "invert": -1.989,
+     "outfall": false,
+     "realOutfall": false,
+     "shore": null,
+     "city": null,
+     "pipe": {
+      "name": "C159",
+      "to": "J330",
+      "L": 40.2,
+      "D": 1.05,
+      "shape": "CIRCULAR",
+      "W": null,
+      "barrels": 1
+     },
+     "n_down": 1
+    },
+    {
+     "node": "J330",
+     "ground": 1.3,
+     "invert": -2.19,
+     "outfall": false,
+     "realOutfall": false,
+     "shore": null,
+     "city": null,
+     "pipe": {
+      "name": "C196",
+      "to": "J331",
+      "L": 3.9,
+      "D": 1.05,
+      "shape": "CIRCULAR",
+      "W": null,
+      "barrels": 1
+     },
+     "n_down": 1
+    },
+    {
+     "node": "J331",
+     "ground": 1.247,
+     "invert": -2.243,
+     "outfall": false,
+     "realOutfall": false,
+     "shore": null,
+     "city": null,
+     "pipe": {
+      "name": "C199",
+      "to": "J206",
+      "L": 93.9,
+      "D": 1.05,
+      "shape": "CIRCULAR",
+      "W": null,
+      "barrels": 1
+     },
+     "n_down": 1
+    },
+    {
+     "node": "J206",
+     "ground": 1.434,
+     "invert": -2.712,
+     "outfall": false,
+     "realOutfall": false,
+     "shore": null,
+     "city": null,
+     "pipe": {
+      "name": "C285",
+      "to": "J204",
+      "L": 7.9,
+      "D": 1.05,
+      "shape": "CIRCULAR",
+      "W": null,
+      "barrels": 1
+     },
+     "n_down": 1
+    },
+    {
+     "node": "J204",
+     "ground": 1.74,
+     "invert": -2.752,
+     "outfall": false,
+     "realOutfall": false,
+     "shore": null,
+     "city": null,
+     "pipe": {
+      "name": "C299",
+      "to": "J207",
+      "L": 6.9,
+      "D": 1.05,
+      "shape": "CIRCULAR",
+      "W": null,
+      "barrels": 1
+     },
+     "n_down": 1
+    },
+    {
+     "node": "J207",
+     "ground": 1.402,
+     "invert": -3.089,
+     "outfall": false,
+     "realOutfall": false,
+     "shore": null,
+     "city": null,
+     "pipe": {
+      "name": "C305",
+      "to": "J341",
+      "L": 21.3,
+      "D": 1.2,
+      "shape": "CIRCULAR",
+      "W": null,
+      "barrels": 1
+     },
+     "n_down": 1
+    },
+    {
+     "node": "J341",
+     "ground": 1.392,
+     "invert": -3.196,
+     "outfall": false,
+     "realOutfall": false,
+     "shore": null,
+     "city": null,
+     "pipe": {
+      "name": "C343",
+      "to": "O341X",
+      "L": 30.1,
+      "D": 1.2,
+      "shape": "CIRCULAR",
+      "W": null,
+      "barrels": 1
+     },
+     "n_down": 1
+    },
+    {
+     "node": "O341X",
+     "ground": 1.392,
+     "invert": -3.346,
+     "outfall": true,
+     "realOutfall": false,
+     "shore": null,
+     "city": null,
+     "pipe": null,
+     "n_down": 0
+    }
+   ],
+   "outlet": "O341X",
+   "upstream_of_J225": [
+    "J215",
+    "J217",
+    "J218",
+    "J219",
+    "J221",
+    "J222",
+    "J223",
+    "J224",
+    "J225",
+    "J259",
+    "J261",
+    "J262",
+    "J275",
+    "J276",
+    "J298",
+    "J299",
+    "J300",
+    "J301",
+    "J302",
+    "J303",
+    "J315",
+    "J323",
+    "J324",
+    "J70",
+    "J72",
+    "J73",
+    "J74",
+    "J75",
+    "J76",
+    "J79"
+   ],
+   "tree_nodes": [
+    "J204",
+    "J206",
+    "J207",
+    "J215",
+    "J217",
+    "J218",
+    "J219",
+    "J221",
+    "J222",
+    "J223",
+    "J224",
+    "J225",
+    "J240",
+    "J259",
+    "J261",
+    "J262",
+    "J275",
+    "J276",
+    "J298",
+    "J299",
+    "J300",
+    "J301",
+    "J302",
+    "J303",
+    "J315",
+    "J323",
+    "J324",
+    "J330",
+    "J331",
+    "J341",
+    "J70",
+    "J72",
+    "J73",
+    "J74",
+    "J75",
+    "J76",
+    "J79",
+    "O341X"
+   ],
+   "outlet_catchment": [
+    "J194",
+    "J195",
+    "J196",
+    "J197",
+    "J198",
+    "J199",
+    "J200",
+    "J201",
+    "J202",
+    "J203",
+    "J204",
+    "J205",
+    "J206",
+    "J207",
+    "J215",
+    "J216",
+    "J217",
+    "J218",
+    "J219",
+    "J221",
+    "J222",
+    "J223",
+    "J224",
+    "J225",
+    "J240",
+    "J259",
+    "J261",
+    "J262",
+    "J275",
+    "J276",
+    "J298",
+    "J299",
+    "J300",
+    "J301",
+    "J302",
+    "J303",
+    "J315",
+    "J323",
+    "J324",
+    "J330",
+    "J331",
+    "J341",
+    "J70",
+    "J72",
+    "J73",
+    "J74",
+    "J75",
+    "J76",
+    "J79",
+    "O341X"
+   ],
+   "J331_on_path": true,
+   "J341_on_path": true,
+   "J17_on_path": false,
+   "J331_in_outlet_catchment": true,
+   "J341_in_outlet_catchment": true,
+   "J17_in_outlet_catchment": false
+  },
+  "ii": {
+   "path": [
+    {
+     "node": "J225",
+     "ground": 1.136,
+     "invert": -2.225,
+     "outfall": false,
+     "realOutfall": false,
+     "shore": null,
+     "city": null,
+     "pipe": {
+      "name": "C232",
+      "to": "J240",
+      "L": 48.6,
+      "D": 1.2,
+      "shape": "CIRCULAR",
+      "W": null,
+      "barrels": 1
+     },
+     "n_down": 1
+    },
+    {
+     "node": "J240",
+     "ground": 1.24,
+     "invert": -2.468,
+     "outfall": false,
+     "realOutfall": false,
+     "shore": null,
+     "city": null,
+     "pipe": {
+      "name": "C275",
+      "to": "J330",
+      "L": 40.2,
+      "D": 1.2,
+      "shape": "CIRCULAR",
+      "W": null,
+      "barrels": 1
+     },
+     "n_down": 1
+    },
+    {
+     "node": "J330",
+     "ground": 1.3,
+     "invert": -2.67,
+     "outfall": false,
+     "realOutfall": false,
+     "shore": null,
+     "city": null,
+     "pipe": {
+      "name": "C311",
+      "to": "J331",
+      "L": 3.9,
+      "D": 1.2,
+      "shape": "CIRCULAR",
+      "W": null,
+      "barrels": 1
+     },
+     "n_down": 1
+    },
+    {
+     "node": "J331",
+     "ground": 1.247,
+     "invert": -2.722,
+     "outfall": false,
+     "realOutfall": false,
+     "shore": null,
+     "city": null,
+     "pipe": {
+      "name": "C347",
+      "to": "O331X",
+      "L": 72.4,
+      "D": 1.8288000000000002,
+      "shape": "RECT_CLOSED",
+      "W": 3.8862000000000005,
+      "barrels": 2
+     },
+     "n_down": 1
+    },
+    {
+     "node": "O331X",
+     "ground": 1.247,
+     "invert": -3.084,
+     "outfall": true,
+     "realOutfall": true,
+     "shore": null,
+     "city": null,
+     "pipe": null,
+     "n_down": 0
+    }
+   ],
+   "outlet": "O331X",
+   "upstream_of_J225": [
+    "J215",
+    "J216",
+    "J217",
+    "J218",
+    "J219",
+    "J221",
+    "J222",
+    "J223",
+    "J224",
+    "J225",
+    "J259",
+    "J260",
+    "J261",
+    "J262",
+    "J269",
+    "J275",
+    "J276",
+    "J282",
+    "J284",
+    "J285",
+    "J289",
+    "J298",
+    "J299",
+    "J300",
+    "J301",
+    "J302",
+    "J303",
+    "J315",
+    "J316",
+    "J317",
+    "J319",
+    "J322",
+    "J323",
+    "J324",
+    "J334",
+    "J347",
+    "J350",
+    "J70",
+    "J71",
+    "J72",
+    "J73",
+    "J74",
+    "J75",
+    "J76",
+    "J79",
+    "J81",
+    "J82",
+    "J83",
+    "J84"
+   ],
+   "tree_nodes": [
+    "J215",
+    "J216",
+    "J217",
+    "J218",
+    "J219",
+    "J221",
+    "J222",
+    "J223",
+    "J224",
+    "J225",
+    "J240",
+    "J259",
+    "J260",
+    "J261",
+    "J262",
+    "J269",
+    "J275",
+    "J276",
+    "J282",
+    "J284",
+    "J285",
+    "J289",
+    "J298",
+    "J299",
+    "J300",
+    "J301",
+    "J302",
+    "J303",
+    "J315",
+    "J316",
+    "J317",
+    "J319",
+    "J322",
+    "J323",
+    "J324",
+    "J330",
+    "J331",
+    "J334",
+    "J347",
+    "J350",
+    "J70",
+    "J71",
+    "J72",
+    "J73",
+    "J74",
+    "J75",
+    "J76",
+    "J79",
+    "J81",
+    "J82",
+    "J83",
+    "J84",
+    "O331X"
+   ],
+   "outlet_catchment": [
+    "J215",
+    "J216",
+    "J217",
+    "J218",
+    "J219",
+    "J221",
+    "J222",
+    "J223",
+    "J224",
+    "J225",
+    "J240",
+    "J259",
+    "J260",
+    "J261",
+    "J262",
+    "J269",
+    "J275",
+    "J276",
+    "J282",
+    "J284",
+    "J285",
+    "J289",
+    "J298",
+    "J299",
+    "J300",
+    "J301",
+    "J302",
+    "J303",
+    "J315",
+    "J316",
+    "J317",
+    "J319",
+    "J322",
+    "J323",
+    "J324",
+    "J330",
+    "J331",
+    "J334",
+    "J347",
+    "J350",
+    "J70",
+    "J71",
+    "J72",
+    "J73",
+    "J74",
+    "J75",
+    "J76",
+    "J79",
+    "J81",
+    "J82",
+    "J83",
+    "J84",
+    "O331X"
+   ],
+   "J331_on_path": true,
+   "J341_on_path": false,
+   "J17_on_path": false,
+   "J331_in_outlet_catchment": true,
+   "J341_in_outlet_catchment": false,
+   "J17_in_outlet_catchment": false
+  },
+  "iii": {
+   "path": [
+    {
+     "node": "J225",
+     "ground": 1.136,
+     "invert": -2.225,
+     "outfall": false,
+     "realOutfall": false,
+     "shore": null,
+     "city": null,
+     "pipe": {
+      "name": "C232",
+      "to": "J240",
+      "L": 48.6,
+      "D": 1.2,
+      "shape": "CIRCULAR",
+      "W": null,
+      "barrels": 1
+     },
+     "n_down": 1
+    },
+    {
+     "node": "J240",
+     "ground": 1.24,
+     "invert": -2.468,
+     "outfall": false,
+     "realOutfall": false,
+     "shore": null,
+     "city": null,
+     "pipe": {
+      "name": "C275",
+      "to": "J330",
+      "L": 40.2,
+      "D": 1.2,
+      "shape": "CIRCULAR",
+      "W": null,
+      "barrels": 1
+     },
+     "n_down": 1
+    },
+    {
+     "node": "J330",
+     "ground": 1.3,
+     "invert": -2.67,
+     "outfall": false,
+     "realOutfall": false,
+     "shore": null,
+     "city": null,
+     "pipe": {
+      "name": "C311",
+      "to": "J331",
+      "L": 3.9,
+      "D": 1.2,
+      "shape": "CIRCULAR",
+      "W": null,
+      "barrels": 1
+     },
+     "n_down": 1
+    },
+    {
+     "node": "J331",
+     "ground": 1.247,
+     "invert": -2.722,
+     "outfall": false,
+     "realOutfall": false,
+     "shore": null,
+     "city": null,
+     "pipe": {
+      "name": "C347",
+      "to": "O331X",
+      "L": 72.4,
+      "D": 1.8288000000000002,
+      "shape": "RECT_CLOSED",
+      "W": 3.8862000000000005,
+      "barrels": 2
+     },
+     "n_down": 1
+    },
+    {
+     "node": "O331X",
+     "ground": 1.247,
+     "invert": -3.084,
+     "outfall": true,
+     "realOutfall": true,
+     "shore": null,
+     "city": null,
+     "pipe": null,
+     "n_down": 0
+    }
+   ],
+   "outlet": "O331X",
+   "upstream_of_J225": [
+    "J215",
+    "J216",
+    "J217",
+    "J218",
+    "J219",
+    "J221",
+    "J222",
+    "J223",
+    "J224",
+    "J225",
+    "J259",
+    "J260",
+    "J261",
+    "J262",
+    "J269",
+    "J275",
+    "J276",
+    "J282",
+    "J284",
+    "J285",
+    "J289",
+    "J298",
+    "J299",
+    "J300",
+    "J301",
+    "J302",
+    "J303",
+    "J315",
+    "J316",
+    "J317",
+    "J319",
+    "J322",
+    "J323",
+    "J324",
+    "J334",
+    "J347",
+    "J350",
+    "J70",
+    "J71",
+    "J72",
+    "J73",
+    "J74",
+    "J75",
+    "J76",
+    "J79",
+    "J81",
+    "J82",
+    "J83",
+    "J84"
+   ],
+   "tree_nodes": [
+    "J215",
+    "J216",
+    "J217",
+    "J218",
+    "J219",
+    "J221",
+    "J222",
+    "J223",
+    "J224",
+    "J225",
+    "J240",
+    "J259",
+    "J260",
+    "J261",
+    "J262",
+    "J269",
+    "J275",
+    "J276",
+    "J282",
+    "J284",
+    "J285",
+    "J289",
+    "J298",
+    "J299",
+    "J300",
+    "J301",
+    "J302",
+    "J303",
+    "J315",
+    "J316",
+    "J317",
+    "J319",
+    "J322",
+    "J323",
+    "J324",
+    "J330",
+    "J331",
+    "J334",
+    "J347",
+    "J350",
+    "J70",
+    "J71",
+    "J72",
+    "J73",
+    "J74",
+    "J75",
+    "J76",
+    "J79",
+    "J81",
+    "J82",
+    "J83",
+    "J84",
+    "O331X"
+   ],
+   "outlet_catchment": [
+    "J215",
+    "J216",
+    "J217",
+    "J218",
+    "J219",
+    "J221",
+    "J222",
+    "J223",
+    "J224",
+    "J225",
+    "J240",
+    "J259",
+    "J260",
+    "J261",
+    "J262",
+    "J269",
+    "J275",
+    "J276",
+    "J282",
+    "J284",
+    "J285",
+    "J289",
+    "J298",
+    "J299",
+    "J300",
+    "J301",
+    "J302",
+    "J303",
+    "J315",
+    "J316",
+    "J317",
+    "J319",
+    "J322",
+    "J323",
+    "J324",
+    "J330",
+    "J331",
+    "J334",
+    "J347",
+    "J350",
+    "J70",
+    "J71",
+    "J72",
+    "J73",
+    "J74",
+    "J75",
+    "J76",
+    "J79",
+    "J81",
+    "J82",
+    "J83",
+    "J84",
+    "O331X"
+   ],
+   "J331_on_path": true,
+   "J341_on_path": false,
+   "J17_on_path": false,
+   "J331_in_outlet_catchment": true,
+   "J341_in_outlet_catchment": false,
+   "J17_in_outlet_catchment": false
+  }
+ },
+ "grates_near_sensor_100m": {
+  "ii": [
+   {
+    "node": "J225",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.178,
+    "water": false,
+    "dist_sensor_m": 5.6
+   },
+   {
+    "node": "J225",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.115,
+    "water": false,
+    "dist_sensor_m": 6.1
+   },
+   {
+    "node": "J215",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.144,
+    "water": false,
+    "dist_sensor_m": 18.5
+   },
+   {
+    "node": "J217",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.145,
+    "water": false,
+    "dist_sensor_m": 22.8
+   },
+   {
+    "node": "J216",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.397,
+    "water": false,
+    "dist_sensor_m": 30.5
+   },
+   {
+    "node": "J74",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.098,
+    "water": false,
+    "dist_sensor_m": 32.9
+   },
+   {
+    "node": "J240",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.096,
+    "water": false,
+    "dist_sensor_m": 41.5
+   },
+   {
+    "node": "J240",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.13,
+    "water": false,
+    "dist_sensor_m": 41.5
+   },
+   {
+    "node": "J216",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.229,
+    "water": false,
+    "dist_sensor_m": 44.5
+   },
+   {
+    "node": "J75",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.119,
+    "water": false,
+    "dist_sensor_m": 47.2
+   },
+   {
+    "node": "J72",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.128,
+    "water": false,
+    "dist_sensor_m": 51.3
+   },
+   {
+    "node": "J219",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.146,
+    "water": false,
+    "dist_sensor_m": 52.2
+   },
+   {
+    "node": "J73",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.117,
+    "water": false,
+    "dist_sensor_m": 54.0
+   },
+   {
+    "node": "J298",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.06,
+    "water": false,
+    "dist_sensor_m": 54.1
+   },
+   {
+    "node": "J302",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.181,
+    "water": false,
+    "dist_sensor_m": 55.1
+   },
+   {
+    "node": "J73",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.049,
+    "water": false,
+    "dist_sensor_m": 56.8
+   },
+   {
+    "node": "J218",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.064,
+    "water": false,
+    "dist_sensor_m": 57.1
+   },
+   {
+    "node": "J299",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.032,
+    "water": false,
+    "dist_sensor_m": 62.6
+   },
+   {
+    "node": "J303",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.308,
+    "water": false,
+    "dist_sensor_m": 63.8
+   },
+   {
+    "node": "J70",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.124,
+    "water": false,
+    "dist_sensor_m": 69.8
+   },
+   {
+    "node": "J76",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.174,
+    "water": false,
+    "dist_sensor_m": 73.3
+   },
+   {
+    "node": "J200",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.371,
+    "water": false,
+    "dist_sensor_m": 77.5
+   },
+   {
+    "node": "J201",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.164,
+    "water": false,
+    "dist_sensor_m": 81.3
+   },
+   {
+    "node": "J71",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.247,
+    "water": false,
+    "dist_sensor_m": 81.6
+   },
+   {
+    "node": "J198",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.278,
+    "water": false,
+    "dist_sensor_m": 81.8
+   },
+   {
+    "node": "J200",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.25,
+    "water": false,
+    "dist_sensor_m": 82.4
+   },
+   {
+    "node": "J330",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.226,
+    "water": false,
+    "dist_sensor_m": 83.2
+   },
+   {
+    "node": "J223",
+    "grates": 1,
+    "real": true,
+    "drop_m": -0.06,
+    "water": false,
+    "dist_sensor_m": 83.9
+   },
+   {
+    "node": "J330",
+    "grates": 2,
+    "real": true,
+    "drop_m": 0.032,
+    "water": false,
+    "dist_sensor_m": 86.0
+   },
+   {
+    "node": "J275",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.206,
+    "water": false,
+    "dist_sensor_m": 86.6
+   },
+   {
+    "node": "J198",
+    "grates": 2,
+    "real": true,
+    "drop_m": 0.188,
+    "water": false,
+    "dist_sensor_m": 90.2
+   },
+   {
+    "node": "J202",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.136,
+    "water": false,
+    "dist_sensor_m": 91.1
+   },
+   {
+    "node": "J196",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.059,
+    "water": false,
+    "dist_sensor_m": 91.3
+   },
+   {
+    "node": "J197",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.082,
+    "water": false,
+    "dist_sensor_m": 94.2
+   },
+   {
+    "node": "J276",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.11,
+    "water": false,
+    "dist_sensor_m": 94.2
+   },
+   {
+    "node": "J301",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.132,
+    "water": false,
+    "dist_sensor_m": 96.5
+   },
+   {
+    "node": "J199",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.292,
+    "water": false,
+    "dist_sensor_m": 98.3
+   },
+   {
+    "node": "J284",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.124,
+    "water": false,
+    "dist_sensor_m": 98.8
+   },
+   {
+    "node": "J196",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.143,
+    "water": false,
+    "dist_sensor_m": 99.5
+   }
+  ],
+  "iii": [
+   {
+    "node": "J225",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.178,
+    "water": false,
+    "dist_sensor_m": 5.6
+   },
+   {
+    "node": "J225",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.115,
+    "water": false,
+    "dist_sensor_m": 6.1
+   },
+   {
+    "node": "J215",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.144,
+    "water": false,
+    "dist_sensor_m": 18.5
+   },
+   {
+    "node": "J217",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.145,
+    "water": false,
+    "dist_sensor_m": 22.8
+   },
+   {
+    "node": "J216",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.397,
+    "water": false,
+    "dist_sensor_m": 30.5
+   },
+   {
+    "node": "J74",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.098,
+    "water": false,
+    "dist_sensor_m": 32.9
+   },
+   {
+    "node": "J240",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.096,
+    "water": false,
+    "dist_sensor_m": 41.5
+   },
+   {
+    "node": "J240",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.13,
+    "water": false,
+    "dist_sensor_m": 41.5
+   },
+   {
+    "node": "J216",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.229,
+    "water": false,
+    "dist_sensor_m": 44.5
+   },
+   {
+    "node": "J75",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.119,
+    "water": false,
+    "dist_sensor_m": 47.2
+   },
+   {
+    "node": "J72",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.128,
+    "water": false,
+    "dist_sensor_m": 51.3
+   },
+   {
+    "node": "J219",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.146,
+    "water": false,
+    "dist_sensor_m": 52.2
+   },
+   {
+    "node": "J73",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.117,
+    "water": false,
+    "dist_sensor_m": 54.0
+   },
+   {
+    "node": "J298",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.06,
+    "water": false,
+    "dist_sensor_m": 54.1
+   },
+   {
+    "node": "J302",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.181,
+    "water": false,
+    "dist_sensor_m": 55.1
+   },
+   {
+    "node": "J73",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.049,
+    "water": false,
+    "dist_sensor_m": 56.8
+   },
+   {
+    "node": "J218",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.064,
+    "water": false,
+    "dist_sensor_m": 57.1
+   },
+   {
+    "node": "J299",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.032,
+    "water": false,
+    "dist_sensor_m": 62.6
+   },
+   {
+    "node": "J303",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.308,
+    "water": false,
+    "dist_sensor_m": 63.8
+   },
+   {
+    "node": "J70",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.124,
+    "water": false,
+    "dist_sensor_m": 69.8
+   },
+   {
+    "node": "J76",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.174,
+    "water": false,
+    "dist_sensor_m": 73.3
+   },
+   {
+    "node": "J200",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.371,
+    "water": false,
+    "dist_sensor_m": 77.5
+   },
+   {
+    "node": "J201",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.164,
+    "water": false,
+    "dist_sensor_m": 81.3
+   },
+   {
+    "node": "J71",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.247,
+    "water": false,
+    "dist_sensor_m": 81.6
+   },
+   {
+    "node": "J198",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.278,
+    "water": false,
+    "dist_sensor_m": 81.8
+   },
+   {
+    "node": "J200",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.25,
+    "water": false,
+    "dist_sensor_m": 82.4
+   },
+   {
+    "node": "J330",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.226,
+    "water": false,
+    "dist_sensor_m": 83.2
+   },
+   {
+    "node": "J223",
+    "grates": 1,
+    "real": true,
+    "drop_m": -0.06,
+    "water": false,
+    "dist_sensor_m": 83.9
+   },
+   {
+    "node": "J330",
+    "grates": 2,
+    "real": true,
+    "drop_m": 0.032,
+    "water": false,
+    "dist_sensor_m": 86.0
+   },
+   {
+    "node": "J275",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.206,
+    "water": false,
+    "dist_sensor_m": 86.6
+   },
+   {
+    "node": "J198",
+    "grates": 2,
+    "real": true,
+    "drop_m": 0.188,
+    "water": false,
+    "dist_sensor_m": 90.2
+   },
+   {
+    "node": "J202",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.136,
+    "water": false,
+    "dist_sensor_m": 91.1
+   },
+   {
+    "node": "J196",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.059,
+    "water": false,
+    "dist_sensor_m": 91.3
+   },
+   {
+    "node": "J197",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.082,
+    "water": false,
+    "dist_sensor_m": 94.2
+   },
+   {
+    "node": "J276",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.11,
+    "water": false,
+    "dist_sensor_m": 94.2
+   },
+   {
+    "node": "J301",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.132,
+    "water": false,
+    "dist_sensor_m": 96.5
+   },
+   {
+    "node": "J199",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.292,
+    "water": false,
+    "dist_sensor_m": 98.3
+   },
+   {
+    "node": "J284",
+    "grates": 0,
+    "real": false,
+    "drop_m": 0.124,
+    "water": false,
+    "dist_sensor_m": 98.8
+   },
+   {
+    "node": "J196",
+    "grates": 1,
+    "real": true,
+    "drop_m": 0.143,
+    "water": false,
+    "dist_sensor_m": 99.5
+   }
+  ]
+ }
+}

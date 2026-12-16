@@ -1,0 +1,32 @@
+{
+ "experiment": "FloodSim/EXP-2026-309",
+ "read_at": "2026-12-16T02:07-02:15Z, THE-COW (Windows, curl/python), no FloodNet or street value read",
+ "window_printed": "2023-08-01 to 2023-11-30; pass-line window 2023-09-22 to 2023-10-12 (2 Oct 2023 +-10 d)",
+ "gauges": {
+  "01311875": {
+   "name": "ROCKAWAY INLET NEAR FLOYD BENNETT FIELD NY",
+   "location_record": {"altitude": 0.0, "vertical_datum": "NAVD88", "altitude_method": "Level or other surveyed method", "altitude_accuracy": 0.01, "construction_date": null, "dated_fields": "none"},
+   "iv_series": {"62620": {"ts_id": "238985 / ceb15056934141e2b073160dc90627aa", "method": "NAVD88 (one method, 2007-10-01 to 2026-12-15)", "approval_2023-08-01_to_2023-11-30": "Approved (A) at every one of 28,584 values", "qualifiers": "none"},
+                  "62619": {"ts_id": "167863 / 7b90dc50c4374e999346f606eaf97e0c", "method": "[NGVD29] (one method, 2007-10-01 to 2026-12-15)", "approval": "Approved at every value"},
+                  "NAVD88_minus_NGVD29_ft": "-1.1 at all 28,584 paired values (constant datum offset through the span)"},
+   "time_series_revisions": "0 notes (any series of this site)",
+   "field_measurements": "378 public records, none in 2023 (water-level field series 62619 ends 2021-03-17)",
+   "data_gaps": "668 single missing 6-min values (12-30 min gaps) spread evenly, 20-55 per week, Aug-Nov 2023; none > 1 h; no change in rate around 2 Oct (W40: 42)",
+   "dated_changes_aug_nov_2023": []
+  },
+  "01311850": {
+   "name": "JAMAICA BAY AT INWOOD NY",
+   "location_record": {"altitude": 0.0, "vertical_datum": "NAVD88", "dated_fields": "none"},
+   "iv_series": {"62620": {"ts_id": "238983 / c023eeac021c4dd486354496c5dbef1b", "method": "NAVD88 (one method, 2007-10-01 to 2026-12-15)", "approval": "Approved at every one of 29,279 values"},
+                  "NAVD88_minus_NGVD29_ft": "-1.1 at every value"},
+   "time_series_revisions": "0 notes",
+   "field_measurements": "6 public records, none in 2023",
+   "data_gaps": "one 12-min gap (2023-11-15)",
+   "dated_changes_aug_nov_2023": []
+  }
+ },
+ "unreachable": "waterdata.usgs.gov (NWIS inventory / station description with REMARKS-GAGE-datum notes, WDFN monitoring-location page): HTTP 403 from CloudFront for this machine, with and without a browser user agent; wdr.water.usgs.gov annual reports WY2023/WY2024: 404 (USGS no longer publishes them there)",
+ "verdict": "UNEXPLAINED",
+ "sources": ["https://api.waterdata.usgs.gov/ogcapi/v1/collections/{monitoring-locations,time-series-metadata,continuous,time-series-revisions,field-measurements,field-measurements-metadata,combined-metadata}", "https://nwis.waterservices.usgs.gov/nwis/iv/ (method and qualifier blocks)", "https://waterservices.usgs.gov/nwis/site/ (expanded, seriesCatalogOutput)"],
+ "raw": "THE-COW C:/Users/kylew/sparc-scratch/tidal-c3/exp309/raw (44 MB incl. value pages); small records copied to benchmarks/tidal/c3/exp309/source"
+}
