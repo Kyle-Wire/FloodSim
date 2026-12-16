@@ -19,3 +19,16 @@ Background. EXP-616: six Rockaway bay-side FloodNet sensors flood 0.29-0.58 m be
 5. **Cost.** Minutes. Standing approval (rule 9).
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 ~18:45Z, cloud CPU, `benchmarks/slr/northeast/exp621_spill_cells.py` -> `results/exp621-result.json`,
+chart `results/exp621-rockaway-spill-cells.png`. **FAIL (0 of 6 narrow).** The prediction was wrong in kind: the six
+hollows are the street grids themselves (0.007-0.11 km²), and their 1 m spill cells are broad street rises 40-315 m
+inland of the sensors, not a bulkhead line on the bay. The bay edge stands higher than the streets' own exit. So no
+over-land path, however fine, reaches these streets at the tide that floods them (1.0-1.2 m at Sandy Hook): the water
+comes from below, through pipes (storm drains or sewers to the bay) or the sand's water table. EXP-620 shows that basin
+counts are not the marker; pipe connection to tidal water is not in open data (outfalls within 500 m: 3-11).
+Re-reading 616 with that in mind (post hoc, DEV, so a candidate, not a result): at all 12 non-creek primary sensors the
+measured onset lies between the two predictors, bathtub ground ≤ z0 ≤ 1 m spill (within 0.03 m at Hamilton Beach's
+lower edge): the land spill is an upper bound on the tide a street needs, its own ground a lower bound. That suggests
+clause 1 should show unconnected low ground as a range class ("may flood from below, through drains or the ground,
+once the tide is above it; not reached over land") instead of "never shown". Its cost on the 172 never-wet sensors:
+bathtub calls 6 of them (3.5 %) vs the screen's 2. Needs a check on sensors not used to find it.
