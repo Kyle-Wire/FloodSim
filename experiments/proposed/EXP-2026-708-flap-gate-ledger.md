@@ -97,3 +97,30 @@ update for an orifice whose downstream node is an outfall (why the upstream dept
 either a FloodSim-side gate (the coupler holds the stage at the gate junction's own level while shut, opening only when
 the pipe head is above the stage) or a SWMM patch, scored on the same single-pipe pair plus K4/K5/K7/K9.
 Chart: project files flood-core/05-exp708a1-gate-orifice.png.
+
+## A2 (16 Dec 2026 ~17:50Z, Core cycle 6; written and pushed before any A2 code is run)
+Seen before writing: the A1 result above; A1's post hoc single-pipe and K7 diagnosis; EXP-713 A2 (the coupler's `held`
+rule drops gated outfalls to their invert and deletes the sea water startStage put behind shut gates, -452 m3 at
+edgemere); EXP-716 (H run: -465 m3 at gated outlet ends in hour 0, same mechanism). No link.c reading is needed for A2:
+A1 showed the SWMM flap orifice into an outfall makes water on a falling stage, so A2 leaves SWMM's gate alone.
+1. **Candidate `gateMirror` (coupler option, off).** A gated outfall's stage, set before EVERY routing step (stepTo's
+   onStep), is min(external level, head of the node upstream of its conduit), never below the invert. While the pipe
+   stands below the tide the outlet end sees the pipe's own water (a dead end: nothing pushed in, no outflow, the flap
+   stays shut); once the pipe head is above the tide the stage is the tide and the gate opens as today. It replaces the
+   `held` rule for the outfalls it covers (a dry node upstream gives the invert, as `held` did; a node at the tide after
+   startStage gives the tide, so the sea water already behind the gate stays). Gated YES stays in the .inp. Off:
+   every run byte-identical.
+2. **Prediction.** Single pipe (200 m, 1.5 m, 120 m3 in, a1-single setup) with the rule applied per step:
+   stage 1.5: J0 at 40 min within 0.01 m of the dead-end control 0.4539 (off 0.9443), leak through the gate <= 1 % of
+   the inflow, raw SWMM |error| <= 1 %; stage 0.4 and 0: J0 within 0.01 m of the control while the pipe stands below
+   the stage; free (-0.2): identical to off. Applied once per 60 s (exchange interval) instead: leak <= 5 %. Falling tide
+   (a1-falling K7 setup, 44 m pipe): out <= in + 0.5 m3 (no water made), raw |error| <= 1 %, J0 empties after the tide
+   drops below it. Compound K4/K5/K7/K9 with the option: every check that passes off passes on; K5, K7, K9 books
+   (fully corrected) within 1 %; K5 sag within 0.03 m of off. Edgemere-type start (startStage + gated): no deletion term
+   (gated outlet ends in hour 0 within 5 % of the S run's +21 m3 instead of H's -465 m3), checked on A3 with run312.
+3. **Pass line.** (a) single pipe: stage 1.5 J0 within 0.01 m of control, leak <= 1 %, raw |error| <= 1 %; free case
+   identical to off; (b) falling tide: out <= in + 0.5 m3 and raw |error| <= 1 %; (c) compound: no passing check fails,
+   K5/K7/K9 fully corrected within 1 %; (d) A3 S + gateMirror: |bookedPct| <= 1 % and no hour-0 deletion; (e) option off
+   byte-identical, npm test passes. Any miss = FAIL, option stays off. A pass does not flip a default (owners' real-box
+   reruns, then Kyle).
+4. **Cost.** Cloud CPU, minutes. No GPU. Standing approval (T1-T2, DEV).
