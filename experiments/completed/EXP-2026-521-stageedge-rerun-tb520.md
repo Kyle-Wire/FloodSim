@@ -12,3 +12,18 @@ Core asked each coastal owner to rerun one saved GPU case with stageEdge on befo
 5. **Cost.** One run, ~0.21-0.42 GPU h by EXP-520's estimate; stop at 0.5 GPU h (no verdict). CPU check ~15 min.
 
 ## Result (append only, never edit the lines above)
+
+### Result (16 Dec 2026 ~09:00Z): answered on CPU, T2; GPU run withdrawn, 0 GPU h
+Prepared as section 3 (project TIDE-edgemere-2025-10-30-TB521 = TB520 + `stageEdge` on, plus `ckEvery` 4 min for more checkpoints; FloodSim boska2 88febcd; `batch.mjs --check --require utilities` rc 0; stub-GPU build on the batch page gave .inp fe923cc1...c76, byte-identical to TB520's, cityDrains OK, stageEdge read true; exp.py proposed/approved, run id FLOOD-NYC-20261216-0001 from tools/os/runs.py (CHI c8bfff4; it warned "catalog not refreshed (FileNotFoundError)", the scratch copy has no catalog db path). While it waited third in the GPU queue, a CPU check by EXP-710's method answered the question, and the coordinator withdrew the GPU run (09:02Z); the waiter left the queue before any GPU use and the manifest is cancelled.
+
+CPU check (scratch tool, benchmarks/compound/results/exp521/scripts/, not part of the app): TB520's (stageEdge off) checkpoint at t = 43,802 s (tide 0.738 m, above the ground at 357 of the 362 edge cells) loaded into GPUSolver (SwiftShader WebGPU, no graphics card) with stageEdge off and on, and into CPUSolver (fp64), core options only (grid, mask, Manning, stage cells, edge BCs; no rain, infiltration, inlets or sinks); each advanced 1 s (CPU 11 steps) from the same h, hu, hv and stage. Ratio = GPU depth change / CPU depth change per cell (cells with |CPU change| > 1e-5 m).
+
+| Cells | Scored | GPU/CPU median (p05-p95; range) | Within 0.98-1.02 | max abs GPU - CPU depth |
+|---|---|---|---|---|
+| stage-edge cells | 353 of 362 | 0.9996 (0.9906-1.0076; 0.985-1.018) | 100 % | 3.5e-7 m |
+| 1 row inside | 357 | 0.9996 (0.9945-1.0033) | 100 % | 3.6e-7 m |
+| 2 rows inside | 357 | 0.9999 (0.9987-1.0013) | 100 % | 3.4e-7 m |
+
+stageEdge off and on gave identical numbers in every cell. Reason: stageEdge changes only the outer ghost layer on a wall-bounded side (src/kernels.wgsl.js, the stage branch: without it a wall-mirrored side gives the outer layer the second interior cell's velocity). On the edgemere box `sideBC` makes all four sides free outflow, and the stage cells (250 on the north/bay side, 112 on the west) have no walls, so both layers already take the edge cell's velocity. Pass line as written: the ratio item holds (100 % within 0.98-1.02, with it on and off); the A5 and combined-balance items were not run (no GPU run; expected change 0 if the run is deterministic). Per-cell table: results/exp521/ghost-TB520-1.json (cellTable).
+
+Decision: stageEdge is a no-op on free-outflow stage edges; this compound case cannot test it. Core needs a wall-bounded stage case for the default-flip evidence. Caveats: core solver options only; one state (TB520 kept one checkpoint); one 1 s advance.
