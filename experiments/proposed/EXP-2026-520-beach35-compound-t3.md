@@ -22,4 +22,8 @@ Why this and not a lighter test: EXP-516/517/519 answer rain share in the networ
 - Build identity (replaces the single sha check in section 3): the same worktree built with gutterDrop OFF must give .inp sha256 fe923cc1...c76 (build B); the run build is then the gutterDrop 0.3 build (310 saw d4563936...), recorded in the result. Any other difference: stop.
 - Replay window: the app's dated replay runs from 12 h before to 6 h after the edge gauge peak (app/map.js padForSurge), about 07:54Z 30 Oct to 01:54Z 31 Oct, not 13:00-23:00Z. Accepted as is (no code change). Before queuing, estimate GPU time by scaling TR2 (EXP-304, same window rule, 0.41 GPU h) by wet-cell count of the edgemere box vs Hamilton; if either run is estimated > 0.5 GPU h, do not queue and report. The 0.5 GPU h stop per run stays.
 
+## A3 (16 Dec 2026 ~02:36Z, before any build or run; tidal EXP-310 closed 27f6388, printed items only)
+- 310 holds J216 and flags six real basins on J225's tree (J216, J303, J221, J222, J315, J261). gutterDrop 0.3 moves only synthetic gutter points (J341, J274, J326), not these, so it does not test J216. As tidal does for 305: print J216 + J303's share of grate exchange near the sensor for CB and TB; if > 50 %, label the result "grate-placement-sensitive". No role in the line.
+- The build must be opened with `?utilities=all` (else the 263-node synthetic fallback); cityDrains check stays.
+
 ## Result (append only, never edit the lines above)
