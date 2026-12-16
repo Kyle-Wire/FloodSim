@@ -34,6 +34,8 @@ for (const [id, s] of Object.entries(CO)) {
 const t0 = Date.parse(mode ? '2018-10-05T00:00Z' : '2018-10-09T00:00Z'), t1 = Date.parse('2018-10-11T06:00Z'), dt = stableDt(g);
 console.log(`grid ${g.nx}x${g.ny}, dt ${dt.toFixed(2)} s, ${((t1 - t0) / 1000 / dt) | 0} steps`);
 const wall0 = Date.now();
+// --coast-series: keep the level every 6 min at every cell with bed between -3 and +6 m (marks and box edges read it)
+const band = rest.includes('--coast-series') ? Int32Array.from([...g.z.keys()].filter(k => g.mask[k] && g.z[k] > -3 && g.z[k] < 6)) : null, bandRows = [], bandT = [];
 let forceFn;
 if (mode) {
   const b = readFileSync(era5Path), n = b.readUInt32LE(0), h = JSON.parse(b.subarray(4, 4 + n).toString()), plane = h.nt * h.ny * h.nx;
@@ -41,7 +43,7 @@ if (mode) {
   const bg = { ...h, t0: Date.parse(h.t0), dtH: h.dt_h, u10: all.subarray(0, plane), v10: all.subarray(plane, 2 * plane), msl: all.subarray(2 * plane) };
   forceFn = hybridForcing(g, T, bg, mode);
 }
-const s = runStorm(g, T, t0, t1, { dt, forceFn, onProgress: (f) => console.log(`progress ${(100 * f).toFixed(1)} %  ${((Date.now() - wall0) / 1000).toFixed(0)} s`), sampleS: 360, onSample: (t, st) => { for (const G of Object.values(gauge)) G.series.push([t, st.eta[G.k]]); } });
+const s = runStorm(g, T, t0, t1, { dt, forceFn, onProgress: (f) => console.log(`progress ${(100 * f).toFixed(1)} %  ${((Date.now() - wall0) / 1000).toFixed(0)} s`), sampleS: 360, onSample: (t, st) => { for (const G of Object.values(gauge)) G.series.push([t, st.eta[G.k]]); if (band) { bandT.push(t); const r = new Float32Array(band.length); for (let q = 0; q < band.length; q++) r[q] = st.eta[band[q]]; bandRows.push(r); } } });
 console.log(`ran in ${((Date.now() - wall0) / 1000).toFixed(0)} s`);
 
 // total level = model surge + predicted tide + pre-storm anomaly (mean obs - pred, 6-8 Oct)
@@ -75,5 +77,9 @@ writeFileSync(`${outDir}/michael-regional-${tag}.json`, JSON.stringify({ summary
 // peak field for later use (EXP-413 reads it only if 412 passes)
 const pk = new Float32Array(s.etaMax), tm = new Float32Array(s.tMax.map(x => x / 3600));
 writeFileSync(`${outDir}/michael-etamax-${tag}.bin`, Buffer.concat([Buffer.from(pk.buffer), Buffer.from(tm.buffer)]));
+if (band) {
+  const head = Buffer.from(JSON.stringify({ n: band.length, nt: bandT.length, t0: bandT[0], dtS: 360, note: 'Int32 cells, then Float32 eta [time][cell] (model surge, m, from rest at 0)' }).padEnd(256, ' '));
+  writeFileSync(`${outDir}/michael-coast-${tag}.bin`, Buffer.concat([head, Buffer.from(band.buffer), ...bandRows.map(r => Buffer.from(r.buffer))]));
+}
 console.log(JSON.stringify(summary.core), summary.verdict);
 for (const [id, r] of Object.entries(res)) console.log(id, r.name.padEnd(18), 'model', r.model_peak, 'obs', r.obs_peak, 'miss', r.miss, 'lag', r.lag_h, 'h', CORE.includes(id) ? `loo ${r.loo_miss}` : '(far)');
