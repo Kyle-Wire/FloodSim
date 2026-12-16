@@ -60,7 +60,7 @@ whether thin-sheet advance over flat streets is too slow (compound path check, s
 | FloodSim/EXP-2026-201 | Inlet positions explain the too-deep group; drains-off bound for the too-dry sites | T3 (CPU) | Street ponding | done 12 Dec: P1 fail as written (corner = real at all 3), P2 inlets not ruled out |
 | FloodSim/EXP-2026-202 | Intake per real basin too high (Bell) without undoing Linden | T3 (CPU) | Street ponding | done 12 Dec: FAIL (Bell 4.9 in at x0.25, Linden +4.1); intake cut dropped as a global fix |
 | FloodSim/EXP-2026-203 | 2 m ground erases kerb pockets at the sensors | T1 (static) | Street ponding | done 12 Dec: dropped at Bell, Wallabout (1 m holds 0 in more) |
-| FloodSim/EXP-2026-204 | Full or backing-up sewer at the too-dry sensors (H4) | T3 (CPU) | Street ponding | approved 12 Dec (coordinator 07:44Z, Kyle card 13:43Z); step 0 pass; 6 runs launching |
+| FloodSim/EXP-2026-204 | Full or backing-up sewer at the too-dry sensors (H4) | T3 (CPU) | Street ponding | done 16 Dec: FAIL (half pipes wet Bell 9.8 in but Wallabout 5.5 vs 18.1, Linden 14.6); H4 dropped as a global fix |
 
 ## 6. Approved Experiment Queue
 
@@ -167,8 +167,15 @@ Owner: the ponding thread ("Improve street ponding under the new standard" from 
 - EXP-2026-202 (12 Dec): intake per real basin x0.5/x0.25 FAILS (Bell best 4.9 in vs 11.1; Linden +4.1 in at x0.25;
   Wallabout dry throughout). Too-dry sites now point at the 2 m ground at the sensor and sensor position (H5, H7).
   Chart `figures/10-exp202-intake-cut.png`. EXP-203 (static): 1 m ground holds no more than 2 m at the sensors; listed points sit 15-17 in above the nearest low at Bell and Wallabout. Next: EXP-2026-204, sewer state (H4).
-- Hypotheses H1-H7 in STAGES-1-4.md. Next: EXP-2026-201 (CPU replay: assumed vs corner vs real inlets at Linden,
-  Wallabout, Bell, plus drains-off bound at the two too-dry sites). EXP-2026-202 (pond intake law) only if 201's bound allows.
+- EXP-2026-204 (12-16 Dec): a pipe-coupled CPU replay (diag/exp204, SWMM + Coupler shim, tide at Linden) reproduces the
+  GPU runs (Bell 7.14 vs 7.13 in, J103 head within 2 mm). With real basins and full pipes Bell and Wallabout stay dry
+  (0.05 in); halving every pipe wets Bell to 9.8 in (sensor 11.1) but Wallabout only 5.5 (18.1) and floods Linden to
+  14.6. FAIL; H4 dropped as a global fix. Chart `figures/12-exp204-sewer-state.png`.
+- Cycle 1 under the standard CLOSED 16 Dec (201-204). Hypotheses left: H3 thin-film/early wetting, H6 rain burst, H7
+  sensor position/datum (Wallabout and Bell listed points 15-17 in above the nearest low). FLD-E4 grate guard open.
+  Next cycle, proposals to write first: EXP-205 (T0 static, standing approval) count synthetic grates on water cells or
+  > 0.3 m below their street node over the 10 ponding boxes and compound's boxes; EXP-206 (T1) sensor position and
+  datum at Bell and Wallabout from FloodNet metadata vs the street model (H7).
 
 ## Tidal (sunny-day flooding)
 Owner: the tidal thread (last: "Build and test tidal flooding"). Record: `benchmarks/tidal/FASTLOOP.md` (through A6.1), open PR 53.

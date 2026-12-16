@@ -127,3 +127,21 @@ Linden 14.6 > 8.0). Wallabout's sensor cell wet only ~1 h (4.2 in at 15.5 h, dry
 tide boundary (20,181 m3 net in over the edge), so Linden P vs EXP-201 is not like-for-like; C gives the comparison.
 Under A2 the reading waits for C (P - C per site). Wallabout is >6 in short under P: H4 as "half-size pipes" is
 dropped there regardless of C.
+
+### Result (scored 16 Dec 2026; runs ended 12 Dec 22:18:19Z ALL_DONE rc=0; device a1bf6d5)
+| Site | Sensor | P (x0.5) | C (x1) | P - C | Forecast C | Surcharged nodes P / C | Backflow near sensor P / C (m3) |
+|---|---|---|---|---|---|---|---|
+| Bell | 11.1 | 9.84 | 0.05 | 9.79 | 0-5 (held) | 65 / 0 | 212 / 0 |
+| Wallabout | 18.1 | 5.49 | 0.05 | 5.44 | 0-2 (held) | 57 / 2 | 101 / 0 |
+| Linden | 0 (unconf.) | 14.61 | 5.84 | 8.77 | 5-6.5 (held) | 20 / 0 | 18 / 0 |
+Books close <= 3e-9 m3; SWMM continuity -0.02 to -0.09 %; no SWMM flooding in any run.
+
+**Verdict: FAIL on the pass line** (needs Bell AND Wallabout within 4 in with Linden <= 8.0: Bell is within 1.3 in, but
+Wallabout is 12.6 in short and Linden rises to 14.6 in). Under A2 the whole effect is the halving (P - C 5.4-9.8 in at
+all three); the coupled full-size pipes with real basins leave Bell and Wallabout dry. H4 as a uniform undersized
+sewer is DROPPED as a global fix: it wets the too-dry sites only by flooding the too-deep one. Wallabout drops out of H4
+entirely (> 6 in short). What it shows: Bell's sensor answers downstream capacity (backflow 212 m3 within 60 m, sensor
+peak 20:19Z), so Bell is pipe-limited in the model when the pipes are small, and it is the only site where a sewer
+state fits. No follow-up from 204 by itself (pass line). Arm O unscored (A1 design fault).
+Also: the three C forecasts held, and the coupled real-basin replay at Linden (5.84) agrees with EXP-201's free-sink
+real arm (5.48), so EXP-201's Linden reading stands with pipes and tide.
