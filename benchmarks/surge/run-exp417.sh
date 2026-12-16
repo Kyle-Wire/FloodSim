@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 # EXP-2026-417 A1 (coordinator cmsg_013HE6sc1CeGVyUp17zsv9Um87NRMMbZj1xH9YPydoCZxY, cap 1.8 GPU h): Westport S7E0
-# (stageEdge off, run FLOOD-VDSANDYM-20261216-0001) then S7E (stageEdge on, -0002), one commit (PR 93 + 296bcd9 wiring).
+# (stageEdge off, run FLOOD-VDSANDYM-20261216-0005) then S7E (stageEdge on, -0002), one commit (PR 93 + 296bcd9 wiring).
 # Each job waits its own turn in the one GPU queue (CHI c8bfff4 wait_for_gpu.sh, SPARC_EXP + SPARC_RUN_ID), each is cut
 # at 0.85 h wall so the pair stays under 1.8 GPU h. Checks after each: rain matches the saved S7, no river inflow entry,
 # no "Land cover unavailable"/missing rain frames. Heartbeat every 20 min; ALL_DONE / FAILED closes the log.
 #   powershell Start-Process detached: bash benchmarks/surge/run-exp417.sh
 set -uo pipefail
 FS="$(cd "$(dirname "$0")/../.." && pwd)"; CHI="${CHI:-/c/Users/kylew/Desktop/CHI-exp417}"
-LOGS="${SPARC_LIVE_LOGS:-/c/Users/kylew/sparc-live/logs}"; LOG="$LOGS/Flood--FLOOD-VDSANDYM-20261216-0001.log"
+LOGS="${SPARC_LIVE_LOGS:-/c/Users/kylew/sparc-live/logs}"; LOG="$LOGS/Flood--FLOOD-VDSANDYM-20261216-0005.log"
 export SPARC_EXP=FloodSim/EXP-2026-417 SPARC_LIVE_LOG="$LOG"
 export FLOODSIM_OSM_DIR="${FLOODSIM_OSM_DIR:-C:/Users/kylew/sparc-data/osm}"
 SITE=CT-1371--1835; LL=41.147/-73.365
 PROJ="${FLOODSIM_PROJECTS:-$HOME/Documents/FloodSim Projects}"
-JOBS=("S7E0 FLOOD-VDSANDYM-20261216-0001 off" "S7E FLOOD-VDSANDYM-20261216-0002 on")
+JOBS=("S7E0 FLOOD-VDSANDYM-20261216-0005 off" "S7E FLOOD-VDSANDYM-20261216-0006 on")
 RUNS() { python -X utf8 "$CHI/tools/os/runs.py" "$@" --by "storm surge EXP-417 runner" 2>&1 | tee -a "$LOG"; }
 say() { echo "$(date -u +%FT%TZ)  $*" | tee -a "$LOG"; }
 rc=9; hb=; cur=
