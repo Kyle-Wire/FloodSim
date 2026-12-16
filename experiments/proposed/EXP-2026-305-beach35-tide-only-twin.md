@@ -41,4 +41,19 @@ cells within 5 m minus point lidar, floor 0; wet = read >= 2 in).
    jobs already queued. Detached, checked every ~45 min. Compound reuses the build and this run as the tide-only twin
    for its Beach 35 rain+tide T3 (30 Oct 2025), which is a separate approval.
 
+## A1 (16 Dec 2026 ~02:40Z, before any run; after EXP-310, no Beach 35 depth read)
+- EXP-310 (a) and (b) hold: the options-off edgemere build is the CR network (sha b364cfb6), and A1 options give fe923cc1
+  with J225 -> J240 -> J330 -> J331 -> O331X (ROC-651, 68.9 m, 2 x 3.89 x 1.83 m, crown -1.255 m). The run may queue.
+- EXP-310 (c) found flagged grates on the J225 tree, so by section 4 this run uses gutterDrop 0.3, the same build as
+  compound's EXP-520 CB/TB (d4563936). EXP-310 also showed gutterDrop moves only synthetic gutter points: the six flagged
+  REAL basins on the tree (J216 0.40 m below its node, 30.5 m from the sensor; J303 0.31 m, 63.8 m; J221, J222, J315,
+  J261) are unchanged, and the J225 path is unchanged. So the guard is applied as the line says but does not test them.
+- Added to the printout (no role in the verdict): tide inflow through J216 and J303 at the sensor pocket, as a share of
+  all grate exchange within 100 m. If J216 + J303 carry more than half of it, the result is labelled
+  "grate-placement-sensitive" and any verdict carries that label; testing those grates is a new proposal, not this run.
+- Code: FloodSim claude/project-thread-c3zw4v = PR 87 + PR 90 + PR 88 merged (drainage.js: PR 73's real-grate
+  shoreWater guard and PR 88's gutterDrop kept together). NYC DEP drains open with ?utilities=all (research run, as
+  every CR run so far). No run id: THE-COW has no tools/os yet; Live log Flood--tidal-b35.log by hand.
+- Prediction and pass line unchanged.
+
 ## Result (append only, never edit the lines above)
