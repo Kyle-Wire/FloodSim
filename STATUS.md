@@ -287,6 +287,9 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
   - EXP-2026-709: rating scorer flags side loss per step (`outletShare`, `sideLoss`, no verdict change); runners print "Land cover unavailable". EXP-2026-711: verify.mjs `cityDrains` checks city basins delivered through the drawer layer (hash in the city form; `--city`, `--city-hash`, `--city-points`).
   - Ponding EXP-210's "outfall joins differ from EXP-706 B": no difference. It compared against the first T0 table; the A1 join lists (CHI claude/core-exp706a1-1797385600) match its builds id for id at Linden, W 125th, E 108th, Gun Hill.
   - Next queue: 708 A1 (gateOrifice option, K4/K5/K7/K9 + single pipe); THE-COW `test:gpu` for 707/710; T1 look at smooth 10 m ramps 3-4.5 % above the from-rest weir, and stepEnergy acting on uphill subcritical faces of smooth slopes (reviewer note 4); FLD-E2.
+- **Cycle 5 (16 Dec, thread "Fix shared FloodSim solver faults, cycle 5", branch fkopqq on uuzfjw = PR 93).**
+  - EXP-2026-708 A1 FAIL: `gateOrifice` (toINP, off) writes a gated outfall as junction + flap SIDE orifice + ungated outfall. Held tide fixed (single pipe J0 0.454 m = dead-end control, off 0.944; K5 corrected books -73.8 -> -1.3 %), sandbox checks all still pass, but raw SWMM books fail the pass line (K5 +15 %) and on a FALLING tide SWMM makes water through the orifice (single pipe 12 m3 in, 25.5 out; K7 -1.2 -> -5.2 %). Option stays off. Next: A2, why the gate junction is pinned to the outfall depth (link.c / dynwave.c), then a FloodSim-side gate or a SWMM patch.
+  - EXP-2026-711 A1: verify.mjs `--city-points` reads raw NYC basin records (the_geom, longitude/latitude) and matches by position, not hash (ponding's report). rt2/score.mjs reports `outletShare` (river's report; rt3/p2 field was empty).
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads

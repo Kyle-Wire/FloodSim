@@ -355,6 +355,27 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
   check('outfallStubNode rejects an unknown kind', threw);
 }
 
+// ---- gate orifice (Core EXP-2026-708 A1): a gated outfall becomes junction + flap-gated orifice + ungated outfall
+{
+  const { toINP, DESIGN_DEFAULTS } = await import('../src/drainage.js');
+  const nd = (name, x, o) => ({ name, p: [x, 5], ground: 2, inletFine: [], grateOpen: [], grateCrest: [], ...o });
+  const mk = (gated) => ({ nodes: [nd('J0', 50, { invert: 0.0, depth: 2 }), nd('O1', 10, { invert: -0.8, depth: 0.5, outfall: true, toStream: true, outfallType: 'FREE', gated }),
+    nd('J1', 60, { invert: 0.1, depth: 2 }), nd('X1', 99, { invert: -0.5, depth: 0.5, outfall: true, offsite: true, outfallType: 'NORMAL' })],
+    pipes: [{ name: 'C0', from: 0, to: 1, L: 40, D: 0.6, inOffset: 0, outOffset: 0.1 }, { name: 'C1', from: 2, to: 3, L: 39, D: 0.45, inOffset: 0, outOffset: 0 }], opts: { ...DESIGN_DEFAULTS } });
+  const g = { x0: 0, y1: 10, dx: 1 }, sec = (t, h) => (t.split('[' + h + ']')[1] ?? '').split('\n\n')[0].split('\n').filter(l => l && !l.startsWith(';;')).map(l => l.trim().split(/\s+/));
+  check('gateOrifice: a network with no gated outfall writes the same .inp', toINP(mk(false), g, { gateOrifice: true }) === toINP(mk(false), g));
+  const on = toINP(mk(true), g, { gateOrifice: true }), off = toINP(mk(true), g), cond = Object.fromEntries(sec(on, 'CONDUITS').map(a => [a[0], a]));
+  const orf = sec(on, 'ORIFICES'), xs = Object.fromEntries(sec(on, 'XSECTIONS').map(a => [a[0], a])), outf = Object.fromEntries(sec(on, 'OUTFALLS').map(a => [a[0], a]));
+  const jn = sec(on, 'JUNCTIONS').find(a => a[0] === 'O1_g');
+  check('gateOrifice: pipe ends at O1_g; flap SIDE orifice O1_G to O1 (Cd 0.65); O1 ungated; X1 untouched; option off still Gated YES',
+    cond.C0[2] === 'O1_g' && +cond.C0[6] === 0.1 && cond.C1[2] === 'X1' && orf.length === 1 && orf[0].join(' ') === 'O1_G O1_g O1 SIDE 0 0.65 YES 0' &&
+    outf.O1.at(-1) === 'NO' && sec(off, 'OUTFALLS').find(a => a[0] === 'O1').at(-1) === 'YES' && !/\[ORIFICES\]/.test(off) && jn && +jn[1] === -0.8 && +jn[2] === 2.8, JSON.stringify({ C0: cond.C0, orf, jn }));
+  check('gateOrifice: orifice rise = pipe D, Cd x area = pipe area; node on the map', xs.O1_G[1] === 'RECT_CLOSED' && +xs.O1_G[2] === 0.6 && Math.abs(0.65 * 0.6 * xs.O1_G[3] - Math.PI / 4 * 0.36) < 2e-3 &&
+    sec(on, 'COORDINATES').some(a => a[0] === 'O1_g'), JSON.stringify(xs.O1_G));
+  const st = toINP(mk(true), g, { gateOrifice: true, outfallStub: 2 });
+  check('gateOrifice with outfallStub: no stub on the gated pipe (it no longer sees the stage)', !/O1_s0/.test(st) && sec(st, 'CONDUITS').find(a => a[0] === 'C0')[2] === 'O1_g');
+}
+
 // ---- site-record design storms (where Atlas 14 has none)
 {
   const { fitGEV, gevQuantile, pdsToAms, wettest24, recordStorm, annualMaxima24h } = await import('../src/storm.js');
