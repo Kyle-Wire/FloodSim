@@ -26,4 +26,7 @@ Why this and not a lighter test: EXP-516/517/519 answer rain share in the networ
 - 310 holds J216 and flags six real basins on J225's tree (J216, J303, J221, J222, J315, J261). gutterDrop 0.3 moves only synthetic gutter points (J341, J274, J326), not these, so it does not test J216. As tidal does for 305: print J216 + J303's share of grate exchange near the sensor for CB and TB; if > 50 %, label the result "grate-placement-sensitive". No role in the line.
 - The build must be opened with `?utilities=all` (else the 263-node synthetic fallback); cityDrains check stays.
 
+## A4 (16 Dec 2026 ~02:50Z, before any build or run; replaces A2's gutterDrop item)
+- gutterDrop OFF for CB and TB. Reasons, all seen before any run: (1) the app cannot set it (PR 88 has it only as a src/drainage.js option, no input in map.html/map.js; 310's build used a scratch hook), so it would need new code on the run branch; (2) 310 shows it moves only synthetic gutter points (J341, J274, J326), none on the J225 path, and leaves the six flagged real basins (J216 etc.) where they are, so turning it on does not address what 310 flagged. The run build is therefore build B (.inp fe923cc1...c76) and A2's two-build identity check reduces to that one sha. A3's J216 + J303 grate-share label carries the J216 question instead.
+
 ## Result (append only, never edit the lines above)
