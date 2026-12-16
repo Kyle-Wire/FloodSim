@@ -64,6 +64,8 @@ export class SWMM {
     this._shaftNodes = [...crowns].map(([name, crown]) => [this.index('NODE', name), crown]).filter(([i]) => i >= 0);
     this._edges = edges.map(e => ({ ...e, i: this.index('NODE', e.outfall) })).filter(e => e.i >= 0);
     this._minSurf = minSurfArea; this.shaft = { start: this.shaftVolume(), end: null, edgeStart: this.edgeHalfVolume(), edgeEnd: null };
+    const sj = startJump(inp, (name) => { const i = this.index('NODE', name); return i >= 0 ? this.node('DEPTH', i) : NaN; });
+    this.shaft.startJump = sj.m3; this.shaft.startJumpSkipped = sj.skipped;
   }
   /**
    * Water (m³) standing above the crown in the junctions' shafts. SWMM since 5.1.013 leaves the volume it holds at
@@ -137,8 +139,52 @@ function shaftCorrection(block, row, shaft) {
   const ins = ['Dry Weather Inflow', 'Wet Weather Inflow', 'Groundwater Inflow', 'RDII Inflow', 'External Inflow', 'Initial Stored Volume'].reduce((a, l) => a + (row(l) ?? 0), 0) * 1000;
   const err = Number(block.match(/Continuity Error \(%\)[ .]+(-?[\d.]+)/)?.[1] ?? NaN), d = (shaft.end ?? 0) - (shaft.start ?? 0);
   const e = (shaft.edgeEnd ?? 0) - (shaft.edgeStart ?? 0); // EXP-2026-702: the outfall half filled by the imposed stage
-  return { shaftStartM3: +(shaft.start ?? 0).toFixed(3), shaftEndM3: +(shaft.end ?? 0).toFixed(3), correctedPct: ins > 0 ? +(err - 100 * d / ins).toFixed(3) : null,
+  const out = { shaftStartM3: +(shaft.start ?? 0).toFixed(3), shaftEndM3: +(shaft.end ?? 0).toFixed(3), correctedPct: ins > 0 ? +(err - 100 * d / ins).toFixed(3) : null,
     edgeHalfM3: +e.toFixed(3), fullyCorrectedPct: ins > 0 ? +(err - 100 * (d - e) / ins).toFixed(3) : null };
+  // Core EXP-2026-717: water the first routing step adds to storage that Initial Stored Volume never held (startJump)
+  if (Number.isFinite(shaft.startJump)) {
+    out.startJumpM3 = +shaft.startJump.toFixed(3);
+    out.bookedPct = ins > 0 ? +(err - 100 * (d - e - shaft.startJump) / ins).toFixed(3) : null;
+  }
+  return out;
+}
+
+const SLOT_CROWN_CUTOFF = 0.985257; // dynwave.c, SLOT surcharge
+/** Flow area (m²) as dynwave stores it at a conduit end (dwflow.c getArea): full area plus the Preissmann slot (Sjoberg
+ *  width, getSlotWidth) above the crown under SLOT; xsectArea below. CIRCULAR and RECT_CLOSED only. */
+export function slotArea(shape, H, W, y, slot = true) {
+  if (!(y > 0) || !(H > 0)) return 0;
+  if (y < H || !slot) return xsectArea(shape, H, W, Math.min(y, H));
+  const yn = y / H, wMax = shape === 'CIRCULAR' ? H : W;
+  const w = yn < SLOT_CROWN_CUTOFF ? 0 : yn > 1.78 ? 0.01 * wMax : wMax * 0.5423 * Math.exp(-Math.pow(yn, 2.4));
+  return xsectArea(shape, H, W, H) + (y - H) * w;
+}
+
+/**
+ * Core EXP-2026-717: SWMM's start state is not its own storage rule. At swmm_start each conduit gets the average of its
+ * end depths, each capped at full, and volume a(ybar)·L (flowrout.c initLinkDepths/initLinks), which Initial Stored
+ * Volume books. The first dynwave step stores (a1 + a2)/2·L with the slot above the crown (dwflow.c). The difference
+ * appears in step 1 with no flow booked (EXP-2026-716: 41 of A3's ~52 m³ residual with startStage). Computed here from
+ * the start node depths (m³, + = storage the books never held). Shapes other than CIRCULAR / RECT_CLOSED are skipped
+ * and counted. Reading only: no flow or depth changes.
+ */
+export function startJump(inp, depthOf) {
+  const sec = (h) => (inp.split(new RegExp('\\[' + h + '\\]'))[1] ?? '').split(/\n\s*\[/)[0].split('\n').map(l => l.trim()).filter(l => l && !l.startsWith(';')).map(l => l.split(/\s+/));
+  const opt = new Map(sec('OPTIONS').map(a => [a[0].toUpperCase(), (a[1] ?? '').toUpperCase()]));
+  const slot = (opt.get('SURCHARGE_METHOD') ?? 'EXTRAN') === 'SLOT', elevOffsets = opt.get('LINK_OFFSETS') === 'ELEVATION';
+  const inv = new Map(['JUNCTIONS', 'OUTFALLS', 'STORAGE', 'DIVIDERS'].flatMap(h => sec(h).map(a => [a[0], Number(a[1]) || 0])));
+  const xs = new Map(sec('XSECTIONS').map(a => [a[0], { shape: a[1], H: Number(a[2]) || 0, W: Number(a[3]) || 0, barrels: Number(a[6]) || 1 }]));
+  let m3 = 0, skipped = 0;
+  for (const a of sec('CONDUITS')) {
+    const x = xs.get(a[0]); if (!x) continue;
+    if (x.shape !== 'CIRCULAR' && x.shape !== 'RECT_CLOSED') { skipped++; continue; }
+    const L = Number(a[3]) || 0, end = (node, o) => { const off = elevOffsets ? (Number(o) || 0) - (inv.get(node) ?? 0) : (Number(o) || 0); return depthOf(node) - Math.max(0, off); };
+    const y1 = Math.max(0, end(a[1], a[5])), y2 = Math.max(0, end(a[2], a[6]));
+    if (!Number.isFinite(y1) || !Number.isFinite(y2)) { skipped++; continue; }
+    const yBar = 0.5 * (Math.min(y1, x.H) + Math.min(y2, x.H));
+    m3 += L * x.barrels * (0.5 * (slotArea(x.shape, x.H, x.W, y1, slot) + slotArea(x.shape, x.H, x.W, y2, slot)) - xsectArea(x.shape, x.H, x.W, yBar));
+  }
+  return { m3, skipped };
 }
 
 /** From .inp text: each junction's crown (m above its invert: the highest conduit top at it, LINK_OFFSETS DEPTH) and
