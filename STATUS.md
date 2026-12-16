@@ -280,6 +280,19 @@ Owner: the ponding thread ("Improve street ponding under the new standard" from 
     own rule: the listed-cell read stays official, the low-point read second.
   - Next (cycle 5): one model box over the Wallabout valley floor covering Wallabout, Lee/Middleton and Walton/Marcy with
     real basins (do all three read ~0 like Wallabout? T0/T2) before any trunk or tide run. Cycle 4 CLOSED 16 Dec.
+- Cycle 5 (16 Dec, thread "Model the whole Wallabout valley", EXP-215 to 217; branch claude/project-thread-ghkhce, includes
+  PR 108). Chart `figures/19-exp215-valley-catchments.png`.
+  - EXP-215 (T0, cloud, static): the valley floor holds ten FloodNet sensors; two "dry" rows (Marcy/Flushing, Marcy/Ellery)
+    were removed sensors (FloodNet kb2e-tjy3), so 8 deployed: 6 wet, 2 dry. On 3DEP 1 m with buildings as walls the floor
+    is one 13.3 ha bowl (spill 3.96 m); the measured pools are separate sub-hollows, Throop's full to 3 cm under its saddle
+    (3.72 m: a fix can't buy more than ~19 in there). Harrison, dry, 150 m away on lower ground, is not explained by ground.
+    84 % of Throop's upper-bound (fill-and-spill) catchment lies outside its 600 m box; EXP-208's 95 % used 10 m ground
+    without buildings. Basins at 2 cm head take 29.7 mm/h on the box's view against 29.3 mm in the peak hour (knife edge).
+  - EXP-217 (T0, residual gate, 10 DEV rows): box-cut share and catchment size not found (planted power 0.125: no
+    verdict); sign opposite (valley-floor sites read too WET in their boxes). Box cut is not a fleet-wide lever.
+  - EXP-216 (T3, GPU, approved <= 2 GPU h, A1 odds 40 %): one 2.6 x 2.6 km box over the valley, real basins, 30 Oct 2025;
+    probe first, full run only if it projects <= 1.8 GPU h. Running on THE-COW from 16 Dec ~19:15Z.
+  - Data note for every thread: drop FloodNet rows for sensors removed before the storm before any wet/dry count.
 
 ## Tidal (sunny-day flooding)
 Owner: "Improve tidal flooding with the fixed drain books" (cycle 4, from 16 Dec 16:34Z; cycle 3 was "Improve tidal flooding for the Northeast"; EXP 300s; cycle 2 was "Improve tidal flooding, cycle 2"). Record: `benchmarks/tidal/FASTLOOP.md` (through A7.1),
