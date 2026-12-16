@@ -1,0 +1,212 @@
+diff -ruN base/dynwave.c pat6/dynwave.c
+--- base/dynwave.c	2026-12-16 17:46:01.434399014 +0000
++++ pat6/dynwave.c	2026-12-16 17:58:36.941020952 +0000
+@@ -86,6 +86,23 @@
+ 
+ static double  Omega;                  // actual under-relaxation parameter
+ static int     Steps;                  // number of Picard iterations
++#ifdef FLAP_DEAD_END
++// FloodSim EXP-2026-708 A4: a flap-gated outfall behaves as a dead-end junction while its gate is shut
++static char*   FdeShut = NULL;         // 1 while the gate is shut (end depth from its own volume balance)
++static char*   FdeNew  = NULL;         // 1 if it shut during the current step (integrate from FdeY0)
++static double* FdeY0   = NULL;         // end depth at the moment it shut (ft)
++static double* FdeQ    = NULL;         // gate discharge to the receiving water this iteration (cfs)
++static double* FdeNet  = NULL;         // net inflow to the end node this iteration (cfs)
++static double* FdeOldNet = NULL;       // net inflow at the end of the last step (cfs)
++static double* FdeOldQ = NULL;         // unused spare
++static double* FdeClipS = NULL;
++static double* FdeClip = NULL;         // volume made by clipping y at 0 (ft3, diagnostic)
++double dynwave_flapClip(void){ double v=0; int i; if(!FdeClip) return 0; for(i=0;i<Nobjects[NODE];i++) v+=FdeClip[i]; return v; }
++static int     FdeStageCtl(int i, double yT);
++double         dynwave_flapQ(int i) { return (FdeQ ? FdeQ[i] : 0.0); }
++static void    fde_update(double dt);
++int            dynwave_flapShut(int i) { return (FdeShut && FdeShut[i]); }
++#endif
+ 
+ //-----------------------------------------------------------------------------
+ //  Function declarations
+@@ -126,6 +143,17 @@
+ 
+     VariableStep = 0.0;
+     Xnode = (TXnode *) calloc(Nobjects[NODE], sizeof(TXnode));
++#ifdef FLAP_DEAD_END
++    FdeShut = (char *) calloc(Nobjects[NODE], sizeof(char));
++    FdeNew  = (char *) calloc(Nobjects[NODE], sizeof(char));
++    FdeY0   = (double *) calloc(Nobjects[NODE], sizeof(double));
++    FdeQ    = (double *) calloc(Nobjects[NODE], sizeof(double));
++    FdeNet  = (double *) calloc(Nobjects[NODE], sizeof(double));
++    FdeOldNet = (double *) calloc(Nobjects[NODE], sizeof(double));
++    FdeOldQ = (double *) calloc(Nobjects[NODE], sizeof(double));
++    FdeClip = (double *) calloc(Nobjects[NODE], sizeof(double));
++    FdeClipS = (double *) calloc(Nobjects[NODE], sizeof(double));
++#endif
+     if ( Xnode == NULL )
+     {
+         report_writeErrorMsg(ERR_MEMORY,
+@@ -169,6 +197,9 @@
+ //  Purpose: frees memory allocated for dynamic wave routing method.
+ //
+ {
++#ifdef FLAP_DEAD_END
++    FREE(FdeShut); FREE(FdeNew); FREE(FdeY0); FREE(FdeQ); FREE(FdeNet); FREE(FdeOldNet); FREE(FdeOldQ);
++#endif
+     FREE(Xnode);
+ }
+ 
+@@ -290,6 +321,9 @@
+ 
+     // --- a2 preserves conduit area from solution at last time step
+     for ( i = 0; i < Nlinks[CONDUIT]; i++) Conduit[i].a2 = Conduit[i].a1;
++#ifdef FLAP_DEAD_END
++    for ( i = 0; i < Nobjects[NODE]; i++ ) { FdeNew[i] = 0; FdeOldNet[i] = FdeShut[i] ? FdeNet[i] : 0.0; FdeClip[i] += FdeClipS[i]; FdeClipS[i] = 0.0; }
++#endif
+ }
+ 
+ //=============================================================================
+@@ -603,6 +637,9 @@
+ 
+     // --- compute outfall depths based on flow in connecting link
+     for ( i = 0; i < Nobjects[LINK]; i++ ) link_setOutfallDepth(i);
++#ifdef FLAP_DEAD_END
++    fde_update(dt);
++#endif
+ 
+     // --- compute new depth for all non-outfall nodes and determine if
+     //     depth change from previous iteration is below tolerance
+@@ -919,3 +956,89 @@
+     }
+     return tNode;
+ }
++
++#ifdef FLAP_DEAD_END
++//=============================================================================
++// FloodSim EXP-2026-708 A5 (scratch patch, not vendored):
++// SWMM 5.2.4 holds a flap-gated outfall's conduit end at the stage, so a shut gate fills that half of the pipe from the
++// tide (unbooked) and a falling tide drains it the same way. Here, from the moment the gate shuts until SWMM's own rule
++// is back in charge, the outfall is an end node with its own volume balance (integrated as setNodeDepth does a junction):
++// its tailwater depth yT is the depth SWMM's rule just set; the gate passes Qg = Ag sqrt(2 g (y - yT)) when y > yT
++// (Ag = summed full area of the incoming conduits), booked as the outfall's system outflow; behind a shut gate
++// (y <= yT) the end is the pipe's own water.
++void fde_update(double dt)
++{
++    int    i, j, k, n;
++    double yT, hStage, hFar, y, dQ, dV, surfArea, ag, qg, qMax;
++    for ( i = 0; i < Nobjects[NODE]; i++ )
++    {
++        if ( Node[i].type != OUTFALL ) continue;
++        k = Node[i].subIndex;
++        if ( !Outfall[k].hasFlapGate ) continue;
++        yT = Node[i].newDepth;                        // depth SWMM's rule just set (tailwater)
++        if ( !FdeShut[i] )
++        {
++            // --- enter: stage head above every far-end head and nothing flows out
++            if ( Node[i].inflow > FUDGE ) continue;
++            hStage = yT + Node[i].invertElev;
++            hFar = -1.0e10;
++            for ( j = 0; j < Nobjects[LINK]; j++ )
++            {
++                if ( Link[j].node2 == i ) n = Link[j].node1;
++                else if ( Link[j].node1 == i ) n = Link[j].node2;
++                else continue;
++                hFar = MAX(hFar, Node[n].newDepth + Node[n].invertElev);
++            }
++            if ( hFar < -1.0e9 || hStage <= hFar ) continue;
++            FdeShut[i] = 1; FdeNew[i] = 1; FdeY0[i] = MAX(0.0, MIN(Node[i].oldDepth, yT));
++            FdeOldQ[i] = 0.0;
++        }
++        // --- balanced end node
++        ag = 0.0;
++        for ( j = 0; j < Nobjects[LINK]; j++ )
++            if ( Link[j].node1 == i || Link[j].node2 == i ) ag += Link[j].xsect.aFull *
++                ( Link[j].type == CONDUIT ? Conduit[Link[j].subIndex].barrels : 1.0 );
++        surfArea = MAX(Xnode[i].newSurfArea, MinSurfArea);
++        y = FdeNew[i] ? FdeY0[i] : Node[i].oldDepth;
++        // gate flow from the start-of-step depth, capped (with this iteration's other flows) so the step never draws
++        // y below yT; the end node is stepped by backward Euler (a trapezoid on a capped outflow overshoots)
++        dQ = Node[i].inflow - Node[i].outflow;
++        qg = 0.0;
++        if ( y > yT && ag > 0.0 )
++        {
++            qg = ag * sqrt(2.0 * GRAVITY * (y - yT));
++            qMax = (y - yT) * surfArea / dt + dQ;
++            qg = MAX(0.0, MIN(qg, qMax));
++        }
++        dQ -= qg;
++        dV = dQ * dt;
++        y = y + dV / surfArea;
++        FdeClipS[i] = 0.0;
++        if ( y < 0.0 ) { FdeClipS[i] = -y * surfArea; y = 0.0; }
++        Node[i].newDepth = y;
++        FdeQ[i] = qg;
++        FdeNet[i] = dQ;
++        // --- leave: the stage is no longer the control and the end sits on SWMM's own depth
++        hStage = yT + Node[i].invertElev;
++        if ( fabs(y - yT) < 0.001 / UCF(LENGTH) && FdeStageCtl(i, yT) == 0 )
++        {
++            FdeShut[i] = 0; Node[i].newDepth = yT; FdeQ[i] = 0.0;
++        }
++    }
++}
++#endif
++
++#ifdef FLAP_DEAD_END
++// 1 if the outfall's stage (not critical/normal depth of its conduit flow) sets the rule depth yT
++int FdeStageCtl(int i, double yT)
++{
++    int k = Node[i].subIndex;
++    double stage;
++    switch ( Outfall[k].type )
++    {
++      case FIXED_OUTFALL: stage = Outfall[k].fixedStage; break;
++      default: return 0;     // FloodSim sets stages as FIXED; others hand back by depth alone
++    }
++    return ( stage - Node[i].invertElev >= yT - 0.0001 && stage > Node[i].invertElev );
++}
++#endif
+diff -ruN base/link.c pat6/link.c
+--- base/link.c	2026-12-16 17:46:01.437096720 +0000
++++ pat6/link.c	2026-12-16 17:58:23.803657072 +0000
+@@ -55,6 +55,9 @@
+ #include <stdlib.h>
+ #include <math.h>
+ #include "headers.h"
++#ifdef FLAP_DEAD_END
++int dynwave_flapShut(int i);
++#endif
+ #include "inlet.h"
+ 
+ //-----------------------------------------------------------------------------
+@@ -665,6 +668,9 @@
+     if ( q > 0.0 ) n = n1;
+     if ( n >= 0 &&
+          Node[n].type == OUTFALL &&
++#ifdef FLAP_DEAD_END
++         !dynwave_flapShut(n) &&          // EXP-708 A4: behind a shut gate the end is the pipe's own water
++#endif
+          Outfall[Node[n].subIndex].hasFlapGate ) return TRUE;
+     return FALSE;
+ }
+diff -ruN base/node.c pat6/node.c
+--- base/node.c	2026-12-16 17:46:01.437373496 +0000
++++ pat6/node.c	2026-12-16 17:58:23.803832974 +0000
+@@ -44,6 +44,10 @@
+ #include <string.h>
+ #include <math.h>
+ #include "headers.h"
++#ifdef FLAP_DEAD_END
++int dynwave_flapShut(int i);
++double dynwave_flapQ(int i);
++#endif
+ #include "findroot.h"
+ 
+ //-----------------------------------------------------------------------------                  
+@@ -449,6 +453,9 @@
+     *isFlooded = FALSE;
+ 
+     // --- if node is an outfall
++#ifdef FLAP_DEAD_END
++    if ( Node[j].type == OUTFALL && dynwave_flapShut(j) ) return dynwave_flapQ(j);   // EXP-708 A5: gate discharge only
++#endif
+     if ( Node[j].type == OUTFALL )
+     {
+         // --- node receives inflow from outfall conduit

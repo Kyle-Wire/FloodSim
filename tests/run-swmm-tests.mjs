@@ -3,7 +3,7 @@
 // Drives the synthetic Eastwick network through the same API the coupler uses: lateral inflow in, stride, heads,
 // overflow and link flows out, then SWMM's own continuity report.
 import { readFileSync } from 'node:fs';
-import { loadSWMM, SWMM, nodeCrowns, xsectArea } from '../src/swmm.js';
+import { loadSWMM, SWMM, nodeCrowns, xsectArea, slotArea, startJump } from '../src/swmm.js';
 
 let fails = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  ' + detail : ''}`); if (!ok) fails++; };
@@ -95,4 +95,25 @@ check('report written', /Flow Routing Continuity/.test(rpt), cont.join(' | '));
 }
 
 console.log(fails ? `\n${fails} FAILED` : '\nall passed');
+{ // Core EXP-2026-717: SWMM's start state (average end depth capped at full, no slot) is not what the first step stores
+  const opts = ['[OPTIONS]', 'FLOW_UNITS CMS', 'FLOW_ROUTING DYNWAVE', 'LINK_OFFSETS DEPTH', 'START_DATE 01/01/2000', 'START_TIME 00:00:00',
+    'END_DATE 01/01/2000', 'END_TIME 01:00:00', 'REPORT_STEP 00:05:00', 'ROUTING_STEP 1', 'MIN_SURFAREA 1.2', 'SURCHARGE_METHOD SLOT', 'LENGTHENING_STEP 0', ''];
+  // by hand: a 1 m circular pipe, 100 m, ends at 2.0 m (surcharged) and 0.3 m
+  const two = [...opts, '[JUNCTIONS]', 'A 0 3 2 30 0', 'B 0 3 0.3 30 0', '', '[CONDUITS]', 'P A B 100 0.013 0 0 0 0', '', '[XSECTIONS]', 'P CIRCULAR 1 0 0 0 1', ''].join('\n');
+  const d = { A: 2, B: 0.3 }, w = 0.01 * 1, // y / yFull = 2 > 1.78: slot width 1 % of the width (getSlotWidth)
+    byHand = 100 * (0.5 * (Math.PI / 4 + 1 * w + xsectArea('CIRCULAR', 1, 0, 0.3)) - xsectArea('CIRCULAR', 1, 0, 0.65));
+  const sj = startJump(two, n => d[n]), ex = startJump(two.replace('SURCHARGE_METHOD SLOT', 'SURCHARGE_METHOD EXTRAN'), n => d[n]);
+  check('start jump: slot area above the crown and average area vs area of average depth, by hand',
+    Math.abs(sj.m3 - byHand) < 1e-9 && sj.skipped === 0 && Math.abs(slotArea('CIRCULAR', 1, 0, 2) - (Math.PI / 4 + w)) < 1e-12 && Math.abs(sj.m3 - ex.m3 - 100 * w / 2) < 1e-9,
+    `${sj.m3.toFixed(3)} m³ (by hand ${byHand.toFixed(3)}), EXTRAN ${ex.m3.toFixed(3)} m³`);
+  // still water standing 0.4 m over a 1.5 m pipe's crown at both ends: nothing moves, yet SWMM books an error
+  const pool = [...opts, '[JUNCTIONS]', 'J0 0 3 1.9 30 0', 'J1 0 3 1.9 30 0', '', '[OUTFALLS]', 'O1 2.5 FREE NO', '',
+    '[CONDUITS]', 'C0 J0 J1 200 0.013 0 0 0 0', 'C1 J1 O1 10 0.013 2.5 0 0 0', '', // the outlet stands 0.6 m above the water
+    '[XSECTIONS]', 'C0 CIRCULAR 1.5 0 0 0 2', 'C1 CIRCULAR 0.3 0 0 0 1', '', '[COORDINATES]', 'J0 0 0', 'J1 200 0', 'O1 210 0', ''].join('\n');
+  const s = await loadSWMM(); s.open(pool); s.stride(3600); const c = SWMM.continuity(s.finish(), s.shaft); s.dispose?.();
+  check('start jump: a still surcharged pool books an error that the start term closes (2 barrels)',
+    c.startJumpM3 > 1 && Math.abs(c.errorPct) > 0.5 && Math.abs(c.bookedPct) < Math.abs(c.errorPct) / 5,
+    `SWMM ${c.errorPct} %, fully corrected ${c.fullyCorrectedPct} %, start jump ${c.startJumpM3} m³, booked ${c.bookedPct} %`);
+}
+
 process.exit(fails ? 1 : 0);
