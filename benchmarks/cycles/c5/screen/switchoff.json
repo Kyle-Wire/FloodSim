@@ -1,0 +1,11 @@
+{
+ "experiment": "FloodSim/EXP-2026-119",
+ "made": "2026-12-16T02:23:43.137Z",
+ "id": "01410784",
+ "old": "5769bd4",
+ "identical": true,
+ "bytes": 48736,
+ "firstDiff": null,
+ "boxCellsVsEXP117": true,
+ "totalHVsEXP117": true
+}

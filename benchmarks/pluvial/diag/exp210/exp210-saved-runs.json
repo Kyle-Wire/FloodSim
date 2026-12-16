@@ -1,0 +1,275 @@
+{
+ "made": "2026-12-16T02:20:42.417Z",
+ "projectsDir": "C:\\Users\\kylew\\Documents\\FloodSim Projects",
+ "rows": [
+  {
+   "project": "PLUVCB-BK-utica-ave-rutland-rd-215z-2025-10-30",
+   "run": null,
+   "verdict": "no saved run",
+   "layer": null
+  },
+  {
+   "project": "PLUVCB-BK-wallabout-st-throop-ave-1-2025-10-30",
+   "run": null,
+   "verdict": "no saved run",
+   "layer": null
+  },
+  {
+   "project": "PLUVCB-M-w-125th-st-12th-ave-1yji80-2025-10-30",
+   "run": null,
+   "verdict": "no saved run",
+   "layer": null
+  },
+  {
+   "project": "PLUVCB-Q-bell-blvd-northern-blvd-2k-2025-10-30",
+   "run": null,
+   "verdict": "no saved run",
+   "layer": null
+  },
+  {
+   "project": "PLUVCB-Q-whitestone-expressway-lind-2025-10-30",
+   "run": "2026-12-11_060318_2025-10-30-Existing-conditions",
+   "verdict": "PASS",
+   "blocks": [
+    {
+     "block": "cityDrains",
+     "ok": true,
+     "why": "94 city inlets, 14 city outfalls, inlet hash ace8ad16"
+    },
+    {
+     "block": "drains",
+     "ok": true,
+     "why": "drainage: \"83 real NYC Department of Environmental Protection inlets (combined sewer) on s"
+    }
+   ],
+   "cityInlets": 94,
+   "cityOutfalls": 14,
+   "inletHash": "ace8ad16",
+   "drainage": "83 real NYC Department of Environmental Protection inlets (combined sewer) on synthetic pipes, 3.8 km of pipe (0.3–0.9 m), 17 outfalls; sized for the 10-yr storm (138 mm/hr at 10 min) by the rational method · tier 2+",
+   "commit": "21ef90a454c1+dirty.9269db16",
+   "layer": null
+  },
+  {
+   "project": "PLUVCB-S1-bell-2026-08-20",
+   "run": null,
+   "verdict": "no saved run",
+   "layer": {
+    "outfall": 14,
+    "manhole": 104,
+    "pipe": 104,
+    "inlet": 121
+   }
+  },
+  {
+   "project": "PLUVCB-S1-e108-2025-10-30",
+   "run": "2026-12-11_142524_2025-10-30-Existing-conditions",
+   "verdict": "FAIL",
+   "blocks": [
+    {
+     "block": "cityDrains",
+     "ok": false,
+     "why": "0 city inlets, 0 city outfalls (synthetic placement: the utility fetch failed or the area has no utility)"
+    },
+    {
+     "block": "drains",
+     "ok": true,
+     "why": "drainage: \"79 pipes from the infrastructure layer (drawn / imported), inverts from layer ("
+    }
+   ],
+   "cityInlets": 0,
+   "cityOutfalls": 0,
+   "inletHash": null,
+   "drainage": "79 pipes from the infrastructure layer (drawn / imported), inverts from layer (m), 0 sizes filled from neighbours; 92 catch basins · tier 1",
+   "commit": "21ef90a454c1+dirty.9269db16",
+   "layer": {
+    "manhole": 62,
+    "outfall": 15,
+    "pipe": 62,
+    "inlet": 94
+   }
+  },
+  {
+   "project": "PLUVCB-S1-e108-2026-08-20",
+   "run": null,
+   "verdict": "no saved run",
+   "layer": {
+    "manhole": 62,
+    "outfall": 15,
+    "pipe": 62,
+    "inlet": 94
+   }
+  },
+  {
+   "project": "PLUVCB-S1-gunhill-2025-10-30",
+   "run": "2026-12-11_141355_2025-10-30-Existing-conditions",
+   "verdict": "FAIL",
+   "blocks": [
+    {
+     "block": "cityDrains",
+     "ok": false,
+     "why": "0 city inlets, 0 city outfalls (synthetic placement: the utility fetch failed or the area has no utility)"
+    },
+    {
+     "block": "drains",
+     "ok": true,
+     "why": "drainage: \"83 pipes from the infrastructure layer (drawn / imported), inverts from layer ("
+    }
+   ],
+   "cityInlets": 0,
+   "cityOutfalls": 0,
+   "inletHash": null,
+   "drainage": "83 pipes from the infrastructure layer (drawn / imported), inverts from layer (m), 0 sizes filled from neighbours; 68 catch basins · tier 1",
+   "commit": "21ef90a454c1+dirty.9269db16",
+   "layer": {
+    "manhole": 61,
+    "outfall": 23,
+    "pipe": 61,
+    "inlet": 77
+   }
+  },
+  {
+   "project": "PLUVCB-S1-gunhill-2026-08-20",
+   "run": null,
+   "verdict": "no saved run",
+   "layer": {
+    "manhole": 61,
+    "outfall": 23,
+    "pipe": 61,
+    "inlet": 77
+   }
+  },
+  {
+   "project": "PLUVCB-S1-linden-2025-10-30",
+   "run": "2026-12-11_071113_2025-10-30-Existing-conditions",
+   "verdict": "FAIL",
+   "blocks": [
+    {
+     "block": "cityDrains",
+     "ok": false,
+     "why": "0 city inlets, 0 city outfalls (synthetic placement: the utility fetch failed or the area has no utility)"
+    },
+    {
+     "block": "drains",
+     "ok": true,
+     "why": "drainage: \"96 pipes from the infrastructure layer (drawn / imported), inverts from layer ("
+    }
+   ],
+   "cityInlets": 0,
+   "cityOutfalls": 0,
+   "inletHash": null,
+   "drainage": "96 pipes from the infrastructure layer (drawn / imported), inverts from layer (m), 0 sizes filled from neighbours; 81 catch basins · tier 1",
+   "commit": "21ef90a454c1+dirty.9269db16",
+   "layer": {
+    "manhole": 77,
+    "outfall": 19,
+    "pipe": 77,
+    "inlet": 94
+   }
+  },
+  {
+   "project": "PLUVCB-S1-linden-2026-08-20",
+   "run": null,
+   "verdict": "no saved run",
+   "layer": {
+    "manhole": 77,
+    "outfall": 19,
+    "pipe": 77,
+    "inlet": 94
+   }
+  },
+  {
+   "project": "PLUVCB-S1-ocean-2026-08-20",
+   "run": null,
+   "verdict": "no saved run",
+   "layer": {
+    "outfall": 22,
+    "manhole": 92,
+    "pipe": 92,
+    "inlet": 134
+   }
+  },
+  {
+   "project": "PLUVCB-S1-q133-2026-08-20",
+   "run": null,
+   "verdict": "no saved run",
+   "layer": {
+    "manhole": 105,
+    "outfall": 24,
+    "pipe": 105,
+    "inlet": 124
+   }
+  },
+  {
+   "project": "PLUVCB-S1-q51-2026-08-20",
+   "run": null,
+   "verdict": "no saved run",
+   "layer": {
+    "manhole": 80,
+    "outfall": 20,
+    "pipe": 80,
+    "inlet": 108
+   }
+  },
+  {
+   "project": "PLUVCB-S1-utica-2026-08-20",
+   "run": null,
+   "verdict": "no saved run",
+   "layer": {
+    "manhole": 74,
+    "outfall": 14,
+    "pipe": 74,
+    "inlet": 89
+   }
+  },
+  {
+   "project": "PLUVCB-S1-w125-2026-08-20",
+   "run": null,
+   "verdict": "no saved run",
+   "layer": {
+    "manhole": 84,
+    "outfall": 14,
+    "pipe": 84,
+    "inlet": 99
+   }
+  },
+  {
+   "project": "PLUVCB-S1-wallabout-2026-08-20",
+   "run": null,
+   "verdict": "no saved run",
+   "layer": {
+    "manhole": 96,
+    "outfall": 21,
+    "pipe": 96,
+    "inlet": 156
+   }
+  },
+  {
+   "project": "PLUVCB-S2-linden-2025-10-30",
+   "run": "2026-12-11_072255_2025-10-30-Existing-conditions",
+   "verdict": "FAIL",
+   "blocks": [
+    {
+     "block": "cityDrains",
+     "ok": false,
+     "why": "0 city inlets, 0 city outfalls (synthetic placement: the utility fetch failed or the area has no utility)"
+    },
+    {
+     "block": "drains",
+     "ok": true,
+     "why": "drainage: \"88 pipes from the infrastructure layer (drawn / imported), inverts from layer ("
+    }
+   ],
+   "cityInlets": 0,
+   "cityOutfalls": 0,
+   "inletHash": null,
+   "drainage": "88 pipes from the infrastructure layer (drawn / imported), inverts from layer (m), 0 sizes filled from neighbours; 85 catch basins · tier 1",
+   "commit": "c7a97227e441+dirty.9269db16",
+   "layer": {
+    "manhole": 82,
+    "outfall": 17,
+    "pipe": 83,
+    "inlet": 94
+   }
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "box": "linden",
+ "mode": "nocity",
+ "sensor": "Q-whitestone-expressway-linden-pl-2kxrqc",
+ "name": "Q - Linden Pl/ 28th Ave",
+ "lat": 40.772019,
+ "lon": -73.833792,
+ "src": "PLUV-Q-whitestone-expressway-lind-2025-10-30",
+ "area": [
+  -73.837351,
+  40.769324,
+  -73.830233,
+  40.774714
+ ],
+ "drainSrc": "network",
+ "dxSel": "2",
+ "spacing": "60",
+ "designAri": "10",
+ "csoOn": false,
+ "shoreOutfalls": false,
+ "downspout": "100",
+ "built": "2026-12-16T02:24:38.407Z",
+ "seconds": 3,
+ "cityDrains": {
+  "ok": false,
+  "why": "summary has no utilityData record"
+ },
+ "copiedEntries": 0,
+ "copiedBytes": 0,
+ "copiedHosts": [],
+ "copiedFrom": {
+  "C:/Users/kylew/FloodSim-pluvial/.cache": 0,
+  "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 0,
+  "C:/Users/kylew/FloodSim/.cache": 0
+ },
+ "cacheMisses": [
+  "[offline] cache only, nothing sent, for: all hosts",
+  "[exp210] cache miss cab526764509c718f94c3f21cc1818ad8b55c550 GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.774796694112275%2C-73.83746566862222%2C40.76924684528209%2C-73.8300720357705%29&%24limit=50000&%24offset=0&%24",
+  "[offline] not in the cache, not sent: GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.774796694112275%2C-73.83746566862222%2C40.76924684528209%2C-73.8300720357705%29&%24limit=50000&%24offset=0&%24",
+  "[exp210] cache miss a3a58921df44b2b3681f0bf6c68f326fc1229efd GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.776296694112276%2C-73.83896566862221%2C40.76774684528209%2C-73.8285720357705%29&%24limit=50000&%24offset=0&%24",
+  "[offline] not in the cache, not sent: GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.776296694112276%2C-73.83896566862221%2C40.76774684528209%2C-73.8285720357705%29&%24limit=50000&%24offset=0&%24",
+  "[exp210] cache miss 98feac66b66cfb167759b57ad656159bcec6a5cd GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.772/-73.834/json",
+  "[offline] not in the cache, not sent: GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.772/-73.834/json",
+  "[exp210] cache miss 2f5b8f437343f220699b94eec3b20534d90868bb GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=LGA&year1=1995&month1=1&day1=1&year2=2026&month2=12&day2=14&var=precip_in&na=blank&format=csv",
+  "[offline] not in the cache, not sent: GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=LGA&year1=1995&month1=1&day1=1&year2=2026&month2=12&day2=14&var=precip_in&na=blank&format=csv"
+ ],
+ "solver": false,
+ "settings": {
+  "outfallCity": true,
+  "outfallReach": "75",
+  "downspout": "100",
+  "designAri": "10",
+  "spacing": "60",
+  "csoOn": false,
+  "dxSel": "2",
+  "utilitiesAll": true
+ },
+ "fine": {
+  "nx": 616,
+  "ny": 608,
+  "dx": 1,
+  "zone": 18
+ },
+ "utility": null,
+ "utilityData": null,
+ "stats": {
+  "junctions": 95,
+  "outfalls": 19,
+  "pipes": 95,
+  "inlets": 77,
+  "grates": 77,
+  "lids": 17,
+  "realInlets": false,
+  "unconnectedGrates": 0,
+  "realOutfalls": 0,
+  "offsiteOutlets": 18,
+  "outfallJoins": [],
+  "skippedOutfalls": 0,
+  "pipeLength": 4057.994461352892,
+  "streetLength": 5816.716167494648,
+  "drainedFraction": 1,
+  "minD": 0.3,
+  "maxD": 0.9,
+  "served": 362240
+ },
+ "rebuildSame": true,
+ "netKind": "synth",
+ "utilLog": []
+}

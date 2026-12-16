@@ -1,0 +1,27 @@
+1:51:16 PM  RT-3 03202750 A peaks: opening
+1:52:12 PM    layer: DEM 1,392 × 1,920 at 1 mnative # m lidar · WV_FEMAR3_Southcentral_2018_D19
+1:52:12 PM    layer: 0 buildings, 10 road segmentsOpenStreetMap contributors, ODbL
+1:52:12 PM    layer: NLCD 2021 land cover → Manning’s n, impervious %
+1:52:12 PM    layer: 25 soil map units → infiltrationB, A, C, B/D, urban/none
+1:52:12 PM    layer: Terrain conditioned0 m² buildings as walls · 2.93 ha streets (lidar curbs kept as surveyed) · 0 mapped culverts linked · 0 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments, 0 fills
+1:52:12 PM  RT-3 03202750 A peaks: Run clicked
+1:56:20 PM    Terrain conditioned0 m² buildings as walls · 2.93 ha streets (lidar curbs kept as surveyed) · 0 mapped culverts linked · 0 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments, 0 fills
+1:56:20 PM    Opened project RT-3 03202750 A peakssaved 
+1:56:20 PM    River inflow: steady-flow test at Clear Fork: 255.70 m³/s for 275 minbenchmarks/rating
+1:56:20 PM    Fill: 1 of 9.17 h at 255.7 m³/s (920,008 m³ in)
+1:56:50 PM    Fill: 2 of 9.17 h at 255.7 m³/s (1,840,528 m³ in)
+1:58:20 PM    Fill: 3 of 9.17 h at 255.7 m³/s (2,761,083 m³ in)
+1:59:53 PM    Fill: 4 of 9.17 h at 255.7 m³/s (3,681,615 m³ in)
+2:01:23 PM    Fill: 5 of 9.17 h at 255.7 m³/s (4,602,135 m³ in)
+2:02:53 PM    Fill: 6 of 9.17 h at 255.7 m³/s (5,522,653 m³ in)
+2:04:23 PM    Fill: 7 of 9.17 h at 255.7 m³/s (6,443,172 m³ in)
+2:05:23 PM    Fill: 8 of 9.17 h at 255.7 m³/s (7,363,690 m³ in)
+2:06:53 PM    Fill: 9 of 9.17 h at 255.7 m³/s (8,284,209 m³ in)
+2:07:23 PM    Settled after 9.17 h of fill
+2:07:23 PM    Fill: 9.17 h at 255.7 m³/s before the steps (8,440,758 m³ in, 888.7 s)
+2:07:23 PM    model time 0.2 h
+2:09:54 PM    model time 2.1 h
+2:11:24 PM    model time 3.2 h
+2:12:54 PM    model time 4.3 h
+2:13:54 PM  RT-3 03202750 A peaks: filed 2026-12-12_141317
+2:13:54 PM  queue done

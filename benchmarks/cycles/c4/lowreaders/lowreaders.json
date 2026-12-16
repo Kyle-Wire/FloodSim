@@ -1,0 +1,232 @@
+[
+ {
+  "site": "09143000",
+  "state": "Colorado",
+  "slope": 0.06581851961732306,
+  "e": -0.294,
+  "obs_minus_model_lo": -1.744,
+  "obs_minus_model_hi": 0.926,
+  "inside": true,
+  "pos30": 1.97
+ },
+ {
+  "site": "06402430",
+  "state": "South Dakota",
+  "slope": 0.01753904372875644,
+  "e": -0.389,
+  "obs_minus_model_lo": -0.465,
+  "obs_minus_model_hi": 0.586,
+  "inside": true,
+  "pos30": 0.53
+ },
+ {
+  "site": "04276842",
+  "state": "New York",
+  "slope": 0.013468354670551302,
+  "e": 1.54,
+  "obs_minus_model_lo": -0.857,
+  "obs_minus_model_hi": 0.765,
+  "inside": false,
+  "pos30": 0.4
+ },
+ {
+  "site": "10265150",
+  "state": "California",
+  "slope": 0.0062375183932503395,
+  "e": -0.323,
+  "obs_minus_model_lo": -0.049,
+  "obs_minus_model_hi": 0.06,
+  "inside": false,
+  "pos30": 0.19
+ },
+ {
+  "site": "13047600",
+  "state": "Idaho",
+  "slope": 0.0047536460097673885,
+  "e": 1.068,
+  "obs_minus_model_lo": -0.206,
+  "obs_minus_model_hi": 0.221,
+  "inside": false,
+  "pos30": 0.14
+ },
+ {
+  "site": "01115276",
+  "state": "Rhode Island",
+  "slope": 0.004023655602817828,
+  "e": 3.721,
+  "obs_minus_model_lo": -5.178,
+  "obs_minus_model_hi": 2.455,
+  "inside": false,
+  "pos30": 0.12
+ },
+ {
+  "site": "03202750",
+  "state": "West Virginia",
+  "slope": 0.003114356204147801,
+  "e": 1.148,
+  "obs_minus_model_lo": -0.042,
+  "obs_minus_model_hi": 0.012,
+  "inside": false,
+  "pos30": 0.09
+ },
+ {
+  "site": "010965852",
+  "state": "New Hampshire",
+  "slope": 0.002672020730395089,
+  "e": 1.295,
+  "obs_minus_model_lo": -0.147,
+  "obs_minus_model_hi": 0.036,
+  "inside": false,
+  "pos30": 0.08
+ },
+ {
+  "site": "06342260",
+  "state": "North Dakota",
+  "slope": 0.002300212415576304,
+  "e": 0.584,
+  "obs_minus_model_lo": -0.09,
+  "obs_minus_model_hi": 0.083,
+  "inside": false,
+  "pos30": 0.07
+ },
+ {
+  "site": "09258050",
+  "state": "Wyoming",
+  "slope": 0.0022396858856283883,
+  "e": 0.521,
+  "obs_minus_model_lo": -0.036,
+  "obs_minus_model_hi": 0.018,
+  "inside": false,
+  "pos30": 0.07
+ },
+ {
+  "site": "10140700",
+  "state": "Utah",
+  "slope": 0.002188822262978487,
+  "e": 0.519,
+  "obs_minus_model_lo": -0.098,
+  "obs_minus_model_hi": 0.072,
+  "inside": false,
+  "pos30": 0.07
+ },
+ {
+  "site": "05063398",
+  "state": "Minnesota",
+  "slope": 0.002073762316911699,
+  "e": 0.631,
+  "obs_minus_model_lo": -0.55,
+  "obs_minus_model_hi": 0.137,
+  "inside": false,
+  "pos30": 0.06
+ },
+ {
+  "site": "01452000",
+  "state": "Pennsylvania",
+  "slope": 0.001594228477138228,
+  "e": 0.182,
+  "obs_minus_model_lo": -0.132,
+  "obs_minus_model_hi": 0.123,
+  "inside": false,
+  "pos30": 0.05
+ },
+ {
+  "site": "0242354750",
+  "state": "Alabama",
+  "slope": 0.0015052630416746062,
+  "e": 0.513,
+  "obs_minus_model_lo": -0.04,
+  "obs_minus_model_hi": 0.031,
+  "inside": false,
+  "pos30": 0.05
+ },
+ {
+  "site": "06836500",
+  "state": "Nebraska",
+  "slope": 0.0014100715616531167,
+  "e": 0.429,
+  "obs_minus_model_lo": -0.048,
+  "obs_minus_model_hi": 0.078,
+  "inside": false,
+  "pos30": 0.04
+ },
+ {
+  "site": "03431060",
+  "state": "Tennessee",
+  "slope": 0.0012303624071295237,
+  "e": 0.661,
+  "obs_minus_model_lo": -0.032,
+  "obs_minus_model_hi": 0.014,
+  "inside": false,
+  "pos30": 0.04
+ },
+ {
+  "site": "05454000",
+  "state": "Iowa",
+  "slope": 0.0011337549335372911,
+  "e": -0.025,
+  "obs_minus_model_lo": -0.198,
+  "obs_minus_model_hi": 0.379,
+  "inside": true,
+  "pos30": 0.03
+ },
+ {
+  "site": "07326000",
+  "state": "Oklahoma",
+  "slope": 0.0011115466826868792,
+  "e": 0.889,
+  "obs_minus_model_lo": -0.059,
+  "obs_minus_model_hi": 0.016,
+  "inside": false,
+  "pos30": 0.03
+ },
+ {
+  "site": "03565500",
+  "state": "Tennessee",
+  "slope": 0.0010770289585626974,
+  "e": 0.532,
+  "obs_minus_model_lo": -0.211,
+  "obs_minus_model_hi": 0.053,
+  "inside": false,
+  "pos30": 0.03
+ },
+ {
+  "site": "01672500",
+  "state": "Virginia",
+  "slope": 0.0010018670014034226,
+  "e": 2.345,
+  "obs_minus_model_lo": -0.062,
+  "obs_minus_model_hi": 0.008,
+  "inside": false,
+  "pos30": 0.03
+ },
+ {
+  "site": "05382325",
+  "state": "Wisconsin",
+  "slope": 0.0009075949982304668,
+  "e": 0.257,
+  "obs_minus_model_lo": -0.012,
+  "obs_minus_model_hi": 0.022,
+  "inside": false,
+  "pos30": 0.03
+ },
+ {
+  "site": "03307000",
+  "state": "Kentucky",
+  "slope": 0.0008723735033981199,
+  "e": 2.101,
+  "obs_minus_model_lo": -0.019,
+  "obs_minus_model_hi": 0.054,
+  "inside": false,
+  "pos30": 0.03
+ },
+ {
+  "site": "06923250",
+  "state": "Missouri",
+  "slope": 0.0007233437087585394,
+  "e": 1.03,
+  "obs_minus_model_lo": -0.034,
+  "obs_minus_model_hi": 0.035,
+  "inside": false,
+  "pos30": 0.02
+ }
+]

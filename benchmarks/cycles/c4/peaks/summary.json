@@ -1,0 +1,151 @@
+{
+ "per_gauge": {
+  "010965852": {
+   "n_peaks": 17,
+   "n_with_stage": 17,
+   "n_ge2Q2_with_stage": 1,
+   "max_q_over_q2": 2.0
+  },
+  "01115276": {
+   "n_peaks": 14,
+   "n_with_stage": 14,
+   "n_ge2Q2_with_stage": 2,
+   "max_q_over_q2": 6.77
+  },
+  "01452000": {
+   "n_peaks": 16,
+   "n_with_stage": 16,
+   "n_ge2Q2_with_stage": 3,
+   "max_q_over_q2": 5.48
+  },
+  "01672500": {
+   "n_peaks": 17,
+   "n_with_stage": 16,
+   "n_ge2Q2_with_stage": 2,
+   "max_q_over_q2": 2.36
+  },
+  "0242354750": {
+   "n_peaks": 16,
+   "n_with_stage": 16,
+   "n_ge2Q2_with_stage": 2,
+   "max_q_over_q2": 2.55
+  },
+  "03202750": {
+   "n_peaks": 16,
+   "n_with_stage": 16,
+   "n_ge2Q2_with_stage": 1,
+   "max_q_over_q2": 2.22
+  },
+  "03307000": {
+   "n_peaks": 16,
+   "n_with_stage": 16,
+   "n_ge2Q2_with_stage": 2,
+   "max_q_over_q2": 3.58
+  },
+  "03431060": {
+   "n_peaks": 17,
+   "n_with_stage": 17,
+   "n_ge2Q2_with_stage": 2,
+   "max_q_over_q2": 3.62
+  },
+  "03565500": {
+   "n_peaks": 17,
+   "n_with_stage": 17,
+   "n_ge2Q2_with_stage": 3,
+   "max_q_over_q2": 2.56
+  },
+  "04276842": {
+   "n_peaks": 8,
+   "n_with_stage": 8,
+   "n_ge2Q2_with_stage": 1,
+   "max_q_over_q2": 3.28
+  },
+  "05063398": {
+   "n_peaks": 25,
+   "n_with_stage": 23,
+   "n_ge2Q2_with_stage": 2,
+   "max_q_over_q2": 2.33
+  },
+  "05382325": {
+   "n_peaks": 16,
+   "n_with_stage": 16,
+   "n_ge2Q2_with_stage": 2,
+   "max_q_over_q2": 3.17
+  },
+  "05454000": {
+   "n_peaks": 18,
+   "n_with_stage": 18,
+   "n_ge2Q2_with_stage": 6,
+   "max_q_over_q2": 4.17
+  },
+  "06342260": {
+   "n_peaks": 17,
+   "n_with_stage": 17,
+   "n_ge2Q2_with_stage": 3,
+   "max_q_over_q2": 7.52
+  },
+  "06402430": {
+   "n_peaks": 21,
+   "n_with_stage": 21,
+   "n_ge2Q2_with_stage": 2,
+   "max_q_over_q2": 12.09
+  },
+  "06836500": {
+   "n_peaks": 17,
+   "n_with_stage": 17,
+   "n_ge2Q2_with_stage": 5,
+   "max_q_over_q2": 27.59
+  },
+  "06923250": {
+   "n_peaks": 17,
+   "n_with_stage": 17,
+   "n_ge2Q2_with_stage": 1,
+   "max_q_over_q2": 3.87
+  },
+  "07326000": {
+   "n_peaks": 18,
+   "n_with_stage": 18,
+   "n_ge2Q2_with_stage": 3,
+   "max_q_over_q2": 2.96
+  },
+  "09143000": {
+   "n_peaks": 18,
+   "n_with_stage": 18,
+   "n_ge2Q2_with_stage": 2,
+   "max_q_over_q2": 2.96
+  },
+  "09258050": {
+   "n_peaks": 23,
+   "n_with_stage": 23,
+   "n_ge2Q2_with_stage": 5,
+   "max_q_over_q2": 9.82
+  },
+  "10140700": {
+   "n_peaks": 13,
+   "n_with_stage": 13,
+   "n_ge2Q2_with_stage": 3,
+   "max_q_over_q2": 2.21
+  },
+  "10265150": {
+   "n_peaks": 17,
+   "n_with_stage": 17,
+   "n_ge2Q2_with_stage": 4,
+   "max_q_over_q2": 2.58
+  },
+  "13047600": {
+   "n_peaks": 18,
+   "n_with_stage": 18,
+   "n_ge2Q2_with_stage": 0,
+   "max_q_over_q2": 1.85
+  },
+  "14046890": {
+   "n_peaks": 14,
+   "n_with_stage": 14,
+   "n_ge2Q2_with_stage": 5,
+   "max_q_over_q2": 8.7
+  }
+ },
+ "gauges_with_ge2Q2_stage": 23,
+ "line": "go if >= 8 of 23",
+ "go": true
+}

@@ -1,0 +1,91 @@
+{
+ "box": "utica",
+ "mode": "nocity",
+ "sensor": "BK-utica-ave-rutland-rd-215zzc",
+ "name": "BK - Utica Ave/Rutland Rd",
+ "lat": 40.660655,
+ "lon": -73.931103,
+ "src": "PLUV-BK-utica-ave-rutland-rd-215z-2025-10-30",
+ "area": [
+  -73.934656,
+  40.65796,
+  -73.92755,
+  40.66335
+ ],
+ "drainSrc": "network",
+ "dxSel": "2",
+ "spacing": "60",
+ "designAri": "10",
+ "csoOn": false,
+ "shoreOutfalls": false,
+ "downspout": "100",
+ "built": "2026-12-16T02:24:26.821Z",
+ "seconds": 3,
+ "cityDrains": {
+  "ok": false,
+  "why": "summary has no utilityData record"
+ },
+ "copiedEntries": 0,
+ "copiedBytes": 0,
+ "copiedHosts": [],
+ "copiedFrom": {
+  "C:/Users/kylew/FloodSim-pluvial/.cache": 0,
+  "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 0,
+  "C:/Users/kylew/FloodSim/.cache": 0
+ },
+ "cacheMisses": [
+  "[offline] cache only, nothing sent, for: all hosts",
+  "[exp210] cache miss 7bcc0131effe04d6880017a53bbf91f52098c57b GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.66345511765527%2C-73.93479201553852%2C40.657839229925195%2C-73.92741747734838%29&%24limit=50000&%24offset=0&%2",
+  "[offline] not in the cache, not sent: GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.66345511765527%2C-73.93479201553852%2C40.657839229925195%2C-73.92741747734838%29&%24limit=50000&%24offset=0&%2",
+  "[exp210] cache miss 6358bcf53563fe53407bf468f8f8dab60708ced3 GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.66495511765527%2C-73.93629201553851%2C40.656339229925194%2C-73.92591747734839%29&%24limit=50000&%24offset=0&%2",
+  "[offline] not in the cache, not sent: GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.66495511765527%2C-73.93629201553851%2C40.656339229925194%2C-73.92591747734839%29&%24limit=50000&%24offset=0&%2",
+  "[exp210] cache miss 5dea17acfc436d186c9eec550c9fc705da6b47c2 GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.661/-73.931/json",
+  "[offline] not in the cache, not sent: GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.661/-73.931/json",
+  "[exp210] cache miss c92aef3a6e47681fbd854621a16fdc8fc9b5d4df GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.95479,40.63784,-73.90742,40.68346&siteType=ST,LK,ES&parameterCd=62614,62615,62620,63160,00065&hasDataTypeCd=iv&siteOutput=expanded",
+  "[offline] not in the cache, not sent: GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.95479,40.63784,-73.90742,40.68346&siteType=ST,LK,ES&parameterCd=62614,62615,62620,63160,00065&hasDataTypeCd=iv&siteOutput=expanded",
+  "[exp210] cache miss 0903e5913c694bf5ec002063148e389e542b7f2a GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=NYC&year1=1995&month1=1&day1=1&year2=2026&month2=12&day2=14&var=precip_in&na=blank&format=csv",
+  "[offline] not in the cache, not sent: GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=NYC&year1=1995&month1=1&day1=1&year2=2026&month2=12&day2=14&var=precip_in&na=blank&format=csv"
+ ],
+ "solver": false,
+ "settings": {
+  "outfallCity": true,
+  "outfallReach": "75",
+  "downspout": "100",
+  "designAri": "10",
+  "spacing": "60",
+  "csoOn": false,
+  "dxSel": "2",
+  "utilitiesAll": true
+ },
+ "fine": {
+  "nx": 616,
+  "ny": 616,
+  "dx": 1,
+  "zone": 18
+ },
+ "utility": null,
+ "utilityData": null,
+ "stats": {
+  "junctions": 88,
+  "outfalls": 14,
+  "pipes": 88,
+  "inlets": 74,
+  "grates": 74,
+  "lids": 14,
+  "realInlets": false,
+  "unconnectedGrates": 0,
+  "realOutfalls": 0,
+  "offsiteOutlets": 14,
+  "outfallJoins": [],
+  "skippedOutfalls": 0,
+  "pipeLength": 3196.4822564774076,
+  "streetLength": 6223.8309278909155,
+  "drainedFraction": 1,
+  "minD": 0.3,
+  "maxD": 1.05,
+  "served": 395808
+ },
+ "rebuildSame": true,
+ "netKind": "synth",
+ "utilLog": []
+}

@@ -1,0 +1,19 @@
+
+## bell C  run 2026-12-10_180829_2025-10-30-Existing-conditions  t 600  pipes x1 outhead null one_level null norain false edits {"pipes":0,"outfalls":0}
+sensor_in 0 at_s 0 M15_in 0.03 wet5cm_s null wet1cm_s null
+near grates 11 intake_m3 0.011 backVol_m3 0 retVol_m3 0 | all: intake 0.057 back 0
+surcharged 0 sum_s 0 max_s 0 top []
+books {"rain_in":32.464,"infiltrated":26.65,"to_pipes_net":0.057048,"out_over_edge":0.021544,"clipped":0,"standing":5.7354,"closing_error_m3":-1.2916e-11,"closing_error_pct":-3.9785e-11} totals {"toNetwork":0.06,"toSurface":0,"overflowReturned":0,"overflowLost":0,"roofToSewer":13.28,"backflow":0,"latOut":0,"extra":0,"outfallReturned":0} swmm {"externalInflow":0.013,"dryWeatherInflow":0,"externalOutflow":0.002,"flooding":0,"initialStored":0,"finalStored":0.014,"errorPct":-19.872}
+
+## wallabout C  run 2026-12-10_111430_2025-10-30-Existing-conditions  t 600  pipes x1 outhead null one_level null norain false edits {"pipes":0,"outfalls":0}
+sensor_in 0 at_s 0 M15_in 0.02 wet5cm_s null wet1cm_s null
+near grates 10 intake_m3 0.003 backVol_m3 0 retVol_m3 0 | all: intake 0.061 back 0
+surcharged 0 sum_s 0 max_s 0 top []
+books {"rain_in":53.119,"infiltrated":42.132,"to_pipes_net":0.06118,"out_over_edge":0.037835,"clipped":0,"standing":10.888,"closing_error_m3":-5.7714e-12,"closing_error_pct":-1.0865e-11} totals {"toNetwork":0.06,"toSurface":0,"overflowReturned":0,"overflowLost":0,"roofToSewer":0,"backflow":0,"latOut":0,"extra":0,"outfallReturned":0} swmm {"externalInflow":0,"dryWeatherInflow":0,"externalOutflow":0,"flooding":0,"initialStored":0,"finalStored":0,"errorPct":-57.954}
+
+## linden C  run 2026-12-10_172544_2025-10-30-Existing-conditions  t 600  pipes x1 outhead null one_level null norain false edits {"pipes":0,"outfalls":0}
+sensor_in 0 at_s 0 M15_in 0.02 wet5cm_s null wet1cm_s null
+near grates 8 intake_m3 0.002 backVol_m3 0 retVol_m3 0 | all: intake 0.022 back 0
+surcharged 0 sum_s 0 max_s 0 top []
+water outfalls [["O73","O85"]] cols t_s,tide_m,O85_head_m,edge_cells_wet last [360,-0.554,-0.554,1,2.465,-0.01,27.997,0,null,null]
+books {"rain_in":39.084,"infiltrated":32.678,"to_pipes_net":-45.464,"out_over_edge":38.666,"clipped":0,"standing":13.204,"closing_error_m3":-1.5383e-12,"closing_error_pct":-3.936e-12} totals {"toNetwork":0.02,"toSurface":0,"overflowReturned":0,"overflowLost":0,"roofToSewer":4.8,"backflow":0,"latOut":0,"extra":0,"outfallReturned":45.49} swmm {"externalInflow":0.035,"dryWeatherInflow":0,"externalOutflow":0.016,"flooding":0,"initialStored":0,"finalStored":0.026,"errorPct":-22.695}

@@ -1,0 +1,7 @@
+{"run":"exp520/runs/TB520","T":78000,"h0":0.498,"h1":-0.027,"edges":36,"outfalls":36,"gatedOutfalls":32,"insM3":7226,"gapM3":-752,"errPct":-10.403,"edgeStartM3":881,"edgeEndM3":877,"gatedEdgeStartM3":554,"gatedEdgeEndM3":551,"edgeHalfM3":-4,"edgeCorrectedPct_noShaft":-10.46,"shareOfGap":-0.01}
+{"run":"exp520/runs/CB520","T":78000,"h0":0.498,"h1":-0.027,"edges":36,"outfalls":36,"gatedOutfalls":32,"insM3":32387,"gapM3":-1286,"errPct":-3.969,"edgeStartM3":881,"edgeEndM3":877,"gatedEdgeStartM3":554,"gatedEdgeEndM3":551,"edgeHalfM3":-4,"edgeCorrectedPct_noShaft":-3.98,"shareOfGap":0}
+{"run":"exp522/runs/TB522","T":78000,"h0":0.498,"h1":-0.027,"edges":36,"outfalls":36,"gatedOutfalls":32,"insM3":8367,"gapM3":386,"errPct":4.613,"edgeStartM3":881,"edgeEndM3":877,"gatedEdgeStartM3":554,"gatedEdgeEndM3":551,"edgeHalfM3":-4,"edgeCorrectedPct_noShaft":4.57,"shareOfGap":0.01}
+{"run":"exp522/runs/CB522","T":78000,"h0":0.498,"h1":-0.027,"edges":36,"outfalls":36,"gatedOutfalls":32,"insM3":33516,"gapM3":-148,"errPct":-0.44,"edgeStartM3":881,"edgeEndM3":877,"gatedEdgeStartM3":554,"gatedEdgeEndM3":551,"edgeHalfM3":-4,"edgeCorrectedPct_noShaft":-0.45,"shareOfGap":-0.03}
+{"head":-0.027,"minSurfArea":1.2,"surchargedNodes":129,"of":349,"shaftM3":85}
+{"head":-0.5,"minSurfArea":1.2,"surchargedNodes":62,"of":349,"shaftM3":33}
+{"head":-1,"minSurfArea":1.2,"surchargedNodes":23,"of":349,"shaftM3":9}

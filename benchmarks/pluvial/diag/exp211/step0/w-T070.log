@@ -1,0 +1,947 @@
+real basins (S1 rule): {"basins_in_file":157,"basins_used":146,"dropped_over_30m":4,"inlets":202,"nodes":166,"pipes":145,"outfalls":21,"run_nodes_matched_by_position":"117 of 117","max_abs_invert_diff_m":0.0005,"pipe_D_lists_equal":false,"pipes_run_vs_real":[96,124],"length_by_D_run":{"0.3":150.7,"0.525":859.7,"0.375":480.6,"0.6":460.1,"0.75":256.8,"0.45":655.5,"0.675":543.5,"0.9":401.9,"1.05":35.3},"length_by_D_real":{"0.3":149.7,"0.525":857.8,"0.375":480.3,"0.6":460.1,"0.75":256.8,"0.45":655.4,"0.675":543,"0.9":398.3,"1.05":35.1}}
+cache misses 0 soils 10 nlcd true inlets 202 nodes 166 returns 0
+toINP(assumed) vs run network.inp: {"lines_run":550,"lines_toINP":550,"differing":172,"first_diff":["J1               3.794      1.575      0          30         0","J1               3.719      1.650      0          30         0"]}
+EXP-211 lows: dip (road)  {"z":3.116182804107666,"d":6.916366692850756} read (open) {"z":3.0152013301849365,"d":6.653129506853737} offsite outlets 21 of 21 outfalls
+EXP-211 trunk: {"a_m":0.7,"dip_low_m":3.116,"dip_low_dist_m":6.9,"L_m":3.816,"rain_onset_s":0,"peak_hour_s":[51840,55440],"peak_hour_mm":29.3,"rise_end_s":57240,"hold_end_s":59040,"fall_end_s":66240,"storm_start_utc":"2025-10-30T04:04:00.000Z","outlets":21}
+coupler: twoWay true follow true capture true grate opt {"spacing":60,"splitLong":false,"gutterDrop":null,"cover":1.2,"minSlope":0.005,"n":0.013,"designARI":10,"inletTime":10,"pipeVel":1,"fallbackIntensity":100,"inletArea":0.2,"inletPerim":2,"Cw":0.5,"Co":0.6,"capture":"hec22","grateW":0.6,"grateL":0.9,"continuation":100,"grateMerge":12,"surDepth":0,"realInlets":[{"lon":-73.94512764231906,"lat":40.702654298562365,"open":1,"crest":null},{"lon":-73.94638261835158,"lat":40.70320015721883,"open":1,"crest":null},{"lon":-73.94426378554216,"lat":40.70370443627668,"open":1,"crest":null},{"lon":-73.94948574838445,"lat":40.70216153782817,"open":1,"crest":null},{"lon":-73.94991202384348,"lat":40.699918099355834,"open":1,"crest":null},{"lon":-73.94758004622436,"lat":40.703455665941185,"open":1,"crest":null},{"lon":-73.94554610338298,"lat":40.70164853118704,"open":1,"crest":null},{"lon":-73.94800736280901,"lat":40.701028634070525,"open":1,"crest":null},{"lon":-73.94625151348994,"lat":40.7031393771888,"open":1,"crest":null},{"lon":-73.9461284911401,"lat":40.70226026393428,"open":1,"crest":null},{"lon":-73.94545232554886,"lat":40.70269073842106,"open":1,"crest":null},{"lon":-73.94766462898357,"lat":40.703325847647804,"open":1,"crest":null},{"lon":-73.94563854187757,"lat":40.70173042710616,"open":1,"crest":null},{"lon":-73.94412875308689,"lat":40.70294972629966,"open":1,"crest":null},{"lon":-73.950186634517,"lat":40.70075043370377,"open":1,"crest":null},{"lon":-73.94574280497442,"lat":40.7016626188183,"open":1,"crest":null},{"lon":-73.94410889952084,"lat":40.70285538097965,"open":1,"crest":null},{"lon":-73.94691882153309,"lat":40.702709617468244,"open":1,"crest":null},{"lon":-73.94637375737075,"lat":40.702224373448786,"open":1,"crest":null},{"lon":-73.9503477062934,"lat":40.70339675199816,"open":1,"crest":null},{"lon":-73.95016246055621,"lat":40.701740870248436,"open":1,"crest":null},{"lon":-73.94728888389706,"lat":40.69999100918333,"open":1,"crest":null},{"lon":-73.94936435600587,"lat":40.70223885120834,"open":1,"crest":null},{"lon":-73.94628982090438,"lat":40.70214644635941,"open":1,"crest":null},{"lon":-73.94396102032655,"lat":40.70223455280163,"open":1,"crest":null},{"lon":-73.9441551240945,"lat":40.70357982065643,"open":1,"crest":null},{"lon":-73.94565593958224,"lat":40.701579453414475,"open":1,"crest":null},{"lon":-73.94500952617483,"lat":40.70116742457822,"open":1,"crest":null},{"lon":-73.94765691237667,"lat":40.703390431218956,"open":1,"crest":null},{"lon":-73.94737668174236,"lat":40.700462717486424,"open":1,"crest":null},{"lon":-73.94754006281121,"lat":40.703410096418594,"open":1,"crest":null},{"lon":-73.9455571300929,"lat":40.702751187163464,"open":1,"crest":null},{"lon":-73.94620568033281,"lat":40.70232349141178,"open":1,"crest":null},{"lon":-73.94747233166433,"lat":40.70345122081923,"open":1,"crest":null},{"lon":-73.94400294185417,"lat":40.70211027674493,"open":1,"crest":null},{"lon":-73.94416562072068,"lat":40.70365536718758,"open":1,"crest":null},{"lon":-73.9469292375693,"lat":40.70286886590031,"open":1,"crest":null},{"lon":-73.946844880609,"lat":40.7028817885821,"open":1,"crest":null},{"lon":-73.95038123859585,"lat":40.70045744778319,"open":1,"crest":null},{"lon":-73.95032028161386,"lat":40.702896083381006,"open":1,"crest":null},{"lon":-73.94688434098533,"lat":40.7026946999534,"open":1,"crest":null},{"lon":-73.94464266053333,"lat":40.70223721268339,"open":1,"crest":null},{"lon":-73.94858858805071,"lat":40.70154820439797,"open":1,"crest":null},{"lon":-73.95023496214658,"lat":40.69990700895126,"open":1,"crest":null},{"lon":-73.9444575066616,"lat":40.70066492048745,"open":1,"crest":null},{"lon":-73.9486306801508,"lat":40.69989149912254,"open":1,"crest":null},{"lon":-73.94479421154695,"lat":40.70226782126841,"open":1,"crest":null},{"lon":-73.94708550201715,"lat":40.703575597807095,"open":1,"crest":null},{"lon":-73.94700391303107,"lat":40.702792742387494,"open":1,"crest":null},{"lon":-73.94744950211926,"lat":40.70013901265955,"open":1,"crest":null},{"lon":-73.94636449080885,"lat":40.70026879608081,"open":1,"crest":null},{"lon":-73.94829272662591,"lat":40.70004340897289,"open":1,"crest":null},{"lon":-73.94491146147226,"lat":40.701085286385464,"open":1,"crest":null},{"lon":-73.94989508645628,"lat":40.70271481397649,"open":1,"crest":null},{"lon":-73.94991371638417,"lat":40.70285589453763,"open":1,"crest":null},{"lon":-73.9459993866757,"lat":40.70039724430891,"open":1,"crest":null},{"lon":-73.9481896085398,"lat":40.70091234611213,"open":1,"crest":null},{"lon":-73.948085663272,"lat":40.700918970979366,"open":1,"crest":null},{"lon":-73.95040155457237,"lat":40.705453920463995,"open":1,"crest":null},{"lon":-73.94437108631833,"lat":40.70499981842933,"open":1,"crest":null},{"lon":-73.94441797977011,"lat":40.70507129116076,"open":1,"crest":null},{"lon":-73.94449648581949,"lat":40.70511737302578,"open":1,"crest":null},{"lon":-73.9463279003837,"lat":40.70331802791217,"open":1,"crest":null},{"lon":-73.94776767433363,"lat":40.70471844431407,"open":1,"crest":null},{"lon":-73.9439500468211,"lat":40.70184779947529,"open":1,"crest":null},{"lon":-73.94627375675125,"lat":40.702277288722286,"open":1,"crest":null},{"lon":-73.94502749352687,"lat":40.70101559542395,"open":1,"crest":null},{"lon":-73.94885541794565,"lat":40.70159764397744,"open":1,"crest":null},{"lon":-73.9467524649731,"lat":40.70282928186386,"open":1,"crest":null},{"lon":-73.94805981104196,"lat":40.7039006718614,"open":1,"crest":null},{"lon":-73.94436183590065,"lat":40.70437049803111,"open":1,"crest":null},{"lon":-73.94430196705684,"lat":40.70289197611039,"open":1,"crest":null},{"lon":-73.94383783134465,"lat":40.70178628671445,"open":1,"crest":null},{"lon":-73.94443380810168,"lat":40.70369246374454,"open":1,"crest":null},{"lon":-73.95015712953592,"lat":40.702554896920255,"open":1,"crest":null},{"lon":-73.94423227220902,"lat":40.70350592395563,"open":1,"crest":null},{"lon":-73.94620332247207,"lat":40.70221920759008,"open":1,"crest":null},{"lon":-73.94736727787789,"lat":40.7000396740924,"open":1,"crest":null},{"lon":-73.94691052192496,"lat":40.702838817454406,"open":1,"crest":null},{"lon":-73.9442472235301,"lat":40.70060535399936,"open":1,"crest":null},{"lon":-73.94393820010627,"lat":40.70216248581451,"open":1,"crest":null},{"lon":-73.94439704766053,"lat":40.70345376776208,"open":1,"crest":null},{"lon":-73.94614594136641,"lat":40.702172097039494,"open":1,"crest":null},{"lon":-73.94746606953488,"lat":40.7005435214318,"open":1,"crest":null},{"lon":-73.94454405075138,"lat":40.70435982264114,"open":1,"crest":null},{"lon":-73.94677525132536,"lat":40.702732388169984,"open":1,"crest":null},{"lon":-73.95041526971849,"lat":40.70057085699087,"open":1,"crest":null},{"lon":-73.94827686888952,"lat":40.70392927069826,"open":1,"crest":null},{"lon":-73.9457444332796,"lat":40.70350529898657,"open":1,"crest":null},{"lon":-73.94702967989446,"lat":40.70371890131758,"open":1,"crest":null},{"lon":-73.94574617499657,"lat":40.70337315059567,"open":1,"crest":null},{"lon":-73.94816381331744,"lat":40.70008728482171,"open":1,"crest":null},{"lon":-73.9460025263855,"lat":40.703489742800734,"open":1,"crest":null},{"lon":-73.94791782638885,"lat":40.70451286493807,"open":1,"crest":null},{"lon":-73.94582921636844,"lat":40.70330164327281,"open":1,"crest":null},{"lon":-73.94510554025533,"lat":40.70268466599486,"open":1,"crest":null},{"lon":-73.94540073146779,"lat":40.702808179783105,"open":1,"crest":null},{"lon":-73.9481651555343,"lat":40.703996252556365,"open":1,"crest":null},{"lon":-73.94434611130615,"lat":40.70427045114305,"open":1,"crest":null},{"lon":-73.94583927249835,"lat":40.703548318171855,"open":1,"crest":null},{"lon":-73.94582009898824,"lat":40.70300897311988,"open":1,"crest":null},{"lon":-73.94683595380093,"lat":40.70278014687845,"open":1,"crest":null},{"lon":-73.94562969215856,"lat":40.70293631859003,"open":1,"crest":null},{"lon":-73.9442191054599,"lat":40.70036927479339,"open":1,"crest":null},{"lon":-73.94650535015269,"lat":40.70013651858819,"open":1,"crest":null},{"lon":-73.94428316016302,"lat":40.70031602797475,"open":1,"crest":null},{"lon":-73.9485847657197,"lat":40.70163207094438,"open":1,"crest":null},{"lon":-73.94596879751283,"lat":40.70031018736199,"open":1,"crest":null},{"lon":-73.94433674797682,"lat":40.700634370811926,"open":1,"crest":null},{"lon":-73.94700910570572,"lat":40.70358509193849,"open":1,"crest":null},{"lon":-73.94422631482551,"lat":40.70051020888372,"open":1,"crest":null},{"lon":-73.94698494525723,"lat":40.700081049724375,"open":1,"crest":null},{"lon":-73.94948036520657,"lat":40.70494617090685,"open":1,"crest":null},{"lon":-73.95005252096088,"lat":40.70284293148958,"open":1,"crest":null},{"lon":-73.94644239136267,"lat":40.70025515353649,"open":1,"crest":null},{"lon":-73.94771212150994,"lat":40.70395853411796,"open":1,"crest":null},{"lon":-73.95036074411989,"lat":40.702393857821875,"open":1,"crest":null},{"lon":-73.94602272323415,"lat":40.7032923940169,"open":1,"crest":null},{"lon":-73.94445052885784,"lat":40.70032078513247,"open":1,"crest":null},{"lon":-73.94695005502179,"lat":40.70269876726108,"open":1,"crest":null},{"lon":-73.94921160613009,"lat":40.7042687211738,"open":1,"crest":null},{"lon":-73.94778187702588,"lat":40.704804294385376,"open":1,"crest":null},{"lon":-73.9478699994193,"lat":40.705331998660235,"open":1,"crest":null},{"lon":-73.95027607768594,"lat":40.705399682474884,"open":1,"crest":null},{"lon":-73.95028685055348,"lat":40.70455008162565,"open":1,"crest":null},{"lon":-73.94960083385449,"lat":40.705006935723524,"open":1,"crest":null},{"lon":-73.94889504213349,"lat":40.70448651075323,"open":1,"crest":null},{"lon":-73.94849337155449,"lat":40.704405923819266,"open":1,"crest":null},{"lon":-73.94779484443197,"lat":40.705394020440124,"open":1,"crest":null},{"lon":-73.94881129435414,"lat":40.70440519088613,"open":1,"crest":null},{"lon":-73.94949826949002,"lat":40.705231132852944,"open":1,"crest":null},{"lon":-73.94913324586413,"lat":40.704206349658286,"open":1,"crest":null},{"lon":-73.94859994239906,"lat":40.70460101172845,"open":1,"crest":null},{"lon":-73.94612304016519,"lat":40.70442241320631,"open":1,"crest":null},{"lon":-73.94976686435521,"lat":40.70530843042731,"open":1,"crest":null},{"lon":-73.95032639342395,"lat":40.704388756458975,"open":1,"crest":null},{"lon":-73.94626104388348,"lat":40.70505576915091,"open":1,"crest":null},{"lon":-73.9481140553919,"lat":40.705364353056495,"open":1,"crest":null},{"lon":-73.9461397244615,"lat":40.70547267518493,"open":1,"crest":null},{"lon":-73.95030552556383,"lat":40.70357774970954,"open":1,"crest":null},{"lon":-73.94717091349808,"lat":40.70365346075009,"open":1,"crest":null},{"lon":-73.94958374968283,"lat":40.699889618507804,"open":1,"crest":null},{"lon":-73.9503271495648,"lat":40.70259662031956,"open":1,"crest":null},{"lon":-73.94761761205798,"lat":40.703355863054234,"open":1,"crest":null},{"lon":-73.94773422535407,"lat":40.70010305960051,"open":1,"crest":null},{"lon":-73.95010814693784,"lat":40.70371346955669,"open":1,"crest":null},{"lon":-73.94877102815238,"lat":40.701515074346226,"open":1,"crest":null},{"lon":-73.94873059872592,"lat":40.7016742783126,"open":1,"crest":null},{"lon":-73.94999952628804,"lat":40.702809644938924,"open":1,"crest":null},{"lon":-73.95019096479756,"lat":40.70157109107626,"open":1,"crest":null},{"lon":-73.94965900019135,"lat":40.69996864199135,"open":1,"crest":null},{"lon":-73.94716975768839,"lat":40.69999789141463,"open":1,"crest":null},{"lon":-73.94781153435359,"lat":40.70019719763661,"open":1,"crest":null},{"lon":-73.94759952798502,"lat":40.70325498001918,"open":1,"crest":null},{"lon":-73.95017875510203,"lat":40.701793731343066,"open":1,"crest":null},{"lon":-73.94817291192363,"lat":40.70383263536716,"open":1,"crest":null},{"lon":-73.95006610239705,"lat":40.7017720145188,"open":1,"crest":null}],"outfalls":[{"lon":-73.95057653312465,"lat":40.7013817258482,"boundary":true,"invert":0.199},{"lon":-73.94428155446143,"lat":40.69986538517947,"boundary":true,"invert":1.634},{"lon":-73.94329806739722,"lat":40.700558045592835,"boundary":true,"invert":4.211},{"lon":-73.94325971869198,"lat":40.70298436636546,"boundary":true,"invert":2.776},{"lon":-73.94897328705375,"lat":40.699908198606515,"boundary":true,"invert":1.576},{"lon":-73.95059089251187,"lat":40.700466855165715,"boundary":true,"invert":0.137},{"lon":-73.94323694850576,"lat":40.70442489465314,"boundary":true,"invert":2.581},{"lon":-73.9497407963139,"lat":40.69991518420004,"boundary":true,"invert":2.037},{"lon":-73.9505610419565,"lat":40.70236865770083,"boundary":true,"invert":2.073},{"lon":-73.94327108340364,"lat":40.702265352516214,"boundary":true,"invert":0.609},{"lon":-73.94463033798795,"lat":40.70541779407391,"boundary":true,"invert":4.111},{"lon":-73.94328234753007,"lat":40.70155267671617,"boundary":true,"invert":3.091},{"lon":-73.95054791251687,"lat":40.703205087008854,"boundary":true,"invert":2.423},{"lon":-73.95022221349274,"lat":40.70546878432234,"boundary":true,"invert":1.29},{"lon":-73.94720636245793,"lat":40.699892097293315,"boundary":true,"invert":0.784},{"lon":-73.94623701059068,"lat":40.70543247246797,"boundary":true,"invert":-0.047},{"lon":-73.94324843732953,"lat":40.70369808118074,"boundary":true,"invert":2.462},{"lon":-73.95054565478324,"lat":40.70334891553415,"boundary":true,"invert":2.226},{"lon":-73.94805328639701,"lat":40.705449038840776,"boundary":true,"invert":2.606},{"lon":-73.94798175574158,"lat":40.705448386945584,"boundary":true,"invert":-0.357},{"lon":-73.9505302279805,"lat":40.70433164941604,"boundary":true,"invert":2.594}],"clog":0} edits { pipes: 0, outfalls: 0 }
+{
+ "inlets": "real",
+ "real_stats": {
+  "basins_in_file": 157,
+  "basins_used": 146,
+  "dropped_over_30m": 4,
+  "inlets": 202,
+  "nodes": 166,
+  "pipes": 145,
+  "outfalls": 21,
+  "run_nodes_matched_by_position": "117 of 117",
+  "max_abs_invert_diff_m": 0.0005,
+  "pipe_D_lists_equal": false,
+  "pipes_run_vs_real": [
+   96,
+   124
+  ],
+  "length_by_D_run": {
+   "0.3": 150.7,
+   "0.525": 859.7,
+   "0.375": 480.6,
+   "0.6": 460.1,
+   "0.75": 256.8,
+   "0.45": 655.5,
+   "0.675": 543.5,
+   "0.9": 401.9,
+   "1.05": 35.3
+  },
+  "length_by_D_real": {
+   "0.3": 149.7,
+   "0.525": 857.8,
+   "0.375": 480.3,
+   "0.6": 460.1,
+   "0.75": 256.8,
+   "0.45": 655.4,
+   "0.675": 543,
+   "0.9": 398.3,
+   "1.05": 35.1
+  }
+ },
+ "inp_check": {
+  "lines_run": 550,
+  "lines_toINP": 550,
+  "differing": 172,
+  "first_diff": [
+   "J1               3.794      1.575      0          30         0",
+   "J1               3.719      1.650      0          30         0"
+  ]
+ },
+ "capture_approach": true,
+ "project": "PLUV-BK-wallabout-st-throop-ave-1-2025-10-30",
+ "run": "2026-12-10_111430_2025-10-30-Existing-conditions",
+ "pipes_x": 1,
+ "outfall_head_below_street_m": null,
+ "outfall_one_level_m": null,
+ "no_rain": false,
+ "inp_edits": {
+  "pipes": 0,
+  "outfalls": 0
+ },
+ "returns": 0,
+ "first_wet_s": null,
+ "first_wet_1cm_s": null,
+ "storm_start_utc": "2025-10-30T04:04:00.000Z",
+ "first_wet_utc": null,
+ "first_wet_1cm_utc": null,
+ "peak_sensor_utc": "2025-10-30T04:04:00.000Z",
+ "t_s": 600,
+ "max_sensor_in": 0,
+ "peak_sensor_t_s": 0,
+ "M15_in": 0.024343638028930265,
+ "M15_dist_m": 12.165525060596437,
+ "nodes_near_sensor": [
+  {
+   "name": "J0",
+   "ground_m": 3.293093204498291,
+   "cpu_maxHead_m": 1.7842325749580292,
+   "cpu_surchargedS": 0,
+   "cpu_tMax_s": 600,
+   "gpu_maxHead_m": null,
+   "gpu_surchargedS": null,
+   "gpu_tMax_s": null
+  },
+  {
+   "name": "J1",
+   "ground_m": 3.2140488624572754,
+   "cpu_maxHead_m": 1.5898200754639074,
+   "cpu_surchargedS": 0,
+   "cpu_tMax_s": 600,
+   "gpu_maxHead_m": 3.948593842717499,
+   "gpu_surchargedS": 0,
+   "gpu_tMax_s": 54278
+  },
+  {
+   "name": "J2",
+   "ground_m": 3.2057273387908936,
+   "cpu_maxHead_m": 1.4225344174097176,
+   "cpu_surchargedS": 0,
+   "cpu_tMax_s": 600,
+   "gpu_maxHead_m": 2.3187490980791714,
+   "gpu_surchargedS": 0,
+   "gpu_tMax_s": 54270
+  }
+ ],
+ "J103": {
+  "name": "J103",
+  "ground_m": 4.6490797996521,
+  "cpu_maxHead_m": 2.594,
+  "cpu_surchargedS": 0,
+  "cpu_tMax_s": 2,
+  "gpu_maxHead_m": 1.6877139612122611,
+  "gpu_surchargedS": 0,
+  "gpu_tMax_s": 54434
+ },
+ "all_nodes_maxHead_cpu_minus_gpu_m": {
+  "n": 120,
+  "mean": -0.31349596760626874,
+  "rmse": 1.5197862047137574,
+  "max_abs": 4.693360437004266
+ },
+ "grates_within_60m": [
+  {
+   "node": "J0",
+   "dist_m": 6.3,
+   "intake_m3": 0.00039789690288216683,
+   "peak_m3s": 0.000004021314907731654,
+   "max_depth_in": 0.0037050677188743748,
+   "backVol_m3": 0,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  },
+  {
+   "node": "J0",
+   "dist_m": 7.2,
+   "intake_m3": 0.0005637820908077632,
+   "peak_m3s": 0.000009396642781211839,
+   "max_depth_in": 0.00656358046985091,
+   "backVol_m3": 0,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  },
+  {
+   "node": "J0",
+   "dist_m": 8.5,
+   "intake_m3": 0.0003225737658554597,
+   "peak_m3s": 0.000002424568947390031,
+   "max_depth_in": 0.002642388505030632,
+   "backVol_m3": 0,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  },
+  {
+   "node": "J1",
+   "dist_m": 12.6,
+   "intake_m3": 0.0006917887369448651,
+   "peak_m3s": 0.0000032753384857641694,
+   "max_depth_in": 0.003224419440171988,
+   "backVol_m3": 0,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  },
+  {
+   "node": "J1",
+   "dist_m": 14.1,
+   "intake_m3": 0,
+   "peak_m3s": 0,
+   "max_depth_in": 0,
+   "backVol_m3": 0,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  },
+  {
+   "node": "J2",
+   "dist_m": 20,
+   "intake_m3": 0.0007220984668876446,
+   "peak_m3s": 0.000010956072401313396,
+   "max_depth_in": 0.007261395156867319,
+   "backVol_m3": 0,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  },
+  {
+   "node": "J0",
+   "dist_m": 20.1,
+   "intake_m3": 0.00038309760532584397,
+   "peak_m3s": 0.00000157339638917617,
+   "max_depth_in": 0.001975408708317803,
+   "backVol_m3": 0,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  },
+  {
+   "node": "J1",
+   "dist_m": 22.4,
+   "intake_m3": 0.00030180647665645216,
+   "peak_m3s": 0.0000026173513560933793,
+   "max_depth_in": 0.0027829094566388848,
+   "backVol_m3": 0,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  },
+  {
+   "node": "J2",
+   "dist_m": 24.3,
+   "intake_m3": 0,
+   "peak_m3s": 0,
+   "max_depth_in": 0,
+   "backVol_m3": 0,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  },
+  {
+   "node": "J1",
+   "dist_m": 26.1,
+   "intake_m3": 0,
+   "peak_m3s": 0,
+   "max_depth_in": 0,
+   "backVol_m3": 0,
+   "retVol_m3": 0,
+   "gpu_volume_m3": null,
+   "gpu_maxDepth_in": null,
+   "gpu_backVol_m3": null
+  }
+ ],
+ "surface_books_m3": {
+  "rain_in": 53.11899642849398,
+  "infiltrated": 42.13235947397513,
+  "to_pipes_net": 0.06118010822727146,
+  "out_over_edge": 0.03783524006114627,
+  "clipped": 0,
+  "standing": 10.887621606236205,
+  "closing_error_m3": -5.771383371211414e-12,
+  "closing_error_pct": -1.086500830071319e-11
+ },
+ "coupler_totals_m3": {
+  "toNetwork": 0.06118010822727146,
+  "toSurface": 0,
+  "overflowReturned": 0,
+  "overflowLost": 0,
+  "roofToSewer": 0,
+  "backflow": 0,
+  "latOut": 0,
+  "extra": 0,
+  "outfallReturned": 0
+ },
+ "gpu": {
+  "sensor_cell_max_in": null,
+  "network": {
+   "externalInflow": 13.468,
+   "dryWeatherInflow": 0,
+   "externalOutflow": 13.468,
+   "flooding": 0,
+   "initialStored": 0,
+   "finalStored": 0.001,
+   "errorPct": 0.001,
+   "combinedRel": 0.00007092943668949546
+  },
+  "exchange": {
+   "toNetwork": 13470.568400268356,
+   "toSurface": 0,
+   "overflowReturned": 0,
+   "overflowLost": 0,
+   "roofToSewer": 0,
+   "backflow": 0,
+   "latOut": 0,
+   "extra": 0,
+   "outfallReturned": 0
+  }
+ },
+ "water_outfalls_run_to_here": [],
+ "surcharged_nodes": {
+  "count": 0,
+  "total_s": 0,
+  "max_s": 0,
+  "list": []
+ },
+ "outfall_heads": [
+  {
+   "name": "O60X",
+   "street_m": 5.278,
+   "invert_m": 2.08,
+   "head_m": 2.099,
+   "set_m": null
+  },
+  {
+   "name": "O72X",
+   "street_m": 5.469,
+   "invert_m": 2.275,
+   "head_m": 2.291,
+   "set_m": null
+  },
+  {
+   "name": "O81X",
+   "street_m": 5.838,
+   "invert_m": 2.591,
+   "head_m": 2.604,
+   "set_m": null
+  },
+  {
+   "name": "O87X",
+   "street_m": 6.909,
+   "invert_m": 3.611,
+   "head_m": 3.613,
+   "set_m": null
+  },
+  {
+   "name": "O100X",
+   "street_m": 4.601,
+   "invert_m": 1.923,
+   "head_m": 1.943,
+   "set_m": null
+  },
+  {
+   "name": "O102X",
+   "street_m": 4.243,
+   "invert_m": 2.106,
+   "head_m": 2.124,
+   "set_m": null
+  },
+  {
+   "name": "O109X",
+   "street_m": 6.384,
+   "invert_m": 3.711,
+   "head_m": 3.712,
+   "set_m": null
+  },
+  {
+   "name": "O110X",
+   "street_m": 3.582,
+   "invert_m": -0.651,
+   "head_m": -0.606,
+   "set_m": null
+  },
+  {
+   "name": "O112X",
+   "street_m": 4.244,
+   "invert_m": -0.862,
+   "head_m": -0.813,
+   "set_m": null
+  },
+  {
+   "name": "O114X",
+   "street_m": 3.617,
+   "invert_m": 1.535,
+   "head_m": 1.556,
+   "set_m": null
+  },
+  {
+   "name": "O115X",
+   "street_m": 4.489,
+   "invert_m": 0.788,
+   "head_m": 0.82,
+   "set_m": null
+  },
+  {
+   "name": "O116X",
+   "street_m": 5.711,
+   "invert_m": 0.109,
+   "head_m": 0.148,
+   "set_m": null
+  },
+  {
+   "name": "O104X",
+   "street_m": 4.468,
+   "invert_m": 1.726,
+   "head_m": 1.748,
+   "set_m": null
+  },
+  {
+   "name": "O111X",
+   "street_m": 3.941,
+   "invert_m": 0.28,
+   "head_m": 0.317,
+   "set_m": null
+  },
+  {
+   "name": "O69X",
+   "street_m": 5.193,
+   "invert_m": 1.961,
+   "head_m": 1.98,
+   "set_m": null
+  },
+  {
+   "name": "O106X",
+   "street_m": 3.82,
+   "invert_m": -0.373,
+   "head_m": -0.329,
+   "set_m": null
+  },
+  {
+   "name": "O84X",
+   "street_m": 3.621,
+   "invert_m": 1.076,
+   "head_m": 1.103,
+   "set_m": null
+  },
+  {
+   "name": "O76X",
+   "street_m": 6.214,
+   "invert_m": 1.134,
+   "head_m": 1.162,
+   "set_m": null
+  },
+  {
+   "name": "O107X",
+   "street_m": 4.388,
+   "invert_m": 1.573,
+   "head_m": 1.597,
+   "set_m": null
+  },
+  {
+   "name": "O103X",
+   "street_m": 4.649,
+   "invert_m": 2.094,
+   "head_m": 2.112,
+   "set_m": null
+  },
+  {
+   "name": "O82X",
+   "street_m": 5.044,
+   "invert_m": -0.547,
+   "head_m": -0.501,
+   "set_m": null
+  }
+ ],
+ "backVol_all_m3": 0,
+ "intake_all_m3": 0.06118010822727147,
+ "exp211": {
+  "trunk": {
+   "a_m": 0.7,
+   "dip_low_m": 3.116,
+   "dip_low_dist_m": 6.9,
+   "L_m": 3.816,
+   "rain_onset_s": 0,
+   "peak_hour_s": [
+    51840,
+    55440
+   ],
+   "peak_hour_mm": 29.3,
+   "rise_end_s": 57240,
+   "hold_end_s": 59040,
+   "fall_end_s": 66240,
+   "storm_start_utc": "2025-10-30T04:04:00.000Z",
+   "outlets": [
+    {
+     "name": "O60X",
+     "street_m": 5.278,
+     "invert_m": 2.08,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O72X",
+     "street_m": 5.469,
+     "invert_m": 2.275,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O81X",
+     "street_m": 5.838,
+     "invert_m": 2.591,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O87X",
+     "street_m": 6.909,
+     "invert_m": 3.611,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O100X",
+     "street_m": 4.601,
+     "invert_m": 1.923,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O102X",
+     "street_m": 4.243,
+     "invert_m": 2.106,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O109X",
+     "street_m": 6.384,
+     "invert_m": 3.711,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O110X",
+     "street_m": 3.582,
+     "invert_m": -0.651,
+     "top_m": 3.582,
+     "capped_at_street": true,
+     "never_above_invert": false
+    },
+    {
+     "name": "O112X",
+     "street_m": 4.244,
+     "invert_m": -0.862,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O114X",
+     "street_m": 3.617,
+     "invert_m": 1.535,
+     "top_m": 3.617,
+     "capped_at_street": true,
+     "never_above_invert": false
+    },
+    {
+     "name": "O115X",
+     "street_m": 4.489,
+     "invert_m": 0.788,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O116X",
+     "street_m": 5.711,
+     "invert_m": 0.109,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O104X",
+     "street_m": 4.468,
+     "invert_m": 1.726,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O111X",
+     "street_m": 3.941,
+     "invert_m": 0.28,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O69X",
+     "street_m": 5.193,
+     "invert_m": 1.961,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O106X",
+     "street_m": 3.82,
+     "invert_m": -0.373,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O84X",
+     "street_m": 3.621,
+     "invert_m": 1.076,
+     "top_m": 3.621,
+     "capped_at_street": true,
+     "never_above_invert": false
+    },
+    {
+     "name": "O76X",
+     "street_m": 6.214,
+     "invert_m": 1.134,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O107X",
+     "street_m": 4.388,
+     "invert_m": 1.573,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O103X",
+     "street_m": 4.649,
+     "invert_m": 2.094,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    },
+    {
+     "name": "O82X",
+     "street_m": 5.044,
+     "invert_m": -0.547,
+     "top_m": 3.816,
+     "capped_at_street": false,
+     "never_above_invert": false
+    }
+   ]
+  },
+  "max_depth_at_low_app_in": 0,
+  "max_depth_coarse_cell_in": 0.01,
+  "datum_reading_app_in": 0,
+  "read_low": {
+   "z_m": 3.015,
+   "dist_m": 6.7,
+   "coarse_cell_ground_m": 3.082
+  },
+  "dip_low": {
+   "z_m": 3.116,
+   "dist_m": 6.9
+  },
+  "H_in": 9.13,
+  "max_depth_at_low_in": 0,
+  "t_max_s": null,
+  "datum_reading_in": 0,
+  "floodnet_10mm": {
+   "first_above_s": null,
+   "peak_s": null,
+   "first_below_after_peak_s": null,
+   "last_above_s": null,
+   "onset_to_peak_min": null,
+   "drain_min": null,
+   "minutes_above": 0
+  },
+  "outlet_streets": [
+   {
+    "outlet": "O60X",
+    "street_node": "J60",
+    "street_m": 5.278,
+    "max_head_above_street_m": -2.697,
+    "t_s": 2,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O72X",
+    "street_node": "J72",
+    "street_m": 5.469,
+    "max_head_above_street_m": -2.693,
+    "t_s": 600,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O81X",
+    "street_node": "J81",
+    "street_m": 5.838,
+    "max_head_above_street_m": -2.746,
+    "t_s": 600,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O87X",
+    "street_node": "J87",
+    "street_m": 6.909,
+    "max_head_above_street_m": -2.798,
+    "t_s": 2,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O100X",
+    "street_node": "J100",
+    "street_m": 4.601,
+    "max_head_above_street_m": -2.178,
+    "t_s": 2,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O102X",
+    "street_node": "J102",
+    "street_m": 4.243,
+    "max_head_above_street_m": -1.637,
+    "t_s": 2,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O109X",
+    "street_node": "J109",
+    "street_m": 6.384,
+    "max_head_above_street_m": -2.173,
+    "t_s": 2,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O110X",
+    "street_node": "J110",
+    "street_m": 3.582,
+    "max_head_above_street_m": -3.383,
+    "t_s": 600,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O112X",
+    "street_node": "J112",
+    "street_m": 4.244,
+    "max_head_above_street_m": -4.601,
+    "t_s": 2,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O114X",
+    "street_node": "J114",
+    "street_m": 3.617,
+    "max_head_above_street_m": -1.58,
+    "t_s": 600,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O115X",
+    "street_node": "J115",
+    "street_m": 4.489,
+    "max_head_above_street_m": -3.198,
+    "t_s": 600,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O116X",
+    "street_node": "J116",
+    "street_m": 5.711,
+    "max_head_above_street_m": -5.102,
+    "t_s": 600,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O104X",
+    "street_node": "J104",
+    "street_m": 4.468,
+    "max_head_above_street_m": -2.242,
+    "t_s": 2,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O111X",
+    "street_node": "J111",
+    "street_m": 3.941,
+    "max_head_above_street_m": -3.157,
+    "t_s": 600,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O69X",
+    "street_node": "J69",
+    "street_m": 5.193,
+    "max_head_above_street_m": -2.731,
+    "t_s": 600,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O106X",
+    "street_node": "J106",
+    "street_m": 3.82,
+    "max_head_above_street_m": -3.683,
+    "t_s": 2,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O84X",
+    "street_node": "J84",
+    "street_m": 3.621,
+    "max_head_above_street_m": -2.045,
+    "t_s": 600,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O76X",
+    "street_node": "J76",
+    "street_m": 6.214,
+    "max_head_above_street_m": -4.58,
+    "t_s": 2,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O107X",
+    "street_node": "J107",
+    "street_m": 4.388,
+    "max_head_above_street_m": -2.315,
+    "t_s": 2,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O103X",
+    "street_node": "J103",
+    "street_m": 4.649,
+    "max_head_above_street_m": -2.055,
+    "t_s": 2,
+    "flood_m3": 0
+   },
+   {
+    "outlet": "O82X",
+    "street_node": "J82",
+    "street_m": 5.044,
+    "max_head_above_street_m": -5.091,
+    "t_s": 2,
+    "flood_m3": 0
+   }
+  ],
+  "outlet_street_floods": [],
+  "grate_backflow_m3": {
+   "grate_backVol_m3": 0,
+   "coupler_backflow_m3": 0,
+   "overflow_returned_m3": 0
+  },
+  "step0": {
+   "max_abs_head_minus_stage_m": 0.00036618016148293187,
+   "worst": [
+    "O114X",
+    2,
+    1.535,
+    1.535
+   ],
+   "checked": 6300,
+   "head_above_stage_by_flow": 0,
+   "surcharged_first_10s": [
+    [
+     2,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     10,
+     0
+    ]
+   ],
+   "surcharged_max_first_600s": 0
+  },
+  "trace_low_columns": [
+   "t_s",
+   "depth_at_low_1m_in (downscaled, every 60 s)",
+   "solver_cell_depth_in"
+  ],
+  "trace_low_every_s": 60,
+  "trace_low": [
+   [
+    2,
+    0,
+    0
+   ],
+   [
+    60,
+    0,
+    0
+   ],
+   [
+    120,
+    0,
+    0
+   ],
+   [
+    180,
+    0,
+    0
+   ],
+   [
+    240,
+    0,
+    0
+   ],
+   [
+    300,
+    0,
+    0
+   ],
+   [
+    360,
+    0,
+    0
+   ],
+   [
+    420,
+    0,
+    0
+   ],
+   [
+    480,
+    0,
+    0.001
+   ],
+   [
+    540,
+    0,
+    0.004
+   ],
+   [
+    600,
+    0,
+    0.007
+   ]
+  ]
+ },
+ "swmm_continuity": {
+  "externalInflow": 0,
+  "dryWeatherInflow": 0,
+  "externalOutflow": 0,
+  "flooding": 0,
+  "initialStored": 0,
+  "finalStored": 0.005,
+  "errorPct": -7426.971
+ }
+}

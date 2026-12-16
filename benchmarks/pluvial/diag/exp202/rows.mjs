@@ -1,0 +1,13 @@
+// EXP-2026-201: collect the 11 replay results into diag/exp202-rows.json and diag/exp202-rows.csv (no judging: the coordinator scores).
+import fs from 'node:fs'; import path from 'node:path';
+const D = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), OUT = path.join(D, '..');
+const J = ['bell-x0.5', 'bell-x0.25', 'linden-x0.5', 'linden-x0.25', 'wallabout-x0.5', 'wallabout-x0.25'];
+const rows = J.map(j => { const f = path.join(D, j + '.json'); if (!fs.existsSync(f)) return { run: j, missing: true }; const i = JSON.parse(fs.readFileSync(f)).info; if (!i.books) return { run: j, unfinished: true };
+  const [site, sc] = j.split('-'); return { run: j, site, inlets: 'real', intake_scale: i.intake_scale, sum60_CwP: i.sum60_CwP, sum60_CoA: i.sum60_CoA, project: i.project, n_inlets_window: i.n_inlets, sensor_peak_in: +i.max_sensor_in.toFixed(2), M15_in: +i.M15_in.toFixed(2), M15_dist_m: i.M15_dist_m && +i.M15_dist_m.toFixed(1),
+    first_wet_5cm_utc: i.first_wet_utc, first_wet_1cm_utc: i.first_wet_1cm_utc, peak_sensor_utc: i.peak_sensor_utc, peak_level_above_spill_in: +i.peak_level_above_spill_in.toFixed(2), sensor_holds_in: +i.sensor_holds_in.toFixed(2), rain_mm: +i.rain_mm.toFixed(2),
+    grates_within_60m: i.grates_within_60m, intake_within_60m_m3: +i.grates_within_60m.reduce((a, g) => a + g.intake_m3, 0).toFixed(1), nearest_grate: i.nearest_grate,
+    books_m3: Object.fromEntries(Object.entries(i.books).map(([k, v]) => [k, +v.toFixed(k.endsWith('pct') ? 5 : 1)])), resumed_at_s: i.resumed_at_s }; });
+fs.writeFileSync(path.join(OUT, 'exp202-rows.json'), JSON.stringify({ experiment: 'FloodSim/EXP-2026-202', storm: 'October 30 2025, open rim, 0-61200 s', rows }, null, 1));
+const C = ['run', 'sensor_peak_in', 'M15_in', 'M15_dist_m', 'first_wet_5cm_utc', 'first_wet_1cm_utc', 'peak_sensor_utc', 'n_inlets_window', 'intake_within_60m_m3', 'nearest_name', 'nearest_dist_m', 'nearest_intake_m3', 'nearest_max_depth_in', 'nearest_fill_peak', 'nearest_full_s', 'rain_in_m3', 'infiltrated_m3', 'to_pipes_m3', 'out_over_edge_m3', 'standing_m3', 'closing_error_pct'];
+const csv = [C.join(',')].concat(rows.filter(r => r.books_m3).map(r => { const n = r.nearest_grate || {}, b = r.books_m3; return [r.run, r.sensor_peak_in, r.M15_in, r.M15_dist_m, r.first_wet_5cm_utc ?? '', r.first_wet_1cm_utc ?? '', r.peak_sensor_utc, r.n_inlets_window, r.intake_within_60m_m3, n.name ?? '', n.dist_m ?? '', n.intake_m3 ?? '', n.max_depth_in ?? '', n.fill_peak ?? '', n.full_s ?? '', b.rain_in_m3, b.infiltrated_m3, b.to_pipes_m3, b.out_over_edge_m3, b.standing_m3, b.closing_error_pct].join(','); }));
+fs.writeFileSync(path.join(OUT, 'exp202-rows.csv'), csv.join('\n') + '\n'); console.log(csv.join('\n'));

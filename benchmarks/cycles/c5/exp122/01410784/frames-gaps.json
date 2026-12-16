@@ -1,0 +1,40 @@
+{
+ "experiment": "FloodSim/EXP-2026-122-r2",
+ "note": "where the frame gaps over 3x the median spacing (89 s) fall, in model time from the start of the steps; the scored readings are the last 10 min of each step (rt2/score.mjs STEADY_MIN). Diagnostic only: the missing-frames trigger stands as written.",
+ "firstReadingS": 0,
+ "gaps": [
+  {
+   "fromS": 32500,
+   "toS": 32856,
+   "gapS": 356
+  },
+  {
+   "fromS": 43260,
+   "toS": 43800,
+   "gapS": 540
+  },
+  {
+   "fromS": 63120,
+   "toS": 63514,
+   "gapS": 394
+  }
+ ],
+ "readWindows": [
+  {
+   "step": 1,
+   "q": 3.511,
+   "fromS": 17400,
+   "toS": 18000,
+   "readings": 6,
+   "gapInside": false
+  },
+  {
+   "step": 2,
+   "q": 14.611,
+   "fromS": 71400,
+   "toS": 72000,
+   "readings": 7,
+   "gapInside": false
+  }
+ ]
+}

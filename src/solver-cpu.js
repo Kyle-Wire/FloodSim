@@ -26,6 +26,22 @@ function vanleer(a, b) {
 import { HazardTracker, VCUT } from './hazard.js';
 import { BAR_OVER } from './barriers.js';
 
+/**
+ * FLD-E6 (Core EXP-2026-707): the state on top of a bed step that a cell of depth h and normal speed u feeds, keeping its
+ * discharge q = h·u and total head (Bernoulli; Valiani & Caleffi, arXiv:1912.05465, recommend energy conservation across
+ * a step). hs = the hydrostatic depth on the step (surface level carried over), so the head there is E = hs + u²/2g.
+ * Subcritical root of h + q²/(2g h²) = E; if E cannot carry q (q² > g(2E/3)³), the critical state. → [h, u] or null (dry).
+ */
+export function onStep(h, u, hs, g, hdry) {
+  if (!(hs > hdry) || !(h > hdry)) return null;
+  const q = h * u, E = hs + u * u / (2 * g), hc = 2 * E / 3;
+  if (q * q >= g * hc * hc * hc) { const hh = Math.min(hc, hs); return [hh, Math.sign(q) * Math.sqrt(g * hh)]; }
+  let x = E; // Newton from the top of the subcritical branch (f decreasing in E-root's basin: f(E) > 0... converge below)
+  for (let k = 0; k < 30; k++) { const fx = x + q * q / (2 * g * x * x) - E, d = 1 - q * q / (g * x * x * x); const nx = x - fx / d; if (!(nx > hc)) { x = 0.5 * (x + hc); continue; } if (Math.abs(nx - x) < 1e-12 * E) { x = nx; break; } x = nx; }
+  x = Math.min(x, hs); // never deeper than the still surface carried over
+  return [x, q / x];
+}
+
 export class CPUSolver {
   /**
    * @param {object} o
@@ -47,6 +63,12 @@ export class CPUSolver {
    *  stepFlux     F26, default false (CPU only; ignored with lts): where a film with friction is thinner than the bed
    *               step to its neighbour, the face passes the upper cell's own discharge and the lower cell feels the
    *               whole step (benchmarks/physics/depth family R: kinematic sheet flow within 12 %, was 10 % to 100 %)
+   *  stepEnergy   Core EXP-2026-707 / FLD-E6, default false (CPU only for now): where the bed rises from a cell to the
+   *               face (hydrostatic reconstruction lifts the face to the step's top), the reconstructed state on the step
+   *               keeps the cell's discharge and total head (Bernoulli on the subcritical branch, critical when the head
+   *               cannot carry it) instead of the cell's speed. Plain hydrostatic reconstruction keeps the speed, so a deep
+   *               slow approach to a step passes hs·u = q·hs/h, starving shallow overflow (lip at 5 cm head: 0.57-0.95 of
+   *               the weir, benchmarks/core/exp707). Water at rest is untouched (u = 0 gives the same state).
    *  formLoss     optional Float64Array(nx*ny), default none: a form (head) loss per metre of flow path (1/m), such as a
    *               bridge's (src/channels.js bridgeLossField): after the other sources each wet cell's speed is divided by
    *               1 + dt·formLoss·|u| (implicit in the new speed with implicitFriction). A band of length L with
@@ -71,6 +93,7 @@ export class CPUSolver {
     this.hfront = o.hfront ?? 1e-3;
     this.implicitFriction = o.implicitFriction ?? false; // F26: friction implicit in the new speed (see _sources)
     this.stepFlux = o.stepFlux ?? false; // F26: upwind flux down a bed step taller than the film (see _face)
+    this.stepEnergy = o.stepEnergy ?? false; // FLD-E6: discharge- and head-keeping state on a step's top (see _face)
     this.dtDry = o.dtDry ?? 1.0;       // time step used while the whole domain is dry (s)
     this.lim = (o.limiter === 'vanleer') ? vanleer : minmod;
     this.bc = Object.assign({ west: 'wall', east: 'wall', south: 'wall', north: 'wall' }, o.bc || {});
@@ -263,6 +286,9 @@ export class CPUSolver {
     // F26: a film thinner than the bed's change across the cell is a cascade; reconstruct it first order so the
     // face keeps the step and _face's step flux applies (MUSCL would smooth the bed and lose it)
     if (!fo && this.stepFlux && !this.lts && this.n[c] > 0 && Hp[c] < 0.5 * Math.abs((Mb ? this.z[b] : this.z[c]) - (Ma ? this.z[a] : this.z[c]))) fo = true;
+    // stepEnergy (FLD-E6): next to a bed step taller than the thinner of the two columns the face is reconstructed first
+    // order, so the step state is built from the cell's own discharge and head (MUSCL slopes across a step lose it)
+    if (!fo && this.stepEnergy) { const zc = this.z[c], st = (k) => Math.abs(this.z[k] - zc) > Math.min(Hp[k], Hp[c]); if ((Ma && st(a)) || (Mb && st(b))) fo = true; }
     if (fo) { out[o] = Hp[c]; out[o + 1] = Ep[c]; out[o + 2] = un[c]; out[o + 3] = ut[c]; return; }
     const half = 0.5 * sg;
     const sl = (q) => { const qc = q[c]; const qm = Ma ? q[a] : qc; const qp = Mb ? q[b] : qc; return lim(qc - qm, qp - qc); };
@@ -287,7 +313,7 @@ export class CPUSolver {
     const zs = Math.max(zL, zR, zc);
     const hLs = Math.max(0, r[1] - zs), hRs = Math.max(0, r[5] - zs);
     const weir = Ma && Mb && zc > Math.max(this.z[a], this.z[b]);
-    let cas = 0; // 1 or -1: a step face (F26)
+    let cas = 0, se = null; // cas 1 or -1: a step face (F26); se: stepEnergy states on the step's top
     if (this.stepFlux && !this.lts && !weir && Ma && Mb && this.n[a] > 0 && this.n[b] > 0) {
       if (hLs > this.hdry && hRs <= 0 && hR > this.hdry) cas = 1;       // film on the left steps down to the right
       else if (hRs > this.hdry && hLs <= 0 && hL > this.hdry) cas = -1; // and the mirror
@@ -295,9 +321,19 @@ export class CPUSolver {
     if (weir) this._weir(a, b, isX, zc, cw, hLs, hRs, F, f);
     else if (cas === 1) this._stepFlux(hLs, Math.max(uL, 0), vL, g, F, f);
     else if (cas === -1) this._stepFlux(hRs, Math.min(uR, 0), vR, g, F, f);
+    else if (this.stepEnergy && Ma && Mb && (zs > zL || zs > zR)) {
+      // only a subcritical approach climbing the step (flow toward the face); everything else keeps plain HR
+      const L = zs > zL && uL > 0 && uL * uL < g * hL ? onStep(hL, uL, hLs, g, this.hdry) : null, R = zs > zR && uR < 0 && uR * uR < g * hR ? onStep(hR, uR, hRs, g, this.hdry) : null;
+      hllc(L ? L[0] : hLs, L ? L[1] : uL, vL, R ? R[0] : hRs, R ? R[1] : uR, vR, g, this.hdry, F, f);
+      se = [L, R];
+    }
     else hllc(hLs, uL, vL, hRs, uR, vR, g, this.hdry, F, f);
     F[f + 3] = 0.5 * g * (hL * hL - hLs * hLs);
     F[f + 4] = 0.5 * g * (hR * hR - hRs * hRs);
+    // stepEnergy: the step's force is what turns the cell's momentum flux into the step state's (moving steady states
+    // balance; at rest it is the hydrostatic term above)
+    if (se?.[0]) F[f + 3] = 0.5 * g * hL * hL + hL * uL * uL - (0.5 * g * se[0][0] ** 2 + se[0][0] * se[0][1] ** 2);
+    if (se?.[1]) F[f + 4] = 0.5 * g * hR * hR + hR * uR * uR - (0.5 * g * se[1][0] ** 2 + se[1][0] * se[1][1] ** 2);
     // F26: the lower cell feels the whole step (g h dz), not only its own column (1/2 g h^2): continuous with the
     // hydrostatic reconstruction at the threshold (surface level with the step's top)
     if (cas === 1) F[f + 4] = 0.5 * g * hR * hR + g * hR * (zs - r[5]);

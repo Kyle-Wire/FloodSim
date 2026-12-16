@@ -1,0 +1,2459 @@
+{
+ "experiment": "FloodSim/EXP-2026-118",
+ "made": "2026-12-16T02:20:28.995Z",
+ "ids": [
+  "01475548",
+  "01467048",
+  "01465500",
+  "01391102",
+  "01395000"
+ ],
+ "since": 1990,
+ "band": [
+  0.5,
+  2
+ ],
+ "note": "scatter rule not applied to peaks (their flows come from the rating); P1 plan sized from direct measurements only (planSite unchanged)",
+ "sites": [
+  {
+   "id": "01475548",
+   "name": "Cobbs Creek at Mt. Moriah Cemetery",
+   "state": "PA",
+   "region": "vd-river-ne",
+   "kmToRegion": 0,
+   "stage": "c",
+   "reached": "peaks",
+   "reason": "weir at 2299 m",
+   "note": "scatter rule not applied to peaks (their flows come from the rating); P1 plan sized from direct measurements only (planSite unchanged)",
+   "peaks": {
+    "q2Cfs": 2150,
+    "datumM": 4.816,
+    "all": 17,
+    "qualified": 0,
+    "noStageOrFlow": 0,
+    "clean": 17,
+    "inBand": 15,
+    "above2": 2,
+    "rows": [
+     {
+      "time": "2006-08-29",
+      "water_year": 2006,
+      "q_cfs": 1300,
+      "q_over_q2": 0.605,
+      "gh_m": 2.6609040000000004,
+      "stage_navd88": 7.477,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2007-04-15",
+      "water_year": 2007,
+      "q_cfs": 1600,
+      "q_over_q2": 0.744,
+      "gh_m": 3.0937200000000002,
+      "stage_navd88": 7.91,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2008-03-08",
+      "water_year": 2008,
+      "q_cfs": 1480,
+      "q_over_q2": 0.688,
+      "gh_m": 2.9199840000000004,
+      "stage_navd88": 7.736,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2009-08-30",
+      "water_year": 2009,
+      "q_cfs": 2150,
+      "q_over_q2": 1,
+      "gh_m": 3.8770560000000005,
+      "stage_navd88": 8.693,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2010-07-13",
+      "water_year": 2010,
+      "q_cfs": 3350,
+      "q_over_q2": 1.558,
+      "gh_m": 4.636008,
+      "stage_navd88": 9.452,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2011-09-08",
+      "water_year": 2011,
+      "q_cfs": 5800,
+      "q_over_q2": 2.698,
+      "gh_m": 5.114544,
+      "stage_navd88": 9.93,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2012-06-22",
+      "water_year": 2012,
+      "q_cfs": 1840,
+      "q_over_q2": 0.856,
+      "gh_m": 3.2705040000000003,
+      "stage_navd88": 8.086,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2013-09-02",
+      "water_year": 2013,
+      "q_cfs": 2920,
+      "q_over_q2": 1.358,
+      "gh_m": 4.181856000000001,
+      "stage_navd88": 8.998,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2014-04-30",
+      "water_year": 2014,
+      "q_cfs": 3490,
+      "q_over_q2": 1.623,
+      "gh_m": 4.401312,
+      "stage_navd88": 9.217,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2015-04-20",
+      "water_year": 2015,
+      "q_cfs": 1780,
+      "q_over_q2": 0.828,
+      "gh_m": 3.206496,
+      "stage_navd88": 8.022,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2016-02-24",
+      "water_year": 2016,
+      "q_cfs": 1830,
+      "q_over_q2": 0.851,
+      "gh_m": 3.258312,
+      "stage_navd88": 8.074,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2017-08-05",
+      "water_year": 2017,
+      "q_cfs": 1450,
+      "q_over_q2": 0.674,
+      "gh_m": 2.782824,
+      "stage_navd88": 7.599,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2018-08-13",
+      "water_year": 2018,
+      "q_cfs": 3360,
+      "q_over_q2": 1.563,
+      "gh_m": 4.355592,
+      "stage_navd88": 9.171,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2019-08-07",
+      "water_year": 2019,
+      "q_cfs": 2670,
+      "q_over_q2": 1.242,
+      "gh_m": 4.059936,
+      "stage_navd88": 8.876,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2020-08-04",
+      "water_year": 2020,
+      "q_cfs": 7520,
+      "q_over_q2": 3.498,
+      "gh_m": 5.510784,
+      "stage_navd88": 10.327,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2021-09-02",
+      "water_year": 2021,
+      "q_cfs": 2240,
+      "q_over_q2": 1.042,
+      "gh_m": 3.71856,
+      "stage_navd88": 8.534,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2022-09-06",
+      "water_year": 2022,
+      "q_cfs": 2150,
+      "q_over_q2": 1,
+      "gh_m": 3.6301680000000003,
+      "stage_navd88": 8.446,
+      "qual_00060": null,
+      "qual_00065": null
+     }
+    ]
+   },
+   "directAtOrAboveHalfQ2": 0,
+   "highFlowPoints": 15,
+   "structures": {
+    "comid": 4495680,
+    "lineKm": [
+     -6.05,
+     4.03
+    ],
+    "found": [
+     {
+      "kind": "joins",
+      "name": "Indian Creek",
+      "what": "stream",
+      "s": -6049
+     },
+     {
+      "kind": "joins",
+      "name": "Cobbs Creek",
+      "what": "stream",
+      "s": -5621
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -5608
+     },
+     {
+      "kind": "weir",
+      "name": "Millbourne Dam",
+      "what": "",
+      "s": -5247
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -4607
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -4604
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "steps",
+      "s": -4604
+     },
+     {
+      "kind": "bridge",
+      "name": "Market Street",
+      "what": "primary",
+      "s": -4602
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "platform",
+      "s": -4600
+     },
+     {
+      "kind": "bridge",
+      "name": "Market-Frankford Line",
+      "what": "subway",
+      "s": -4599
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -4595
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "platform",
+      "s": -4594
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "steps",
+      "s": -4593
+     },
+     {
+      "kind": "bridge",
+      "name": "Market Street",
+      "what": "primary",
+      "s": -4589
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -4585
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -3885
+     },
+     {
+      "kind": "bridge",
+      "name": "Marshall Road",
+      "what": "secondary",
+      "s": -3877
+     },
+     {
+      "kind": "bridge",
+      "name": "Marshall Road",
+      "what": "secondary",
+      "s": -3867
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -3862
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "path",
+      "s": -3233
+     },
+     {
+      "kind": "joins",
+      "name": "Naylors Run",
+      "what": "stream",
+      "s": -3096
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -2191
+     },
+     {
+      "kind": "bridge",
+      "name": "Baltimore Avenue",
+      "what": "primary",
+      "s": -2184
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -2175
+     },
+     {
+      "kind": "bridge",
+      "name": "West Chester Line",
+      "what": "rail",
+      "s": -1869
+     },
+     {
+      "kind": "bridge",
+      "name": "West Chester Line",
+      "what": "rail",
+      "s": -1866
+     },
+     {
+      "kind": "bridge",
+      "name": "Whitby Avenue",
+      "what": "tertiary",
+      "s": -1325
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -1317
+     },
+     {
+      "kind": "bridge",
+      "name": "Cobbs Creek Trail",
+      "what": "cycleway",
+      "s": -216
+     },
+     {
+      "kind": "bridge",
+      "name": "South Cobbs Creek Parkway",
+      "what": "primary",
+      "s": -209
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -179
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "service",
+      "s": 43
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 239
+     },
+     {
+      "kind": "bridge",
+      "name": "South Cobbs Creek Parkway",
+      "what": "primary",
+      "s": 248
+     },
+     {
+      "kind": "bridge",
+      "name": "Cobbs Creek Trail",
+      "what": "cycleway",
+      "s": 256
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "tram",
+      "s": 859
+     },
+     {
+      "kind": "bridge",
+      "name": "South 65th Street",
+      "what": "tertiary",
+      "s": 861
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "tram",
+      "s": 863
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 866
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 869
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 875
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 883
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 1168
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 1422
+     },
+     {
+      "kind": "bridge",
+      "name": "Church Lane",
+      "what": "primary",
+      "s": 1425
+     },
+     {
+      "kind": "bridge",
+      "name": "South 70th Street",
+      "what": "primary",
+      "s": 1436
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 1447
+     },
+     {
+      "kind": "bridge",
+      "name": "Philadelphia Subdivision",
+      "what": "rail",
+      "s": 1706
+     },
+     {
+      "kind": "bridge",
+      "name": "Philadelphia Subdivision",
+      "what": "rail",
+      "s": 1710
+     },
+     {
+      "kind": "bridge",
+      "name": "Philadelphia Subdivision",
+      "what": "rail",
+      "s": 1793
+     },
+     {
+      "kind": "bridge",
+      "name": "Philadelphia Subdivision",
+      "what": "rail",
+      "s": 1795
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 1800
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 1987
+     },
+     {
+      "kind": "weir",
+      "name": "",
+      "what": "",
+      "s": 2299
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "",
+      "s": 2351
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 2352
+     },
+     {
+      "kind": "bridge",
+      "name": "Woodland Avenue",
+      "what": "primary",
+      "s": 2356
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "tram",
+      "s": 2358
+     },
+     {
+      "kind": "bridge",
+      "name": "Main Street",
+      "what": "primary",
+      "s": 2360
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "tram",
+      "s": 2362
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "abandoned",
+      "s": 2609
+     },
+     {
+      "kind": "bridge",
+      "name": "Northeast Corridor",
+      "what": "rail",
+      "s": 2631
+     },
+     {
+      "kind": "bridge",
+      "name": "Northeast Corridor",
+      "what": "rail",
+      "s": 2635
+     },
+     {
+      "kind": "bridge",
+      "name": "Northeast Corridor",
+      "what": "rail",
+      "s": 2639
+     },
+     {
+      "kind": "bridge",
+      "name": "Northeast Corridor",
+      "what": "rail",
+      "s": 2642
+     },
+     {
+      "kind": "joins",
+      "name": "Cobbs Creek",
+      "what": "river",
+      "s": 3800
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 3871
+     }
+    ],
+    "error": null,
+    "ok": false,
+    "why": "weir at 2299 m",
+    "up": null,
+    "joinM": null
+   },
+   "deferred": false
+  },
+  {
+   "id": "01467048",
+   "name": "Pennypack Creek at Philadelphia",
+   "state": "PA",
+   "region": "philadelphia-pa",
+   "kmToRegion": 0,
+   "stage": "d",
+   "reached": "c",
+   "reason": "build: 01467048: 1 direct measurements at or above Q2/2 (3 needed)",
+   "note": "scatter rule not applied to peaks (their flows come from the rating); P1 plan sized from direct measurements only (planSite unchanged)",
+   "peaks": {
+    "q2Cfs": 4275,
+    "datumM": 6.462,
+    "all": 35,
+    "qualified": 2,
+    "noStageOrFlow": 0,
+    "clean": 33,
+    "inBand": 27,
+    "above2": 4,
+    "rows": [
+     {
+      "time": "1989-10-20",
+      "water_year": 1990,
+      "q_cfs": 2600,
+      "q_over_q2": 0.608,
+      "gh_m": 1.9812,
+      "stage_navd88": 8.443,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "1991-08-09",
+      "water_year": 1991,
+      "q_cfs": 4220,
+      "q_over_q2": 0.987,
+      "gh_m": 2.5298400000000005,
+      "stage_navd88": 8.992,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "1992-06-05",
+      "water_year": 1992,
+      "q_cfs": 3060,
+      "q_over_q2": 0.716,
+      "gh_m": 2.142744,
+      "stage_navd88": 8.605,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "1993-08-17",
+      "water_year": 1993,
+      "q_cfs": 5010,
+      "q_over_q2": 1.172,
+      "gh_m": 2.77368,
+      "stage_navd88": 9.235,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "1994-03-10",
+      "water_year": 1994,
+      "q_cfs": 3900,
+      "q_over_q2": 0.912,
+      "gh_m": 2.5420320000000003,
+      "stage_navd88": 9.004,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "1995-09-17",
+      "water_year": 1995,
+      "q_cfs": 1810,
+      "q_over_q2": 0.423,
+      "gh_m": 1.7769840000000001,
+      "stage_navd88": 8.239,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "1996-09-09",
+      "water_year": 1996,
+      "q_cfs": 5200,
+      "q_over_q2": 1.216,
+      "gh_m": 3.0114240000000003,
+      "stage_navd88": 9.473,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "1996-10-19",
+      "water_year": 1997,
+      "q_cfs": 5460,
+      "q_over_q2": 1.277,
+      "gh_m": 3.07848,
+      "stage_navd88": 9.54,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "1998-01-23",
+      "water_year": 1998,
+      "q_cfs": 2060,
+      "q_over_q2": 0.482,
+      "gh_m": 2.045208,
+      "stage_navd88": 8.507,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "1999-09-16",
+      "water_year": 1999,
+      "q_cfs": 12400,
+      "q_over_q2": 2.901,
+      "gh_m": 4.501896,
+      "stage_navd88": 10.964,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2000-09-19",
+      "water_year": 2000,
+      "q_cfs": 3880,
+      "q_over_q2": 0.908,
+      "gh_m": 2.65176,
+      "stage_navd88": 9.114,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2001-06-17",
+      "water_year": 2001,
+      "q_cfs": 10600,
+      "q_over_q2": 2.48,
+      "gh_m": 4.157472,
+      "stage_navd88": 10.619,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2002-06-07",
+      "water_year": 2002,
+      "q_cfs": 2240,
+      "q_over_q2": 0.524,
+      "gh_m": 2.1153120000000003,
+      "stage_navd88": 8.577,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2003-02-22",
+      "water_year": 2003,
+      "q_cfs": 3090,
+      "q_over_q2": 0.723,
+      "gh_m": 2.410968,
+      "stage_navd88": 8.873,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2004-09-29",
+      "water_year": 2004,
+      "q_cfs": 9170,
+      "q_over_q2": 2.145,
+      "gh_m": 3.892296,
+      "stage_navd88": 10.354,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2005-04-03",
+      "water_year": 2005,
+      "q_cfs": 5030,
+      "q_over_q2": 1.177,
+      "gh_m": 2.9687520000000003,
+      "stage_navd88": 9.431,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2006-06-28",
+      "water_year": 2006,
+      "q_cfs": 6490,
+      "q_over_q2": 1.518,
+      "gh_m": 3.325368,
+      "stage_navd88": 9.787,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2007-04-15",
+      "water_year": 2007,
+      "q_cfs": 5760,
+      "q_over_q2": 1.347,
+      "gh_m": 3.151632,
+      "stage_navd88": 9.613,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2008-03-08",
+      "water_year": 2008,
+      "q_cfs": 4180,
+      "q_over_q2": 0.978,
+      "gh_m": 2.740152,
+      "stage_navd88": 9.202,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2009-08-02",
+      "water_year": 2009,
+      "q_cfs": 6640,
+      "q_over_q2": 1.553,
+      "gh_m": 3.358896,
+      "stage_navd88": 9.821,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2010-07-13",
+      "water_year": 2010,
+      "q_cfs": 4330,
+      "q_over_q2": 1.013,
+      "gh_m": 2.779776,
+      "stage_navd88": 9.242,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2011-08-28",
+      "water_year": 2011,
+      "q_cfs": 13300,
+      "q_over_q2": 3.111,
+      "gh_m": 4.645152,
+      "stage_navd88": 11.107,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2011-12-08",
+      "water_year": 2012,
+      "q_cfs": 3800,
+      "q_over_q2": 0.889,
+      "gh_m": 2.6304240000000005,
+      "stage_navd88": 9.092,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2013-08-13",
+      "water_year": 2013,
+      "q_cfs": 4050,
+      "q_over_q2": 0.947,
+      "gh_m": 2.703576,
+      "stage_navd88": 9.165,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2014-05-01",
+      "water_year": 2014,
+      "q_cfs": 8030,
+      "q_over_q2": 1.878,
+      "gh_m": 3.660648,
+      "stage_navd88": 10.122,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2015-01-18",
+      "water_year": 2015,
+      "q_cfs": 2910,
+      "q_over_q2": 0.681,
+      "gh_m": 2.3500080000000003,
+      "stage_navd88": 8.812,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2016-02-25",
+      "water_year": 2016,
+      "q_cfs": 2730,
+      "q_over_q2": 0.639,
+      "gh_m": 2.289048,
+      "stage_navd88": 8.751,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2017-06-24",
+      "water_year": 2017,
+      "q_cfs": 3140,
+      "q_over_q2": 0.735,
+      "gh_m": 2.426208,
+      "stage_navd88": 8.888,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2018-04-16",
+      "water_year": 2018,
+      "q_cfs": 4120,
+      "q_over_q2": 0.964,
+      "gh_m": 2.721864,
+      "stage_navd88": 9.184,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2018-11-25",
+      "water_year": 2019,
+      "q_cfs": 5310,
+      "q_over_q2": 1.242,
+      "gh_m": 3.0388560000000004,
+      "stage_navd88": 9.501,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2020-07-06",
+      "water_year": 2020,
+      "q_cfs": 5900,
+      "q_over_q2": 1.38,
+      "gh_m": 3.1851599999999998,
+      "stage_navd88": 9.647,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2021-09-01",
+      "water_year": 2021,
+      "q_cfs": 17000,
+      "q_over_q2": 3.977,
+      "gh_m": null,
+      "stage_navd88": null,
+      "qual_00060": [
+       "DAYUNKNOWN",
+       "ESTIMATED",
+       "REVISED"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2021-09-02",
+      "water_year": 2021,
+      "q_cfs": null,
+      "q_over_q2": null,
+      "gh_m": 3.38328,
+      "stage_navd88": 9.845,
+      "qual_00060": null,
+      "qual_00065": [
+       "GHNOTASSCPKQ"
+      ]
+     },
+     {
+      "time": "2022-04-08",
+      "water_year": 2022,
+      "q_cfs": 2540,
+      "q_over_q2": 0.594,
+      "gh_m": 2.22504,
+      "stage_navd88": 8.687,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2023-06-25",
+      "water_year": 2023,
+      "q_cfs": 4940,
+      "q_over_q2": 1.156,
+      "gh_m": 2.9443680000000003,
+      "stage_navd88": 9.406,
+      "qual_00060": null,
+      "qual_00065": null
+     }
+    ]
+   },
+   "directAtOrAboveHalfQ2": 1,
+   "highFlowPoints": 28,
+   "structures": {
+    "comid": 4489178,
+    "lineKm": [
+     -8.47,
+     1.15
+    ],
+    "found": [
+     {
+      "kind": "joins",
+      "name": "Paul's Run",
+      "what": "stream",
+      "s": -8449
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -8100
+     },
+     {
+      "kind": "joins",
+      "name": "Slater's Run",
+      "what": "stream",
+      "s": -7023
+     },
+     {
+      "kind": "bridge",
+      "name": "Pennypack Trail",
+      "what": "cycleway",
+      "s": -7018
+     },
+     {
+      "kind": "joins",
+      "name": "Sedden's Run",
+      "what": "stream",
+      "s": -6896
+     },
+     {
+      "kind": "bridge",
+      "name": "Krewstown Road",
+      "what": "residential",
+      "s": -5902
+     },
+     {
+      "kind": "joins",
+      "name": "Three-Spring Hollow Run",
+      "what": "stream",
+      "s": -5205
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -4817
+     },
+     {
+      "kind": "bridge",
+      "name": "Bustleton Avenue",
+      "what": "primary",
+      "s": -4811
+     },
+     {
+      "kind": "bridge",
+      "name": "Bustleton Avenue",
+      "what": "primary",
+      "s": -4791
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -4783
+     },
+     {
+      "kind": "bridge",
+      "name": "Pennypack Trail",
+      "what": "cycleway",
+      "s": -4557
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -3532
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "path",
+      "s": -3444
+     },
+     {
+      "kind": "weir",
+      "name": "",
+      "what": "",
+      "s": -3381
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -3293
+     },
+     {
+      "kind": "bridge",
+      "name": "Roosevelt Boulevard",
+      "what": "trunk",
+      "s": -3289
+     },
+     {
+      "kind": "bridge",
+      "name": "Roosevelt Boulevard",
+      "what": "trunk",
+      "s": -3278
+     },
+     {
+      "kind": "bridge",
+      "name": "Roosevelt Boulevard",
+      "what": "trunk",
+      "s": -3263
+     },
+     {
+      "kind": "bridge",
+      "name": "Roosevelt Boulevard",
+      "what": "trunk",
+      "s": -3250
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -3243
+     },
+     {
+      "kind": "weir",
+      "name": "",
+      "what": "",
+      "s": -2549
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -2534
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -2146
+     },
+     {
+      "kind": "bridge",
+      "name": "Holme Avenue",
+      "what": "secondary",
+      "s": -2140
+     },
+     {
+      "kind": "bridge",
+      "name": "Holme Avenue",
+      "what": "secondary",
+      "s": -2131
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -2125
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -1480
+     },
+     {
+      "kind": "bridge",
+      "name": "Rhawn Street",
+      "what": "secondary",
+      "s": -1473
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -1466
+     },
+     {
+      "kind": "joins",
+      "name": "Sandy Run",
+      "what": "stream",
+      "s": -1065
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -98
+     },
+     {
+      "kind": "bridge",
+      "name": "Rhawn Street",
+      "what": "secondary",
+      "s": -92
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -88
+     },
+     {
+      "kind": "bridge",
+      "name": "Pennypack Trail",
+      "what": "cycleway",
+      "s": 47
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 566
+     },
+     {
+      "kind": "bridge",
+      "name": "Welsh Road",
+      "what": "tertiary",
+      "s": 576
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 584
+     },
+     {
+      "kind": "joins",
+      "name": "Wooden Bridge Run",
+      "what": "stream",
+      "s": 1148
+     },
+     {
+      "kind": "joins",
+      "name": "Pennypack Creek",
+      "what": "river",
+      "s": 1148
+     }
+    ],
+    "error": null,
+    "ok": true,
+    "why": null,
+    "up": 1000,
+    "joinM": null
+   },
+   "deferred": false
+  },
+  {
+   "id": "01465500",
+   "name": "Neshaminy Creek near Langhorne",
+   "state": "PA",
+   "region": "vd-river-ne",
+   "kmToRegion": 4,
+   "stage": "peaks",
+   "reached": null,
+   "reason": "1 high-flow points (0 peaks + 1 direct; 3 needed)",
+   "note": "scatter rule not applied to peaks (their flows come from the rating); P1 plan sized from direct measurements only (planSite unchanged)",
+   "peaks": {
+    "q2Cfs": 10600,
+    "datumM": 12.052,
+    "all": 34,
+    "qualified": 34,
+    "noStageOrFlow": 0,
+    "clean": 0,
+    "inBand": 0,
+    "above2": 0,
+    "rows": [
+     {
+      "time": "1990-05-30",
+      "water_year": 1990,
+      "q_cfs": 8830,
+      "q_over_q2": 0.833,
+      "gh_m": 3.054096,
+      "stage_navd88": 15.106,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1991-01-12",
+      "water_year": 1991,
+      "q_cfs": 5670,
+      "q_over_q2": 0.535,
+      "gh_m": 2.325624,
+      "stage_navd88": 14.377,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1992-06-06",
+      "water_year": 1992,
+      "q_cfs": 13600,
+      "q_over_q2": 1.283,
+      "gh_m": 3.614928,
+      "stage_navd88": 15.667,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1993-08-17",
+      "water_year": 1993,
+      "q_cfs": 16800,
+      "q_over_q2": 1.585,
+      "gh_m": 4.370832,
+      "stage_navd88": 16.423,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1994-01-28",
+      "water_year": 1994,
+      "q_cfs": 15200,
+      "q_over_q2": 1.434,
+      "gh_m": 4.203192,
+      "stage_navd88": 16.255,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": [
+       "BACKWATER",
+       "GHNOTASSCPKQ"
+      ]
+     },
+     {
+      "time": "1995-03-09",
+      "water_year": 1995,
+      "q_cfs": 6320,
+      "q_over_q2": 0.596,
+      "gh_m": 2.770632,
+      "stage_navd88": 14.822,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1996-01-19",
+      "water_year": 1996,
+      "q_cfs": 17300,
+      "q_over_q2": 1.632,
+      "gh_m": 4.568952,
+      "stage_navd88": 16.621,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1996-10-19",
+      "water_year": 1997,
+      "q_cfs": 19600,
+      "q_over_q2": 1.849,
+      "gh_m": 4.834128,
+      "stage_navd88": 16.886,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1998-04-02",
+      "water_year": 1998,
+      "q_cfs": 7230,
+      "q_over_q2": 0.682,
+      "gh_m": 2.9718,
+      "stage_navd88": 15.024,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1999-09-17",
+      "water_year": 1999,
+      "q_cfs": 44400,
+      "q_over_q2": 4.189,
+      "gh_m": 6.678168,
+      "stage_navd88": 18.73,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2000-07-30",
+      "water_year": 2000,
+      "q_cfs": 10600,
+      "q_over_q2": 1,
+      "gh_m": 3.6240720000000004,
+      "stage_navd88": 15.676,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2001-06-17",
+      "water_year": 2001,
+      "q_cfs": 22600,
+      "q_over_q2": 2.132,
+      "gh_m": 5.1419760000000005,
+      "stage_navd88": 17.194,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2002-05-18",
+      "water_year": 2002,
+      "q_cfs": 3960,
+      "q_over_q2": 0.374,
+      "gh_m": 2.10312,
+      "stage_navd88": 14.155,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2003-02-22",
+      "water_year": 2003,
+      "q_cfs": null,
+      "q_over_q2": null,
+      "gh_m": 3.407664,
+      "stage_navd88": 15.459,
+      "qual_00060": null,
+      "qual_00065": [
+       "GHNOTASSCPKQ"
+      ]
+     },
+     {
+      "time": "2003-02-23",
+      "water_year": 2003,
+      "q_cfs": 7380,
+      "q_over_q2": 0.696,
+      "gh_m": 2.889504,
+      "stage_navd88": 14.941,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": [
+       "NOTMAXGH"
+      ]
+     },
+     {
+      "time": "2004-09-29",
+      "water_year": 2004,
+      "q_cfs": 19900,
+      "q_over_q2": 1.877,
+      "gh_m": 4.636008,
+      "stage_navd88": 16.688,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2005-04-03",
+      "water_year": 2005,
+      "q_cfs": 14000,
+      "q_over_q2": 1.321,
+      "gh_m": 3.922776,
+      "stage_navd88": 15.975,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2006-06-28",
+      "water_year": 2006,
+      "q_cfs": 16300,
+      "q_over_q2": 1.538,
+      "gh_m": 4.227576,
+      "stage_navd88": 16.279,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2007-04-16",
+      "water_year": 2007,
+      "q_cfs": 18400,
+      "q_over_q2": 1.736,
+      "gh_m": 4.474464,
+      "stage_navd88": 16.526,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2008-03-08",
+      "water_year": 2008,
+      "q_cfs": 8760,
+      "q_over_q2": 0.826,
+      "gh_m": 3.133344,
+      "stage_navd88": 15.185,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2009-08-02",
+      "water_year": 2009,
+      "q_cfs": 12400,
+      "q_over_q2": 1.17,
+      "gh_m": 3.7063680000000003,
+      "stage_navd88": 15.758,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2010-03-14",
+      "water_year": 2010,
+      "q_cfs": 13900,
+      "q_over_q2": 1.311,
+      "gh_m": 3.91668,
+      "stage_navd88": 15.968,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2011-08-28",
+      "water_year": 2011,
+      "q_cfs": 23100,
+      "q_over_q2": 2.179,
+      "gh_m": 5.961888,
+      "stage_navd88": 18.014,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2011-12-08",
+      "water_year": 2012,
+      "q_cfs": 8870,
+      "q_over_q2": 0.837,
+      "gh_m": 3.243072,
+      "stage_navd88": 15.295,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2013-06-08",
+      "water_year": 2013,
+      "q_cfs": 10200,
+      "q_over_q2": 0.962,
+      "gh_m": 3.532632,
+      "stage_navd88": 15.584,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2014-05-01",
+      "water_year": 2014,
+      "q_cfs": 14700,
+      "q_over_q2": 1.387,
+      "gh_m": 4.4622720000000005,
+      "stage_navd88": 16.514,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2015-03-05",
+      "water_year": 2015,
+      "q_cfs": 7010,
+      "q_over_q2": 0.661,
+      "gh_m": 2.5420320000000003,
+      "stage_navd88": 14.594,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2016-02-04",
+      "water_year": 2016,
+      "q_cfs": 6640,
+      "q_over_q2": 0.626,
+      "gh_m": 2.450592,
+      "stage_navd88": 14.502,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2017-06-24",
+      "water_year": 2017,
+      "q_cfs": 5540,
+      "q_over_q2": 0.523,
+      "gh_m": 2.386584,
+      "stage_navd88": 14.438,
+      "qual_00060": [
+       "RATINGDEV",
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2018-04-16",
+      "water_year": 2018,
+      "q_cfs": 8410,
+      "q_over_q2": 0.793,
+      "gh_m": 3.136392,
+      "stage_navd88": 15.188,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2018-11-25",
+      "water_year": 2019,
+      "q_cfs": 10600,
+      "q_over_q2": 1,
+      "gh_m": 3.633216,
+      "stage_navd88": 15.685,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2020-08-05",
+      "water_year": 2020,
+      "q_cfs": 10600,
+      "q_over_q2": 1,
+      "gh_m": 3.633216,
+      "stage_navd88": 15.685,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2021-09-02",
+      "water_year": 2021,
+      "q_cfs": 27000,
+      "q_over_q2": 2.547,
+      "gh_m": 6.342888,
+      "stage_navd88": 18.395,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2022-04-08",
+      "water_year": 2022,
+      "q_cfs": 9470,
+      "q_over_q2": 0.893,
+      "gh_m": 3.377184,
+      "stage_navd88": 15.429,
+      "qual_00060": [
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     }
+    ]
+   },
+   "directAtOrAboveHalfQ2": 1,
+   "highFlowPoints": 1,
+   "deferred": false
+  },
+  {
+   "id": "01391102",
+   "name": "Saddle River at Paramus",
+   "state": "NJ",
+   "region": "vd-river-ne",
+   "kmToRegion": 3.9,
+   "stage": "c",
+   "reached": "peaks",
+   "reason": "dam at 62 m",
+   "note": "scatter rule not applied to peaks (their flows come from the rating); P1 plan sized from direct measurements only (planSite unchanged)",
+   "peaks": {
+    "q2Cfs": 2230,
+    "datumM": 14.652,
+    "all": 12,
+    "qualified": 0,
+    "noStageOrFlow": 0,
+    "clean": 12,
+    "inBand": 12,
+    "above2": 0,
+    "rows": [
+     {
+      "time": "2013-05-24",
+      "water_year": 2013,
+      "q_cfs": 1850,
+      "q_over_q2": 0.83,
+      "gh_m": 1.536192,
+      "stage_navd88": 16.188,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2014-08-01",
+      "water_year": 2014,
+      "q_cfs": 2230,
+      "q_over_q2": 1,
+      "gh_m": 1.627632,
+      "stage_navd88": 16.279,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2015-01-18",
+      "water_year": 2015,
+      "q_cfs": 1810,
+      "q_over_q2": 0.812,
+      "gh_m": 1.487424,
+      "stage_navd88": 16.139,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2016-02-25",
+      "water_year": 2016,
+      "q_cfs": 2030,
+      "q_over_q2": 0.91,
+      "gh_m": 1.5514320000000001,
+      "stage_navd88": 16.203,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2017-07-07",
+      "water_year": 2017,
+      "q_cfs": 1500,
+      "q_over_q2": 0.673,
+      "gh_m": 1.4173200000000001,
+      "stage_navd88": 16.069,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2018-04-16",
+      "water_year": 2018,
+      "q_cfs": 2730,
+      "q_over_q2": 1.224,
+      "gh_m": 1.72212,
+      "stage_navd88": 16.374,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2018-12-21",
+      "water_year": 2019,
+      "q_cfs": 2230,
+      "q_over_q2": 1,
+      "gh_m": 1.63068,
+      "stage_navd88": 16.282,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2019-10-27",
+      "water_year": 2020,
+      "q_cfs": 1330,
+      "q_over_q2": 0.596,
+      "gh_m": 1.3807440000000002,
+      "stage_navd88": 16.032,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2021-09-02",
+      "water_year": 2021,
+      "q_cfs": 4460,
+      "q_over_q2": 2,
+      "gh_m": 2.221992,
+      "stage_navd88": 16.874,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2022-04-08",
+      "water_year": 2022,
+      "q_cfs": 2690,
+      "q_over_q2": 1.206,
+      "gh_m": 1.8348959999999999,
+      "stage_navd88": 16.487,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2023-09-29",
+      "water_year": 2023,
+      "q_cfs": 2450,
+      "q_over_q2": 1.099,
+      "gh_m": 1.7739360000000002,
+      "stage_navd88": 16.426,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2024-01-10",
+      "water_year": 2024,
+      "q_cfs": 3120,
+      "q_over_q2": 1.399,
+      "gh_m": 1.9385280000000003,
+      "stage_navd88": 16.59,
+      "qual_00060": null,
+      "qual_00065": null
+     }
+    ]
+   },
+   "directAtOrAboveHalfQ2": 2,
+   "highFlowPoints": 14,
+   "structures": {
+    "comid": 6249516,
+    "lineKm": [
+     -2.92,
+     4.99
+    ],
+    "found": [
+     {
+      "kind": "bridge",
+      "name": "East Ridgewood Avenue",
+      "what": "primary",
+      "s": -2417
+     },
+     {
+      "kind": "joins",
+      "name": "Saddle River",
+      "what": "river",
+      "s": -1576
+     },
+     {
+      "kind": "bridge",
+      "name": "Grove Street",
+      "what": "residential",
+      "s": -977
+     },
+     {
+      "kind": "bridge",
+      "name": "Grove Street",
+      "what": "residential",
+      "s": -968
+     },
+     {
+      "kind": "joins",
+      "name": "Hohokus Brook",
+      "what": "stream",
+      "s": 29
+     },
+     {
+      "kind": "dam",
+      "name": "",
+      "what": "",
+      "s": 62
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 184
+     },
+     {
+      "kind": "joins",
+      "name": "Jordan Brook",
+      "what": "stream",
+      "s": 828
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 1270
+     },
+     {
+      "kind": "bridge",
+      "name": "Century Road",
+      "what": "secondary",
+      "s": 1931
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 3303
+     },
+     {
+      "kind": "joins",
+      "name": "Beaver Brook",
+      "what": "stream",
+      "s": 3340
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "trunk",
+      "s": 3716
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "trunk",
+      "s": 3731
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "trunk_link",
+      "s": 3731
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 3805
+     },
+     {
+      "kind": "bridge",
+      "name": "Red Mill Road",
+      "what": "secondary",
+      "s": 3892
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 3898
+     }
+    ],
+    "error": null,
+    "ok": false,
+    "why": "dam at 62 m",
+    "up": null,
+    "joinM": null
+   },
+   "deferred": false
+  },
+  {
+   "id": "01395000",
+   "name": "Rahway River at Rahway",
+   "state": "NJ",
+   "region": "vd-river-ne",
+   "kmToRegion": 2,
+   "stage": "peaks",
+   "reached": null,
+   "reason": "2 high-flow points (0 peaks + 2 direct; 3 needed)",
+   "note": "scatter rule not applied to peaks (their flows come from the rating); P1 plan sized from direct measurements only (planSite unchanged)",
+   "peaks": {
+    "q2Cfs": 1540,
+    "datumM": 2.323,
+    "all": 37,
+    "qualified": 37,
+    "noStageOrFlow": 0,
+    "clean": 0,
+    "inBand": 0,
+    "above2": 0,
+    "rows": [
+     {
+      "time": "1989-10-20",
+      "water_year": 1990,
+      "q_cfs": 1260,
+      "q_over_q2": 0.818,
+      "gh_m": 1.2771120000000002,
+      "stage_navd88": 3.6,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1991-03-04",
+      "water_year": 1991,
+      "q_cfs": 1480,
+      "q_over_q2": 0.961,
+      "gh_m": 1.3929360000000002,
+      "stage_navd88": 3.716,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1992-06-05",
+      "water_year": 1992,
+      "q_cfs": 2890,
+      "q_over_q2": 1.877,
+      "gh_m": 1.905,
+      "stage_navd88": 4.228,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1993-04-01",
+      "water_year": 1993,
+      "q_cfs": 1140,
+      "q_over_q2": 0.74,
+      "gh_m": 1.258824,
+      "stage_navd88": 3.581,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1994-03-10",
+      "water_year": 1994,
+      "q_cfs": 1580,
+      "q_over_q2": 1.026,
+      "gh_m": 1.4478,
+      "stage_navd88": 3.77,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1995-07-18",
+      "water_year": 1995,
+      "q_cfs": 1360,
+      "q_over_q2": 0.883,
+      "gh_m": 1.3563600000000002,
+      "stage_navd88": 3.679,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1996-01-19",
+      "water_year": 1996,
+      "q_cfs": 1790,
+      "q_over_q2": 1.162,
+      "gh_m": 1.533144,
+      "stage_navd88": 3.856,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1996-10-19",
+      "water_year": 1997,
+      "q_cfs": 4210,
+      "q_over_q2": 2.734,
+      "gh_m": 2.286,
+      "stage_navd88": 4.609,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1998-01-23",
+      "water_year": 1998,
+      "q_cfs": 1440,
+      "q_over_q2": 0.935,
+      "gh_m": 1.389888,
+      "stage_navd88": 3.712,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1999-09-17",
+      "water_year": 1999,
+      "q_cfs": 5590,
+      "q_over_q2": 3.63,
+      "gh_m": 2.9260800000000002,
+      "stage_navd88": 5.249,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2000-08-28",
+      "water_year": 2000,
+      "q_cfs": 1130,
+      "q_over_q2": 0.734,
+      "gh_m": 1.255776,
+      "stage_navd88": 3.578,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2001-03-30",
+      "water_year": 2001,
+      "q_cfs": 1460,
+      "q_over_q2": 0.948,
+      "gh_m": 1.414272,
+      "stage_navd88": 3.737,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2002-05-18",
+      "water_year": 2002,
+      "q_cfs": 706,
+      "q_over_q2": 0.458,
+      "gh_m": 1.060704,
+      "stage_navd88": 3.383,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2003-06-05",
+      "water_year": 2003,
+      "q_cfs": 1920,
+      "q_over_q2": 1.247,
+      "gh_m": 1.655064,
+      "stage_navd88": 3.978,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2004-07-28",
+      "water_year": 2004,
+      "q_cfs": 1440,
+      "q_over_q2": 0.935,
+      "gh_m": 1.4569440000000002,
+      "stage_navd88": 3.78,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2005-03-29",
+      "water_year": 2005,
+      "q_cfs": 1500,
+      "q_over_q2": 0.974,
+      "gh_m": 1.4813280000000002,
+      "stage_navd88": 3.804,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2005-10-09",
+      "water_year": 2006,
+      "q_cfs": 1710,
+      "q_over_q2": 1.11,
+      "gh_m": 1.5697200000000002,
+      "stage_navd88": 3.892,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2007-04-16",
+      "water_year": 2007,
+      "q_cfs": 4910,
+      "q_over_q2": 3.188,
+      "gh_m": 2.715768,
+      "stage_navd88": 5.038,
+      "qual_00060": [
+       "ESTIMATED",
+       "URBAN"
+      ],
+      "qual_00065": [
+       "ESTIMATED"
+      ]
+     },
+     {
+      "time": "2008-09-07",
+      "water_year": 2008,
+      "q_cfs": 1530,
+      "q_over_q2": 0.994,
+      "gh_m": 1.4965680000000001,
+      "stage_navd88": 3.819,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2008-12-12",
+      "water_year": 2009,
+      "q_cfs": 1550,
+      "q_over_q2": 1.006,
+      "gh_m": 1.502664,
+      "stage_navd88": 3.825,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2010-03-14",
+      "water_year": 2010,
+      "q_cfs": 3690,
+      "q_over_q2": 2.396,
+      "gh_m": 2.474976,
+      "stage_navd88": 4.798,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2011-08-28",
+      "water_year": 2011,
+      "q_cfs": 7250,
+      "q_over_q2": 4.708,
+      "gh_m": 3.6880800000000002,
+      "stage_navd88": 6.011,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2011-12-08",
+      "water_year": 2012,
+      "q_cfs": 1390,
+      "q_over_q2": 0.903,
+      "gh_m": 1.450848,
+      "stage_navd88": 3.773,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2012-10-30",
+      "water_year": 2013,
+      "q_cfs": null,
+      "q_over_q2": null,
+      "gh_m": 1.502664,
+      "stage_navd88": 3.825,
+      "qual_00060": null,
+      "qual_00065": [
+       "BACKWATER",
+       "GHNOTASSCPKQ"
+      ]
+     },
+     {
+      "time": "2013-06-08",
+      "water_year": 2013,
+      "q_cfs": 1350,
+      "q_over_q2": 0.877,
+      "gh_m": 1.4295120000000001,
+      "stage_navd88": 3.752,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": [
+       "NOTMAXGH"
+      ]
+     },
+     {
+      "time": "2014-05-01",
+      "water_year": 2014,
+      "q_cfs": 2960,
+      "q_over_q2": 1.922,
+      "gh_m": 2.1823680000000003,
+      "stage_navd88": 4.505,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2015-01-19",
+      "water_year": 2015,
+      "q_cfs": 1210,
+      "q_over_q2": 0.786,
+      "gh_m": 1.3533120000000003,
+      "stage_navd88": 3.676,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2016-02-25",
+      "water_year": 2016,
+      "q_cfs": 1130,
+      "q_over_q2": 0.734,
+      "gh_m": 1.313688,
+      "stage_navd88": 3.636,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2017-04-01",
+      "water_year": 2017,
+      "q_cfs": 1110,
+      "q_over_q2": 0.721,
+      "gh_m": 1.301496,
+      "stage_navd88": 3.624,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2018-04-16",
+      "water_year": 2018,
+      "q_cfs": 1840,
+      "q_over_q2": 1.195,
+      "gh_m": 1.679448,
+      "stage_navd88": 4.002,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2019-07-23",
+      "water_year": 2019,
+      "q_cfs": 1310,
+      "q_over_q2": 0.851,
+      "gh_m": 1.4051280000000002,
+      "stage_navd88": 3.728,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2020-07-11",
+      "water_year": 2020,
+      "q_cfs": 917,
+      "q_over_q2": 0.595,
+      "gh_m": 1.2039600000000001,
+      "stage_navd88": 3.527,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2021-09-02",
+      "water_year": 2021,
+      "q_cfs": 6630,
+      "q_over_q2": 4.305,
+      "gh_m": 3.4991040000000004,
+      "stage_navd88": 5.822,
+      "qual_00060": [
+       "ESTIMATED",
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2021-10-26",
+      "water_year": 2022,
+      "q_cfs": 1680,
+      "q_over_q2": 1.091,
+      "gh_m": 1.5971520000000001,
+      "stage_navd88": 3.92,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2023-05-01",
+      "water_year": 2023,
+      "q_cfs": 1910,
+      "q_over_q2": 1.24,
+      "gh_m": 1.716024,
+      "stage_navd88": 4.039,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2023-12-19",
+      "water_year": 2024,
+      "q_cfs": 2510,
+      "q_over_q2": 1.63,
+      "gh_m": 1.9903440000000001,
+      "stage_navd88": 4.313,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "2025-07-15",
+      "water_year": 2025,
+      "q_cfs": 2140,
+      "q_over_q2": 1.39,
+      "gh_m": 1.8227040000000003,
+      "stage_navd88": 4.145,
+      "qual_00060": [
+       "URBAN"
+      ],
+      "qual_00065": null
+     }
+    ]
+   },
+   "directAtOrAboveHalfQ2": 2,
+   "highFlowPoints": 2,
+   "deferred": false
+  }
+ ],
+ "counts": {
+  "ids": 5,
+  "highFlow3": 3,
+  "c": 1,
+  "d": 0,
+  "deferred": []
+ }
+}
