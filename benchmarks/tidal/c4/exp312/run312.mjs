@@ -14,7 +14,7 @@ let inp = fs.readFileSync(new URL('a3-swmm-alone.inp', A3), 'utf8');
 for (const kv of (process.env.EXP312_SET ?? '').split(';').filter(Boolean)) { const [k] = kv.trim().split(/\s+/); inp = inp.replace(new RegExp('^' + k + ' .*$', 'm'), kv.trim()); }
 const iv = JSON.parse(fs.readFileSync(new URL('inwood-01311850-iv-2026-04-17_19.json', A3), 'utf8'));
 const ts = iv.value.timeSeries.find(t => t.variable.variableCode[0].value === '62620');
-const HW = Date.parse(process.env.EXP312_HW ?? '2026-04-19T01:54:00Z') // Core EXP-2026-708 A8: EXP312_HW picks another high water in the same record, T0 = HW - 6 * 3600e3, T1 = HW + 6 * 3600e3, D = 12 * 3600;
+const HW = Date.parse(process.env.EXP312_HW ?? '2026-04-19T01:54:00Z'), T0 = HW - 6 * 3600e3, T1 = HW + 6 * 3600e3, D = 12 * 3600; // Core EXP-2026-708 A8: EXP312_HW picks another high water in the same record
 const ser = ts.values[0].value.map(r => [Date.parse(r.dateTime), +r.value * 0.3048]).filter(([, v]) => Number.isFinite(v)).sort((a, b) => a[0] - b[0]);
 const W = ser.filter(([t]) => t >= T0 - 6 * 60e3 && t <= T1 + 6 * 60e3).map(([t, v]) => [(t - T0) / 1000, v]);
 const at = t => { let k = 0; while (k < W.length - 2 && W[k + 1][0] <= t) k++; const [a, va] = W[k], [b, vb] = W[k + 1]; return va + (vb - va) * Math.min(1, Math.max(0, (t - a) / (b - a))); };
