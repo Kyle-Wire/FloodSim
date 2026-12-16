@@ -198,6 +198,23 @@ Owner: the ponding thread ("Improve street ponding under the new standard" from 
   - Next (cycle 3): sewershed screen at Wallabout, then a bounded trunk-head CPU replay; datum-aware score proposal; a check
     that every real-basin run really loaded city data (the app falls back to synthetic inlets silently when the city fetch
     fails; compound thread 16 Dec). Cycle 2 CLOSED 16 Dec.
+- Cycle 3 (16 Dec, thread "Improve street ponding for the Northeast", EXP-209 to 212; region new-york-city-ny, northeast-1).
+  Branch claude/project-thread-xbcjwz carries PRs 88, 90 and 89. Charts `figures/16-exp209-dep-map.png`, `17-exp211-trunk-head.png`.
+  - EXP-209 (T0, cloud): DEP's full-sewer Stormwater Flood Map (Moderate, 2.13 in/hr) puts Wallabout 1 ft+ deep; but it
+    floods 8 of 10 DEV sites incl. dry Linden and 133rd (FloodNet sites sit at known flood spots). Not a baseline.
+  - EXP-210 (T0, THE-COW): all 10 boxes build on the real NYC basins with proof (cityDrains 10/10, offline builds fail it,
+    counts = the CPU replays' basin files). Older S1/S2 runs carry the city basins through a layer (hash match, Core EXP-711).
+    Wallabout drains only through 21 free box-edge outlets; four dip manholes stand below every outlet street.
+  - EXP-211 (T2, CPU 42.7 h): with real basins and free outlets Wallabout reads 0 on FloodNet's datum. A trunk head imposed
+    at the outlets gives 8.8 / 13.4 / 21.1 in at dip low + 0.35 / 0.70 / 1.00 m (sensor 18.1): needs ~0.9 m, near street
+    at the box edge. Not explained as written, not dropped. The same rule floods dry Linden to 19.8 in. Post hoc: the
+    sensor rises with the rain burst; the imposed trunk peak comes an hour late.
+  - EXP-212 (proposal, T1): FloodNet-defined read (z_low within 15 m + H; pond level of the wet patch holding the low;
+    10 mm events). Planted test passes (`benchmarks/pluvial/floodnet-read.mjs`, `tests/run-floodnetread-tests.mjs`);
+    stability test (two ground sources) owed; not official.
+  - Next (cycle 4): CSO discharge record for Wallabout's regulator on 30 Oct 2025 (NYC Open Data 9pyh-i7a4), T0, as a
+    measurement of the sewer state; EXP-212 stability test; then, only if the CSO record says the sewer was full within
+    minutes, a rain-timed trunk head proposal. Cycle 3 CLOSED 16 Dec.
 
 ## Tidal (sunny-day flooding)
 Owner: the tidal thread (last: "Build and test tidal flooding"). Record: `benchmarks/tidal/FASTLOOP.md` (through A6.1), open PR 53.
