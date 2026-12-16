@@ -234,7 +234,7 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
     solver split across worker threads first: one core runs a 6-day 1 km case in ~40 min).
 
 - CYCLE 3 (16 Dec, "Improve storm surge for the Northeast"; Northeast release focus). Records
-  `experiments/completed/EXP-2026-415`, `-416`, proposed `-417`, `-418`; charts `benchmarks/surge/results/22-`, `23-`.
+  `experiments/completed/EXP-2026-415`, `-416`, `-417`, proposed `-418`; charts `benchmarks/surge/results/22-`, `23-`.
   - Parallel regional solver (`src/regional-surge-parallel.js`, row bands on worker threads): bit-identical to serial
     (tests at 1/3/4 workers; reproduced EXP-414 H at 7 gauges to the last digit); 2.4x on 4 cores. Runner
     `benchmarks/surge/regional/run-regional.mjs --storm michael|sandy`.
@@ -244,8 +244,9 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
     Philadelphia -0.96 (one 1 km river cell). Pass NOT trusted: no box run or report use on this forcing.
   - EXP-415 (Michael, inputs before physics): ERA5 x1.2 + drag cap 0.003 = 0.407 m, FAIL; wind level lifts the open
     shelf 0.5 m high before the bays close. Panama City eye drawdown 1.3-1.5 m in every variant.
-  - EXP-417 (Core's ask): stageEdge on/off at Westport S7, ~0.8 GPU h, coordinator-approved 16 Dec 03:29Z, queued on
-    THE-COW behind tidal 305/311, river 120, compound 520/521.
+  - EXP-417 (Core's ask) PASS: stageEdge on/off at Westport S7 on one commit: marks move <= 0.008 mm, map <= 1.2 mm;
+    edge GPU/CPU (3 h CPUSolver) 0.99999-1.00001 on, 0.9989-1.0000 off. Wet held cells are north/south rows only, no
+    wet corner, so EXP-710's corner case is untested here. EXP-403 Westport numbers stand. 0.75 GPU h.
   - Next: EXP-418 resolution-aware blend (both storms, line includes "no core gauge > 0.6 m"); then Sandy mark-box
     edge test and compound's coastline switch on one NYC box (Staten Island or Red Hook). Report keeps NHC's envelope.
 

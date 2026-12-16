@@ -1,6 +1,6 @@
 # EXP-2026-417: stageEdge on/off at a saved surge GPU case (Westport S7)  (short proposal, T3)
 
-Model / component: GPU stage-edge ghosts (Core EXP-2026-710 `stageEdge`)   Owner (thread): storm surge ("Improve storm surge for the Northeast")   Date: 16 Dec 2026   Status: Proposed (needs coordinator approval, GPU)
+Model / component: GPU stage-edge ghosts (Core EXP-2026-710 `stageEdge`)   Owner (thread): storm surge ("Improve storm surge for the Northeast")   Date: 16 Dec 2026   Status: Done (PASS, 16 Dec 2026)
 Champion commit: main   Candidate: Core branch claude/project-thread-uuzfjw (PR 93) with `stageEdge: true`   Flood type: storm surge
 Region: validation domain (Westport CT, Sandy DEV); asked by Core before any stageEdge default flip (shared stage edges).
 
@@ -23,6 +23,25 @@ Region: validation domain (Westport CT, Sandy DEV); asked by Core before any sta
    CPU reference ~20-40 min on THE-COW. Queued after tidal 305, river 120 and compound 520 (coordinator).
 
 ## Result (append only, never edit the lines above)
+
+**16 Dec 2026 ~21:30Z: PASS. stageEdge is harmless for surge at Westport.** Runs on THE-COW, one commit dac33c1
+(PR 93 + 296bcd9 wiring); numbers in `benchmarks/surge/results/exp417/` (README + per-cell JSON for all 119 held cells).
+- Marks on minus off: at most +0.008 mm (prediction <= 2 mm, line 5 mm). 5966 +0.0127, 5968 +0.0122/+0.0123,
+  5967 dry -0.0180/-0.0179 m, same as the saved 2c5ad67 S7. The new off run and saved S7 max_depth grids are
+  bit-identical, so the code between those commits changes nothing here with switches off.
+- Map, on minus off: max |change| 1.19 mm (north edge, mid box); 0.000 mm within 3 cells of a corner; none over 5 mm.
+- CPU reference (CPUSolver fp64, first 3 h, stage 1.92 -> 2.385 -> 2.15 m, 1394 wet cell-samples):
+  GPU on / CPU 0.99999-1.00001, GPU off / CPU 0.99887-1.00002 (one thin cell, N418 at 18.7 mm); 100 % within 0.99-1.01
+  both ways. No FAIL of 710 on this case.
+- Limit, prediction partly untested: the wet held cells are the north row and the south Saugatuck mouth only; no wet
+  cell is within 3 cells of a corner (corners are dry land), so the corner case EXP-710 is about cannot arise at
+  Westport. The predicted "up to ~1.05 at corner cells with it off" was not observable. This passes the mirroring
+  sides only; a corner check needs a box with water at a corner.
+- SWMM continuity: none (drains off, network null). Surface mass error +2.86e-5 off / +2.85e-5 on.
+- Decision: surge's quoted Westport numbers (EXP-403) stand; surge does not ask for stageEdge default-on on this
+  evidence and has no objection to it. Cost: 0.75 GPU h of the 1.8 cap; CPU 6.5 h. Failed/cancelled tries
+  (-0001..-0004, -0007..-0010, -0012) gave no result; causes: missing .cache, in-page save refused (no x-floodsim
+  header), Windows `timeout -s INT` not stopping node (browser held the GPU queue ~1.5 h, closed 13:47Z).
 
 ## Amendment A1 (16 Dec 2026 ~09:00Z, before any 417 run)
 - Coordinator approval cmsg_013HE6sc1CeGVyUp17zsv9Um87NRMMbZj1xH9YPydoCZxY: run BOTH stageEdge off and on on the same
