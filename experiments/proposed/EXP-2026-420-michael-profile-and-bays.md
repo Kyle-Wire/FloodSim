@@ -16,3 +16,9 @@ Champion commit: main   Candidate branch: claude/project-thread-hjdn1w   Flood t
 5. **Cost.** a+b ~37 min CPU. c ~2.5 h CPU (approval). No GPU.
 
 ## Result (append only, never edit the lines above)
+
+## Amendment A1 (16 Dec 2026 23:50Z, before any run)
+- B is scaled after `prepareTrack`, so Rmax stays as fitted at B x1. With Rmax and pressure drop fixed, Holland's
+  peak gradient wind goes as sqrt(B): B x0.85 also lowers Vmax ~8 % (x1.15 raises it ~7 %). Arm a therefore trades
+  core strength for outer wind; the prediction above stands (outer wind is what reached the bays in EXP-419).
+- Arms a and b run now (this cycle) on the 418 R blend at Rmax x1; arm c stays proposed.
