@@ -44,3 +44,49 @@ Change (every part off by default; off = byte-identical network and .inp):
 5. **Cost.** CPU minutes (builds only). No GPU. Compound's Beach 35th T3 is re-proposed only after this lands.
 
 ## Result (append only, never edit the lines above)
+12 Dec 2026 ~20:05Z, THE-COW via Remote Control, CPU builds only (FloodSim f4a7ce7; outputs CHI branch
+claude/project-thread-t7ljx6 66751ec, docs/validation/exp706/: exp706-summary.md, exp706-<box>.json, exp706-joins.png).
+**FAIL against line 4.** 13 boxes, A = default, B = reach 75 m + outfallCity.
+
+| Box | City outfalls | Joined A | Joined B | New | Lost |
+|---|---|---|---|---|---|
+| Edgemere (Beach 35th) | 12 | 1 | 4 | 3 | 0 |
+| Rockaway (Beach 59th) | 4 | 0 | 1 | 1 | 0 |
+| Hamilton (CR build) | 154 | 37 | 60 | 24 | 1 |
+| Linden | 14 | 3 | 2 | 2 | 3 |
+| W 125th / E 108th / E Gun Hill | 22 / 12 / 1 | 4 / 3 / 1 | same | 0 | 0 |
+| Bell, Wallabout, Ocean Pkwy, Utica, 133rd, 51st | 0 | 0 | 0 | 0 | 0 |
+
+- Passed: default .inp byte-identical to main on all 13; ROC-651 joined (J331, 68.9 m, 2 x 3.89 x 1.83 m box, outlet
+  invert -3.08, crown -1.25 m NAVD88); ROC-640X skipped; no new join crosses a building (11 of the 50 old 50 m joins do).
+- Failed: Linden changes (3 joins lost; 8 street nodes and 10 grates dropped, because two neighbouring nodes that both
+  become outfalls are both dropped); not every join is logged (WIM-024 at E 108th built at 3 nodes, each with the full
+  city section, logged once); 25 of the 30 new joins are DIRECT pipes of 1-12 in (a 1 in pipe behind a 0.9 m street
+  pipe at Hamilton; 27 joins have a city pipe smaller than the street pipe feeding it).
+- Same street (30 new joins): 8 yes, 6 no (all DIRECT, Hamilton), 16 n/a. Not judged by eye on the map.
+- Low water: no NAVD88 datums at Inwood; North Channel Bridge 8517201 MLW -0.976, MHHW +0.830 m NAVD88. The three new
+  trunk crowns (ROC-651 -1.25, ROC-670 -1.18, ROC-688 -1.99) sit below MLW under R0 (assumed, not surveyed).
+- Bell and Wallabout have no city outfall in the box, so they test nothing here. Rockaway joined 1 (not 2-3): the other
+  three are 90, 102 and 121 m away.
+
+Learned: the reach join and the city section work where the outfall is a DEP trunk; the 50 m rule's old faults
+(every node within 50 m an outfall, adjacent outfall nodes dropped) and private DIRECT pipes are what break it.
+
+## A1 (16 Dec 2026, Core, written before any rerun; same pass line as line 4, same 13 boxes)
+- outfallCity joins only DEP drainage outfalls: types MS4, CSO, STATE, HIGHWAY, GENERAL, PLANT, CLVT (culvert ends)
+  stay; DIRECT (private direct discharge), INLT and ABND are left out of the join.
+- With outfallCity, each mapped outfall has exactly ONE node, the nearest that qualifies (the 50 m rule's "every node
+  within 50 m" stays only with outfallCity off), and the join log records every outfall node built.
+- With outfallCity, a street node is never dropped for being an outfall next to another outfall: the nearer one keeps the
+  outfall and the other stays a junction draining to it.
+- Prediction: Linden keeps its 3 A joins and all its nodes; Hamilton's new joins fall from 24 to the MS4 ones (JAM-656,
+  JAM-633 and any other MS4/CSO); E 108th builds WIM-024 once; edgemere keeps ROC-651 and ROC-670, loses ROC-506.
+- Also printed in the A1 table (compound, 16 Dec): each crown against MHHW as well as MLW (a trunk crowned below MLW is
+  tide-filled at every high water and leaves rain no free pipe volume then).
+- Integration: PR 81 conflicts with compound's PR 73 (eyuo30) in app/map.js (3 hunks) and app/map.html (1). Compound
+  merged them locally as the union (shoreLow + outfallCity + outfallReach; makeNetwork keeps PR 73's shoreMask()). Build
+  A1 on a merge of PR 73 so one PR carries both (CHI rule: include unmerged branches, say so in the first line).
+- Reproducibility (compound, 16 Dec, EXP-518 held builds): on CR build 0dd7e7f + PR 81, options OFF gave 263 nodes /
+  233 pipes / 0 real outfalls / 27 off-site outlets vs CR's 384 / 349 / 1 / 32 (329 s vs 22 s: likely a cache miss or
+  main changes on the merge). A1's T0 must also check that the options-off build of each box is byte-identical to the
+  network the box's own runs used (compound FASTLOOP A3), not only to main's code on the same inputs.
