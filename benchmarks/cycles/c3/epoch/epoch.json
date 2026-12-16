@@ -1,0 +1,403 @@
+{
+ "summary": {
+  "six_toward0_ge_0_30": 0,
+  "n_six": 6,
+  "others_moved_lt_0_30": "15 of 15",
+  "pass": false
+ },
+ "sites": [
+  {
+   "site": "010965852",
+   "state": "New Hampshire",
+   "six": false,
+   "D_usgs": -0.069,
+   "D_epoch": -0.059,
+   "toward0": 0.01,
+   "moved": 0.01,
+   "n": 13,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023"
+   ]
+  },
+  {
+   "site": "01115276",
+   "state": "Rhode Island",
+   "six": true,
+   "D_usgs": -1.318,
+   "D_epoch": -1.316,
+   "toward0": 0.002,
+   "moved": 0.002,
+   "n": 16,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2019",
+    "2020",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ]
+  },
+  {
+   "site": "01452000",
+   "state": "Pennsylvania",
+   "six": false,
+   "D_usgs": -0.153,
+   "D_epoch": -0.141,
+   "toward0": 0.012,
+   "moved": 0.012,
+   "n": 11,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ]
+  },
+  {
+   "site": "01672500",
+   "state": "Virginia",
+   "six": false,
+   "D_usgs": -0.332,
+   "D_epoch": -0.255,
+   "toward0": 0.077,
+   "moved": 0.077,
+   "n": 9,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2013",
+    "2014",
+    "2015",
+    "2016"
+   ]
+  },
+  {
+   "site": "0242354750",
+   "state": "Alabama",
+   "six": false,
+   "D_usgs": -0.106,
+   "D_epoch": -0.126,
+   "toward0": -0.02,
+   "moved": 0.02,
+   "n": 19,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ]
+  },
+  {
+   "site": "03202750",
+   "state": "West Virginia",
+   "six": false,
+   "D_usgs": -0.306,
+   "D_epoch": -0.302,
+   "toward0": 0.004,
+   "moved": 0.004,
+   "n": 17,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2016",
+    "2017",
+    "2018",
+    "2020",
+    "2021",
+    "2022"
+   ]
+  },
+  {
+   "site": "03307000",
+   "state": "Kentucky",
+   "six": false,
+   "D_usgs": 0.384,
+   "D_epoch": 0.417,
+   "toward0": -0.033,
+   "moved": 0.033,
+   "n": 17,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ]
+  },
+  {
+   "site": "03431060",
+   "state": "Tennessee",
+   "six": false,
+   "D_usgs": -0.184,
+   "D_epoch": -0.186,
+   "toward0": -0.002,
+   "moved": 0.002,
+   "n": 19,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ]
+  },
+  {
+   "site": "03565500",
+   "state": "Tennessee",
+   "six": false,
+   "D_usgs": -0.265,
+   "D_epoch": -0.219,
+   "toward0": 0.046,
+   "moved": 0.046,
+   "n": 11,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2013",
+    "2014",
+    "2016",
+    "2017",
+    "2018"
+   ]
+  },
+  {
+   "site": "05063398",
+   "state": "Minnesota",
+   "six": false,
+   "D_usgs": 0.318,
+   "D_epoch": 0.239,
+   "toward0": 0.079,
+   "moved": 0.079,
+   "n": 10,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2026"
+   ]
+  },
+  {
+   "site": "05382325",
+   "state": "Wisconsin",
+   "six": true,
+   "D_usgs": -0.965,
+   "D_epoch": -0.942,
+   "toward0": 0.023,
+   "moved": 0.023,
+   "n": 42,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022"
+   ]
+  },
+  {
+   "site": "05454000",
+   "state": "Iowa",
+   "six": false,
+   "D_usgs": -0.545,
+   "D_epoch": -0.547,
+   "toward0": -0.002,
+   "moved": 0.002,
+   "n": 20,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022"
+   ]
+  },
+  {
+   "site": "06342260",
+   "state": "North Dakota",
+   "six": false,
+   "D_usgs": 0.196,
+   "D_epoch": 0.205,
+   "toward0": -0.009,
+   "moved": 0.009,
+   "n": 19,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ]
+  },
+  {
+   "site": "06402430",
+   "state": "South Dakota",
+   "six": true,
+   "D_usgs": -1.433,
+   "D_epoch": -1.434,
+   "toward0": -0.001,
+   "moved": 0.001,
+   "n": 17,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2015",
+    "2016",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ]
+  },
+  {
+   "site": "06836500",
+   "state": "Nebraska",
+   "six": false,
+   "D_usgs": 0.6,
+   "D_epoch": 0.6,
+   "toward0": 0.0,
+   "moved": 0.0,
+   "n": 44,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ]
+  },
+  {
+   "site": "06923250",
+   "state": "Missouri",
+   "six": false,
+   "D_usgs": -0.298,
+   "D_epoch": -0.276,
+   "toward0": 0.022,
+   "moved": 0.022,
+   "n": 9,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2015",
+    "2016",
+    "2017",
+    "2018"
+   ]
+  },
+  {
+   "site": "07326000",
+   "state": "Oklahoma",
+   "six": false,
+   "D_usgs": 0.101,
+   "D_epoch": -0.035,
+   "toward0": 0.066,
+   "moved": 0.136,
+   "n": 10,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2010",
+    "2011",
+    "2012"
+   ]
+  },
+  {
+   "site": "09143000",
+   "state": "Colorado",
+   "six": true,
+   "D_usgs": -1.761,
+   "D_epoch": -1.763,
+   "toward0": -0.002,
+   "moved": 0.002,
+   "n": 10,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2021",
+    "2022",
+    "2024",
+    "2025",
+    "2026"
+   ]
+  },
+  {
+   "site": "10140700",
+   "state": "Utah",
+   "six": true,
+   "D_usgs": -0.766,
+   "D_epoch": -0.787,
+   "toward0": -0.021,
+   "moved": 0.021,
+   "n": 27,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020"
+   ]
+  },
+  {
+   "site": "10265150",
+   "state": "California",
+   "six": true,
+   "D_usgs": -0.556,
+   "D_epoch": -0.562,
+   "toward0": -0.006,
+   "moved": 0.006,
+   "n": 21,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ]
+  },
+  {
+   "site": "13047600",
+   "state": "Idaho",
+   "six": false,
+   "D_usgs": 0.008,
+   "D_epoch": 0.011,
+   "toward0": -0.003,
+   "moved": 0.003,
+   "n": 28,
+   "how": "x3 within 3 yr",
+   "years": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022"
+   ]
+  }
+ ]
+}

@@ -278,5 +278,14 @@ const fc = (features) => ({ type: 'FeatureCollection', features });
     deflated[0][0] === 'c.dbf' && new TextDecoder().decode(deflated[0][1]) === new TextDecoder().decode(text), `${def.length} B deflated → ${text.length} B`);
 }
 
+{ // Core EXP-2026-705: drawing one inlet must not drop the city's basins when infraAddInlets is on
+  const { pickInlets } = await import('../src/infra.js');
+  const city = [{ lon: -73.80, lat: 40.59 }, { lon: -73.801, lat: 40.591 }, { lon: -73.802, lat: 40.592 }], drawn = [{ lon: -73.8000001, lat: 40.5900001, open: 0.5 }, { lon: -73.81, lat: 40.60 }];
+  const off = pickInlets(drawn, null, city), on = pickInlets(drawn, null, city, { add: true }), none = pickInlets(null, null, city, { add: true });
+  check('pickInlets off: a drawn inlet replaces the whole city set (as before)', off.inlets === drawn && off.source === 'layer', `${off.inlets.length} inlets`);
+  check('pickInlets add: city basins kept, drawn ones added, the one redrawn on a city grate stands in for it', on.inlets.length === 4 && on.replaced === 1 && on.source === 'layer+utility' && on.inlets.some(g => g.open === 0.5), `${on.inlets.length} inlets, ${on.replaced} replaced`);
+  check('pickInlets: nothing drawn gives the city set unchanged, on or off', none.inlets === city && pickInlets(null, null, city).inlets === city);
+}
+
 console.log(fails ? `\n${fails} FAILED` : '\nall infrastructure tests passed');
 process.exit(fails ? 1 : 0);

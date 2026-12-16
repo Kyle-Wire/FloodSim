@@ -1,0 +1,1222 @@
+{
+ "made": "2026-12-12T15:04:34.823Z",
+ "rule": "rt3/REGISTRATION.md item 4",
+ "sites": [
+  {
+   "id": "03127000",
+   "role": "reserve",
+   "name": "Stillwater Creek at Tippecanoe OH",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 85.6,
+   "upM": 1000,
+   "downM": 32182,
+   "entrySide": "south",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     3
+    ]
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -1069
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 17,
+    "side": 4457104,
+    "plannedCutInM": 1.7,
+    "crossings": [
+     {
+      "s": -1069,
+      "into": true
+     }
+    ],
+    "crossAtS": -1069,
+    "crossFromCutM": 123.9,
+    "backAfter": 0
+   },
+   "holdMin": 3320,
+   "totalH": 276.7,
+   "checked": "2026-12-12T14:47:06.146Z"
+  },
+  {
+   "id": "04155500",
+   "role": "reserve",
+   "name": "PINE RIVER NEAR MIDLAND, MI",
+   "pass": true,
+   "why": null,
+   "boxMCells": 19.7,
+   "upM": 1000,
+   "downM": 7802,
+   "entrySide": "south",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     3
+    ]
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -955
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 16,
+    "side": 4826336,
+    "plannedCutInM": 6.8,
+    "crossings": [
+     {
+      "s": -955,
+      "into": true
+     }
+    ],
+    "crossAtS": -955,
+    "crossFromCutM": 11.8,
+    "backAfter": 0
+   },
+   "holdMin": 885,
+   "totalH": 73.8,
+   "checked": "2026-12-12T14:47:41.572Z"
+  },
+  {
+   "id": "08062895",
+   "role": "reserve",
+   "name": "Kings Ck at SH 34 nr Kaufman, TX",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 37,
+   "upM": 682,
+   "downM": 8640,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     3
+    ],
+    "outlet": [
+     3
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -638
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 14,
+    "side": 3605808,
+    "plannedCutInM": 4.8,
+    "crossings": [
+     {
+      "s": -638,
+      "into": true
+     }
+    ],
+    "crossAtS": -638,
+    "crossFromCutM": 7.6,
+    "backAfter": 0
+   },
+   "holdMin": 935,
+   "totalH": 77.9,
+   "checked": "2026-12-12T14:48:21.071Z"
+  },
+  {
+   "id": "01410784",
+   "role": "reserve",
+   "name": "Great Egg Harbor R near Sicklerville NJ",
+   "pass": true,
+   "why": null,
+   "boxMCells": 9.3,
+   "upM": 1000,
+   "downM": 3063,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     2
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0.1,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -947
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 18,
+    "side": 4399152,
+    "plannedCutInM": 0.2,
+    "crossings": [
+     {
+      "s": -947,
+      "into": true
+     }
+    ],
+    "crossAtS": -947,
+    "crossFromCutM": 10.8,
+    "backAfter": 0
+   },
+   "holdMin": 410,
+   "totalH": 34.2,
+   "checked": "2026-12-12T14:50:46.660Z"
+  },
+  {
+   "id": "02303000",
+   "role": "reserve",
+   "name": "HILLSBOROUGH RV AT STATE PARK NR ZEPHYRHILLS, FL",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 185.1,
+   "upM": 1000,
+   "downM": 31786,
+   "entrySide": "east",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     -1
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -961
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 17,
+    "side": 379872,
+    "plannedCutInM": 5.9,
+    "crossings": [
+     {
+      "s": -961,
+      "into": true
+     }
+    ],
+    "crossAtS": -961,
+    "crossFromCutM": 12,
+    "backAfter": 0
+   },
+   "holdMin": 3280,
+   "totalH": 273.3,
+   "checked": "2026-12-12T14:51:48.078Z"
+  },
+  {
+   "id": "05345000",
+   "role": "reserve",
+   "name": "VERMILLION RIVER NEAR EMPIRE, MN",
+   "pass": true,
+   "why": null,
+   "boxMCells": 9.4,
+   "upM": 640,
+   "downM": 3683,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     2
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -595
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 15,
+    "side": 4946232,
+    "plannedCutInM": 1.4,
+    "crossings": [
+     {
+      "s": -595,
+      "into": true
+     }
+    ],
+    "crossAtS": -595,
+    "crossFromCutM": 9.6,
+    "backAfter": 0
+   },
+   "holdMin": 435,
+   "totalH": 36.3,
+   "checked": "2026-12-12T14:52:21.035Z"
+  },
+  {
+   "id": "04087070",
+   "role": "reserve",
+   "name": "LITTLE MENOMONEE RIVER AT MILWAUKEE, WI",
+   "pass": true,
+   "why": null,
+   "boxMCells": 11.8,
+   "upM": 1000,
+   "downM": 4057,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     -2
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -961
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 16,
+    "side": 4775744,
+    "plannedCutInM": 3.2,
+    "crossings": [
+     {
+      "s": -961,
+      "into": true
+     }
+    ],
+    "crossAtS": -961,
+    "crossFromCutM": 13.3,
+    "backAfter": 0
+   },
+   "holdMin": 510,
+   "totalH": 42.5,
+   "checked": "2026-12-12T14:53:00.151Z"
+  },
+  {
+   "id": "06871500",
+   "role": "reserve",
+   "name": "BOW C NR STOCKTON, KS",
+   "pass": true,
+   "why": null,
+   "boxMCells": 4.2,
+   "upM": 411,
+   "downM": 2771,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     4
+    ],
+    "outlet": [
+     3
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -371
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 14,
+    "side": 475184,
+    "plannedCutInM": 8,
+    "crossings": [
+     {
+      "s": -371,
+      "into": true
+     }
+    ],
+    "crossAtS": -371,
+    "crossFromCutM": 24.3,
+    "backAfter": 0
+   },
+   "holdMin": 320,
+   "totalH": 26.7,
+   "checked": "2026-12-12T14:53:45.516Z"
+  },
+  {
+   "id": "01031510",
+   "role": "reserve",
+   "name": "Black Stream near Dover-Foxcroft, Maine",
+   "pass": true,
+   "why": null,
+   "boxMCells": 18.2,
+   "upM": 1000,
+   "downM": 4775,
+   "entrySide": "east",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     0
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -953
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 19,
+    "side": 482200,
+    "plannedCutInM": 1.7,
+    "crossings": [
+     {
+      "s": -953,
+      "into": true
+     }
+    ],
+    "crossAtS": -953,
+    "crossFromCutM": 12.9,
+    "backAfter": 0
+   },
+   "holdMin": 580,
+   "totalH": 48.3,
+   "checked": "2026-12-12T14:54:06.374Z"
+  },
+  {
+   "id": "10249280",
+   "role": "reserve",
+   "name": "KINGSTON CK BLW COUGAR CYN NR AUSTIN, NV",
+   "pass": false,
+   "why": "gauge section crosses the main stem at [] m from the gauge (once, within 30 m, needed)",
+   "boxMCells": 3,
+   "upM": 1000,
+   "downM": 2000,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [],
+    "outlet": []
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -944
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 11,
+    "side": 489464,
+    "plannedCutInM": 6.3,
+    "crossings": [
+     {
+      "s": -944,
+      "into": true
+     }
+    ],
+    "crossAtS": -944,
+    "crossFromCutM": 28.9,
+    "backAfter": 0
+   },
+   "holdMin": 300,
+   "totalH": 25,
+   "checked": "2026-12-12T14:54:39.159Z"
+  },
+  {
+   "id": "05489000",
+   "role": "reserve",
+   "name": "Cedar Creek near Bussey, IA",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 30.1,
+   "upM": 365,
+   "downM": 9254,
+   "entrySide": "south",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     0
+    ],
+    "outlet": [
+     -4
+    ]
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.9,
+     "chainageM": -339
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 15,
+    "side": 4562776,
+    "plannedCutInM": 7.2,
+    "crossings": [
+     {
+      "s": -501,
+      "into": false
+     },
+     {
+      "s": -339,
+      "into": true
+     }
+    ],
+    "crossAtS": -339,
+    "crossFromCutM": 27.6,
+    "backAfter": 0
+   },
+   "holdMin": 965,
+   "totalH": 80.4,
+   "checked": "2026-12-12T14:55:22.279Z"
+  },
+  {
+   "id": "033356848",
+   "role": "reserve",
+   "name": "BIG PINE CREEK AT PINE VILLAGE, IN",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 26,
+   "upM": 1000,
+   "downM": 6579,
+   "entrySide": "east",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     -4
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -948
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 16,
+    "side": 479112,
+    "plannedCutInM": 1.3,
+    "crossings": [
+     {
+      "s": -948,
+      "into": true
+     }
+    ],
+    "crossAtS": -948,
+    "crossFromCutM": 4.8,
+    "backAfter": 0
+   },
+   "holdMin": 760,
+   "totalH": 63.3,
+   "checked": "2026-12-12T14:56:02.248Z"
+  },
+  {
+   "id": "01616500",
+   "role": "reserve",
+   "name": "OPEQUON CREEK NEAR MARTINSBURG, WV",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 71.5,
+   "upM": 356,
+   "downM": 16686,
+   "entrySide": "south",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -1
+    ],
+    "outlet": [
+     3
+    ]
+   },
+   "edge": {
+    "side": "south",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -305
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 18,
+    "side": 4367616,
+    "plannedCutInM": 1.2,
+    "crossings": [
+     {
+      "s": -305,
+      "into": true
+     }
+    ],
+    "crossAtS": -305,
+    "crossFromCutM": 6.1,
+    "backAfter": 0
+   },
+   "holdMin": 1705,
+   "totalH": 142.1,
+   "checked": "2026-12-12T14:56:36.112Z"
+  },
+  {
+   "id": "07025400",
+   "role": "reserve",
+   "name": "NORTH FORK OBION RIVER NEAR MARTIN, TN (CE)",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 222.4,
+   "upM": 1000,
+   "downM": 28356,
+   "entrySide": "east",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     -1
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -956
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 16,
+    "side": 334504,
+    "plannedCutInM": 7.2,
+    "crossings": [
+     {
+      "s": -956,
+      "into": true
+     }
+    ],
+    "crossAtS": -956,
+    "crossFromCutM": 18.9,
+    "backAfter": 0
+   },
+   "holdMin": 2940,
+   "totalH": 245,
+   "checked": "2026-12-12T14:57:27.459Z"
+  },
+  {
+   "id": "07375000",
+   "role": "reserve",
+   "name": "Tchefuncte River near Folsom, LA",
+   "pass": true,
+   "why": null,
+   "boxMCells": 17.3,
+   "upM": 1000,
+   "downM": 5988,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     -3
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -966
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 15,
+    "side": 3390848,
+    "plannedCutInM": 5.6,
+    "crossings": [
+     {
+      "s": -966,
+      "into": true
+     }
+    ],
+    "crossAtS": -966,
+    "crossFromCutM": 6.6,
+    "backAfter": 0
+   },
+   "holdMin": 700,
+   "totalH": 58.3,
+   "checked": "2026-12-12T14:57:58.721Z"
+  },
+  {
+   "id": "03475000",
+   "role": "reserve",
+   "name": "M F HOLSTON RIVER NEAR MEADOWVIEW, VA",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 181.8,
+   "upM": 1000,
+   "downM": 29606,
+   "entrySide": "east",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     -1
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -1027
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 17,
+    "side": 427624,
+    "plannedCutInM": 5.8,
+    "crossings": [
+     {
+      "s": -1170,
+      "into": false
+     },
+     {
+      "s": -1027,
+      "into": true
+     }
+    ],
+    "crossAtS": -1027,
+    "crossFromCutM": 83.7,
+    "backAfter": 0
+   },
+   "holdMin": 3065,
+   "totalH": 255.4,
+   "checked": "2026-12-12T14:58:28.622Z"
+  },
+  {
+   "id": "01117500",
+   "role": "reserve",
+   "name": "Pawcatuck River at Wood River Junction, RI",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 24.8,
+   "upM": 1000,
+   "downM": 8985,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     0
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -951
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 19,
+    "side": 4592384,
+    "plannedCutInM": 3.5,
+    "crossings": [
+     {
+      "s": -951,
+      "into": true
+     }
+    ],
+    "crossAtS": -951,
+    "crossFromCutM": 19.3,
+    "backAfter": 0
+   },
+   "holdMin": 1000,
+   "totalH": 83.3,
+   "checked": "2026-12-12T14:58:51.929Z"
+  },
+  {
+   "id": "02423380",
+   "role": "reserve",
+   "name": "CAHABA RIVER NEAR MOUNTAIN BROOK AL",
+   "pass": false,
+   "why": "the stem crosses back over the inflow cut",
+   "boxMCells": 3,
+   "upM": 1000,
+   "downM": 3574,
+   "entrySide": "east",
+   "crossBack": 55,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     1
+    ]
+   },
+   "edge": {
+    "side": "east",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -957
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 16,
+    "side": 527352,
+    "plannedCutInM": 7,
+    "crossings": [
+     {
+      "s": -957,
+      "into": true
+     },
+     {
+      "s": 2570,
+      "into": false
+     },
+     {
+      "s": 3116,
+      "into": true
+     }
+    ],
+    "crossAtS": -957,
+    "crossFromCutM": 7.8,
+    "backAfter": 55
+   },
+   "holdMin": 460,
+   "totalH": 38.3,
+   "checked": "2026-12-12T14:59:23.213Z"
+  },
+  {
+   "id": "06339100",
+   "role": "reserve",
+   "name": "KNIFE RIVER AT MANNING, ND",
+   "pass": true,
+   "why": null,
+   "boxMCells": 14.9,
+   "upM": 1000,
+   "downM": 5587,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     -2
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -956
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 13,
+    "side": 668024,
+    "plannedCutInM": 1.2,
+    "crossings": [
+     {
+      "s": -1174,
+      "into": false
+     },
+     {
+      "s": -956,
+      "into": true
+     }
+    ],
+    "crossAtS": -956,
+    "crossFromCutM": 10.2,
+    "backAfter": 0
+   },
+   "holdMin": 660,
+   "totalH": 55,
+   "checked": "2026-12-12T14:59:54.519Z"
+  },
+  {
+   "id": "05502000",
+   "role": "reserve",
+   "name": "Bear Creek at Hannibal, MO",
+   "pass": true,
+   "why": null,
+   "boxMCells": 2,
+   "upM": 1000,
+   "downM": 2000,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     5
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -963
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 15,
+    "side": 635496,
+    "plannedCutInM": 6.2,
+    "crossings": [
+     {
+      "s": -963,
+      "into": true
+     }
+    ],
+    "crossAtS": -963,
+    "crossFromCutM": 24.2,
+    "backAfter": 0
+   },
+   "holdMin": 300,
+   "totalH": 25,
+   "checked": "2026-12-12T15:00:33.189Z"
+  },
+  {
+   "id": "02492343",
+   "role": "reserve",
+   "name": "EAST HOBOLOCHITTO CREEK NR CAESAR, MS",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 32.7,
+   "upM": 1000,
+   "downM": 7178,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     -3
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -945
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 16,
+    "side": 3386112,
+    "plannedCutInM": 3.4,
+    "crossings": [
+     {
+      "s": -945,
+      "into": true
+     }
+    ],
+    "crossAtS": -945,
+    "crossFromCutM": 15.6,
+    "backAfter": 0
+   },
+   "holdMin": 820,
+   "totalH": 68.3,
+   "checked": "2026-12-12T15:01:16.861Z"
+  },
+  {
+   "id": "07364133",
+   "role": "reserve",
+   "name": "Bayou Bartholomew at Garrett Bridge, AR",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 162,
+   "upM": 1000,
+   "downM": 47711,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     4
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -953
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 15,
+    "side": 3749000,
+    "plannedCutInM": 4.7,
+    "crossings": [
+     {
+      "s": -953,
+      "into": true
+     }
+    ],
+    "crossAtS": -953,
+    "crossFromCutM": 16.2,
+    "backAfter": 0
+   },
+   "holdMin": 4875,
+   "totalH": 406.3,
+   "checked": "2026-12-12T15:02:12.720Z"
+  },
+  {
+   "id": "07215500",
+   "role": "reserve",
+   "name": "MORA RIVER AT LA CUEVA, NM",
+   "pass": true,
+   "why": null,
+   "boxMCells": 2.7,
+   "upM": 665,
+   "downM": 2000,
+   "entrySide": "west",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     0
+    ],
+    "outlet": [
+     0
+    ]
+   },
+   "edge": {
+    "side": "west",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -625
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 13,
+    "side": 476440,
+    "plannedCutInM": 7.6,
+    "crossings": [
+     {
+      "s": -625,
+      "into": true
+     }
+    ],
+    "crossAtS": -625,
+    "crossFromCutM": 10,
+    "backAfter": 0
+   },
+   "holdMin": 270,
+   "totalH": 22.5,
+   "checked": "2026-12-12T15:02:51.378Z"
+  },
+  {
+   "id": "09107000",
+   "role": "reserve",
+   "name": "TAYLOR RIVER AT TAYLOR PARK, CO.",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 47.3,
+   "upM": 1000,
+   "downM": 8877,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     -2
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0,
+     "chainageM": -949
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 13,
+    "side": 4303312,
+    "plannedCutInM": 6.4,
+    "crossings": [
+     {
+      "s": -949,
+      "into": true
+     }
+    ],
+    "crossAtS": -949,
+    "crossFromCutM": 18,
+    "backAfter": 0
+   },
+   "holdMin": 990,
+   "totalH": 82.5,
+   "checked": "2026-12-12T15:03:51.352Z"
+  },
+  {
+   "id": "05536000",
+   "role": "reserve",
+   "name": "NORTH BRANCH CHICAGO RIVER AT NILES, IL",
+   "pass": false,
+   "why": "over 20 M cells",
+   "boxMCells": 73.5,
+   "upM": 1000,
+   "downM": 14936,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     5
+    ],
+    "outlet": [
+     -1
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -960
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "rev1": {
+    "appZone": 16,
+    "side": 4652184,
+    "plannedCutInM": 7.8,
+    "crossings": [
+     {
+      "s": -960,
+      "into": true
+     }
+    ],
+    "crossAtS": -960,
+    "crossFromCutM": 11.7,
+    "backAfter": 0
+   },
+   "holdMin": 1595,
+   "totalH": 132.9,
+   "checked": "2026-12-12T15:04:34.820Z"
+  }
+ ]
+}

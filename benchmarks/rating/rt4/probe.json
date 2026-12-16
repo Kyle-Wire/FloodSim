@@ -1,0 +1,372 @@
+{
+ "made": "2026-12-12T15:55:01.741Z",
+ "adapter": {
+  "vendor": "google",
+  "architecture": "swiftshader",
+  "device": "",
+  "description": "",
+  "bufMB": 1024
+ },
+ "probes": [
+  {
+   "project": "RT-4 04155500 A dry",
+   "ok": true,
+   "site": "04155500",
+   "cellM": 4,
+   "k": 1095098,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 9,
+    "roads": 297,
+    "waterways": 18
+   },
+   "wallS": 280,
+   "checked": "2026-12-12T15:09:18.493Z"
+  },
+  {
+   "project": "RT-4 04155500 A",
+   "ok": true,
+   "site": "04155500",
+   "cellM": 2,
+   "k": 4382332,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 9,
+    "roads": 297,
+    "waterways": 18
+   },
+   "wallS": 317,
+   "checked": "2026-12-12T15:14:35.862Z"
+  },
+  {
+   "project": "RT-4 01410784 A dry",
+   "ok": true,
+   "site": "01410784",
+   "cellM": 4,
+   "k": 144155,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 212,
+    "roads": 173,
+    "waterways": 1
+   },
+   "wallS": 104,
+   "checked": "2026-12-12T15:16:23.334Z"
+  },
+  {
+   "project": "RT-4 01410784 A",
+   "ok": true,
+   "site": "01410784",
+   "cellM": 2,
+   "k": 577270,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 212,
+    "roads": 173,
+    "waterways": 1
+   },
+   "wallS": 87,
+   "checked": "2026-12-12T15:17:50.742Z"
+  },
+  {
+   "project": "RT-4 05345000 A dry",
+   "ok": true,
+   "site": "05345000",
+   "cellM": 4,
+   "k": 88197,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 84,
+    "roads": 37,
+    "waterways": 23
+   },
+   "wallS": 162,
+   "checked": "2026-12-12T15:20:35.441Z"
+  },
+  {
+   "project": "RT-4 05345000 A",
+   "ok": true,
+   "site": "05345000",
+   "cellM": 2,
+   "k": 354234,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 84,
+    "roads": 37,
+    "waterways": 23
+   },
+   "wallS": 141,
+   "checked": "2026-12-12T15:22:56.602Z"
+  },
+  {
+   "project": "RT-4 04087070 A dry",
+   "ok": true,
+   "site": "04087070",
+   "cellM": 4,
+   "k": 119770,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 6154,
+    "roads": 1362,
+    "waterways": 13
+   },
+   "wallS": 190,
+   "checked": "2026-12-12T15:26:09.679Z"
+  },
+  {
+   "project": "RT-4 04087070 A",
+   "ok": true,
+   "site": "04087070",
+   "cellM": 2,
+   "k": 478101,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 6154,
+    "roads": 1362,
+    "waterways": 13
+   },
+   "wallS": 106,
+   "checked": "2026-12-12T15:27:55.752Z"
+  },
+  {
+   "project": "RT-4 06871500 A dry",
+   "ok": true,
+   "site": "06871500",
+   "cellM": 4,
+   "k": 214172,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 0,
+    "roads": 19,
+    "waterways": 1
+   },
+   "wallS": 45,
+   "checked": "2026-12-12T15:28:42.866Z"
+  },
+  {
+   "project": "RT-4 06871500 A",
+   "ok": true,
+   "site": "06871500",
+   "cellM": 2,
+   "k": 856549,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 0,
+    "roads": 19,
+    "waterways": 1
+   },
+   "wallS": 14,
+   "checked": "2026-12-12T15:28:56.810Z"
+  },
+  {
+   "project": "RT-4 01031510 A dry",
+   "ok": true,
+   "site": "01031510",
+   "cellM": 4,
+   "k": 621054,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 9,
+    "roads": 30,
+    "waterways": 1
+   },
+   "wallS": 215,
+   "checked": "2026-12-12T15:32:34.688Z"
+  },
+  {
+   "project": "RT-4 01031510 A",
+   "ok": true,
+   "site": "01031510",
+   "cellM": 2,
+   "k": 2482108,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 9,
+    "roads": 30,
+    "waterways": 1
+   },
+   "wallS": 255,
+   "checked": "2026-12-12T15:36:49.858Z"
+  },
+  {
+   "project": "RT-4 07375000 A dry",
+   "ok": true,
+   "site": "07375000",
+   "cellM": 4,
+   "k": 130275,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 1,
+    "roads": 120,
+    "waterways": 50
+   },
+   "wallS": 156,
+   "checked": "2026-12-12T15:39:29.512Z"
+  },
+  {
+   "project": "RT-4 07375000 A",
+   "ok": true,
+   "site": "07375000",
+   "cellM": 2,
+   "k": 520239,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 1,
+    "roads": 120,
+    "waterways": 50
+   },
+   "wallS": 376,
+   "checked": "2026-12-12T15:45:45.177Z"
+  },
+  {
+   "project": "RT-4 06339100 A dry",
+   "ok": true,
+   "site": "06339100",
+   "cellM": 4,
+   "k": 221328,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 76,
+    "roads": 51,
+    "waterways": 48
+   },
+   "wallS": 108,
+   "checked": "2026-12-12T15:47:36.607Z"
+  },
+  {
+   "project": "RT-4 06339100 A",
+   "ok": true,
+   "site": "06339100",
+   "cellM": 2,
+   "k": 887009,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 76,
+    "roads": 51,
+    "waterways": 48
+   },
+   "wallS": 202,
+   "checked": "2026-12-12T15:50:58.899Z"
+  },
+  {
+   "project": "RT-4 05502000 A dry",
+   "ok": true,
+   "site": "05502000",
+   "cellM": 4,
+   "k": 113904,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 7,
+    "roads": 134,
+    "waterways": 1
+   },
+   "wallS": 116,
+   "checked": "2026-12-12T15:52:58.353Z"
+  },
+  {
+   "project": "RT-4 05502000 A",
+   "ok": true,
+   "site": "05502000",
+   "cellM": 2,
+   "k": 455168,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 7,
+    "roads": 134,
+    "waterways": 1
+   },
+   "wallS": 20,
+   "checked": "2026-12-12T15:53:18.242Z"
+  },
+  {
+   "project": "RT-4 07215500 A dry",
+   "ok": true,
+   "site": "07215500",
+   "cellM": 4,
+   "k": 37695,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 0,
+    "roads": 14,
+    "waterways": 1
+   },
+   "wallS": 79,
+   "checked": "2026-12-12T15:54:40.336Z"
+  },
+  {
+   "project": "RT-4 07215500 A",
+   "ok": true,
+   "site": "07215500",
+   "cellM": 2,
+   "k": 150535,
+   "why": null,
+   "open": null,
+   "inside": true,
+   "modelTime": 0,
+   "osm": {
+    "buildings": 0,
+    "roads": 14,
+    "waterways": 1
+   },
+   "wallS": 21,
+   "checked": "2026-12-12T15:55:01.741Z"
+  }
+ ]
+}

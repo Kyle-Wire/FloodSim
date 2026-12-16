@@ -71,7 +71,7 @@ import * as CHK from '../src/checks.js';
 import * as MAPS from '../src/maps.js';
 import * as RAS from '../src/hecras.js'; // HEC-RAS handoff: the 2D package export, 1D cross-sections into the channel bed
 import { MANNING } from '../src/terrain.js';
-import { layerInputs, transformFor } from '../src/infra.js';
+import { layerInputs, transformFor, pickInlets } from '../src/infra.js';
 import { toUTM } from '../src/geo.js';
 import { fillToLevel, settleStat, settleNext, parseSteady, steadyMinutes, steadyFlow, steadyEntryAt } from '../src/steady.js';
 /** The steady-flow test setup (src/steady.js; RT-1), or null: opt-in, from the hidden #steadyTest input. */
@@ -1710,7 +1710,7 @@ function setDrainSource(d) {
   if (model) resetRun();
 }
 $('drainSrc').onclick = (e) => { const b = e.target.closest('button'); if (b && !(run?.solver)) setDrainSource(b.dataset.d); };
-for (const id of ['designAri', 'spacing', 'lumpRate', 'downspout', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'localTail', 'shoreOutfalls', 'shoreLow', 'stageNet', 'inletType', 'inletArea', 'inletPerim', 'inletCw', 'inletCo', 'inletCrest', 'inletStd', 'inletTypePicks', 'swmmPreset', 'swmmStep', 'swmmVarStep', 'swmmHeadTol', 'swmmTrials', 'swmmMinArea', 'swmmSurcharge', 'swmmDamping', 'swmmNormal', 'swmmMinSlope', 'swmmLengthen', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates']) $(id).addEventListener('change', () => { if (model && !(run?.solver)) resetRun(); });
+for (const id of ['designAri', 'spacing', 'lumpRate', 'downspout', 'giPave', 'giGarden', 'giRoof', 'giTank', 'twoWay', 'localTail', 'shoreOutfalls', 'shoreLow', 'stageNet', 'infraAddInlets', 'inletType', 'inletArea', 'inletPerim', 'inletCw', 'inletCo', 'inletCrest', 'inletStd', 'inletTypePicks', 'swmmPreset', 'swmmStep', 'swmmVarStep', 'swmmHeadTol', 'swmmTrials', 'swmmMinArea', 'swmmSurcharge', 'swmmDamping', 'swmmNormal', 'swmmMinSlope', 'swmmLengthen', 'csoOn', 'csoDwf', 'csoCap', 'csoPerCap', 'csoDensity', 'csoGates']) $(id).addEventListener('change', () => { if (model && !(run?.solver)) resetRun(); });
 for (const [id, fmt] of [['giPave', v => v + ' %'], ['giGarden', v => v + ' %'], ['giRoof', v => v + ' %'], ['giTank', v => (v > 0 ? Number(v).toLocaleString() + ' m³' : 'none')]]) {
   const show = () => { $(id + 'Out').textContent = fmt($(id).value); }; $(id).addEventListener('input', show); show();
 }
@@ -1752,7 +1752,8 @@ function makeNetwork(c, F, { ignoreLayer = false } = {}) {
   // precedence: pipes in the infrastructure layer, then linked pipes, then the street-following estimate; catch basins
   // and outfalls in the layer replace the linked / utility ones
   const lay = ignoreLayer ? null : infra.inputs(), L = model.linked;
-  const inlets0 = lay?.inlets.length ? lay.inlets : L?.inlets.length ? L.inlets : model.util?.inlets;
+  // infraAddInlets (on by default since 12 Dec 2026, Kyle): drawn inlets join the linked / utility basins instead of replacing them (EXP-2026-705)
+  const inlets0 = pickInlets(lay?.inlets, L?.inlets, model.util?.inlets, { add: !!$('infraAddInlets')?.checked }).inlets;
   const inlets = applyInletKinds(inlets0, inletKinds(inlets0)); // each grate its own hydraulics where its type has a kind of inlet
   const outfalls = lay?.outfalls.length ? lay.outfalls : L?.outfalls.length ? L.outfalls : model.util?.outfalls;
   const combined = $('csoOn').checked; // combined sewer: interior pipe ends no outfall claims leave the model (src/network-real.js)

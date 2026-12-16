@@ -366,8 +366,8 @@ Multi-Radar Multi-Sensor rain at 0.01° (about 1 km), read from the Iowa Environ
 on, lower 48).
 - **What it uses:** each pixel's hourly total, gauge-corrected where the archive has it, timed within the hour by the
   30 two-minute radar rain rates (`PrecipRate`).
-  - **Gauge-corrected totals** from IEM's raw MRMS archive (`mtarchive.geol.iastate.edu`, GRIB2 with PNG packing, read
-    in the browser): `GaugeCorr_QPE_01H` from 6 May 2015, `MultiSensor_QPE_01H_Pass2` (radar adjusted to gauges, with
+  - **Gauge-corrected totals** from IEM's raw MRMS archive (`mtarchive.geol.iastate.edu`, GRIB2 with PNG packing in an
+    8-bit or 16-bit grey image, read in the browser): `GaugeCorr_QPE_01H` from 6 May 2015, `MultiSensor_QPE_01H_Pass2` (radar adjusted to gauges, with
     gauges and climatology where radar is poor) from 14 October 2020. Before May 2015, or for an hour or pixel the
     file lacks, the radar-only total (`RadarOnly_QPE_01H`) stands in; the summary lists those hours and counts those
     pixel-hours, and gives the area total from radar alone beside the one used.
@@ -1281,6 +1281,13 @@ standing on its own cell and gives up what runs back up its pipe (`Coupler` opti
 F30–F31). `summary.json` now records river entries (`inflow`) and the outfall rule (`coupling`).
 `benchmarks/compound/FASTLOOP.md` registers the real-event loop (rain on a high tide at NYC street sensors; hurricanes
 with Florence 2018 as the exam). No real event has been scored. An outfall that is not on mapped water and whose cell's ground stands above its pipe crown is buried under that cell: it does not feel the water on top of it and keeps the edge rule (case K13, finding F34: given that level, the pipe filled with water nobody supplied). With it on, the level each open outfall sees is ramped up from its invert over the first 15 minutes (`stageRamp`), so pipes that start empty fill without a surge (`benchmarks/FINDINGS.md` F33); gated outfalls are not ramped.
+
+*Drawn inlets add to city basins* (`infraAddInlets`, on by default since 12 Dec 2026 by Kyle's decision; EXP-2026-705):
+before it, any inlet drawn in the infrastructure layer replaced the whole linked or utility set (an NYC box lost its
+2w2g-fk3i basins when one grate was drawn, compound EXP-2026-510), and unticking it restores that rule. A model with no
+drawn inlets runs exactly as before. With it on, drawn inlets are added (`pickInlets` in
+`src/infra.js`); one drawn within 2 m of a city grate stands in for it. Outfalls keep the replace rule. Adding a grate
+re-sizes the synthetic pipes around it. Test: `tests/run-infra-tests.mjs`.
 
 *Outfall backflow booked once* (`stageNet`, off by default, experimental; 12 Dec 2026, `experiments/proposed/EXP-2026-704-*`):
 with local water off, outfalls on the tide or river level put SWMM's outfall "inflow" back on their cell, and SWMM

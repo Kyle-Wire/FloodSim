@@ -1,0 +1,616 @@
+{
+ "made": "2026-12-12T15:57:06.912Z",
+ "fits": {
+  "P2": {
+   "a": 5.903907131191391,
+   "b": 0.549779770952756,
+   "r2": 0.8905594639682561,
+   "n": 35,
+   "loRatio": 0.79464659994443,
+   "hiRatio": 1.4497123235348657,
+   "cellsM": [
+    0.05,
+    1.1
+   ],
+   "hours": [
+    18.3,
+    83.3
+   ]
+  },
+  "P3": {
+   "a": 4.76757059877693,
+   "b": 0.8261609736111749,
+   "r2": 0.9197315338467222,
+   "n": 24,
+   "loRatio": 0.7621574807304919,
+   "hiRatio": 1.5613250947703836,
+   "cellsM": [
+    0.25,
+    4.725
+   ],
+   "hours": [
+    18.3,
+    83.3
+   ]
+  }
+ },
+ "checkOnExp107DryRuns": [
+  {
+   "id": "01408000",
+   "wallS": 5179,
+   "estS": 2700
+  },
+  {
+   "id": "04072076",
+   "wallS": 2049,
+   "estS": 972
+  },
+  {
+   "id": "01607500",
+   "wallS": 1506,
+   "estS": 1188
+  },
+  {
+   "id": "06102500",
+   "wallS": 1687,
+   "estS": 1368
+  },
+  {
+   "id": "03173000",
+   "wallS": 1685,
+   "estS": 1296
+  }
+ ],
+ "oversized": [
+  {
+   "id": "01117500",
+   "name": "Pawcatuck River at Wood River Junction, RI",
+   "boxMCells1m": 24.8,
+   "overLimit": 1.24,
+   "cells2mM": 6.2,
+   "cells4mM": 1.55,
+   "simH": 83.3,
+   "downKm": 9,
+   "gpuMemGB2m": 1.1,
+   "P2": {
+    "h": 1.47,
+    "lo": 1.17,
+    "hi": 2.14
+   },
+   "P3": {
+    "h": 5.7,
+    "lo": 4.34,
+    "hi": 8.89
+   }
+  },
+  {
+   "id": "033356848",
+   "name": "BIG PINE CREEK AT PINE VILLAGE, IN",
+   "boxMCells1m": 26,
+   "overLimit": 1.3,
+   "cells2mM": 6.5,
+   "cells4mM": 1.63,
+   "simH": 63.3,
+   "downKm": 6.6,
+   "gpuMemGB2m": 1.1,
+   "P2": {
+    "h": 1.3,
+    "lo": 1.03,
+    "hi": 1.89
+   },
+   "P3": {
+    "h": 4.72,
+    "lo": 3.6,
+    "hi": 7.37
+   }
+  },
+  {
+   "id": "05489000",
+   "name": "Cedar Creek near Bussey, IA",
+   "boxMCells1m": 30.1,
+   "overLimit": 1.51,
+   "cells2mM": 7.53,
+   "cells4mM": 1.88,
+   "simH": 80.4,
+   "downKm": 9.3,
+   "gpuMemGB2m": 1.3,
+   "P2": {
+    "h": 1.61,
+    "lo": 1.28,
+    "hi": 2.33
+   },
+   "P3": {
+    "h": 6.49,
+    "lo": 4.95,
+    "hi": 10.14
+   }
+  },
+  {
+   "id": "02492343",
+   "name": "EAST HOBOLOCHITTO CREEK NR CAESAR, MS",
+   "boxMCells1m": 32.7,
+   "overLimit": 1.64,
+   "cells2mM": 8.18,
+   "cells4mM": 2.04,
+   "simH": 68.3,
+   "downKm": 7.2,
+   "gpuMemGB2m": 1.4,
+   "P2": {
+    "h": 1.54,
+    "lo": 1.22,
+    "hi": 2.23
+   },
+   "P3": {
+    "h": 6.08,
+    "lo": 4.63,
+    "hi": 9.49
+   }
+  },
+  {
+   "id": "08062895",
+   "name": "Kings Ck at SH 34 nr Kaufman, TX",
+   "boxMCells1m": 37,
+   "overLimit": 1.85,
+   "cells2mM": 9.25,
+   "cells4mM": 2.31,
+   "simH": 77.9,
+   "downKm": 8.6,
+   "gpuMemGB2m": 1.6,
+   "P2": {
+    "h": 1.77,
+    "lo": 1.41,
+    "hi": 2.57
+   },
+   "P3": {
+    "h": 7.5,
+    "lo": 5.72,
+    "hi": 11.71
+   }
+  },
+  {
+   "id": "09107000",
+   "name": "TAYLOR RIVER AT TAYLOR PARK, CO.",
+   "boxMCells1m": 47.3,
+   "overLimit": 2.36,
+   "cells2mM": 11.82,
+   "cells4mM": 2.96,
+   "simH": 82.5,
+   "downKm": 8.9,
+   "gpuMemGB2m": 2.1,
+   "P2": {
+    "h": 2.09,
+    "lo": 1.66,
+    "hi": 3.03
+   },
+   "P3": {
+    "h": 9.63,
+    "lo": 7.34,
+    "hi": 15.04
+   }
+  },
+  {
+   "id": "01616500",
+   "name": "OPEQUON CREEK NEAR MARTINSBURG, WV",
+   "boxMCells1m": 71.5,
+   "overLimit": 3.58,
+   "cells2mM": 17.88,
+   "cells4mM": 4.47,
+   "simH": 142.1,
+   "downKm": 16.7,
+   "gpuMemGB2m": 3.1,
+   "P2": {
+    "h": 3.54,
+    "lo": 2.81,
+    "hi": 5.13
+   },
+   "P3": {
+    "h": 21.24,
+    "lo": 16.19,
+    "hi": 33.16
+   }
+  },
+  {
+   "id": "05536000",
+   "name": "NORTH BRANCH CHICAGO RIVER AT NILES, IL",
+   "boxMCells1m": 73.5,
+   "overLimit": 3.67,
+   "cells2mM": 18.38,
+   "cells4mM": 4.59,
+   "simH": 132.9,
+   "downKm": 14.9,
+   "gpuMemGB2m": 3.2,
+   "P2": {
+    "h": 3.46,
+    "lo": 2.75,
+    "hi": 5.02
+   },
+   "P3": {
+    "h": 20.56,
+    "lo": 15.67,
+    "hi": 32.1
+   }
+  },
+  {
+   "id": "03127000",
+   "name": "Stillwater Creek at Tippecanoe OH",
+   "boxMCells1m": 85.6,
+   "overLimit": 4.28,
+   "cells2mM": 21.4,
+   "cells4mM": 5.35,
+   "simH": 276.7,
+   "downKm": 32.2,
+   "gpuMemGB2m": 3.8,
+   "P2": {
+    "h": 5.63,
+    "lo": 4.48,
+    "hi": 8.17
+   },
+   "P3": {
+    "h": 42.74,
+    "lo": 32.58,
+    "hi": 66.73
+   }
+  },
+  {
+   "id": "07364133",
+   "name": "Bayou Bartholomew at Garrett Bridge, AR",
+   "boxMCells1m": 162,
+   "overLimit": 8.1,
+   "cells2mM": 40.5,
+   "cells4mM": 10.13,
+   "simH": 406.3,
+   "downKm": 47.7,
+   "gpuMemGB2m": 7.1,
+   "P2": {
+    "h": 9.88,
+    "lo": 7.85,
+    "hi": 14.32
+   },
+   "P3": {
+    "h": 99.44,
+    "lo": 75.79,
+    "hi": 155.26
+   }
+  },
+  {
+   "id": "03475000",
+   "name": "M F HOLSTON RIVER NEAR MEADOWVIEW, VA",
+   "boxMCells1m": 181.8,
+   "overLimit": 9.09,
+   "cells2mM": 45.45,
+   "cells4mM": 11.36,
+   "simH": 255.4,
+   "downKm": 29.6,
+   "gpuMemGB2m": 8,
+   "P2": {
+    "h": 8.16,
+    "lo": 6.48,
+    "hi": 11.82
+   },
+   "P3": {
+    "h": 74.54,
+    "lo": 56.81,
+    "hi": 116.38
+   }
+  },
+  {
+   "id": "02303000",
+   "name": "HILLSBOROUGH RV AT STATE PARK NR ZEPHYRHILLS, FL",
+   "boxMCells1m": 185.1,
+   "overLimit": 9.25,
+   "cells2mM": 46.27,
+   "cells4mM": 11.57,
+   "simH": 273.3,
+   "downKm": 31.8,
+   "gpuMemGB2m": 8.1,
+   "P2": {
+    "h": 8.55,
+    "lo": 6.79,
+    "hi": 12.39
+   },
+   "P3": {
+    "h": 80.01,
+    "lo": 60.98,
+    "hi": 124.92
+   }
+  },
+  {
+   "id": "07025400",
+   "name": "NORTH FORK OBION RIVER NEAR MARTIN, TN (CE)",
+   "boxMCells1m": 222.4,
+   "overLimit": 11.12,
+   "cells2mM": 55.6,
+   "cells4mM": 13.9,
+   "simH": 245,
+   "downKm": 28.4,
+   "gpuMemGB2m": 9.8,
+   "P2": {
+    "h": 8.91,
+    "lo": 7.08,
+    "hi": 12.91
+   },
+   "P3": {
+    "h": 85.07,
+    "lo": 64.84,
+    "hi": 132.82
+   }
+  }
+ ],
+ "p1Passers": [
+  {
+   "id": "04155500",
+   "name": "PINE RIVER NEAR MIDLAND, MI",
+   "boxMCells1m": 19.7,
+   "overLimit": 0.98,
+   "cells2mM": 4.92,
+   "cells4mM": 1.23,
+   "simH": 73.8,
+   "downKm": 7.8,
+   "gpuMemGB2m": 0.9,
+   "P2": {
+    "h": 1.21,
+    "lo": 0.97,
+    "hi": 1.76
+   },
+   "P3": {
+    "h": 4.26,
+    "lo": 3.25,
+    "hi": 6.65
+   }
+  },
+  {
+   "id": "01410784",
+   "name": "Great Egg Harbor R near Sicklerville NJ",
+   "boxMCells1m": 9.3,
+   "overLimit": 0.47,
+   "cells2mM": 2.33,
+   "cells4mM": 0.58,
+   "simH": 34.2,
+   "downKm": 3.1,
+   "gpuMemGB2m": 0.4,
+   "P2": {
+    "h": 0.53,
+    "lo": 0.42,
+    "hi": 0.76
+   },
+   "P3": {
+    "h": 1.21,
+    "lo": 0.93,
+    "hi": 1.9
+   }
+  },
+  {
+   "id": "05345000",
+   "name": "VERMILLION RIVER NEAR EMPIRE, MN",
+   "boxMCells1m": 9.4,
+   "overLimit": 0.47,
+   "cells2mM": 2.35,
+   "cells4mM": 0.59,
+   "simH": 36.3,
+   "downKm": 3.7,
+   "gpuMemGB2m": 0.4,
+   "P2": {
+    "h": 0.55,
+    "lo": 0.44,
+    "hi": 0.79
+   },
+   "P3": {
+    "h": 1.29,
+    "lo": 0.98,
+    "hi": 2.01
+   }
+  },
+  {
+   "id": "04087070",
+   "name": "LITTLE MENOMONEE RIVER AT MILWAUKEE, WI",
+   "boxMCells1m": 11.8,
+   "overLimit": 0.59,
+   "cells2mM": 2.95,
+   "cells4mM": 0.74,
+   "simH": 42.5,
+   "downKm": 4.1,
+   "gpuMemGB2m": 0.5,
+   "P2": {
+    "h": 0.68,
+    "lo": 0.54,
+    "hi": 0.98
+   },
+   "P3": {
+    "h": 1.77,
+    "lo": 1.35,
+    "hi": 2.76
+   }
+  },
+  {
+   "id": "06871500",
+   "name": "BOW C NR STOCKTON, KS",
+   "boxMCells1m": 4.2,
+   "overLimit": 0.21,
+   "cells2mM": 1.05,
+   "cells4mM": 0.26,
+   "simH": 26.7,
+   "downKm": 2.8,
+   "gpuMemGB2m": 0.2,
+   "P2": {
+    "h": 0.3,
+    "lo": 0.24,
+    "hi": 0.43
+   },
+   "P3": {
+    "h": 0.51,
+    "lo": 0.39,
+    "hi": 0.8
+   }
+  },
+  {
+   "id": "01031510",
+   "name": "Black Stream near Dover-Foxcroft, Maine",
+   "boxMCells1m": 18.2,
+   "overLimit": 0.91,
+   "cells2mM": 4.55,
+   "cells4mM": 1.14,
+   "simH": 48.3,
+   "downKm": 4.8,
+   "gpuMemGB2m": 0.8,
+   "P2": {
+    "h": 0.92,
+    "lo": 0.73,
+    "hi": 1.34
+   },
+   "P3": {
+    "h": 2.81,
+    "lo": 2.14,
+    "hi": 4.39
+   }
+  },
+  {
+   "id": "07375000",
+   "name": "Tchefuncte River near Folsom, LA",
+   "boxMCells1m": 17.3,
+   "overLimit": 0.86,
+   "cells2mM": 4.33,
+   "cells4mM": 1.08,
+   "simH": 58.3,
+   "downKm": 6,
+   "gpuMemGB2m": 0.8,
+   "P2": {
+    "h": 0.99,
+    "lo": 0.79,
+    "hi": 1.44
+   },
+   "P3": {
+    "h": 3.15,
+    "lo": 2.4,
+    "hi": 4.92
+   }
+  },
+  {
+   "id": "06339100",
+   "name": "KNIFE RIVER AT MANNING, ND",
+   "boxMCells1m": 14.9,
+   "overLimit": 0.74,
+   "cells2mM": 3.73,
+   "cells4mM": 0.93,
+   "simH": 55,
+   "downKm": 5.6,
+   "gpuMemGB2m": 0.7,
+   "P2": {
+    "h": 0.89,
+    "lo": 0.7,
+    "hi": 1.28
+   },
+   "P3": {
+    "h": 2.65,
+    "lo": 2.02,
+    "hi": 4.14
+   }
+  },
+  {
+   "id": "05502000",
+   "name": "Bear Creek at Hannibal, MO",
+   "boxMCells1m": 2,
+   "overLimit": 0.1,
+   "cells2mM": 0.5,
+   "cells4mM": 0.13,
+   "simH": 25,
+   "downKm": 2,
+   "gpuMemGB2m": 0.1,
+   "P2": {
+    "h": 0.19,
+    "lo": 0.15,
+    "hi": 0.28
+   },
+   "P3": {
+    "h": 0.26,
+    "lo": 0.2,
+    "hi": 0.41
+   }
+  },
+  {
+   "id": "07215500",
+   "name": "MORA RIVER AT LA CUEVA, NM",
+   "boxMCells1m": 2.7,
+   "overLimit": 0.14,
+   "cells2mM": 0.68,
+   "cells4mM": 0.17,
+   "simH": 22.5,
+   "downKm": 2,
+   "gpuMemGB2m": 0.1,
+   "P2": {
+    "h": 0.21,
+    "lo": 0.17,
+    "hi": 0.31
+   },
+   "P3": {
+    "h": 0.31,
+    "lo": 0.24,
+    "hi": 0.48
+   }
+  }
+ ],
+ "exp107Passers": [
+  {
+   "id": "01408000",
+   "name": "Manasquan River at Squankum NJ",
+   "boxMCells1m": 13.2,
+   "overLimit": 0.66,
+   "cells2mM": 3.3,
+   "cells4mM": 0.82,
+   "simH": 46.3,
+   "downKm": 4.5,
+   "gpuMemGB2m": 0.6,
+   "P2": {
+    "h": 0.75,
+    "lo": 0.6,
+    "hi": 1.09
+   },
+   "P3": {
+    "h": 2.08,
+    "lo": 1.59,
+    "hi": 3.25
+   }
+  },
+  {
+   "id": "04072076",
+   "name": "SILVER CREEK AT FLORIST DRIVE AT ONEIDA, WI",
+   "boxMCells1m": 3.8,
+   "overLimit": 0.19,
+   "cells2mM": 0.95,
+   "cells4mM": 0.24,
+   "simH": 25,
+   "downKm": 2,
+   "gpuMemGB2m": 0.2,
+   "P2": {
+    "h": 0.27,
+    "lo": 0.22,
+    "hi": 0.39
+   },
+   "P3": {
+    "h": 0.45,
+    "lo": 0.34,
+    "hi": 0.7
+   }
+  },
+  {
+   "id": "06102500",
+   "name": "Teton River bl South Fork nr Choteau MT",
+   "boxMCells1m": 7.1,
+   "overLimit": 0.35,
+   "cells2mM": 1.77,
+   "cells4mM": 0.44,
+   "simH": 25,
+   "downKm": 2,
+   "gpuMemGB2m": 0.3,
+   "P2": {
+    "h": 0.38,
+    "lo": 0.3,
+    "hi": 0.55
+   },
+   "P3": {
+    "h": 0.75,
+    "lo": 0.57,
+    "hi": 1.17
+   }
+  }
+ ]
+}
