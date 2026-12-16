@@ -64,3 +64,16 @@ cells within 5 m minus point lidar, floor 0; wet = read >= 2 in).
 - Prediction and pass line unchanged.
 
 ## Result (append only, never edit the lines above)
+
+**Attempt 1, 16 Dec 2026 03:03-03:34Z: failed before solving (gauge 502). No verdict.**
+- Three tries on build B (FloodSim 9ea1102; .inp sha fe923cc1 confirmed on the CPU first) each stopped at project open:
+  USGS NWIS IV answered 502 (proxy after 503s from nwis.waterservices.usgs.gov) for the Inwood 01311850 series, the
+  storm came back null and batch failed with "Cannot read properties of null (reading 'durationMin')". The GPU solver
+  never ran. GPU slot held about 563 s wall over the three tries (0.017 GPU h on the last); exp.py closed
+  FloodSim/EXP-2026-305 as failed with 0.16 GPU h charged.
+- Retry: FloodSim/EXP-2026-305-r2 (coordinator approval 16 Dec, <=1 GPU h; retry after NWIS 502), cap 0.84 GPU h so the
+  total stays at 1 GPU h. Same build, project and settings. Both NWIS replies the app asks for (Inwood IV 17-19 Apr, and
+  the 00045 bbox for 12-17 Apr, which has no gauges) were fetched at 03:5xZ and put in the run's server cache; the run
+  sets FLOODSIM_OFFLINE=waterservices.usgs.gov so it never fetches them live. Queued behind EXP-120 and EXP-520.
+- Tooling finding for Core (not patched here): a null storm from a failed gauge fetch should stop the job before the
+  GPU gate, not after it.
