@@ -247,6 +247,8 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
   - EXP-417 (Core's ask) PASS: stageEdge on/off at Westport S7 on one commit: marks move <= 0.008 mm, map <= 1.2 mm;
     edge GPU/CPU (3 h CPUSolver) 0.99999-1.00001 on, 0.9989-1.0000 off. Wet held cells are north/south rows only, no
     wet corner, so EXP-710's corner case is untested here. EXP-403 Westport numbers stand. 0.75 GPU h.
+  - CYCLE 3 CLOSED 16 Dec 2026 (~21:45Z). Champion main unchanged; regional surge stays off by default; report keeps NHC's
+    envelope. PR 98 (includes 91 + 82) waits on Kyle.
   - Next: EXP-418 resolution-aware blend (both storms, line includes "no core gauge > 0.6 m"); then Sandy mark-box
     edge test and compound's coastline switch on one NYC box (Staten Island or Red Hook). Report keeps NHC's envelope.
 
