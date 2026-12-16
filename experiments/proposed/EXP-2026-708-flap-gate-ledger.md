@@ -432,3 +432,25 @@ cannot hold: there is no shaft at a flap gate, so above the crown the head is pr
   line: -0.66 % (A9 +0.05 %), moved 0.71 pt** (still inside 1 %, case checks pass); the capped column changes the
   books when a falling tide reopens the gate. Stage-0 single pipe -1.70 % (open, unchanged).
 - Next: EXP-718 (gate-free control of the same pipe and inflow) before any more patch work.
+
+## A11 (16 Dec 2026 ~20:35Z, Core cycle 10; written and pushed before any A11 build or run; seen: A10 result, EXP-718/719, EXP-720 result)
+A10's absolute line (|after shaft| <= 1 %) cannot be met by SWMM itself on this pipe: EXP-720 shows SWMM's books
+error on a still pool is its node-area term (k = 1, R2 0.9999, unseen, surcharged included) and that EXP-701's shaft
+reading over-reads surcharge. A11 changes how the gate is judged, not the patch: **build = A10 unchanged**
+(`../a4/flap-dead-end-a10.patch`, gatedDry start, gateFlow, as A10). The gate is scored against a **no-gate twin**: the
+same coupled scene, rain, tide and rule, with O1 written as a dead-end junction (invert -0.60 m, no outfall link; a
+harness switch `COMPOUND_TWIN=1`, nothing in src/). Both runs carry the node-area reading (EXP-720 formula, end heads):
+twin = J0 and J1 as junctions; gated = J0 as a junction plus the patched shut end as A10 defines it (below the crown
+it stores on halves + MIN_SURFAREA and books its column; above, halves only, column capped).
+1. **Set.** W1-W4 of A10 (gated raw seen: +9.6 %, after shaft +2.41..2.46 %) and two fresh ones, premises checked as A10:
+   W5 = K5, tide held at 1.45 m (above the 1.205 m band top); W6 = K9 (river 30 m3/s), tide 1.7 m (>= 1.536 sill ref).
+   Both outfall rules (stage, local) for the gated runs; the twin has no outfall, so one twin per variant and rule.
+2. **Prediction.** H1 (the gate adds nothing beyond SWMM's own floor): twin |loss - nodeArea| <= max(0.10 m3, 10 %);
+   gate excess E = (loss_gated - nodeArea_gated) - (loss_twin - nodeArea_twin) within +-0.10 m3 (about 0.6 % of the
+   ~15 m3 SWMM inflow). H2 (the 0.37 m3 is the gate end): E of about +0.3 to +0.4 m3 on every variant.
+3. **Pass line.** A11 PASS if on W1-W6, both rules: every case check of the base case passes, the twin meets its
+   reading line, and |E| <= 0.10 m3. A10's own regressions stand as recorded (V4 FAILED its 0.1 pt line, moved 0.71 pt):
+   a pass here does not clear V4; V4 is re-read with the same reading and reported (not scored) for the next amendment.
+   Twin miss = the reading does not carry to coupled runs: report, A11 NO VERDICT. |E| > 0.10 m3 on any = FAIL.
+4. **Cost.** Cloud CPU ~40 min (emsdk + A10 wasm ~3 min, 18 coupled runs ~2 min each, 4 in parallel). No GPU, no
+   THE-COW job. Standing approval 12 Dec (T1-T2, DEV). Forecast: gridzip-lab Protocol 53F (A3 to be added there).
