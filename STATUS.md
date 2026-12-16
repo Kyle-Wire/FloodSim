@@ -269,7 +269,10 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
   CB 15.28 in vs logged 10.67 in; street water reaches 1.578 m vs a 1.591 m tide; onset right. (d) FAILS: SWMM continuity
   CB -4.0 %, TB -10.4 % (network makes water, coupled stage path; 519's SWMM-only run was < 1 %), sent to Core. Chart
   project files flood-compound/13-exp520-beach35-cb-tb.png. EXP-521 answered on CPU (0 GPU h): edge ratio median
-  0.9996, 100 % within 0.98-1.02, off = on; edgemere has no wall-bounded stage side, so stageEdge needs a wall-bounded case. Lead for the next cycle: the overshoot to near bay level and the -10 % books may be
+  0.9996, 100 % within 0.98-1.02, off = on; edgemere has no wall-bounded stage side, so stageEdge needs a wall-bounded case. Cycle 4 EXP-522 (16 Dec, 0.56 GPU h): Core's startStage on the
+  same build FAILS its line: SWMM continuity TB -10.4 -> +4.61 %, CB -3.97 -> -0.44 %; +1,138 m3 start storage that never
+  leaves (verifier: mostly outlet pipes of the 32 flap-gated off-site outfalls, 28 behind shut gates in TB) -> Core; peaks
+  move -0.04 in, I = CB - TB +0.87 in unchanged. Lead for the next cycle: the overshoot to near bay level and the -10 % books may be
   the same fault (big trunks with crowns below MLW filled from the stage); no compound skill claim at Beach 35 until
   books pass. Core (16 Dec): same mechanism as EXP-703/708, outlet-half fill of the two ungated trunks ~555 m3 unbooked
   (O331X ~505, O341X ~49); gated O157X is the separate 708 case. Next-cycle splits, cheapest first: SWMM link volume of the
