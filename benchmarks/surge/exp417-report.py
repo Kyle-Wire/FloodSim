@@ -27,9 +27,9 @@ def grid(run, name):
 
 
 def to_solver(a, nx, ny):
-    """1 m output grid (north row first) -> solver grid (south row first, 2 m): mean of each 2x2 block, and the block spread."""
+    """1 m output grid (south row first, as the solver; checked on the Westport edges) -> 2 m solver grid: mean of each 2x2 block, and the block spread."""
     f = a.shape[1] // nx
-    b = a[::-1, :][: ny * f, : nx * f].reshape(ny, f, nx, f)
+    b = a[: ny * f, : nx * f].reshape(ny, f, nx, f)
     return np.nanmean(b, axis=(1, 3)), np.nanmax(b, axis=(1, 3)) - np.nanmin(b, axis=(1, 3))
 
 
