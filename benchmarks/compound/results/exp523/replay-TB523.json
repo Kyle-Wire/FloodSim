@@ -1,0 +1,28 @@
+{
+ "replay": {
+  "externalInflow": 6.154,
+  "dryWeatherInflow": 0,
+  "externalOutflow": 5.669,
+  "flooding": 0,
+  "initialStored": 2.449,
+  "finalStored": 2.552,
+  "errorPct": 4.44,
+  "shaftStartM3": 71.011,
+  "shaftEndM3": 85.87,
+  "correctedPct": 4.267,
+  "edgeHalfM3": -440.987,
+  "fullyCorrectedPct": -0.859
+ },
+ "lateralNetM3": 218.9,
+ "rows": 1480,
+ "every": 60,
+ "coupled": {
+  "externalInflow": 5.918,
+  "dryWeatherInflow": 0,
+  "externalOutflow": 5.429,
+  "flooding": 0,
+  "initialStored": 2.449,
+  "finalStored": 2.552,
+  "errorPct": 4.613
+ }
+}
