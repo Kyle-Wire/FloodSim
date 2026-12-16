@@ -126,6 +126,27 @@ export async function siteWaterLevel(site, startMs, endMs, fetcher) {
 }
 
 /**
+ * A water level made by FloodSim's own regional surge solve (src/regional-surge.js; coast block source 'regional',
+ * storm surge thread cycle 2), read from a per-box JSON file: { t: [UTC ISO or ms], v: [m NAVD88] } or
+ * { pts: [[t, v], ...] }, plus source, model commit, track id and grid. Same shape out as siteWaterLevel.
+ * → { t, v, station: 'regional', datum, source, regional: { model, track, grid, point } }
+ */
+export function regionalWaterLevel(json, startMs = -Infinity, endMs = Infinity) {
+  const raw = json?.pts ?? (json?.t ?? []).map((t, i) => [t, json.v?.[i]]);
+  const pts = raw.map(([t, v]) => [typeof t === 'number' ? t : Date.parse(t), +v]).filter(([t, v]) => Number.isFinite(t) && Number.isFinite(v) && t >= startMs && t <= endMs).sort((a, b) => a[0] - b[0]);
+  if (pts.length < 2) throw new Error('regional water level: fewer than 2 points in this window');
+  const datum = json.datum ?? 'NAVD88';
+  if (!/NAVD/i.test(datum)) throw new Error(`regional water level: datum ${datum}, NAVD88 required`);
+  return { t: pts.map(p => p[0]), v: pts.map(p => p[1]), station: 'regional', datum: 'NAVD88', source: json.source ?? 'FloodSim regional surge solve',
+    regional: { model: json.model ?? null, track: json.track ?? null, grid: json.grid ?? null, point: json.point ?? null } };
+}
+/** SHA-256 of a text, hex (Web Crypto: browser and Node 19+). */
+export async function sha256Hex(text) {
+  const b = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+
+/**
  * The lidar water surface near a gauge: a 1 m 3DEP patch r metres around it, the 5th-percentile height (the river is
  * the lowest ground near its gauge; gauges sit on banks and bridges).
  */
