@@ -63,7 +63,7 @@ export async function runSheet(id, n, { every = 60, log = () => {} } = {}) {
   let swmm = null, cp = null, hub = null;
   if (net) {
     swmm = await loadSWMM();
-    swmm.open(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: !process.env.SHEET_NOSLOT, hotStage: process.env.SHEET_HOT ? z0 : null, outfallStub: +(process.env.SHEET_STUB_INP ?? 0), ...(process.env.SHEET_NOLENGTHEN ? { routing: { lengthen: false } } : {}) }));
+    swmm.open(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: !process.env.SHEET_NOSLOT, hotStage: process.env.SHEET_HOT ? z0 : null, outfallStub: +(process.env.SHEET_STUB_INP ?? 0), outfallStubNode: process.env.SHEET_STUB_NODE ?? 'junction', ...(process.env.SHEET_NOLENGTHEN ? { routing: { lengthen: false } } : {}) }));
     cp = new Coupler(sim, net, swmm, S.z, { interval: 2, twoWay: true, returns, tailwater: 'stage', stageRamp: 0 });
     cp.stage = z0; hub = new LinkHub(sim, [cp], 2);
   }
@@ -102,7 +102,7 @@ export async function runSheet(id, n, { every = 60, log = () => {} } = {}) {
     if (series.length % 60 === 0) log(`  ${id} n ${n} t ${(sim.t / 3600).toFixed(1)} h`);
   }
   const s = await sim.readState();
-  let cont = null; if (swmm) { const rpt = swmm.finish(); cont = SWMM.continuity(rpt); swmm.dispose?.(); }
+  let cont = null; if (swmm) { const rpt = swmm.finish(); cont = SWMM.continuity(rpt, process.env.SHEET_SHAFT ? swmm.shaft : null); swmm.dispose?.(); } // SHEET_SHAFT: Core EXP-2026-701 A1
   return { case: id, n, wallSeconds: (Date.now() - t0) / 1000, tidePeak: PEAK, sensorGround: S.z[sens[0]], peak, firstWet, highWater: TPEAK, streetVmax,
     outVol: cp ? cp.outVol[net.nodes.length - 1] : 0, surfaceRel: s.mass.rel, swmm: cont, totals: cp ? { ...cp.totals } : null, profileAtPeak, series, ledger: ledger ? L.rows.filter((r, i) => i % 30 === 0) : undefined };
 }
