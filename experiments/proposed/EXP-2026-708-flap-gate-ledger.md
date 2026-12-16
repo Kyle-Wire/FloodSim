@@ -298,3 +298,29 @@ Best build: A6 (`flap-dead-end-a6.patch`; A7 is A6 + an inert change).
 - **Next lead (A8, next Core cycle, proposal first):** A6 patch + `startStage` leaving flap-gated outfalls at their
   invert (a coupler change, src/coupler.js startStages, with the patch only). Pass line to be written before the run:
   A3 G raw |error| <= 1 %, then the compound K4/K5/K7/K9/K14 boxes (still unseen by any A4-A7 build) and the suites.
+
+## A8 (16 Dec 2026 ~18:30Z, Core cycle 8; written and pushed before any A8 run)
+Seen before writing: A1-A7 results above, including the post hoc native look (A3 with gated outfalls started dry:
+A6 -1.01 %, off -17.4 %). So tidal A3's 12 h window is a TUNING case for this patch: it is rerun only as an
+implementation check, never scored for the verdict. Still unseen by any A4-A8 build: the two other high waters in the
+same Inwood record, compound TB523's replay (Edgemere, 30 Oct 2025, 24.6 h, logged laterals), and compound K1-K14.
+1. **Change.** Build = A6 patch (`flap-dead-end-a6.patch`, scratch wasm, vendor untouched) + start state G: `startStage`
+   puts the one external level on UNGATED stage outfalls only and leaves every flap-gated outfall at its invert (a shut
+   gate keeps the sea out of the pipe at t = 0). Code: `startStages(net, stage, { gatedDry: true })` in src/coupler.js
+   (default unchanged), compound `COMPOUND_STARTSTAGE=dry`, run312 mode `G`, replay `--start-stage=dry`. Nothing changes
+   by default; the vendored build is the comparison everywhere ("off" = vendored wasm, same start state).
+2. **Prediction.** (a) JS run312 G on A3 reproduces the native -1.01 % within 0.2 pt. (b) A3 network, windows of 12 h
+   around high water 2026-04-18 01:00Z (1.30 m) and 2026-04-19 14:30Z (1.22 m), mode G: patched raw |error| <= 1.0 %
+   and below the vendored build's. (c) TB523 replay, start G, the tide (an ungated outfall's logged stage) on every
+   outfall each 60 s: patched raw |error| <= 1.0 % and below vendored. (d) Compound K4/K5/K7/K9/K14, both outfall rules,
+   patched + G: no check that passes on vendored + G fails; K5/K7/K9/K14 raw SWMM |error| <= 1 %. (e) Every case with no
+   flap-gated outfall (K1-K3, K6, K8, K10-K13) gives identical numbers on the patched and vendored builds, and the npm
+   suites that run SWMM pass with the patched wasm swapped in. (f) Regression: single pipe and falling tide reproduce
+   the A6 numbers (stage 0 raw -1.70 % is a known open miss, carried to A9; not part of this verdict).
+3. **Pass line.** (b)-(e) all hold = A8 PASS (start state G with the patch is the candidate the tidal and compound
+   owners rerun). (a) missing = implementation fault, fix and rerun before scoring anything. Any miss in (b)-(e) = FAIL.
+   EXP-708 as a whole passes only once the stage-0 shallow-tide miss (A9) is also inside 1 %; until then the patch stays
+   out of vendor/ (CHI D102).
+4. **Cost.** Cloud CPU, minutes; emsdk scratch build. No GPU, no THE-COW job. Standing approval 12 Dec (T1-T2, DEV),
+   pre-registered here. Forecast: gridzip-lab Protocol 53F A1 (a fixed start state buys the A3 G gap, -17.4 -> about
+   -1 %, on unseen windows; capped at 0 by construction).
