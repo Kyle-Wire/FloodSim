@@ -1,7 +1,8 @@
-# Tide on land: the report rule (PROPOSED, 16 Dec 2026; clause 1 revised in cycle 5)
+# Tide on land: the report rule (IN FORCE from 16 Dec 2026, CHI D97 A2; clause 1 revised in cycle 5; fixes A and B from cycle 6)
 
-Sea-level rise thread, "Improve sea-level rise flooding for the Northeast". Not in force in any report until Climate Home
-Inspection records it with Kyle's OK (a D97 amendment). Evidence: EXP-2026-601 to 612 (`experiments/`), `FASTLOOP.md` A7,
+Sea-level rise thread. In force from 16 Dec 2026: Kyle chose "Yes, with both fixes" on the cycle 6 card (18:37Z),
+recorded as Climate Home Inspection D97 A2. Fixes A and B below are part of the rule; where they differ from clause 1,
+they win. Evidence: EXP-2026-601 to 612 (`experiments/`), `FASTLOOP.md` A7,
 `northeast/`. Region: written for northeast-1 (`philadelphia-pa`, `camden-nj`, `nyc-ny`); LaPlace (`vd-laplace-la`) is
 the validation domain with the known answer.
 
@@ -42,7 +43,7 @@ the validation domain with the known answer.
 4. **Label.** A terrain screen plus a cheap independent model, both modelled; no levees, tide gates, flap valves,
    pumps or storm drains unless they are in the bare-earth lidar or mapped; the 1 m lidar's date is printed.
 
-## Cycle 6 proposed changes (16 Dec 2026, not in force; with the rest of the rule, for Kyle)
+## Cycle 6 fixes A and B (16 Dec 2026, in force with the rule, D97 A2)
 
 The first measured test of clause 1 (EXP-2026-616: 14 NYC FloodNet sensors that flood on dry-weather high tides, DEV
 days only) splits in two. At Hamilton Beach (6 sensors) the 1 m land spill level gives the tide that floods the street
@@ -55,12 +56,13 @@ nothing at Eastwick's channel end (EXP-617).
 - **A. Clause 1, unconnected low ground.** Replace "never shown as tidal flooding" with a range class: "low ground the
   tide does not reach over the land surface; it may still flood from below (storm drains, the water table) once the tide
   is above its ground; the over-land answer is the lower bound, bathtub the upper bound". Cost on 172 never-wet NYC
-  sensors: bathtub calls 6 (3.5 %), the land spill 2. Found on the same 12 sensors it fits, so it needs sensors not used
-  to find it before it is more than a candidate.
+  sensors: bathtub calls 6 (3.5 %), the land spill 2. Found on the same 12 sensors it fits: a check on sensors not used
+  to find it is owed, and its result amends this clause.
 - **B. Tide level by water path in NYC** (EXP-619): each cell takes the gauge nearest along water and low ground, with
   NOAA's Jamaica Bay datum station North Channel (8517201, MHHW 0.83 m NAVD88). The straight-line rule had put most of
   Jamaica Bay and the Rockaways on the Battery's lower tide (0.695 m). Jamaica Bay reach at 2100 Intermediate +13.8 %,
-  NYC 26.8 → 28.1 km². `GAUGE_BY=water` in `northeast/screen.py` and `reach1m.py`; default unchanged until the rule moves.
+  NYC 26.8 → 28.1 km². Report runs set `GAUGE_BY=water` in `northeast/screen.py` and `reach1m.py`; the scripts' default stays
+  straight-line so EXP-610/613/615 reproduce.
 
 ## What it changes in a report
 
