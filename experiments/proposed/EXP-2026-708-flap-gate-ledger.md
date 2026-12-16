@@ -259,3 +259,25 @@ water). Competing hypotheses for the patch:
 3. **Pass line.** All of the above; any miss = FAIL. Same cost and approval. Kyle gave his OK (16 Dec 17:52Z, via the
    coordinator) for the engine changes models need; a default still needs a pass here, a CHI decision line and the
    tidal and compound owners' reruns.
+
+## A6 result (append only; 16 Dec 2026 ~19:45Z; `flap-dead-end-a6.patch`, `exp312-a6.json`, `a4-single-a6.jsonl`)
+**FAIL (A3 S raw -4.9 %, stage 0 raw -1.7 %).** Better than A5, not yet at the line.
+- Single pipe: stage 1.5 J0 0.4542 (control 0.4539), raw -0.51 %; 0.4 raw -0.67 %; free identical to off; stage 0 J0
+  within 0.001 m of off but raw -1.70 % (line 1 %; off -11.6 %). Falling tide raw 0.000 % (J0 inverts -0.3 and 0.5).
+- Tidal A3: R raw -40.9 (off) -> -23.0 %, after-step-1 unbooked 44.7 -> 23.2 m3; S raw -2.1 (off) -> **-4.9 %**,
+  after step 1 +31.6 -> +128 m3. Native per-outfall: the S offenders (O188X, O292X, O157X, O293X, O101X) are the
+  outfalls whose invert lies below the starting tide, so startStage starts their ends SURCHARGED with sea water. The end
+  node then drains with its surface area at the floor (MIN_SURFAREA, the conduit's slot width being tiny), booking
+  1.2 m2 x the fall in head as outflow while the conduit loses only slot volume: water made, the outfall version of
+  EXP-701's shaft term.
+- Reading: A3 S has become a tuning case for this patch (three looks); the compound K boxes are still unseen.
+
+## A7 (16 Dec 2026 ~19:50Z; written and pushed before any A7 run; seen: A6 result above)
+1. **Change.** The end node's own area is booked: surface area = the conduit halves' area + MIN_SURFAREA (not the MAX of
+   the two), and while in the mode the outfall's node volume = MIN_SURFAREA x y (set back to 0 when SWMM's rule takes
+   over), so every change in the end depth is in SWMM's stored volume. Nothing else changes.
+2. **Prediction.** A3 S after-step-1 unbooked <= 40 m3 and raw |error| <= 2.1 % (no worse than off); R raw better than
+   off; single pipe stage 1.5 J0 within 0.01 m of control, raw <= 1 %; stage 0 raw <= 1 %; falling tide <= 1 %;
+   suites identical. Then the unseen check: compound K4/K5/K7/K9/K14, every passing check passes, K5/K7/K9 raw <= 1 %.
+3. **Pass line.** As above; any miss = FAIL. If A7 fails, the loop stops here for this cycle (four looks) and the
+   result goes to the next Core cycle with the best build documented.
