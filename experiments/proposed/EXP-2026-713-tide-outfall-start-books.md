@@ -74,3 +74,24 @@ out of the books (edge half end - start = -6.22 m3), which raw continuity reads 
    the gated over-fill is something else and A2 instruments it in the native build.
 3. **Test.** Compound reruns EXP-522 with this commit (any GPU use is theirs to approve). Here: npm test (64/64 pass after the change).
 4. **Pass line.** Both books within +-2 % fully corrected and edgeHalfM3 explains at least 80 % of the TB gap.
+
+### A1 result (16 Dec 2026 ~12:45Z): FAIL as written; the start booking is checked and right; a ~390 m3 loss stays
+Compound's CPU check on the saved EXP-522 outputs (boska2 0891442, exp522/cpu-books): edge half changes only -4 m3
+(881 -> 877), shaft at end <= 85 m3, so fully corrected TB stays +3.5 to +4.6 %. **A1 FAIL** (the edge half does
+not explain the TB gap). Zero-step open of compound's own TB520 network.inp in the native instrumented build
+(benchmarks/core/exp713/native/zero-step.c; all 36 outfalls at the starting tide 0.498 m, 90 hot junctions):
+- startStage books at start: gated-outfall conduits 0 -> 550.9 m3, ungated-outfall conduits 583.7 -> 1,167.4 m3
+  (+1,134.6 m3, compound measured +1,138). The "257 m3 more than the 881 m3 outfall halves" is the ungated outfall
+  conduits whose upstream junction starts hot: SWMM starts them FULL length at the tide, not half.
+- Without startStage the same water enters in the first routing step unbooked: 562.6 + 595.9 = 1,158.5 m3. With it,
+  the step-1 jump is 36.5 m3 in all. So startStage does not over-fill: both runs hold the same water after step 1.
+- Hence TB's true miss is the same with and without it: off -752 m3 + 1,158 m3 unbooked start = about +406 m3 lost;
+  on +386 m3 lost (4.6 % of TB's inflows). The off-run's -10.4 % hid it. CB the same way (-1,286 + 1,158 = -128 vs
+  on -148 m3, under 0.5 %).
+Next (A2): find the ~390 m3 TB loses. Since CB (rain) is near zero, it is tied to what TB adds. Step 1: run TB's
+.inp SWMM-alone in the native build with TB's tide series and the coupler's per-node exchange (needs compound's
+saved inflow/stage series) to see whether SWMM alone loses it; if not, it is in the coupled exchange books.
+On gated outfalls: SWMM holds a shut-flap outfall node at the stage and fills its outlet half from it either way
+(EXP-708), so starting those halves at the tide matches what SWMM does at step 1; leaving them out would bring back
+550 m3 of unbooked start water. That is a bookkeeping answer, not a physics one; the physics (should water stand
+behind a shut flap) is EXP-708's open question.
