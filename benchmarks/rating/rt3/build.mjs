@@ -28,7 +28,16 @@ const FT = 0.3048, CFS = 0.028316846592;
 // steady steps, each kept at the site's own hold, with the fill at the highest; the project is named "RT-3 <id> A peaks".
 const RT_STEPS = process.env.RT_STEPS ? process.env.RT_STEPS.split(',').map(Number) : null;
 if (RT_STEPS && !RT_STEPS.every((q, i) => q > 0 && (!i || q < RT_STEPS[i - 1]))) throw new Error('RT_STEPS takes flows in m³/s, highest first');
-export const withSteps = (pl, qs) => (!qs ? pl : { ...pl, stepsOverride: qs, steps: qs.map(q => [q, pl.holdMin]), fill: { ...pl.fill, q: qs[0] }, totalH: pl.holdMin * qs.length / 60 + 2 * pl.holdMin / 60 });
+// EXP-2026-122, opt-in (unset: withSteps is unchanged): RT_STEP_ORDER=rising runs the same flows lowest first: the fill (2 holds)
+// is at the lowest flow, the lowest step is held for the hold, and every higher step is held for RT_RISE_FILL_MIN (default 600)
+// plus the hold, so the floodplain fills from the river before the level is read; the project name gains "rising".
+const RT_RISING = process.env.RT_STEP_ORDER ? process.env.RT_STEP_ORDER : null;
+if (RT_RISING && RT_RISING !== 'rising') throw new Error('RT_STEP_ORDER takes only "rising"');
+const RISE_FILL_MIN = process.env.RT_RISE_FILL_MIN ? Number(process.env.RT_RISE_FILL_MIN) : 600;
+if (RT_RISING && !(RISE_FILL_MIN >= 0)) throw new Error('RT_RISE_FILL_MIN takes minutes >= 0');
+const risingSteps = (pl, qs) => { const up = [...qs].sort((a, b) => a - b), steps = up.map((q, i) => [q, i ? pl.holdMin + RISE_FILL_MIN : pl.holdMin]);
+  return { ...pl, stepsOverride: qs, stepOrder: 'rising', riseFillMin: RISE_FILL_MIN, steps, fill: { ...pl.fill, q: up[0] }, totalH: steps.reduce((a, [, m]) => a + m, 0) / 60 + 2 * pl.holdMin / 60 }; };
+export const withSteps = (pl, qs) => (!qs ? pl : RT_RISING ? risingSteps(pl, qs) : { ...pl, stepsOverride: qs, steps: qs.map(q => [q, pl.holdMin]), fill: { ...pl.fill, q: qs[0] }, totalH: pl.holdMin * qs.length / 60 + 2 * pl.holdMin / 60 });
 // EXP-2026-115, opt-in (unset: the build is unchanged): RT_SIZE_LEVEL="peak+X" sizes the corridor for a flood peak: hTop becomes
 // the gauge's highest peak stage (stage_navd88) among peaks with no qualifier on flow or stage and q_over_q2 >= 2 in
 // ../../cycles/c4/peaks/peaks.json, plus X m. The corridor rules on hTop (scan to +1.5 m, widen below +0.5 m, 1500 m cap,
@@ -331,7 +340,7 @@ export function sectionFault(pl) {
 /** The FloodSim project for a site and configuration (A: lidar; B: + estimated bathymetry). */
 export function projectFor(pl, config) {
   const tag = [opt('extend') ? `ext${opt('extend')}` : '', opt('shift') ? `shift${opt('shift')}` : ''].filter(Boolean).join(' ');
-  const name = `RT-3 ${pl.site.id} ${config}${tag ? ' ' + tag : ''}${DX === '4' ? ' dry' : ''}${pl.stepsOverride ? ' peaks' : ''}`;
+  const name = `RT-3 ${pl.site.id} ${config}${tag ? ' ' + tag : ''}${DX === '4' ? ' dry' : ''}${pl.stepsOverride ? ' peaks' : ''}${pl.stepOrder === 'rising' ? ' rising' : ''}`;
   const steadyTest = { steps: pl.steps, fill: pl.fill, settle: { startLevel: false, change: 0.01, capHours: +(pl.totalH + 12).toFixed(2) }, ramp: 10, inflow: pl.inflowAt, gauge: { site: pl.site.id, name: pl.name, lon: pl.gauge[0], lat: pl.gauge[1] } };
   const inputs = {
     dxSel: DX, bathySel: config === 'B' ? pl.site.curve : 'off', steadyTest: JSON.stringify(steadyTest),
