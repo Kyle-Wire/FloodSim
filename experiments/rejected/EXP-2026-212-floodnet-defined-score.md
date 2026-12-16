@@ -67,3 +67,30 @@ the listed point on the sensor, 3, 6 and 10 m off in four directions, and inside
 differs by > 0.5 in; dry low, pond below the sensor surface, a separate deeper patch and a missing H all behave.
 **Planted test PASSES.** Stability test (two ground sources at the 10 DEV sensors) needs THE-COW's ground caches: not run.
 The read is not official and no saved run has been scored under it.
+
+### Step 2, stability test (16 Dec 2026 ~18:00Z, THE-COW files read-only: sparc-data/pluvial-a6 saved grids; no flood data read)
+Inputs: the app's own 1 m ground per DEV box (`*.z.f32`, 3DEP 1 m NY_CMPG_2013 and neighbours, from a6-ground.mjs) and the
+city's 2017 topobathymetric bare-earth DEM on the same grid (`*.nyc2017.f32`, NOAA Digital Coast 9307, stored in US feet,
+converted). z_low = lowest open (non-building) cell within 15 m of the listed point, as fixed above. One handling choice,
+stated: 2017 cells below 0 m (bathymetry) were excluded from the 2017 low; it changes only W 125th (74 cells).
+
+| sensor | z_low model, m | z_low 2017, m | model - 2017, in | lows apart, m |
+|---|---|---|---|---|
+| Ocean Pkwy/Ave W | 2.526 | 2.708 | -7.2 | 6.7 |
+| Utica/Rutland | 9.306 | 9.322 | -0.6 | 1.0 |
+| Wallabout/Throop | 3.015 | 3.162 | -5.8 | 0.0 |
+| Allerton/Gun Hill | 4.002 | 4.061 | -2.3 | 1.0 |
+| E 108th/1st | 2.383 | 2.397 | -0.5 | 21.1 |
+| W 125th/12th | 2.872 | 0.068 | +110.4 | 15.5 |
+| 133rd/97th | 11.944 | 11.982 | -1.5 | 2.2 |
+| 51st/Jacobus | 5.821 | 5.741 | +3.1 | 1.4 |
+| Bell/Northern | 17.462 | 17.548 | -3.4 | 12.5 |
+| Linden/28th | 1.416 | 1.419 | -0.1 | 3.0 |
+
+**Within 2 in at 4 of 10** (median |diff| 2.7 in). Prediction (7-9 of 10) FAILED. Pass line: fewer than 6 -> **DROPPED**.
+The FloodNet-defined read does not become official; the listed-cell read stays official and the low-point read stays
+second, as before. What was learned: the 2013-14 model ground sits below the 2017 survey at 8 of 10 lows (median about
+-2 in), the size of the tolerance itself, and W 125th's 15 m circle reaches a below-datum waterfront cell in 2017. A datum
+read cannot be more exact than the ground under it, and ours is ~2 in uncertain at the low. A re-proposal (for example a
+tolerance set from the two surveys' street-wide offset before any flood score is read) would be a new EXP judged on
+measurement grounds, not a re-run of this gate; I am not proposing it this cycle.
