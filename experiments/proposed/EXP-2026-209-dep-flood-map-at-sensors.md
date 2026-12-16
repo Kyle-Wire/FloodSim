@@ -33,4 +33,12 @@ Champion commit: main ea6fae7 (no model run)   Candidate: none   Flood type (Flo
    terms; the map is used for DEV diagnostics only, never shown in a product (dataset id
    `nycdep.stormwater-flood-maps.nyc.2024`, to be added to the catalog from THE-COW).
 
+## Amendment A1 (16 Dec 2026 ~02:45Z, before any feature was read)
+The Limited (1.77 in/hr) layer is stored with FileGDB compression (CDF), which the open GDAL driver here cannot read; the
+Moderate (2.13 in/hr, current sea level) and Extreme layers open. Changes, stated before reading: (a) and the Wallabout
+support/drop test use Moderate current-sea-level only. Support needs Moderate flooding within 15 m; drop needs none within
+30 m in Moderate (Limited is a smaller storm on the same network and cannot flood where Moderate does not, so the drop rule
+loses nothing; the support rule becomes easier, which is disclosed). (b), (c) and the baseline (d) use Moderate in place of
+Limited, same thresholds. The xlsx beside each layer is read only for the class legend.
+
 ## Result (append only, never edit the lines above)
