@@ -18,7 +18,9 @@ def hdr(p):
     o = {}
     for line in open(p):
         t = line.split()
-        if len(t) >= 2: o[t[0].lower()] = float(t[1])
+        if len(t) >= 2:
+            try: o[t[0].lower()] = float(t[1])
+            except ValueError: o[t[0].lower()] = t[1]  # fix 16 Dec: 'byteorder LSBFIRST' / 'pixeltype FLOAT' are text
     return o
 
 rows = []

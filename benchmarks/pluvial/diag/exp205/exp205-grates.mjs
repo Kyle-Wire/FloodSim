@@ -12,11 +12,13 @@ import fs from 'node:fs'; import path from 'node:path'; import { createHash } fr
 import { gridFromLonLatBox } from '../../../../src/geo.js'; import { toCells } from '../../../../src/ingest.js';
 import { fetchDEM, fetchOSM, fetchNLCD, fetchSoils } from '../../../../src/ingest.js'; import { buildFine } from '../../../../src/terrain.js';
 const [out, ...RUNS] = process.argv.slice(2); if (!out || !RUNS.length) { console.error('usage: exp205-grates.mjs <out.json> <run dir>...'); process.exit(2); }
+// fix 16 Dec: the saved runs were built in several worktrees, each with its own server disk cache; CACHES (path-separated list, default .cache) is searched read-only in order.
+const CACHES = (process.env.CACHES || '.cache').split(path.delimiter).filter(Boolean);
 const PY = process.env.PYTHON || 'C:/Python314/python', DROP = 0.3, NEAR_M = 2, rows = [];
 const segDist = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy, t = L2 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2)) : 0; return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
 for (const R of RUNS) {
   const J = f => JSON.parse(fs.readFileSync(path.join(R, f))), miss = [];
-  const cached = async (url, o = {}) => { const u = new URL(url), f = path.join('.cache', createHash('sha1').update((o.method || 'GET') + ' ' + u.href + '\n' + (o.body || '')).digest('hex')); if (!fs.existsSync(f)) { miss.push(u.host); return new Response('', { status: 404 }); } return new Response(fs.readFileSync(f), { headers: { 'content-type': /wms/i.test(url) ? 'image/png' : 'application/json' } }); };
+  const cached = async (url, o = {}) => { const u = new URL(url), h = createHash('sha1').update((o.method || 'GET') + ' ' + u.href + '\n' + (o.body || '')).digest('hex'), f = CACHES.map(d => path.join(d, h)).find(p => fs.existsSync(p)); if (!f) { miss.push(u.host); return new Response('', { status: 404 }); } return new Response(fs.readFileSync(f), { headers: { 'content-type': /wms/i.test(url) ? 'image/png' : 'application/json' } }); };
   const decode = async (buf) => { const t = out + '.nlcd.png'; fs.writeFileSync(t, Buffer.from(buf)); const r = spawnSync(PY, ['-c', 'import sys,matplotlib.image as m,numpy as np;a=m.imread(sys.argv[1]);a=(a*255).round().astype("u1") if a.dtype!=np.uint8 else a;a=a if a.shape[2]==4 else np.dstack([a,np.full(a.shape[:2],255,"u1")]);sys.stdout.buffer.write(a.tobytes())', t], { maxBuffer: 1e9 }); if (r.status) throw new Error(String(r.stderr)); return { data: r.stdout }; };
   let S, NET, INL; try { S = J('summary.json'); NET = J('network.json'); INL = J('inlets.json'); } catch (e) { rows.push({ run: R, skipped: 'missing summary/network/inlets: ' + e.message }); continue; }
   if (!S.settings?.area || !Array.isArray(INL) || !INL.length) { rows.push({ run: R, skipped: 'no settings.area or no inlets' }); continue; }
@@ -27,14 +29,15 @@ for (const R of RUNS) {
   const lines = (osm.waterways || []).filter(w => /river|stream|canal|tidal|drain|ditch|brook/.test(w.kind)).map(w => toCells(fine, w.line));
   const nearLine = (p) => lines.some(L => { for (let s = 0; s + 1 < L.length; s++) if (segDist(p, L[s], L[s + 1]) * fine.dx <= NEAR_M) return true; return false; });
   const zAt = (p) => { const i = Math.min(W - 1, Math.max(0, Math.floor(p[0]))), j = Math.min(H - 1, Math.max(0, Math.floor(p[1]))); return f.z[j * W + i]; };
-  let total = 0; const flagged = [];
+  // fix 16 Dec: inlets.json `grates` is a count, not a list, so it cannot tell real from synthetic; PLUVCB projects are the real-basin (DEP) runs.
+  const REAL = /^PLUVCB/.test(path.basename(path.resolve(R, '..', '..'))); let total = 0; const flagged = [];
   INL.forEach((g, m) => {
     const k = g.fineCell, col = k % W, row = (k / W) | 0, p = [col + 0.5, row + 0.5], n = NET.nodes[g.node] ?? {}, vol = +(g.volume ?? 0);
     total += vol; const cls = nl?.[k] ?? null, w1 = cls === 11 || cls === 90 || cls === 95, w2 = nearLine(p), zg = f.z[k], zn = n.p ? zAt(n.p) : null, d = zn != null && zg < zn - DROP;
-    if (w1 || w2 || d) flagged.push({ inlet: m, node: n.name ?? g.node, kind: g.grates?.length ? 'real' : 'synthetic', W1_nlcd: w1 ? cls : null, W2_line: w2, D_drop_m: zn == null ? null : +(zn - zg).toFixed(3), grate_z_m: +zg.toFixed(3), node_ground_m: n.ground ?? null, volume_m3: +vol.toFixed(1), ll: g.ll ?? null });
+    if (w1 || w2 || d) flagged.push({ inlet: m, node: n.name ?? g.node, kind: REAL ? 'real' : 'synthetic', W1_nlcd: w1 ? cls : null, W2_line: w2, D_drop_m: zn == null ? null : +(zn - zg).toFixed(3), grate_z_m: +zg.toFixed(3), node_ground_m: n.ground ?? null, volume_m3: +vol.toFixed(1), ll: g.ll ?? null });
   });
   const share = (pred) => { const v = flagged.filter(pred).reduce((a, q) => a + q.volume_m3, 0); return total ? +(v / total).toFixed(4) : null; };
-  const syn = INL.filter(g => !g.grates?.length).length;
+  const syn = REAL ? 0 : INL.length;
   rows.push({ run: R, project: path.basename(path.resolve(R, '..', '..')), scenario: S.scenario, commit: S.commit ?? null, inlets: INL.length, synthetic: syn, real: INL.length - syn, capture_m3: +total.toFixed(1),
     n_W: flagged.filter(q => q.W1_nlcd != null || q.W2_line).length, n_D: flagged.filter(q => q.D_drop_m > DROP).length, n_any: flagged.length,
     share_W: share(q => q.W1_nlcd != null || q.W2_line), share_D: share(q => q.D_drop_m > DROP), share_any: share(() => true), flagged });
