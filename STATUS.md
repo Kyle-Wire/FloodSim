@@ -252,6 +252,17 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
   - Next: EXP-418 resolution-aware blend (both storms, line includes "no core gauge > 0.6 m"); then Sandy mark-box
     edge test and compound's coastline switch on one NYC box (Staten Island or Red Hook). Report keeps NHC's envelope.
 
+- CYCLE 4 (16 Dec, "Improve storm surge, cycle 4"; cloud CPU only). Records `experiments/completed/EXP-2026-418`,
+  `-419`, proposed `-420`; charts `benchmarks/surge/results/25-`, `26-`. FloodSim PR 122 (includes 98).
+  - EXP-418 (rule R, `blendDx`: vortex weight cut where Rmax spans > 4 ERA5 cells; off by default): FAIL both storms.
+    Sandy Atlantic City +1.33 -> +0.51 m, core 0.177 -> 0.222 m (only 0.6 in better than leave-one-out); NYC peak comes
+    at landfall, where the core keeps ~0.6 weight. Michael unchanged (0.510): its miss is inside the core.
+    R kept as a candidate: it removes the worst Sandy gauge and costs nothing at Michael.
+  - EXP-419 (Michael Rmax x0.8/x1.25, blend R): FAIL. 0.559 / 0.510 / 0.343 m; Apalachicola -0.91/-0.67/-0.31.
+    Rmax is first order at the bays but +-25 % explains about half; the core still leans 0.3-0.5 m low.
+  - Next: EXP-420 (Holland B arms on CPU, then 1/192 deg panhandle bays, which needs an approval). Sandy mark-box
+    edge test and compound's coastline switch on Staten Island / Red Hook wait until one forcing passes both storms.
+
 ## Compound (rain + tide + river) and the one-run interface
 Owner: the compound thread (last: "Build and test compound flooding"). Record: `benchmarks/compound/FASTLOOP.md` (A1-A10), `INTERFACE.md`, open PR 64.
 

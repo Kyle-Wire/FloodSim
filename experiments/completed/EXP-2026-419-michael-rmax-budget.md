@@ -20,3 +20,24 @@ Region: Michael 2018 is the validation domain for the northeast-1 surge chain (`
 5. **Cost.** CPU ~37 min (two Michael runs ~18 min each). No GPU. Standing approval 12 Dec (CPU DEV <1 h each).
 
 ## Result (append only, never edit the lines above)
+16 Dec 2026 23:45Z; cloud CPU 4 cores, branch claude/project-thread-hjdn1w (commit after the 418 result); ~18 min per run.
+Modelled minus observed peak (m). Chart `benchmarks/surge/results/26-surge-419-michael-rmax.png`.
+
+| Rmax | Cedar Key | Apalachicola | Panama City | PC Beach | median / lean | gain vs leave-one-out (0.587) |
+|---|---|---|---|---|---|---|
+| x0.8 | +0.05 | -0.91 | -0.72 | -0.39 | 0.559 / -0.56 | 0.028 |
+| x1 (418 R) | +0.06 | -0.67 | -0.61 | -0.41 | 0.510 / -0.51 | 0.077 |
+| **x1.25** | +0.06 | **-0.31** | **-0.48** | -0.37 | **0.343 / -0.34** | 0.244 |
+
+**Verdict: FAIL at every Rmax** (best x1.25: 0.343 > 0.30; worst gauge 0.48 now inside 0.60; beats leave-one-out by
+9.6 in). Not a setting: one storm, one tuned input.
+
+Predictions: x1.25 median 0.35-0.40: HELD (0.343, just under). Apalachicola up 0.15-0.30: MISSED, it rose 0.36.
+Panama City up 0.15-0.30: MISSED, it rose 0.13. Cedar Key up 0.05-0.15: MISSED (+0.007, it sits outside the core).
+x0.8 bays down 0.10-0.20: Apalachicola -0.24 (missed, more), Panama City -0.11 (held).
+
+What it shows: Rmax is a first-order input at the bay gauges (Apalachicola moves 1.4 m per unit of scale, roughly
+linear across +-25 %). Within the assumed +-25 % it explains about half the bay miss (Apalachicola) and a fifth at
+Panama City; the bays stay 0.3-0.5 m low and the whole core leans low. So inputs alone (size) do not close it. Left
+for the next cycle, cheapest first: the outer wind profile (Holland B, which sets wind beyond Rmax the same way a
+larger Rmax does), then bay resolution (1/192 deg panhandle grid, 8x the cost, over the 1 h standing approval).
