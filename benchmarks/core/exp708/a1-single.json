@@ -1,0 +1,142 @@
+{
+ "written": "2026-12-16T02:54:30.318Z",
+ "runs": [
+  {
+   "stage": 1.5,
+   "label": "control (dead end)",
+   "J0": {
+    "10": 0.1585,
+    "40": 0.4539,
+    "120": 0.4607
+   },
+   "outM3": 0,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -0.52,
+   "fullyCorrectedPct": -0.52
+  },
+  {
+   "stage": 1.5,
+   "label": "gated, option off",
+   "J0": {
+    "10": 0.2673,
+    "40": 0.9443,
+    "120": 0.9445
+   },
+   "outM3": 0,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -148.424,
+   "fullyCorrectedPct": -1.162
+  },
+  {
+   "stage": 1.5,
+   "label": "gated, gateOrifice",
+   "J0": {
+    "10": 0.1585,
+    "40": 0.4539,
+    "120": 0.4607
+   },
+   "outM3": 0,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -0.519,
+   "fullyCorrectedPct": -0.519
+  },
+  {
+   "stage": 0.4,
+   "label": "gated, option off",
+   "J0": {
+    "10": 0.2855,
+    "40": 0.4086,
+    "120": 0.374
+   },
+   "outM3": 78.4,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -49.034,
+   "fullyCorrectedPct": 5.973
+  },
+  {
+   "stage": 0.4,
+   "label": "gated, gateOrifice",
+   "J0": {
+    "10": 0.1585,
+    "40": 0.3927,
+    "120": 0.378
+   },
+   "outM3": 21.41,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -0.722,
+   "fullyCorrectedPct": -0.722
+  },
+  {
+   "stage": 0,
+   "label": "gated, option off",
+   "J0": {
+    "10": 0.1525,
+    "40": 0.1549,
+    "120": 0.0049
+   },
+   "outM3": 119.87,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -11.637,
+   "fullyCorrectedPct": 0.036
+  },
+  {
+   "stage": 0,
+   "label": "gated, gateOrifice",
+   "J0": {
+    "10": 0.1584,
+    "40": 0.1549,
+    "120": 0.0049
+   },
+   "outM3": 108.83,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -2.44,
+   "fullyCorrectedPct": -2.44
+  },
+  {
+   "stage": -0.2,
+   "label": "gated, option off",
+   "J0": {
+    "10": 0.1758,
+    "40": 0.1767,
+    "120": 0.0066
+   },
+   "outM3": 120.04,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -0.129,
+   "fullyCorrectedPct": -0.129
+  },
+  {
+   "stage": -0.2,
+   "label": "gated, gateOrifice",
+   "J0": {
+    "10": 0.161,
+    "40": 0.1606,
+    "120": 0.0048
+   },
+   "outM3": 119.96,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -0.032,
+   "fullyCorrectedPct": -0.032
+  }
+ ],
+ "checks": {
+  "ungatedOnEqualsOff": true,
+  "offEqualsOldGated": true,
+  "offEqualsOldUngated": true
+ },
+ "a": {
+  "j0Diff": 0,
+  "passJ0": true,
+  "freeShare": 0.9997,
+  "passFree": true
+ }
+}

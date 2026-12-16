@@ -1,0 +1,65 @@
+# EXP-2026-520: Beach 35 St, 30 Oct 2025: rain + tide coupled run with real city trunks, paired with tidal's tide-only twin  (short proposal, T3)
+
+Model / component: FloodSim coupled 2D + SWMM   Owner: compound (cycle 3)   Date: 16 Dec 2026   Status: Approved (coordinator 16 Dec 02:08Z, ref "coordinator approval 16 Dec, <=1 GPU h"; queues only after EXP-2026-519 passes its line and that result is reported, else withdrawn)
+Champion: tide-only twin TB on the same build (tidal owns it; bathtub at Inwood printed)   Candidate: CB = CR settings + stageNet + `outfallReach` 75 + `outfallCity` on the edgemere box   Flood type: compound (H3 second box)   Bucket: DEV (30 Oct 2025 is DEV in compound FASTLOOP; not within +-1 day of any tidal or compound TEST/SEALED day)   Region: new-york-ny, capability `new-york-ny.flood-compound` (gate D, T3)
+
+Why this and not a lighter test: EXP-516/517/519 answer rain share in the network alone, the outfall join is checked (Core EXP-706 A1 T0), and timing is checked (517). What is left is the coupled answer (2D street + pipes + tide edge) at a second box. No CPU test gives that. Not a final exam.
+
+1. **Question.** H3 plus rain: at Beach 35 St on 30 Oct 2025 (46 mm, 19.6 mm in the 15 min to 20:00Z; Inwood peak 1.591 m at 19:54Z), does the coupled run with rain (CB) get the logged flood closer than the same build with tide only (TB)? If CB is no better than TB by >= 1 in, rain-on-tide coupling adds no skill at this box.
+2. **Prediction.** CB minus TB at the sensor = 1.5-3.0 in (in-model rain share 516: 3.08 in at x1, 2.18 at x2; the 2D street spreads some of it). TB under-reads the logged peak; CB closes most of the gap. Onset within 20 min of the logged onset in both. Big caveat stated with the result: open data has no tide-gate field; if ROC-651 is gated in reality, TB's street stays dry (516 caution) and any TB pipe-path wetting is a model artefact.
+3. **Test.** T3, THE-COW GPU, two runs from ONE build (FASTLOOP A3): build the edgemere box once from a warm cache at this branch's head (compound cycle 3, = PR 89 + PR 90), settings as CR (EXP-506) + stageNet + `outfallReach` 75 + `outfallCity` + shoreLow -0.5. Before any GPU: `verify.mjs --want cityDrains` and utility hashes = Core's T0 (inlets faec1a20, outfalls 31651a87), `.inp` sha256 = build B fe923cc1...c76 (else stop, no run). Replay 30 Oct 2025 13:00-23:00Z, Inwood 01311850 as the edge (screened as 516; Rockaway 01311875 printed only, flagged +0.04 m per tidal FASTLOOP A8). CB = rain on (MRMS gauge-corrected); TB = same build, rain off (tidal's twin). watch_points.json at the sensor; keep the first checkpoint. Read = tidal's A5 read (median wet water surface on open cells within 5 m of the sensor, minus point lidar 1.212 m, floored at 0). Logged onset and peak come from EXP-513's row for this event (DEV).
+4. **Pass line (fixed now).** Kept for H3 + rain at this box if all hold: (a) CB onset within +-20 min of the logged onset; (b) |CB peak miss| <= |TB peak miss| - 1.0 in; (c) off-site free-outlet loss < 5 % of the box's tide inflow; (d) combined balance |raw| <= 0.1 % in both runs (stageNet; print stageBackflowGrossM3, stageNettedM3, multiPipeReturns); (e) I = CB - TB at the sensor >= -0.2 in. Fail on (a) or (b) = coupling adds no skill here (report it). Fail only on (c)-(e) = books/drain fault, hand to Core, no verdict. Either run passing 0.5 GPU h is stopped: no verdict.
+5. **Cost, gate, verification.** Expected ~0.35-0.45 GPU h each (TR2 Hamilton 0.41, CR 0.68 on a larger box); hard cap 1.0 GPU h for the pair, coordinator approves via exp.py (`SPARC_EXP=FloodSim/EXP-2026-520`, tidal's twin under its own id), Live log `Flood--compound-b35-cb-tb.log`, run id from `tools/os/runs.py` where THE-COW has it (else by hand, per the brief), detached with 45-min check-ins. A fresh subagent verifier scores both runs from the saved files before any verdict.
+
+## A1 (16 Dec 2026 ~02:25Z, before any run; tidal cycle 3 input, settings only, lines unchanged)
+- gutterDrop (ponding, PR 88): if tidal's EXP-2026-310 (CPU) finds any grate on J225's tree > 0.3 m below its node, CB and TB both run with gutterDrop 0.3 (and the build carries PR 88); otherwise it stays off. Decided by 310 before any run.
+- TB is the 30 Oct 2025 tide-only twin (rain off, same build). It is not tidal's EXP-2026-305 (19 Apr 2026), which runs on its own approval. The 1.0 GPU h cap covers CB + TB only.
+- The build may come from tidal's branch c3zw4v or this one; it counts as the same build only if the `.inp` sha256 equals build B.
+- (02:08Z, tidal agrees) TB runs inside 520 under this id, approval and cap; tidal scores TB's sensor read with its A5 read as a second reader.
+
+## A2 (16 Dec 2026 ~02:30Z, before any build or run; method only, pass line (a)-(e) unchanged)
+- gutterDrop: by A1, tidal's EXP-2026-310 decides. Its build check flags J216 (real basin 0.397 m below its street node, 30.5 m from the sensor, on J225's tree via J240-J330-J331-O331X), so CB and TB both run with gutterDrop 0.3, once tidal confirms 310 is closed with that finding. (EXP-519's "0 grates > 0.3 m below node" compared grate crest with node rim, which are equal in this build, so it could not see this; noted under 519.)
+- Build identity (replaces the single sha check in section 3): the same worktree built with gutterDrop OFF must give .inp sha256 fe923cc1...c76 (build B); the run build is then the gutterDrop 0.3 build (310 saw d4563936...), recorded in the result. Any other difference: stop.
+- Replay window: the app's dated replay runs from 12 h before to 6 h after the edge gauge peak (app/map.js padForSurge), about 07:54Z 30 Oct to 01:54Z 31 Oct, not 13:00-23:00Z. Accepted as is (no code change). Before queuing, estimate GPU time by scaling TR2 (EXP-304, same window rule, 0.41 GPU h) by wet-cell count of the edgemere box vs Hamilton; if either run is estimated > 0.5 GPU h, do not queue and report. The 0.5 GPU h stop per run stays.
+
+## A3 (16 Dec 2026 ~02:36Z, before any build or run; tidal EXP-310 closed 27f6388, printed items only)
+- 310 holds J216 and flags six real basins on J225's tree (J216, J303, J221, J222, J315, J261). gutterDrop 0.3 moves only synthetic gutter points (J341, J274, J326), not these, so it does not test J216. As tidal does for 305: print J216 + J303's share of grate exchange near the sensor for CB and TB; if > 50 %, label the result "grate-placement-sensitive". No role in the line.
+- The build must be opened with `?utilities=all` (else the 263-node synthetic fallback); cityDrains check stays.
+
+## A4 (16 Dec 2026 ~02:50Z, before any build or run; replaces A2's gutterDrop item)
+- gutterDrop OFF for CB and TB. Reasons, all seen before any run: (1) the app cannot set it (PR 88 has it only as a src/drainage.js option, no input in map.html/map.js; 310's build used a scratch hook), so it would need new code on the run branch; (2) 310 shows it moves only synthetic gutter points (J341, J274, J326), none on the J225 path, and leaves the six flagged real basins (J216 etc.) where they are, so turning it on does not address what 310 flagged. The run build is therefore build B (.inp fe923cc1...c76) and A2's two-build identity check reduces to that one sha. A3's J216 + J303 grate-share label carries the J216 question instead.
+
+## A5 (16 Dec 2026 ~02:50Z, before any run; Core inputs, printed caveats only, no setting or line change)
+- Core EXP-708: a shut SWMM flap gate under high tide fills its outlet pipe from the stage (manhole 0.49 m too high vs a dead-end control); fix due next Core cycle. The sensor's connected part drains through gated O157X: print O157X's gate state and flow over time and the head at its upstream manhole for CB and TB; if that manhole stands above the tide-only street level near the sensor at any time, label the result "flap-gate fault may apply".
+- Core EXP-710: GPU stage-edge ghosts differ from CPU (up to 3x at a corner cell); stageEdge stays off (not a default). Print the edge-cell distance to the sensor beside the result.
+
+## Result (append only, never edit the lines above)
+
+### Attempt 1 VOID (16 Dec 2026, CB520 05:52-06:14Z, 1,349 GPU s = 0.37 GPU h; nothing scored, no sensor depths read)
+The run itself completed (52 mm rain, Inwood 01311850 peak 1.59 m, 362 edge cells), but `verify.mjs --want cityDrains` FAILED: 0 city inlets / 0 city outfalls, synthetic network (205 inlets, 30 outfalls) instead of build B (472 city basins, ROC-651). Cause: the NYC DEP layer loads only with `?utilities=all` (src/utilities.js `commercial: null`), and the batch runner (tools/batch.mjs via probe-run.mjs) opens `map.html?project=..&batch=run` with no way to pass it; the pre-run identity check had opened the page with the flag, so it matched while the run did not. TB520 did not start. Record keeping: the spurious exp.py gate lines of 03:04-03:05Z were removed by restoring the pre-check record with Kyle's go-ahead at the prompt (copy kept as exp520-record-wrongly-running.json); the relayed approval was recorded at 04:57Z. The void run is kept, moved to a dated folder beside the project (not deleted).
+
+### A6 (before any rerun)
+- Fix: this branch merges FloodSim PR 67 (304701b): `nycdep.commercial` = true on Kyle's 11 Dec licence decision (NYC Open Data FAQ: no restrictions on use; credit NYC DEP / NYC Open Data), so batch runs load the city layer by default. phase 1 tests pass in the cloud.
+- Identity check is now done the way the run is made: a batch-runner `--check` build (no URL flag) must give .inp fe923cc1...c76 and cityDrains OK before the gate.
+- GPU: 0.37 GPU h spent on the void attempt. Rerun CB + TB each with the 0.5 GPU h stop; total cap requested from the coordinator: 1.4 GPU h (0.37 + 2 x 0.5).
+- Coordinator raised the total cap to 1.4 GPU h (cmsg_013HE6sc1CeGVyUp17zsv9Um9HnPbq1oK16q1iwy4GiDJb, 06:17Z), on condition of a CPU check that the city layer loads through batch.mjs before the rerun.
+- exp.py amend-cap (CHI PR 251 d4b51f2) was blocked by THE-COW's permission check (06:3xZ); the record still shows cap 1.0. The 1.4 cap stands by the coordinator message above; coordinator may record it via the inbox fallback.
+
+### Attempt 2 result (16 Dec 2026; CB520R 07:44-08:06Z, TB520 08:20-08:41Z; scored by a fresh blind verifier)
+Runs: FloodSim boska2 e0054b5, build B (.inp fe923cc1...c76; checked through `tools/batch.mjs --check --require utilities` with no URL flag and a stub-GPU build on the batch page; the negative test with `--param utilities=none` refused, rc 3). Both runs verify OK on rain (CB 51.96 mm), coast (362 edge cells, Inwood 01311850 peak 1.591 m), drains and cityDrains (472 city inlets, 12 city outfalls, faec1a20). GPU: void 1,349 s + CB520R 1,288 s + TB520 1,244 s = 3,881 s = 1.078 GPU h (cap 1.4; exp.py record still shows 1.0, amend-cap blocked). Neither run reached the 0.5 GPU h stop. Files: benchmarks/compound/results/exp520/.
+
+A5 read (median wet water surface on the 19 open cells within 5 m minus lidar 1.212 m, floored at 0), modelled: CB onset 18:39:02Z, peak 15.28 in at 19:58Z; TB onset 18:42:20Z, peak 14.41 in at 20:01Z. Logged (EXP-513, 30 Oct 2025 row, UTC): onset 18:59, peak 10.67 in (no peak time logged).
+
+| Line | Figure | Result |
+|---|---|---|
+| (a) CB onset within +-20 min | -19.97 min | PASS (by 2 s; fragile) |
+| (b) abs CB miss <= abs TB miss - 1.0 in | 4.61 vs 3.74 (limit 2.74) | FAIL |
+| (c) off-site free-outlet loss < 5 % of tide inflow | 0 m3 both (0 %) | PASS |
+| (d) combined balance abs raw <= 0.1 % | CB -0.260 %, TB -0.166 % | FAIL |
+| (e) I = CB - TB >= -0.2 in | +0.87 in at peak (+1.02 at Inwood HW) | PASS |
+
+Verdict (proposal rule): fails (b), so rain-on-tide coupling adds no skill at this box; (d) also fails and goes to Core as a books fault (the residual is SWMM's own continuity, -3.97 % CB / -10.4 % TB, network making water; stageBackflowGrossM3 1,232 / 3,287, stageNettedM3 0.3 / 0.4, multiPipeReturns 0 / 0). Both runs overshoot the logged peak because street water at the sensor follows the bay level (TB 1.578 m at peak vs tide 1.591 m; logged 10.67 in is about 1.48 m); rain adds 0.87 in on top, the wrong way. Prediction (CB - TB 1.5-3.0 in, CB closes the gap) was wrong.
+
+Printed: A3 J216 + J303 share of grate exchange within 100 m: CB 6.2 %, TB 1.5 % (not grate-placement-sensitive). A5 O157X: CB gate open 22.5 % of the time, mostly 20:16Z-01:49Z, 540 m3; J157 max head 1.512 m at 19:52Z, below TB street water near the sensor then (1.533 m), but only max head is saved, so the test is inconclusive: label not applied, not ruled out. TB: gate shut, J157 max -0.85 m. Stage-edge cells: nearest 753 m from the sensor (north edge; no ocean-side edge cells). Verifier confidence 80/100.
+
+Process notes: the verifier wrote the A5 series before opening EXP-513, but read that file whole, so it also saw other dates' rows at this sensor; only the 30 Oct row was used. I (run thread) saw the 30 Oct row's onset and peak in a grep while finding the file, after both runs had finished and before scoring; I computed nothing from it.

@@ -4,7 +4,7 @@
 // comes back on its cell over the next; the books count what came back, so it is not booked as gone.
 // Usage: node tests/run-coupler-tests.mjs
 import { outfallCells, returnsHere, inletFlow, DESIGN_DEFAULTS } from '../src/drainage.js';
-import { Coupler } from '../src/coupler.js';
+import { Coupler, startStages } from '../src/coupler.js';
 
 let fails = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  ' + detail : ''}`); if (!ok) fails++; };
@@ -119,6 +119,13 @@ const nodes = [
   const I = cp.report().inlets, want = DESIGN_DEFAULTS.Co * DESIGN_DEFAULTS.inletArea * Math.sqrt(2 * 9.81 * 0.5) * 20;
   check('books: backflow per grate adds up to the run total and sits on the pressurised grate only', I[0].backVol > 0 && Math.abs(I[0].backVol / want - 1) < 1e-9 && I[1].backVol === 0 && Math.abs(I[0].backVol + I[1].backVol - cp.totals.backflow) < 1e-9 && I[0].volume === 0 && I[0].retVol === 0,
     `grate 0 ${I[0].backVol.toFixed(3)} m³ (orifice law ${want.toFixed(3)}), grate 1 ${I[1].backVol}, total ${cp.totals.backflow.toFixed(3)}`);
+}
+
+{ // Core EXP-2026-713: the outfalls on the external level, at max(stage, invert), for SWMM.open's outfallStages
+  const net = { nodes: [{ name: 'J0', invert: 0 }, { name: 'O1', outfall: true, toStream: true, invert: -1 }, { name: 'O2', outfall: true, tideGate: true, invert: 0.8 }, { name: 'O3', outfall: true, invert: -2 }] };
+  const st = startStages(net, 0.5);
+  check('startStages: stream and tide-gate outfalls only, never below the invert; no stage gives null',
+    JSON.stringify(st) === JSON.stringify([['O1', 0.5], ['O2', 0.8]]) && startStages(net, null) === null && startStages(net, NaN) === null, JSON.stringify(st));
 }
 
 console.log(fails ? `\n${fails} FAILED` : '\nall passed');

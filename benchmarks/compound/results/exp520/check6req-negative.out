@@ -1,0 +1,2 @@
+1:22:33 AM  project "TIDE-edgemere-2025-10-30-CB520" on http://localhost:63878 (server started here), page settings utilities=none&require=utilities
+CHECK FAILED: Required layer missing, not run: utilities (no city inlets: the utility fetch failed or the area has none; synthetic placement)

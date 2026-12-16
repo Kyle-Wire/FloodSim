@@ -17,7 +17,9 @@ export const THRESHOLDS = { bias: [0.15, 0.30], rmse: [0.20, 0.30] };   // Passe
 const WINDOW_M = 50;            // the model is read within ±50 m of the gauge (README, Reference uncertainty)
 const STEADY_MM = 1, STEADY_MIN = 10, OUTFLOW_TOL = 0.01;
 const STEADY_SAMPLES = 5;       // readings needed inside the last 10 min; the app records about one a simulated minute (Revision 4)
-const SETUP_FLOW = 0.5;         // the gauge section passing less than this share of the top step: not the reach registered (Revision 4)
+const SETUP_FLOW = 0.5;
+const SIDE_LOSS = 0.05;          // Core EXP-2026-709: a steady step whose outlet section passes under 95 % of the inflow is flagged (water
+                                // leaving through the box sides or still filling storage below the gauge); a flag, never a verdict change         // the gauge section passing less than this share of the top step: not the reach registered (Revision 4)
 const RATING_U = { excellent: 0.02, good: 0.05, fair: 0.08 };
 
 const median = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? (s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : NaN; };
@@ -120,7 +122,7 @@ export function score(rt1, run) {
     // hours after each step and holds the outlet off the inflow without moving the gauge level. The outlet is reported.
     const steadyLevel = drift * 1000 < STEADY_MM, steadyFlow = Number.isFinite(qG) ? Math.abs(qG / w.q - 1) <= OUTFLOW_TOL : false;
     return { q: w.q, z: end?.z ?? NaN, spread: end ? [rd(end.lo), rd(end.hi)] : null, wetCells: end?.n ?? 0, samples: zs.length, driftMm: rd(drift * 1000, 2),
-      qGauge: rd(qG), qOutlet: rd(qOut), steady: steadyLevel && steadyFlow, steadyLevel, steadyFlow, rising: true };
+      qGauge: rd(qG), qOutlet: rd(qOut), outletShare: rd(qOut / w.q), steady: steadyLevel && steadyFlow, steadyLevel, steadyFlow, rising: true };
   });
   // Revision 4: the level must not rise as the flow falls. The level is the median of the cells that are wet, so at a
   // low step where few are left it can jump to a pool above the channel (Plum Creek A, 15 Nov). Such a step has no
@@ -163,6 +165,12 @@ export function score(rt1, run) {
     rows: { high: row('high'), mid: row('mid'), low: { ...row('low'), scored: false } },
     shape: { model: base ? shape(usable.map(l => [l.q, l.z]), base.z) : null, measured: mBase ? shape(rt1.measurements.map(m => [m.q, m.gh + rt1.datum]), mBase.gh + rt1.datum) : null,
       h0: { model: base ? { q: base.q, z: rd(base.z) } : null, measured: mBase ? { q: rd(mBase.q), z: rd(mBase.gh + rt1.datum) } : null } },
+    // EXP-2026-709 (river EXP-114 finding): Revision 3 tests flow on the gauge section only, so a run losing 30 % of the
+    // inflow out of its sides below the gauge still read steady. Each step's outlet share is reported, and steady-level
+    // steps under 1 - SIDE_LOSS are listed. Floodplain storage still filling below the gauge also lowers it, so this
+    // is a flag for the owner to look at the edges per step, not a change to `steady` or any verdict.
+    sideLoss: { tol: SIDE_LOSS, steps: levels.map((l, i) => (l.steadyLevel && Number.isFinite(l.outletShare) && l.outletShare < 1 - SIDE_LOSS ? { step: i + 1, q: l.q, outletShare: l.outletShare } : null)).filter(Boolean),
+      ...(outLine ? {} : { why: 'no outlet section recorded' }) },
     steady: levels.every(l => l.steady) ? 'all steps steady' : `${levels.filter(l => !l.steady).length} of ${levels.length} steps not steady`,
     levels, measurements: rows,
   };
@@ -180,6 +188,6 @@ async function main() {
   const out = { run: runDir, project: folder, ...score(rt1, { gaugeCells: read('gauge_cells.json'), lines: read('lines.json', []), summary: read('summary.json', {}) }) };
   const file = opt('out') ?? path.join(dir, 'runs', runDir, 'rt1-score.json');
   fs.writeFileSync(file, JSON.stringify(out, null, 1));
-  const r = out.rows; console.log(`${folder} (${runDir}): setup ${out.setup}; reference scatter ${out.reference.scatterM} m${out.reference.stable === false ? ' (NOT STABLE: above the 0.15 m threshold)' : ''}, ${out.reference.measuredUnderBed?.all ?? '?'} measured under the model bed; high ${r.high.verdict} ${r.high.biasM ?? ''}/${r.high.rmseM ?? ''} m, mid ${r.mid.verdict} ${r.mid.biasM ?? ''}/${r.mid.rmseM ?? ''} m, low (reported) ${r.low.biasM ?? ''} m; ${out.steady}; shape model ${out.shape.model} vs measured ${out.shape.measured}\n  → ${file}`);
+  const r = out.rows; console.log(`${folder} (${runDir}): setup ${out.setup}; reference scatter ${out.reference.scatterM} m${out.reference.stable === false ? ' (NOT STABLE: above the 0.15 m threshold)' : ''}, ${out.reference.measuredUnderBed?.all ?? '?'} measured under the model bed; high ${r.high.verdict} ${r.high.biasM ?? ''}/${r.high.rmseM ?? ''} m, mid ${r.mid.verdict} ${r.mid.biasM ?? ''}/${r.mid.rmseM ?? ''} m, low (reported) ${r.low.biasM ?? ''} m; ${out.steady}${out.sideLoss.steps.length ? `; SIDE LOSS at step ${out.sideLoss.steps.map(x => `${x.step} (outlet ${Math.round(100 * x.outletShare)} %)`).join(', ')}` : ''}; shape model ${out.shape.model} vs measured ${out.shape.measured}\n  → ${file}`);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

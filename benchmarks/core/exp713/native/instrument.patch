@@ -1,0 +1,28 @@
+--- /home/user/FloodSim/vendor/swmm/src/solver/dwflow.c	2026-12-16 01:04:59.857579579 +0000
++++ src/dwflow.c	2026-12-16 09:02:54.052500422 +0000
+@@ -47,6 +47,7 @@
+ static double getWidth(TXsect* xsect, double y);
+ static double getSlotWidth(TXsect* xsect, double y);
+ static double getArea(TXsect* xsect, double y, double wSlot);
++double *DbgA1=0,*DbgA2=0;
+ static double getHydRad(TXsect* xsect, double y);
+ 
+ static double checkNormalFlow(int j, double q, double y1, double y2,
+@@ -145,6 +146,7 @@
+     r1 = getHydRad(xsect, y1);
+     wSlot = getSlotWidth(xsect, y2);
+     a2 = getArea(xsect, y2, wSlot);
++    if (DbgA1) { DbgA1[j]=a1; DbgA2[j]=a2; }
+ 
+     // --- compute area & hyd. radius at midpoint
+     yMid = 0.5 * (y1 + y2);
+--- /home/user/FloodSim/vendor/swmm/src/solver/dynwave.c	2026-12-16 01:04:59.857579579 +0000
++++ src/dynwave.c	2026-12-16 09:02:54.053696240 +0000
+@@ -672,6 +672,7 @@
+     // --- determine average net flow volume into node over the time step
+     dQ = Node[i].inflow - Node[i].outflow;
+     dV = 0.5 * (Node[i].oldNetInflow + dQ) * dt;
++    { extern double *DbgDV; if (DbgDV) DbgDV[i]=dV; }
+ 
+     // --- determine if node is EXTRAN surcharged
+     if (SurchargeMethod == EXTRAN)

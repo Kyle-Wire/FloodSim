@@ -16,6 +16,44 @@ import { dwfAbove, rotated } from './cso.js';
 import { ddf } from './storm.js';
 
 const SIZES = [0.3, 0.375, 0.45, 0.525, 0.6, 0.675, 0.75, 0.9, 1.05, 1.2, 1.35, 1.5, 1.8, 2.1, 2.4, 2.7, 3.0];
+/**
+ * A published outfall size (NYC DEP 8rjn-kpsh `of_size`) → { shape, rise, span, barrels, flap } in metres, or null when it
+ * cannot be read with confidence. Core EXP-2026-706, 12 Dec 2026. Forms seen: `54" DIA`, `DBL 12' 9" X 6'`,
+ * `9' X 4' FT`, `7' X  5'`, `3BL 7' 4" X 7' 4"`, `4' X 2' 4" EGG`, `18" SQUARE`, `12" DIA FLAP`. DBL/DB = 2 barrels,
+ * nBL = n barrels (at most 6). A X B = span A, rise B (assumed order: the data does not say), a closed box; EGG = SWMM EGG
+ * with the larger figure as its height; one figure with DIA (or alone, in inches) = a circle; SQUARE = a square box.
+ * "FLAP" is returned as flap: true and acted on by nobody (the dataset has no tide-gate field). Bare numbers with no
+ * unit, ranges of pipes, canals and anything else are unreadable (null), and the caller keeps its own size.
+ */
+export function parseOutfallSize(text) {
+  if (typeof text !== 'string') return null;
+  let t = text.toUpperCase().replace(/\s+/g, ' ').trim(), barrels = 1;
+  const flap = /\bFLAP\b/.test(t), egg = /\bEGG\b/.test(t), dia = /DIA\b/.test(t), square = /\bSQUARE\b/.test(t);
+  const b = t.match(/^(DBL|DB|(\d+)BL)\b\s*/);
+  if (b) { barrels = b[2] ? Number(b[2]) : 2; t = t.slice(b[0].length); }
+  if (!(barrels >= 1 && barrels <= 6)) return null;
+  t = t.replace(/\(.*?\)/g, ' ').replace(/\b(DIA|SQUARE|FLAP|EGG|FTRC|FT|ARCH|OVAL|ELLIP|PVC|CLAY|STEEL|ELBOW|EL|HOSE)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  const IN = 0.0254, FT = 0.3048;
+  const len = (u) => { // 12' 9" | 12'9" | 8'-10 1/2" | 5' 11-1/2" | 54" | 15'
+    u = u.trim(); let m = u.match(/^(\d+(?:\.\d+)?)\s*'\s*(?:-?\s*(\d+)(?:\s*[- ]\s*(\d)\/(\d))?\s*"?\s*(?:-?\s*(\d)\/(\d)\s*")?)?$/);
+    if (m) return Number(m[1]) * FT + (m[2] ? (Number(m[2]) + (m[3] ? m[3] / m[4] : 0)) * IN : 0);
+    m = u.match(/^(\d+(?:\.\d+)?)(?:\s*[- ]\s*(\d)\/(\d))?\s*"$/);
+    if (m) return (Number(m[1]) + (m[2] ? m[2] / m[3] : 0)) * IN;
+    return null;
+  };
+  const parts = t.split(/\s*X\s*/);
+  if (parts.length === 1) {
+    const d = len(parts[0]); if (!(d > 0)) return null;
+    if (square) return { shape: 'RECT_CLOSED', rise: d, span: d, barrels, flap };
+    if (dia || /"$/.test(parts[0].trim())) return { shape: egg ? 'EGG' : 'CIRCULAR', rise: d, span: d, barrels, flap };
+    return null;
+  }
+  if (parts.length !== 2) return null;
+  const a = len(parts[0]), c = len(parts[1]); if (!(a > 0 && c > 0)) return null;
+  if (egg) return { shape: 'EGG', rise: Math.max(a, c), span: Math.min(a, c), barrels, flap };
+  return { shape: 'RECT_CLOSED', rise: c, span: a, barrels, flap };
+}
+
 const NETWORK_ROADS = new Set(['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential',
   'motorway_link', 'trunk_link', 'primary_link', 'secondary_link', 'tertiary_link']);
 const G = 9.81;
@@ -52,6 +90,10 @@ export const DESIGN_DEFAULTS = {
  * @param pf     Atlas 14 table (or null)
  * @param sim    {nx, ny, F, mask, z} solver grid (for inlet cells)
  */
+/** Grate guard beside water (shared with street ponding's FLD-E4 guard): a grate may not snap more than `drop` m below the
+ * ground at its mapped point, and searches up to `reach` m for a dry cell. Used with shoreWater (compound EXP-2026-506). */
+export const GRATE_GUARD = { drop: 0.3, reach: 3 };
+
 export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
   const o = { ...DESIGN_DEFAULTS, ...opts }, dx = fine.dx, W = fine.nx, H = fine.ny;
   const inside = (p) => p[0] >= 0 && p[1] >= 0 && p[0] < W && p[1] < H;
@@ -186,9 +228,32 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
     if (bk < 0) bk = Math.min(H - 1, Math.max(0, cj)) * W + Math.min(W - 1, Math.max(0, ci));
     return bk;
   };
+  // shoreWater on (compound EXP-2026-506 build check, 12 Dec 2026): a real grate beside a canal snapped to the canal wall
+  // (Hamilton J181: basin ground 1.06 m, snapped cell -0.08 m) or its solver cell straddled the canal edge (J282: 2 m cell
+  // mean -0.19 m), so it took canal water from the first step. With shoreWater, a real grate skips fine cells on shore
+  // water, cells more than `grateDrop` m below the ground at the mapped point, and cells whose solver cell (F x F) holds
+  // any shore water; if none is left within `grateReach` m it stays at its plain snap. Off (no shoreWater): unchanged.
+  const Fs = Math.max(1, sim?.F ?? 1), sw = o.shoreWater;
+  const solverWet = sw ? (k) => { const I = Math.floor((k % W) / Fs) * Fs, J = Math.floor(((k / W) | 0) / Fs) * Fs;
+    for (let j = J; j < Math.min(H, J + Fs); j++) for (let i = I; i < Math.min(W, I + Fs); i++) if (sw[j * W + i]) return true; return false; } : null;
+  const grateCell = (g, r) => {
+    const plain = lowest(g, r); if (!sw) return plain;
+    const ci = Math.floor(g[0]), cj = Math.floor(g[1]), k0 = Math.min(H - 1, Math.max(0, cj)) * W + Math.min(W - 1, Math.max(0, ci));
+    const floor = f.z[k0] - (o.grateDrop ?? GRATE_GUARD.drop), reach = Math.max(r, Math.ceil((o.grateReach ?? GRATE_GUARD.reach) / dx));
+    for (let rr = r; rr <= reach; rr++) {
+      let best = Infinity, bk = -1;
+      for (let j = cj - rr; j <= cj + rr; j++) for (let i = ci - rr; i <= ci + rr; i++) {
+        if (i < 0 || j < 0 || i >= W || j >= H) continue; const k = j * W + i;
+        if (f.bld[k] || sw[k] || f.z[k] < floor || solverWet(k)) continue;
+        if (f.z[k] < best) { best = f.z[k]; bk = k; }
+      }
+      if (bk >= 0) return bk;
+    }
+    return plain;
+  };
   for (const n of nodes) {
     const gutter = lowest(n.p, 3);
-    n.inletFine = real ? n.grates.map(g => lowest(g, Math.max(1, Math.round(1 / dx)))) : [gutter];
+    n.inletFine = real ? n.grates.map(g => grateCell(g, Math.max(1, Math.round(1 / dx)))) : [gutter];
     n.grateOpen = real ? n.grates.map(g => g.open ?? 1) : [1];
     n.grateCrest = real ? n.grates.map(g => g.crest ?? null) : [null];
     n.grateHyd = real ? n.grates.map(g => g.hyd ?? null) : [null];
@@ -201,7 +266,11 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
   const nearStream = (p) => streams.some(line => { for (let s = 0; s + 1 < line.length; s++) if (segDist(p, line[s], line[s + 1]) * dx < 30) return true; return false; });
   const nadj = nodes.map(() => []);
   for (const [a, b, L] of pipesRaw) if (a !== b) { nadj[a].push([b, L]); nadj[b].push([a, L]); }
-  const realOut = (o.realOutfalls || []).map(q => toCells(fine, [[q.lon, q.lat]])[0]);
+  // outfallCity (Core EXP-2026-706, off by default): abandoned outfalls (ABND) and inlet records (INLT) are not outfalls
+  // A1 (16 Dec 2026): DIRECT (private direct discharge, 1-12 in pipes in the T0) is left out too: only DEP drainage outfalls join
+  const cityOn = !!o.outfallCity, skipTypes = new Set(['ABND', 'INLT', 'DIRECT']);
+  const realList = cityOn ? (o.realOutfalls || []).filter(q => !skipTypes.has(String(q.system ?? '').toUpperCase())) : (o.realOutfalls || []);
+  const realOut = realList.map(q => toCells(fine, [[q.lon, q.lat]])[0]);
   // shoreWater (off by default): a street end within `shoreDist` m of open water (the fine-grid water mask: a bay, a
   // harbour, a tidal creek that is not a mapped stream line) discharges there, like an outfall into a stream, so it
   // feels the tide. Without it a coastal network drains only to the edges of the area and never sees the sea
@@ -228,14 +297,49 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
   // one mapped outfall on the water is one outfall: only the street node nearest to it (within 50 m) discharges there.
   // (Otherwise every node within 50 m would be an outfall, and the ones left free would drain the tide straight out.)
   const shoreTaker = realShore.map((w, i) => { if (!w) return -1; let bi = -1, bd = 50; nodes.forEach((n, m) => { const d = Math.hypot(realOut[i][0] - n.p[0], realOut[i][1] - n.p[1]) * dx; if (d < bd) { bd = d; bi = m; } }); return bi; });
-  nodes.forEach((n, m) => {
+  if (!cityOn) nodes.forEach((n, m) => {
     n.shore = nearShore(n.p);
     let ri = -1, rd = 50; realOut.forEach((q, i) => { if (realShore[i] && shoreTaker[i] !== m) return; const d = Math.hypot(q[0] - n.p[0], q[1] - n.p[1]) * dx; if (d < rd) { rd = d; ri = i; } });
-    n.realOutfall = ri >= 0;
+    n.realOutfall = ri >= 0; if (ri >= 0) { n.realIdx = ri; n.realDist = rd; }
     if (!n.shore && ri >= 0 && realShore[ri]) n.shore = realShore[ri];
     n.stream = nearStream(n.p) || !!n.shore;
     n.outfall = n.edge || n.stream || n.realOutfall;
   });
+  else { // outfallCity A1: ONE node per mapped outfall and one outfall per node, nearest pairs first (within 50 m); the other
+    // nodes within 50 m stay junctions and drain to it (the 50 m rule made every one of them an outfall, and two
+    // neighbouring outfall nodes with no pipe between them were both dropped with their grates: Linden, EXP-706 T0)
+    const pairs = [];
+    realOut.forEach((q, i) => nodes.forEach((n, m) => { const d = Math.hypot(q[0] - n.p[0], q[1] - n.p[1]) * dx; if (d < 50) pairs.push([d, i, m]); }));
+    pairs.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
+    nodes.forEach(n => { n.shore = nearShore(n.p); n.realOutfall = false; });
+    const got = new Set();
+    for (const [d, i, m] of pairs) { const n = nodes[m]; if (got.has(i) || n.realOutfall) continue; got.add(i); Object.assign(n, { realOutfall: true, realIdx: i, realDist: d }); if (!n.shore && realShore[i]) n.shore = realShore[i]; }
+    nodes.forEach(n => { n.stream = nearStream(n.p) || !!n.shore; n.outfall = n.edge || n.stream || n.realOutfall; });
+  }
+
+  // outfallReach (m, Core EXP-2026-706, off = 50): a mapped outfall no street node reached within 50 m joins the ONE
+  // nearest node within the reach whose straight line to it crosses no building cell (street ponding's "never across a
+  // block"), instead of being dropped (compound EXP-509/517: Rockaway trunks 65-121 m from the nearest node). The 50 m
+  // rule above is untouched; a node already taken by another mapped outfall is not taken again.
+  const reach = Math.max(50, Number(o.outfallReach) || 50), joinLog = cityOn || reach > 50;
+  const clear = (a, b) => { // no building cell on the segment a → b (fine-cell coordinates), ends excepted
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.ceil(L * 2);
+    for (let s = 1; s < k; s++) { const x = a[0] + (b[0] - a[0]) * s / k, y = a[1] + (b[1] - a[1]) * s / k; if (Math.hypot(x - a[0], y - a[1]) < 1 || Math.hypot(x - b[0], y - b[1]) < 1) continue;
+      const i = Math.floor(x), j = Math.floor(y); if (i >= 0 && j >= 0 && i < W && j < H && f.bld?.[j * W + i]) return false; }
+    return true;
+  };
+  if (reach > 50) realOut.forEach((q, i) => {
+    if (nodes.some(n => n.realIdx === i)) return;
+    let bi = -1, bd = reach;
+    nodes.forEach((n, m) => { if (n.realOutfall) return; const d = Math.hypot(q[0] - n.p[0], q[1] - n.p[1]) * dx; if (d < bd && clear(n.p, q)) { bd = d; bi = m; } });
+    if (bi < 0) return;
+    const n = nodes[bi];
+    Object.assign(n, { realOutfall: true, realIdx: i, realDist: bd, reachJoin: true });
+    if (!n.shore && realShore[i]) n.shore = realShore[i];
+    n.stream = nearStream(n.p) || !!n.shore; n.outfall = true;
+  });
+  // outfallCity: the joined outfall's published section, and the mapped point its outlet runs to
+  if (cityOn) nodes.forEach(n => { if (!n.realOutfall) return; const q = realList[n.realIdx]; n.citySection = parseOutfallSize(q?.size); n.cityP = realOut[n.realIdx]; });
 
   // ---- 4. drainage tree (Dijkstra from all outfalls; uphill runs cost extra)
   const dist = new Float64Array(nodes.length).fill(Infinity), parent = new Int32Array(nodes.length).fill(-1), plen = new Float64Array(nodes.length);
@@ -282,19 +386,28 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
   // a shore outfall that no pipe reaches (every node of a waterfront street is its own outfall) still drains its own
   // inlet to the water: keep it, or the streets nearest the water would have no drain at all
   nodes.forEach((n, i) => { if (parent[i] < 0 && n.shore && drained[i] && !used.has(i)) { used.add(i); n.invert = n.ground - o.cover - SIZES[0]; } });
+  // outfallCity A1: the same for a mapped outfall's node that no pipe reaches: it is kept, with its grates, and drains to the outfall
+  if (cityOn) nodes.forEach((n, i) => { if (parent[i] < 0 && n.realOutfall && drained[i] && !used.has(i)) { used.add(i); n.invert = n.ground - o.cover - SIZES[0]; } });
   const keep = [...used].sort((a, b) => a - b), remap = new Map(keep.map((v, i) => [v, i]));
   const outNodes = keep.map((i) => {
-    const n = nodes[i], isOut = parent[i] < 0;
+    const n = nodes[i], isOut = parent[i] < 0, keepGr = !isOut || !!n.shore || (cityOn && n.realOutfall); // A1: a city outfall's street node keeps its grates
     return { name: (isOut ? 'O' : 'J') + i, p: n.p, ground: n.ground, invert: n.invert, depth: Math.max(0.5, n.ground - n.invert), outfall: isOut, toStream: isOut && n.stream,
       // a shore outfall (shoreWater) keeps its street-end inlet: addOutlets gives it a pipe to the water and the outfall sits there
-      ...(isOut && n.shore ? { shore: n.shore } : {}), realOutfall: isOut && n.realOutfall, inletFine: isOut && !n.shore ? [] : n.inletFine, grateOpen: isOut && !n.shore ? [] : n.grateOpen, grateCrest: isOut && !n.shore ? [] : n.grateCrest,
-      grateHyd: isOut && !n.shore ? [] : n.grateHyd, gutter: n.gutter, fineCell: n.fineCell, area: area[i], CA: CA[i] };
+      ...(isOut && n.shore ? { shore: n.shore } : {}), realOutfall: isOut && n.realOutfall, inletFine: keepGr ? n.inletFine : [], grateOpen: keepGr ? n.grateOpen : [], grateCrest: keepGr ? n.grateCrest : [],
+      grateHyd: keepGr ? n.grateHyd : [], gutter: n.gutter, fineCell: n.fineCell, area: area[i], CA: CA[i],
+      ...(joinLog && isOut && n.realOutfall ? { city: { idx: n.realIdx, dist: +n.realDist.toFixed(1), rule: n.reachJoin ? 'reach' : '50 m', section: n.citySection ?? null, p: n.cityP ?? null } } : {}) };
   });
   const outPipes = pipes.map((q, k) => ({ name: 'C' + k, from: remap.get(q.from), to: remap.get(q.to), L: Math.max(1, q.L), D: q.D, Q: q.Q, S: q.S,
     inOffset: q.invUp - nodes[q.from].invert, outOffset: q.invDown - nodes[q.to].invert, area: q.area }));
 
   addOutlets(outNodes, outPipes, o, dx);
   const inlets = exchangePoints(outNodes, W, sim, real);
+  // every join of a mapped outfall, with its distance, section and outlet invert / crown (EXP-2026-706; only when an option is on)
+  const outfallJoins = joinLog ? realList.map((q, i) => {
+    const k = outNodes.findIndex(n => n.city?.idx === i), n = outNodes[k], x = n ? outPipes.find(p => p.citySection && (p.from === k || outNodes[p.from]?.city?.idx === i)) : null;
+    return { id: q.id ?? null, type: q.system ?? null, size: q.size ?? null, joined: !!n, node: n?.name ?? null, outfallNodes: outNodes.filter(m => m.outfall && m.city?.idx === i).length, dist: n?.city.dist ?? null, rule: n?.city.rule ?? null,
+      section: n?.city.section ?? null, outletInvert: x ? +outNodes[x.to].invert.toFixed(3) : null, outletCrown: x ? +(outNodes[x.to].invert + x.D).toFixed(3) : null };
+  }) : null;
 
   let streetLen = 0, drainedLen = 0;
   for (const [a, b, L] of pipesRaw) { streetLen += L; if (drained[a] && drained[b]) drainedLen += L; }
@@ -302,7 +415,7 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
     nodes: outNodes, pipes: outPipes, inlets, opts: o, designIntensity10: intensity(o.inletTime),
     stats: { junctions: outNodes.filter(n => !n.outfall).length, outfalls: outNodes.filter(n => n.outfall).length, pipes: outPipes.length,
       inlets: inlets.filter(g => g.grates > 0).length, grates: inlets.reduce((s, g) => s + g.grates, 0), lids: inlets.filter(g => !g.grates).length, realInlets: real, unconnectedGrates: unconnected,
-      realOutfalls: outNodes.filter(n => n.realOutfall).length, offsiteOutlets: outNodes.filter(n => n.offsite).length,
+      realOutfalls: outNodes.filter(n => n.realOutfall).length, offsiteOutlets: outNodes.filter(n => n.offsite).length, ...(outfallJoins ? { outfallJoins, skippedOutfalls: (o.realOutfalls || []).length - realList.length } : {}),
       pipeLength: outPipes.filter(q => !q.offsite).reduce((s, q) => s + q.L, 0), streetLength: streetLen, drainedFraction: streetLen ? drainedLen / streetLen : 0,
       minD: Math.min(...outPipes.map(q => q.D)), maxD: Math.max(...outPipes.map(q => q.D)), served: outNodes.reduce((s, n) => s + n.area, 0) },
   };
@@ -318,31 +431,36 @@ export function synthNetwork(fine, f, osm, pf, sim, opts = {}) {
  */
 export function addOutlets(outNodes, outPipes, o, dx) {
   const nIn = new Map(); outPipes.forEach(q => nIn.set(q.to, (nIn.get(q.to) || 0) + 1));
-  outNodes.forEach((n, k) => { if (n.outfall && n.shore && !nIn.has(k)) nIn.set(k, 0); }); // a lone shore outfall (no pipe comes in)
+  const cityA1 = (n) => !!o.outfallCity && n.realOutfall && !!n.city; // outfallCity A1: every joined city outfall node gets an outlet to the mapped point
+  outNodes.forEach((n, k) => { if (n.outfall && (n.shore || cityA1(n)) && !nIn.has(k)) nIn.set(k, 0); }); // a lone shore / city outfall (no pipe comes in)
   for (const [k, cnt] of [...nIn]) {
     const node = outNodes[k]; if (!node.outfall) continue;
     const boundary = !node.toStream && !node.realOutfall;
     const shore = node.shore ?? null; // shoreWater: the outfall sits on the open-water cell, so it discharges into (and backs up from) the sea
-    if (!boundary && cnt < 2 && !shore) continue;
+    // outfallCity (EXP-2026-706): a joined city outfall with a readable size always gets an outlet conduit of that section,
+    // run to the shore cell or else to the mapped point (rule R0: the network's own invert carried on at the minimum slope)
+    const city = !boundary && cityA1(node), sec = !boundary && node.city?.section ? node.city.section : null, cp = (sec || city) && !shore ? node.city.p : null;
+    if (!boundary && cnt < 2 && !shore && !sec && !city) continue;
     const ins = outPipes.filter(q => q.to === k), Q = ins.reduce((s, q) => s + q.Q, 0);
-    const L = boundary ? o.continuation : shore ? Math.max(10, Math.hypot(shore[0] - node.p[0], shore[1] - node.p[1]) * dx) : 10;
+    const L = boundary ? o.continuation : shore ? Math.max(10, Math.hypot(shore[0] - node.p[0], shore[1] - node.p[1]) * dx) : cp ? Math.max(10, Math.hypot(cp[0] - node.p[0], cp[1] - node.p[1]) * dx) : 10;
     const S = boundary && ins.length ? Math.max(o.minSlope, ins.reduce((s, q) => s + q.S, 0) / ins.length) : o.minSlope;
     let D = Math.pow(Q * o.n / (0.3117 * Math.sqrt(S)), 3 / 8);
     D = Math.max(ins.length ? Math.max(...ins.map(q => q.D)) : SIZES[0], boundary ? 0 : SIZES.find(s => s >= D) ?? SIZES[SIZES.length - 1]);
     let ux = 0, uy = 0; for (const q of ins) { const a = outNodes[q.from].p; ux += node.p[0] - a[0]; uy += node.p[1] - a[1]; }
     const ul = Math.hypot(ux, uy) || 1, reach = boundary ? L / dx : 0;
-    const out = { ...node, name: node.name + 'X', p: shore ?? [node.p[0] + ux / ul * reach, node.p[1] + uy / ul * reach], invert: node.invert - S * L,
+    const out = { ...node, name: node.name + 'X', p: shore ?? cp ?? [node.p[0] + ux / ul * reach, node.p[1] + uy / ul * reach], invert: node.invert - S * L,
       depth: Math.max(0.5, node.ground - node.invert + S * L), outfallType: boundary ? 'NORMAL' : 'FREE', offsite: boundary,
       // shoreWater: an off-site outlet of a shoreline network ends in the same water, behind a flap gate (tideGate): the
       // coupler gives it the tide as tailwater, so it cannot drain below the tide and nothing comes in through it
       ...(boundary && o.shoreWater && o.shoreGate !== false ? { gated: true, tideGate: true } : {}),
-      ...(shore ? { inletFine: [], grateOpen: [], grateCrest: [], grateHyd: [] } : {}) };
+      ...(shore || city ? { inletFine: [], grateOpen: [], grateCrest: [], grateHyd: [] } : {}) };
     delete out.shore; if (shore) out.shoreOutfall = true;
-    Object.assign(node, { name: 'J' + node.name.slice(1), outfall: false, toStream: false, realOutfall: false, ...(shore ? {} : { inletFine: [] }) });
+    Object.assign(node, { name: 'J' + node.name.slice(1), outfall: false, toStream: false, realOutfall: false, ...(shore || city ? {} : { inletFine: [] }) });
     delete node.shore;
     outNodes.push(out);
-    outPipes.push({ name: 'C' + outPipes.length, from: k, to: outNodes.length - 1, L, D, Q, S, inOffset: 0, outOffset: 0, offsite: boundary,
-      area: ins.reduce((s, q) => s + q.area, 0) });
+    outPipes.push({ name: 'C' + outPipes.length, from: k, to: outNodes.length - 1, L, D: sec ? sec.rise : D, Q, S, inOffset: 0, outOffset: 0, offsite: boundary,
+      area: ins.reduce((s, q) => s + q.area, 0),
+      ...(sec ? { citySection: true, shape: sec.shape, W: sec.shape === 'CIRCULAR' ? 0 : sec.span, barrels: sec.barrels } : {}) });
   }
 }
 
@@ -469,8 +587,47 @@ export const ROUTING_DEFAULTS = Object.freeze({ routingStep: 1, variableStep: 0.
 const ROUTING_CHOICES = { surcharge: ['SLOT', 'EXTRAN'], inertialDamping: ['PARTIAL', 'FULL', 'NONE'], normalFlowLimited: ['BOTH', 'SLOPE', 'FROUDE'] };
 
 /** SWMM 5 .inp for the network, metric (CMS), dynamic wave. Coordinates in the grid's UTM CRS. */
-export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge = 'SLOT', title = 'FloodSim synthetic network', pressurise = false, routing = {}, hotStage = null } = {}) {
+export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge = 'SLOT', title = 'FloodSim synthetic network', pressurise = false, routing = {}, hotStage = null, outfallStub = 0, outfallStubNode = 'junction', gateOrifice = false } = {}) {
   const r = { ...ROUTING_DEFAULTS, routingStep, surcharge, ...routing };
+  // outfallStub (m, compound EXP-2026-501/502): every conduit that ends at an outfall which can see a stage (toStream or a
+  // tideGate outlet) is written as its length minus the stub, a junction, and a stub of that length to the outfall. SWMM
+  // books a conduit's volume from its two end depths; the stage imposed at the outfall end fills that pipe's outfall half
+  // with no flow booked (sandbox: 3, 7, 13 m³ unbooked on 20, 39.5, 80 m pipes). A short stub leaves only its own half.
+  // 0 (the default) writes the network exactly as before. The stubs live in the .inp only (net is not changed).
+  // outfallStubNode (Core EXP-2026-701): 'storage' writes the stub's node as a storage unit with a constant plan area of
+  // minSurfArea. SWMM books a junction's stored water as zero (node.c node_getVolume: a junction's full volume is 0) while
+  // dynwave still raises its depth over minSurfArea, so water held at an always-wet stub junction left the books
+  // (K5 +13 % with a 2 m stub; 1.7 % at 0.12 m², 68 % at 12 m²). 'junction' (default) writes it as before.
+  if (!['junction', 'storage'].includes(outfallStubNode)) throw new Error(`toINP: outfallStubNode must be junction or storage, not ${outfallStubNode}`);
+  if (!(Number.isFinite(outfallStub) && outfallStub >= 0)) throw new Error(`toINP: outfallStub must be a number ≥ 0, not ${outfallStub}`);
+  // gateOrifice (Core EXP-2026-708 A1): SWMM 5.2.4 sets a conduit's outfall-end depth from the imposed stage even while
+  // the outfall's flap gate is shut, so the tide fills the outlet half of the last pipe behind a shut gate and the
+  // manholes upstream back up early (single pipe: 0.94 m vs 0.45 m for a dead end). With gateOrifice every gated outfall
+  // is written as a junction <name>_g at its invert, the links into it ending there, a flap-gated SIDE orifice <name>_G
+  // (Cd 0.65, sized so Cd x area = the incoming pipes' full area: one velocity head when open) and the outfall itself,
+  // under its own name, ungated. The stage then acts only on the orifice. false (the default) writes the network as before.
+  const gates = new Map(); // outfall index -> { jn, on, inv, depth, rise, span, p }
+  if (gateOrifice) net.nodes.forEach((o, i) => {
+    if (!o.outfall || !o.gated) return;
+    const ins = net.pipes.filter(q => q.to === i); if (!ins.length) return;
+    let area = 0, rise = 0, rim = o.invert + 0.1;
+    for (const q of ins) {
+      const H = q.xs ? Number(q.xs.g[0]) || 0 : q.D ?? 0, W = q.xs ? Number(q.xs.g[1]) || H : q.W || H;
+      const shape = q.xs?.shape ?? q.shape ?? 'CIRCULAR', a = q.kind === 'outlet' ? 1 : shape === 'CIRCULAR' ? Math.PI / 4 * H * H : /^RECT/.test(shape) ? H * W : Math.PI / 4 * H * W; // other shapes: the ellipse in H x W
+      area += (q.barrels ?? q.xs?.barrels ?? 1) * a; rise = Math.max(rise, q.kind === 'outlet' ? 1 : H);
+      const up = net.nodes[q.from]; rim = Math.max(rim, up.invert + (up.depth ?? 0), o.invert + (q.outOffset ?? 0) + H + 0.1);
+    }
+    if (!(rise > 0 && area > 0)) return;
+    gates.set(i, { jn: `${o.name}_g`, on: `${o.name}_G`, inv: o.invert, depth: rim - o.invert, rise, span: area / 0.65 / rise, p: o.p });
+  });
+  const toName = (q) => (gates.has(q.to) ? gates.get(q.to).jn : net.nodes[q.to].name);
+  const stubs = new Map(); // conduit -> { jn: junction name, inv, depth, p }
+  if (outfallStub > 0) for (const q of net.pipes) {
+    const o = net.nodes[q.to], a = net.nodes[q.from];
+    if (q.kind != null || !o.outfall || !(o.toStream || o.tideGate) || !(q.L > 2 * outfallStub) || gates.has(q.to)) continue;
+    const inv = o.invert + (q.outOffset ?? 0), rim = Math.max(a.invert + (a.depth ?? 0), inv + (q.D ?? 0) + 0.1), f = outfallStub / q.L;
+    stubs.set(q, { jn: `${o.name}_s${stubs.size}`, inv, depth: rim - inv, p: [o.p[0] + (a.p[0] - o.p[0]) * f, o.p[1] + (a.p[1] - o.p[1]) * f] });
+  }
   for (const [k, ok] of Object.entries(ROUTING_CHOICES)) if (!ok.includes(r[k])) throw new Error(`toINP: ${k} must be one of ${ok.join(', ')}, not ${r[k]}`);
   for (const k of ['routingStep', 'variableStep', 'minSurfArea', 'headTol', 'maxTrials', 'minSlope']) if (!(Number.isFinite(r[k]) && r[k] >= 0)) throw new Error(`toINP: ${k} must be a number ≥ 0, not ${r[k]}`);
   if (!(r.routingStep > 0 && r.minSurfArea > 0 && r.headTol > 0 && r.maxTrials >= 1)) throw new Error('toINP: the routing step, node area, head tolerance and trials must be above 0');
@@ -503,32 +660,49 @@ export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge 
   }
   const init = (n, i) => (hot[i] ? f3(Math.max(0, Math.min(hotStage - n.invert, n.depth))) : '0');
   net.nodes.forEach((n, i) => { if (!n.outfall && !n.storageArea) L.push(`${pad(n.name, 16)} ${pad(f3(n.invert), 10)} ${pad(f3(n.depth), 10)} ${pad(init(n, i), 10)} ${pad(surDepth, 10)} 0`); });
+  const stubInit = (t) => (hotStage != null && Number.isFinite(hotStage) ? f3(Math.max(0, Math.min(hotStage - t.inv, t.depth))) : '0');
+  for (const [, t] of gates) L.push(`${pad(t.jn, 16)} ${pad(f3(t.inv), 10)} ${pad(f3(t.depth), 10)} 0          ${pad(surDepth, 10)} 0`);
+  if (outfallStubNode === 'junction') for (const [, t] of stubs) L.push(`${pad(t.jn, 16)} ${pad(f3(t.inv), 10)} ${pad(f3(t.depth), 10)} ${pad(stubInit(t), 10)} ${pad(surDepth, 10)} 0`);
+  const stubStore = outfallStubNode === 'storage' && stubs.size > 0;
   if (net.nodes.some(n => n.storageArea)) { // tanks: constant plan area over the manhole depth (FUNCTIONAL A = 0 + 0·d^0 + C)
     L.push('', '[STORAGE]', ';;Name           Elev.      MaxDepth   InitDepth  Shape      Curve/Params                    SurDepth  Fevap');
     for (const n of net.nodes) if (n.storageArea) L.push(`${pad(n.name, 16)} ${pad(f3(n.invert), 10)} ${pad(f3(n.depth), 10)} 0          FUNCTIONAL 0          0          ${pad(f3(n.storageArea), 10)} ${pad(surDepth, 9)} 0`);
   }
+  if (stubStore && !net.nodes.some(n => n.storageArea)) L.push('', '[STORAGE]', ';;Name           Elev.      MaxDepth   InitDepth  Shape      Curve/Params                    SurDepth  Fevap');
+  if (stubStore) for (const [, t] of stubs) L.push(`${pad(t.jn, 16)} ${pad(f3(t.inv), 10)} ${pad(f3(t.depth), 10)} ${pad(stubInit(t), 10)} FUNCTIONAL 0          0          ${pad(f3(r.minSurfArea), 10)} ${pad(surDepth, 9)} 0`);
   L.push('', '[OUTFALLS]', ';;Name           Elevation  Type       Stage Data       Gated');
-  for (const n of net.nodes) if (n.outfall) L.push(`${pad(n.name, 16)} ${pad(f3(n.invert), 10)} ${pad(n.outfallType ?? 'FREE', 10)}                  ${n.gated ? 'YES' : 'NO'}`);
+  for (const n of net.nodes) if (n.outfall) L.push(`${pad(n.name, 16)} ${pad(f3(n.invert), 10)} ${pad(n.outfallType ?? 'FREE', 10)}                  ${n.gated && !gates.has(net.nodes.indexOf(n)) ? 'YES' : 'NO'}`);
   // combined sewers (src/cso.js): dry-weather flow at the manholes on the local-time pattern, the pipes starting with it
   const dwf = net.dwfOn && net.nodes.some(n => n.dwf > 0), pat = dwf ? rotated(net.dwfStartHour ?? 0) : null, q0 = dwf ? dwfAbove(net).map(v => v * pat[0]) : null;
   const conduits = net.pipes.filter(q => q.kind == null), weirs = net.pipes.filter(q => q.kind === 'weir'), outlets = net.pipes.filter(q => q.kind === 'outlet');
   L.push('', '[CONDUITS]', ';;Name           From Node        To Node          Length     Roughness  InOffset   OutOffset  InitFlow   MaxFlow');
-  for (const q of conduits) L.push(`${pad(q.name, 16)} ${pad(net.nodes[q.from].name, 16)} ${pad(net.nodes[q.to].name, 16)} ${pad(f3(q.L), 10)} ${pad(q.n ?? net.opts.n, 10)} ${pad(f3(q.inOffset), 10)} ${pad(f3(q.outOffset), 10)} ${pad(q0 ? (+q0[q.from].toPrecision(4)) : 0, 10)} 0`);
+  for (const q of conduits) {
+    const t = stubs.get(q), qi = q0 ? (+q0[q.from].toPrecision(4)) : 0;
+    if (!t) { L.push(`${pad(q.name, 16)} ${pad(net.nodes[q.from].name, 16)} ${pad(toName(q), 16)} ${pad(f3(q.L), 10)} ${pad(q.n ?? net.opts.n, 10)} ${pad(f3(q.inOffset), 10)} ${pad(f3(q.outOffset), 10)} ${pad(qi, 10)} 0`); continue; }
+    L.push(`${pad(q.name, 16)} ${pad(net.nodes[q.from].name, 16)} ${pad(t.jn, 16)} ${pad(f3(q.L - outfallStub), 10)} ${pad(q.n ?? net.opts.n, 10)} ${pad(f3(q.inOffset), 10)} ${pad(f3(0), 10)} ${pad(qi, 10)} 0`);
+    L.push(`${pad(q.name + '_s', 16)} ${pad(t.jn, 16)} ${pad(net.nodes[q.to].name, 16)} ${pad(f3(outfallStub), 10)} ${pad(q.n ?? net.opts.n, 10)} ${pad(f3(0), 10)} ${pad(f3(q.outOffset ?? 0), 10)} ${pad(qi, 10)} 0`);
+  }
   if (weirs.length) { // regulators: the overflow weir and the interceptor outlet's rating (flow up to its capacity)
     L.push('', '[WEIRS]', ';;Name           From Node        To Node          Type         CrestHt    Qcoeff     Gated    EndCon   EndCoeff   Surcharge');
-    for (const q of weirs) L.push(`${pad(q.name, 16)} ${pad(net.nodes[q.from].name, 16)} ${pad(net.nodes[q.to].name, 16)} TRANSVERSE   ${pad(f3(q.crest), 10)} 1.84       NO       0        0          YES`);
+    for (const q of weirs) L.push(`${pad(q.name, 16)} ${pad(net.nodes[q.from].name, 16)} ${pad(toName(q), 16)} TRANSVERSE   ${pad(f3(q.crest), 10)} 1.84       NO       0        0          YES`);
   }
   if (outlets.length) {
     L.push('', '[OUTLETS]', ';;Name           From Node        To Node          Offset     Type            QTable/Qcoeff    Qexpon     Gated');
-    for (const q of outlets) L.push(`${pad(q.name, 16)} ${pad(net.nodes[q.from].name, 16)} ${pad(net.nodes[q.to].name, 16)} 0          TABULAR/DEPTH   ${pad('CRV_' + q.name, 16)}            NO`);
+    for (const q of outlets) L.push(`${pad(q.name, 16)} ${pad(net.nodes[q.from].name, 16)} ${pad(toName(q), 16)} 0          TABULAR/DEPTH   ${pad('CRV_' + q.name, 16)}            NO`);
+  }
+  if (gates.size) {
+    L.push('', '[ORIFICES]', ';;Name           From Node        To Node          Type         Offset     Qcoeff     Gated    CloseTime');
+    for (const [i, t] of gates) L.push(`${pad(t.on, 16)} ${pad(t.jn, 16)} ${pad(net.nodes[i].name, 16)} SIDE         0          0.65       YES      0`);
   }
   L.push('', '[XSECTIONS]', ';;Link           Shape        Geom1            Geom2      Geom3      Geom4      Barrels');
+  for (const [, t] of gates) L.push(`${pad(t.on, 16)} RECT_CLOSED  ${pad(+t.rise.toFixed(3), 16)} ${pad(+t.span.toFixed(3), 10)} 0          0`);
   // a conduit with a native section (realNetwork `nativeSections`, src/swmm-xsect.js) writes its own shape, geometry and
   // HDS-5 culvert code; every other conduit writes the legacy circle or box exactly as before
   const g = (v) => (typeof v === 'number' ? +v.toFixed(4) : v);
-  for (const q of conduits) L.push(q.xs
-    ? `${pad(q.name, 16)} ${pad(q.xs.shape, 12)} ${pad(g(q.xs.g[0]), 16)} ${pad(g(q.xs.g[1]), 10)} ${pad(g(q.xs.g[2]), 10)} ${pad(g(q.xs.g[3]), 10)} ${q.xs.barrels ?? 1}${q.xs.culvert ? `          ${q.xs.culvert}` : ''}`
-    : `${pad(q.name, 16)} ${pad(q.shape ?? 'CIRCULAR', 12)} ${pad(+q.D.toFixed(3), 16)} ${pad(+(q.W ?? 0).toFixed(3), 10)} 0          0          ${q.barrels ?? 1}`);
+  const xsLine = (q, name) => (q.xs
+    ? `${pad(name, 16)} ${pad(q.xs.shape, 12)} ${pad(g(q.xs.g[0]), 16)} ${pad(g(q.xs.g[1]), 10)} ${pad(g(q.xs.g[2]), 10)} ${pad(g(q.xs.g[3]), 10)} ${q.xs.barrels ?? 1}${q.xs.culvert ? `          ${q.xs.culvert}` : ''}`
+    : `${pad(name, 16)} ${pad(q.shape ?? 'CIRCULAR', 12)} ${pad(+q.D.toFixed(3), 16)} ${pad(+(q.W ?? 0).toFixed(3), 10)} 0          0          ${q.barrels ?? 1}`);
+  for (const q of conduits) { L.push(xsLine(q, q.name)); if (stubs.has(q)) L.push(xsLine(q, q.name + '_s')); }
   for (const q of weirs) L.push(`${pad(q.name, 16)} RECT_OPEN    ${pad(+q.D.toFixed(3), 16)} ${pad(+q.W.toFixed(3), 10)} 0          0`);
   const lossy = conduits.filter(q => q.xs?.loss), shaped = conduits.filter(q => q.xs?.curve);
   if (lossy.length) {
@@ -548,7 +722,7 @@ export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge 
   }
   L.push('', '[REPORT]', 'INPUT NO', 'CONTROLS NO', 'SUBCATCHMENTS NONE', 'NODES NONE', 'LINKS NONE', '');
   L.push('[COORDINATES]', ';;Node           X-Coord            Y-Coord');
-  for (const n of net.nodes) L.push(`${pad(n.name, 16)} ${(fine.x0 + n.p[0] * fine.dx).toFixed(2)} ${(fine.y1 - n.p[1] * fine.dx).toFixed(2)}`);
+  for (const n of [...net.nodes, ...[...stubs.values(), ...gates.values()].map(t => ({ name: t.jn, p: t.p }))]) L.push(`${pad(n.name, 16)} ${(fine.x0 + n.p[0] * fine.dx).toFixed(2)} ${(fine.y1 - n.p[1] * fine.dx).toFixed(2)}`);
   L.push('');
   return L.join('\n');
 }

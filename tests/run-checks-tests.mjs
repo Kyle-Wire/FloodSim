@@ -110,5 +110,13 @@ const near = (a, b, tol) => Math.abs(a - b) <= tol;
   check('batch: rain + 10 % runs on design storms only', jobs.length === 5 && !jobs.some(j => j.storm.stormSrc === 'current' && j.variant.key === 'rain+10'), jobs.map(j => j.label).join(' | '));
 }
 
+{ // Core cycle 5 (tidal EXP-305): a storm a run must refuse before the GPU gate
+  const P = B.stormProblem, ok = { depth: [0, 0, 0], durationMin: 15, total: 0 };
+  check('storm check: no storm refused, the historic note carried', /historic event did not load \(NWIS 502\)/.test(P(null, { stormSrc: 'hist', histNote: 'NWIS 502' }) ?? ''));
+  check('storm check: empty, non-numeric or zero-length storms refused', P({ depth: [], durationMin: 0 }) && P({ depth: [1, NaN], durationMin: 10 }) && P({ depth: [1], durationMin: 0 }));
+  check('storm check: a tide-only replay (zero rain + water level) passes', P({ ...ok, wl: { v: [0.4, 0.6, null] } }) === null && P(ok) === null);
+  check('storm check: a water level with no readings refused', !!P({ ...ok, wl: { v: [null, null] } }));
+}
+
 console.log(fails ? `\n${fails} FAILED` : '\nall checks tests passed');
 process.exit(fails ? 1 : 0);
