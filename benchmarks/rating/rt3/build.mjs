@@ -44,6 +44,10 @@ export function peakLevel(id, plus = 0) {
 // in that file, its counted peaks (no qualifier on 00060 or 00065, a flow and a stage, 0.5 <= Q/Q2 <= 2) join the direct measurements
 // at or above Q2/2 as the high-flow set: the >= 3 check, the 3 log-spaced steps (the set's lowest to highest flow) and hTop (the set's
 // highest stage, NAVD88) use it. A site not in the file builds as unset.
+// EXP-2026-121, opt-in (unset: the build is unchanged): RT_BACKWATER_DS="3" sets the downstream length to that many D/S instead of
+// RT-2's 5 D/S. The 2000 m minimum and the stem's end still apply; the hold follows the new reach length by the same rule.
+const BW_DS = process.env.RT_BACKWATER_DS ? Number(process.env.RT_BACKWATER_DS) : 5;
+if (!(BW_DS > 0)) throw new Error('RT_BACKWATER_DS takes a positive number of D/S lengths');
 const PEAKREF = process.env.RT_PEAKREF ? JSON.parse(fs.readFileSync(process.env.RT_PEAKREF, 'utf8')) : null;
 export function peakSet(id) {
   const e = PEAKREF?.sites?.find(x => x.id === id); if (!e?.peaks?.rows) return null;
@@ -169,7 +173,7 @@ export async function planSite(site) {
   const fit = (lo, hi) => { const q = prof.filter(([s]) => s >= lo && s <= hi), n = q.length, mx = q.reduce((a, b) => a + b[0], 0) / n, my = q.reduce((a, b) => a + b[1], 0) / n;
     return -q.reduce((a, b) => a + (b[0] - mx) * (b[1] - my), 0) / q.reduce((a, b) => a + (b[0] - mx) ** 2, 0); };
   const S = Math.max(1e-4, fit(0, 2000));
-  const Lbw = 5 * bf.D / S, Ldn = Math.min(sMax, Math.max(2000, Lbw)) + extend;
+  const Lbw = BW_DS * bf.D / S, Ldn = Math.min(sMax, Math.max(2000, Lbw)) + extend;   // BW_DS 5 unless RT_BACKWATER_DS (EXP-2026-121)
   // corridor: each 50 m, out from the line on each side until the ground stands 1.5 m above the highest measured
   // level carried along the slope, plus 30 m; at least 60 m
   const pk = PEAKREF ? peakSet(site.id) : null;   // EXP-2026-119 (null: unchanged)

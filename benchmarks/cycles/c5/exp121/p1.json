@@ -1,0 +1,99 @@
+{
+ "experiment": "FloodSim/EXP-2026-121",
+ "made": "2026-12-16T05:53:33.812Z",
+ "site": {
+  "id": "01410784",
+  "name": "Great Egg Harbor River near Sicklerville",
+  "region": "camden-nj",
+  "stage": "passed",
+  "reached": "d",
+  "reason": null,
+  "structures": {
+   "comid": 9433571,
+   "lineKm": [
+    -2.53,
+    3.96
+   ],
+   "found": [
+    {
+     "kind": "bridge",
+     "name": "Williamstown Road",
+     "what": "primary",
+     "s": 8
+    },
+    {
+     "kind": "joins",
+     "name": "",
+     "what": "river",
+     "s": 3807
+    }
+   ],
+   "error": null,
+   "ok": true,
+   "why": null,
+   "up": 1000,
+   "joinM": null
+  },
+  "p1": {
+   "pass": true,
+   "why": null,
+   "boxCells": 6921532,
+   "maxHalfWidthM": 1198,
+   "edgeLow": 0,
+   "widened": 119,
+   "corridorM2": 4419208,
+   "upM": 1000,
+   "downM": 2000,
+   "entrySide": "north",
+   "crossBack": 0,
+   "ringCross": 0,
+   "sectionCheck": {
+    "gauge": [
+     -5
+    ],
+    "outlet": [
+     5
+    ]
+   },
+   "edge": {
+    "side": "north",
+    "inflowInFromSideM": 0.1,
+    "crossing": {
+     "offFromInflowM": 0.1,
+     "chainageM": -947
+    },
+    "inflowInRing": true,
+    "ok": true
+   },
+   "holdMin": 300,
+   "totalH": 25,
+   "steps": 3,
+   "stepFlowsM3s": [
+    14.611,
+    7.163,
+    3.511
+   ],
+   "nMeasurements": 110,
+   "hTop": 36.447984000000005,
+   "ghRange": [
+    35.219640000000005,
+    36.447984000000005
+   ],
+   "gpuH": {
+    "est": 0.64,
+    "lo": 0.46,
+    "hi": 1.03
+   }
+  },
+  "exp121": {
+   "rtBackwaterDs": 3,
+   "steps": [
+    14.611,
+    3.511
+   ],
+   "simulatedH": 20,
+   "rateSPerMCellH": 26.1,
+   "gpuH": 1.17
+  }
+ }
+}

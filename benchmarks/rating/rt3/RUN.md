@@ -31,6 +31,10 @@ into the runner checkout by fast-forward on 5 Dec 2026. A later app change is re
   `rt2/score.mjs` taken from FloodSim eb8ec63 (Core): `outletShare` per step, a reported field only; no steady, threshold or
   verdict change. EXP-120's check loads the scorer in its own process after each run, so the queued runner was not restarted.
 
+- EXP-2026-121, 16 Dec 2026 about 06:00 UTC, before its run: `rt3/build.mjs` gains opt-in `RT_BACKWATER_DS` (downstream length in
+  D/S; unset = 5, the build byte-identical: `cycles/c5/exp121/switchoff.json`). The 2000 m minimum is kept, so 3 D/S (1838 m)
+  builds 2000 m at Sicklerville 01410784.
+
 ## The draw (registration item 3)
 
 - `rt3/draw.mjs` is `rt2/screen.mjs` with the per-state cap at 3. It excludes RT-1 rows and
