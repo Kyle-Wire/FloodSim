@@ -386,7 +386,10 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
   leaves (verifier: mostly outlet pipes of the 32 flap-gated off-site outfalls, 28 behind shut gates in TB) -> Core; peaks
   move -0.04 in, I = CB - TB +0.87 in unchanged. EXP-523 (0.26 GPU h, TB rerun with Core's exchangeLog):
   SWMM-alone replay of the logged inflows +4.44 % vs coupled +4.61 % = the ~390 m3 loss is inside SWMM by the raw line (the
-  replay's fullyCorrectedPct -0.86 % with edge half -441 m3 would read the other way; Core to settle). Compound cycle 4 closed. Lead for the next cycle: the overshoot to near bay level and the -10 % books may be
+  replay's fullyCorrectedPct -0.86 % with edge half -441 m3 would read the other way; Core to settle). Core (16 Dec, PR 103): the line meant raw, but the
+  native per-step replay puts the gap in held tide-gate outfalls dropped to their invert at t = 62 s (sea water behind shut
+  flaps deleted, no flood water lost); fully corrected TB -0.86 %. For tide-gate runs read fullyCorrectedPct; physical fix
+  = EXP-708 A2. Beach 35 books now usable (TB -0.86, CB within 1 %); 520's no-skill verdict stands. Compound cycle 4 closed. Lead for the next cycle: the overshoot to near bay level and the -10 % books may be
   the same fault (big trunks with crowns below MLW filled from the stage); no compound skill claim at Beach 35 until
   books pass. Core (16 Dec): same mechanism as EXP-703/708, outlet-half fill of the two ungated trunks ~555 m3 unbooked
   (O331X ~505, O341X ~49); gated O157X is the separate 708 case. Next-cycle splits, cheapest first: SWMM link volume of the
