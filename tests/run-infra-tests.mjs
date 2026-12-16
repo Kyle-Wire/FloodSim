@@ -43,6 +43,26 @@ const fc = (features) => ({ type: 'FeatureCollection', features });
   check('splitLong on: more inlets on the same streets', c.stats.inlets > a.stats.inlets, `${a.stats.inlets} → ${c.stats.inlets} inlets`);
 }
 
+// ---- gutterDrop guard (FLD-E4, EXP-2026-207): a synthetic grate must not land on a canal bed beside its street node
+{
+  const X = ll(100, 100), tee = [{ line: [ll(100, 180), X], kind: 'residential', width: 8 }, { line: [ll(-5, 100), X, ll(205, 100)], kind: 'residential', width: 8 }];
+  const net = (ff, o) => synthNetwork(g, ff, { roads: tee, waterways: [] }, null, sim, o);
+  const sig = (n) => JSON.stringify([n.nodes.map(q => [q.name, q.p, q.invert, q.ground, q.inletFine]), n.pipes.map(q => [q.from, q.to, q.L, q.D]), n.inlets.map(q => q.fineCell)]);
+  const a = net(f, {}), b = net(f, { gutterDrop: null });
+  check('gutterDrop off (absent or null): the network is identical', sig(a) === sig(b));
+  // the same ground with a kerb gutter 0.15 m down next to the crossroads node and a canal 1.8 m down 2.5 m away
+  const z2 = Float32Array.from(z), f2 = { ...f, z: z2 }, node = a.nodes.find(n => Math.hypot(n.p[0] - 100, n.p[1] - 100) < 1.5);
+  const ni = Math.floor(node.p[0]), nj = Math.floor(node.p[1]), zn = z[nj * 200 + ni], gk = (nj + 1) * 200 + ni, ck = (nj - 2) * 200 + (ni + 2);
+  z2[gk] = zn - 0.15; z2[ck] = zn - 1.8;
+  const u = net(f2, {}), v = net(f2, { gutterDrop: 0.3 }), un = u.nodes.find(n => n.name === node.name), vn = v.nodes.find(n => n.name === node.name);
+  check('no guard: the grate lands on the canal cell', un.gutter === ck, `cell ${un.gutter} (canal ${ck})`);
+  check('gutterDrop 0.3: the grate stays on the kerb gutter', vn.gutter === gk, `cell ${vn.gutter} (gutter ${gk})`);
+  const moved = u.nodes.filter((n, m) => n.gutter !== v.nodes[m].gutter).map(n => n.name), flagged = u.nodes.filter(n => { const k = Math.min(199, Math.max(0, Math.floor(n.p[1]))) * 200 + Math.min(199, Math.max(0, Math.floor(n.p[0]))); /* clamped, as the builder does for edge nodes */ return z2[n.gutter] < z2[k] - 0.3; }).map(n => n.name);
+  check('gutterDrop 0.3 moves exactly the grates more than 0.3 m below their node', JSON.stringify(moved) === JSON.stringify(flagged) && moved.length === 1, `moved ${moved.join(',')}; flagged ${flagged.join(',')}`);
+  const w = net(f, { gutterDrop: 0.3 });
+  check('gutterDrop 0.3 on plain ground (nothing below the floor): identical network', sig(w) === sig(a));
+}
+
 // ---- estimate round trip: street network → layer → tier-1 builder reproduces it
 {
   const X = ll(100, 100); // a crossroads (shared vertex) with streets leaving the area on all four sides

@@ -19,3 +19,20 @@ Champion commit: main ea6fae7   Candidate: branch claude/project-thread-y9ud0b, 
 5. **Cost.** Minutes of cloud CPU, 0 GPU. Standing approval (rule 12). Cheaper test: none.
 
 ## Result (append only, never edit the lines above)
+### Result (16 Dec 2026, ~02:05Z; cloud CPU; src/drainage.js option `gutterDrop` (DESIGN_DEFAULTS null = off), tests/run-infra-tests.mjs)
+| Check | Result |
+|---|---|
+| Option absent vs `null`: network identical (nodes, ground, inletFine, pipes, inlet cells) | PASS |
+| Canal 1.8 m down 2.5 m from the node, no guard: grate on the canal cell | PASS (the fault, reproduced) |
+| Same scene, `gutterDrop: 0.3`: grate on the kerb gutter 0.15 m down | PASS |
+| `gutterDrop: 0.3` moves exactly the grates > 0.3 m below their node | PASS (J1 only; the test's own flag first forgot the builder's edge clamp and named edge outlet O2X too: test fixed, rule unchanged) |
+| `gutterDrop: 0.3` on plain ground: identical network | PASS |
+| `npm test` whole CPU suite | PASS (all 63 suites, cloud, 16 Dec) |
+
+**Pass line: PASS** (all three held). The guard is a candidate only, off by default; nothing in any report changes.
+**Forecast:** held on every line.
+**What was learned.** The fix is small and inert when off. Whether it changes any result is a T3 question for the tidal and
+compound threads (Hamilton Beach, City Island, Beach 84 carry the effect: EXP-205); for ponding it can move at most 1-11
+grates per box that took <= 2.5 % of capture. Same family, not fixed here: real-basin placement (`lowest(g, 1 m)`) has no floor
+either, and the app falls back silently to synthetic inlets when the city utility fetch fails (compound thread, 16 Dec).
+**Next most informative step:** tidal/compound T3 of one Hamilton box with `gutterDrop: 0.3` (their call); ponding: none needed.
