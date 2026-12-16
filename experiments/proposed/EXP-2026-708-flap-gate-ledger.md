@@ -362,3 +362,23 @@ same Inwood record, compound TB523's replay (Edgemere, 30 Oct 2025, 24.6 h, logg
    A pass makes the A9 build + G + gateFlow the candidate for the tidal and compound owners' reruns; vendoring still
    needs the stage-0 miss inside 1 % and CHI D102's steps.
 5. **Cost.** Cloud CPU ~45 min; no GPU, no THE-COW job. Standing approval 12 Dec (T1-T2, DEV), pre-registered here.
+
+## A9 result (append only; 16 Dec 2026 ~20:15Z, cloud CPU ~30 min; `benchmarks/core/exp708/a9/`, patch `../a4/flap-dead-end-a9.patch`)
+**FAIL.** The coupler fault is fixed; the held-tide books are not. Note: property 309 was already SWMM's RPTFLAG, so
+GATEFLOW is 310 (as built; nothing else differs from the proposal).
+- V1 (K5 at 1.3 m) and V2 (K5 at 2.0 m), both rules: every case check passes, including < 2 % of the rain through the
+  shut gate (0.0 m3; A8's read gave 3.9 %), but SWMM books raw +8.7 %, **after shaft water +2.0 %** (line 1 %).
+- V3 (K9, river 20 m3/s): local fails books the same way (+2.2 % after shaft); stage FAILS "sag level = bowl level"
+  (sag dry, 210 of 223 m3 out through the outfall, books -0.7 %). Pre-registration fault, said plainly: at 20 m3/s the
+  river at the outfall stands below the bowl, so the gate SHOULD open and K9's rule does not fit this variant. Counted
+  as a miss as written. The two rules disagree on whether the gate opens here (local held it shut); not chased.
+- V4 (K14 with a 2 h fall), both rules: PASS, books +0.05 %.
+- Regressions on the A9 build: TB523 +0.002 %, windows -1.08 / -0.003 % (unchanged), single pipe stage 1.5 J0 0.4511
+  (control 0.4539) raw -0.52 %, stage 0 -1.70 % (open), falling tide 0.000 %. Not rerun on A9: K5/K9 local (seen),
+  ungated K cases and npm suites (the A9 code adds only property 310 and an off-by-default coupler read).
+- Reading: what is left on a held tide is about 0.3 m3 of 15 m3 through the pipe, in the surcharged pipe end: a real
+  gated pipe end has no shaft, but SWMM still gives the outfall node MIN_SURFAREA (1.2 m2) and lets its depth climb
+  1.2 m above the crown. Booking that column (A7) only moved the error. Next lead (A10, next cycle, proposal first):
+  hold a shut end at the crown while the pipe is full (the end then rises only with the pipe's Preissmann slot, like a
+  closed pipe), scored on fresh held-tide variants with their premises checked against the case rules before running.
+- Loop stops here for this cycle (A8, A9 = two looks plus post hoc traces).

@@ -508,6 +508,21 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
     surge EXP-417 (THE-COW GPU, Westport S7) on-off <= 0.008 mm at marks, <= 1.19 mm on the map; compound EXP-521 on =
     off (but edgemere has no wall-bounded stage side); tidal EXP-314 (Hamilton, sides closed) proposed, awaiting
     approval. No rerun shows a harm; the flip is Kyle's call once tidal 314 is in.
+- **Cycle 8 (16 Dec, thread "Fix shared FloodSim solver faults, cycle 8", branch vvsnm7 on unhx6d = PR 111).**
+  - EXP-2026-708 A8 FAIL (pass line pushed first): A6 SWMM patch + flap-gated outfalls starting at their invert
+    (`startStages(net, stage, { gatedDry: true })`, off). Real Edgemere network, SWMM alone, unseen: tide windows
+    18 Apr 01:00Z -1.08 % (line 1 %) and 19 Apr 14:30Z -0.003 %, compound TB523 replay +0.007 % (vendored, same start:
+    -10.8, -12.0, -7.8 %). Sandbox: falling tides fixed (K7 -1.17 -> -0.04 %, K14 -1.16 -> +0.02 %, K9 stage -3.9 ->
+    +0.3 %); held tide over a shut gate with rain (K5, K9 local) +15.5 % and 3.9 % of the rain put on the channel.
+    Ungated cases identical; npm test 65/65 with the patched wasm.
+  - EXP-2026-708 A9 FAIL: patch A9 (A7's booked end column + toolkit property 310 NODE_GATEFLOW) and coupler option
+    `gateFlow` (off; the coupler read an outfall's INFLOW, i.e. the pipe filling its shut end, as discharge). Rain
+    through a shut gate 3.9 -> 0 %; unseen slow fall V4 PASS +0.05 %; held tides V1 (1.3 m) / V2 (2.0 m) +2.0 % after
+    shaft water (raw +8.7 %), about 0.3 m3: the surcharged shut end still climbs 1.2 m above the crown on SWMM's
+    MIN_SURFAREA. V3 (K9, river 20) stage miss was a variant whose premise did not fit K9's rule (said in the ledger).
+  - Next (A10, proposal first): a shut end held at the crown while the pipe is full; fresh held-tide variants with
+    premises checked; then stage-0 shallow-tide miss (single pipe -1.70 %). Patch stays out of vendor/ (CHI D102).
+    Chart: project files flood-core/09-exp708-a8a9.png. stageEdge: tidal EXP-314 still the only rerun owed.
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads
