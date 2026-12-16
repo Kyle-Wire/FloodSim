@@ -1,6 +1,6 @@
 # EXP-2026-523: Beach 35 TB522 rerun with the coupler exchange log, for Core's SWMM-alone replay (where are the ~390 m3 lost?)  (short proposal, T3)
 
-Model / component: FloodSim coupled 2D + SWMM books   Owner: compound (runs it for Core EXP-2026-713 A2)   Date: 16 Dec 2026   Status: Proposed
+Model / component: FloodSim coupled 2D + SWMM books   Owner: compound (runs it for Core EXP-2026-713 A2)   Date: 16 Dec 2026   Status: Approved (coordinator 16 Dec 12:58Z, ref "coordinator approval 16 Dec 12:58Z, compound thread"; TB only, cap 0.5 GPU h)
 Champion: TB522 (startStage on; SWMM continuity +4.61 %, combined +0.086 %)   Candidate: the same run + `--param exchangeLog=60` (Core fkopqq 90a5825, merged into boska2 821232e; logging only)   Flood type: compound   Bucket: DEV (30 Oct 2025, already spent in 520/522)   Region: new-york-ny (gate D)
 
 Why this and not a lighter test: CPU reconstruction from the saved 522 outputs (EXP-522 post-hoc section) rules out the edge half (-4 m3) and caps the shaft term at <= 85 m3. Core's zero-step native check says startStage books correctly. What remains (~390 m3 lost in TB) can't be told apart without the time-resolved lateral inflows, and the saved runs keep totals only. No CPU route gives them.
