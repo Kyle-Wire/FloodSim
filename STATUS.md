@@ -224,7 +224,7 @@ Owner: the compound thread (last: "Build and test compound flooding"). Record: `
 - Owed: sandbox case for thin-sheet tide advance over a flat street (102nd St).
 
 ## Sea-level rise
-Owner: the sea-level rise thread of the current cycle. Cycle 1 CLOSED 12 Dec 2026; **cycle 2 ("Improve sea-level rise flooding, cycle 2") CLOSED 16 Dec 2026** after EXP 602-605. Record: `benchmarks/slr/FASTLOOP.md` (A1-A7), experiments 600-606.
+Owner: the sea-level rise thread of the current cycle. Cycle 1 CLOSED 12 Dec 2026; cycle 2 CLOSED 16 Dec 2026 after EXP 602-605; **cycle 3 ("Improve sea-level rise flooding, cycle 3") CLOSED 16 Dec 2026** after EXP 606-609 (closed early: pause for the company operating system rollout). Record: `benchmarks/slr/FASTLOOP.md` (A1-A7), experiments 600-609.
 
 Cycle 2 (12-16 Dec 2026)
 - EXP-2026-602 (T1/T2 CPU, 0 GPU): is L1's slow fill over a 5 cm lip physics or numerics? Both. FAIL on the short-crest
@@ -245,23 +245,45 @@ Cycle 2 (12-16 Dec 2026)
   what is slow, either physics or the thin-film numerics (F26 `thinFilm`, off by default, not tested here).
 - Cycle 2 in one line: L1's dry site is a slow fill on the flat field behind the rim, reproduced by the champion; not the
   outlets (cycle 1), not the lip shape or FLD-E6 (602-603), not missing head (604), not infiltration or the GPU (605).
-- NEXT (top lead for cycle 3): EXP-2026-606 proposed, case A with `thinFilm` (CPU ~1 h, standing approval). Pass ≥ 2×
-  → recommend `thinFilm` for tide-on-land runs + GPU parity (Core); < 1.3× → treat as physics and write the report rule
-  (bathtub = upper bound for holds shorter than the fill time) with a fill-time estimate per hollow.
+- (Cycle 2's top lead, EXP-606, ran in cycle 3: below.)
+
+Cycle 3 (16 Dec 2026): is L1's slow fill physics or numerics? **Physics** (of the shallow-water equations on this lidar).
+- EXP-2026-607 (T1, planted, cloud CPU): on a flat Manning strip fed 5-9 cm deep the champion's wet front is 0.97-0.98 of an
+  independent zero-inertia reference at 1-2 h (`benchmarks/slr/sandbox/refs/zeroinertia.mjs`); `thinFilm` identical.
+  A flat field is crossed in minutes (front ∝ t^(2/3)); ±2/±5 cm planted bumps slow it 0.82/0.57×. PASS.
+- EXP-2026-608 (T0): no internal sills. 98 % of the hollow's 20,391 m³ lies behind the rim's low point (1.866 m, 127 of
+  355 rim faces, 4.4 cm head); a quarter of the hollow is a plateau above 1.851 m. Sill hypothesis FAIL.
+- EXP-2026-609 (T2, cloud CPU 9 min): an independent local-inertial model (de Almeida et al. 2012, numpy,
+  `refs/inertial2d.py`; planted check +0.6 %) on the same hollow, lake and n puts 431 m³ in at 2 h vs the champion's 341
+  (1.26×) with the same wet share by distance (within 0.05). PASS (physics): a few-cm sheet held back by friction across
+  the plateau, which the 603/608 weir estimates (~2 m³/s) left out. Fill ~4 days of held lake at n 0.035 (n 0.02: 728 m³,
+  ~2.3 days; n 0.07: 231 m³, ~7 days).
+- EXP-2026-606 (T2, cloud CPU): champion + `thinFilm` on the real hollow: 225 m³ at 2 h vs 341 (0.66×):
+  `thinFilm` makes the fill a third slower, so it is NOT the cause and is not recommended for tide-on-land runs (why it
+  slows here is a question for Core).
+- Cycle 3 in one line: the dry L1 site is real slow filling of a flat plateau behind a long low rim. The bathtub level
+  is the upper bound for any hold shorter than the hollow's fill time (days here). Not the solver, not `thinFilm`.
+- For Core (minor): the champion runs ~20 % slower than the independent reference on real 1 m lidar (2-3 % on the flat
+  strip). Not what keeps the site dry; worth a look in a wet/dry audit.
+- NEXT (when a tide-on-land place enters a report; none in PA/NJ yet): write the report rule. A held tide or lake above a
+  spill only reaches still water if the hold outlasts the fill time. Estimate fill time per hollow with
+  `refs/inertial2d.py` (minutes on CPU) at two n values, and show the range.
 
 
 Final state
 - Tide-gauge still water: passes held-out (slr-test1, 12 gauges; TEST spent, no SEALED set drawn). Report record F8 is gauge-based; the Philadelphia samples are not reached by the tide.
 - Tide on land (LaPlace box, `coastSpill` 1.76): EXP-2026-601 (drains off, verified) passes at a lake 0.8 m above the lowest way in (L2: site 1.087 vs 1.09 m still water) and fails within 12 h at 5 cm above it (L1). The site hollow was still filling at ~1.2 cm/h, so roughly a week to still water. Elsewhere the run matches the fill (81 % of the mismatch is one patch at the site). Near a spill level, bathtub is the upper bound for a finite hold.
 - Free off-site outlets below the tide are a sink (FLD-E1): the `shoreOutfalls` gate holds level but leaks at start-up (FLD-E5, EXP-2026-600). Tide-on-land runs use drains off until FLD-E5 is fixed.
-- Nothing kept or pinned from this cycle. No engine code changed (sandbox `benchmarks/slr/sandbox/run.mjs` added).
+- Nothing kept or pinned. No engine code changed (sandboxes only: `benchmarks/slr/sandbox/`, incl. cycle 3's `sheet.mjs`, `sills.py`, `refs/`).
+- Near a spill, the slow fill behind a flat rim is physics (EXP-609): L1's dry site is what a 12 h hold really does there.
 
 Open leads (owner if not this type)
 - FLD-E5 gated outfall: start-up forward leak (Core) and SWMM books on tide outfalls (Core EXP-70x; no stub variant fit for runs).
 - FLD-E2 tide-edge surface books, GPU only so far (Core).
 - Start-up wave (5.6 cm overshoot, no surface `stageRamp`). Infiltration under a held tide: small for the fill (605).
 - FLD-E6 shallow overflow starved at bed steps (Core): matters where 1 m lidar puts steps several times the head before a spill.
-- EXP-2026-606 thin-film fill (above).
+- Report rule for holds shorter than a hollow's fill time (cycle 3, NEXT above).
+- Champion ~20 % slower than an independent inertial reference on real lidar (EXP-609; Core, minor).
 
 What would reopen it
 - A place with tide edge cells (edgeCells > 0) entering a report (Louisiana tract, any coastal order), or a buyer-facing sea-level claim needing a SEALED gauge read.

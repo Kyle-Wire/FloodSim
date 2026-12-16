@@ -1,6 +1,6 @@
 # EXP-2026-608: Is the LaPlace hollow fed through internal sills with only 1-2 cm of head?  (short proposal, T0)
 
-Model / component: FloodSim, real terrain behind the LaPlace rim (sea-level rise)   Owner (thread): "Improve sea-level rise flooding, cycle 3"   Date: 16 Dec 2026   Status: Proposed (standing approval, rule 12)
+Model / component: FloodSim, real terrain behind the LaPlace rim (sea-level rise)   Owner (thread): "Improve sea-level rise flooding, cycle 3"   Date: 16 Dec 2026   Status: Done (standing approval, rule 12)
 Champion commit: `main` ea6fae7 (no engine run)   Candidate: none   Flood type: sea-level rise
 
 Background. 607 (written up beside this): on a smooth horizontal strip the champion advances a 5-9 cm sheet 360-570 m in

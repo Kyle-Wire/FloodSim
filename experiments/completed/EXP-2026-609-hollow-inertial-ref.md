@@ -1,6 +1,6 @@
 # EXP-2026-609: Does an independent 2D model fill the real LaPlace hollow faster than the champion?  (short proposal, T2)
 
-Model / component: FloodSim, surface solver on real terrain behind a spill (sea-level rise)   Owner (thread): "Improve sea-level rise flooding, cycle 3"   Date: 16 Dec 2026   Status: Proposed (standing approval, rule 12)
+Model / component: FloodSim, surface solver on real terrain behind a spill (sea-level rise)   Owner (thread): "Improve sea-level rise flooding, cycle 3"   Date: 16 Dec 2026   Status: Done (standing approval, rule 12)
 Champion commit: `main` ea6fae7 (605's numbers; no new champion run)   Candidate: none   Flood type: sea-level rise
 
 Background. 605: champion puts 341 m³ into the hollow in 2 h (rim held at 1.91 m, n 0.035, no infiltration). 607: on flat

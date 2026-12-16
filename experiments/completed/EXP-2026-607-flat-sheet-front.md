@@ -1,6 +1,6 @@
 # EXP-2026-607: Does the solver advance a thin sheet across flat ground as fast as the physics says?  (short proposal, T1)
 
-Model / component: FloodSim, shallow sheet flow on flat ground (sea-level rise)   Owner (thread): "Improve sea-level rise flooding, cycle 3"   Date: 16 Dec 2026   Status: Proposed (standing approval, rule 12)
+Model / component: FloodSim, shallow sheet flow on flat ground (sea-level rise)   Owner (thread): "Improve sea-level rise flooding, cycle 3"   Date: 16 Dec 2026   Status: Done (standing approval, rule 12)
 Champion commit: `main` ea6fae7 solver (CPU reference)   Candidate: none (champion, and champion + `thinFilm` reported alongside)   Flood type: sea-level rise
 
 Background. 605 reproduced L1's slow fill on the CPU: wet share 0.92 just behind the rim, 0.38 at 10-20 m and 0.16 at
