@@ -29,4 +29,8 @@ Why this and not a lighter test: EXP-516/517/519 answer rain share in the networ
 ## A4 (16 Dec 2026 ~02:50Z, before any build or run; replaces A2's gutterDrop item)
 - gutterDrop OFF for CB and TB. Reasons, all seen before any run: (1) the app cannot set it (PR 88 has it only as a src/drainage.js option, no input in map.html/map.js; 310's build used a scratch hook), so it would need new code on the run branch; (2) 310 shows it moves only synthetic gutter points (J341, J274, J326), none on the J225 path, and leaves the six flagged real basins (J216 etc.) where they are, so turning it on does not address what 310 flagged. The run build is therefore build B (.inp fe923cc1...c76) and A2's two-build identity check reduces to that one sha. A3's J216 + J303 grate-share label carries the J216 question instead.
 
+## A5 (16 Dec 2026 ~02:50Z, before any run; Core inputs, printed caveats only, no setting or line change)
+- Core EXP-708: a shut SWMM flap gate under high tide fills its outlet pipe from the stage (manhole 0.49 m too high vs a dead-end control); fix due next Core cycle. The sensor's connected part drains through gated O157X: print O157X's gate state and flow over time and the head at its upstream manhole for CB and TB; if that manhole stands above the tide-only street level near the sensor at any time, label the result "flap-gate fault may apply".
+- Core EXP-710: GPU stage-edge ghosts differ from CPU (up to 3x at a corner cell); stageEdge stays off (not a default). Print the edge-cell distance to the sensor beside the result.
+
 ## Result (append only, never edit the lines above)
