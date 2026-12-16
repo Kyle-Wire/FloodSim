@@ -2093,7 +2093,7 @@ function ensureSolver() {
     if (run.twoWay && routing.surcharge === 'EXTRAN') { routing.surcharge = 'SLOT'; log('EXTRAN cannot be used with two-way exchange (manhole heads swing by metres): this run uses SLOT', 'warn'); }
     run.inp = toINP(run.net, model.fine, { durationS: Math.ceil(tStop() / 60) * 60 + 3600, title: 'FloodSim synthetic network (data tier 2)', pressurise: run.twoWay, routing, hotStage: $('shoreOutfalls')?.checked ? stageAt(run.storm, 0) : null }); // shore outfalls: pipes start at the starting tide (tidal sandbox S2)
     run.swmm.open(run.inp, $('startStage')?.checked ? { outfallStages: startStages(run.net, stageAt(run.storm, 0)) } : {}); // Core EXP-2026-713 (off by default)
-    run.coupler = new Coupler(run.solver, run.net, run.swmm, c.z, { interval: 2, roofArea: run.roofStages ? run.roofStages[0].roofArea ?? run.roof?.roofArea : run.roofEarly?.roofArea ?? run.roof?.roofArea, twoWay: run.twoWay, returns: run.netReturns, nodeArea: routing.minSurfArea, tailwater: run.localTail ? 'local' : 'stage', ...($('stageNet')?.checked && !run.localTail ? { stageReturns: 'net' } : {}), stageRamp: run.localTail && !$('shoreOutfalls')?.checked ? 900 : 0 }); // ramp: benchmarks/compound K12; with shore outfalls the pipes start full (hotStage) and a ramp only moved the surge to its end
+    run.coupler = new Coupler(run.solver, run.net, run.swmm, c.z, { interval: 2, roofArea: run.roofStages ? run.roofStages[0].roofArea ?? run.roof?.roofArea : run.roofEarly?.roofArea ?? run.roof?.roofArea, twoWay: run.twoWay, returns: run.netReturns, nodeArea: routing.minSurfArea, tailwater: run.localTail ? 'local' : 'stage', ...($('stageNet')?.checked && !run.localTail ? { stageReturns: 'net' } : {}), stageRamp: run.localTail && !$('shoreOutfalls')?.checked ? 900 : 0, exchangeLog: Number(new URLSearchParams(location.search).get('exchangeLog')) || 0 }); // exchangeLog (s, URL param, e.g. batch.mjs --param exchangeLog=60): Core EXP-2026-713 A2, exchange.json in the run folder // ramp: benchmarks/compound K12; with shore outfalls the pipes start full (hotStage) and a ramp only moved the surge to its end
     if (run.localTail) log(`Outfalls feel local water: ${run.netReturns?.length ?? 0} outfall cell${run.netReturns?.length === 1 ? '' : 's'} inside the area set their pipes' tailwater and give up what runs back up them${run.coupler.buried.size ? `; ${run.coupler.buried.size} outfall${run.coupler.buried.size === 1 ? ' lies' : 's lie'} buried under the ground of the cell (above the pipe crown) and keep the edge rule` : ''}`, 'ok');
     $('netReadouts').hidden = false;
   }
@@ -2461,7 +2461,7 @@ async function loop(gen) {
     if (s.t >= tStop() - 1e-3) {
       run.playing = false; $('runBtn').textContent = 'Done'; $('runBtn').disabled = true; await readMass();
       if (run.swmm) {
-        run.swmmReport = run.swmm.finish(); run.swmmClosed = true; run.netMass = SWMM.continuity(run.swmmReport);
+        run.swmmReport = run.swmm.finish(); run.swmmClosed = true; run.netMass = SWMM.continuity(run.swmmReport, run.swmm.shaft); // shaft (EXP-701) and outfall-half (EXP-702) terms added as extra fields (correctedPct, edgeHalfM3, fullyCorrectedPct); errorPct is SWMM's own, unchanged (Core EXP-2026-713 A1)
         // combined books: rain − infiltration − edge outflow − pipe outfalls − (surface + network storage), over rain
         // SWMM's external outflow is the outfalls plus any water sent back up through inlets (negative lateral flow)
         // what left through outfalls: SWMM's outflow less what came back up through inlets and what outfalls inside the model put back on the ground
@@ -4786,6 +4786,7 @@ async function runFiles() {
   if (run.gaugeWatch?.gauges.some(gw => gw.wse?.length || (gw.section && gw.series.length))) files.push({ path: 'gauge_cells.json', data: JSON.stringify(gaugeCellsRecord(run)) });
   if (run.pointWatch) files.push({ path: 'watch_points.json', data: JSON.stringify(run.pointWatch.record()) });
   if (run.swmmReport) files.push({ path: 'swmm_report.rpt', data: run.swmmReport });
+  { const x = run.coupler?.exchangeRecord?.(); if (x) files.push({ path: 'exchange.json', data: JSON.stringify(x) }); } // Core EXP-2026-713 A2
   if (run.record) { // the 1 m comparison grids (.f32 + ESRI header), control-line hydrographs, new buildings
     const rec = run.record, hdr = CMP.gridHeader(rec.geo);
     for (const [k, v] of [...Object.entries(rec.grids), ['hazard_arr', rec.hazard]]) files.push({ path: `grids/${k}.f32`, data: CMP.encodeF32(v) }, { path: `grids/${k}.hdr`, data: hdr });
