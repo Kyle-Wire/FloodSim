@@ -58,3 +58,41 @@ Step 0 (commit 9dc0e4c, STEP0.txt): (a) stage tracks the hydrograph within 8 mm 
 Cost now ~4-5 h CPU wall for 6 runs at once (was 2-3 h), 0 GPU; coordinator told. Predictions and pass line unchanged.
 
 ## Result (append only, never edit the lines above)
+### Result (16 Dec 2026, ~10:05Z; THE-COW pond3 f4f4e7c, outputs ae4e6ba/54f6e65 in `benchmarks/pluvial/diag/exp211/`)
+7 runs, ALL_DONE rc 0 at 09:47Z, ~42.7 CPU h, 0 GPU; exp.py recorded approval (relayed coordinator) and finish. All values
+modelled. Script check: L = dip low 3.116 m + a (metres; exp211-coupled.mjs line 120), capped at each outlet's street (5 of
+21 outlets capped at a = 1.00). Charts: device `exp211-low-traces.png`; mine `figures/17-exp211-trunk-head.png` (model
+against the FloodNet trace, `diag/exp211/floodnet-wallabout-2025-10-30.json`).
+
+| arm | reading on datum, in (sensor 18.1) | peak, h | drain at 10 mm, min (sensor 64) | grate backflow, m3 |
+|---|---|---|---|---|
+| free / S (stage at invert) | 0.00 / 0.00 | - | - | 0 |
+| a = 0.35 | 8.82 | 16.35 | 19 | 578 |
+| a = 0.70 | 13.39 | 16.38 | 34 | 3,229 |
+| a = 1.00 | 21.08 | 16.60 | 48 | 6,463 |
+| a = 0.70, no rain | 13.35 | 16.42 | 29 | 3,522 |
+| Linden a = 0.70 (sensor 0) | 19.81 | 16.75 | not drained | 1,673 |
+
+Books: surface closes to <= 1.5e-9 m3 in every run; SWMM continuity -0.07 to +0.03 %, unbooked stage fill <= 11 m3
+(reported, not scored, A2). Gate S vs free 0.00 in (<= 0.5): arms read. No outlet street floods (flood_m3 0 everywhere;
+J110/J114 +3-13 mm are their street caps).
+
+**Pass line. H4-offbox does NOT EXPLAIN Wallabout as written:** at a <= 0.70 m the best is 13.4 in, 4.7 in short of 18.1
+(allowance max(4 in, 25 %) = 4.5 in). **Not DROPPED either:** a = 1.00 meets the peak (21.1 in, +3.0) with a drain time of
+48 min (within a factor 2 of 64). Head needed by interpolation: about dip low + 0.88 m (~4.0 m), at or above the street at
+the box's lowest outlets: a trunk surcharged to the street along the box's south edge.
+**Forecast:** a = 0.35 held (8.8 in 4-9). a = 0.70 MISSED low (13.4, said 14-22) and its drain time MISSED (34 min, said
+90-180: the trunk recession is fast here). a = 1.00 MISSED low (21.1, said 22-34). No-rain control held (13.4 in 10-18):
+at a = 0.70 the trunk sets the whole peak (rain adds 0.04 in). Linden held (rises to 19.8 in on the datum where the sensor
+read 0): a trunk head cannot be applied blind.
+**Post hoc (not a test; the timing was fixed by me in A2, not by data):** the sensor's flood starts at 15.01 h, the same
+minute the model's low first wets in every trunk arm, and peaks at 15.4 h, the end of the peak rain hour. In the model the
+rain-hour bump is only 4-6 in and exists only when the trunk is partly up; the trunk-made peak comes an hour later. So the
+measured water arrives WITH the rain burst. If a full sewer is the cause, it is one that fills within minutes of the burst
+(local capacity: a choke or regulator just downstream), not a slow trunk from a far sewershed.
+**What was learned.** (1) With real basins and free outlets Wallabout reads 0: our drains empty the dip far faster than the
+real ones. (2) A backed-up sewer can supply the missing depth, but needs ~0.9 m of head above the dip, near street level
+at the box edge, and must come with the rain. (3) The same rule floods dry Linden, so any fix must be site evidence, not a
+global setting. Next most informative step: find a measurement of the sewer state that night. NYC Open Data 9pyh-i7a4
+"CSO Discharge Monitoring" and the Citywide Outfalls give the CSO outfall and regulator that Wallabout drains to; whether
+it overflowed on 30 Oct 2025, and when, is an independent check of "full sewer within minutes" (T0, cloud).
