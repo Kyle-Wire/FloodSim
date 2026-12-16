@@ -320,8 +320,14 @@ Owner: "Improve tidal flooding with the fixed drain books" (cycle 4, from 16 Dec
   Chart project files flood-tidal/16-exp312-startstage-books.png.
   EXP-313 (T0, browser): USGS 01311875 manuscript names no 2023 change (radar sensor since Mar 2019, not density
   corrected); the 2 Oct 2023 step stays UNEXPLAINED, A8 flag stays, no more spend on it.
-  EXP-314 (T3 GPU, proposed, cap 1.0 GPU h, waits on coordinator approval): stageEdge off/on on Hamilton (EXP-304 set-up)
-  with Other edges = closed, the wall-bounded tide edge Core needs for the default flip (replaces EXP-311's rethink).
+  EXP-314 (T3, 0.75 GPU h of 1.0, run FLOOD-NYC-20261216-0005): stageEdge off/on on Hamilton (EXP-304 set-up) with Other
+  edges = closed (all four sides walled, 1,674 stage cells). PASS by its rule on (ii)-(iii): the 5 scored sensors' A5
+  peaks E1 - E0 = 0.00 in, combined books -0.020 % both, closed vs free <= 0.03 in. No ghost with it off at low tide
+  (100 % in band); near high water 94 % in band with it off AND on, cell for cell, so stageEdge changed nothing here.
+  Safe for tidal reads; not evidence that it fixes ghosts (Core to check it acts on these cells). EXP-311 retired.
+  Chart flood-tidal/17-exp314-stageedge-walled-hamilton.png; files benchmarks/tidal/c4/exp314/.
+  Cycle 4 CLOSED 16 Dec. Next owner: on Core's fix for the ~50 m3 residual (EXP-312), rerun run312.mjs (cloud, 22 s); a
+  305-r2 with startStage needs a new pass line written with the residual in view. Rockaway step: stop spending.
 - Lessons: build every tidal run with watch_points.json and keep its first checkpoint; time 100 steps on the real box
   before quoting a CPU budget; tideSite has no spike screen (one bad Inwood point found, 30 Oct 2025, none in scored runs).
 
