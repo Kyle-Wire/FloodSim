@@ -18,3 +18,18 @@ Follows EXP-517: (a) met, (b) not met because the city trunk ROC-651 (double 12'
 Core reports PR 81's own T0 (EXP-706, 13 boxes, CHI claude/project-thread-t7ljx6 66751ec docs/validation/exp706/) FAILED its line: DIRECT 1-12 in pipes joined, nodes lost where neighbours both become outfalls, one outfall built at several nodes. Core is writing A1 (DEP storm/combined types only, one node per outfall, no nodes dropped); the edgemere network changes under it (ROC-506, a 4 in DIRECT pipe at J18, goes). This experiment waits for the A1 T0 and will reuse its edgemere build. exp.py: registered, approved (standing), withdrawn "held: waits on Core EXP-706 A1 T0"; it is re-proposed unchanged when A1 lands.
 
 Builds already made on THE-COW before the hold (sparc-scratch\compound-probe\exp518\, worktree FloodSim-cr518 = CR 0dd7e7f + f4a7ce7, build only): with both options, ROC-651 joins J331 at 68.9 m as 2 x 3.89 x 1.83 m (invert -3.084, crown -1.255 m), plus ROC-670 at J341 and ROC-506 at J18. Reproducibility flag: the control build with both options OFF did not reproduce CR (263 nodes / 233 pipes / 0 real outfalls vs 384 / 349 / 1), so before part (b) the options-off build must be shown byte-identical to the CR network (FASTLOOP A3).
+
+### Closed (16 Dec 2026 ~02:20Z, compound cycle 3; part (a) read from Core's EXP-706 A1 T0, nothing run here, no FloodNet depths read)
+
+Source: CHI branch `claude/core-exp706a1-1797385600` 1b36c39, `docs/validation/exp706a1/exp706a1-edgemere.json` and `exp706a1-summary.md` (FloodSim fsgkde f067f6f = PR 81 + A1 + PR 73). That build is A1's code, not the PR 81 head (f4a7ce7) this proposal was written for.
+
+| Part (a) clause | A1 edgemere build B | Verdict |
+|---|---|---|
+| ROC-651 joins J225's tree | J331 at 68.9 m (reach rule). J331 is on J225's tree in the PR 81 build (cycle 2 note); not re-checked on A1's .inp | pass on the join; tree membership to recheck |
+| ROC-640X (ABND) not taken | skipped | pass |
+| 2 barrels 3.89 x 1.83 m | RECT_CLOSED 3.89 x 1.83 x 2, invert -3.08, crown -1.255 m | pass |
+| nothing outside the new outlet changes | ALSO joins ROC-670 (MS4 9' x 4') at J341 (reach) and drops ROC-532 (DIRECT 6 in at J17, A's only join; J17 stays a street node) | **FAIL as worded** |
+
+The reproducibility flag is settled by Core's check (b): options-off A equals the EXP-509 network that EXP-516/517 ran, byte for byte in network sections (the earlier mismatch was the cold-cache synthetic fallback, FASTLOOP A11).
+
+By its own line this proposal ends here: PR 81 as written for does not serve the box unchanged, and no T3 follows from 518. The extra changes are what A1 was designed to do (DIRECT skipped, MS4 joined), and A1 is new code, so the part (b) question is asked again in a new proposal on A1's build, written now before any part (b) number exists: EXP-2026-519. exp.py: 518 stays withdrawn; record finish "closed: (a) fail as worded on A1 build, superseded by 519".
