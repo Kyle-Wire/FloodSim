@@ -1,0 +1,11 @@
+sensor,name,event,obs_in,pred_in,resid_in,cut_share,catch_km2,catch_clipped,hollow_m2,n_buildings,x,y
+BK-ocean-pkwy-avenue-w-20rtno,BK - Ocean Pkwy/Avenue W,2025-10-30,4.45,3.98,-0.47,0.916,1.5247,True,2,24064,587637.2,4494115.0
+BK-utica-ave-rutland-rd-215zzc,BK - Utica Ave/Rutland Rd,2025-10-30,5.04,15.24,10.2,0.885,2.0193,True,577,24464,590356.1,4501636.9
+BK-wallabout-st-throop-ave-19qu40,BK - Wallabout St/Throop Ave,2025-10-30,18.11,4.4,-13.71,0.905,3.8024,True,40,16553,588966.8,4506283.7
+BX-allerton-ave-e-gun-hill-rd-2918u0,BX - E Gun Hill Rd/ Gunther Ave,2025-10-30,0.0,5.75,5.75,0.879,2.9848,True,7556,10709,598243.4,4524342.9
+M-e-108th-st-1st-ave-1vrco0,M - E 108th St/1st Ave,2025-10-30,0.0,3.31,3.31,0.909,2.4865,True,25,5655,589475.8,4516091.2
+M-w-125th-st-12th-ave-1yji80,M - W 125th St/12th Ave,2025-10-30,0.0,3.4,3.4,0.766,0.5185,False,1777,6001,587712.5,4519080.5
+Q-133rd-st-97th-ave-21vxbc,Q - 133rd St/97th Ave,2025-10-30,0.0,1.5,1.5,0.102,0.1485,False,16,29166,600095.9,4505519.6
+Q-51st-ave-jacobus-st-20q7k0,Q - 51st Ave/Jacobus St,2025-10-30,1.14,5.04,3.9,0.919,4.4485,True,95,24709,593914.5,4510120.0
+Q-bell-blvd-northern-blvd-2kxsno,Q - Bell Blvd / Northern Blvd,2025-10-30,11.06,8.31,-2.75,0.092,0.2229,False,24,18683,603880.2,4512891.8
+Q-whitestone-expressway-linden-pl-2kxrqc,Q - Linden Pl/ 28th Ave,2025-10-30,0.0,12.05,12.05,0.917,4.3132,True,50,10787,598418.1,4514103.7

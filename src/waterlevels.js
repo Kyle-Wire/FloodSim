@@ -126,6 +126,27 @@ export async function siteWaterLevel(site, startMs, endMs, fetcher) {
 }
 
 /**
+ * A water level made by FloodSim's own regional surge solve (src/regional-surge.js; coast block source 'regional',
+ * storm surge thread cycle 2), read from a per-box JSON file: { t: [UTC ISO or ms], v: [m NAVD88] } or
+ * { pts: [[t, v], ...] }, plus source, model commit, track id and grid. Same shape out as siteWaterLevel.
+ * → { t, v, station: 'regional', datum, source, regional: { model, track, grid, point } }
+ */
+export function regionalWaterLevel(json, startMs = -Infinity, endMs = Infinity) {
+  const raw = json?.pts ?? (json?.t ?? []).map((t, i) => [t, json.v?.[i]]);
+  const pts = raw.map(([t, v]) => [typeof t === 'number' ? t : Date.parse(t), +v]).filter(([t, v]) => Number.isFinite(t) && Number.isFinite(v) && t >= startMs && t <= endMs).sort((a, b) => a[0] - b[0]);
+  if (pts.length < 2) throw new Error('regional water level: fewer than 2 points in this window');
+  const datum = json.datum ?? 'NAVD88';
+  if (!/NAVD/i.test(datum)) throw new Error(`regional water level: datum ${datum}, NAVD88 required`);
+  return { t: pts.map(p => p[0]), v: pts.map(p => p[1]), station: 'regional', datum: 'NAVD88', source: json.source ?? 'FloodSim regional surge solve',
+    regional: { model: json.model ?? null, track: json.track ?? null, grid: json.grid ?? null, point: json.point ?? null } };
+}
+/** SHA-256 of a text, hex (Web Crypto: browser and Node 19+). */
+export async function sha256Hex(text) {
+  const b = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+
+/**
  * The lidar water surface near a gauge: a 1 m 3DEP patch r metres around it, the 5th-percentile height (the river is
  * the lowest ground near its gauge; gauges sit on banks and bridges).
  */
@@ -310,6 +331,29 @@ export function tidalEdgeCells(c, mask, water, top, { tol = 0.3, side = null } =
 export function cellAt(fine, c, F, lon, lat) {
   const [x, y] = toUTM(lon, lat, fine.zone), I = Math.floor((x - fine.x0) / (fine.dx * F)), J = Math.floor((fine.y1 - y) / (fine.dx * F));
   return I >= 0 && J >= 0 && I < c.nx && J < c.ny ? J * c.nx + I : -1;
+}
+
+/** Why a level gauge's own solver cell k (from cellAt) cannot be watched, or null when it can: off the grid, a wall
+ *  cell (over half building at the solver cell size, src/terrain.js coarsen), or outside the model area polygon. A
+ *  gauge with no watch writes no gauge_cells.json; RT-3 03080000 (EXP-2026-700) ran to the end and was never filed. */
+export function gaugeCellWhy(c, k) {
+  if (k < 0) return 'off the grid';
+  if (!c.mask[k]) return 'its cell is a wall (over half building at this cell size)';
+  if (c.inside && !c.inside[k]) return 'its cell is outside the model area';
+  return null;
+}
+
+/** The open cell inside the area nearest cell k (straight-line distance in cells, ties to the lower index) within r
+ *  cells, or −1. → { k, d } (d in cells). */
+export function nearestOpenCell(c, k, r) {
+  if (k < 0 || !(r >= 1)) return { k: -1, d: Infinity };
+  const i0 = k % c.nx, j0 = (k / c.nx) | 0, R = Math.floor(r); let best = -1, bd = Infinity;
+  for (let j = Math.max(0, j0 - R); j <= Math.min(c.ny - 1, j0 + R); j++) for (let i = Math.max(0, i0 - R); i <= Math.min(c.nx - 1, i0 + R); i++) {
+    const q = j * c.nx + i, d = Math.hypot(i - i0, j - j0);
+    if (d > r || !c.mask[q] || (c.inside && !c.inside[q])) continue;
+    if (d < bd || (d === bd && q < best)) { best = q; bd = d; }
+  }
+  return { k: best, d: best < 0 ? Infinity : bd };
 }
 
 /** The n of `cells` nearest cell k, nearest first. */

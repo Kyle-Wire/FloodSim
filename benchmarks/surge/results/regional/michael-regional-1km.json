@@ -1,0 +1,238 @@
+{
+ "summary": {
+  "tag": "1km",
+  "grid": {
+   "nx": 624,
+   "ny": 432,
+   "dlon": 0.010416666666666666,
+   "source": "NOAA STOFS-3D-Atlantic hgrid.ll (noaa-gestofs-pds _hindcast_archive/STOFS3DAlt/R01a), 4x4 sub-points, mean"
+  },
+  "dt": 3.8542768936926457,
+  "track_rmax": [
+   {
+    "t": "2018-10-09T00:00:00.000Z",
+    "lat": 22.7,
+    "lon": -85.2,
+    "vmax": 85,
+    "pc": 971,
+    "B": 1.51,
+    "rm_km": 28.4,
+    "src": "fit to mean 64-kt radius"
+   },
+   {
+    "t": "2018-10-09T06:00:00.000Z",
+    "lat": 23.7,
+    "lon": -85.8,
+    "vmax": 85,
+    "pc": 973,
+    "B": 1.58,
+    "rm_km": 29.4,
+    "src": "fit to mean 64-kt radius"
+   },
+   {
+    "t": "2018-10-09T12:00:00.000Z",
+    "lat": 24.6,
+    "lon": -86.2,
+    "vmax": 90,
+    "pc": 968,
+    "B": 1.6,
+    "rm_km": 24.9,
+    "src": "fit to mean 64-kt radius"
+   },
+   {
+    "t": "2018-10-09T18:00:00.000Z",
+    "lat": 25.6,
+    "lon": -86.4,
+    "vmax": 100,
+    "pc": 961,
+    "B": 1.73,
+    "rm_km": 24.2,
+    "src": "fit to mean 64-kt radius"
+   },
+   {
+    "t": "2018-10-10T00:00:00.000Z",
+    "lat": 26.6,
+    "lon": -86.5,
+    "vmax": 110,
+    "pc": 952,
+    "B": 1.8,
+    "rm_km": 21.8,
+    "src": "fit to mean 64-kt radius"
+   },
+   {
+    "t": "2018-10-10T06:00:00.000Z",
+    "lat": 27.7,
+    "lon": -86.6,
+    "vmax": 120,
+    "pc": 945,
+    "B": 1.91,
+    "rm_km": 20.7,
+    "src": "fit to mean 64-kt radius"
+   },
+   {
+    "t": "2018-10-10T12:00:00.000Z",
+    "lat": 29,
+    "lon": -86.3,
+    "vmax": 125,
+    "pc": 934,
+    "B": 1.78,
+    "rm_km": 20,
+    "src": "fit to mean 64-kt radius"
+   },
+   {
+    "t": "2018-10-10T17:30:00.000Z",
+    "lat": 30,
+    "lon": -85.5,
+    "vmax": 140,
+    "pc": 919,
+    "B": 1.88,
+    "rm_km": 18.5,
+    "src": "best-track RMW"
+   },
+   {
+    "t": "2018-10-10T18:00:00.000Z",
+    "lat": 30.2,
+    "lon": -85.4,
+    "vmax": 135,
+    "pc": 920,
+    "B": 1.73,
+    "rm_km": 16.3,
+    "src": "fit to mean 64-kt radius"
+   },
+   {
+    "t": "2018-10-11T00:00:00.000Z",
+    "lat": 31.5,
+    "lon": -84.5,
+    "vmax": 80,
+    "pc": 957,
+    "B": 1,
+    "rm_km": 22.9,
+    "src": "fit to mean 64-kt radius"
+   },
+   {
+    "t": "2018-10-11T06:00:00.000Z",
+    "lat": 32.8,
+    "lon": -83.2,
+    "vmax": 50,
+    "pc": 979,
+    "B": 1,
+    "rm_km": 39.6,
+    "src": "fit to mean 34-kt radius"
+   }
+  ],
+  "core": {
+   "model_median_abs": 0.677,
+   "model_lean": -0.677,
+   "loo_median_abs": 0.587,
+   "median_abs_lag_h": 0.65,
+   "gain_m": -0.09
+  },
+  "far": {
+   "8726520": -0.258,
+   "8726724": -0.554,
+   "8729840": -0.221
+  },
+  "verdict": "FAIL"
+ },
+ "gauges": {
+  "8726520": {
+   "name": "St. Petersburg",
+   "cell_km": 0.65,
+   "bed": -1.48,
+   "anomaly": 0.167,
+   "model_peak": 0.655,
+   "model_peak_utc": "2018-10-11T06:00:00.000Z",
+   "obs_peak": 0.913,
+   "obs_peak_utc": "2018-10-10T06:42:00.000Z",
+   "miss": -0.258,
+   "lag_h": 23.3,
+   "surge_peak": 0.216
+  },
+  "8726724": {
+   "name": "Clearwater Beach",
+   "cell_km": 0.76,
+   "bed": -1.05,
+   "anomaly": 0.189,
+   "model_peak": 0.841,
+   "model_peak_utc": "2018-10-11T04:30:02.176Z",
+   "obs_peak": 1.395,
+   "obs_peak_utc": "2018-10-10T03:48:00.000Z",
+   "miss": -0.554,
+   "lag_h": 24.7,
+   "surge_peak": 0.243
+  },
+  "8727520": {
+   "name": "Cedar Key",
+   "cell_km": 0.71,
+   "bed": -2.85,
+   "anomaly": 0.237,
+   "model_peak": 1.087,
+   "model_peak_utc": "2018-10-10T20:06:01.519Z",
+   "obs_peak": 1.717,
+   "obs_peak_utc": "2018-10-10T19:54:00.000Z",
+   "miss": -0.63,
+   "lag_h": 0.2,
+   "surge_peak": 0.42,
+   "loo_gauge": "8728690",
+   "loo_miss": 0.896
+  },
+  "8728690": {
+   "name": "Apalachicola",
+   "cell_km": 0.64,
+   "bed": -1.02,
+   "anomaly": 0.294,
+   "model_peak": 1.544,
+   "model_peak_utc": "2018-10-10T18:00:03.282Z",
+   "obs_peak": 2.613,
+   "obs_peak_utc": "2018-10-10T18:12:00.000Z",
+   "miss": -1.069,
+   "lag_h": -0.2,
+   "surge_peak": 1.237,
+   "loo_gauge": "8729108",
+   "loo_miss": -0.757
+  },
+  "8729108": {
+   "name": "Panama City",
+   "cell_km": 0.73,
+   "bed": -4.97,
+   "anomaly": 0.286,
+   "model_peak": 1.132,
+   "model_peak_utc": "2018-10-10T19:12:00.072Z",
+   "obs_peak": 1.856,
+   "obs_peak_utc": "2018-10-10T18:06:00.000Z",
+   "miss": -0.724,
+   "lag_h": 1.1,
+   "surge_peak": 0.684,
+   "loo_gauge": "8729210",
+   "loo_miss": -0.417
+  },
+  "8729210": {
+   "name": "Panama City Beach",
+   "cell_km": 0.16,
+   "bed": -3.11,
+   "anomaly": 0.29,
+   "model_peak": 0.931,
+   "model_peak_utc": "2018-10-10T19:00:03.177Z",
+   "obs_peak": 1.439,
+   "obs_peak_utc": "2018-10-10T15:48:00.000Z",
+   "miss": -0.508,
+   "lag_h": 3.2,
+   "surge_peak": 0.439,
+   "loo_gauge": "8729108",
+   "loo_miss": 0.417
+  },
+  "8729840": {
+   "name": "Pensacola",
+   "cell_km": 0.44,
+   "bed": -4.75,
+   "anomaly": 0.314,
+   "model_peak": 0.804,
+   "model_peak_utc": "2018-10-10T20:54:00.664Z",
+   "obs_peak": 1.025,
+   "obs_peak_utc": "2018-10-10T09:18:00.000Z",
+   "miss": -0.221,
+   "lag_h": 11.6,
+   "surge_peak": 0.289
+  }
+ }
+}

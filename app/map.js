@@ -58,7 +58,7 @@ import { markBands, mapBands } from '../src/uncertainty.js';
 import { gaugeScore, hydrographScore, matchEvent } from '../src/validate.js';
 import { findGauges, gaugeFlows, dailyFlows, annualPeaks, lp3, designHydrograph, recordedHydrograph, replayInflow, riverEntries, entryCells, entryEdge, InflowLinks, CFS, basinAreaKm2, areaRatioScale } from '../src/inflow.js';
 import { STANDARDS, HazardTracker, WET, VCUT } from '../src/hazard.js';
-import { siteWaterLevel, findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, steadyGaugeCells, sectionGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, tidalLow, overlandSeeds, levelGauge, edgeGaps } from '../src/waterlevels.js';
+import { siteWaterLevel, regionalWaterLevel, sha256Hex, findLevelGauges, readLevels, gaugeSurface, lidarSurfaceNear, waterCells, startDepths, cellAt, waterNear, steadyGaugeCells, sectionGaugeCells, ngvdToNavd, levelSeries, nearestCells, surfaceAtGauge, gaugeWater, tidalEdgeCells, tidalLow, overlandSeeds, levelGauge, edgeGaps, gaugeCellWhy, nearestOpenCell } from '../src/waterlevels.js';
 import { edgeSection, outletSeries, sideToward, riverPath, pathToEdge, cutSections, outletSeriesReach, edgeAsSection, edgeBC, MAP_SIDE } from '../src/outlet.js';
 import * as FEMA from '../src/fema.js';
 import * as WIN from '../src/window.js';
@@ -962,8 +962,8 @@ function tideRec(r) {
   const st = r.storm, w = st?.wl; if (!w) return null;
   const t0 = st.t0 ?? 0, a = t0 - 36e5, b = t0 + (tStop() + 3600) * 1000, pts = [];
   w.t.forEach((t, i) => { if (t >= a && t <= b) pts.push([(t - t0) / 1000, +w.v[i].toFixed(3)]); });
-  return { station: w.station, name: w.name, datum: w.datum, kind: w.design ? 'design' : 'observed', design: w.design ?? null, slr: w.slr ?? null, ...(w.guard ? { guard: w.guard } : {}), ...(w.blend ? { blend: w.blend } : {}), ...(w.lift ? { lift: w.lift } : {}), mhhw: cmpd.info?.datums.mhhw ?? null,
-    peak: pts.length ? Math.max(...pts.map(p => p[1])) : null, pts, edgeCells: r.stageCells ?? 0, ...(r.stageGaps ? { gaps: r.stageGaps } : {}), ...(r.solver?.stageHead ? { stageHead: true } : {}), ...(r.solver?.stageEdge ? { stageEdge: true } : {}), rainPeakS: peakTime(st),
+  return { station: w.station, name: w.name, datum: w.datum, kind: w.design ? 'design' : 'observed', design: w.design ?? null, slr: w.slr ?? null, ...(w.guard ? { guard: w.guard } : {}), ...(w.blend ? { blend: w.blend } : {}), ...(w.lift ? { lift: w.lift } : {}), source: w.regional ? 'regional' : w.station ? `gauge:${w.station}` : null, ...(w.regional ? { file: w.regional.file, sha256: w.regional.sha256, regional: { model: w.regional.model, track: w.regional.track, grid: w.regional.grid, point: w.regional.point } } : {}), mhhw: cmpd.info?.datums.mhhw ?? null,
+    peak: pts.length ? Math.max(...pts.map(p => p[1])) : null, peakS: pts.length ? pts.reduce((a, p) => (p[1] > a[1] ? p : a))[0] : null, pts, edgeCells: r.stageCells ?? 0, ...(r.stageGaps ? { gaps: r.stageGaps } : {}), ...(r.solver?.stageHead ? { stageHead: true } : {}), ...(r.solver?.stageEdge ? { stageEdge: true } : {}), rainPeakS: peakTime(st),
     ...(cmpd.gauge?.insteadOf ? { insteadOf: cmpd.gauge.insteadOf } : {}), ...(cmpd.info?.slr?.source ? { slrSource: cmpd.info.slr.source } : {}) };
 }
 /** For the report (app/report-compound.js). */
@@ -1118,11 +1118,25 @@ $('histLoad').onclick = async () => {
     // histDry (benchmarks/compound, variant T): the event's water level with its rain switched off, to see the tide alone on a rain day
     if ($('histDry')?.checked) st = { ...st, depth: st.depth.map(() => 0), intensity: st.intensity.map(() => 0), total: 0, peakIntensity: 0, name: `${st.name ?? 'Storm'} (rain off)` };
     const tideSite = ($('tideSite')?.value ?? '').trim(); // a USGS tidal gauge named for this water body, instead of the nearest NOAA station (the gauge guard and blend below apply to NOAA stations only)
-    if ($('tCoast').checked && (hist.gauge || tideSite)) {
+    const coastSrc = $('tCoastSrc')?.value || 'gauge'; // 'regional': the edge level from FloodSim's own regional surge solve (a per-box file), not a gauge
+    if ($('tCoast').checked && (hist.gauge || tideSite || coastSrc === 'regional')) {
       const w0 = Date.parse(d0 + 'T00:00Z'), w1 = Date.parse(d1 + 'T23:59Z');
-      let wl = tideSite ? await siteWaterLevel(tideSite, w0, w1, fetcher) : await H.fetchWaterLevel(hist.gauge.id, w0, w1, fetcher);
-      wl.name = tideSite ? `USGS ${tideSite}` : hist.gauge.name;
-      if (!tideSite && $('wlGuard')?.checked) { // surge fast loop S1 (benchmarks/surge/FASTLOOP.md): a gauge that stopped on the rising limb is not the storm's level
+      let wl;
+      if (coastSrc === 'regional') {
+        const folder = projects.current?.folder, file = ($('tCoastFile')?.value ?? '').trim();
+        if (!folder || !file) throw new Error('regional edge level: needs a saved project and a level file (tCoastFile, a path in the project folder)');
+        const text = await readProjectFile(folder, file);
+        wl = regionalWaterLevel(JSON.parse(text), w0, w1); wl.regional.file = file; wl.regional.sha256 = await sha256Hex(text);
+        wl.name = `regional surge model (${file})`;
+        if (wl.t[0] > Date.parse(e.start) - 6 * 3600e3 || wl.t[wl.t.length - 1] < Date.parse(e.end)) log(`Water level: the regional file covers ${new Date(wl.t[0]).toISOString().slice(0, 16)} to ${new Date(wl.t[wl.t.length - 1]).toISOString().slice(0, 16)} UTC, not the whole rain window plus 6 h before`, 'warn');
+        const lowest = model?.fine?.z ? Math.min(...Array.from(model.fine.z).filter(Number.isFinite)) : null;
+        if (lowest != null && (wl.v[0] > lowest || wl.v[wl.v.length - 1] > lowest)) log(`Water level: the regional series starts or ends above the box's lowest ground (${lowest.toFixed(2)} m)`, 'warn');
+        log(`Water level: regional surge model, ${file} (sha256 ${wl.regional.sha256.slice(0, 12)}), peak ${Math.max(...wl.v).toFixed(2)} m NAVD88`);
+      } else {
+        wl = tideSite ? await siteWaterLevel(tideSite, w0, w1, fetcher) : await H.fetchWaterLevel(hist.gauge.id, w0, w1, fetcher);
+        wl.name = tideSite ? `USGS ${tideSite}` : hist.gauge.name;
+      }
+      if (!tideSite && coastSrc !== 'regional' && $('wlGuard')?.checked) { // surge fast loop S1 (benchmarks/surge/FASTLOOP.md): a gauge that stopped on the rising limb is not the storm's level
         const why = H.recordFault(wl, w0, w1);
         if (why) {
           let swapped = false;
@@ -1134,7 +1148,7 @@ $('histLoad').onclick = async () => {
           if (!swapped) log(`Water level: ${hist.gauge.name}: ${why}, and no complete record within 100 km: the run holds the last reading`, 'warn');
         }
       }
-      if (!tideSite && $('wlBlend')?.checked) { // surge fast loop S2: the edge level between gauges, not the nearest gauge's alone
+      if (!tideSite && coastSrc !== 'regional' && $('wlBlend')?.checked) { // surge fast loop S2: the edge level between gauges, not the nearest gauge's alone
         const recs = [{ wl, km: wl.guard?.km ?? hist.gauge.km }];
         for (const g of (await H.tideGaugesNear(lon, lat, fetcher, 85).catch(() => [])).filter(g => g.id !== hist.gauge.id && g.id !== wl.station).slice(0, 5)) {
           const alt = await H.fetchWaterLevel(g.id, w0, w1, fetcher).catch(() => null); if (!alt || H.recordFault(alt, w0, w1)) continue;
@@ -1146,7 +1160,7 @@ $('histLoad').onclick = async () => {
         if (b?.blend) { if (wl.guard) b.guard = wl.guard; wl = b; log(`Water level: blended from ${b.blend.gauges.map(g => `${g.name} (${g.km.toFixed(0)} km, ${(100 * g.weight).toFixed(0)} %)`).join(', ')}`); }
         else if (b) wl = b;
       }
-      { const liftM = parseFloat($('wlLiftM')?.value) || 0; // surge fast loop S3: the reanalysis lift between the gauge and the site
+      if (coastSrc !== 'regional') { const liftM = parseFloat($('wlLiftM')?.value) || 0; // surge fast loop S3: the reanalysis lift between the gauge and the site
         if (liftM) { const keep = { guard: wl.guard, blend: wl.blend }; wl = H.liftWaterLevel(wl, liftM); if (keep.guard) wl.guard = keep.guard; if (keep.blend) wl.blend = keep.blend;
           if (wl.lift) log(`Water level: lifted ${liftM > 0 ? '+' : ''}${liftM.toFixed(2)} m at the peak (${wl.lift.peakBefore.toFixed(2)} to ${(wl.lift.peakBefore + liftM).toFixed(2)} m) (test input wlLiftM)`); } }
       st = padForSurge(st, wl); st.wl = wl;
@@ -2156,16 +2170,28 @@ function gaugeWatchAt(r, levels, t0, steadyRun) {
   const river = steadyRun ? steady() && steadyEntry(steady())?.name : null;
   if (river && ways.some(w => w.name === river)) ways = ways.filter(w => w.name === river);
   const lines = ways.map(w => toCells(fine, w.line));
-  const water = waterCells(c, F, fine, steadyRun ? null : model.nlcd, lines), gauges = [];
+  const water = waterCells(c, F, fine, steadyRun ? null : model.nlcd, lines), gauges = [], skipped = [];
+  // EXP-2026-700: steadyTest.gaugeSnap (m, off by default): a steady-flow test's gauge whose own cell cannot be watched
+  // (a wall, outside the area) is read from the nearest open cell inside the area within that distance instead
+  const snapM = steadyRun ? Number(steady()?.gaugeSnap) || 0 : 0;
   for (const g of levels) {
-    const k = cellAt(fine, c, F, g.lon, g.lat); if (k < 0 || !c.mask[k] || (c.inside && !c.inside[k])) continue;
+    let k = cellAt(fine, c, F, g.lon, g.lat), snap = null;
+    const why = gaugeCellWhy(c, k);
+    if (why) {
+      const q = snapM > 0 ? nearestOpenCell(c, k, snapM / (F * fine.dx)) : { k: -1 };
+      if (q.k < 0) { skipped.push(`${g.site} ${g.name ?? ''}: ${why}`.replace(/ :/, ':')); continue; }
+      snap = { why, fromCell: k, m: Math.round(q.d * F * fine.dx * 100) / 100 }; k = q.k;
+    }
     const near = steadyRun ? steadyGaugeCells(c, water, k, R, Math.ceil(50 / (F * fine.dx))) : waterNear(c, water, k, R);
     // cycle 1 F6 (steadyTest.reader 'section', with steadyTest.stem [[lon, lat], …]): read the gauge's own section across
     // the main stem each minute (src/waterlevels.js sectionGaugeCells) instead of the cells nearest it
     const sdr = steadyRun ? steady() : null, section = sdr?.reader === 'section' && Array.isArray(sdr.stem) && sdr.stem.length > 1
       ? { stem: toCells(fine, sdr.stem).map(([x, y]) => [x / F, y / F]), gauge: [k % c.nx, (k / c.nx) | 0], halfAlong: Math.max(1, Math.ceil(10 / (F * fine.dx))) } : null;
-    gauges.push({ g, cells: nearestCells(c, near, k, 200), series: [], wse: [], ...(section ? { section, spread: [] } : {}) });
+    gauges.push({ g, cells: nearestCells(c, near, k, 200), series: [], wse: [], ...(section ? { section, spread: [] } : {}), ...(snap ? { snap } : {}) });
+    if (snap) log(`Steady-flow test gauge ${g.site}: ${snap.why}; read from the nearest open cell, ${snap.m} m away (steadyTest.gaugeSnap)`, 'warn');
   }
+  // without a watch the run writes no gauge_cells.json and the rating tools never see it as filed (RT-3 03080000): say so
+  if (steadyRun && skipped.length) log(`Steady-flow test gauge not watched (${skipped.join('; ')}): this run will write no gauge_cells.json. steadyTest.gaugeSnap (m) reads it from the nearest open cell`, 'warn');
   return gauges.length ? { t0, gauges, next: 0, steady: steadyRun } : null;
 }
 /** Watch points (src/watch.js): the project's watch_points.json, if it has one, recorded every simulated minute and
@@ -2208,7 +2234,7 @@ function gaugeCellsRecord(r) {
     return { site: gw.g.site, name: gw.g.name, lon: gw.g.lon, lat: gw.g.lat, cellM: s,
       cells: gw.cells.map((k, m) => { const i = k % c.nx, j = (k / c.nx) | 0, x = fine.x0 + (i + 0.5) * s, y = fine.y1 - (j + 0.5) * s, [lon, lat] = fromUTM(x, y, fine.zone);
         return { k, i, j, lon: +lon.toFixed(7), lat: +lat.toFixed(7), x: rd(x), y: rd(y), distM: rd(Math.hypot(x - gx, y - gy)), lidar: rd(zs[k]), bed: rd(c.z[k]), used: gw.use ? gw.use[m] : true }; }),
-      t: gw.series.map(p => p[0]), wse: gw.wse ?? [],
+      t: gw.series.map(p => p[0]), wse: gw.wse ?? [], ...(gw.snap ? { snap: gw.snap } : {}),
       // cycle 1 F6: a section-read gauge keeps no per-cell surfaces; its own level and spread each minute go here instead
       ...(gw.section ? { section: { level: gw.series.map(p => p[1]), spread: gw.spread } } : {}) };
   }) };
@@ -2506,7 +2532,7 @@ function forcingRecord(r) {
   return {
     storm: st ? { ...stormMeta(st), waterLevel: undefined, depth: st.depth, t0: st.t0 ?? null } : null,
     inflow: (r.inflowReady ?? []).map(e => ({ label: e.label, site: e.site ?? null, at: e.at, flow: typeof e.flow === 'function' ? sample(e.flow) : e.flow, ...(e.scale != null && e.scale !== 1 ? { scale: e.scale } : {}), ...(e.ungauged ? { ungauged: e.ungauged } : {}) })),
-    tide: st?.wl ? { station: st.wl.station, t: st.wl.t, v: st.wl.v, edges: st.wl.design ? true : $('tCoast').checked, ...(st.wl.design ? { design: st.wl.design } : {}), ...(st.wl.slr ? { slr: st.wl.slr } : {}), ...(st.wl.guard ? { guard: st.wl.guard } : {}), ...(st.wl.blend ? { blend: st.wl.blend } : {}), ...(st.wl.lift ? { lift: st.wl.lift } : {}), ...(st.wl.observedUntil ? { observedUntil: st.wl.observedUntil, surge: st.wl.surge } : {}), ...(emu?.tide ? { offset: emu.tide } : {}) } : null,
+    tide: st?.wl ? { station: st.wl.station, t: st.wl.t, v: st.wl.v, edges: st.wl.design ? true : $('tCoast').checked, ...(st.wl.design ? { design: st.wl.design } : {}), ...(st.wl.slr ? { slr: st.wl.slr } : {}), ...(st.wl.guard ? { guard: st.wl.guard } : {}), ...(st.wl.blend ? { blend: st.wl.blend } : {}), ...(st.wl.lift ? { lift: st.wl.lift } : {}), ...(st.wl.regional ? { source: 'regional', file: st.wl.regional.file, sha256: st.wl.regional.sha256 } : {}), ...(st.wl.observedUntil ? { observedUntil: st.wl.observedUntil, surge: st.wl.surge } : {}), ...(emu?.tide ? { offset: emu.tide } : {}) } : null,
     startLevels: { mode: $('startWater').value, ...(Number.isFinite(startReach()) ? { reachM: startReach() } : {}), readings: r.levelsReady ? [...r.levelsReady.lv].map(([site, v]) => [site, v]) : null },
     outlet: r.outletReady?.fixed != null ? { fixed: r.outletReady.fixed, side: r.outletReady.side } : r.outletReady ? { site: r.outletReady.g.site, length: Number($('outLen').value) || null, readings: r.outletReady.level.length, flows: r.outletReady.flow.length,
       reach: r.outletReady.reach ? { sections: r.outletReady.reach.sections.length, km: r.outletReady.reach.length / 1000, depth: r.outletReady.reach.depth } : 'prismatic' } : null,

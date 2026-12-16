@@ -892,7 +892,11 @@ Catonsville and Elkridge gauges).
   named river's mapped cells within 60 m. Where that mapped line passes farther than 60 m from the gauge, it reads the
   200 lowest model cells within 50 m instead, nearest first, keeping those over 10 cm deep as before. Before 4 Dec 2026 such a
   gauge recorded no level at all (RT-2, 01608000: the gauge 75 m off the main stem, the river wet 4 m from it).
-  `npm run test:waterlevels` checks it.
+  A gauge whose own solver cell is a wall (over half building at the cell size), outside the area or off the grid gets
+  no watch, and its run writes no `gauge_cells.json`; since EXP-2026-700 the log says so when the run starts, and the
+  rating run queues skip such a run a minute after it is saved instead of waiting for it. `steadyTest.gaugeSnap` (m, off
+  by default) reads such a gauge from the nearest open cell inside the area within that distance; `gauge_cells.json`
+  then carries `snap: { why, fromCell, m }`. `npm run test:waterlevels` checks it.
 - Check: Ellicott City in the speed mode with the Patapsco's 10-year flow: 1.35 million m³ through the model in 90
   minutes, surface mass error 1.6e-6 of the water that entered. `npm run test:inflow` (`--live` fits Hollofield).
 
@@ -1359,6 +1363,17 @@ extreme water levels load with the model:
   the scenario's rise from the event's year to the scenario year.
   A run waits for the site's record search to find the tide gauge before it checks the design tide (a batch job
   that started within seconds of the project opening used to be refused with "no tide gauge within 60 km").
+- **Regional storm-surge edge level** (storm surge thread, cycle 2; test switch, off by default). Our own coarse
+  regional surge solve (`src/regional-surge.js`): depth-averaged shallow water on a ~1 km longitude/latitude grid
+  over the shelf (local inertial form with Coriolis, wind stress, the air-pressure gradient, Manning friction,
+  wet/dry, exact mass, Flather open sides to the inverse-barometer level), driven by a Holland (1980) vortex built
+  from the NHC best track (HURDAT2), alone or blended with ERA5's large-scale wind and pressure. Bed from NOAA's
+  STOFS-3D-Atlantic mesh (`benchmarks/surge/regional/build-grid.mjs`). Its level at a box becomes the box's edge
+  level through the replay path: `tCoastSrc 'regional'` with `tCoastFile` (a file in the project folder:
+  `{ t, v }` in UTC and m NAVD88, plus source, model commit, track id and grid). The run record's `tide` block then
+  carries `source: 'regional'`, the file and its SHA-256 (so the forcing fingerprint never matches a gauge run),
+  and `peakS`; the gauge guard, blend and reanalysis lift do not apply. Equal series give a bit-identical run
+  (`tests/run-regional-surge-tests.mjs`, with the solver's textbook checks). Evidence: EXP-2026-411 on.
 - **Joint rain–surge probability** (button). Two-sided conditional sampling (Bender and Jensen 2017; Jane et al. 2020):
   - each year's wettest day with the highest water within ±1 day (rain-driven), and each year's highest water with
     the most rain within ±1 day (surge-driven);

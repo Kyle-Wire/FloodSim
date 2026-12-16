@@ -264,6 +264,35 @@ Owner: the ponding thread ("Improve street ponding under the new standard" from 
   - Next (cycle 4): CSO discharge record for Wallabout's regulator on 30 Oct 2025 (NYC Open Data 9pyh-i7a4), T0, as a
     measurement of the sewer state; EXP-212 stability test; then, only if the CSO record says the sewer was full within
     minutes, a rain-timed trunk head proposal. Cycle 3 CLOSED 16 Dec.
+- Cycle 4 (16 Dec, thread "Explain the Wallabout street flooding", EXP-212 to 214, all DEV, no model runs; branch
+  claude/project-thread-s9kw4t). Chart `figures/18-exp213-214-harbor-recession.png`.
+  - EXP-213 (T0): no open measured sewer-overflow record exists for that night (NYS DEC 2025 CSO report: NYC's CSO
+    volumes are modelled and "the exact number of CSO events across NYC is unknown"; the "9pyh-i7a4" id in the cycle-3
+    note does not exist). Likely outfall NCB-014 Kent Ave (Reg B-4, Wallabout Channel), not confirmed. NO VERDICT.
+    A1: the harbor (The Battery) peaked at 1.49 m NAVD88 at 19:06Z, a minor coastal flood (~0.94 m surge), the minute
+    Wallabout's sensor wet (19:05Z). Too low to set the needed ~4.0 m head directly.
+  - EXP-214 (T1): Wallabout's water held 11.4 in at 20:15Z and drained at 20:34Z, so the pre-set "tide lead kept" line was
+    met by 4 min; but the test had no power: Halsey/Throop on a 14.6 m hill drains on the same clock, and the sensors
+    nearest the outfall (Wythe, Kent) drained 35-60 min before Wallabout. Tide-gate cause: unlikely. The deep slow ponds
+    (Wallabout 18.1, Lee/Middleton 16.2, Walton/Marcy 12.4 in) line the low Wallabout valley floor 1.4-1.9 km inland.
+  - EXP-212 stability (T1): z_low within 15 m agrees within 2 in between the model's 3DEP 2013-14 ground and the city's
+    2017 lidar at only 4 of 10 sensors (model ~2 in lower at 8 of 10; W 125th reaches a waterfront cell). DROPPED by its
+    own rule: the listed-cell read stays official, the low-point read second.
+  - Next (cycle 5): one model box over the Wallabout valley floor covering Wallabout, Lee/Middleton and Walton/Marcy with
+    real basins (do all three read ~0 like Wallabout? T0/T2) before any trunk or tide run. Cycle 4 CLOSED 16 Dec.
+- Cycle 5 (16 Dec, thread "Model the whole Wallabout valley", EXP-215 to 217; branch claude/project-thread-ghkhce, includes
+  PR 108). Chart `figures/19-exp215-valley-catchments.png`.
+  - EXP-215 (T0, cloud, static): the valley floor holds ten FloodNet sensors; two "dry" rows (Marcy/Flushing, Marcy/Ellery)
+    were removed sensors (FloodNet kb2e-tjy3), so 8 deployed: 6 wet, 2 dry. On 3DEP 1 m with buildings as walls the floor
+    is one 13.3 ha bowl (spill 3.96 m); the measured pools are separate sub-hollows, Throop's full to 3 cm under its saddle
+    (3.72 m: a fix can't buy more than ~19 in there). Harrison, dry, 150 m away on lower ground, is not explained by ground.
+    84 % of Throop's upper-bound (fill-and-spill) catchment lies outside its 600 m box; EXP-208's 95 % used 10 m ground
+    without buildings. Basins at 2 cm head take 29.7 mm/h on the box's view against 29.3 mm in the peak hour (knife edge).
+  - EXP-217 (T0, residual gate, 10 DEV rows): box-cut share and catchment size not found (planted power 0.125: no
+    verdict); sign opposite (valley-floor sites read too WET in their boxes). Box cut is not a fleet-wide lever.
+  - EXP-216 (T3, GPU, approved <= 2 GPU h, A1 odds 40 %): one 2.6 x 2.6 km box over the valley, real basins, 30 Oct 2025;
+    probe first, full run only if it projects <= 1.8 GPU h. Running on THE-COW from 16 Dec ~19:15Z.
+  - Data note for every thread: drop FloodNet rows for sensors removed before the storm before any wet/dry count.
 
 ## Tidal (sunny-day flooding)
 Owner: "Improve tidal flooding with the fixed drain books" (cycle 4, from 16 Dec 16:34Z; cycle 3 was "Improve tidal flooding for the Northeast"; EXP 300s; cycle 2 was "Improve tidal flooding, cycle 2"). Record: `benchmarks/tidal/FASTLOOP.md` (through A7.1),
@@ -326,7 +355,7 @@ Owner: "Improve tidal flooding with the fixed drain books" (cycle 4, from 16 Dec
   before quoting a CPU budget; tideSite has no spike screen (one bad Inwood point found, 30 Oct 2025, none in scored runs).
 
 ## Storm surge
-Owner: "Improve storm surge flooding under the new standard" (11 Dec; before: "Build and test storm surge flooding").
+Owner: "Run storm surge with our own model" (cycle 2, 12-16 Dec); before: "Improve storm surge flooding under the new standard" (11-12 Dec), "Build and test storm surge flooding".
 Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; experiments FloodSim/EXP-2026-401 on.
 
 - Sandy (DEV): split of each miss (chart `benchmarks/surge/results/11-surge-error-split.png`): gauge edge, edge error
@@ -360,7 +389,56 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
   inside the worst modelled category and none deeper than it; generous (Cat 1 ~4 ft above Sandy). ENVELOPE HOLDS.
 - EXP-2026-410 (done 12 Dec, CPU): same envelope at Michael's TEST marks (Cat 5 landfall): 114 of 114 inside, none
   deeper; Cat-1 map alone covers 80 %. Across both storms NHC MOM never under-called real water (346 marks).
-- Next: Kyle's call on a report surge layer (NHC worst case by category at the house); surge replay stays a test tool. BR-4 still-water: Core logged it as the GPU's fp32 lake-at-rest floor (not a fault).
+- Report (CHI D100, PR 247 merged 12 Dec): buyer reports show NHC's worst-case surge depth at the house for
+  Category 1-5, labeled a ceiling (CHI `tools/surge/mom.py`, record SU1). Both Philadelphia samples read 0 ft (Cat 1-4).
+- CYCLE CLOSED 12 Dec 2026 (Kyle). Final state: FloodSim moves surge water inland well (transfer error 0.8-2.9 in at
+  Sandy) but cannot set the sea level at its edge for a storm where no sensor stood (gauge, sensor and CORA edges all
+  16-39 in low at Michael). Surge replay stays a test tool; the product number is NHC's envelope, not a FloodSim run.
+  Switches: `stageHead` (proven, off by default), `replayInflow` (proven), `edgeGaps`, wlGuard/wlBlend/wlLiftM test-only.
+- Open leads and what would reopen them:
+  1. Edge sea level from our own storm-surge solve (a coarse regional surge run from wind and pressure on the shelf,
+     feeding the 1 m box edge). Kyle's direction for the next cycle: our own model runs surge, folded into COMPOUND
+     flooding (surge + rain + river together), not just reported levels. Reopens with a compound-owned cycle; first
+     test = Michael TEST edge peaks (Panama City 1.86 m) on CPU before any box run.
+  2. `stageHead` default-on: needs tidal and compound sign-off (shared stage edges).
+  3. Michael SEALED half (278 marks) stays unread: the final exam for any edge method that first passes Sandy DEV
+     and Michael TEST.
+  4. Waves on open coast (Sandy +9 in, Michael open coast 19-21 in): no wave setup in FloodSim; reopen only with a
+     wave term proposal.
+
+- CYCLE 2 (12-16 Dec, "Run storm surge with our own model"; Kyle: "i'd rather our model be able to run for storm
+  surge ... I don't want to default to just reported levels"). Built our own regional surge solve
+  (`src/regional-surge.js`, ~1 km lon/lat, local inertial shallow water + Coriolis, wind stress, pressure gradient,
+  wet/dry, Flather sides; Holland vortex from HURDAT2, optional ERA5 background; bed from NOAA STOFS-3D-Atlantic mesh,
+  all open and reachable from the cloud) and the coast-block hook (`tCoastSrc 'regional'` + `tCoastFile`, agreed with
+  compound; bit-identical K1 check). Records: `experiments/completed/EXP-2026-411`, `-412`, `-414`; charts
+  `benchmarks/surge/results/20-`, `21-`.
+  - EXP-411 (T1): textbook checks PASS (lake at rest 0 mm, wind setup and inverse barometer to <0.2 %, mass 1e-15).
+  - EXP-412 (T2, DEV gauges): vortex alone 0.68 m LOW at Michael's four core gauges (line 0.30 m): FAIL. Cause: a
+    coast-wide forerunner of +0.6-0.9 m twelve hours before landfall that a vortex does not make.
+  - EXP-414 (T2, DEV): ERA5 background blended with the vortex: 0.51 m low (vortex 0.70, ERA5 alone 0.58,
+    leave-one-out gauge 0.59): FAIL, but beats the gauge by 3 in and fixes the open shelf (Cedar Key -0.65 -> +0.06 m).
+    Still short: the forerunner by 0.2-0.4 m everywhere, and the panhandle bay peaks (Panama City, Apalachicola) by
+    0.6-0.7 m, with a vortex drawdown at Panama City's eye passage the gauge did not see (bay resolution or track).
+  - Not ready for any box or GPU run; Michael TEST (EXP-413) and SEALED stay unread. Report keeps NHC's envelope.
+  - Next (proposed, CPU): EXP-415 inputs before physics: ERA5 wind x1.1/x1.2, drag cap, 1/192 deg grid (needs the
+    solver split across worker threads first: one core runs a 6-day 1 km case in ~40 min).
+
+- CYCLE 3 (16 Dec, "Improve storm surge for the Northeast"; Northeast release focus). Records
+  `experiments/completed/EXP-2026-415`, `-416`, proposed `-417`, `-418`; charts `benchmarks/surge/results/22-`, `23-`.
+  - Parallel regional solver (`src/regional-surge-parallel.js`, row bands on worker threads): bit-identical to serial
+    (tests at 1/3/4 workers; reproduced EXP-414 H at 7 gauges to the last digit); 2.4x on 4 cores. Runner
+    `benchmarks/surge/regional/run-regional.mjs --storm michael|sandy`.
+  - EXP-416 (Sandy 2012, DEV, first northeast-1 surge test): core four (Battery, Kings Point, Atlantic City, Cape May)
+    H 0.177 m = PASS by its line (leave-one-out 0.237), but V alone is as good (0.172) and Atlantic City is +1.3 m with
+    any vortex (+0.2 ERA5 alone): the vortex core at landfall. ERA5 alone 0.36 m low (NY Harbor/Sound 0.5-0.7 low).
+    Philadelphia -0.96 (one 1 km river cell). Pass NOT trusted: no box run or report use on this forcing.
+  - EXP-415 (Michael, inputs before physics): ERA5 x1.2 + drag cap 0.003 = 0.407 m, FAIL; wind level lifts the open
+    shelf 0.5 m high before the bays close. Panama City eye drawdown 1.3-1.5 m in every variant.
+  - EXP-417 (Core's ask): stageEdge on/off at Westport S7, ~0.8 GPU h, coordinator-approved 16 Dec 03:29Z, queued on
+    THE-COW behind tidal 305/311, river 120, compound 520/521.
+  - Next: EXP-418 resolution-aware blend (both storms, line includes "no core gauge > 0.6 m"); then Sandy mark-box
+    edge test and compound's coastline switch on one NYC box (Staten Island or Red Hook). Report keeps NHC's envelope.
 
 ## Compound (rain + tide + river) and the one-run interface
 Owner: the compound thread (last: "Build and test compound flooding"). Record: `benchmarks/compound/FASTLOOP.md` (A1-A10), `INTERFACE.md`, open PR 64.
@@ -455,7 +533,7 @@ Owner: the sea-level thread (last: "Build and test sea-level rise flooding"). Re
 - Next: rerun L1/L2 only after off-site outlets hold the edge level; rule "settled site depth within 0.05 m of still water".
 
 ## Core (shared solver, ingest, GPU)
-Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` (F1-F34), `benchmarks/physics/`.
+Owner: thread "Fix shared FloodSim solver faults" (from 12 Dec 2026). EXP 700s. Record: `benchmarks/FINDINGS.md` (F1-F34), `benchmarks/physics/`.
 
 - Open: FLD-E2 tide-edge books; coarse 2 m runs lose gutters and kerbs (F22); stage-ghost "stale water" claim checked and not real.
 - EXP-2026-513 side finding (compound, 12 Dec): `decodeWindow` refused gauge-corrected GRIB2 hours packed as 8-bit grey PNG (40 of 836 hours over Beach 35 St, 2023-2026), which would stop a historic build. Fixed: 8-bit grey accepted; every file that read before reads the same.
@@ -508,6 +586,25 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
     surge EXP-417 (THE-COW GPU, Westport S7) on-off <= 0.008 mm at marks, <= 1.19 mm on the map; compound EXP-521 on =
     off (but edgemere has no wall-bounded stage side); tidal EXP-314 (Hamilton, sides closed) proposed, awaiting
     approval. No rerun shows a harm; the flip is Kyle's call once tidal 314 is in.
+  (20.25 h = 3 x 405 min after the fill) and wrote no gauge_cells.json because its gauge got no watch (cell a wall,
+  outside the area or off the grid; dropped silently). Fix on branch claude/core-gauge-watch-12120131:
+  `steadyTest.gaugeSnap` (off), a start-of-run warning, run queues skip unfiled runs. Probe on THE-COW pending.
+- BR-4 GPU still water (from Surge): not a bridge fault. The same basin drifts 6.28e-6 m/s with no loss and 6.37e-6
+  with K 0.42 (bridge/RESULTS.md, 5 Dec, SwiftShader): the GPU solver's fp32 lake-at-rest floor on that bed sits above
+  the registered 1e-6 rule. The registered fail stands; later bridge rules should be "loss on adds < 1e-6 over off".
+- FLD-E5 SWMM outfall books, EXP-2026-701 (12 Dec, CPU, branch claude/core-outfall-books-*, on top of PR 73): half of
+  it is SWMM's own convention. Water standing above the crown in a surcharged junction is stored at MIN_SURFAREA, which
+  SWMM 5.1.013+ leaves out of its stored volume. `SWMM.continuity(rpt, swmm.shaft)` adds it back (off unless asked). It is
+  exact with no outfall stage (unit test 62 % to 0.05 %) and takes six sandbox cases to within 0.06 %. The other half,
+  the books at an outfall with an imposed stage (K1, K5, K9), is still open as FLD-E5b. No stub variant passes; outfallStub stays off.
+- FLD-E5b, EXP-2026-702 (12 Dec, CPU): taking out the outfall half of the last pipe (L·a/2 at the imposed stage) moves
+  every case the right way but does not close the books: 2 m stub K1 +0.08 %, K5/K9 -1.6 %; 0.5 m stub K1 -3.6 %. Pass
+  line missed; kept as a reported term (`fullyCorrectedPct`, off by default). Next EXP-703: per-step outfall ledger.
+- EXP-2026-703 (12 Dec, CPU): the unbooked outfall water is tide water entering the pipe's outlet end from the boundary,
+  a nearly reversible function of outlet depth (~0.9 × L·a/2), not start-up or time-step drift. Books scored between two
+  equal tide stages, with pipes below tide pre-filled, lose it. K-case -1.6 % remainder is mostly something else (next: K5
+  per-outfall ledger). Chart project files flood-core/02-exp703-outfall-ledger.png.
+- exp.py GPU-cap booking (was CHI PR 246, not merged): moved to CHI docs/standards/CHANGE-REQUESTS.md for 15 Jan.
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads
