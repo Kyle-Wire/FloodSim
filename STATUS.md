@@ -537,6 +537,23 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
   - Next (proposals first): EXP-720 surcharged gate-free fills (shaft term vs near-crown MIN_SURFAREA floor, the
     held-tide 0.37 m3); a `wedgeM3` reading in SWMM.continuity (reading only); EXP-708 A11 held-tide gated cases scored
     against a dead-end control in the same coupled scene. Patch stays out of vendor/ (CHI D102); stage-0 -1.70 % open.
+- **Cycle 10 (16 Dec, thread "Fix shared FloodSim solver faults, cycle 10", branch gbbmk3 on xo28fk = PR 117).**
+  - EXP-2026-720 PASS: SWMM's books error on a still pool is its **node-area term** = node storage (each junction
+    moved by dV / max(conduit halves (w_end + w_mid) modLength / 4 with the Sjoberg slot, MIN_SURFAREA)) minus booked
+    conduit storage L (a1 + a2) / 2; k = 1, no fit. 21 unseen fills (14 surcharged, a flat pipe, a 2-pipe network,
+    MIN_SURFAREA 0.5): R2 0.9999, 21/21 within 0.10 m3 / 10 %. EXP-719's 0.723 was this term seen through the wedge;
+    EXP-701's shaft reading over-reads surcharge (median leftover 0.38 vs 0.04 m3).
+  - EXP-2026-708 A11 PASS (A10 build unchanged, judged against a no-gate twin in the same coupled scene, both read
+    with the term): W1-W6, both rules, case checks pass, gate excess -0.019 to -0.040 m3 (line 0.10). A10's "0.37 m3"
+    was the shaft reading's own over-read. Open for the patch: V4 (gate reopening, -0.66 %, flow-time, reading 0),
+    then stage-0 single pipe -1.70 %. Harness switch `COMPOUND_TWIN=1` (benchmarks only).
+  - EXP-2026-721 FAIL as written: `nodeArea()` and `nodePct` in SWMM.continuity (reading only, fields unchanged,
+    npm 65/65, 3 new SWMM tests). On the vendored K1-K14 set |nodePct| <= 1 % on 15/28 (bar 24/26); never worse than
+    bookedPct (median 0.33 vs 0.40 %); misses are no-inflow runs and the vendored tide-start / shut-gate faults.
+    Owners may name nodePct by their own amendments (EXP-717 rule); no owner line changed.
+  - Next (proposals first): 721 A1 = the reading on the candidate config (A10 + gatedDry + gateFlow); 708 A12 =
+    the reopening phase (V4) by the A11 pair rule. Patch stays out of vendor/ (CHI D102). Chart: project files
+    flood-core/11-exp720-a11.png.
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads

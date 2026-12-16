@@ -3,7 +3,7 @@
 // Drives the synthetic Eastwick network through the same API the coupler uses: lateral inflow in, stride, heads,
 // overflow and link flows out, then SWMM's own continuity report.
 import { readFileSync } from 'node:fs';
-import { loadSWMM, SWMM, nodeCrowns, xsectArea, slotArea, startJump } from '../src/swmm.js';
+import { loadSWMM, SWMM, nodeCrowns, xsectArea, slotArea, startJump, nodeArea, slotWidth } from '../src/swmm.js';
 
 let fails = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  ' + detail : ''}`); if (!ok) fails++; };
@@ -114,6 +114,27 @@ console.log(fails ? `\n${fails} FAILED` : '\nall passed');
   check('start jump: a still surcharged pool books an error that the start term closes (2 barrels)',
     c.startJumpM3 > 1 && Math.abs(c.errorPct) > 0.5 && Math.abs(c.bookedPct) < Math.abs(c.errorPct) / 5,
     `SWMM ${c.errorPct} %, fully corrected ${c.fullyCorrectedPct} %, start jump ${c.startJumpM3} m³, booked ${c.bookedPct} %`);
+}
+
+// Core EXP-2026-720/721: a still pool filled into a sloped dead-end pipe. SWMM's own continuity error is its node-area
+// storage minus its booked conduit storage (k = 1); surcharged here, where the shaft reading over-reads.
+{
+  const fillInp = ['[OPTIONS]', 'FLOW_UNITS CMS', 'FLOW_ROUTING DYNWAVE', 'LINK_OFFSETS DEPTH', 'ALLOW_PONDING NO', 'START_DATE 01/01/2000',
+    'START_TIME 00:00:00', 'END_DATE 01/01/2000', 'END_TIME 02:00:00', 'ROUTING_STEP 1', 'VARIABLE_STEP 0.75', 'MIN_SURFAREA 1.2', 'SURCHARGE_METHOD SLOT',
+    'MIN_SLOPE 0', 'HEAD_TOLERANCE 0.0015', '', '[JUNCTIONS]', 'J0 0 30 0 0 0', 'J1 -0.4 30 0 0 0', '', '[OUTFALLS]', 'OX -9 FREE NO', '',
+    '[CONDUITS]', 'C0 J0 J1 50 0.013 0 0 0 0', '', '[XSECTIONS]', 'C0 CIRCULAR 0.6 0 0 0 1', '', '[COORDINATES]', 'J0 0 0', 'J1 50 0', 'OX 60 0', ''].join('\n');
+  const V = 1.25 * 50 * Math.PI * 0.36 / 4, Q = 0.02, tFill = V / Q;
+  const s = await loadSWMM(); s.open(fillInp); const j0 = s.index('NODE', 'J0'); let t = 0;
+  while (t < tFill + 1800) { s.setLatFlow(j0, t < tFill ? Math.min(Q, (tFill - t) * Q) : 0); t += 1; s.stepTo(t); }
+  const c = SWMM.continuity(s.finish(), s.shaft), loss = c.errorPct / 100 * V, term = c.nodeAreaEndM3 - c.nodeAreaStartM3;
+  check('node area: a still surcharged pool books the node-area term (k = 1), closer than the shaft reading',
+    loss > 0.5 && Math.abs(loss - term) < 0.1 && Math.abs(c.nodePct) < Math.abs(c.correctedPct),
+    `loss ${loss.toFixed(3)} m³, node-area ${term.toFixed(3)} m³, raw ${c.errorPct} %, shaft ${c.correctedPct} %, node ${c.nodePct} %`);
+  check('node area: slot width is SWMM getWidth (Sjoberg above 0.985 of full, 1 % above 1.78)',
+    Math.abs(slotWidth('CIRCULAR', 1, 0, 1.0) - 0.5423 * Math.exp(-1)) < 1e-9 && slotWidth('CIRCULAR', 1, 0, 2) === 0.01 && slotWidth('RECT_CLOSED', 1, 2, 0.5) === 2 && slotWidth('CIRCULAR', 1, 0, 0.5, true) === 1,
+    `w(1.0) ${slotWidth('CIRCULAR', 1, 0, 1.0).toFixed(4)}, w(2) ${slotWidth('CIRCULAR', 1, 0, 2)}`);
+  const empty = nodeArea(fillInp, () => 0);
+  check('node area: an empty network reads zero', empty.m3 === 0 && empty.skipped === 0, `${empty.m3} m³, ${empty.skipped} skipped`);
 }
 
 process.exit(fails ? 1 : 0);

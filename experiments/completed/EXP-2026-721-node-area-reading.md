@@ -23,3 +23,18 @@ the A10 build; first pair read before this proposal: gated and twin residuals -0
    |nodePct| is below the median |bookedPct| (|correctedPct| where bookedPct is absent). H2 if either fails. A pass
    makes nodePct a reading owners MAY name in their own amendments (no owner line changes here; EXP-717's rule).
 5. **Cost.** Cloud CPU ~20 min; no GPU. Standing approval 12 Dec (T0-T2, CPU, DEV).
+
+## Result (append only; 16 Dec 2026 ~21:25Z, cloud CPU ~60 min; `benchmarks/core/exp721/k721.{mjs,json}`, `out/`)
+**FAIL as written (H2 by the line): |nodePct| <= 1 % on 15 of 28 runs** (14 cases x 2 rules; the proposal said 26, a
+miscount; 24/26 was the bar). The median criterion holds (|nodePct| 0.33 % vs |bookedPct| 0.40 %, 25 scorable runs),
+and on no run is |nodePct| larger than |bookedPct| by more than 0.001 pt.
+- Identity: npm test 65/65 with the reading in src/swmm.js; existing fields unchanged; three new SWMM tests pass
+  (still surcharged pool: loss 3.130 vs term 3.151 m3; slot width; empty network).
+- Where it closes: every ungated still-ending run (K2, K3, K6, K8/K10/K11 local, K12, K13: |nodePct| 0.005-0.33 %).
+- The 13 misses are not this term's to close, and the proposal should have seen that: 3 have no SWMM inflow (K4 both
+  rules, K11 stage: the % is undefined); K1/K8 stage (-7.1 %), K1 local (-3.3 %) and K5/K9 local (-54 to -60 %) are the vendored tide-start and shut-gate faults EXP-713/708 work on;
+  K7 and K14 (-1.17 %) are the falling-tide gate that A8's patch fixes (-0.04 %). The test set ran the vendored build
+  with the old start, so it mixed the reading with those faults.
+- Reading: nodePct is a correct, never-worse reading of SWMM's own storage floor; it cannot stand in for the gate and
+  start fixes. Next (A1, proposal first): score it on the candidate configuration (A10 build + gatedDry start +
+  gateFlow), where those faults are already fixed, on the K set with inflow.

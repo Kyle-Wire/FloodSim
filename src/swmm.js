@@ -66,6 +66,9 @@ export class SWMM {
     this._minSurf = minSurfArea; this.shaft = { start: this.shaftVolume(), end: null, edgeStart: this.edgeHalfVolume(), edgeEnd: null };
     const sj = startJump(inp, (name) => { const i = this.index('NODE', name); return i >= 0 ? this.node('DEPTH', i) : NaN; });
     this.shaft.startJump = sj.m3; this.shaft.startJumpSkipped = sj.skipped;
+    // Core EXP-2026-721: SWMM's node-area storage minus its booked conduit storage (see nodeArea), start state
+    this._nodeDepth = (name) => { const i = this.index('NODE', name); return i >= 0 ? this.node('DEPTH', i) : NaN; };
+    const na = nodeArea(inp, this._nodeDepth); this.shaft.nodeAreaStart = na.m3; this.shaft.nodeSkipped = na.skipped;
   }
   /**
    * Water (m³) standing above the crown in the junctions' shafts. SWMM since 5.1.013 leaves the volume it holds at
@@ -117,7 +120,7 @@ export class SWMM {
   }
   /** End the run and return the SWMM report text (continuity tables, node flooding, link surcharge). */
   finish() {
-    if (this.shaft) { this.shaft.end = this.shaftVolume(); this.shaft.edgeEnd = this.edgeHalfVolume(); }
+    if (this.shaft) { this.shaft.end = this.shaftVolume(); this.shaft.edgeEnd = this.edgeHalfVolume(); if (this.lastInp && this._nodeDepth) this.shaft.nodeAreaEnd = nodeArea(this.lastInp, this._nodeDepth).m3; }
     this._end(); this._report(); const rpt = this.M.FS.readFile('/m.rpt', { encoding: 'utf8' }); this._close();
     return rpt;
   }
@@ -145,6 +148,12 @@ function shaftCorrection(block, row, shaft) {
   if (Number.isFinite(shaft.startJump)) {
     out.startJumpM3 = +shaft.startJump.toFixed(3);
     out.bookedPct = ins > 0 ? +(err - 100 * (d - e - shaft.startJump) / ins).toFixed(3) : null;
+  }
+  // Core EXP-2026-721: the shaft term replaced by the node-area term (reading only; owners name it by their own amendments)
+  if (Number.isFinite(shaft.nodeAreaStart) && Number.isFinite(shaft.nodeAreaEnd)) {
+    const dn = shaft.nodeAreaEnd - shaft.nodeAreaStart, sj = Number.isFinite(shaft.startJump) ? shaft.startJump : 0;
+    Object.assign(out, { nodeAreaStartM3: +shaft.nodeAreaStart.toFixed(3), nodeAreaEndM3: +shaft.nodeAreaEnd.toFixed(3), nodeSkipped: shaft.nodeSkipped ?? 0,
+      nodePct: ins > 0 ? +(err - 100 * (dn - e - sj) / ins).toFixed(3) : null });
   }
   return out;
 }
@@ -183,6 +192,61 @@ export function startJump(inp, depthOf) {
     if (!Number.isFinite(y1) || !Number.isFinite(y2)) { skipped++; continue; }
     const yBar = 0.5 * (Math.min(y1, x.H) + Math.min(y2, x.H));
     m3 += L * x.barrels * (0.5 * (slotArea(x.shape, x.H, x.W, y1, slot) + slotArea(x.shape, x.H, x.W, y2, slot)) - xsectArea(x.shape, x.H, x.W, yBar));
+  }
+  return { m3, skipped };
+}
+
+/** SWMM's getWidth (dwflow.c) for CIRCULAR (H = diameter) and RECT_CLOSED (H x W): the Sjoberg slot width above 0.985257
+ *  of full under SLOT, otherwise the section's top width, held at the crown cutoff. */
+export function slotWidth(shape, H, W, y, slot = true) {
+  if (!(y > 0) || !(H > 0)) return 0;
+  const yn = y / H, wMax = shape === 'CIRCULAR' ? H : W;
+  if (slot && yn >= SLOT_CROWN_CUTOFF) return yn > 1.78 ? 0.01 * wMax : wMax * 0.5423 * Math.exp(-Math.pow(yn, 2.4));
+  const d = yn >= SLOT_CROWN_CUTOFF ? SLOT_CROWN_CUTOFF * H : y;
+  return shape === 'CIRCULAR' ? 2 * Math.sqrt(Math.max(0, d * (H - d))) : W;
+}
+
+/**
+ * Core EXP-2026-720/721: water SWMM's node equations hold that its books do not (m³, + = books short). setNodeDepth moves
+ * a junction by dV / max(sum of conduit halves, MIN_SURFAREA), each half (w_end + w_mid) modLength / 4 (findSurfArea,
+ * getWidth with the slot); the books hold each conduit as L (a1 + a2) / 2 (getArea) and a junction as zero. Each
+ * [JUNCTIONS] node is integrated from its invert to its present head as a level pool (both ends of a conduit at that
+ * head); outfall and storage ends are left out (EXP-702's edge term covers outfall halves). EXP-720: on still pools,
+ * surcharged or not, SWMM's own continuity error equals this term (k = 1, R2 0.9999). Shapes other than CIRCULAR /
+ * RECT_CLOSED and non-conduit links are skipped and counted. Reading only: no flow or depth changes.
+ */
+export function nodeArea(inp, depthOf) {
+  const sec = (h) => (inp.split(new RegExp('\\[' + h + '\\]'))[1] ?? '').split(/\n\s*\[/)[0].split('\n').map(l => l.trim()).filter(l => l && !l.startsWith(';')).map(l => l.split(/\s+/));
+  const opt = new Map(sec('OPTIONS').map(a => [a[0].toUpperCase(), (a[1] ?? '').toUpperCase()]));
+  const slot = (opt.get('SURCHARGE_METHOD') ?? 'EXTRAN') === 'SLOT', elevOffsets = opt.get('LINK_OFFSETS') === 'ELEVATION';
+  const ms = Number(opt.get('MIN_SURFAREA')), minSurf = ms > 0 ? ms : 12.566 * 0.3048 ** 2;
+  const route = Number(opt.get('ROUTING_STEP')) || 0, lstep = Number(opt.get('LENGTHENING_STEP')) || 0, tStep = lstep > 0 ? Math.min(route, lstep) : route;
+  const junctions = new Map(sec('JUNCTIONS').map(a => [a[0], Number(a[1]) || 0]));
+  const inv = new Map(['JUNCTIONS', 'OUTFALLS', 'STORAGE', 'DIVIDERS'].flatMap(h => sec(h).map(a => [a[0], Number(a[1]) || 0])));
+  const xs = new Map(sec('XSECTIONS').map(a => [a[0], { shape: a[1], H: Number(a[2]) || 0, W: Number(a[3]) || 0, barrels: Number(a[6]) || 1 }]));
+  const ends = new Map([...junctions.keys()].map(n => [n, []])); let skipped = 0;
+  for (const a of sec('CONDUITS')) {
+    const x = xs.get(a[0]); if (!x) continue;
+    if (x.shape !== 'CIRCULAR' && x.shape !== 'RECT_CLOSED') { skipped++; continue; }
+    const L = Number(a[3]) || 0, n = Number(a[4]) || 0.013, off = (node, o) => { const v = Number(o) || 0; return elevOffsets ? v - (inv.get(node) ?? 0) : v; };
+    const z1 = (inv.get(a[1]) ?? 0) + Math.max(0, off(a[1], a[5])), z2 = (inv.get(a[2]) ?? 0) + Math.max(0, off(a[2], a[6]));
+    // lengthening (link.c conduit_getLengthFactor; SI): ratio = (sqrt(g yFull) + vFull) tStep / L
+    const aFull = xsectArea(x.shape, x.H, x.W, x.H), pFull = x.shape === 'CIRCULAR' ? Math.PI * x.H : 2 * (x.H + x.W), vFull = (aFull / pFull) ** (2 / 3) * Math.sqrt(Math.abs(z1 - z2) / Math.max(L, 1e-6)) / n;
+    const ratio = lstep > 0 && L > 0 ? (Math.sqrt(9.80665 * x.H) + vFull) * tStep / L : 1, modL = L * Math.max(1, ratio);
+    if (ends.has(a[1])) ends.get(a[1]).push({ x, L, modL, zE: z1, zO: z2 });
+    if (ends.has(a[2])) ends.get(a[2]).push({ x, L, modL, zE: z2, zO: z1 });
+  }
+  let m3 = 0;
+  for (const [name, zN] of junctions) {
+    const top = zN + depthOf(name); if (!Number.isFinite(top)) { skipped++; continue; }
+    const mine = ends.get(name); if (!(top > zN)) continue;
+    for (const c of mine) m3 -= c.L / 2 * c.x.barrels * slotArea(c.x.shape, c.x.H, c.x.W, top - c.zE, slot);
+    const steps = Math.min(20000, Math.max(200, Math.ceil((top - zN) / 0.002)));
+    for (let i = 0; i < steps; i++) {
+      const h = zN + (top - zN) * (i + 0.5) / steps; let sa = 0;
+      for (const c of mine) { const ye = h - c.zE, yo = Math.max(0, h - c.zO); sa += (slotWidth(c.x.shape, c.x.H, c.x.W, ye, slot) + slotWidth(c.x.shape, c.x.H, c.x.W, (Math.max(0, ye) + yo) / 2, slot)) * c.modL / 4 * c.x.barrels; }
+      m3 += Math.max(sa, minSurf) * (top - zN) / steps;
+    }
   }
   return { m3, skipped };
 }
