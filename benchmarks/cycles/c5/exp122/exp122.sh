@@ -4,7 +4,7 @@
 # (RT_STEP_ORDER=rising: fill 10 h + hold 5 h at 3.5 m3/s, then 10 h + 5 h at 14.6 m3/s; 30 h simulated), ONE 2 m run, checked
 # on the P2 rules from tool fields (check.mjs), NOT SCORED here; outputs filed under exp122/01410784/ for the independent verifier.
 # exp121/exp121.sh with: new run id, cap 5400 s, estimate from EXP-121's measured 2740 s per 20 h (x 30/20), and at the cap the
-# run is stopped (its runs/_checkpoint kept) and filed as a paused partial. Queue: waits only while a 520 GPU job (probe-run.mjs) runs.
+# run is stopped (its runs/_checkpoint kept) and filed as a paused partial. Queue: CHI wait_for_gpu.sh's gpu_queue only (08:15Z).
 export SPARC_EXP=FloodSim/EXP-2026-122 SPARC_RUN_ID=FLOOD-CAM-20261216-0002 SPARC_LIVE_LOG=/c/Users/kylew/sparc-live/logs/Flood--FLOOD-CAM-20261216-0002.log
 export SPARC_PYTHON=/c/Python314/python.exe FLOODSIM_PYTHON=C:/Python314/python.exe FLOODSIM_OSM_DIR=C:/Users/kylew/sparc-data/osm
 [ -n "$USGS_API_KEY" ] || . /c/Users/kylew/rt2-runner/key.sh
@@ -23,11 +23,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && push; }
 c520() { powershell.exe -NoProfile -Command "@(Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | ?{ \$_.CommandLine -match 'probe-run\.mjs' }).Count" | tr -dc '0-9'; }
 echo "$(date -u +%FT%TZ)  EXP-2026-122 runs as FLOOD-CAM-20261216-0002: Live log Flood--FLOOD-CAM-20261216-0002.log (rule 4 name)" >> /c/Users/kylew/sparc-live/logs/Flood--river-exp122.log
 say "EXP-2026-122 start: FloodSim-c5 $(git rev-parse --short HEAD) on $BR; Sicklerville $id short box (3 D/S), 2 steps rising, one 2 m run; cap $CAP s"
-say "queue: waiting only while a 520 GPU job (probe-run.mjs) runs (coordinator 07:41Z)"
+say "queue: CHI gpu_queue only (coordinator 08:15Z); the 305-r2 hold is kept outside this runner (yield-wait.sh)"
 [ -f $D/p3-tools.json ] && { say "[1/1] already filed"; say "ALL_DONE"; exit 0; }
-last=0; t0w=$(date +%s); while [ "$(c520)" != "0" ]; do [ $(( $(date +%s) - last )) -ge 900 ] && { say "queue: a 520 GPU job is running; waiting"; last=$(date +%s); }
-  [ $(( $(date +%s) - t0w )) -gt 21600 ] && { say "STOP: 520 job still running after 6 h"; say "rc=5"; exit 5; }; sleep 60; done
-say "queue: no 520 GPU job running; to the GPU gate"
+# Queue (coordinator 08:15Z): no queue-ahead logic of our own; CHI wait_for_gpu.sh's one gpu_queue (c8bfff4+) decides the order.
 need=$(awk 'BEGIN{ printf "%d", 2740*30/20 }')
 if [ $(( $(used) + need )) -gt $CAP ]; then say "[1/1] STOP before $id: GPU time used $(used) s + estimate $need s would pass the cap $CAP s"; say "rc=7"; exit 7; fi
 run1() { local log=$L/$id.p3.log t0 base pid r proj mt="" since m age g1 g2 g3
@@ -35,7 +33,6 @@ run1() { local log=$L/$id.p3.log t0 base pid r proj mt="" since m age g1 g2 g3
   proj=$(grep -a '^PROJECT ' $log.build | cut -c9-); say "[1/1] $(head -1 $log.build)"
   bash $CHI/tools/gate2/wait_for_gpu.sh 12 > $L/gate.last 2>&1; r=$?
   { [ $r -eq 0 ] && tail -1 $L/gate.last | grep -aqE "free \(|queue: claimed by"; } || { say "GPU gate refused or gave up (exit $r): $(grep -a 'REFUSED' $L/gate.last | tail -1) $(tail -1 $L/gate.last)"; say "rc=3"; exit 3; }
-  [ "$(c520)" != "0" ] && { say "[1/1] a 520 job started while waiting; back to the queue"; return 4; }
   say "[1/1] $id: GPU free; GPU time so far $(used) s of $CAP; estimate $need s"
   [ -d "$P/$proj/runs/_checkpoint" ] && mv "$P/$proj/runs/_checkpoint" "$P/$proj/runs/_checkpoint.aside-$(date -u +%H%M%S)"
   [ -f $log ] && mv $log $log.$(date -u +%H%M%S); [ -f $log.server ] && mv $log.server $log.server.$(date -u +%H%M%S)
@@ -55,7 +52,7 @@ run1() { local log=$L/$id.p3.log t0 base pid r proj mt="" since m age g1 g2 g3
   RUN=$(grep -ao 'filed 2026-[0-9_-]*' $log | tail -1 | cut -d' ' -f2); PROJ=$proj
   [ -n "$RUN" ] && return 0; say "[1/1] no run filed (exit $r, $WALL s): $(tail -2 $log | tr '\n' ' ' | sed 's/-\?[0-9]\+\(\.[0-9]\+\)\? \?m\b/# m/g' | cut -c1-240)"; return 2; }
 say "[1/1] $id P3-style run at 2 m (configuration A, RT_BACKWATER_DS=3, RT_STEP_ORDER=rising: 3.5 then 14.6)"
-tries=0; while :; do run1; r=$?; [ $r -eq 4 ] && { while [ "$(c520)" != "0" ]; do sleep 60; done; continue; }
+tries=0; while :; do run1; r=$?
   if [ $r -eq 2 ] && [ $tries -eq 0 ]; then tries=1; say "[1/1] one rerun (tool failure)"; continue; fi; break; done
 if [ $r -eq 7 ]; then PRJ="$P/RT-3 $id A peaks rising"; cp $L/$id.p3.log $D/run.log; cp $L/$id.p3.log.server $D/server.log 2>/dev/null; cp "$PRJ/rt1.json" $D/rt1.json 2>/dev/null
   mt=$(grep -ao 'model time [0-9.]* h' $L/$id.p3.log | tail -1)
