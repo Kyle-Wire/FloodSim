@@ -20,3 +20,16 @@ Champion commit: main ea6fae7   Candidate branch/commit: claude/project-thread-2
    first (no number may change; check against EXP-414 H to the last printed digit).
 
 ## Result (append only, never edit the lines above)
+
+## Amendment A1 (16 Dec 2026, new owner thread "Improve storm surge for the Northeast", before any 415 variant ran)
+- Region: validation domain (Gulf, Michael); groundwork for `nyc-ny.flood-surge`, `camden-nj.flood-surge`,
+  `philadelphia-pa.flood-surge` (the same solver and forcing go to Sandy in EXP-2026-416).
+- Step 0 done first: `src/regional-surge-parallel.js` (row bands on worker threads, four barriered phases). Bit-for-bit
+  equal to the serial solver at 1, 3 and 4 workers on a vortex and a hybrid case (tests/run-regional-surge-tests.mjs).
+  Real check before any variant: H at x1 / cap 0.0025 through the new runner `regional/run-regional.mjs` must print
+  EXP-414 H's gauge numbers to the last digit.
+- (c) 1/192 deg is deferred out of this cycle: ~8x the cells x steps of 1 km is ~1.6-2 h on this container's 4 cores,
+  over the standing CPU approval (< 1 h). It comes back as its own proposal (panhandle sub-box) if (a)+(b) leave the
+  bay peaks short. The combination run is (a) best scale + (b).
+- Runs from the cloud container (no THE-COW), so no run id from tools/os/runs.py and no Live card; recorded by hand
+  here and in REGISTRY.csv (AGENT-BRIEF: follow the rules by hand until THE-COW has the tools).

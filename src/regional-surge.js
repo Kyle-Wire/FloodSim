@@ -54,11 +54,22 @@ export function stableDt(g, cfl = 0.7, hFloor = 1) {
 // forcing: { tx, ty (N/m2 at cells), pa (Pa at cells), etaOpen (m at cells, open-side level) } or null.
 // opt: { n: Manning, hmin: face depth below which a face is dry, open: { W, E, S, N } booleans }
 export function step(g, s, dt, forcing, opt = {}) {
-  const { nx, ny, z, mask, dy, dxRow, dxEdge, f } = g, { eta, qx, qy } = s;
-  const n2 = (opt.n ?? 0.022) ** 2, hmin = opt.hmin ?? 0.01, open = opt.open ?? {};
-  const tx = forcing?.tx, ty = forcing?.ty, pa = forcing?.pa, etaO = forcing?.etaOpen;
+  stepX(g, s, dt, forcing, opt, 0, g.ny);
+  stepY(g, s, dt, forcing, opt, 0, g.ny);
+  stepLimit(g, s, dt, forcing, opt, 0, g.ny);
+  stepContinuity(g, s, dt, 0, g.ny);
+  s.t += dt;
+}
+
+// The step in four phases over rows [j0, j1). Run in this order with every row finished before the next phase starts,
+// they give the same numbers whatever the bands (each face is written by one band; the limiter scales a face only from
+// its donor cell, and the receiver reads only its own outflows). runStormParallel relies on this.
+export function stepX(g, s, dt, forcing, opt, j0, j1) {
+  const { nx, z, mask, dxRow, f } = g, { eta, qx, qy } = s;
+  const n2 = (opt.n ?? 0.022) ** 2, hmin = opt.hmin ?? 0.01;
+  const tx = forcing?.tx, pa = forcing?.pa;
   // x faces: face (i, j) sits between cells i-1 and i, i = 0..nx
-  for (let j = 0; j < ny; j++) {
+  for (let j = j0; j < j1; j++) {
     const row = j * nx, fr = f[j];
     for (let i = 1; i < nx; i++) {
       const kL = row + i - 1, kR = kL + 1, fi = j * (nx + 1) + i;
@@ -75,8 +86,14 @@ export function step(g, s, dt, forcing, opt = {}) {
       qx[fi] = (q0 + dt * acc) / (1 + dt * G * n2 * Math.abs(q0) / (h * h * Math.cbrt(h)));
     }
   }
-  // y faces: face (i, j) sits between rows j-1 and j, j = 0..ny
-  for (let j = 1; j < ny; j++) {
+}
+
+export function stepY(g, s, dt, forcing, opt, j0, j1) {
+  const { nx, z, mask, dy, f } = g, { eta, qx, qy } = s;
+  const n2 = (opt.n ?? 0.022) ** 2, hmin = opt.hmin ?? 0.01;
+  const ty = forcing?.ty, pa = forcing?.pa;
+  // y faces: face (i, j) sits between rows j-1 and j, j = 1..ny-1 (face j belongs to the band holding row j)
+  for (let j = Math.max(1, j0); j < j1; j++) {
     const fr = 0.5 * (f[j - 1] + f[j]);
     for (let i = 0; i < nx; i++) {
       const kS = (j - 1) * nx + i, kN = kS + nx, fi = j * nx + i;
@@ -91,20 +108,23 @@ export function step(g, s, dt, forcing, opt = {}) {
       qy[fi] = (q0 + dt * acc) / (1 + dt * G * n2 * Math.abs(q0) / (h * h * Math.cbrt(h)));
     }
   }
+}
+
+export function stepLimit(g, s, dt, forcing, opt, j0, j1) {
+  const { nx, ny, z, mask, dy, dxRow, dxEdge } = g, { eta, qx, qy } = s;
+  const hmin = opt.hmin ?? 0.01, open = opt.open ?? {};
+  const etaO = forcing?.etaOpen;
   // open sides: Flather towards the inverse-barometer level (outward discharge = sqrt(g h) (eta - etaExt) h / h)
   const fl = (k) => { const h = eta[k] - z[k]; return h > hmin ? Math.sqrt(G * h) * (eta[k] - (etaO ? etaO[k] : 0)) : 0; };
-  for (let j = 0; j < ny; j++) {
+  for (let j = j0; j < j1; j++) {
     const kW = j * nx, kE = j * nx + nx - 1;
     qx[j * (nx + 1)] = open.W && mask[kW] ? -fl(kW) : 0;
     qx[j * (nx + 1) + nx] = open.E && mask[kE] ? fl(kE) : 0;
   }
-  for (let i = 0; i < nx; i++) {
-    const kS = i, kN = (ny - 1) * nx + i;
-    qy[i] = open.S && mask[kS] ? -fl(kS) : 0;
-    qy[ny * nx + i] = open.N && mask[kN] ? fl(kN) : 0;
-  }
+  if (j0 === 0) for (let i = 0; i < nx; i++) { const kS = i; qy[i] = open.S && mask[kS] ? -fl(kS) : 0; }
+  if (j1 === ny) for (let i = 0; i < nx; i++) { const kN = (ny - 1) * nx + i; qy[ny * nx + i] = open.N && mask[kN] ? fl(kN) : 0; }
   // outflow limiter: no cell gives more water than it holds
-  for (let j = 0; j < ny; j++) {
+  for (let j = j0; j < j1; j++) {
     for (let i = 0; i < nx; i++) {
       const k = j * nx + i; if (!mask[k]) continue;
       const fw = j * (nx + 1) + i, fe = fw + 1, fs = j * nx + i, fn = (j + 1) * nx + i;
@@ -116,8 +136,12 @@ export function step(g, s, dt, forcing, opt = {}) {
       }
     }
   }
-  // continuity
-  for (let j = 0; j < ny; j++) {
+}
+
+// continuity (s.t is the time at the start of this step)
+export function stepContinuity(g, s, dt, j0, j1) {
+  const { nx, z, mask, dy, dxRow, dxEdge } = g, { eta, qx, qy } = s;
+  for (let j = j0; j < j1; j++) {
     const A = dxRow[j] * dy;
     for (let i = 0; i < nx; i++) {
       const k = j * nx + i; if (!mask[k]) continue;
@@ -129,7 +153,6 @@ export function step(g, s, dt, forcing, opt = {}) {
       if (e - z[k] > 0.05 && e > s.etaMax[k]) { s.etaMax[k] = e; s.tMax[k] = s.t + dt; }
     }
   }
-  s.t += dt;
 }
 
 // ---------- parametric hurricane ----------
@@ -177,14 +200,15 @@ export function trackAt(T, t) {
   const a = T[k], b = T[k + 1], w = (t - a.t) / (b.t - a.t), L = (x, y) => x + w * (y - x);
   return { t, lat: L(a.lat, b.lat), lon: L(a.lon, b.lon), dp: L(a.dp, b.dp), B: L(a.B, b.B), rm: L(a.rm, b.rm), ue: L(a.ue, b.ue), vn: L(a.vn, b.vn), vmax: L(a.vmax, b.vmax), pc: L(a.pc, b.pc) };
 }
-export function garrattCd(w10) { return Math.min(0.0025, (0.75 + 0.067 * w10) * 1e-3); }
+export function garrattCd(w10, cap = 0.0025) { return Math.min(cap, (0.75 + 0.067 * w10) * 1e-3); }
 
 // Wind stress (N/m2), surface pressure (Pa) and inverse-barometer level (m) on every cell at time t.
-export function vortexForcing(g, T, t, out) {
+// j0, j1: rows to fill (default all; the parallel runner gives each worker its band). cdCap: drag cap (EXP-415 b).
+export function vortexForcing(g, T, t, out, j0 = 0, j1 = g.ny, cdCap = 0.0025) {
   const p = trackAt(T, t), { nx, ny } = g, inflow = 20 * D2R, ca = Math.cos(inflow), sa = Math.sin(inflow);
   const rot = 20 * D2R, tue = 0.6 * (p.ue * Math.cos(rot) - p.vn * Math.sin(rot)), tvn = 0.6 * (p.ue * Math.sin(rot) + p.vn * Math.cos(rot));
   const clat = Math.cos(p.lat * D2R);
-  for (let j = 0; j < ny; j++) {
+  for (let j = j0; j < j1; j++) {
     const yy = (g.lat[j] - p.lat) * D2R * R_EARTH, f = g.f[j];
     for (let i = 0; i < nx; i++) {
       const k = j * nx + i, xx = (g.lon[i] - p.lon) * D2R * R_EARTH * clat, r = Math.max(1, Math.hypot(xx, yy));
@@ -195,7 +219,7 @@ export function vortexForcing(g, T, t, out) {
       const tx_ = -yy / r, ty_ = xx / r, rx = -xx / r, ry = -yy / r;
       let we = vs * (ca * tx_ + sa * rx) + tue, wn = vs * (ca * ty_ + sa * ry) + tvn;
       we *= 0.893; wn *= 0.893;
-      const w = Math.hypot(we, wn), cd = garrattCd(w);
+      const w = Math.hypot(we, wn), cd = garrattCd(w, cdCap);
       out.tx[k] = RHO_A * cd * w * we; out.ty[k] = RHO_A * cd * w * wn;
       if (out.we) { out.we[k] = we; out.wn[k] = wn; out.r[k] = r; }
     }
@@ -241,7 +265,9 @@ export function parseHurdat2(text, id) {
 // bg: { t0 (ms), dtH, nt, lat0, lon0, ny, nx, d, u10, v10, msl: Float32Array [t][lat][lon], lat ascending }.
 // ERA5 10 m winds are taken as 10-min winds. Returns a forcing function (t, out) for runStorm.
 // mode 'E' background only, 'V' vortex only, 'H' vortex weight w(r) = 1 at r <= r1 * Rmax, 0 at r >= r2 * Rmax.
-export function hybridForcing(g, T, bg, mode = 'H', { r1 = 3, r2 = 10 } = {}) {
+// windScale multiplies the background (ERA5) 10 m wind only; cdCap is the drag cap (EXP-415 a, b). The returned
+// function takes optional rows (j0, j1) so the parallel runner can fill one band per worker.
+export function hybridForcing(g, T, bg, mode = 'H', { r1 = 3, r2 = 10, windScale = 1, cdCap = 0.0025 } = {}) {
   const n = g.nx * g.ny, i0 = new Int32Array(n), j0 = new Int32Array(n), wx = new Float64Array(n), wy = new Float64Array(n);
   for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) {
     const k = j * g.nx + i, fx = (g.lon[i] - bg.lon0) / bg.d, fy = (g.lat[j] - bg.lat0) / bg.d;
@@ -252,12 +278,12 @@ export function hybridForcing(g, T, bg, mode = 'H', { r1 = 3, r2 = 10 } = {}) {
   const tFirst = T[0].t, tLast = T[T.length - 1].t, plane = bg.ny * bg.nx;
   const sample = (arr, ti, k) => { const b = ti * plane + j0[k] * bg.nx + i0[k], a = wx[k], c = wy[k];
     return (1 - c) * ((1 - a) * arr[b] + a * arr[b + 1]) + c * ((1 - a) * arr[b + bg.nx] + a * arr[b + bg.nx + 1]); };
-  return (t, out) => {
+  return (t, out, jA = 0, jB = g.ny) => {
     const hasV = mode !== 'E' && t >= tFirst && t <= tLast;
     let rm = 0;
-    if (hasV) { const p = vortexForcing(g, T, t, V); rm = p.rm; }
+    if (hasV) { const p = vortexForcing(g, T, t, V, jA, jB, cdCap); rm = p.rm; }
     const ft = Math.min(bg.nt - 1.000001, Math.max(0, (t - bg.t0) / 3.6e6 / bg.dtH)), ta = Math.floor(ft), tw = ft - ta;
-    for (let k = 0; k < n; k++) {
+    for (let k = jA * g.nx, kEnd = jB * g.nx; k < kEnd; k++) {
       let w = 0;
       if (hasV) { const rr = V.r[k] / rm; w = mode === 'V' ? 1 : rr <= r1 ? 1 : rr >= r2 ? 0 : (r2 - rr) / (r2 - r1); }
       let ue = 0, vn = 0, P = PN;
@@ -265,10 +291,11 @@ export function hybridForcing(g, T, bg, mode = 'H', { r1 = 3, r2 = 10 } = {}) {
         ue = (1 - tw) * sample(bg.u10, ta, k) + tw * sample(bg.u10, ta + 1, k);
         vn = (1 - tw) * sample(bg.v10, ta, k) + tw * sample(bg.v10, ta + 1, k);
         P = (1 - tw) * sample(bg.msl, ta, k) + tw * sample(bg.msl, ta + 1, k);
+        if (windScale !== 1) { ue *= windScale; vn *= windScale; }
       }
       if (mode === 'V' && !hasV) { ue = 0; vn = 0; P = PN; }
       if (w > 0) { ue = w * V.we[k] + (1 - w) * ue; vn = w * V.wn[k] + (1 - w) * vn; P = w * V.pa[k] + (1 - w) * P; }
-      const sp = Math.hypot(ue, vn), cd = garrattCd(sp);
+      const sp = Math.hypot(ue, vn), cd = garrattCd(sp, cdCap);
       out.tx[k] = RHO_A * cd * sp * ue; out.ty[k] = RHO_A * cd * sp * vn; out.pa[k] = P; out.etaOpen[k] = (PN - P) / (RHO_W * G);
     }
   };

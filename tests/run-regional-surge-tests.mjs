@@ -79,5 +79,31 @@ const dlon = 1 / 111.195; // ~1 km at the equator
   check('K1 with a regional level file equal to a gauge series matches the gauge path bit for bit', same && JSON.stringify(reg.t) === JSON.stringify(gauge.t) && JSON.stringify(reg.v) === JSON.stringify(gauge.v), `peak head ${a.peakHead} vs ${b.peakHead}, ${a.series.length} samples`);
   delete CASES.K1G; delete CASES.K1R;
 }
+{ // EXP-2026-415 step 0: the parallel runner gives the serial numbers bit for bit (vortex and hybrid, 1-4 workers)
+  const { runStorm, hybridForcing } = await import('../src/regional-surge.js');
+  const { runStormParallel } = await import('../src/regional-surge-parallel.js');
+  const nx = 90, ny = 70, d = 1 / 24, z = new Float64Array(nx * ny);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const sh = i - 0.6 * nx + 4 * Math.sin(j / 7); z[j * nx + i] = sh < 0 ? -Math.min(3000, 20 - 12 * sh) : sh < 6 ? -8 + 2.2 * sh : NaN; }
+  const g = makeGrid({ lon0: -86, lat0: 27, nx, ny, dlon: d, dlat: d, z });
+  const t0 = Date.parse('2099-09-01T00:00Z'), t1 = t0 + 18 * 3.6e6;
+  const T = prepareTrack([0, 6, 12, 18, 24].map((h, k) => ({ t: t0 - 3.6e6 + h * 3.6e6, lat: 27.3 + 0.35 * k, lon: -85.2 + 0.3 * k, vmax: 110 - 5 * k, pc: 950 + 3 * k, rmw: 20, r34: [0, 0, 0, 0], r50: [0, 0, 0, 0], r64: [0, 0, 0, 0] })));
+  const bny = 12, bnx = 16, nt = 20, plane = bny * bnx;
+  const bg = { t0, dtH: 1, nt, lat0: 26.5, lon0: -86.5, ny: bny, nx: bnx, d: 0.25, u10: new Float32Array(nt * plane), v10: new Float32Array(nt * plane), msl: new Float32Array(nt * plane) };
+  for (let q = 0; q < nt * plane; q++) { bg.u10[q] = 6 * Math.sin(q / 17); bg.v10[q] = 8 + 3 * Math.cos(q / 11); bg.msl[q] = 101000 + 300 * Math.sin(q / 29); }
+  const dt = stableDt(g), opt = { n: 0.025 };
+  const grab = (rows) => (t, st) => rows.push(Float64Array.from(st.eta.subarray(0, nx * ny)));
+  const same = (a, b) => a.length === b.length && a.every((v, k) => Object.is(v, b[k]));
+  for (const [name, fsp, fn] of [['vortex', { kind: 'vortex' }, undefined], ['hybrid H x1.2 cap 0.003', { kind: 'hybrid', mode: 'H', bg, windScale: 1.2, cdCap: 0.003 }, hybridForcing(g, T, bg, 'H', { windScale: 1.2, cdCap: 0.003 })]]) {
+    const rs = [], ser = runStorm(g, T, t0, t1, { dt, sampleS: 3600, onSample: grab(rs), opt, forceFn: fn });
+    let ok = true, detail = [];
+    for (const W of [1, 3, 4]) {
+      const rp = [], par = await runStormParallel(g, T, t0, t1, { dt, sampleS: 3600, onSample: grab(rp), opt, forcing: fsp, workers: W });
+      const eq = rs.length === rp.length && rs.every((r, k) => same(r, rp[k])) && same(ser.eta, par.eta) && same(ser.qx, par.qx) && same(ser.qy, par.qy) && same(ser.etaMax, par.etaMax) && same(ser.tMax, par.tMax);
+      ok = ok && eq; detail.push(`${W}w ${eq ? 'same' : 'DIFF'}`);
+    }
+    let mx = 0; for (let k = 0; k < nx * ny; k++) if (g.mask[k] && g.z[k] < -1) mx = Math.max(mx, ser.etaMax[k]);
+    check(`parallel runner = serial bit for bit (${name})`, ok && mx > 0.2, `${detail.join(', ')}; sea peak ${mx.toFixed(3)} m, ${rs.length} samples`);
+  }
+}
 console.log(fails ? `${fails} FAILED` : 'all passed');
 process.exit(fails ? 1 : 0);

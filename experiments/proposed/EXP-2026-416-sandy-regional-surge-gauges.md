@@ -1,0 +1,36 @@
+# EXP-2026-416: Sandy 2012 regional surge at NJ / NY / Delaware gauges (DEV)  (short proposal, T2)
+
+Model / component: regional storm-surge solve + hybrid forcing   Owner (thread): storm surge ("Improve storm surge for the Northeast")   Date: 16 Dec 2026   Status: Proposed
+Champion commit: main ea6fae7   Candidate branch/commit: claude/project-thread-5oirry   Flood type (FloodSim only): storm surge
+Region / capability: moves `nyc-ny.flood-surge`, `camden-nj.flood-surge`, `philadelphia-pa.flood-surge` (gate D, model
+T2). Sandy gauges are DEV (seen in cycle 1 as box edges). No TEST or SEALED data is read.
+
+1. **Question.** Does our own regional surge solve (EXP-414 recipe, unchanged) set the sea level at the northeast-1
+   coast for Sandy, the storm that defines the region's surge risk? Kills "the hybrid only fails at Michael because of
+   the Gulf" if it also fails here by the same lean; kills "ERA5 carries a big hybrid storm" if E is far worse than H.
+2. **Prediction** (written 16 Dec before any Sandy run). Sandy was huge and turning extratropical, so a symmetric
+   Holland vortex fits it badly and ERA5 (0.25 deg) resolves most of its wind field:
+   - V (vortex only): core four median |miss| 0.5-1.0 m, LOW.
+   - E (ERA5 only): 0.25-0.55 m, low (ERA5 peak winds run low; the Narrows and the western Sound are a few 1 km cells).
+   - H (hybrid): 0.20-0.45 m, lean -0.05 to -0.35 m; H beats V by > 0.2 m; H within 0.1 m of E (the vortex matters
+     less for a storm this wide).
+   - Kings Point (western Long Island Sound) is the worst core gauge in H (Sound funnelling at 1 km).
+   - Delaware: Lewes and Reedy Point within 0.4 m in H; Philadelphia's river channel is under 1 km wide, so its gauge
+     cell sits in the lower river or the bay and the model misses Philadelphia's peak by > 0.4 m (reported, no line).
+3. **Test.** T2, CPU, 4 workers. `node benchmarks/surge/regional/run-regional.mjs <sandy-96.bin> <hurdat2> <era5-sandy.bin>
+   <out> --storm sandy --forcing V|E|H`. Frozen set-up: grid 1/96 deg, lon -77.5 to -69.5, lat 36 to 41.6, bed from the
+   STOFS-3D-Atlantic mesh (`build-grid.mjs ... -77.5 36 -69.5 41.6 96`); HURDAT2 AL182012 (hurdat2-1851-2023-051124);
+   ERA5 u10, v10, msl 23-31 Oct 2012 box -80 -66 34 44; run 24 Oct 00Z to 30 Oct 12Z from rest; background = mean(obs -
+   predicted - model surge) 25 Oct 00Z to 26 Oct 12Z; peak window 28 Oct 12Z to 30 Oct 12Z; gauge cell and blend as
+   EXP-414; drag Garratt capped 0.0025, Manning 0.022. Core four (CO-OPS with NAVD88): The Battery 8518750, Kings
+   Point 8516945, Atlantic City 8534720, Cape May 8536110. Region readout: Philadelphia 8545240, Reedy Point 8551910,
+   Lewes 8557380. Far: Sandy Hook (gauge failed near the peak: reported, not scored), Montauk, Bridgeport, New London,
+   Newport, Ocean City Inlet, Duck. Bergen Point, Ship John Shoal, New Haven have no NAVD88 datum at CO-OPS (dropped).
+4. **Pass line.** For H, the EXP-412 line: core four median |miss| <= 0.30 m AND beats the leave-one-out gauge by >= 2
+   in. V and E reported, no line. If H passes: the next step is the edge test at Sandy's mark boxes (regional level vs
+   gauge edge vs marks, CPU) and then compound's coastline switch on one box. If H fails with a lean like Michael's
+   (all gauges low), the next step is EXP-415's inputs on Sandy, not new physics.
+5. **Cost.** CPU only: 413k cells, ~208k steps, ~25 min per run on 4 workers; three runs. Data: ERA5 ~9 MB by range
+   request; CO-OPS series (public). No GPU, no box run.
+
+## Result (append only, never edit the lines above)
