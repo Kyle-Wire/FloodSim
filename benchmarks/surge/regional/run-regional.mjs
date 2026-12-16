@@ -3,7 +3,7 @@
 // background = mean(observed - predicted - model surge) over a pre-storm window; peak in the scoring window; core
 // median |miss| against the leave-one-out gauge (nearest other core gauge's observed peak).
 //   node benchmarks/surge/regional/run-regional.mjs <grid.bin> <hurdat2.txt> <era5.bin> <outDir> --storm michael|sandy
-//        [--forcing H|E|V] [--tag x] [--workers 4] [--wind-scale 1] [--cd-cap 0.0025] [--blend-dx 0 (m, EXP-418)] [--coast-series]
+//        [--forcing H|E|V] [--tag x] [--workers 4] [--wind-scale 1] [--cd-cap 0.0025] [--blend-dx 0 (m, EXP-418)] [--rm-scale 1 (EXP-419)] [--coast-series]
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { makeGrid, prepareTrack, parseHurdat2, stableDt } from '../../../src/regional-surge.js';
 import { runStormParallel } from '../../../src/regional-surge-parallel.js';
@@ -11,7 +11,7 @@ import { runStormParallel } from '../../../src/regional-surge-parallel.js';
 const [, , gridPath, hurdatPath, era5Path, outDir, ...rest] = process.argv;
 const arg = (k, d) => (rest.includes(k) ? rest[rest.indexOf(k) + 1] : d);
 const storm = arg('--storm', 'michael'), mode = arg('--forcing', 'H'), tag = arg('--tag', `${storm}-${mode}`);
-const workers = +arg('--workers', 4), windScale = +arg('--wind-scale', 1), cdCap = +arg('--cd-cap', 0.0025), blendDx = +arg('--blend-dx', 0);
+const workers = +arg('--workers', 4), windScale = +arg('--wind-scale', 1), cdCap = +arg('--cd-cap', 0.0025), blendDx = +arg('--blend-dx', 0), rmScale = +arg('--rm-scale', 1);
 
 // Storm set-ups. Michael = EXP-2026-414 exactly. Sandy = EXP-2026-416 (frozen in its proposal before any run).
 const STORMS = {
@@ -28,6 +28,7 @@ function readGrid(p) {
 }
 const H = readGrid(gridPath), g = makeGrid(H);
 const T = prepareTrack(parseHurdat2(readFileSync(hurdatPath, 'utf8'), S.id));
+if (rmScale !== 1) for (const p of T) p.rm *= rmScale; // EXP-419: vortex size input budget
 const CO = Object.fromEntries(Object.entries(JSON.parse(readFileSync(new URL(`../data/${S.coops}`, import.meta.url), 'utf8')).stations).filter(([, s]) => s.obs.t.length && s.pred.t.length));
 const ms = (s) => Date.parse(s.replace(' ', 'T') + 'Z'), D = (s) => Date.parse(s);
 const inside = (s) => s.lon > g.lon0 && s.lon < g.lon0 + g.nx * g.dlon && s.lat > g.lat0 && s.lat < g.lat0 + g.ny * g.dlat;

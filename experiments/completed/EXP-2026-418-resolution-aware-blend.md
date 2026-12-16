@@ -32,3 +32,34 @@ Region: moves `nyc-ny.flood-surge`, `camden-nj.flood-surge` (Sandy) with Michael
   0-0.9 on 8 Oct (forerunner): prediction "unchanged within 2 in, forerunner slightly lower".
 - Expected verdict: FAIL on both storms (Sandy core > 0.3, Michael 0.51). Run anyway: it is the cheap check of whether
   the vortex weight, not the wind level, is what sets the Sandy miss pattern; cost unchanged.
+
+## Result (16 Dec 2026 23:05Z; cloud CPU 4 cores, branch claude/project-thread-hjdn1w 53f3c72; Sandy 2066 s, Michael 1103 s)
+Modelled minus observed peak (m), CO-OPS NAVD88, scoring recipe frozen in EXP-414/416. Chart `benchmarks/surge/results/25-surge-418-blend.png`.
+
+| | Battery | Kings Pt | Atlantic City | Cape May | median / lean | leave-one-out |
+|---|---|---|---|---|---|---|
+| Sandy 416 H (old blend) | +0.10 | -0.09 | +1.33 | +0.26 | 0.177 / +0.18 | 0.237 |
+| Sandy 416 E (ERA5) | -0.51 | -0.65 | +0.22 | -0.02 | 0.362 / -0.27 | |
+| **Sandy 418 R** | **+0.05** | **-0.40** | **+0.51** | **-0.01** | **0.222 / +0.02** | 0.237 |
+
+| | Cedar Key | Apalachicola | Panama City | PC Beach | median / lean | leave-one-out |
+|---|---|---|---|---|---|---|
+| Michael 414 H | +0.06 | -0.68 | -0.61 | -0.41 | 0.510 / -0.51 | 0.587 |
+| **Michael 418 R** | **+0.06** | **-0.67** | **-0.61** | **-0.41** | **0.510 / -0.51** | 0.587 |
+
+Sandy region: Philadelphia -0.80 (was -0.96), Reedy Point -0.30, Lewes -0.12. Far: Bridgeport -0.57, Newport -0.54.
+
+**Verdict: FAIL on both storms.** Sandy: median 0.222 <= 0.30 and worst gauge 0.51 <= 0.60, but beats the
+leave-one-out gauge by only 0.015 m (0.6 in; line 2 in). Michael: 0.510 > 0.30, Apalachicola 0.67 > 0.60.
+Drop rule: Sandy Atlantic City 0.51 is not > 0.6 and Michael did not worsen, so R is NOT dropped: kept as a
+candidate (`blendDx`, off by default).
+
+Predictions: Michael unchanged within 2 in: HELD (0.000 m). Sandy Atlantic City +0.6 to +0.9 (A1): missed, better
+(+0.51). NYC to ERA5's values (A1): MISSED: Battery +0.05, Kings Point -0.40. The NYC peak comes at landfall
+(29-30 Oct), when s is 0.5-0.6, not in the s = 0 days. The core's weight at landfall still carries the NYC peak, and
+it also still carries Atlantic City's +0.5.
+
+What it shows: the old blend's Atlantic City +1.3 m was the vortex at full weight over a broad storm; R takes 0.8 m
+of it off and loses nothing at Michael. Michael's miss is not the blend: the bay gauges (Apalachicola, Panama City)
+sit inside 3 Rmax where w = 1 in every blend, and both the vortex and ERA5 read them 0.4-0.9 m low. Next: the
+vortex's own inputs at Michael (EXP-419: Rmax scale).
