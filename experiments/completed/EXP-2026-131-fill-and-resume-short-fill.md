@@ -56,3 +56,12 @@ FAIL, a control 30x smaller -> FAIL, a control the same size -> PASS).
 If all hold: "PASS under A1" = the sized fill and the resume path are inside run-to-run noise on this set-up, and both may be cleared
 (the joint test still cannot say which would fail alone). Any other outcome: FAIL stands and EXP-130's split arms come next.
 Limitation either way: `max_speed.asc` is then a frame-sampled product (not a strict maximum); that goes into STATUS as a known limit.
+
+## Result under A1 (17 Dec 2026, from EXP-2026-132, `c8/exp132/out/judge.json`)
+**PASS under A1.** (1) EXP-132 "noise" holds; (2) this pair differs only in max_speed.asc and the outflow books; (3) this pair vs the
+control: max_speed share 7.16 % vs 6.28 % (1.14x <= 2), largest 0.314 vs 0.268 (1.17x), p99 0.092 vs 0.130 (0.71x), outflow
+0.92 vs 0.29 m3 (3.1x <= 10). The sized fill and the stop + checkpoint + resumeRun() path are inside run-to-run noise on this
+set-up; both are cleared for scored runs (the joint test cannot say which would fail alone; neither moved anything outside noise).
+Decision: resume path CLEARED (same commit + same code diff only). `fillK=sized` CLEARED for use, but stays OFF by default: at
+227 m3/s it was slower (fill hour 1: 86.6 s vs 57.3 s); it pays at low flow (EXP-127: 16.7x at Sicklerville). Scored runs pick
+it per run in their proposal.

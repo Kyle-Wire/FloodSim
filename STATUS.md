@@ -223,7 +223,7 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   PIN C, PHILADELPHIA RIVER (from 17 Dec 2026, thread "Get Philadelphia river flooding to its exam", `benchmarks/cycles/c8/`, branch
   mls5pz, includes PR 126; CHI `docs/standards/VALIDATION-MODE.md` section 6). Pinned: yes. Freeze 28 Jan 2027, mid-pin check 15 Jan.
   Exit: >= 2 in-region gauges scored inside the registered band, or "no clean test exists" if fewer reach a score within cap
-  (<= 2 GPU h per run, <= 6 GPU h total). Blocker now: run-to-run noise in frame-timed outputs (EXP-132 approval). Next scoreable result: EXP-132.
+  (<= 2 GPU h per run, <= 6 GPU h total). Blocker now: none on tooling; Sicklerville score (EXP-133 approval). Next scoreable result: EXP-133.
   - EXP-2026-128 PASS under A1 (cloud): stopped + checkpointed + rebuilt without fill + resumed = unbroken run (buffers but TL, clock,
     step count, books identical).
   - EXP-2026-129 WITHDRAWN before running: the checkpoint fingerprint includes the app commit, so EXP-124's older checkpoint would be
@@ -238,6 +238,12 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
     1 mm; max_speed.asc (2.9 % of cells) and the edge-outflow books (1e-7) differ. Post hoc: both are read on wall-clock frame times. Sized
     stays off; resume not cleared. EXP-2026-132 (control: identical default run twice, 0.3 GPU h) proposed, not approved.
   CYCLE CLOSED 17 Dec ~06:30Z (4 experiments: 128 pass, 129 withdrawn, 130 stopped at cap, 131 fail as written; 2.12 GPU h).
+  - EXP-2026-132 PASS (0.30 GPU h, run FLOOD-PHL-20261217-0003): two identical default runs differ in the same two outputs by the same
+    order (max_speed 6.28 % of cells vs 131's 7.16 %; outflow 0.29 vs 0.92 m3). EXP-131 PASS under its pre-written A1: resume path
+    CLEARED (same commit + code diff only); fillK=sized CLEARED but OFF by default (slower at high flow, 16.7x faster at low flow).
+    Known limit: max_speed.asc is a frame-sampled maximum (~0.3 m/s run to run in ~6 % of wet cells).
+  - EXP-2026-133 PROPOSED (cap 1.0 GPU h, coordinator): Sicklerville scored with the sized fill, EXP-124's pass line. Pin GPU so far 2.42 of 6.
+  STRETCH CLOSED 17 Dec ~07:00Z.
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread ("Improve street ponding under the new standard" from 11 Dec; before: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11), Stages 1-4 in `benchmarks/pluvial/STAGES-1-4.md`.
 
