@@ -231,3 +231,10 @@ A6 first try (run FLOOD-PHL-20261217-0010, CPU 11 s): refused before planning, "
 structure answer shows that join is named "Schuylkill River": the river meeting itself (an OSM split channel past the Fairmount
 Water Works), not a tributary. A6 note (16:20Z, before the retry): self-joins of the gauge's own river are left out; the next join
 (a stream at 1,041 m) is outside 1 km, so the inflow edge is 1,000 m above. No other rule changes.
+
+A6 plan (run -0011): valid edge, **over 20 M cells** (180.5 M; 26.1 km below at 5 D/S, 226 h simulated): no test as planned.
+A7 option, plan only (run -0012, 4096461, `plan-a7.json`): RT_BACKWATER_DS=0.01 leaves the 2,000 m floor, the box ends ~1.9 km
+below Fairmount Dam (the pool's control): **plan ok, 5.15 M cells, 3 steps 2,415 / 1,241 / 637 m3/s x 300 min, fill 10 h at
+2,415 m3/s, 25 h simulated.** Proposed next (Kyle's call): build at 2 m, a timing run (set-up + 2 fill hours, cap 0.3 GPU h),
+then one scored run with its cap from that timing and <= 2 GPU h. Risk carried: tailwater in a tidal reach at the box end; the
+dam can drown at the top step (would show as a not-steady step).
