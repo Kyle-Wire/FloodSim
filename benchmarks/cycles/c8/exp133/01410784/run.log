@@ -1,0 +1,43 @@
+2:02:01 AM  RT-3 01410784 A peaks rising: opening
+2:02:01 AM  RT-3 01410784 A peaks rising: fillK sized
+2:02:52 AM    layer: DEM 2,376 × 2,936 at 1 mnative # m lidar · DE_DelawareValley_HD_2015
+2:02:52 AM    layer: 133 buildings, 93 road segmentsOpenStreetMap contributors, ODbL
+2:02:52 AM    layer: NLCD 2021 land cover → Manning’s n, impervious %
+2:02:52 AM    layer: 48 soil map units → infiltrationA/D, B, A, C/D
+2:02:52 AM    layer: Terrain conditioned3.62 ha buildings as walls · 12.45 ha streets (lidar curbs kept as surveyed) · 0 mapped culverts linked · 1 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments, 1 f
+2:02:52 AM  RT-3 01410784 A peaks rising: checkpoint every 3 min
+2:02:52 AM  RT-3 01410784 A peaks rising: Run clicked
+2:05:52 AM    Opened project RT-3 01410784 A peaks risingsaved 
+2:05:52 AM    River inflow: steady-flow test at the river entry: 3.51 m³/s for 300 min, 14.61 m³/s for 900 minbenchmarks/rating
+2:05:52 AM    Fill: 1 of 10 h at 3.511 m³/s (12,633 m³ in)
+2:09:22 AM    Fill: 2 of 10 h at 3.511 m³/s (25,272 m³ in)
+2:13:22 AM    Fill: 3 of 10 h at 3.511 m³/s (37,912 m³ in)
+2:17:22 AM    Fill: 4 of 10 h at 3.511 m³/s (50,552 m³ in)
+2:21:22 AM    Fill: 5 of 10 h at 3.511 m³/s (63,191 m³ in)
+2:24:53 AM    Fill: 6 of 10 h at 3.511 m³/s (75,829 m³ in)
+2:28:53 AM    Fill: 7 of 10 h at 3.511 m³/s (88,468 m³ in)
+2:32:53 AM    Fill: 8 of 10 h at 3.511 m³/s (101,107 m³ in)
+2:37:23 AM    Fill: 9 of 10 h at 3.511 m³/s (113,746 m³ in)
+2:41:53 AM    Fill: 10 of 10 h at 3.511 m³/s (126,386 m³ in)
+2:46:23 AM    Fill: 11 of 10 h at 3.511 m³/s (139,026 m³ in)
+2:49:53 AM    Fill: 12 of 10 h at 3.511 m³/s (151,665 m³ in)
+2:50:23 AM    Fill: 13 of 10 h at 3.511 m³/s (164,305 m³ in)
+2:50:53 AM    Fill: 14 of 10 h at 3.511 m³/s (176,944 m³ in)
+2:51:23 AM    Fill: 15 of 10 h at 3.511 m³/s (189,583 m³ in)
+2:51:53 AM    Fill: 16 of 10 h at 3.511 m³/s (202,222 m³ in)
+2:52:23 AM    Fill: 17 of 10 h at 3.511 m³/s (214,862 m³ in)
+2:52:53 AM    Fill: 18 of 10 h at 3.511 m³/s (227,501 m³ in)
+2:53:23 AM    Fill: 19 of 10 h at 3.511 m³/s (240,145 m³ in)
+2:53:53 AM    Fill: 20 of 10 h at 3.511 m³/s (252,784 m³ in)
+2:54:23 AM    Fill: 21 of 10 h at 3.511 m³/s (265,417 m³ in)
+2:54:53 AM    Fill: 22 of 10 h at 3.511 m³/s (278,047 m³ in)
+2:54:53 AM    Not settled at the 42 h cap (22 h of fill): reported as unsettled
+2:54:53 AM    Fill: 22 h at 3.511 m³/s before the steps (278,047 m³ in, 3119.9 s)
+2:54:53 AM    steady-flow test at the river entry: 3.51 m³/s for 300 min, 14.61 m³/s for 900 min: enters across the model edge over # m of channel; the edge is closed across it and the flow goes in just inside
+2:54:53 AM    model time 0.0 h
+2:55:53 AM    model time 1.2 h
+2:58:26 AM    Checkpoint at 3:28 of the run: 89 MB in 3.7 s
+2:58:26 AM    model time 4.0 h
+2:59:26 AM    model time 5.2 h
+3:00:27 AM    model time 6.3 h
+3:01:27 AM    Checkpoint at 6:52 of the run: 92 MB in 3.7 s
