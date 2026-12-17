@@ -531,3 +531,21 @@ slot-only column holds, the end empties under the sea and refills from the pipe.
 Nothing else run. Standing state for D102: A10 = best build (held tides at SWMM's floor, A11), with a known
 reopening fault (J0 0.37-0.45 m high for ~20 min on V4, A12). A fix needs the gate's flow solved with the conduit
 (a link-level gate, not an end-node cap); that is a design question, not a next amendment.
+
+## A14 (17 Dec 2026 ~02:50Z, Core cycle 12; written and pushed before any A14 run; seen: A1-A13 results, and one
+## trace of A1's orifice layout on the falling tide: the gate junction's head equals the tide to the mm while the
+## orifice passes 0.028 m3/s against 0.0065 from the pipe, i.e. the full-orifice dq/dh (~1/sqrt(head)) pins the
+## junction to the outfall and the node balance does not close)
+Design (link-level gate, vendored SWMM, no patch): the gate is a short flap-gated CONDUIT. Each gated outfall O becomes
+an ungated outfall O, a junction O_j at O's invert (the pipe's end, own storage balance), and a stub conduit
+O_j -> O of the pipe's section, length 2 m (SWMM lengthens it for the 1 s step), [LOSSES] FlapGate YES. The pipe C0
+then ends at a junction (dead end while shut, A10's right behaviour), and the gate flow is solved by SWMM's own conduit
+momentum with the flap (q = 0 on reversal), so it opens with the pipe head, no end-node cap and no rule switch. Only
+the stub's outfall half fills from the tide unbooked (~0.3 m3 per 0.6 m gate at most, back out on the fall).
+1. **Prediction.** (a) Held single pipe (a1-layouts held): J0 at 40 min within 0.01 m of the dead-end control 0.454 m,
+   |SWMM raw| <= 1 %. (b) Falling tide (a1-layouts falling): |out - in| <= 0.3 m3 (12 m3 in), no water made.
+   (c) V4 replay (a12/out exchange log): J0 within 0.10 m of the unpatched control over 8400-10800 s (the A12 line;
+   A10 is 0.37-0.45 m high there) and on the held tide within 0.10 m of A10 (1.196 m at ~8000 s); |books| <= 1 %.
+2. **Pass line.** All of (a)-(c). Then (next, own line) W1-W6 by the A11 pair rule and the K boxes. Any miss = FAIL;
+   if the stub sloshes or SWMM refuses the short conduit, report and stop (no tuning of the stub length after seeing).
+3. **Cost.** Cloud CPU minutes. No GPU. Standing approval 12 Dec (T1, DEV).
