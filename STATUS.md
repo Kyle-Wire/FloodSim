@@ -223,7 +223,7 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   PIN C, PHILADELPHIA RIVER (from 17 Dec 2026, thread "Get Philadelphia river flooding to its exam", `benchmarks/cycles/c8/`, branch
   mls5pz, includes PR 126; CHI `docs/standards/VALIDATION-MODE.md` section 6). Pinned: yes. Freeze 28 Jan 2027, mid-pin check 15 Jan.
   Exit: >= 2 in-region gauges scored inside the registered band, or "no clean test exists" if fewer reach a score within cap
-  (<= 2 GPU h per run, <= 6 GPU h total). Blocker now: the steady fill waits with the GPU idle (14 %) at low flow; Sicklerville = no clean test exists (EXP-133). One in-region gauge scored (Pennypack). Next: EXP-135 (GPU fill trace on the exact build) after EXP-134 (cloud) found no submit storm.
+  (<= 2 GPU h per run, <= 6 GPU h total). Blocker now: the steady fill waits with the GPU idle (14 %) at low flow; Sicklerville = no clean test exists (EXP-133). One in-region gauge scored (Pennypack). Next: coordinator call on the second gauge (EXP-135 found the fill cause; pin GPU ~3.6 of 6).
   - EXP-2026-128 PASS under A1 (cloud): stopped + checkpointed + rebuilt without fill + resumed = unbroken run (buffers but TL, clock,
     step count, books identical).
   - EXP-2026-129 WITHDRAWN before running: the checkpoint fingerprint includes the app commit, so EXP-124's older checkpoint would be
@@ -250,6 +250,9 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   - EXP-2026-134 (cloud, done): one submit per 2 s window in both fill modes, so no submit storm there (front not reproduced; weak kill).
     EXP-133's page-log times are collection times (30 s batches). EXP-2026-135 APPROVED (cap 0.8 GPU h, coordinator 08:23Z): fillTrace on the exact build.
     Rule from tonight (coordinator 08:05Z): every GPU estimate is built from timings on the same project build.
+  - EXP-2026-135 (0.19 GPU h, run FLOOD-CAM-20261217-0003): on the EXP-133 build K 64 fills at ~80 s per hour (GPU 66 %); sized is fast
+    for hour 1 only (23 s) then 130-152 s per hour: the same windows and steps, but each GPU-to-CPU round trip pays ~35-40 ms once the
+    GPU idles at a low clock (post hoc: power state under light load). EXP-127's 18 s/h was hour 1 only. sized stays OFF for long fills.
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread ("Improve street ponding under the new standard" from 11 Dec; before: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11), Stages 1-4 in `benchmarks/pluvial/STAGES-1-4.md`.
 
