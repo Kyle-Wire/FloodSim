@@ -182,3 +182,8 @@ pool's control, kept as lidar ground) would be a new amendment on Kyle's word, w
 stages 2-4 run unchanged; a box over 20 M cells at 2 m comes back to Kyle with its size before any GPU. Pass line unchanged.
 The result is labelled "TEST, area limit waived". Prediction: no Schuylkill gauge passes the unchanged (c); if one does, median
 e -0.2 to +0.8 m (inside band80).
+
+A3 result (run FLOOD-PHL-20261217-0007, CPU ~11 s, no GPU, no level read; `c8/exp137/screen-a3.md`, 7c93977): 01474500 passes
+(a) with the area waived, fails (b): 2 direct measurements at or above Q2/2 (3 needed; Q2 43,450 cfs). 01474501 passes (a)
+(not flagged tidal), fails (b): 0 direct measurements. Neither reached (c). Prediction (fail at (a) tidal / (c) dam) wrong in
+where it stopped; right that no Schuylkill gauge passes. **A3: no clean test exists on the Schuylkill under the unchanged (b).**
