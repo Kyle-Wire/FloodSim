@@ -549,3 +549,20 @@ the stub's outfall half fills from the tide unbooked (~0.3 m3 per 0.6 m gate at 
 2. **Pass line.** All of (a)-(c). Then (next, own line) W1-W6 by the A11 pair rule and the K boxes. Any miss = FAIL;
    if the stub sloshes or SWMM refuses the short conduit, report and stop (no tuning of the stub length after seeing).
 3. **Cost.** Cloud CPU minutes. No GPU. Standing approval 12 Dec (T1, DEV).
+
+## A14 result (append only; 17 Dec 2026 ~03:05Z, cloud CPU, seconds; `benchmarks/core/exp708/a14/`: stub.mjs, singles.{mjs,jsonl}, v4-stub.{inp,tsv})
+**FAIL as written on two of three lines; it fixes the reopening, with no SWMM patch.** Vendored wasm throughout.
+- (a) Held single pipe: J0 at 40 min 0.4474 m vs dead-end control 0.454 (PASS, 0.007 m; Gated YES 0.944), but SWMM raw
+  -1.19 % (line 1 %; the control itself books -0.52 %): FAIL. The extra -0.67 % (0.8 m3) is the stub's sea-side half,
+  filled from the stage unbooked (SWMM lengthens the 2 m stub to ~3.8 m for the 1 s step on a 1.5 m pipe).
+- (b) Falling tide: 12.00 m3 in, 12.19 out (PASS, 0.19 m3; A1 orifice 25.5 out; Gated YES 6.83 out), raw -1.58 %.
+- (c) V4 exchange-log replay: over the reopening (8400-10800 s) J0 within 0.017 m of the unpatched control (PASS;
+  A10 0.37-0.45 m high), books -0.11 % (A9 -0.44, A10 -0.66, control -3.5). Held tide (6000-8100 s): J0 1.03 m vs A10
+  1.196 = 0.17 m low: FAIL (line 0.10).
+- Post hoc (not part of the verdict): a dead-end twin replay (`v4-twin.inp`: same end junction, stub removed, gate never
+  opens) holds J0 at 1.12 m, the unpatched control 1.117. So on the held phase A10 sits 0.08 m above the twin and the
+  stub 0.09 m below it: the stub's own pipe-side half (~1.2 m of 0.6 m pipe after lengthening) takes pipe water behind
+  the flap, as if the pipe were a metre longer. The A10 line in (c) was the wrong reference for the held phase; A11's
+  twin is the right one. Next (A15, proposal first, reference change declared): the same stub build, scored on the
+  held phase against the twin, with a reading term for the stub's sea-side half (stage water in the stub, as EXP-717's
+  startJump), then W1-W6 coupled by the A11 pair rule.

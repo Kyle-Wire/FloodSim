@@ -1,0 +1,65 @@
+[TITLE]
+FloodSim synthetic network
+
+[OPTIONS]
+FLOW_UNITS CMS
+INFILTRATION HORTON
+FLOW_ROUTING DYNWAVE
+LINK_OFFSETS DEPTH
+ALLOW_PONDING NO
+SKIP_STEADY_STATE NO
+START_DATE 01/01/2000
+START_TIME 00:00:00
+REPORT_START_DATE 01/01/2000
+REPORT_START_TIME 00:00:00
+END_DATE 01/01/2000
+END_TIME 06:10:00
+REPORT_STEP 00:05:00
+WET_STEP 00:01:00
+DRY_STEP 00:01:00
+ROUTING_STEP 1
+VARIABLE_STEP 0.75
+LENGTHENING_STEP 1
+MIN_SURFAREA 1.2
+NORMAL_FLOW_LIMITED BOTH
+INERTIAL_DAMPING PARTIAL
+SURCHARGE_METHOD SLOT
+MIN_SLOPE 0
+MAX_TRIALS 8
+HEAD_TOLERANCE 0.0015
+THREADS 1
+
+[JUNCTIONS]
+;;Name           Elevation  MaxDepth   InitDepth  SurDepth   Aponded
+O1_j -0.600 30.600 0 30 0
+J0               -0.300     1.120      0          30         0
+
+[OUTFALLS]
+;;Name           Elevation  Type       Stage Data       Gated
+O1               -0.600     FREE                        NO
+
+[CONDUITS]
+;;Name           From Node        To Node          Length     Roughness  InOffset   OutOffset  InitFlow   MaxFlow
+O1_g O1_j O1 2 0.013 0 0 0 0
+C0               J0               O1_j               44.000     0.013      0.000      0.000      0          0
+
+[LOSSES]
+O1_g 0 0 0 YES
+
+[XSECTIONS]
+;;Link           Shape        Geom1            Geom2      Geom3      Geom4      Barrels
+O1_g CIRCULAR 0.6 0 0 0 1
+C0               CIRCULAR     0.6              0          0          0          1
+
+[REPORT]
+INPUT NO
+CONTROLS NO
+SUBCATCHMENTS NONE
+NODES NONE
+LINKS NONE
+
+[COORDINATES]
+;;Node           X-Coord            Y-Coord
+O1_j 61.00 74.50
+J0               61.00 31.00
+O1               61.00 75.00
