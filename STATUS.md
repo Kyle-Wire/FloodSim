@@ -341,8 +341,15 @@ Owner: "Improve tidal flooding, cycle 5" (from 17 Dec 02:23Z; cycle 4 was "Impro
   EXP-318: drain path undamped at Beach 35 (J225 peak 1.0 cm under Inwood, 1 min late; wet level 00:41Z vs onset
   00:47Z), so 305's (b) tests the grates; A5 forecast peak 11-13 in (best 12.0), (b) 20 %.
   Precondition P HOLDS: 305-r2 may queue with startStage on (approved, cap 0.84 GPU h unused; needs a run id, Live log,
-  the GPU queue). Cycle 5 CLOSED 17 Dec. Next owner: queue 305-r2 (startStage on; G if Core adopts it first), score it
-  with the A4 books line and an independent verifier.
+  the GPU queue).
+  EXP-305-r2 RUN (17 Dec, FLOOD-NYC-20261217-0001, 0.356 GPU h, startStage on; independent verifier): H3 NOT SUPPORTED
+  at Beach 35. (b) FAIL: A5 peak 12.5 in vs 8.35 observed (+4.16 in, line 2.3; bathtub 13.0). (a) cannot tell (onset
+  proxy 00:41Z, 6 min early; the watch points keep max, not median). (c) pass. (d) combined raw +0.108 % FAIL narrowly,
+  bookedPct -0.078 %. The drain path wets the sensor about on time but is too open. The A5 forecast held (peak 11-13 in).
+  Cycle 5 CLOSED 17 Dec; model work PAUSED by Kyle for reorganization. Known state: tidal open streets = bathtub at the
+  edge (EXP-301/304); drain-path pockets = near bathtub with real drains (305-r2). Known limits: edge level (Rockaway
+  step unexplained), the drain path too open (gate/valve leak unknown), sparse clean events (2 DEV boxes). Next lead
+  if unpaused: partial gate / check-valve leak on the ROC-651 trunk, as its own proposal.
 - Lessons: build every tidal run with watch_points.json and keep its first checkpoint; time 100 steps on the real box
   before quoting a CPU budget; tideSite has no spike screen (one bad Inwood point found, 30 Oct 2025, none in scored runs).
 

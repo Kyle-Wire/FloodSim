@@ -166,3 +166,25 @@ sea water (EXP-317). Written before 316-318 run.
 - 305-r2 still needs, before its gate: startStage on in the project's saved settings, a run id from tools/os/runs.py,
   SPARC_EXP=FloodSim/EXP-2026-305-r2 (approved, cap 0.84 GPU h, unused), a Live log, and the GPU queue. Not queued by
   this cycle (cloud only).
+
+**305-r2 result, 17 Dec 2026 (run FLOOD-NYC-20261217-0001, GPU 03:02:09-03:23:30Z, 0.356 GPU h of 0.84, rc 0;
+files benchmarks/tidal/c5/exp305r2/, commit 1e67f8c). Scored by an independent verifier subagent from the committed files.**
+- Settings: the 16 Dec r2 project copy, with only startStage = true (A4) and ckEvery 4; build sha fe923cc1, 0 mm rain,
+  stageEdge off, sides free.
+- (a) **CANNOT TELL**, though the proxy says it holds. The highest surface within 5 m minus the point lidar reaches 2 in at
+  00:41:14Z, 6 min early; the true A5 median can't be earlier. The watch points store only the max and deepest values,
+  not the median. The J225 grate wets first. The peak surface of 1.530 m is below the 1.651 m land-path sill.
+- (b) **FAIL.** A5 peak 12.5 in against 8.35 observed, a miss of +4.16 in; the line is <= 2.3 in. The bathtub gives 13.0 in.
+- (c) **PASS.** Off-site free outlets: none, 0 %.
+- (d) **FAIL, narrowly.** Combined raw is +0.108 %; the line is <= 0.1 %. SWMM bookedPct is -0.078 % (recomputed with
+  SWMM.continuity on the .rpt; raw +3.78 %, fully corrected -0.54 %). startJump 40.9 m3, edgeHalf -351.8 m3,
+  stageBackflow 4,653 m3, multiPipeReturns 0.
+- **Verdict by section 4: H3 NOT SUPPORTED at Beach 35** (fails on (b)). The drain path exists and wets the sensor
+  about on time, but it is too open: the pocket sits near the bathtub level.
+- Printout: J216 + J303 carry 0.9 % of the grate exchange within 100 m, so the run is not grate-placement-sensitive.
+  The other DEV sensor, Beach Channel Dr / Beach 38th, reads A5 3.1 in against 5.5 observed, with the bathtub at 5.2.
+- Forecast score (A5): peak 12.5 in, inside 11.0-13.0 (best guess 12.0); onset proxy 00:41Z, the predicted value;
+  (b) given 20 %, failed. The A5 forecast held.
+- Next lead, by section 4: a partial gate or check-valve leak on the ROC-651 trunk, as its own proposal and never tuned
+  on this run. Not started: Kyle paused model work on 17 Dec. Lesson: a run that needs an A5 onset must save the median
+  read over time, not only the max and deepest values.
