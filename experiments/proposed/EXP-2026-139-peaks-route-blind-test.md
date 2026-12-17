@@ -46,4 +46,17 @@ EXP-137 and EXP-138 with no clean test.
    channels at Fairmount Dam (the gauge pool and the Water Works channel). This is a new reading rule, so it is a
    CHANGE-REQUESTS row, not a waiver here.
 
+## Amendments (each written before the step it changes)
+
+**A1 (17 Dec 2026 ~20:55Z, after stage 1, before any plan with peaks; no level seen or compared).** Stage 1 (run
+FLOOD-PHL-20261217-0018, d98c575) gave: Mantua and Rockaway fail (c) (dams/culverts by the gauge); Pequannock fails (peaks), with 0
+high-flow points; Manasquan passes (c) and fails (d) only because planSite, unchanged, still needs 3 *direct* points at or above
+Q2/2 (it has 1); Red Clay is deferred at (c) because THE-COW has no Delaware OSM extract. Pennypack, the DEV site this method copies,
+failed (d) in exactly the same way in EXP-118 and went on through EXP-119's peak-stepped plan (RT_PEAKREF in planSite, then
+(c) and P1 again). Item 3 left that step out by mistake: "the EXP-120 Pennypack build" already plans with RT_PEAKREF. So stage 1's (d)
+for these gauges is the EXP-119 plan, `c8/exp139/peakplan139.mjs` (peakplan.mjs copied; only the gauges, peak file and output names
+changed), for Manasquan and Red Clay. Red Clay's (c) needs the Geofabrik Delaware extract. That is open OSM data (ODbL) of the
+kind Kyle allowed for river screens on 12 Dec, and it goes in FLOODSIM_OSM_DIR next to the other state files. Nothing else
+changes: no gauge is added, and Mantua, Rockaway and Pequannock stay "no clean test exists".
+
 ## Result (append only)
