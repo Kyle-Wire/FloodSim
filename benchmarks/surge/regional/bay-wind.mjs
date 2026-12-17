@@ -1,6 +1,7 @@
 // EXP-2026-421: the modelled 10 m wind (hybrid H, EXP-418 blend R, as the 418 R / 420 b x1 line) read hourly at each
 // measured-wind station, against the station's hourly vector mean (fetch-station-wind.py). No solve: forcing only.
 //   node benchmarks/surge/regional/bay-wind.mjs <hurdat2.txt> <era5.bin> <outDir> [--blend-dx 28000] [--rm-scale 1] [--b-scale 1] [--tag x]
+//        [--land-z0 <z0dir.bin> (EXP-422: directional land roughness from build-land-z0.py; each station takes its grid cell)]
 // Writes <outDir>/<tag>.json (per station: hourly model and measured wind, window metrics) and <tag>-residuals.csv
 // (one row per station-hour, residual = model - measured, m/s) with a sidecar <tag>-residuals.meta.json.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -21,7 +22,14 @@ const ids = Object.keys(W), m = ids.length;
 // one "grid" row per station: nx = 1 column per station would mix lon/lat; use nx = m, ny = 1 is wrong too (lat per row).
 // So one 1x1 grid per station.
 const grids = ids.map(id => ({ nx: 1, ny: 1, lon: [W[id].lon], lat: [W[id].lat], f: [2 * OMEGA * Math.sin(W[id].lat * Math.PI / 180)] }));
-const F = grids.map(g => ({ fn: hybridForcing(g, T, bg, mode, { blendDx }), out: { tx: [0], ty: [0], pa: [0], etaOpen: [0], ue: [0], vn: [0], wv: [0] } }));
+const z0p = arg('--land-z0', null);
+let z0At = () => null;
+if (z0p) {
+  const zb = readFileSync(z0p), zn = zb.readUInt32LE(0), zh = JSON.parse(zb.subarray(4, 4 + zn).toString()), N = zh.nx * zh.ny;
+  const za = new Float32Array(zb.buffer.slice(zb.byteOffset + 4 + zn, zb.byteOffset + 4 + zn + 12 * N * 4));
+  z0At = (S) => { const j = Math.floor((S.lat - zh.lat0) / zh.dlat), i = Math.floor((S.lon - zh.lon0) / zh.dlon); return Float32Array.from({ length: 12 }, (_, q) => za[q * N + j * zh.nx + i]); };
+}
+const F = grids.map((g, q) => ({ fn: hybridForcing(g, T, bg, mode, { blendDx, landZ0: z0At(W[ids[q]]) }), out: { tx: [0], ty: [0], pa: [0], etaOpen: [0], ue: [0], vn: [0], wv: [0] } }));
 const t0 = Date.parse('2018-10-08T00:00Z'), t1 = Date.parse('2018-10-11T06:00Z');
 const res = {}, rows = [];
 const dirFrom = (ue, vn) => (Math.atan2(-ue, -vn) * 180 / Math.PI + 360) % 360;
@@ -49,7 +57,7 @@ function metrics(id, a, z) {
 }
 const peak = { '8729108': '2018-10-10T18', '8729210': '2018-10-10T15', KPAM: '2018-10-10T18', KECP: '2018-10-10T18' };
 const hh = (s, dH) => new Date(Date.parse(s + ':00Z') + dH * 3.6e6).toISOString().slice(0, 13) + ':00Z';
-const out = { exp: 'FloodSim/EXP-2026-421', forcing: { mode, blendDx, rmScale, bScale }, landfall: {}, forerunner: {} };
+const out = { exp: 'FloodSim/EXP-2026-421', forcing: { mode, blendDx, rmScale, bScale, landZ0: z0p }, landfall: {}, forerunner: {} };
 for (const [id, p] of Object.entries(peak)) out.landfall[id] = metrics(id, hh(p, -3), hh(p, 0));
 for (const id of ids) out.forerunner[id] = metrics(id, '2018-10-09T00:00Z', '2018-10-10T06:00Z');
 out.landfallLeads = Object.values(out.landfall).filter(x => x && x.offExcess > 3).length;

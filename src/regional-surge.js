@@ -269,7 +269,17 @@ export function parseHurdat2(text, id) {
 // windScale multiplies the background (ERA5) 10 m wind only; cdCap is the drag cap (EXP-415 a, b). The returned
 // function takes optional rows (j0, j1) so the parallel runner can fill one band per worker. If out carries ue, vn
 // and wv arrays it also gets the blended 10 m wind (m/s, east and north) and the vortex weight (EXP-2026-421).
-export function hybridForcing(g, T, bg, mode = 'H', { r1 = 3, r2 = 10, windScale = 1, cdCap = 0.0025, blendDx = 0 } = {}) {
+// landZ0 (EXP-2026-422, off by default): Float32Array [12][ny*nx], effective upwind land roughness (m) for wind FROM
+// 0, 30, ..., 330 deg (benchmarks/surge/regional/build-land-z0.py). The blended wind is reduced as in ADCIRC (user guide,
+// wind stress): f = (z0l/z0m)^0.0706 ln(10/z0l)/ln(10/z0m), z0m = 0.018 Cd |W|^2 / g, f in [0, 1], linear between bins;
+// the wind is never increased or turned; stress then comes from the reduced wind.
+export function landFactor(z0l, sp, cdCap = 0.0025) {
+  const z0m = 0.018 * garrattCd(sp, cdCap) * sp * sp / G;
+  if (!(z0l > z0m) || sp <= 0) return 1;
+  const f = Math.pow(z0l / z0m, 0.0706) * Math.log(10 / z0l) / Math.log(10 / z0m);
+  return Math.min(1, Math.max(0, f));
+}
+export function hybridForcing(g, T, bg, mode = 'H', { r1 = 3, r2 = 10, windScale = 1, cdCap = 0.0025, blendDx = 0, landZ0 = null } = {}) {
   const n = g.nx * g.ny, i0 = new Int32Array(n), j0 = new Int32Array(n), wx = new Float64Array(n), wy = new Float64Array(n);
   for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) {
     const k = j * g.nx + i, fx = (g.lon[i] - bg.lon0) / bg.d, fy = (g.lat[j] - bg.lat0) / bg.d;
@@ -300,6 +310,14 @@ export function hybridForcing(g, T, bg, mode = 'H', { r1 = 3, r2 = 10, windScale
       }
       if (mode === 'V' && !hasV) { ue = 0; vn = 0; P = PN; }
       if (w > 0) { ue = w * V.we[k] + (1 - w) * ue; vn = w * V.wn[k] + (1 - w) * vn; P = w * V.pa[k] + (1 - w) * P; }
+      if (landZ0) {
+        const sp0 = Math.hypot(ue, vn);
+        if (sp0 > 0) {
+          const from = (Math.atan2(-ue, -vn) * 180 / Math.PI + 360) % 360, fb = from / 30, b0 = Math.floor(fb) % 12, b1 = (b0 + 1) % 12, a = fb - Math.floor(fb);
+          const fr = landFactor((1 - a) * landZ0[b0 * n + k] + a * landZ0[b1 * n + k], sp0, cdCap);
+          ue *= fr; vn *= fr;
+        }
+      }
       const sp = Math.hypot(ue, vn), cd = garrattCd(sp, cdCap);
       out.tx[k] = RHO_A * cd * sp * ue; out.ty[k] = RHO_A * cd * sp * vn; out.pa[k] = P; out.etaOpen[k] = (PN - P) / (RHO_W * G);
       if (out.ue) { out.ue[k] = ue; out.vn[k] = vn; out.wv[k] = w; } // EXP-2026-421: blended 10 m wind read-out (stress unchanged)

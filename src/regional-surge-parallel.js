@@ -9,7 +9,7 @@
 //
 // forcing spec (plain data, since functions cannot cross threads):
 //   { kind: 'vortex', cdCap }                                   vortexForcing (EXP-412 recipe)
-//   { kind: 'hybrid', mode: 'E'|'V'|'H', bg, r1, r2, windScale, cdCap, blendDx }   hybridForcing (EXP-414 recipe)
+//   { kind: 'hybrid', mode: 'E'|'V'|'H', bg, r1, r2, windScale, cdCap, blendDx, landZ0 }   hybridForcing (EXP-414 recipe; landZ0 EXP-422)
 //
 // Resume (EXP-2026-420 arm c, 17 Dec 2026): `resume = { t, eta, qx, qy, etaMax, tMax }` restarts from a state that
 // onSample saw at sample time t (seconds from t0). Every party walks the same schedule and skips each event before t,
@@ -50,6 +50,7 @@ export async function runStormParallel(g, T, t0, t1, { dt = stableDt(g), forceEv
   const F = { tx: shared(Float64Array, new Float64Array(n)), ty: shared(Float64Array, new Float64Array(n)), pa: shared(Float64Array, new Float64Array(n)), etaOpen: shared(Float64Array, new Float64Array(n)) };
   const gridS = { ...g, z: shared(Float64Array, g.z), mask: shared(Uint8Array, g.mask) };
   const fs = { ...forcing };
+  if (fs.landZ0) fs.landZ0 = shared(Float32Array, fs.landZ0);
   if (fs.bg) fs.bg = { ...fs.bg, u10: shared(Float32Array, fs.bg.u10), v10: shared(Float32Array, fs.bg.v10), msl: shared(Float32Array, fs.bg.msl) };
   const B = new Int32Array(new SharedArrayBuffer(16));
   const W = Math.max(1, Math.min(workers, g.ny)), bands = [];
@@ -80,7 +81,7 @@ if (!isMainThread) {
   const { g, T, t0, dur, dt, forceEveryS, sampleS, wantSamples, opt, S, F, fs, B, W, j0, j1, tR } = workerData;
   const s = { eta: S.eta, qx: S.qx, qy: S.qy, etaMax: S.etaMax, tMax: S.tMax, t: 0 };
   let force;
-  if (fs.kind === 'hybrid') { const bg = fs.bg, h = hybridForcing(g, T, bg, fs.mode, { r1: fs.r1 ?? 3, r2: fs.r2 ?? 10, windScale: fs.windScale ?? 1, cdCap: fs.cdCap ?? 0.0025, blendDx: fs.blendDx ?? 0 }); force = (t) => h(t, F, j0, j1); }
+  if (fs.kind === 'hybrid') { const bg = fs.bg, h = hybridForcing(g, T, bg, fs.mode, { r1: fs.r1 ?? 3, r2: fs.r2 ?? 10, windScale: fs.windScale ?? 1, cdCap: fs.cdCap ?? 0.0025, blendDx: fs.blendDx ?? 0, landZ0: fs.landZ0 ?? null }); force = (t) => h(t, F, j0, j1); }
   else force = (t) => vortexForcing(g, T, t, F, j0, j1, fs.cdCap ?? 0.0025);
   let lastF = null, rebuilt = tR < 0;
   for (const ev of schedule(dur, dt, forceEveryS, sampleS, wantSamples)) {
