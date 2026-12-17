@@ -140,7 +140,7 @@ export class GPUSolver {
     this.INCh = new Uint32Array(Math.max(4, ink.length)); ink.forEach((k, m) => { this.INCh[m] = this.idx(k % this.nx, (k / this.nx) | 0); });
     this.activeArea = active * this.dx * this.dx;
     this.rainArea = rainCells * this.dx * this.dx; // effective area receiving rain, incl. routed roof area
-    this.t = 0; this.steps = 0;
+    this.t = 0; this.steps = 0; this.submits = 0; // submits: advance() submits, a counter for the fill trace (EXP-2026-134), no effect on results
     this.vol = { rain: 0, initial: 0, exchanged: 0 };
     // water-level boundary (o.stageCells: interior edge cells k whose outward ghosts see the external stage)
     this.STGh = new Float32Array(N); this.stage = -1e9;
@@ -619,7 +619,7 @@ export class GPUSolver {
       const enc = this.device.createCommandEncoder(); const pass = enc.beginComputePass();
       this.encodeSteps(pass, K); pass.end();
       enc.copyBufferToBuffer(this.buf.DT, 0, this.read.DT, 0, 16);
-      this.device.queue.submit([enc.finish()]);
+      this.device.queue.submit([enc.finish()]); this.submits++;
       await this._readDT();
       if (this.t <= tPrev && ++stalls > 3) throw new Error('GPU solver made no progress (device error?)');
     }

@@ -2341,8 +2341,17 @@ async function warmUp(r) {
     // river cycle c7, EXP-2026-126: URL parameter fillK=sized sizes each submit to the steps the 2 s window needs (fillBatchK)
     // instead of 64 (zero-length steps past the target still run every kernel); off by default
     const sized = new URLSearchParams(location.search).get('fillK') === 'sized';
-    const to = async (T1) => { while (s.t < T1 - 1e-6) { if (run !== r) return false; const tg = Math.min(T1, hub.tNext); await s.advance(tg, sized ? fillBatchK(tg - s.t, s.dtAvg) : 64); if (s.t >= hub.tNext - 1e-6) await hub.exchange();
-      if (fill && s.t >= (shown + 1) * 3600) { shown = Math.floor(s.t / 3600); log(`Fill: ${shown} of ${hours} h at ${fill.q} m³/s (${Math.round(links.totals.volume).toLocaleString()} m³ in)`); } } return true; };
+    // pin C, EXP-2026-134: URL parameter fillTrace=1 logs, per fill hour, where the wall time went (windows, submits, steps,
+    // ms waiting in advance() and in the exchange, mean step); counters and clocks only, no effect on the run
+    const trace = new URLSearchParams(location.search).get('fillTrace') === '1';
+    const tr = { w: 0, sub0: s.submits, st0: s.steps, t0: s.t, adv: 0, ex: 0, wall0: performance.now(), k: 0 };
+    const to = async (T1) => { while (s.t < T1 - 1e-6) { if (run !== r) return false; const tg = Math.min(T1, hub.tNext), K = sized ? fillBatchK(tg - s.t, s.dtAvg) : 64;
+      let c0 = trace ? performance.now() : 0; await s.advance(tg, K); if (trace) { tr.adv += performance.now() - c0; tr.w++; tr.k += K; }
+      if (s.t >= hub.tNext - 1e-6) { c0 = trace ? performance.now() : 0; await hub.exchange(); if (trace) tr.ex += performance.now() - c0; }
+      if (fill && s.t >= (shown + 1) * 3600) { shown = Math.floor(s.t / 3600); log(`Fill: ${shown} of ${hours} h at ${fill.q} m³/s (${Math.round(links.totals.volume).toLocaleString()} m³ in)`);
+        if (trace) { const st = s.steps - tr.st0, wall = performance.now() - tr.wall0;
+          log(`Fill trace: hour ${shown}: wall ${(wall / 1000).toFixed(1)} s, windows ${tr.w}, submits ${s.submits - tr.sub0}, steps ${st}, K asked ${tr.k}, mean dt ${st ? ((s.t - tr.t0) / st).toFixed(3) : '-'} s, advance ${(tr.adv / 1000).toFixed(1)} s, exchange ${(tr.ex / 1000).toFixed(1)} s`);
+          Object.assign(tr, { w: 0, sub0: s.submits, st0: s.steps, t0: s.t, adv: 0, ex: 0, wall0: performance.now(), k: 0 }); } } } return true; };
     // plan A15 (sd.settle): the last fill hour, then 1 h more at a time, until the hour's 95th-percentile change in
     // level over cells wet at both ends is under the limit, or the cap; each hour goes in the run's summary
     const set = fill && sd.settle, history = []; let st, settled = null, extra = 0;
