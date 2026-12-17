@@ -26,3 +26,16 @@ A1 (17 Dec 02:40Z, before either arm ran; only a 120 s timing smoke on the 300 x
 62 s wall for 120 model s): SwiftShader is too slow for 1 h of fill twice, so each arm fills 1800 s on a 150 x 60 grid at 2 m, at
 150 m3/s (about 1.6 x bankfull, so the banks overtop and wet/dry fronts move, the case where a zero-length step is least sure to be
 a no-op). Pass line unchanged. At dtAvg ~0.1 s the sized K is ~23, so the >= 3x saving line may be missed narrowly; it stays as written.
+17 Dec 2026 03:05Z, candidate 61f1de6, `benchmarks/cycles/c7/exp126/result.json` (cloud Chromium + SwiftShader, 150 x 60 at 2 m,
+150 m3/s, 1800 s, 900 exchanges each arm; 4,529 cells wet at the end, 3,029 of them floodplain, so fronts moved).
+- Water state and books: U (h, hu, hv, residual), U0, the per-cell maxima A, fluxes, edge outflow EO, inlet books, the clock and every
+  volume book equal byte for byte (43 of 44 compared buffers). The one buffer that differs is TL, the per-step list of active tiles
+  (22 bytes). Post hoc check (after this result, labelled as such): two runs at K = 64 with nothing changed also differ in TL (116 bytes),
+  so TL's order is set by GPU atomics and is a scratch list, not state. Every buffer that carries water or books is identical.
+- Steps dispatched: 57,600 (K 64) vs 27,097 (sized): 2.13x fewer (dtAvg 0.071 s, ~28 steps per 2 s window here). Wall 1389 s vs 585 s on SwiftShader (2.37x).
+- Against line 4 AS WRITTEN: FAIL on both parts (one buffer differs; saving 2.13x < 3x). Read: the TL difference is the solver's own
+  run-to-run scratch order, so the switch does not change outputs; the saving depends on the step size, and this synthetic case
+  (deep, fast flow) has small steps. EXP-127 on the real Sicklerville fill (3.5 m3/s, shallow) measured 16.7x on THE-COW.
+- Decision: switch kept OFF by default (the pass line was missed as written); a T3 on a real project that compares a full run with
+  and without fillK=sized (outputs equal, fill time) is the next step before it can become the default. Kyle's pause (17 Dec 03:04Z)
+  stopped the cycle here.

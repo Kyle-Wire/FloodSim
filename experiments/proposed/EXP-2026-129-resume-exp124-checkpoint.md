@@ -23,3 +23,5 @@ The run is DEV and was to be scored by an independent verifier with `c6/exp124/c
 5. **Cost.** <= 0.3 GPU h (cap), ~2 min CPU. Cheaper test: EXP-128 (cloud) first.
 
 ## Result (append only, never edit the lines above)
+17 Dec 2026: NOT RUN (no GPU used). Waited on EXP-128, then Kyle paused all model work (03:04Z). Approval recorded on THE-COW (CHI
+inbox 7eb6020); EXP-124's checkpoint still sits in the project as runs/_checkpoint.aside-202740, untouched.

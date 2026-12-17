@@ -24,3 +24,6 @@ minutes.
 5. **Cost.** ~20 min cloud CPU, no GPU. The app-level check on a real project is EXP-129.
 
 ## Result (append only, never edit the lines above)
+17 Dec 2026: NOT RUN. The path is built (61f1de6: prepareRun { resume }, warm restored before the fingerprint check, resumeRun()),
+tests/run-checkpoint-tests.mjs has the two warm-restore cases (PASS) and `npm test` passes all 65 suites with it; the component
+test `benchmarks/cycles/c7/exp128/case.js` is written but was not run: Kyle paused all model work at 03:04Z. Reopen by running it.

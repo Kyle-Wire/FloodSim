@@ -204,6 +204,21 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   rising-step order for flat floodplains, then one Sicklerville run (~1.1 GPU h on the EXP-121 box); (2) the 7 in-region TEST gauges
   for the release test need the peak route + Kyle's look; (3) queue: use only CHI PR 251's gpu_queue, no queue_ahead scripts.
 
+  RIVER CYCLE c7 (17 Dec 2026, thread "Improve river flooding, next cycle", `benchmarks/cycles/c7/`, branch x81oxb, includes PR 120):
+  - Cause of the slow fill found: the fill (app/map.js warmUp) dispatched 64 solver steps per 2 s inflow exchange whatever the step
+    needed; steps past the target are zero-length but run every kernel. URL switch `fillK=sized` (src/steady.js fillBatchK, as the run
+    loop sizes batches), OFF by default.
+  - EXP-2026-126 (T2 cloud): water state and books byte-identical with the switch; only the GPU tile scratch list differs, which also
+    differs between two identical runs. FAIL as written (that buffer; 2.1x < 3x fewer steps on the deep synthetic case). Switch stays off.
+  - EXP-2026-127 (T2 GPU, 0.24 h, THE-COW idle): Sicklerville fill hour 302 s at K 64 vs 18.1 s sized = 16.7x. A 22 h fill would take
+    ~400 s, not 2,453-6,492 s. Host-load hypothesis not measured (arms skipped at cap); idle K 64 was as slow as EXP-125, so load is not
+    supported as the cause.
+  - Resume path built: `prepareRun(r, { resume: true })` skips the fill, the checkpoint's `run.warm` goes back before the fingerprint
+    check, `window.__floodsim.resumeRun()` for runners (c7/exp129/run-resume.mjs). Unit tests pass, npm test 65/65. EXP-128 (component
+    equality test) and EXP-129 (finish EXP-124 from its 19.1 h checkpoint, `runs/_checkpoint.aside-202740`, untouched) NOT RUN.
+  PAUSED 17 Dec 03:04Z by Kyle (all models, reorganization). Next when reopened: run EXP-128 (cloud, ~20 min), then a T3 on a real
+  project, full run with and without fillK=sized compared (outputs equal), to make sized the default; then EXP-129 (minutes of GPU).
+  Input debt for river stays as before: riverbed depth (measured only), gauge-site controls; Northeast clean gauges are 2 (Pennypack, Sicklerville).
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread ("Improve street ponding under the new standard" from 11 Dec; before: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11), Stages 1-4 in `benchmarks/pluvial/STAGES-1-4.md`.
 
