@@ -267,7 +267,8 @@ export function parseHurdat2(text, id) {
 // mode 'E' background only, 'V' vortex only, 'H' vortex weight w(r) = 1 at r <= r1 * Rmax, 0 at r >= r2 * Rmax.
 // blendDx (m) turns on EXP-418's resolution-aware blend (see below).
 // windScale multiplies the background (ERA5) 10 m wind only; cdCap is the drag cap (EXP-415 a, b). The returned
-// function takes optional rows (j0, j1) so the parallel runner can fill one band per worker.
+// function takes optional rows (j0, j1) so the parallel runner can fill one band per worker. If out carries ue, vn
+// and wv arrays it also gets the blended 10 m wind (m/s, east and north) and the vortex weight (EXP-2026-421).
 export function hybridForcing(g, T, bg, mode = 'H', { r1 = 3, r2 = 10, windScale = 1, cdCap = 0.0025, blendDx = 0 } = {}) {
   const n = g.nx * g.ny, i0 = new Int32Array(n), j0 = new Int32Array(n), wx = new Float64Array(n), wy = new Float64Array(n);
   for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) {
@@ -301,6 +302,7 @@ export function hybridForcing(g, T, bg, mode = 'H', { r1 = 3, r2 = 10, windScale
       if (w > 0) { ue = w * V.we[k] + (1 - w) * ue; vn = w * V.wn[k] + (1 - w) * vn; P = w * V.pa[k] + (1 - w) * P; }
       const sp = Math.hypot(ue, vn), cd = garrattCd(sp, cdCap);
       out.tx[k] = RHO_A * cd * sp * ue; out.ty[k] = RHO_A * cd * sp * vn; out.pa[k] = P; out.etaOpen[k] = (PN - P) / (RHO_W * G);
+      if (out.ue) { out.ue[k] = ue; out.vn[k] = vn; out.wv[k] = w; } // EXP-2026-421: blended 10 m wind read-out (stress unchanged)
     }
   };
 }

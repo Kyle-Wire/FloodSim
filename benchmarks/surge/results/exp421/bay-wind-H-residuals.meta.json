@@ -1,0 +1,9 @@
+{
+ "residual": "model minus measured 10 m wind; positive res_spd = model too strong",
+ "unit": "m/s (directions deg, wind from)",
+ "group": "station",
+ "measured_inputs": [],
+ "bucket": "DEV",
+ "made_by": "benchmarks/surge/regional/bay-wind.mjs (EXP-2026-421)",
+ "note": "model = open-water 10-min wind; stations = pier/airfield exposure; 0.9-1.5 ratio band = right"
+}
