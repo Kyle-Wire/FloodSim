@@ -6,7 +6,7 @@
 # Output c8/exp137/01474500/timing/ (trace lines, GPU samples, wall), committed from a temp worktree.
 #   SPARC_RUN_ID=<runs.py new ...> bash benchmarks/cycles/c8/exp137/time137.sh
 [ -n "$SPARC_RUN_ID" ] || { echo "SPARC_RUN_ID missing"; exit 2; }
-export SPARC_EXP=FloodSim/EXP-2026-137 SPARC_LIVE_LOG=/c/Users/kylew/sparc-live/logs/Flood--$SPARC_RUN_ID.log
+export SPARC_EXP=${SPARC_EXP:-FloodSim/EXP-2026-138} SPARC_LIVE_LOG=/c/Users/kylew/sparc-live/logs/Flood--$SPARC_RUN_ID.log
 export SPARC_PYTHON=/c/Python314/python.exe FLOODSIM_PYTHON=C:/Python314/python.exe FLOODSIM_OSM_DIR=C:/Users/kylew/sparc-data/osm
 [ -n "$USGS_API_KEY" ] || . /c/Users/kylew/rt2-runner/key.sh
 FS=${FS:-/c/Users/kylew/FloodSim-c7}; cd $FS || exit 9
