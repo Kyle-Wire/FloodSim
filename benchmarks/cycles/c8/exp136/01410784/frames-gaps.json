@@ -1,0 +1,34 @@
+{
+ "experiment": "FloodSim/EXP-2026-124",
+ "rule": "EXP-2026-123",
+ "medianSpacingS": 106,
+ "firstIntervalS": 90,
+ "r1": [
+  {
+   "step": 1,
+   "fromS": 16800,
+   "toS": 18000,
+   "readingsLast10": 7,
+   "gapsOver": 0,
+   "ok": true
+  },
+  {
+   "step": 2,
+   "fromS": 70800,
+   "toS": 72000,
+   "readingsLast10": 7,
+   "gapsOver": 0,
+   "ok": true
+  }
+ ],
+ "r2": {
+  "readings": 765,
+  "maxGapS": 134,
+  "missingS": 0,
+  "missingShare": 0,
+  "ok": true
+ },
+ "gaps": [],
+ "ok": true,
+ "why": []
+}

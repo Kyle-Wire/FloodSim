@@ -1,0 +1,98 @@
+{
+ "experiment": "FloodSim/EXP-2026-124",
+ "stage": "p3",
+ "run": "2026-12-17_083109",
+ "project": "RT-3 01410784 A peaks rising",
+ "site": "01410784",
+ "commit": "b78107db51ce",
+ "gaugeCellsFile": true,
+ "gaugeCellsWithin50m": 57,
+ "usedGaugeCellsWithin50m": 57,
+ "steady": "all steps steady",
+ "setup": "ok",
+ "entry": [
+  ""
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "qIn": 3.511,
+   "qGauge": 3.508,
+   "qOutlet": 3.444,
+   "outletShareOfInflow": 0.9809,
+   "gaugeShare": 0.999,
+   "wetCells": 42,
+   "deepCells": 42,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 7
+  },
+  {
+   "step": 2,
+   "qIn": 14.611,
+   "qGauge": 14.593,
+   "qOutlet": 14.587,
+   "outletShareOfInflow": 0.9984,
+   "gaugeShare": 0.9988,
+   "wetCells": 48,
+   "deepCells": 48,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 7
+  }
+ ],
+ "frames": {
+  "rule": "EXP-2026-123",
+  "readings": 765,
+  "firstIntervalS": 90,
+  "medianSpacingS": 106,
+  "maxGapS": 134,
+  "ok": true,
+  "gapsOver3x": 0,
+  "gapsInReadWindows": 0
+ },
+ "books": {
+  "rain": 0,
+  "inflow": 848979.3043034631,
+  "infil": 0,
+  "outflow": 622295.6549177921,
+  "outfalls": null,
+  "stored": 502604.60864491796,
+  "underdrain": 0,
+  "outletsOffsite": 0,
+  "roofs": 0,
+  "sanitary": 0,
+  "initial": 275926.2980977146,
+  "pipesStart": 0,
+  "pipesEnd": 0,
+  "gapM3": 5.338838467607275,
+  "gapShareOfInflow": 0.000004746032428153267,
+  "surfaceRel": -0.000004746032428205012,
+  "within03pct": true,
+  "outflowShareOfWaterIn": 0.5531981115477291
+ },
+ "edge": {
+  "rimCells": 6526,
+  "wetOver": 0.05,
+  "inflow": 0,
+  "outlet": 134,
+  "side": 0,
+  "sideMaxDepthM": 0,
+  "sideNearestGaugeM": null,
+  "sideDeepest": null
+ },
+ "planEdgeLowCount": 0,
+ "p2RuleOnThisRun": {
+  "pass": true,
+  "why": null
+ },
+ "notScored": [],
+ "wallClockS": 1099.589,
+ "simulatedS": 72000
+}
