@@ -226,3 +226,8 @@ Scoring (if run): A4/EXP-120 form; pass line band80 unchanged. Labelled "TEST, d
 structures waived)": it tests the model's pool level behind Fairmount Dam, not the channel range alone. Known risk written now:
 below the dam the river is tidal, so the box's downstream edge sits in a tidal reach; at high flows the dam can drown and the
 tide would then matter. Prediction: plan ok under 20 M cells; if scored, median e -0.5 to +1.0 m.
+
+A6 first try (run FLOOD-PHL-20261217-0010, CPU 11 s): refused before planning, "a waterway joins 137 m above the gauge". The
+structure answer shows that join is named "Schuylkill River": the river meeting itself (an OSM split channel past the Fairmount
+Water Works), not a tributary. A6 note (16:20Z, before the retry): self-joins of the gauge's own river are left out; the next join
+(a stream at 1,041 m) is outside 1 km, so the inflow edge is 1,000 m above. No other rule changes.

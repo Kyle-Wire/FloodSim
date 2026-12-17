@@ -15,7 +15,9 @@ const WRITE = process.argv.includes('--write'), id = '01474500';
 const pk = JSON.parse(fs.readFileSync(path.join(here, 'peaks-a5.json'), 'utf8')).sites.find(s => s.id === id);
 const a3 = JSON.parse(fs.readFileSync(path.join(here, 'screen-a3.json'), 'utf8')).sites.find(s => s.id === id);
 if (!pk || pk.reached !== 'peaks' || !pk.structures?.found) { console.error(`${id}: A5 did not pass the high-flow count with a structure answer`); process.exit(3); }
-const joins = pk.structures.found.filter(f => f.kind === 'joins' && f.s < 0 && f.s >= -1000).map(f => -f.s), near = joins.length ? Math.min(...joins) : null;
+// A6 note (16:20Z, after rc=3): a 'join' named Schuylkill River is the river meeting itself (OSM split channel at the Water Works), not a
+// tributary; such self-joins are left out. Any other join applies as written.
+const joins = pk.structures.found.filter(f => f.kind === 'joins' && f.s < 0 && f.s >= -1000 && f.name !== 'Schuylkill River').map(f => -f.s), near = joins.length ? Math.min(...joins) : null;
 if (near != null && near < 150) { console.error(`${id}: a waterway joins ${near} m above the gauge`); process.exit(3); }
 const up = near == null ? 1000 : Math.max(100, near - 50);
 process.env.RT_PEAKREF = path.join(here, 'peaks-a5.json');
