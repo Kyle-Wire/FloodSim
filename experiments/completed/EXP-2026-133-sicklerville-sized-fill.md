@@ -1,6 +1,6 @@
 # EXP-2026-133: Sicklerville scored with the sized fill (short proposal, T3 GPU, coordinator approval)
 
-Model / component: river level range   Owner (thread): Get Philadelphia river flooding to its exam (pin C)   Date: 17 Dec 2026   Status: Proposed (not approved)
+Model / component: river level range   Owner (thread): Get Philadelphia river flooding to its exam (pin C)   Date: 17 Dec 2026   Status: Approved (coordinator, cap 1.0 GPU h, CHI main 082f50c, 17 Dec 06:53Z; one run only)
 Champion commit: main 903cec0 (+ PR 126 tools)   Candidate: none (fillK=sized cleared by EXP-131 A1; a run setting, not a model change)
 Flood type: river. Region: camden-nj (Great Egg Harbor at Sicklerville 01410784, DEV).
 
@@ -12,7 +12,7 @@ Flood type: river. Region: camden-nj (Great Egg Harbor at Sicklerville 01410784,
    within 0.02 m of EXP-122-r2's, frames pass the EXP-123 rule, median e +0.2 to +1.0 m (inside band80 and band50), >= 5 of 7
    readable. Cost: ~1,900 s.
 3. **Test.** EXP-125's set-up (`c6/exp125/exp125.sh`, project "RT-3 01410784 A peaks rising") with `FILLK=sized`, checkpoints
-   every 3 min, one commit; the 124/125 checkpoints set aside, not deleted. Resume is allowed only from this run's own checkpoint on
+   every 3 min, one commit; runner `c8/exp133/exp133.sh`; the 124/125 checkpoints set aside, not deleted. Resume is allowed only from this run's own checkpoint on
    the same commit and code diff (EXP-131 A1). Results committed from a separate worktree (EXP-132 runner note). Scored once by an
    independent verifier as EXP-124 item 3.
 4. **Pass line.** EXP-124 item 4 unchanged (median inside band80 with >= 3 readable direct measurements and the EXP-123 frames

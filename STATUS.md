@@ -242,7 +242,7 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
     order (max_speed 6.28 % of cells vs 131's 7.16 %; outflow 0.29 vs 0.92 m3). EXP-131 PASS under its pre-written A1: resume path
     CLEARED (same commit + code diff only); fillK=sized CLEARED but OFF by default (slower at high flow, 16.7x faster at low flow).
     Known limit: max_speed.asc is a frame-sampled maximum (~0.3 m/s run to run in ~6 % of wet cells).
-  - EXP-2026-133 PROPOSED (cap 1.0 GPU h, coordinator): Sicklerville scored with the sized fill, EXP-124's pass line. Pin GPU so far 2.42 of 6.
+  - EXP-2026-133 APPROVED (cap 1.0 GPU h, coordinator, one run): Sicklerville scored with the sized fill, EXP-124's pass line. Pin GPU so far 2.42 of 6.
   STRETCH CLOSED 17 Dec ~07:00Z.
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread ("Improve street ponding under the new standard" from 11 Dec; before: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11), Stages 1-4 in `benchmarks/pluvial/STAGES-1-4.md`.
