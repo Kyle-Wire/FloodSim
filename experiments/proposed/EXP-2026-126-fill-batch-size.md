@@ -22,3 +22,7 @@ after the fill sizes its batches (`ceil(need / dtAvg) + 2`) and runs about 2x fa
 5. **Cost.** ~10 min cloud CPU, no GPU. Cheaper test considered: reading the kernels only (can't prove no-op in fp32).
 
 ## Result (append only, never edit the lines above)
+A1 (17 Dec 02:40Z, before either arm ran; only a 120 s timing smoke on the 300 x 120 grid seen: dtAvg 0.095 s, 21 steps per 2 s,
+62 s wall for 120 model s): SwiftShader is too slow for 1 h of fill twice, so each arm fills 1800 s on a 150 x 60 grid at 2 m, at
+150 m3/s (about 1.6 x bankfull, so the banks overtop and wet/dry fronts move, the case where a zero-length step is least sure to be
+a no-op). Pass line unchanged. At dtAvg ~0.1 s the sized K is ~23, so the >= 3x saving line may be missed narrowly; it stays as written.
