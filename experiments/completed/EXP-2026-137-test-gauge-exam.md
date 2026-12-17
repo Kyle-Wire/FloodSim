@@ -196,3 +196,10 @@ measurements; >= 3 high-flow points go on to (c) structures and (d) P1 unchanged
 to Kyle before any build. If it passes, the plan uses RT_PEAKREF = peaks-a4.json (as EXP-119) and scoring follows EXP-120:
 direct and peak points reported separately; the verdict reads the direct points when >= 3 are readable, else the clean peaks
 (rating-based flows, labelled). Pass line band80 unchanged. Labelled "TEST, area limit waived, peaks route".
+
+A4 result (run FLOOD-PHL-20261217-0008, CPU ~11 s, no GPU, no level read; `c8/exp137/peaks-a4.md`, 34fba14): 0 clean peaks;
+2 high-flow points, 3 needed: **fails**. Of 32 peaks since WY 1990: 28 carry only UNKNOWNREGULATION on the flow, 2 also
+ESTIMATED, 2 unqualified but missing a flow or stage. Counted after the run (flags and flow ratios only, no stage read): 26
+peaks at 0.5-2 x Q2 with a flow and a stage, every one flagged UNKNOWNREGULATION only. Regulation (reservoirs, diversions
+upstream) changes how often a flow occurs, not the stage a given flow makes at the gauge; it does not touch a level-for-flow
+test. A further amendment counting regulation-only peaks is Kyle's call.
