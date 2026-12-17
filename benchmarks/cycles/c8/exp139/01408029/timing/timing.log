@@ -1,0 +1,18 @@
+4:22:48 PM  RT-3 01408029 A: opening
+4:22:49 PM  RT-3 01408029 A: fillK 64 (default)
+4:25:09 PM    layer: DEM 4,016 × 2,368 at 1 mnative # m lidar · NJ_SdL5_2014, NJ_South_Jersey_Lidar_2018_B18_FEMA
+4:25:09 PM    layer: 18 buildings, 261 road segmentsOpenStreetMap contributors, ODbL
+4:25:09 PM    layer: NLCD 2021 land cover → Manning’s n, impervious %
+4:25:09 PM    layer: 99 soil map units → infiltrationA, B, urban/none, C, A/D, C/D, D
+4:25:09 PM    layer: Terrain conditioned1.40 ha buildings as walls · 32.68 ha streets (lidar curbs kept as surveyed) · 0 mapped culverts linked · 1 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments, 0 f
+4:25:09 PM  RT-3 01408029 A: fill set in the page to 2 h at 109.869 m3/s, no settle (project file unchanged)
+4:25:09 PM  RT-3 01408029 A: checkpoint every 30 min
+4:25:09 PM  RT-3 01408029 A: Run clicked
+4:36:20 PM    Opened project RT-3 01408029 Asaved 
+4:36:20 PM    River inflow: steady-flow test at Manasquan River: 109.87 m³/s for 370 min, 60.85 m³/s for 370 min, 33.70 m³/s for 370 minbenchmarks/rating
+4:36:20 PM    Fill: 1 of 2 h at 109.869 m³/s (395,309 m³ in)
+4:36:20 PM    Fill trace: hour 1: wall 154.7 s, windows 1800, submits 1800, steps 52052, K asked 115200, mean dt 0.069 s, advance 149.4 s, exchange 5.3 s
+4:39:51 PM    Fill: 2 of 2 h at 109.869 m³/s (790,835 m³ in)
+4:39:51 PM    Fill trace: hour 2: wall 715.9 s, windows 1800, submits 1800, steps 52200, K asked 115200, mean dt 0.069 s, advance 652.9 s, exchange 63.0 s
+4:39:51 PM    Fill: 2 h at 109.869 m³/s before the steps (790,835 m³ in, 871.0 s)
+4:39:51 PM    model time 0.1 h
