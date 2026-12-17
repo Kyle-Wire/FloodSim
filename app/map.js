@@ -76,7 +76,7 @@ import * as RAS from '../src/hecras.js'; // HEC-RAS handoff: the 2D package expo
 import { MANNING } from '../src/terrain.js';
 import { layerInputs, transformFor, pickInlets } from '../src/infra.js';
 import { toUTM } from '../src/geo.js';
-import { fillToLevel, settleStat, settleNext, parseSteady, steadyMinutes, steadyFlow, steadyEntryAt } from '../src/steady.js';
+import { fillToLevel, settleStat, settleNext, parseSteady, steadyMinutes, steadyFlow, steadyEntryAt, fillBatchK } from '../src/steady.js';
 /** The steady-flow test setup (src/steady.js; RT-1), or null: opt-in, from the hidden #steadyTest input. */
 const steady = () => parseSteady($('steadyTest')?.value);
 import * as SSX from '../src/streamstats.js'; // ungauged inflows
@@ -2116,7 +2116,7 @@ function ensureSolver() {
 }
 /** Gauge readings for a run's start levels and river inflow (fetched now, or the ones a paired run already used, so
  *  both runs of a comparison see the same forcing). → false when the run was replaced meanwhile. */
-async function prepareRun(r) {
+async function prepareRun(r, { resume = false } = {}) {
   try { await coastReady(); } catch (e) { log(e.message, 'err'); return false; } // the design tide's station data (compound flooding)
   await inflow.ready; // the gauge lists (they load after the build)
   if (run !== r) return false;
@@ -2125,7 +2125,7 @@ async function prepareRun(r) {
   if (pairPrep) {
     r.levelsReady = pairPrep.levelsReady; r.inflowReady = pairPrep.inflowReady; r.outletReady = pairPrep.outletReady ?? null; scaleRunInflow(r);
     if (r.levelsReady) r.levelSrc = await levelSources(r.levelsReady, r.c, r.F);
-    await warmUp(r);
+    if (resume) resumeNote(); else await warmUp(r);
     return run === r && !r.solver;
   }
   if ($('startWater').value === 'gauge') {
@@ -2134,9 +2134,12 @@ async function prepareRun(r) {
   try { r.inflowReady = await prepareInflow(); } catch (e) { log('River inflow: ' + e.message, 'warn'); r.inflowReady = []; }
   try { r.outletReady = await prepareOutlet(); } catch (e) { log('River outlet: ' + e.message + '; the edges stay free outfalls', 'warn'); r.outletReady = null; }
   scaleRunInflow(r);
-  await warmUp(r);
+  if (resume) resumeNote(); else await warmUp(r);
   return run === r && !r.solver;
 }
+// river cycle c7, EXP-2026-128: a run prepared to resume a checkpoint skips the fill (warm-up); the fill's end state and record
+// (run.warm) come back with the checkpoint, before its forcing fingerprint is checked (resumeCheckpoint)
+const resumeNote = () => log('Fill / warm-up skipped: the run resumes from the checkpoint, which holds its end state', 'ok');
 let pairPrep = null;
 /**
  * USGS level gauges inside the model, for the validation scorecard (a real storm only): each gauge's open-water cells
@@ -2335,7 +2338,10 @@ async function warmUp(r) {
     s.setDepth((x, y) => Math.max(start ? start.depth[at(x, y)] : 0, c.bathyFill ? c.bathyFill[at(x, y)] : 0, level0 ? level0[at(x, y)] : 0));
     const links = new InflowLinks(entries), hub = new LinkHub(s, [links], 2);
     let shown = 0;
-    const to = async (T1) => { while (s.t < T1 - 1e-6) { if (run !== r) return false; await s.advance(Math.min(T1, hub.tNext)); if (s.t >= hub.tNext - 1e-6) await hub.exchange();
+    // river cycle c7, EXP-2026-126: URL parameter fillK=sized sizes each submit to the steps the 2 s window needs (fillBatchK)
+    // instead of 64 (zero-length steps past the target still run every kernel); off by default
+    const sized = new URLSearchParams(location.search).get('fillK') === 'sized';
+    const to = async (T1) => { while (s.t < T1 - 1e-6) { if (run !== r) return false; const tg = Math.min(T1, hub.tNext); await s.advance(tg, sized ? fillBatchK(tg - s.t, s.dtAvg) : 64); if (s.t >= hub.tNext - 1e-6) await hub.exchange();
       if (fill && s.t >= (shown + 1) * 3600) { shown = Math.floor(s.t / 3600); log(`Fill: ${shown} of ${hours} h at ${fill.q} m³/s (${Math.round(links.totals.volume).toLocaleString()} m³ in)`); } } return true; };
     // plan A15 (sd.settle): the last fill hour, then 1 h more at a time, until the hour's 95th-percentile change in
     // level over cells wet at both ends is under the limit, or the cap; each hour goes in the run's summary
@@ -2768,12 +2774,16 @@ async function resumeCheckpoint(r) {
   const folder = projects.current?.folder; if (!folder) throw new Error('no project open');
   const meta = await checkpointMeta(); if (!meta) throw new Error('no checkpoint in this project');
   ensureSolver(); const s = r.solver;
-  const fp = CMP.fingerprint(forcingRecord(r)).hash;
-  if (fp !== meta.forcing) throw new Error(`the checkpoint is of a run with different settings (forcing ${meta.forcing}, now ${fp}): set them back or start afresh`);
   const P = await CK.unpack(await readBytes(folder, CK_DIR + '/state.ckpt')); if (run !== r) return null;
+  const rv = CK.partsState('run', P);
+  // a run prepared with { resume: true } skipped its fill: the fill's record is part of the forcing, so put it back first
+  // (EXP-2026-128); a run that did fill keeps its own, and a different fill then fails the check below as before
+  const warmBack = !r.warm && rv.tree?.warm ? (CK.applyState(r, { warm: rv.tree.warm }, rv.blobs), true) : false;
+  const fp = CMP.fingerprint(forcingRecord(r)).hash;
+  if (fp !== meta.forcing) { if (warmBack) r.warm = null; throw new Error(`the checkpoint is of a run with different settings (forcing ${meta.forcing}, now ${fp}): set them back or start afresh`); }
   CK.gpuRestore(s, Object.fromEntries(Object.keys(P).filter(k => k.startsWith('gpu:')).map(k => [k.slice(4), new Uint8Array(P[k].buffer, P[k].byteOffset, P[k].byteLength)])));
   const sv = CK.partsState('solver', P); CK.applyState(s, sv.tree, sv.blobs);
-  const rv = CK.partsState('run', P); CK.applyState(r, rv.tree, rv.blobs);
+  CK.applyState(r, rv.tree, rv.blobs);
   if (P.swmm && r.swmm) CK.swmmRestore(r.swmm, { memory: P['swmm:mem'], streams: P.swmm.streams, t: P.swmm.t, files: Object.fromEntries(P.swmm.files.map(f => [f, P['swmm:file:' + f]])) });
   r.wall0 = performance.now() - meta.wall * 1000; r.lastCkpt = performance.now(); r.resumedAt = meta.t;
   r.nextFrame = Math.max(r.nextFrame ?? 0, s.t);
@@ -2782,6 +2792,17 @@ async function resumeCheckpoint(r) {
   r.lastOut = 0;
   log(`Resumed at ${fmtClock(s.t)} of the run (checkpoint of ${new Date(meta.savedUTC).toLocaleString()})`, 'ok');
   return meta;
+}
+/**
+ * EXP-2026-128: set up the current settings' run without its fill and put the project's checkpoint back (for headless
+ * runners: then click Run). Refuses, leaving no half-built run, when there is no checkpoint or its settings differ. → meta
+ */
+async function resumeRun() {
+  const meta = await checkpointMeta(); if (!meta) throw new Error('no checkpoint in this project');
+  if (model?.bathyJob) await model.bathyJob;
+  if (run?.solver) resetRun(); if (!run) resetRun(); if (!run) throw new Error('no run could be set up');
+  const r = run; if (!(await prepareRun(r, { resume: true }))) throw new Error('run setup was replaced or failed');
+  try { return await resumeCheckpoint(r); } catch (e) { if (run === r) resetRun(); throw e; }
 }
 /** Start (or carry on) the current run to its end at full speed. → the record */
 async function runToEnd(note, label) {
@@ -4834,7 +4855,7 @@ const projects = initProjects({ capture: captureProject, layer: () => infra.laye
   else if (pf) projects.open(pf).then(built).then(required).then(() => batchUI.opened({ auto: qp.get('batch') === 'run' })).then(st => { window.__batchDone = { ok: true, study: st }; })
     .catch(e => { log('Opening the project failed: ' + e.message, 'err'); window.__batchDone = { ok: false, error: e.message }; });
 }
-window.__floodsim = { batchUI, analyzeRecord, eadFamily, checksOf, loadSaved, damageAssets, saveCheckpoint: () => saveCheckpoint(run), resumeCheckpoint: () => resumeCheckpoint(run), get run() { return run; }, get model() { return model; }, nc, rollLive, captureProject, get records() { return records; }, map, setArea, infra, design, projects, buildPackage, runFiles, rasFiles, reportUI, compareUI, runWindowPair,
+window.__floodsim = { batchUI, analyzeRecord, eadFamily, checksOf, loadSaved, damageAssets, saveCheckpoint: () => saveCheckpoint(run), resumeCheckpoint: () => resumeCheckpoint(run), resumeRun, get run() { return run; }, get model() { return model; }, nc, rollLive, captureProject, get records() { return records; }, map, setArea, infra, design, projects, buildPackage, runFiles, rasFiles, reportUI, compareUI, runWindowPair,
   // emulator studies driven headless (tools/emulator-runs.mjs): one training run with overrides, the parameters on offer, a design's build log
   runAt, emuParams, designLog: (scName, values) => designAt(scName, values).log }; // console debugging
 gpuReady.then(() => updateSizeNote());
