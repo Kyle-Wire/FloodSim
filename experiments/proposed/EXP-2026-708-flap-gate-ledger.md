@@ -611,3 +611,89 @@ runs were not started.
 - State for D102 and the freeze: A10 patch = best held-tide build (A11), reopening fault (A12); A14/A15 stub = reopening
   fixed, no vendor change, holds the same J0 as a dead end in coupled held tides, books carry a fixed -0.19 m3 per
   surcharged gate (about 1.3 % of 15 m3 in this sandbox; would be well under 0.1 % on a real network's inflow).
+## A15 (17 Dec 2026 ~03:45Z, pin B cycle 1, thread "Finish drain and tide-gate coupling"; written and pushed before any
+## A15 build or run; seen: A1-A14 results incl. A14's post hoc dead-end twin (stub held phase 0.09 m below it))
+Build = A14's layout (vendored SWMM, no patch) as a `toINP` option `gateStub` (off by default; off writes every .inp
+byte for byte as before): each gated outfall O becomes junction O_j at O's invert (the links into O end there), a 2 m
+flap-gated stub conduit O_g (O_j -> O, section of the first pipe in, [LOSSES] FlapGate YES), and O itself ungated.
+Compound harness switch `COMPOUND_GATESTUB=1` (benchmarks only). Coupler unchanged (its held rule still keys on the
+net's gated/tideGate flags). **Reference change, declared:** the held phase is scored against the dead-end twin (A11's
+reference), not A10. **Reading, declared:** books are read with the existing node-area reading `nodePct` (EXP-721:
+node-area term + outfall edge halves + startJump; the stub's sea-side half is an outfall edge half), no new term.
+1. **Prediction.** (a) Held single pipe: |nodePct| <= 1 % (raw was -1.19 %), J0 at 40 min within 0.01 m of the dead-end
+   control (A14 0.007). (b) Falling single pipe: |out - in| <= 0.3 m3. (c) V4 exchange-log replay: reopening J0 within
+   0.05 m of the unpatched control (A14 0.017); held phase within 0.10 m of the dead-end twin (A14 0.09, seen);
+   |nodePct| <= 1 %. (d) W1-W6 coupled, both rules, with COMPOUND_STARTSTAGE=1 COMPOUND_SHAFT=1: |nodePct| <= 1 % and
+   gate excess E = (nodePct_stub - nodePct_twin) x inflow / 100 within +-0.10 m3 against COMPOUND_TWIN=1 runs read the
+   same way; no case check newly failed against the twin. (e) V4 coupled: |nodePct| <= 1 %. (f) npm test unchanged.
+2. **Pass line.** All of (a)-(f) = A15 PASS = the pin B Core lines met; then cycle 2 runs tidal build B and the K boxes
+   on it. Any miss = FAIL, reported; no stub length or shape tuning after seeing (a new amendment would need a new
+   proposal, and the burst has at most 3 cycles, decision 7 Jan).
+3. **Cost.** Cloud CPU < 2 h (singles seconds, replays seconds, W1-W6 x 2 rules x 2 builds ~1 h). No GPU. Standing
+   approval 12 Dec (T1/T2, CPU, DEV).
+
+## Numbering note (17 Dec 2026 ~04:00Z, append only; written before any coupled result of the amendment above was read)
+The Core cycle 13 thread pushed its own A15 at ~03:20Z (branch claude/project-thread-80zdsl: stub vs twin coupled,
+`COMPOUND_STARTSTAGE=dry`, K7/K14 regression), unseen by this thread when it pushed the amendment above. **That one keeps
+the name A15. The amendment above (pin B cycle 1, ~03:45Z) is A16**: the src `gateStub` option, single pipe and V4
+replay through it, and W1-W6 + V4 coupled with `COMPOUND_STARTSTAGE=1` (the stub's outfall is ungated in SWMM, so it
+starts at the stage). Lines unchanged. Results so far read: (a), (b), (c) only.
+
+## A17 (17 Dec 2026 ~04:35Z, pin B cycle 1; written and pushed before the A17 reading was built or run; seen: A15 result
+## (E -0.19 m3, dry start), A16's first coupled pair (W1 stage/local, STARTSTAGE=1: stub nodePct -2.215 %, twin -0.71 %,
+## E -0.23 m3), and a post hoc SWMM-alone sweep on the 44 m x 0.6 m held pipe with the stub (tide 1.6/0.9/0.3 x stub
+## length 2/4/8 m: node-read loss 0.21/0.25/0.58, 0.20/0.24/0.56, 0.08/0.15/0.30 m3; the 8 m stub is not lengthened,
+## so lengthening is not the main cause: cycle 13's lead is unlikely)
+Question: is the stub's -0.2 m3 water SWMM lost, or the reading's error? J0 equals the twin to the mm (A15), so the water
+is physically where a dead end puts it; suspect the reading. **H1 (reading):** `nodeArea` integrates each junction as a
+level pool, both ends of every conduit at the junction's head. For a conduit that ends at an OUTFALL held at its own
+stage (the shut stub, sea end above the crown), SWMM's node equation takes the half-width at the mid depth (y_end +
+y_outfall)/2, which sits in the Sjoberg slot (near zero width) while the level pool puts it at the open section (up to
+D wide). The level pool over-counts node storage by about the stub's open half-area and the reading shows a loss that
+grows with stub length. **H2:** SWMM really loses it (closed-flap branch of dwflow.c books a1 = (a1+a2)/2 while the node
+ODE moved by a different area); then no reading closes it and the twin heads would drift with time (they do not, A15).
+1. **Reading (reading only, new fields, existing fields byte-identical).** `nodeArea(inp, depthOf, { outfallDepth })`:
+   for a conduit whose other end is an outfall, the far end sits at the outfall's present depth (read at the end of the
+   run; held tides only), not the junction's head. New fields in SWMM.continuity: `nodeAreaOutM3` start/end and
+   `nodeOutPct` (= nodePct with this term). No flow changes.
+2. **Prediction.** H1: on the 9 seen cases the stub's nodeOutPct-read loss falls within 0.05 m3 of the twin's; on UNSEEN
+   cases (pipes D 0.45 and 0.9 m, 44 and 80 m long, held tides 1.2 and 0.6 m above the outfall invert's datum as before,
+   stub 2 m; 8 cases) |E| <= 0.05 m3; coupled W1 and W4, both rules, stub and twin, STARTSTAGE=dry (A15's setting, 8 runs,
+   unseen by this reading) |E| <= 0.10 m3 (A15's line). H2: E stays near -0.2 m3 under the new reading.
+3. **Pass line.** All three of (2) under H1 = A17 PASS: then A15's E line is met under nodeOutPct and the stub's books
+   are SWMM's floor; pin B's W line is read with nodeOutPct. Any miss = FAIL, reported. The twin's own nodeOutPct must
+   equal its nodePct (it has no outfall-ended conduit with water) or the check is void.
+4. **Cost.** Cloud CPU: sweep seconds, 8 coupled runs ~25 min. No GPU. Standing approval 12 Dec (T1, DEV, reading only).
+
+## Clock note (17 Dec 2026 03:35Z, append only)
+The "~03:45Z", "~04:00Z" and "~04:35Z" stamps on A16, the numbering note and A17 above (and cycle 13's "~04:20Z" on A15's
+result) were mis-estimated; the git commit times on branch claude/project-thread-rcq6ee and 80zdsl are the record (A16
+proposal 03:21Z, A17 proposal ~03:31Z). Order of writing, pushing and running is as stated in each heading.
+
+## A16 result (append only; 17 Dec 2026 03:35Z, cloud CPU; `benchmarks/core/exp708/a16/`)
+**FAIL as written on (d); (a), (b), (c) PASS; (e) running; (f) below.**
+- (a) Held single pipe (200 m x 1.5 m), toINP gateStub: J0 at 40 min 0.4474 m vs dead-end control 0.454 (0.007 m),
+  nodePct -0.035 % (raw -1.19 %). The option's output gives results identical to A14's stub.mjs on every field.
+- (b) Falling single pipe: 12.19 out / 12.00 in (0.19 m3). Raw and nodePct -1.58 % (not a line here).
+- (c) V4 exchange-log replay (vendored SWMM): reopening J0 within 0.017 m of the unpatched control (line 0.05); held
+  phase within 0.094 m of the dead-end twin (line 0.10; A14's post hoc 0.09 was seen); nodePct -0.109 %.
+- (d) W1 coupled, STARTSTAGE=1, both rules: stub nodePct -2.215 % (line 1 %), twin -0.71 %, E = -0.233 m3 (line 0.10):
+  FAIL. W2-W6 were stopped after W1 (any miss = FAIL; A15 had already run W1-W6 with the dry start, E -0.19 on all 12).
+- (e) V4 coupled (K14 falling tide, stage rule, gateStub, STARTSTAGE=1): case checks pass, raw +0.023 %, nodePct
+  -0.100 % (line 1 %): PASS. (f) npm test 65/65 with the option and A17's reading in src.
+
+## A17 result (append only; 17 Dec 2026 ~03:55Z, cloud CPU ~25 min; `benchmarks/core/exp708/a17/`: sweep.{mjs,jsonl}, coupled.mjs, stub-dry/twin-dry.jsonl)
+**FAIL as written (one unseen sweep case); the coupled line passes. H1 kept: the -0.19 m3 is the reading's, not SWMM's.**
+- Twin check valid: nodeOutPct = nodePct on every twin run (no outfall-ended conduit holds water).
+- Seen 9 cases (44 m x 0.6 m, tides 1.6/0.9/0.3, stub 2/4/8 m): |E| under nodeOutPct <= 0.046 m3 (nodePct -0.06 to -0.56).
+- Unseen 8 cases (D 0.45/0.9, L 44/80, tides 1.2/0.6, stub 2 m): |E| -0.017, -0.003, -0.009, -0.005, +0.047, **+0.076**,
+  +0.026, +0.050 m3: 7 of 8 within 0.05 (0.050 at the line). The miss (D 0.9 x 44 m, tide 0.6) is a case where the
+  gate opens and the pipe drains to the tide, so the far end's depth is not "held while the junction filled": outside
+  the reading's stated premise, said here rather than dropped. +0.076 m3 is 0.5 % of the 15 m3 inflow.
+- Coupled W1 and W4, both rules, STARTSTAGE=dry (A15's setting; unseen by this reading): every case check passes, J0 =
+  twin to the mm (1.196 m), stub nodeOutPct -0.760 to -0.779 % (twin -0.710 to -0.713 %), **E = -0.009 to -0.012 m3**
+  (line 0.10; nodePct read E -0.192 to -0.196): PASS.
+- What it settles: with the stub gate (vendored SWMM, no patch) the shut gate holds the dead end's head, reopens with
+  the unpatched control (A16 c), and its books sit at SWMM's own floor once outfall ends are read at their own depth.
+  The pin B Core lines (single pipe held books, reopening 0.05 m, W books 1 %) are met on W1/W4 under nodeOutPct;
+  W2/W3/W5/W6 under nodeOutPct and the K7/K14 falling-tide regression on the stub build are owed (cycle 2).

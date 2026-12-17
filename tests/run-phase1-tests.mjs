@@ -375,6 +375,16 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
     sec(on, 'COORDINATES').some(a => a[0] === 'O1_g'), JSON.stringify(xs.O1_G));
   const st = toINP(mk(true), g, { gateOrifice: true, outfallStub: 2 });
   check('gateOrifice with outfallStub: no stub on the gated pipe (it no longer sees the stage)', !/O1_s0/.test(st) && sec(st, 'CONDUITS').find(a => a[0] === 'C0')[2] === 'O1_g');
+  // gateStub (Core EXP-2026-708 A14/A16): the same gated outfall as a flap-gated 2 m stub conduit
+  check('gateStub: a network with no gated outfall writes the same .inp', toINP(mk(false), g, { gateStub: true }) === toINP(mk(false), g));
+  const gs = toINP(mk(true), g, { gateStub: true }), gc = Object.fromEntries(sec(gs, 'CONDUITS').map(a => [a[0], a])), gx = Object.fromEntries(sec(gs, 'XSECTIONS').map(a => [a[0], a]));
+  const gl = sec(gs, 'LOSSES'), gj = sec(gs, 'JUNCTIONS').find(a => a[0] === 'O1_j'), go = Object.fromEntries(sec(gs, 'OUTFALLS').map(a => [a[0], a]));
+  check('gateStub: C0 ends at O1_j (offset kept); 2 m stub O1_g O1_j -> O1 of C0\'s section, FlapGate YES; O1 ungated; X1 untouched',
+    gc.C0[2] === 'O1_j' && +gc.C0[6] === 0.1 && gc.O1_g[1] === 'O1_j' && gc.O1_g[2] === 'O1' && +gc.O1_g[3] === 2 && gx.O1_g[1] === 'CIRCULAR' && +gx.O1_g[2] === 0.6 &&
+    gl.length === 1 && gl[0].join(' ') === 'O1_g 0 0 0 YES' && go.O1.at(-1) === 'NO' && go.X1.at(-1) === 'NO' && gc.C1[2] === 'X1' && gj && +gj[1] === -0.8 && +gj[2] === 2.8 &&
+    sec(gs, 'COORDINATES').some(a => a[0] === 'O1_j') && !/\[ORIFICES\]/.test(gs), JSON.stringify({ C0: gc.C0, stub: gc.O1_g, gl, gj }));
+  let both = null; try { toINP(mk(true), g, { gateStub: true, gateOrifice: true }); } catch (e) { both = e.message; }
+  check('gateStub and gateOrifice together are refused', /choose one/.test(both ?? ''));
 }
 
 // ---- site-record design storms (where Atlas 14 has none)
