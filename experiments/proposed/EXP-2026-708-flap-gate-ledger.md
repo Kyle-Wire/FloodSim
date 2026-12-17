@@ -722,3 +722,23 @@ Build = main's `gateStub` (A16) read with `nodeOutPct` (A17), vendored SWMM. Thr
    freeze with the caveat).
 5. **Cost.** ~20 coupled runs x ~5 min on 4 cores (~30 min wall), build B 26 SWMM-alone runs (seconds each). No GPU.
    Standing approval 12 Dec (T1/T2, CPU, DEV).
+
+## A18 result (append only; 17 Dec 2026 ~13:30Z, cloud CPU ~1 h wall; `benchmarks/core/exp708/a18/`: coupled.mjs, tidalb.mjs, stub-w/twin-w/stub-k.jsonl, results/)
+**FAIL as written on one clause of part 2 (outflow 0.17 m3 over the rain on falling tides); every other line passes.**
+- Part 1 (W2, W3, W5, W6, both rules): every case check passes on stub and twin; J0 stub = twin to the mm; stub
+  nodeOutPct -0.717 to -0.792 % (twin -0.691 to -0.730 %); **E -0.005 to -0.014 m3** (line 0.10): PASS 8/8. With A17's
+  W1/W4 that is the whole held set, 12/12.
+- Part 2 (K7, K14, both rules): case checks pass, nodeOutPct -0.109 to -0.113 % (line 1 %): pass. Outfall outflow
+  223.37-223.38 m3 against 223.2 m3 of rain (no river): **+0.17 to +0.18 m3, FAIL as written** ("outVol <= rain").
+  Post hoc reading: the 2 m stub's sea-side half (0.28 m3 full on the 0.6 m pipe) fills from the tide while the gate is
+  shut and drains back to the sea on the fall, and the coupler counts that as outfall outflow. It is sea water returning
+  to the sea, not rain made (books close at -0.11 %), but the line did not allow for it. 0.08 % of the rain.
+- Part 3 (tidal build B, 13 windows, SWMM alone): stub nodeOutPct -0.65 to +0.82 % (G -0.74 to +0.94 %): (i) PASS 13/13.
+  Forecast (ii) WRONG: stub peak heads at J225 / J216 / J303 equal G's within 0.6 mm on every window (A3: J225 1.5319 vs
+  1.5321 m). At Beach 35 the held rule plus startStage already keep the Gated YES ends right, so the 305-r2 street miss
+  (12.5 vs 8.35 in) is NOT this fault; tidal's input lead (a leaky or part-closed main flap) stands. Side note: on build
+  B nodePct (-0.45..+0.07 %) reads closer to zero than nodeOutPct, for both builds; A17's term is for held ends and the
+  tide moves there, so owners keep their own reading (bookedPct / nodePct) for build B.
+- What it settles for the 7 Jan decision: the stub gate (vendored SWMM, no patch) passes every pin B Core line on the
+  sandboxes and keeps the real Beach 35 network's books and heads unchanged; the remaining misses are a stated
+  bookkeeping clause (stub sea water) and tidal 305-r2, whose street miss is an input, not coupling.

@@ -695,9 +695,14 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
   - Tidal EXP-305-r2 (tidal thread, Gated YES build, startStage): FAIL. Street 12.5 in vs 8.35 measured (line 2.3 in;
     bathtub 13.0); books -0.08 %, combined +0.108 % vs 0.1 %. Tidal's lead: a partly closed or leaky main-outfall flap
     = a gate-state INPUT, not coupling. So pin B's 305-r2 books line misses by 0.008 pt and its street miss is input-led.
-  - Cycle 2 plan (proposal first): rest of the W set + K7/K14 falling tides on the stub under nodeOutPct; tidal build B
-    windows on the stub vs Gated YES (SWMM alone, seconds); a leaky-flap stub (stub with a small parallel orifice) only if
-    tidal names it as their input test. Owed on THE-COW, first real session: exp.py records for 708 A15/A16/A17, 724, 725.
+  - Cycle 2 (17 Dec, EXP-708 A18, branch rcq6ee from main): held set complete, W1-W6 both rules 12/12 within the
+    line under nodeOutPct (E -0.005 to -0.014 m3, heads = twin to the mm, books -0.72 to -0.79 %). K7/K14 falling
+    tides: checks pass, books -0.11 %, but outflow 0.17 m3 over the rain (the stub's sea-side half draining back):
+    FAIL as written on that clause. Tidal build B, 13 windows, SWMM alone: stub books within 1 % on 13/13, heads equal
+    the Gated YES G build within 0.6 mm, so the forecast that the stub lowers Beach 35's drain heads was WRONG: 305-r2's
+    street miss is not the coupling fault (tidal's leaky-flap input lead stands). Next = cycle 3, the 7 Jan decision
+    write-up: stub (gateStub) as an off switch for owners, default only on owners' reruns + Kyle; D102 patch retired.
+    Owed on THE-COW, first real session: exp.py records for 708 A15-A18, 724, 725.
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads

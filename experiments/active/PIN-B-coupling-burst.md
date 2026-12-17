@@ -39,3 +39,6 @@ Pinned: yes (B). Blocker class: coupling. Next scoreable result: A15 lines (a)-(
   scene (E 0.01 m3, PASS) with one pipe-sweep miss outside its premise (FAIL as written). Tidal 305-r2 FAIL (books
   +0.108 % vs 0.1 %; street 12.5 vs 8.35 in, tidal's lead = gate-state input). Status vs acceptance: single pipe and
   reopening lines met; W line met on W1/W4 under nodeOutPct, rest owed; 305-r2 line not met (Gated YES build).
+- 17 Dec (cycle 2, A18): W set 12/12 under nodeOutPct; K7/K14 books pass, outflow clause FAIL by 0.17 m3 (stub sea
+  water); build B 13/13 books, heads = Gated YES G. 305-r2's miss is not coupling. Acceptance now: single pipe, reopening
+  and W lines met; 305-r2 books line not met (+0.108 vs 0.1 %, Gated YES, input-led street miss). Cycle 3 = decision.
