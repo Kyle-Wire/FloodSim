@@ -121,3 +121,48 @@ FloodSim/EXP-2026-305-r2 left "approved" (cap 0.84 GPU h, unused) on the coordin
 - For Core as a second case: benchmarks/tidal/c3/exp305/a3/ (a3-swmm-alone.inp, .rpt, .json with the 10-min trace,
   inwood-01311850-iv-2026-04-17_19.json, a3-instrument.patch) and tools/swmm305.mjs (re-runs it in about 11 s after the
   build).
+
+## A4 (17 Dec 2026 ~02:45Z, tidal cycle 5, EXP-2026-315; before any 305 run; no Beach 35 depth read)
+Seen first, and why the line changes: A3's precondition (SWMM alone, |raw| and |shaft-corrected| <= 1 %) cannot be met
+by a run with startStage even when nothing is lost, because SWMM's first routing step stores 41 m3 that its Initial
+Stored Volume never held (Core EXP-716; reading term `startJumpM3` / `bookedPct`, EXP-717, PASS, on main). With
+startStage, A3 reads raw -2.12 %, fully corrected -1.51 %, bookedPct -0.31 % (S) and raw +12.15 %, fully -1.27 %,
+bookedPct -0.08 % (H, the app's held rule on 32 gated outlets). Those A3 numbers are already seen, so this line does
+not let A3 pass by itself: it needs tides it has not seen (EXP-316) and a check that H's books do not close by deleting
+sea water (EXP-317). Written before 316-318 run.
+- **Run settings for 305-r2.** As A2 (build B, sha fe923cc1), plus `startStage` on (app checkbox, Core EXP-713). If
+  EXP-317's held-consistent start (G) passes AND Core puts it in the app before 305-r2 is queued, G is used and said so;
+  otherwise the app's rule as it stands (S start + held rule = H). No other change.
+- **Precondition P (replaces A3's line; all CPU, SWMM alone, cloud).** (P1) A3 window, 19 Apr 2026 Inwood, H:
+  |bookedPct| <= 1 %. (P2) On every EXP-316 fresh tide, H: |bookedPct| <= 1 %. (P3) The held rule's books close is not
+  a deletion of running sea water: under H, |edgeHalfM3| minus |edgeHalfM3| of the same tide under G (start-only
+  artefact removed) <= 5 % of the window's external inflow, on A3 and every 316 tide. Any miss: 305-r2 stays held, case
+  to Core, approval and cap kept unused.
+- **GPU pass line, books part (d) only, replaced.** Combined |raw| balance <= 0.1 % (unchanged, coupler books);
+  SWMM side |bookedPct| <= 1 % read from the run's own .rpt with `SWMM.continuity(rpt, swmm.shaft)` (was "SWMM
+  corrected <= 1 %"). stageBackflow, multiPipeReturns, startJumpM3 and edgeHalfM3 printed. (a), (b), (c) unchanged.
+- Prediction for the GPU run unchanged here; EXP-318 may sharpen it by its own dated amendment before any run.
+
+## A5 (17 Dec 2026 ~03:20Z, after EXP-316/317/318 were run and read; disclosed as post hoc; no Beach 35 depth read)
+- Seen: P1 holds (A3 H bookedPct -0.08 %), P2 holds (EXP-316: H |bookedPct| <= 0.60 % on six unseen tides), but **P3
+  FAILS as written** (18.7-76.6 % of inflow). The line was mis-specified: |edgeHalf H| - |edgeHalf G| is the start fill
+  itself (the tide startStage puts behind the 32 shut flaps, 398-546 m3), not the running deletion it was meant to
+  bound. By the rule, 305-r2 stays held on A4.
+- P3 replaced by **P3'** (the quantity A4 meant): running deletion = |edgeHalfM3(H) + F|, F = edgeStart(H) -
+  edgeStart(G) (the start fill), <= 5 % of the window's external inflow. On the seven tides already run it is 0.00-0.22 %
+  and G's heads equal H's to 0.00 cm, but that is seen, so P3' counts only on six more tides fixed now and fetched after
+  this is pushed: NOAA 8518750, same rule as EXP-316, on 2024-02-03, 2024-07-03, 2024-12-03, 2025-03-03, 2025-08-03,
+  2025-12-03. P1-P2 are re-read on them too (H |bookedPct| <= 1 %), and, for the case where Core puts G in the app,
+  G |bookedPct| <= 1 % on them. Any miss: 305-r2 stays held.
+- Prediction sharpened by EXP-318 (undamped drain path: J225 peak 1.0 cm under the Inwood peak, 1 min late; J225
+  reaches its ground 1.136 m at 00:22Z and the sensor wet level 1.263 m at 00:41Z): onset 00:41Z +- 10 min (6 min
+  early, (a) likely holds); peak 11.0-13.0 in, best guess 12.0 (the pipes add no damping, so only grate capacity and the
+  2D spread can hold the pocket under the bathtub's 13.0 in). (b) passing: 20 % (was 30 %). Pass line unchanged.
+
+**Precondition P (A4 + A5), 17 Dec 2026 ~03:35Z, cloud CPU: HOLDS. 305-r2 may queue.**
+- P1: A3 H bookedPct -0.08 %. P2: H |bookedPct| <= 1 % on the six EXP-316 tides (worst -0.60 %) and on the six A5
+  tides (worst +0.58 %). P3 (A4) failed as written (mis-specified, see A5). P3' on the six A5 tides: running deletion
+  0.00-0.07 % of inflow (<= 5 %). G (if Core puts it in the app): |bookedPct| <= 0.36 % on the A5 tides.
+- 305-r2 still needs, before its gate: startStage on in the project's saved settings, a run id from tools/os/runs.py,
+  SPARC_EXP=FloodSim/EXP-2026-305-r2 (approved, cap 0.84 GPU h, unused), a Live log, and the GPU queue. Not queued by
+  this cycle (cloud only).

@@ -266,8 +266,8 @@ Owner: the ponding thread ("Improve street ponding under the new standard" from 
     minutes, a rain-timed trunk head proposal. Cycle 3 CLOSED 16 Dec.
 
 ## Tidal (sunny-day flooding)
-Owner: "Improve tidal flooding with the fixed drain books" (cycle 4, from 16 Dec 16:34Z; cycle 3 was "Improve tidal flooding for the Northeast"; EXP 300s; cycle 2 was "Improve tidal flooding, cycle 2"). Record: `benchmarks/tidal/FASTLOOP.md` (through A7.1),
-`benchmarks/tidal/STAGES-1-4.md`, branches claude/project-thread-xqkrke (PR 85) and claude/project-thread-727kyj (cycle 2). Updated 16 Dec 2026.
+Owner: "Improve tidal flooding, cycle 5" (from 17 Dec 02:23Z; cycle 4 was "Improve tidal flooding with the fixed drain books", from 16 Dec 16:34Z; cycle 3 was "Improve tidal flooding for the Northeast"; EXP 300s; cycle 2 was "Improve tidal flooding, cycle 2"). Record: `benchmarks/tidal/FASTLOOP.md` (through A7.1),
+`benchmarks/tidal/STAGES-1-4.md`, branches claude/project-thread-xqkrke (PR 85) and claude/project-thread-727kyj (cycle 2). Updated 17 Dec 2026.
 
 - Read rule (A5) kept: median water surface on open wet cells within 5 m minus raw lidar ground at the mapped point.
   EXP-303: FloodNet "height above local low" fails as an anchor (1 of 4 within 2 in); printed flag only (>0.10 m).
@@ -320,8 +320,29 @@ Owner: "Improve tidal flooding with the fixed drain books" (cycle 4, from 16 Dec
   Chart project files flood-tidal/16-exp312-startstage-books.png.
   EXP-313 (T0, browser): USGS 01311875 manuscript names no 2023 change (radar sensor since Mar 2019, not density
   corrected); the 2 Oct 2023 step stays UNEXPLAINED, A8 flag stays, no more spend on it.
-  EXP-314 (T3 GPU, proposed, cap 1.0 GPU h, waits on coordinator approval): stageEdge off/on on Hamilton (EXP-304 set-up)
-  with Other edges = closed, the wall-bounded tide edge Core needs for the default flip (replaces EXP-311's rethink).
+  EXP-314 (T3, 0.75 GPU h of 1.0, run FLOOD-NYC-20261216-0005): stageEdge off/on on Hamilton (EXP-304 set-up) with Other
+  edges = closed (all four sides walled, 1,674 stage cells). PASS by its rule on (ii)-(iii): the 5 scored sensors' A5
+  peaks E1 - E0 = 0.00 in, combined books -0.020 % both, closed vs free <= 0.03 in. No ghost with it off at low tide
+  (100 % in band); near high water 94 % in band with it off AND on, cell for cell, so stageEdge changed nothing here.
+  Safe for tidal reads; not evidence that it fixes ghosts (Core to check it acts on these cells). EXP-311 retired.
+  Chart flood-tidal/17-exp314-stageedge-walled-hamilton.png; files benchmarks/tidal/c4/exp314/.
+  Cycle 4 CLOSED 16 Dec. Next owner: on Core's fix for the ~50 m3 residual (EXP-312), rerun run312.mjs (cloud, 22 s); a
+  305-r2 with startStage needs a new pass line written with the residual in view. Rockaway step: stop spending.
+- Cycle 5 (17 Dec, thread "Improve tidal flooding, cycle 5", branch claude/project-thread-9xce57 = PR 121 + cycle 5;
+  cloud CPU only, 0 GPU h; `benchmarks/tidal/c5/run316.mjs`, chart project files flood-tidal/18-exp316-318-books-fresh-tides.png).
+  The ~50 m3 EXP-312 residual was already Core's start-state term (EXP-716/717, `bookedPct`, on main).
+  EXP-315: 305-r2 pass line with startStage written as EXP-305 A4 before any run (books read as bookedPct; precondition
+  P1 A3, P2 unseen tides, P3 held-rule deletion). P3 was mis-specified (it measured the start fill itself) and FAILED as
+  written; A5 replaced it with P3' (running deletion) before its six confirmation tides were fetched.
+  EXP-316 PASS: build B H bookedPct within +-1 % on 12 Battery tides it had not seen (worst -0.60 %).
+  EXP-317 PASS: held-consistent start G (gated outlet starts at its invert when its upstream node starts dry) removes
+  H's 393-546 m3 deletion entirely, |edgeHalf| <= 4.5 m3, heads and in/out identical to H; the deletion is a start
+  artefact of startStage on gated outlets. Idea for Core's coupler startStages(), not patched here.
+  EXP-318: drain path undamped at Beach 35 (J225 peak 1.0 cm under Inwood, 1 min late; wet level 00:41Z vs onset
+  00:47Z), so 305's (b) tests the grates; A5 forecast peak 11-13 in (best 12.0), (b) 20 %.
+  Precondition P HOLDS: 305-r2 may queue with startStage on (approved, cap 0.84 GPU h unused; needs a run id, Live log,
+  the GPU queue). Cycle 5 CLOSED 17 Dec. Next owner: queue 305-r2 (startStage on; G if Core adopts it first), score it
+  with the A4 books line and an independent verifier.
 - Lessons: build every tidal run with watch_points.json and keep its first checkpoint; time 100 steps on the real box
   before quoting a CPU budget; tideSite has no spike screen (one bad Inwood point found, 30 Oct 2025, none in scored runs).
 
