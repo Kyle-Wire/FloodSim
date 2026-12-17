@@ -11,6 +11,9 @@ import { fileURLToPath } from 'node:url';
 import { CpuSim } from '../physics/street/exec-cpu.mjs';
 import { loadSWMM, SWMM } from '../../src/swmm.js';
 import { Coupler, startStages } from '../../src/coupler.js';
+import { stubInp } from '../core/exp708/a14/stub.mjs';
+// Core EXP-2026-708 A15: COMPOUND_GATESTUB=1 writes every flap-gated outfall as A14's link-level gate (junction + flap-gated stub conduit to an ungated outfall; vendored SWMM, benchmarks only)
+const gateStub = (inp) => (process.env.COMPOUND_GATESTUB ? stubInp(inp) : inp);
 import { LinkHub } from '../../src/links.js';
 import { InflowLinks } from '../../src/inflow.js';
 import { toINP, outfallCells, DESIGN_DEFAULTS } from '../../src/drainage.js';
@@ -92,7 +95,7 @@ export async function runCase(id, tailwater, { every = 300, log = () => {} } = {
   if (tide0 != null) sim.setStage(tide0);
   const swmm = await loadSWMM(); const HOT = !!process.env.COMPOUND_HOT, HOLD = !!process.env.COMPOUND_GATEHOLD; // diagnostics (amendment A4): pipes start full at the starting tide; shut-gate stage rule on every gated outfall
   const START = !!process.env.COMPOUND_STARTSTAGE; // Core EXP-2026-713: tide outfalls at the starting tide before SWMM starts; =dry: flap-gated ones at their invert (Core EXP-2026-708 A8)
-  swmm.open(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: true, hotStage: HOT ? tide0 : null, outfallStub: +(process.env.COMPOUND_STUB ?? 0), outfallStubNode: process.env.COMPOUND_STUB_NODE ?? 'junction', gateOrifice: !!process.env.COMPOUND_GATEORIFICE, routing: { ...(process.env.COMPOUND_NOLENGTHEN ? { lengthen: false } : {}), ...JSON.parse(process.env.COMPOUND_ROUTING ?? "{}") } }), START ? { outfallStages: startStages(net, tide0, { gatedDry: process.env.COMPOUND_STARTSTAGE === 'dry' }) } : {}); // COMPOUND_STUB (m): EXP-2026-503
+  swmm.open(gateStub(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: true, hotStage: HOT ? tide0 : null, outfallStub: +(process.env.COMPOUND_STUB ?? 0), outfallStubNode: process.env.COMPOUND_STUB_NODE ?? 'junction', gateOrifice: !!process.env.COMPOUND_GATEORIFICE, routing: { ...(process.env.COMPOUND_NOLENGTHEN ? { lengthen: false } : {}), ...JSON.parse(process.env.COMPOUND_ROUTING ?? "{}") } })), START ? { outfallStages: startStages(net, tide0, { gatedDry: process.env.COMPOUND_STARTSTAGE === 'dry' }) } : {}); // COMPOUND_STUB (m): EXP-2026-503
   const cp = new Coupler(sim, net, swmm, S.z, { exchangeLog: process.env.COMPOUND_XLOG ? +(process.env.COMPOUND_XLOG_EVERY ?? 60) : 0, interval: 2, twoWay: true, returns, tailwater, stageRamp: process.env.COMPOUND_NORAMP || HOT ? 0 : tailwater === 'local' ? 900 : K.ramp ?? 0, gateHold: HOLD, gateFlow: !!process.env.COMPOUND_GATEFLOW, ...(tailwater === 'stage' && process.env.COMPOUND_STAGE_RETURNS ? { stageReturns: process.env.COMPOUND_STAGE_RETURNS } : {}) }); // the app sets 900 s with localTail (A3); COMPOUND_STAGE_RETURNS=net: Core EXP-2026-704
   if (tide0 != null) cp.stage = tide0;
   const members = [cp];

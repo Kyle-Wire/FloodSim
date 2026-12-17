@@ -566,3 +566,30 @@ the stub's outfall half fills from the tide unbooked (~0.3 m3 per 0.6 m gate at 
   twin is the right one. Next (A15, proposal first, reference change declared): the same stub build, scored on the
   held phase against the twin, with a reading term for the stub's sea-side half (stage water in the stub, as EXP-717's
   startJump), then W1-W6 coupled by the A11 pair rule.
+
+## A15 (17 Dec 2026 ~03:20Z, Core cycle 13; written and pushed before any A15 run; seen: A1-A14 results, A14's post hoc V4 twin replay (held phase: twin 1.12 m, stub 1.03 m, A10 1.196 m), and A11's twin runs on the A10 wasm)
+**Reference change, declared:** A14 (c) scored the held phase against A10; A11 showed the right reference for a shut gate is
+the no-gate twin (a dead end in the same coupled scene). A15 scores the stub build only against the twin, on runs no
+stub build has seen (the coupled W set; A14 replayed one exchange log through SWMM alone).
+1. **Build.** A14's stub gate unchanged (`a14/stub.mjs`: pipe -> junction O1_j -> 2 m flap-gated stub -> ungated
+   outfall), vendored SWMM, no patch. In the coupled harness by a benchmarks-only switch `COMPOUND_GATESTUB=1` in
+   `benchmarks/compound/run.mjs` (stubInp on the toINP text; nothing in src/). Env as A11 minus gateFlow (the vendored
+   wasm has no NODE_GATEFLOW): `COMPOUND_STARTSTAGE=dry COMPOUND_SHAFT=1`. Twin: `COMPOUND_TWIN=1`, same env, vendored
+   wasm, fresh runs (A11's twins ran on the A10 wasm and its own reading).
+2. **Reading.** SWMM.continuity `nodePct` as it is in src (EXP-721: node-area term + EXP-702 outfall-half edge term,
+   which covers the stub's sea-side half, + EXP-717 startJump); no new term. Residual m3 = nodePct / 100 x V, V = the
+   coupler's water to the network + initial storage (as A11). Gate excess E = resid(stub) - resid(twin).
+3. **Set.** W1-W6 of A11 (tides 1.6, 1.25, rising 1.3-1.8, K9 1.5, 1.45, K9 1.7), rules stage and local: 12 stub + 12
+   twin runs. Regression: falling-tide K7 and K14, both rules, stub build (4 runs). V4 stub coupled (stage), reported,
+   not scored.
+4. **Prediction.** H1 (the stub gate is a dead end while shut and nodePct reads its books): |E| <= 0.10 m3 and the
+   stub's J0 end head 0.03-0.10 m below the twin's (A14: the stub's pipe-side half stores pipe water). H2 (the sea-side
+   half is not read): E about -0.25 to -0.3 m3 (L/2 x full area of a 2 m x 0.6 m stub = 0.28 m3) on every held variant.
+5. **Pass line.** On W1-W6, both rules: every case check of the base case passes; the twin's |resid| <= 0.15 m3 (else
+   the reading does not carry: NO VERDICT); |E| <= 0.10 m3; |J0 stub - J0 twin| <= 0.10 m at the end. K7 and K14, both
+   rules: case checks pass, |nodePct| <= 1 %, no water made (outVol <= rain + river in). Any miss = FAIL. No tuning of
+   the stub (length, roughness, losses) after seeing.
+6. **If PASS.** The stub replaces the D102 patch as the gate candidate (no vendor change): next = a `gateStub` toINP
+   option (off) in src with its own tests, then K1-K14 and the tidal build B windows.
+7. **Cost.** Cloud CPU about 45 min (28 coupled runs, 4 in parallel). No GPU. Standing approval 12 Dec (T1-T2, DEV,
+   CPU, < 1 h). Forecast: gridzip-lab Protocol 53F A3 covers the gate (no new forecast line).
