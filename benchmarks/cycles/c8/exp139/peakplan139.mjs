@@ -9,7 +9,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), SCR = path.resolve(here, '..', '..', 'c5', 'screen');
 process.env.RT_PEAKREF = path.join(here, 'peaks-139.json');   // read by rt3/build.mjs when it is imported (below, through screen.mjs)
-const { LIST, get, API, tmp, structuresAndP1 } = await import(pathToFileURL(path.join(SCR, 'screen.mjs')).href);
+const { STATE, get, API, tmp, structuresAndP1 } = await import(pathToFileURL(path.join(SCR, 'screen.mjs')).href);
+// screen.mjs's LIST holds the DEV gauges only: the TEST gauges come from the full inventory, as peaks139.mjs reads them.
+const LIST = JSON.parse(fs.readFileSync(path.resolve(SCR, '..', 'inventory', 'gauges.json'), 'utf8')).gauges;
+STATE.DE ??= 'Delaware';   // screen.mjs's state table lacks Delaware (tool gap): Red Clay's extract is delaware-latest.osm.pbf
 const argv = process.argv.slice(2), li = argv.indexOf('--log'), LIVE = li >= 0 ? argv[li + 1] : null;
 const say = (s) => { console.log(s); if (LIVE) fs.appendFileSync(LIVE, `${new Date().toISOString().slice(0, 19)}Z  ${s}\n`); };
 const IDS = ['01408029', '01480015'], ref = JSON.parse(fs.readFileSync(process.env.RT_PEAKREF, 'utf8')).sites;

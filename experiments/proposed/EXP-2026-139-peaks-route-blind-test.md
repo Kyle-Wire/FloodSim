@@ -59,4 +59,8 @@ changed), for Manasquan and Red Clay. Red Clay's (c) needs the Geofabrik Delawar
 kind Kyle allowed for river screens on 12 Dec, and it goes in FLOODSIM_OSM_DIR next to the other state files. Nothing else
 changes: no gauge is added, and Mantua, Rockaway and Pequannock stay "no clean test exists".
 
+A1 note (20:50Z, tool fix, no rule change): run -0019 stopped before planning (peakplan139 read screen.mjs's DEV-only list).
+Red Clay's (c) deferral in stage 1 was a missing "DE" entry in screen.mjs's state table; the Delaware extract has been on THE-COW
+since 11 Dec. peakplan139.mjs now reads the full inventory and adds DE in memory; screen.mjs is unchanged.
+
 ## Result (append only)
