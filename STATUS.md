@@ -223,7 +223,7 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   PIN C, PHILADELPHIA RIVER (from 17 Dec 2026, thread "Get Philadelphia river flooding to its exam", `benchmarks/cycles/c8/`, branch
   mls5pz, includes PR 126; CHI `docs/standards/VALIDATION-MODE.md` section 6). Pinned: yes. Freeze 28 Jan 2027, mid-pin check 15 Jan.
   Exit: >= 2 in-region gauges scored inside the registered band, or "no clean test exists" if fewer reach a score within cap
-  (<= 2 GPU h per run, <= 6 GPU h total). Blocker now: none on tooling; Sicklerville score (EXP-133 approval). Next scoreable result: EXP-133.
+  (<= 2 GPU h per run, <= 6 GPU h total). Blocker now: the steady fill waits with the GPU idle (14 %) at low flow; Sicklerville = no clean test exists (EXP-133). One in-region gauge scored (Pennypack). Next: coordinator call on the second gauge.
   - EXP-2026-128 PASS under A1 (cloud): stopped + checkpointed + rebuilt without fill + resumed = unbroken run (buffers but TL, clock,
     step count, books identical).
   - EXP-2026-129 WITHDRAWN before running: the checkpoint fingerprint includes the app commit, so EXP-124's older checkpoint would be
@@ -244,6 +244,9 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
     Known limit: max_speed.asc is a frame-sampled maximum (~0.3 m/s run to run in ~6 % of wet cells).
   - EXP-2026-133 APPROVED (cap 1.0 GPU h, coordinator, one run): Sicklerville scored with the sized fill, EXP-124's pass line. Pin GPU so far 2.42 of 6.
   STRETCH CLOSED 17 Dec ~07:00Z.
+  - EXP-2026-133 STOPPED AT CAP (1.00 GPU h, run FLOOD-CAM-20261217-0002), NOT SCORED: the 22 h sized fill took 3,120 s (142 s/h; the
+    estimate used EXP-127's 18 s/h from another project build). GPU 14 %, CPU 4 % during the fill: waiting, not computing (cause untested).
+    Sicklerville = "no clean test exists" for pin C (one-run rule). Pin GPU 3.42 of 6.
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread ("Improve street ponding under the new standard" from 11 Dec; before: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11), Stages 1-4 in `benchmarks/pluvial/STAGES-1-4.md`.
 
