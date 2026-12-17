@@ -10,6 +10,7 @@ import { lineFaces } from '../src/compare.js';
 import { OutletLinks, rating, stageStorage, modifiedPuls } from '../src/stormwater.js';
 import { LinkHub } from '../src/links.js';
 import { CH, channel, handAfflux } from '../benchmarks/physics/bridge/channel.mjs';
+import { weirScene, diagScene } from '../benchmarks/core/exp707/scene.mjs';
 
 export async function runGpuSuite(device, log = console.log, { only } = {}) {
   const results = {};
@@ -77,18 +78,37 @@ export async function runGpuSuite(device, log = console.log, { only } = {}) {
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { z[j * nx + i] = 0.2 * Math.sin(i * 0.7) * Math.cos(j * 0.5); if (i === 10) fl[j * nx + i] = 0.42 / (2 * dx); }
     const lk = new GPUSolver(device, { nx, ny, dx, z, manning: 0.03, formLoss: fl }); lk.setDepth((x, y, zz) => Math.max(0, 1 - zz)); await lk.advance(1800);
     const ls = await lk.readState(); let vmax = 0; for (let q = 0; q < ls.h.length; q++) if (ls.h[q] > 1e-4) vmax = Math.max(vmax, Math.hypot(ls.hu[q], ls.hv[q]) / ls.h[q]); lk.destroy();
+    // EXP-2026-712 A1 (after EXP-714): fp32 drift of this bed with no band is ~6e-6 m/s (SwiftShader) and 4.5e-6 m/s with
+    // the band on an RTX 5070 Ti, so the band is judged against its own no-band drift, as the wall-friction section does
+    const l0 = new GPUSolver(device, { nx, ny, dx, z, manning: 0.03 }); l0.setDepth((x, y, zz) => Math.max(0, 1 - zz)); await l0.advance(1800);
+    const l0s = await l0.readState(); let vmax0 = 0; for (let q = 0; q < l0s.h.length; q++) if (l0s.h[q] > 1e-4) vmax0 = Math.max(vmax0, Math.hypot(l0s.hu[q], l0s.hv[q]) / l0s.h[q]); l0.destroy();
     // BR-6: refusals
     const refuses = (o) => { try { new GPUSolver(device, o).destroy(); return false; } catch { return true; } };
     const ltsRefused = refuses({ ...channel(0.42).opts, lts: true });
     const sgRefused = refuses({ nx, ny, dx, z, manning: 0.03, formLoss: fl, subgrid: buildSubgrid({ nx: nx * 2, ny: ny * 2, dx: 1, z: new Float64Array(nx * ny * 4), bld: new Uint8Array(nx * ny * 4), manning: new Float32Array(nx * ny * 4).fill(0.03), infil: new Float32Array(nx * ny * 4) }, 2) });
-    const r = results.bridgeLoss = { aflGpu: ag, aflCpu: ac, hand, gpuOverCpu: ag / ac, gpuOverHand: ag / hand, offSame: same(sa, sb) && same(sa, sc), stillVmax: vmax, ltsRefused, sgRefused, mass: g1.mass };
-    log(`bridge loss K 0.42 (BR-7): afflux GPU ${ag.toFixed(4)} m  CPU ${ac.toFixed(4)} m  hand ${hand.toFixed(4)} m  GPU/hand ${(ag / hand).toFixed(3)}  off identical ${r.offSame}  still vmax ${vmax.toExponential(1)}  refuses lts ${ltsRefused} subgrid ${sgRefused}  mass rel ${g1.mass.toExponential(1)}`);
+    const r = results.bridgeLoss = { aflGpu: ag, aflCpu: ac, hand, gpuOverCpu: ag / ac, gpuOverHand: ag / hand, offSame: same(sa, sb) && same(sa, sc), stillVmax: vmax, stillVmaxNoBand: vmax0, ltsRefused, sgRefused, mass: g1.mass };
+    log(`bridge loss K 0.42 (BR-7): afflux GPU ${ag.toFixed(4)} m  CPU ${ac.toFixed(4)} m  hand ${hand.toFixed(4)} m  GPU/hand ${(ag / hand).toFixed(3)}  off identical ${r.offSame}  still vmax ${vmax.toExponential(1)} (no band ${vmax0.toExponential(1)})  refuses lts ${ltsRefused} subgrid ${sgRefused}  mass rel ${g1.mass.toExponential(1)}`);
     const bad = [];
     if (Math.abs(ag - ac) > Math.max(0.02 * Math.abs(ac), 0.002)) bad.push('GPU vs CPU afflux');
-    if (!r.offSame) bad.push('off not identical'); if (!(vmax < 1e-6)) bad.push('still water moved'); if (!ltsRefused || !sgRefused) bad.push('refusal');
+    if (!r.offSame) bad.push('off not identical'); if (!(vmax <= vmax0 + 1e-6)) bad.push('still water moved'); if (!ltsRefused || !sgRefused) bad.push('refusal');
     if (bad.length) throw new Error(`bridge loss: ${bad.join(', ')}`);
   }
   if (only === 'bridge') { await bridgeLoss(); return results; }
+  // EXP-2026-714 diagnostic (no pass/fail): the BR-4 still box with the K 0.42 band, with formLoss absent and all zero, on
+  // the GPU at 600 s and 1,800 s, plus the band on the CPU (fp64); tells an fp32 well-balanced floor from a band effect
+  async function stillBand() {
+    const nx = 20, ny = 20, dx = 2, z = new Float64Array(nx * ny), fl = new Float64Array(nx * ny);
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { z[j * nx + i] = 0.2 * Math.sin(i * 0.7) * Math.cos(j * 0.5); if (i === 10) fl[j * nx + i] = 0.42 / (2 * dx); }
+    const vm = (st) => { let v = 0; for (let q = 0; q < st.h.length; q++) if (st.h[q] > 1e-4) v = Math.max(v, Math.hypot(st.hu[q], st.hv[q]) / st.h[q]); return v; };
+    const run = async (extra) => { const g = new GPUSolver(device, { nx, ny, dx, z, manning: 0.03, ...extra }); g.setDepth((x, y, zz) => Math.max(0, 1 - zz));
+      await g.advance(600); const a = vm(await g.readState()); await g.advance(1800); const b = vm(await g.readState()); g.destroy(); return [a, b]; };
+    const band = await run({ formLoss: fl }), absent = await run({}), zero = await run({ formLoss: new Float64Array(nx * ny) });
+    const c = new CPUSolver({ nx, ny, dx, z, manning: 0.03, formLoss: fl }); c.setDepth((x, y, zz) => Math.max(0, 1 - zz)); c.run(1800);
+    const h = c.field('h'), hu = c.field('hu'), hv = c.field('hv'); let cv = 0; for (let q = 0; q < h.length; q++) if (h[q] > 1e-4) cv = Math.max(cv, Math.hypot(hu[q], hv[q]) / h[q]);
+    results.stillBand = { band, absent, zero, cpuBand: cv };
+    log(`still band (EXP-714): GPU vmax 600/1800 s band ${band.map(v => v.toExponential(2)).join('/')}  absent ${absent.map(v => v.toExponential(2)).join('/')}  zero ${zero.map(v => v.toExponential(2)).join('/')}  CPU band ${cv.toExponential(2)}`);
+  }
+  if (only === 'stillband') { await stillBand(); return results; }
   // Bank wall friction (cycle 1 F5, benchmarks/cycles/c1 S5): a walled channel (W 10 m, 2 m cells, walls 4 m high) on the
   // GPU against the CPU with the term on (depth within 2 % or 2 mm), off identical on the GPU (absent vs false), and still
   // water: the GPU's drift with the term no more than 1e-6 m/s above its own drift without it
@@ -140,6 +160,50 @@ export async function runGpuSuite(device, log = console.log, { only } = {}) {
     return r;
   }
   if (only === 'stagehead') { await stageHead(); return results; }
+  // stepEnergy (Core EXP-2026-707 A3/A5, FLD-E6): the step-weir scene (stageHead reservoir, 900 s; GPU with stageEdge,
+  // EXP-2026-710, so its stage ghosts are the CPU's) on the GPU against the CPU,
+  // on and off: q within 1 %, the on/off ratio within 2 % of the CPU's; still water over steps drifts no more with it
+  // on than off; absent vs false bit-identical; a 45-degree step (2D) on the GPU against the CPU
+  async function stepEnergy() {
+    const T = 900, rows = [], bad = [];
+    async function gpuRun(o, sc, H, t = T) { const g = new GPUSolver(device, { ...sc.opts, stageHead: true, stageEdge: true, ...o }); g.setDepth(sc.depth); g.setStage(H); await g.advance(t); const st = await g.readState(); g.destroy(); return st; }
+    function cpuRun(o, sc, H, t = T) { const c = new CPUSolver({ ...sc.opts, stageHead: true, ...o }); c.setDepth(sc.depth); c.setStage(H); c.run(t); return c; }
+    for (const [H, dz, ramp] of [[0.05, 0.5, 1], [0.05, 2.0, 1], [0.1, 0.5, 1], [0.2, 0.1, 1], [0.2, 2.0, 1], [0.05, 0.5, 10]]) {
+      const sc = weirScene({ H, dz, ramp }), r = { H, dz, ramp };
+      for (const se of [false, true]) {
+        const gs = await gpuRun({ stepEnergy: se }, sc, H), c = cpuRun({ stepEnergy: se }, sc, H), k = se ? 'on' : 'off';
+        r[k] = { gpu: gs.hu[sc.qAt] / sc.ref, cpu: c.hu[c.idx(2, 1)] / sc.ref, books: gs.mass.rel };
+        if (Math.abs(r[k].gpu / r[k].cpu - 1) > 0.01) bad.push(`H ${H} dz ${dz} ramp ${ramp} ${k}: GPU/CPU ${(r[k].gpu / r[k].cpu).toFixed(4)}`);
+        if (!(Math.abs(gs.mass.rel) < 1e-5)) bad.push(`H ${H} dz ${dz} ramp ${ramp} ${k}: books ${gs.mass.rel}`);
+      }
+      const og = r.on.gpu / r.off.gpu, oc = r.on.cpu / r.off.cpu; if (Math.abs(og / oc - 1) > 0.02) bad.push(`H ${H} dz ${dz} ramp ${ramp}: on/off GPU ${og.toFixed(3)} CPU ${oc.toFixed(3)}`);
+      rows.push(r);
+      log(`stepEnergy H ${H} dz ${dz} ramp ${ramp}: q/q0 off GPU ${r.off.gpu.toFixed(4)} CPU ${r.off.cpu.toFixed(4)}; on GPU ${r.on.gpu.toFixed(4)} CPU ${r.on.cpu.toFixed(4)}  GPU/CPU on ${(r.on.gpu / r.on.cpu).toFixed(4)}  books ${r.on.books.toExponential(1)}`);
+    }
+    // still water over steps (the CPU atRest scene)
+    const nx = 20, ny = 3, z = new Float64Array(nx * ny); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) z[j * nx + i] = [0, 0.3, -0.2, 0.5, 0.1][i % 5];
+    async function rest(o) { const g = new GPUSolver(device, { nx, ny, dx: 1, z, manning: 0.03, ...o }); g.setDepth((x, y, zz) => Math.max(0, 0.4 - zz)); await g.advance(600); const st = await g.readState(); g.destroy(); let m = 0; for (let q = 0; q < st.h.length; q++) if (st.h[q] > 1e-4) m = Math.max(m, Math.hypot(st.hu[q], st.hv[q]) / st.h[q]); return m; }
+    const vOff = await rest({}), vOn = await rest({ stepEnergy: true });
+    if (vOn > vOff + 1e-6) bad.push(`still water: on ${vOn} vs off ${vOff}`);
+    // absent vs false, 120 s of the H 0.05 / dz 0.5 step
+    const sc0 = weirScene({ H: 0.05, dz: 0.5 }), sa = await gpuRun({}, sc0, 0.05, 120), sb = await gpuRun({ stepEnergy: false }, sc0, 0.05, 120);
+    const idt = (x, y) => ['h', 'hu', 'hv'].every(k => x[k].every((v, q) => Object.is(v, y[k][q])));
+    const same = idt(sa, sb); if (!same) bad.push('absent vs false differ');
+    // EXP-2026-710: stageEdge absent vs false identical too (the old GPU ghost)
+    const ea = await gpuRun({ stageEdge: undefined }, sc0, 0.05, 120), eb = await gpuRun({ stageEdge: false }, sc0, 0.05, 120); if (!idt(ea, eb)) bad.push('stageEdge absent vs false differ');
+    // 45-degree step, H 0.05 / dz 0.5: discharge magnitude at cell (3,3) and the stored volume, GPU vs CPU, on and off
+    const dg = {};
+    for (const se of [false, true]) {
+      const sc = diagScene({ H: 0.05, dz: 0.5 }), gs = await gpuRun({ stepEnergy: se }, sc, 0.05), c = cpuRun({ stepEnergy: se }, sc, 0.05), q = 3 * sc.nx + 3;
+      let vg = 0, vc = 0; for (let j = 0; j < sc.ny; j++) for (let i = 0; i < sc.nx; i++) { vg += gs.h[j * sc.nx + i]; vc += c.h[c.idx(i, j)]; }
+      const k = se ? 'on' : 'off'; dg[k] = { qGpu: Math.hypot(gs.hu[q], gs.hv[q]), qCpu: Math.hypot(c.hu[c.idx(3, 3)], c.hv[c.idx(3, 3)]), volGpu: vg, volCpu: vc };
+      if (Math.abs(dg[k].qGpu / dg[k].qCpu - 1) > 0.01) bad.push(`45-degree ${k}: q GPU/CPU ${(dg[k].qGpu / dg[k].qCpu).toFixed(4)}`);
+    }
+    log(`stepEnergy still water vmax off ${vOff.toExponential(2)} on ${vOn.toExponential(2)}; absent = false ${same}; 45-degree q GPU/CPU off ${(dg.off.qGpu / dg.off.qCpu).toFixed(4)} on ${(dg.on.qGpu / dg.on.qCpu).toFixed(4)} (on/off GPU ${(dg.on.qGpu / dg.off.qGpu).toFixed(3)} CPU ${(dg.on.qCpu / dg.off.qCpu).toFixed(3)}), volume GPU/CPU on ${(dg.on.volGpu / dg.on.volCpu).toFixed(4)}`);
+    results.stepEnergy = { rows, stillOff: vOff, stillOn: vOn, offIdentical: same, diag: dg, bad };
+    if (bad.length) throw new Error(`stepEnergy: ${bad.join('; ')}`);
+  }
+  if (only === 'stepenergy') { await stepEnergy(); return results; }
 
 
   // Dam breaks
@@ -157,6 +221,7 @@ export async function runGpuSuite(device, log = console.log, { only } = {}) {
   await bridgeLoss();
   await wallFriction();
   await stageHead();
+  await stepEnergy();
 
   // Lake at rest
   for (const [name, bump] of [['lakeSubmerged', 0.8], ['lakeIsland', 1.2]]) {

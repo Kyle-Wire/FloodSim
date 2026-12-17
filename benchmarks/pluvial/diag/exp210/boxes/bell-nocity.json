@@ -1,0 +1,89 @@
+{
+ "box": "bell",
+ "mode": "nocity",
+ "sensor": "Q-bell-blvd-northern-blvd-2kxsno",
+ "name": "Q - Bell Blvd / Northern Blvd",
+ "lat": 40.760432,
+ "lon": -73.769284,
+ "src": "PLUV-Q-bell-blvd-northern-blvd-2k-2025-10-30",
+ "area": [
+  -73.772842,
+  40.757737,
+  -73.765726,
+  40.763127
+ ],
+ "drainSrc": "network",
+ "dxSel": "2",
+ "spacing": "60",
+ "designAri": "10",
+ "csoOn": false,
+ "shoreOutfalls": false,
+ "downspout": "100",
+ "built": "2026-12-16T02:24:22.626Z",
+ "seconds": 3,
+ "cityDrains": {
+  "ok": false,
+  "why": "summary has no utilityData record"
+ },
+ "copiedEntries": 0,
+ "copiedBytes": 0,
+ "copiedHosts": [],
+ "copiedFrom": {
+  "C:/Users/kylew/FloodSim-pluvial/.cache": 0,
+  "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 0,
+  "C:/Users/kylew/FloodSim/.cache": 0
+ },
+ "cacheMisses": [
+  "[offline] cache only, nothing sent, for: all hosts",
+  "[exp210] cache miss 8cba8b262bd2ef056f2661c2388fb68088d732d8 GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.7632473896811%2C-73.77303243239786%2C40.757620536559116%2C-73.76553889845061%29&%24limit=50000&%24offset=0&%24",
+  "[offline] not in the cache, not sent: GET https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24where=within_box%28the_geom%2C40.7632473896811%2C-73.77303243239786%2C40.757620536559116%2C-73.76553889845061%29&%24limit=50000&%24offset=0&%24",
+  "[exp210] cache miss a6a0b02ec9f37e59f9f6d907a795b2a839f07b0e GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.7647473896811%2C-73.77453243239785%2C40.756120536559116%2C-73.76403889845062%29&%24limit=50000&%24offset=0&%24",
+  "[offline] not in the cache, not sent: GET https://data.cityofnewyork.us/resource/8rjn-kpsh.json?%24where=within_box%28the_geom%2C40.7647473896811%2C-73.77453243239785%2C40.756120536559116%2C-73.76403889845062%29&%24limit=50000&%24offset=0&%24",
+  "[exp210] cache miss b64b54f7c614e247af55c9e1581d781c603f7bbd GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.760/-73.769/json",
+  "[offline] not in the cache, not sent: GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.760/-73.769/json",
+  "[exp210] cache miss 2f5b8f437343f220699b94eec3b20534d90868bb GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=LGA&year1=1995&month1=1&day1=1&year2=2026&month2=12&day2=14&var=precip_in&na=blank&format=csv",
+  "[offline] not in the cache, not sent: GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=LGA&year1=1995&month1=1&day1=1&year2=2026&month2=12&day2=14&var=precip_in&na=blank&format=csv"
+ ],
+ "solver": false,
+ "settings": {
+  "outfallCity": true,
+  "outfallReach": "75",
+  "downspout": "100",
+  "designAri": "10",
+  "spacing": "60",
+  "csoOn": false,
+  "dxSel": "2",
+  "utilitiesAll": true
+ },
+ "fine": {
+  "nx": 624,
+  "ny": 616,
+  "dx": 1,
+  "zone": 18
+ },
+ "utility": null,
+ "utilityData": null,
+ "stats": {
+  "junctions": 118,
+  "outfalls": 14,
+  "pipes": 118,
+  "inlets": 104,
+  "grates": 104,
+  "lids": 12,
+  "realInlets": false,
+  "unconnectedGrates": 0,
+  "realOutfalls": 0,
+  "offsiteOutlets": 14,
+  "outfallJoins": [],
+  "skippedOutfalls": 0,
+  "pipeLength": 3850.398531718266,
+  "streetLength": 7806.375764389881,
+  "drainedFraction": 1,
+  "minD": 0.3,
+  "maxD": 0.9,
+  "served": 383376
+ },
+ "rebuildSame": true,
+ "netKind": "synth",
+ "utilLog": []
+}

@@ -1,0 +1,13 @@
+2026-12-16T02:20:28Z  EXP-2026-118 annual-peak reference (CPU, no GPU), worktree FloodSim-c5 rc-c5; no CHI tools/os/runs.py on this machine, so no run id
+2026-12-16T02:20:28Z  EXP-2026-118: 5 gauges: 01475548 01467048 01465500 01391102 01395000
+2026-12-16T02:20:29Z  [1/5] 01475548 passed (peaks): 15 peaks at 0.5-2 x Q2 + 0 direct = 15 high-flow points
+2026-12-16T02:20:39Z  [1/5] 01475548 failed (c): weir at 2299 m
+2026-12-16T02:20:40Z  [2/5] 01467048 passed (peaks): 27 peaks at 0.5-2 x Q2 + 1 direct = 28 high-flow points
+2026-12-16T02:20:49Z  [2/5] 01467048 passed (c): inflow 1000 m above
+2026-12-16T02:21:05Z  [2/5] 01467048 failed (d): build: 01467048: 1 direct measurements at or above Q2/2 (3 needed)
+2026-12-16T02:21:05Z  [3/5] 01465500 failed (peaks): 1 high-flow points (0 peaks + 1 direct; 3 needed)
+2026-12-16T02:21:05Z  [4/5] 01391102 passed (peaks): 12 peaks at 0.5-2 x Q2 + 2 direct = 14 high-flow points
+2026-12-16T02:21:10Z  [4/5] 01391102 failed (c): dam at 62 m
+2026-12-16T02:21:11Z  [5/5] 01395000 failed (peaks): 2 high-flow points (0 peaks + 2 direct; 3 needed)
+2026-12-16T02:21:11Z  counts: >=3 high-flow points 3, (c) 1, (d) 0; deferred none
+2026-12-16T02:21:11Z  ALL_DONE

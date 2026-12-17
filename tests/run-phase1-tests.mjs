@@ -238,13 +238,31 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
   check('every exchange cell is unique and every outfall has one link', new Set(net.inlets.map(i => i.cell)).size === net.inlets.length && [...outfallLinks.values()].every(n => n === 1));
 }
 
+// ---- real grates beside shore water (compound EXP-2026-506): with shoreWater a grate does not snap onto the canal wall
+{
+  const { synthNetwork } = await import('../src/drainage.js');
+  const g = new GridRef({ zone: 18, x0: 486000, y0: 4422000, x1: 486200, y1: 4422200, dx: 1 }), N = 200 * 200;
+  const ll = (x, y) => fromUTM(486000 + x, 4422000 + y, 18);
+  const z = new Float32Array(N), bld = new Uint8Array(N), road = new Uint8Array(N), sw = new Uint8Array(N);
+  for (let j = 0; j < 200; j++) for (let i = 0; i < 200; i++) z[j * 200 + i] = 10 + 0.01 * i + 0.005 * (199 - j);
+  for (let j = 0; j < 200; j++) { z[j * 200 + 47] = 5; sw[j * 200 + 47] = 1; } // a canal one cell wide at x = 47
+  const roads = [{ line: [ll(-5, 100), ll(205, 100)], kind: 'residential', width: 8 }, { line: [ll(100, -5), ll(100, 205)], kind: 'residential', width: 8 }];
+  const sim = { nx: 100, ny: 100, F: 2, mask: new Uint8Array(100 * 100).fill(1) };
+  const cellX = (net) => net.nodes.flatMap(n => n.inletFine ?? []).map(k => k % 200);
+  const mk = (o) => synthNetwork(g, { z, bld, road, cls: null }, { roads, waterways: [] }, null, sim, { realInlets: [ll(48.5, 104.5), ll(150, 104)].map(([lon, lat]) => ({ lon, lat })), ...o });
+  const plain = cellX(mk({})), guarded = cellX(mk({ shoreWater: sw }));
+  check('shore grates: plain snap lands on the canal wall; with shoreWater the grate stays on dry ground outside any wet solver cell',
+    plain.includes(47) && guarded.length === 2 && !guarded.includes(47) && guarded.every(x => Math.floor(x / 2) !== Math.floor(47 / 2)) && guarded.includes(plain.find(x => x > 100)), JSON.stringify({ plain, guarded }));
+}
+
 // ---- utility registry: only GIS whose terms allow commercial use, unless asked for all
 {
   const { utilityFor } = await import('../src/utilities.js');
   const southStreet = [-75.1590, 39.9405, -75.1525, 39.9440], forestHills = [-73.855, 40.715, -73.845, 40.722];
   check('Philadelphia Water (no commercial use) is skipped by default', utilityFor(southStreet) === null);
   check('?utilities=all still reaches it for research', utilityFor(southStreet, { all: true })?.id === 'pwd');
-  check('a utility whose terms are unread is skipped too', utilityFor(forestHills) === null && utilityFor(forestHills, { all: true })?.id === 'nycdep');
+  check('NYC DEP (commercial use allowed, 11 Dec 2026) is used by default', utilityFor(forestHills)?.id === 'nycdep');
+  check('?utilities=none turns every utility off (own placement, for A/B tests)', utilityFor(forestHills, { none: true }) === null && utilityFor(southStreet, { all: true, none: true }) === null);
 }
 
 // ---- roofs to sewer, linked pipe layers, tier-1 builder, continuation outlets
@@ -308,6 +326,55 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
   const inp = toINP(net, g, { durationS: 600 });
   check('tier-1 builder: tees, mid-pipe inlet, filled size, boundary continuation', s.tees === 2 && s.filledSizes === 2 && s.grates === 1 && s.offsiteOutlets === 1 && s.interiorEnds === 0 &&
     [...links.values()].every(n => n === 1) && /RECT_CLOSED/.test(inp) && /NORMAL/.test(inp), JSON.stringify({ tees: s.tees, filled: s.filledSizes, grates: s.grates, offsite: s.offsiteOutlets, ends: s.interiorEnds }));
+}
+
+// ---- outfall stub (compound EXP-2026-501/502): off writes the same .inp; on splits only pipes that end at a stage-seeing outfall
+{
+  const { toINP, DESIGN_DEFAULTS } = await import('../src/drainage.js');
+  const nd = (name, x, o) => ({ name, p: [x, 5], ground: 2, inletFine: [], grateOpen: [], grateCrest: [], ...o });
+  const net = { nodes: [nd('J0', 50, { invert: 0.0, depth: 2 }), nd('O1', 10, { invert: -0.8, depth: 0.5, outfall: true, toStream: true, outfallType: 'FREE' }),
+    nd('J1', 60, { invert: 0.1, depth: 2 }), nd('X1', 99, { invert: -0.5, depth: 0.5, outfall: true, offsite: true, outfallType: 'NORMAL' })],
+    pipes: [{ name: 'C0', from: 0, to: 1, L: 40, D: 0.6, inOffset: 0, outOffset: 0.1 }, { name: 'C1', from: 2, to: 3, L: 39, D: 0.45, inOffset: 0, outOffset: 0 }], opts: { ...DESIGN_DEFAULTS } };
+  const g = { x0: 0, y1: 10, dx: 1 }, base = toINP(net, g), off = toINP(net, g, { outfallStub: 0 }), on = toINP(net, g, { outfallStub: 2 });
+  const sec = (t, h) => t.split('[' + h + ']')[1].split('\n\n')[0].split('\n').filter(l => l && !l.startsWith(';;'));
+  const cond = Object.fromEntries(sec(on, 'CONDUITS').map(l => l.trim().split(/\s+/)).map(a => [a[0], a]));
+  check('outfallStub 0 writes the same .inp as before', base === off);
+  check('outfallStub 2: toStream pipe split 38 m + 2 m stub, offsets carried, off-site outlet untouched',
+    cond.C0?.[2] === 'O1_s0' && +cond.C0[3] === 38 && +cond.C0[6] === 0 && cond.C0_s?.[1] === 'O1_s0' && cond.C0_s[2] === 'O1' && +cond.C0_s[3] === 2 && +cond.C0_s[6] === 0.1 &&
+    +cond.C1[3] === 39 && !cond.C1_s && sec(on, 'JUNCTIONS').some(l => l.startsWith('O1_s0') && Math.abs(+l.trim().split(/\s+/)[1] - -0.7) < 1e-9) &&
+    sec(on, 'XSECTIONS').filter(l => l.startsWith('C0')).length === 2 && sec(on, 'COORDINATES').length === 5, JSON.stringify({ C0: cond.C0, C0_s: cond.C0_s }));
+  let threw = false; try { toINP(net, g, { outfallStub: -1 }); } catch { threw = true; }
+  check('outfallStub rejects a negative length', threw);
+  // Core EXP-2026-701: outfallStubNode 'storage' books the stub node's water (a storage unit of the minimum node area)
+  const st = toINP(net, g, { outfallStub: 2, outfallStubNode: 'storage' }), stL = sec(st, 'STORAGE');
+  check('outfallStubNode storage: the stub node is a 1.2 m² storage unit, not a junction; the rest as with junction',
+    !sec(st, 'JUNCTIONS').some(l => l.startsWith('O1_s0')) && stL.length === 1 && stL[0].startsWith('O1_s0') && +stL[0].trim().split(/\s+/)[7] === 1.2 &&
+    sec(st, 'CONDUITS').join() === sec(on, 'CONDUITS').join() && toINP(net, g, { outfallStub: 2, outfallStubNode: 'junction' }) === on, stL.join(' | '));
+  const tank = { ...net, nodes: net.nodes.map((n, i) => (i === 2 ? { ...n, storageArea: 5 } : n)) }, tL = sec(toINP(tank, g, { outfallStub: 2, outfallStubNode: 'storage' }), 'STORAGE');
+  check('outfallStubNode storage with tanks: one [STORAGE] section holding both', tL.length === 2 && tL.some(l => l.startsWith('O1_s0')));
+  threw = false; try { toINP(net, g, { outfallStub: 2, outfallStubNode: 'tank' }); } catch { threw = true; }
+  check('outfallStubNode rejects an unknown kind', threw);
+}
+
+// ---- gate orifice (Core EXP-2026-708 A1): a gated outfall becomes junction + flap-gated orifice + ungated outfall
+{
+  const { toINP, DESIGN_DEFAULTS } = await import('../src/drainage.js');
+  const nd = (name, x, o) => ({ name, p: [x, 5], ground: 2, inletFine: [], grateOpen: [], grateCrest: [], ...o });
+  const mk = (gated) => ({ nodes: [nd('J0', 50, { invert: 0.0, depth: 2 }), nd('O1', 10, { invert: -0.8, depth: 0.5, outfall: true, toStream: true, outfallType: 'FREE', gated }),
+    nd('J1', 60, { invert: 0.1, depth: 2 }), nd('X1', 99, { invert: -0.5, depth: 0.5, outfall: true, offsite: true, outfallType: 'NORMAL' })],
+    pipes: [{ name: 'C0', from: 0, to: 1, L: 40, D: 0.6, inOffset: 0, outOffset: 0.1 }, { name: 'C1', from: 2, to: 3, L: 39, D: 0.45, inOffset: 0, outOffset: 0 }], opts: { ...DESIGN_DEFAULTS } });
+  const g = { x0: 0, y1: 10, dx: 1 }, sec = (t, h) => (t.split('[' + h + ']')[1] ?? '').split('\n\n')[0].split('\n').filter(l => l && !l.startsWith(';;')).map(l => l.trim().split(/\s+/));
+  check('gateOrifice: a network with no gated outfall writes the same .inp', toINP(mk(false), g, { gateOrifice: true }) === toINP(mk(false), g));
+  const on = toINP(mk(true), g, { gateOrifice: true }), off = toINP(mk(true), g), cond = Object.fromEntries(sec(on, 'CONDUITS').map(a => [a[0], a]));
+  const orf = sec(on, 'ORIFICES'), xs = Object.fromEntries(sec(on, 'XSECTIONS').map(a => [a[0], a])), outf = Object.fromEntries(sec(on, 'OUTFALLS').map(a => [a[0], a]));
+  const jn = sec(on, 'JUNCTIONS').find(a => a[0] === 'O1_g');
+  check('gateOrifice: pipe ends at O1_g; flap SIDE orifice O1_G to O1 (Cd 0.65); O1 ungated; X1 untouched; option off still Gated YES',
+    cond.C0[2] === 'O1_g' && +cond.C0[6] === 0.1 && cond.C1[2] === 'X1' && orf.length === 1 && orf[0].join(' ') === 'O1_G O1_g O1 SIDE 0 0.65 YES 0' &&
+    outf.O1.at(-1) === 'NO' && sec(off, 'OUTFALLS').find(a => a[0] === 'O1').at(-1) === 'YES' && !/\[ORIFICES\]/.test(off) && jn && +jn[1] === -0.8 && +jn[2] === 2.8, JSON.stringify({ C0: cond.C0, orf, jn }));
+  check('gateOrifice: orifice rise = pipe D, Cd x area = pipe area; node on the map', xs.O1_G[1] === 'RECT_CLOSED' && +xs.O1_G[2] === 0.6 && Math.abs(0.65 * 0.6 * xs.O1_G[3] - Math.PI / 4 * 0.36) < 2e-3 &&
+    sec(on, 'COORDINATES').some(a => a[0] === 'O1_g'), JSON.stringify(xs.O1_G));
+  const st = toINP(mk(true), g, { gateOrifice: true, outfallStub: 2 });
+  check('gateOrifice with outfallStub: no stub on the gated pipe (it no longer sees the stage)', !/O1_s0/.test(st) && sec(st, 'CONDUITS').find(a => a[0] === 'C0')[2] === 'O1_g');
 }
 
 // ---- site-record design storms (where Atlas 14 has none)

@@ -13,6 +13,11 @@ say "tidal fast loop: FloodSim $(git rev-parse --short HEAD) on $(git rev-parse 
 node benchmarks/tidal/build.mjs --sensors $D/floodnet-sensors.csv --box "$BOXES" --dates "$DATES" --drain "$DRAIN" ${TAG:+--tag "$TAG"} ${SET:+--set "$SET"} 2>&1 | tee -a "$LOG"
 Q=(); IFS=, read -ra BB <<< "$BOXES"; IFS=, read -ra DD <<< "$DATES"
 for d in "${DD[@]}"; do for b in "${BB[@]}"; do Q+=("TIDE-$b-$d${TAG:+-$TAG}"); done; done
+# Core cycle 5 (EXP-305, 16 Dec 2026): a failed gauge fetch (NWIS 502) left a project with no storm that passed the gate
+# and crashed on the GPU. Every queued project's storm is loaded first (headless, no run); any that cannot run stops here.
+for t in 1 2 3; do node benchmarks/tidal/run.mjs --check "${Q[@]}" 2>&1 | tee -a "$LOG"; sc=${PIPESTATUS[0]}; [[ "$sc" == 0 ]] && break
+  say "storm check failed (rc=$sc, try $t of 3): a data service may be down"; [[ "$t" == 3 ]] || sleep 600; done
+[[ "$sc" == 0 ]] || { say "storm check failed 3 times: not passing the GPU gate"; say "rc=$sc"; exit "$sc"; }
 for attempt in 1 2 3; do
   # SKIP_WAIT=1 skips the GPU wait, never the rule-8 approval (CHI GPU_GATE_ONLY, 12 Dec 2026; refused = exit 2, the guard below stops the run)
   if [[ "${SKIP_WAIT:-}" == 1 ]]; then GPU_GATE_ONLY=1 bash "$CHI/tools/gate2/wait_for_gpu.sh" 0 2>&1 | tee -a "$LOG"

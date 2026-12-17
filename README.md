@@ -203,6 +203,11 @@ this session's runs and the project's saved runs.
   straight block has none along it. Option `splitLong` (builder option, off by default; off is the network as before)
   adds one every `spacing` or less. A street that only crosses the area edge to edge, with no vertex inside, used to
   come back as a network with zero nodes; it now gives no network (`null`), as any area with nothing to pipe does.
+- **Synthetic grates beside water (experimental guard, off by default):** a synthetic grate goes on the lowest open cell
+  within 3 m of its street node, with no check for water or height, so on a shore it can land on a canal or basin bed
+  (Hamilton Beach: two such grates took 56-99 % of all inlet capture in most tide runs; EXP-2026-205). Builder option
+  `gutterDrop` (m, `null` = off; 0.3 is the tested value) keeps the grate no more than that far below the ground under
+  its node. Off gives the network as before. Test: `tests/run-infra-tests.mjs` (EXP-2026-207).
 - **Water surface profiles:** along each profile line (Site design → *Profile*):
   - the ground (before and after), max water surface and depth every 1 m;
   - marks for the finished floors of buildings within 5 m (existing ones estimated);
@@ -1167,7 +1172,8 @@ deck clear of the water, 0.42 for a deck in the water (pressure flow), since the
 changed, so the books are untouched, and with no bridges the run is bit-identical to one without the option. Refused
 with local time stepping and the subgrid speed mode (the app says so and runs without it). Its sandbox (CASES.md,
 results in `benchmarks/physics/bridge/results/`) is in the PR that added it; `tests/run-bridge-tests.mjs` holds the
-quick checks.
+quick checks. On the GPU (fp32) the still-water check compares the band against the same bed with no band:
+that bed drifts ~5-6e-6 m/s on fp32 with or without a band (EXP-2026-714), so an absolute 1e-6 m/s limit cannot pass there.
 
 **Green infrastructure** (`src/gi.js`, Drainage → Green infrastructure and storage). Per solver cell, an extra
 infiltration path into a store of fixed capacity that drains to the native soil (SSURGO soil-group rate). Permeable
@@ -1298,6 +1304,16 @@ backflow is booked as water the external level pushed in (`totals.stageBackflow`
 `summary.json` `coupling.stageBackflowM3`, with `stageBackflowGrossM3`, `stageNettedM3` (backflow cancelled against outflow inside one cell's 2 s interval, which books as a loss of that size) and `multiPipeReturns`). Sandbox K3, K6, K12 book the backflow within about 1 %. Test:
 `tests/run-coupler-tests.mjs`.
 
+*Pipe books start at the tide* (`startStage`, off by default, experimental; 16 Dec 2026, `experiments/proposed/EXP-2026-713-*`):
+SWMM books its Initial Stored Volume when it starts, before the coupler's first exchange puts the tide (or river
+level) on the outfalls, so those outfalls sit at their normal depth (about 0) in the start and the first routing step
+fills the outfall half of each of their conduits unbooked. Tidal EXP-305 A3 (edgemere build B, 36 tide outfalls, SWMM
+alone) booked -40.9 % this way: 1,070 m³ appeared in the first step. With `startStage` the app passes the starting
+level to `SWMM.open(inp, { outfallStages })` (`startStages(net, stage)` in `src/coupler.js`: the toStream and tideGate
+outfalls at max(stage, invert)), set between swmm_open and swmm_start so SWMM's own start uses it: A3 -2.1 % raw,
+-1.5 % with the shaft and outfall-half terms, heads after the first hour within 1.3 cm. Not yet on by default: gated
+outfalls (sandbox K7, K14) book -1.2 -> +1.6 % with it. Tests: `tests/run-swmm-tests.mjs`, `tests/run-coupler-tests.mjs`.
+
 **Compound flooding and sea-level rise** (Storm → under the design storm; `src/compound.js`, report section
 `app/report-compound.js`). Where a tide gauge was found, its NOAA CO-OPS station datums, sea-level rise projections and
 extreme water levels load with the model:
@@ -1385,6 +1401,27 @@ that ends in an open tidal outfall start filled to the starting tide (`toINP` op
 start empty under a standing tide fill in a rush and surge at their far ends. Off is identical to before. Known
 answers: `benchmarks/tidal/sandbox` (`run.mjs --check`, `surge.mjs --check`). Real-tide tests so far do not keep it
 (`benchmarks/tidal/FASTLOOP.md`): it floods Beach 84 St through its drain but does not lower the typical miss.
+*Shore low ground below* (`shoreLow`, m NAVD88, blank = off): the tidal-water mask is NLCD open water and mapped
+streams, which misses narrow canals (30 m pixels) where OSM maps none; with a level set, every cell below it that is
+8-connected through such cells to open water joins the mask (`tidalLow` in `src/waterlevels.js`; a dry pit not joined
+to water, and buildings, stay land). Hamilton Beach (compound EXP-2026-506): at -0.5 m the canal outfalls JAM-656/635/636
+become shore outfalls instead of free inland ones.
+With shore water given, a real grate also does not snap onto it: it skips shore-water cells, cells more than
+`grateDrop` (0.3 m) below the ground at its mapped point and cells whose solver cell holds any shore water, widening to
+`grateReach` (3 m) if needed (Hamilton J181 had snapped 1.1 m down a canal wall). Without shore water, unchanged.
+
+**City outfalls beyond 50 m, with their size (experimental, off by default; Drainage → *City outfalls* and *Outfall join
+reach*; Core EXP-2026-706, 12 Dec 2026).** A mapped utility outfall joins the street network only through a node within
+50 m of it; farther ones were dropped and the network drained to outlets the builder made itself (compound EXP-509/517:
+Rockaway trunks 65-121 m from the nearest node). `outfallReach` (m, 50 = as before) lets an outfall no node reached
+join the one nearest node within the reach whose straight line to it crosses no building. `outfallCity`: abandoned
+(ABND) and inlet (INLT) records are left out, and a joined outfall with a readable published size (NYC `of_size`,
+`parseOutfallSize` in `src/drainage.js`: DIA circle, A X B box with span A and rise B, EGG, DBL/nBL barrels; 99.6 % of
+the city's sizes read) gets an outlet conduit of that section to its mapped point (or the shore cell), laid at the
+network's own invert and the minimum slope (rule R0: open data has no inverts). "FLAP" in a size is logged, not acted
+on. With either on, `net.stats.outfallJoins` lists every mapped outfall: joined or not, node, distance, rule, section,
+outlet invert and crown. Off is identical to before (network, stats, .inp, run fingerprint). Test:
+`tests/run-infra-tests.mjs`.
 
   "Use" sets a pair as the storm: Atlas 14 24 h at the rain's return period (annual maximum converted to partial
   duration, nearest offered), with a still design tide at the pair's water level.
@@ -1457,8 +1494,11 @@ modelled street get a lateral (≤ 60 m) or are reported unconnected. PWD does n
 synthetic and the tier is labelled 2+. Add a city by appending its ArcGIS layer URLs to `UTILITIES`.
 Each entry says whether its publisher allows commercial use (`commercial`). Build uses only those marked `true`; open
 the page with `?utilities=all` to include the rest for research. The City of Philadelphia's terms prohibit commercial
-use without its written permission, and NYC's have not been read, so both are skipped by default and those areas get
-FloodSim's own inlet placement like everywhere else (23 Nov 2026).
+use without its written permission, so it is skipped by default and gets FloodSim's own inlet placement like everywhere
+else (23 Nov 2026). NYC DEP's catch basins and outfalls are used by default since 11 Dec 2026 (Kyle's decision: the NYC
+Open Data FAQ says there are "no restrictions on the use of Open Data"; credit NYC DEP / NYC Open Data). DEP publishes no
+mains, so NYC pipes stay synthetic. Projects built before that date keep their assumed grates until rebuilt;
+`?utilities=none` builds with FloodSim's own placement everywhere (the A/B baseline).
 A mapped outfall is not a node of its own: the street manhole within 50 m of it becomes a free outfall, which can stand
 well inland. With **shore outfalls** on (`shoreOutfalls`, off by default) the mapped point itself is tested: if open
 water (bay, tidal creek, pond) lies within the shore distance (30 m) of it, the nearest street manhole discharges on that
@@ -1642,7 +1682,7 @@ own terrain (.hdf) and mesh from these; no RAS project, plan, geometry or unstea
 under the request's own key, so the app sees an ordinary Overpass answer. A box no extract covers falls through to the
 public servers as before; with the variable unset nothing changes. Ways come back whole when a node is in the box or a
 segment crosses it, building multipolygons with their members' geometry. `--compare <overpass answer.json>` prints
-how an extract's answer differs from a saved Overpass one. The data is as old as the extract: its replication
+how an extract's answer differs from a saved Overpass one. Every extract whose header box covers the query is read and the fullest answer is kept (16 Dec 2026: a smaller neighbouring state's extract "covered" a Philadelphia box with one river way, and the model was built with no buildings or roads). The data is as old as the extract: its replication
 timestamp rides in the answer (`osm3s.timestamp_osm_base`). Why: overpass-api.de banned the build machine's address
 and the mirrors fail for hours; it also keeps the boxes being built off other people's servers. Test:
 `tests/run-osmlocal-tests.mjs`.
@@ -1713,6 +1753,16 @@ One scheme, written twice: a fp64 CPU reference (`src/solver-cpu.js`) and WGSL c
   speed modes (local inertial). In the app it is the "Thin-film sheet flow fix" checkbox (Area and model → Terrain
   and channels, input id `thinFilm`); a batch study runs it as the `thin-film` variant, and the run's `summary.json`
   records `solver.thinFilm` only when it is on, so earlier runs keep their record.
+- Shallow overflow at bed steps (FLD-E6, Core EXP-2026-707, CPU and GPU, opt-in `stepEnergy`, default off; GPU suite
+  section `stepenergy`): where hydrostatic reconstruction lifts a face onto a step's top, a subcritical approach climbing
+  it carries its own discharge and total head onto the top (Bernoulli; critical when the head cannot carry it), the step's
+  force balances the change, and faces beside a step taller than the thinner column go first order. A 5 cm head over a
+  one-cell step passes 0.99-1.03 of the ideal weir (off 0.53-0.81); sea level's 602 short-crest boxes go from 0.70-0.83
+  to 0.95-1.03 of their reference. Still water is untouched. Not exposed in the app yet.
+- Stage-edge ghosts on the GPU (Core EXP-2026-710, opt-in `stageEdge`, GPU only, default off): both ghost layers of a
+  water-level boundary carry the edge cell's velocity, as the CPU's do. Without it a wall-bounded stage edge mirrors and
+  the outer layer takes the second interior cell's velocity: GPU and CPU then differ near the edge (1.2 % of a step-weir
+  discharge, 3x at a 45-degree corner cell). Off until the tidal, surge, sea-level and compound owners rerun a case.
 - Rainfall (with optional per-cell multiplier for roof routing) and constant-capacity infiltration sources;
   buildings as reflective wall cells; wall / open (transmissive) / outflow-only boundaries
 - Full mass accounting: rain, infiltration, boundary outflow, storage (and clipped volume, which is now zero). Depth

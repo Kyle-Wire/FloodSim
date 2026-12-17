@@ -1,0 +1,475 @@
+{
+ "solver": false,
+ "F": 2,
+ "c": {
+  "nx": 604,
+  "ny": 540,
+  "active": 283720
+ },
+ "settings": {
+  "shoreOutfalls": true,
+  "shoreLow": "-0.5",
+  "downspout": "100",
+  "csoOn": false,
+  "localTail": false,
+  "tideSite": "01311850",
+  "designAri": "10",
+  "spacing": "60",
+  "dxSel": "2",
+  "twoWay": true,
+  "csoGates": true,
+  "infraAddInlets": false,
+  "stageNet": true,
+  "outfallCity": true,
+  "outfallReach": "75",
+  "histDry": false,
+  "histSrc": "radar",
+  "histDate": "2025-10-30",
+  "tCoast": true,
+  "startWater": "gauge"
+ },
+ "utilityData": {
+  "utilityInlets": {
+   "n": 472,
+   "hash": "faec1a20"
+  },
+  "utilityOutfalls": {
+   "n": 12,
+   "hash": "31651a87"
+  }
+ },
+ "stats": {
+  "junctions": 349,
+  "outfalls": 36,
+  "pipes": 349,
+  "inlets": 437,
+  "grates": 446,
+  "lids": 104,
+  "realInlets": true,
+  "unconnectedGrates": 2,
+  "realOutfalls": 2,
+  "offsiteOutlets": 32,
+  "outfallJoins": [
+   {
+    "id": "ROC-637",
+    "type": "MS4",
+    "size": "7' X  5'",
+    "joined": false,
+    "node": null,
+    "outfallNodes": 0,
+    "dist": null,
+    "rule": null,
+    "section": null,
+    "outletInvert": null,
+    "outletCrown": null
+   },
+   {
+    "id": "ROC-638",
+    "type": "MS4",
+    "size": "54\" DIA",
+    "joined": false,
+    "node": null,
+    "outfallNodes": 0,
+    "dist": null,
+    "rule": null,
+    "section": null,
+    "outletInvert": null,
+    "outletCrown": null
+   },
+   {
+    "id": "ROC-651",
+    "type": "MS4",
+    "size": "DBL 12' 9\" X 6'",
+    "joined": true,
+    "node": "J331",
+    "outfallNodes": 1,
+    "dist": 68.9,
+    "rule": "reach",
+    "section": {
+     "shape": "RECT_CLOSED",
+     "rise": 1.8288000000000002,
+     "span": 3.8862000000000005,
+     "barrels": 2,
+     "flap": false
+    },
+    "outletInvert": -3.084,
+    "outletCrown": -1.255
+   },
+   {
+    "id": "ROC-670",
+    "type": "MS4",
+    "size": "9' X 4' FT",
+    "joined": true,
+    "node": "J341",
+    "outfallNodes": 1,
+    "dist": 69.5,
+    "rule": "reach",
+    "section": {
+     "shape": "RECT_CLOSED",
+     "rise": 1.2192,
+     "span": 2.7432000000000003,
+     "barrels": 1,
+     "flap": false
+    },
+    "outletInvert": -2.395,
+    "outletCrown": -1.176
+   },
+   {
+    "id": "ROC-694",
+    "type": "MS4",
+    "size": "42\" DIA",
+    "joined": false,
+    "node": null,
+    "outfallNodes": 0,
+    "dist": null,
+    "rule": null,
+    "section": null,
+    "outletInvert": null,
+    "outletCrown": null
+   }
+  ],
+  "skippedOutfalls": 7,
+  "pipeLength": 11715.892174239154,
+  "streetLength": 17130.8135289977,
+  "drainedFraction": 1,
+  "minD": 0.3,
+  "maxD": 1.8288000000000002,
+  "served": 1203648
+ },
+ "hash": {
+  "run": "fe923cc1206ff23603988e99931bf8e804268e830485a6371576e668fc348c76",
+  "rebuilt": "fe923cc1206ff23603988e99931bf8e804268e830485a6371576e668fc348c76"
+ },
+ "sameAsRebuilt": true,
+ "flagged": [
+  {
+   "node": "J3",
+   "grates": 1,
+   "real": true,
+   "drop": 0.322,
+   "water": false,
+   "distSensor": 520.8
+  },
+  {
+   "node": "J12",
+   "grates": 1,
+   "real": true,
+   "drop": 0.34,
+   "water": false,
+   "distSensor": 676.6
+  },
+  {
+   "node": "J14",
+   "grates": 1,
+   "real": true,
+   "drop": 0.355,
+   "water": false,
+   "distSensor": 706.8
+  },
+  {
+   "node": "J22",
+   "grates": 1,
+   "real": true,
+   "drop": 0.312,
+   "water": false,
+   "distSensor": 568
+  },
+  {
+   "node": "J22",
+   "grates": 1,
+   "real": true,
+   "drop": 0.32,
+   "water": false,
+   "distSensor": 572.7
+  },
+  {
+   "node": "J100",
+   "grates": 1,
+   "real": true,
+   "drop": 0.331,
+   "water": false,
+   "distSensor": 740
+  },
+  {
+   "node": "J107",
+   "grates": 1,
+   "real": true,
+   "drop": 0.301,
+   "water": false,
+   "distSensor": 688
+  },
+  {
+   "node": "J109",
+   "grates": 1,
+   "real": true,
+   "drop": 0.312,
+   "water": false,
+   "distSensor": 718.7
+  },
+  {
+   "node": "J117",
+   "grates": 1,
+   "real": true,
+   "drop": 0.359,
+   "water": false,
+   "distSensor": 257.4
+  },
+  {
+   "node": "J117",
+   "grates": 1,
+   "real": true,
+   "drop": 0.448,
+   "water": false,
+   "distSensor": 257.8
+  },
+  {
+   "node": "J118",
+   "grates": 1,
+   "real": true,
+   "drop": 0.426,
+   "water": false,
+   "distSensor": 239.7
+  },
+  {
+   "node": "J149",
+   "grates": 1,
+   "real": true,
+   "drop": 0.358,
+   "water": false,
+   "distSensor": 282.3
+  },
+  {
+   "node": "J162",
+   "grates": 1,
+   "real": true,
+   "drop": 0.367,
+   "water": false,
+   "distSensor": 278.2
+  },
+  {
+   "node": "J167",
+   "grates": 1,
+   "real": true,
+   "drop": 0.319,
+   "water": false,
+   "distSensor": 185.8
+  },
+  {
+   "node": "J167",
+   "grates": 1,
+   "real": true,
+   "drop": 0.346,
+   "water": false,
+   "distSensor": 182.3
+  },
+  {
+   "node": "J168",
+   "grates": 1,
+   "real": true,
+   "drop": 0.355,
+   "water": false,
+   "distSensor": 161.1
+  },
+  {
+   "node": "J180",
+   "grates": 1,
+   "real": true,
+   "drop": 0.375,
+   "water": false,
+   "distSensor": 300.7
+  },
+  {
+   "node": "J186",
+   "grates": 1,
+   "real": true,
+   "drop": 0.383,
+   "water": false,
+   "distSensor": 297.6
+  },
+  {
+   "node": "J186",
+   "grates": 1,
+   "real": true,
+   "drop": 0.432,
+   "water": false,
+   "distSensor": 288.3
+  },
+  {
+   "node": "J187",
+   "grates": 1,
+   "real": true,
+   "drop": 0.482,
+   "water": false,
+   "distSensor": 274.9
+  },
+  {
+   "node": "J199",
+   "grates": 1,
+   "real": true,
+   "drop": 0.328,
+   "water": false,
+   "distSensor": 103.6
+  },
+  {
+   "node": "J200",
+   "grates": 1,
+   "real": true,
+   "drop": 0.371,
+   "water": false,
+   "distSensor": 77.5
+  },
+  {
+   "node": "J205",
+   "grates": 1,
+   "real": true,
+   "drop": 0.432,
+   "water": false,
+   "distSensor": 151.7
+  },
+  {
+   "node": "J207",
+   "grates": 1,
+   "real": true,
+   "drop": 0.34,
+   "water": false,
+   "distSensor": 155
+  },
+  {
+   "node": "J207",
+   "grates": 1,
+   "real": true,
+   "drop": 0.337,
+   "water": false,
+   "distSensor": 160.2
+  },
+  {
+   "node": "J214",
+   "grates": 1,
+   "real": true,
+   "drop": 0.413,
+   "water": false,
+   "distSensor": 378.4
+  },
+  {
+   "node": "J216",
+   "grates": 1,
+   "real": true,
+   "drop": 0.397,
+   "water": false,
+   "distSensor": 30.5
+  },
+  {
+   "node": "J221",
+   "grates": 1,
+   "real": true,
+   "drop": 0.341,
+   "water": false,
+   "distSensor": 105.1
+  },
+  {
+   "node": "J222",
+   "grates": 1,
+   "real": true,
+   "drop": 0.307,
+   "water": false,
+   "distSensor": 128.7
+  },
+  {
+   "node": "J258",
+   "grates": 1,
+   "real": true,
+   "drop": 0.318,
+   "water": false,
+   "distSensor": 388.2
+  },
+  {
+   "node": "J261",
+   "grates": 1,
+   "real": true,
+   "drop": 0.328,
+   "water": false,
+   "distSensor": 195.1
+  },
+  {
+   "node": "J303",
+   "grates": 1,
+   "real": true,
+   "drop": 0.308,
+   "water": false,
+   "distSensor": 63.8
+  },
+  {
+   "node": "J305",
+   "grates": 1,
+   "real": true,
+   "drop": 0.326,
+   "water": false,
+   "distSensor": 813.5
+  },
+  {
+   "node": "J315",
+   "grates": 1,
+   "real": true,
+   "drop": 0.362,
+   "water": false,
+   "distSensor": 147.5
+  },
+  {
+   "node": "J318",
+   "grates": 1,
+   "real": true,
+   "drop": 0.453,
+   "water": false,
+   "distSensor": 228.9
+  },
+  {
+   "node": "J318",
+   "grates": 1,
+   "real": true,
+   "drop": 0.609,
+   "water": false,
+   "distSensor": 234.3
+  },
+  {
+   "node": "J337",
+   "grates": 1,
+   "real": true,
+   "drop": 0.36,
+   "water": false,
+   "distSensor": 465.3
+  },
+  {
+   "node": "J345",
+   "grates": 1,
+   "real": true,
+   "drop": 0.347,
+   "water": false,
+   "distSensor": 202
+  },
+  {
+   "node": "J349",
+   "grates": 1,
+   "real": true,
+   "drop": 0.402,
+   "water": false,
+   "distSensor": 794.1
+  }
+ ],
+ "storm": {
+  "name": "Storm of 2025-10-30",
+  "t0": 1761797640000,
+  "t0iso": "2025-10-30T04:14:00.000Z",
+  "durationMin": 1300,
+  "total": 51.95913135125297,
+  "wlPeak": 1.591056,
+  "wlName": "USGS 01311850"
+ },
+ "log": "",
+ "verify": [
+  {
+   "block": "cityDrains",
+   "ok": true,
+   "why": "472 city inlets, 12 city outfalls, inlet hash faec1a20"
+  }
+ ]
+}

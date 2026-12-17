@@ -1,0 +1,246 @@
+{
+ "written": "2026-12-16T17:08:35.844Z",
+ "runs": [
+  {
+   "case": "single",
+   "stage": 1.5,
+   "mode": "control",
+   "J0": {
+    "10": 0.1585,
+    "40": 0.4539,
+    "120": 0.4607
+   },
+   "outM3": 0,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -0.52,
+   "bookedPct": -0.52
+  },
+  {
+   "case": "single",
+   "stage": 1.5,
+   "mode": "off",
+   "J0": {
+    "10": 0.2673,
+    "40": 0.9443,
+    "120": 0.9445
+   },
+   "outM3": 0,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -148.424,
+   "bookedPct": -1.162
+  },
+  {
+   "case": "single",
+   "stage": 1.5,
+   "mode": "step",
+   "J0": {
+    "10": 0.2985,
+    "40": 0.7088,
+    "120": 0.3746
+   },
+   "outM3": 81.459,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -48.542,
+   "bookedPct": 3.364
+  },
+  {
+   "case": "single",
+   "stage": 1.5,
+   "mode": "min60",
+   "J0": {
+    "10": 0.2,
+    "40": 0.3324,
+    "120": 0.2708
+   },
+   "outM3": 95.034,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -36.848,
+   "bookedPct": 2.705
+  },
+  {
+   "case": "single",
+   "stage": 0.4,
+   "mode": "off",
+   "J0": {
+    "10": 0.2855,
+    "40": 0.4086,
+    "120": 0.374
+   },
+   "outM3": 78.399,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -49.034,
+   "bookedPct": 5.973
+  },
+  {
+   "case": "single",
+   "stage": 0.4,
+   "mode": "step",
+   "J0": {
+    "10": 0.2985,
+    "40": 0.4071,
+    "120": 0.0614
+   },
+   "outM3": 116.332,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -16.191,
+   "bookedPct": 1.011
+  },
+  {
+   "case": "single",
+   "stage": 0.4,
+   "mode": "min60",
+   "J0": {
+    "10": 0.2,
+    "40": 0.3324,
+    "120": 0.2708
+   },
+   "outM3": 95.034,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -36.848,
+   "bookedPct": 2.705
+  },
+  {
+   "case": "single",
+   "stage": 0,
+   "mode": "off",
+   "J0": {
+    "10": 0.1525,
+    "40": 0.1549,
+    "120": 0.0049
+   },
+   "outM3": 119.865,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -11.637,
+   "bookedPct": 0.036
+  },
+  {
+   "case": "single",
+   "stage": 0,
+   "mode": "step",
+   "J0": {
+    "10": 0.1525,
+    "40": 0.1549,
+    "120": 0.0049
+   },
+   "outM3": 119.865,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -11.637,
+   "bookedPct": 0.036
+  },
+  {
+   "case": "single",
+   "stage": 0,
+   "mode": "min60",
+   "J0": {
+    "10": 0.1525,
+    "40": 0.1549,
+    "120": 0.0049
+   },
+   "outM3": 119.865,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -11.637,
+   "bookedPct": 0.036
+  },
+  {
+   "case": "single",
+   "stage": -0.2,
+   "mode": "off",
+   "J0": {
+    "10": 0.1758,
+    "40": 0.1767,
+    "120": 0.0066
+   },
+   "outM3": 120.043,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -0.129,
+   "bookedPct": -0.129
+  },
+  {
+   "case": "single",
+   "stage": -0.2,
+   "mode": "step",
+   "J0": {
+    "10": 0.1758,
+    "40": 0.1767,
+    "120": 0.0066
+   },
+   "outM3": 120.043,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -0.129,
+   "bookedPct": -0.129
+  },
+  {
+   "case": "single",
+   "stage": -0.2,
+   "mode": "min60",
+   "J0": {
+    "10": 0.1758,
+    "40": 0.1767,
+    "120": 0.0066
+   },
+   "outM3": 120.043,
+   "backM3": 0,
+   "inM3": 120,
+   "swmmErrorPct": -0.129,
+   "bookedPct": -0.129
+  },
+  {
+   "case": "falling",
+   "mode": "off",
+   "J0": {
+    "1": 1.5,
+    "2": 1.5,
+    "3": 0.0011,
+    "4": 0.0003,
+    "5": 0.0003
+   },
+   "inM3": 12,
+   "outM3": 6.834,
+   "backM3": 0,
+   "swmmErrorPct": -21.668,
+   "bookedPct": -21.668
+  },
+  {
+   "case": "falling",
+   "mode": "step",
+   "J0": {
+    "1": 0.0021,
+    "2": 0.0007,
+    "3": 0.0003,
+    "4": 0.0003,
+    "5": 0.0003
+   },
+   "inM3": 12,
+   "outM3": 12.001,
+   "backM3": 0,
+   "swmmErrorPct": 0,
+   "bookedPct": 0
+  }
+ ],
+ "a": {
+  "j0Diff15": 0.2549,
+  "leak15": 0.6788,
+  "raw15": -48.542,
+  "leak60": 0.792,
+  "freeSame": true,
+  "passA": false
+ },
+ "b": {
+  "out": 12.001,
+  "in": 12,
+  "raw": 0,
+  "passB": true
+ }
+}

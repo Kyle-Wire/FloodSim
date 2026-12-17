@@ -1,0 +1,42 @@
+{
+ "schema": "physlib-residual-table/1",
+ "engine": "FloodSim",
+ "commit": "5a50f4ea677a",
+ "run": "2026-12-16_004508",
+ "experiment": "FloodSim/EXP-2026-120",
+ "bucket": "DEV",
+ "y": "e_m",
+ "y_def": "model minus observed water level; positive = model high",
+ "unit": "m",
+ "obs": "observed_m",
+ "pred": "model_m",
+ "groups": "site",
+ "order": "time",
+ "inputs": {
+  "q": {
+   "unit": "m3/s",
+   "meaning": "flow of the point: direct = USGS field measurement; peak = USGS annual peak flow, which is rating-based (from the stage via the USGS rating)",
+   "uses_obs": true,
+   "cap": null
+  },
+  "kind": {
+   "unit": "",
+   "meaning": "direct (USGS field measurement, q >= Q2/2) or peak (clean USGS annual peak, WY1990+, 0.5-2 x Q2)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "observed_m": {
+   "unit": "m",
+   "meaning": "gage height + site datum (USGS altitude 21.2 ft x 0.3048 = 6.46176 m, the same datum for both kinds); the datum is a measured survey value",
+   "uses_obs": true,
+   "cap": null
+  },
+  "readable": {
+   "unit": "",
+   "meaning": "q inside the scorable steps' gauge-flow range [63.541, 118.415] m3/s (steps 3 and 2); step 1 not scored (outlet share 0.920)",
+   "uses_obs": true,
+   "cap": null
+  }
+ },
+ "notes": "Model level: median of wet gauge cells within 50 m of the gauge at the end of each step, linear in ln q between steps 3 and 2 placed at their gauge-section flows. Not readable rows have empty model_m/e_m. Written by the independent verifier, 16 Dec 2026."
+}

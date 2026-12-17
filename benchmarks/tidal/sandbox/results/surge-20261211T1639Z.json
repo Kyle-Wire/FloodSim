@@ -1,0 +1,48 @@
+{
+ "run": "2026-12-11T16:39:27.253Z",
+ "tide": 1.15,
+ "s1": {
+  "peak": 1.5345802108466944,
+  "peakAt": 1210,
+  "peakNode": "J12",
+  "farEnd2h": 1.1628286059950828
+ },
+ "s2": {
+  "peak": 1.1920582326415277,
+  "peakAt": 258,
+  "peakNode": "J12",
+  "farEnd2h": 1.1524041247715546
+ },
+ "rows": [
+  {
+   "check": "S1 empty pipes, 900 s ramp: the surge shows (peak above the tide > 0.30 m)",
+   "pass": true,
+   "got": "0.385 m at J12, 1210 s",
+   "want": "> 0.30"
+  },
+  {
+   "check": "S2 hot start, no ramp: peak head ≤ tide + 0.05 m in 2 h",
+   "pass": true,
+   "got": "0.042 m at J12, 258 s",
+   "want": "≤ 0.05"
+  },
+  {
+   "check": "S2 far-end head 1.15 ± 0.02 m at 2 h",
+   "pass": true,
+   "got": "1.152",
+   "want": "1.150"
+  },
+  {
+   "check": "S3 the tide-gated branch starts empty, the open chain starts full",
+   "pass": true,
+   "got": "G1..3 0,0,0; J1 2.09, J12 1.43",
+   "want": "G = 0, J = tide − invert"
+  },
+  {
+   "check": "off = identical .inp (no hotStage)",
+   "pass": true,
+   "got": "same text, every InitDepth 0",
+   "want": "identical"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "experiment": "FloodSim/EXP-2026-120 side task",
+ "scorer": "benchmarks/rating/score.mjs at 42f7324 (Core EXP-2026-709)",
+ "made": "2026-12-16T02:49:30.393Z",
+ "sites": [
+  {
+   "id": "03202750",
+   "run": "2026-12-12_141317",
+   "setup": "ok",
+   "steady": "all steps steady",
+   "steps": [
+    {
+     "step": 1,
+     "q": 255.7,
+     "qOutlet": 250.57,
+     "outletShare": 0.98,
+     "steadyLevel": true,
+     "steadyFlow": true
+    }
+   ],
+   "sideLoss": {
+    "tol": 0.05,
+    "steps": []
+   }
+  },
+  {
+   "id": "01452000",
+   "run": "2026-12-12_150004",
+   "setup": "ok",
+   "steady": "2 of 3 steps not steady",
+   "steps": [
+    {
+     "step": 1,
+     "q": 478.6,
+     "qOutlet": 336.093,
+     "outletShare": 0.702,
+     "steadyLevel": true,
+     "steadyFlow": false
+    },
+    {
+     "step": 2,
+     "q": 376.6,
+     "qOutlet": 307.851,
+     "outletShare": 0.817,
+     "steadyLevel": true,
+     "steadyFlow": false
+    },
+    {
+     "step": 3,
+     "q": 174.4,
+     "qOutlet": 174.259,
+     "outletShare": 0.999,
+     "steadyLevel": true,
+     "steadyFlow": true
+    }
+   ],
+   "sideLoss": {
+    "tol": 0.05,
+    "steps": [
+     {
+      "step": 1,
+      "q": 478.6,
+      "outletShare": 0.702
+     },
+     {
+      "step": 2,
+      "q": 376.6,
+      "outletShare": 0.817
+     }
+    ]
+   }
+  }
+ ]
+}

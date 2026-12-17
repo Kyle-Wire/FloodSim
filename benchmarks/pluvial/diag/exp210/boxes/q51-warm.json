@@ -1,0 +1,108 @@
+{
+ "box": "q51",
+ "mode": "warm",
+ "sensor": "Q-51st-ave-jacobus-st-20q7k0",
+ "name": "Q - 51st Ave/Jacobus St",
+ "lat": 40.736665,
+ "lon": -73.887746,
+ "src": "PLUV-Q-51st-ave-jacobus-st-20q7k0-2025-10-30",
+ "area": [
+  -73.891303,
+  40.73397,
+  -73.884189,
+  40.73936
+ ],
+ "drainSrc": "network",
+ "dxSel": "2",
+ "spacing": "60",
+ "designAri": "10",
+ "csoOn": false,
+ "shoreOutfalls": false,
+ "downspout": "100",
+ "built": "2026-12-16T02:23:32.622Z",
+ "seconds": 3,
+ "cityDrains": {
+  "ok": true,
+  "why": "109 city inlets, 0 city outfalls, inlet hash 542fbf35"
+ },
+ "copiedEntries": 22,
+ "copiedBytes": 10777394,
+ "copiedHosts": [
+  "hazards.fema.gov",
+  "www.mrlc.gov",
+  "overpass-api.de",
+  "elevation.nationalmap.gov",
+  "data.cityofnewyork.us",
+  "sdmdataaccess.sc.egov.usda.gov",
+  "hdsc.nws.noaa.gov",
+  "gis.charlottenc.gov",
+  "api.waterdata.usgs.gov"
+ ],
+ "copiedFrom": {
+  "C:/Users/kylew/FloodSim-pluvial/.cache": 17,
+  "C:/Users/kylew/sparc-scratch/core/FloodSim-exp706/.cache": 5,
+  "C:/Users/kylew/FloodSim/.cache": 0
+ },
+ "cacheMisses": [
+  "[offline] cache only, nothing sent, for: all hosts",
+  "[exp210] cache miss a0425ba232f721e3448b61fe011ec095a3517dc5 GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.737/-73.888/json",
+  "[offline] not in the cache, not sent: GET https://mesonet.agron.iastate.edu/iemre/multiday/1995-01-01/2026-12-14/40.737/-73.888/json",
+  "[exp210] cache miss 6130f40bfd5d0f43777441e46f2aa5c09636d6b9 GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.91142,40.71389,-73.86403,40.75944&siteType=ST,LK,ES&parameterCd=62614,62615,62620,63160,00065&hasDataTypeCd=iv&siteOutput=expanded",
+  "[offline] not in the cache, not sent: GET https://waterservices.usgs.gov/nwis/site/?format=rdb&bBox=-73.91142,40.71389,-73.86403,40.75944&siteType=ST,LK,ES&parameterCd=62614,62615,62620,63160,00065&hasDataTypeCd=iv&siteOutput=expanded",
+  "[exp210] cache miss 2f5b8f437343f220699b94eec3b20534d90868bb GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=LGA&year1=1995&month1=1&day1=1&year2=2026&month2=12&day2=14&var=precip_in&na=blank&format=csv",
+  "[offline] not in the cache, not sent: GET https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?network=NY_ASOS&stations=LGA&year1=1995&month1=1&day1=1&year2=2026&month2=12&day2=14&var=precip_in&na=blank&format=csv"
+ ],
+ "solver": false,
+ "settings": {
+  "outfallCity": true,
+  "outfallReach": "75",
+  "downspout": "100",
+  "designAri": "10",
+  "spacing": "60",
+  "csoOn": false,
+  "dxSel": "2",
+  "utilitiesAll": true
+ },
+ "fine": {
+  "nx": 616,
+  "ny": 608,
+  "dx": 1,
+  "zone": 18
+ },
+ "utility": {
+  "name": "NYC Department of Environmental Protection",
+  "id": "nycdep",
+  "combined": true,
+  "inlets": 109,
+  "outfalls": 0
+ },
+ "utilityData": {
+  "utilityInlets": {
+   "n": 109,
+   "hash": "542fbf35"
+  }
+ },
+ "stats": {
+  "junctions": 125,
+  "outfalls": 20,
+  "pipes": 125,
+  "inlets": 104,
+  "grates": 106,
+  "lids": 52,
+  "realInlets": true,
+  "unconnectedGrates": 0,
+  "realOutfalls": 0,
+  "offsiteOutlets": 20,
+  "outfallJoins": [],
+  "skippedOutfalls": 0,
+  "pipeLength": 4241.04566312205,
+  "streetLength": 7151.5562547657155,
+  "drainedFraction": 1,
+  "minD": 0.3,
+  "maxD": 1.05,
+  "served": 384208
+ },
+ "rebuildSame": true,
+ "netKind": "synth",
+ "utilLog": []
+}

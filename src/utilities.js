@@ -21,9 +21,9 @@ export const UTILITIES = [
   {
     id: 'nycdep', name: 'NYC Department of Environmental Protection', city: 'New York, NY',
     bbox: [-74.2591, 40.4774, -73.7004, 40.9176],
-    license: 'NYC Open Data (NYC Terms of Use)', commercial: null, // terms not yet read for commercial use
+    license: 'NYC Open Data (NYC Terms of Use)', commercial: true, // Kyle, 11 Dec 2026: the NYC Open Data FAQ says "no restrictions on the use of Open Data"; nyc.gov/html/data/terms.html names no limit. Credit: NYC DEP / NYC Open Data
     inlets: { socrata: 'https://data.cityofnewyork.us/resource/2w2g-fk3i.json', geom: 'the_geom', system: null, type: null }, // catch basins
-    outfalls: { socrata: 'https://data.cityofnewyork.us/resource/8rjn-kpsh.json', geom: 'the_geom', system: 'outfall_ty', type: 'receiving_' },
+    outfalls: { socrata: 'https://data.cityofnewyork.us/resource/8rjn-kpsh.json', geom: 'the_geom', system: 'outfall_ty', type: 'receiving_', size: 'of_size', id: 'unitid' },
     // no combined-area layer: DEP maps only the separate (MS4) drainage areas, so the area is combined where most of it
     // lies outside them (src/nyc-ms4.js)
     separateAreas: () => import('./nyc-ms4.js').then(m => m.MS4),
@@ -31,8 +31,9 @@ export const UTILITIES = [
   },
 ];
 
-/** The registered utility covering a lon/lat box, or null. Only utilities whose terms allow commercial use, unless `all`. */
-export const utilityFor = ([w, s, e, n], { all = false } = {}) =>
+/** The registered utility covering a lon/lat box, or null. Only utilities whose terms allow commercial use, unless `all`;
+ *  none at all with `none` (own inlet placement everywhere, for A/B tests). */
+export const utilityFor = ([w, s, e, n], { all = false, none = false } = {}) => none ? null :
   UTILITIES.find(u => (all || u.commercial === true) && w >= u.bbox[0] && e <= u.bbox[2] && s >= u.bbox[1] && n <= u.bbox[3]) ?? null;
 
 /** All point features of an ArcGIS layer inside a lon/lat box, paging past the server's record limit. */
@@ -65,7 +66,7 @@ async function querySocrata(src, [w, s, e, n], fetcher, fields) {
   }
   return out;
 }
-const points = (src, b, fetcher) => src.socrata ? querySocrata(src, b, fetcher, [src.system, src.type]) : queryPoints(src.url, b, fetcher, [src.system, src.type].filter(Boolean));
+const points = (src, b, fetcher) => src.socrata ? querySocrata(src, b, fetcher, [src.system, src.type, src.size, src.id]) : queryPoints(src.url, b, fetcher, [src.system, src.type].filter(Boolean));
 
 /** Share of a lon/lat box inside polygons ([outer, ...holes] rings), on a 40 × 40 grid of points. */
 export function shareInside(polys, [w, s, e, n], N = 40) {
@@ -98,6 +99,9 @@ export async function fetchUtility(bounds, fetcher, opts = {}) {
     utility: { id: u.id, name: u.name, city: u.city, license: u.license, publishesMains: !!u.mains },
     inlets: inl.map(p => ({ lon: p.lon, lat: p.lat, system: p.a[u.inlets.system], type: p.a[u.inlets.type] })),
     outfalls: outs.map(p => ({ lon: p.lon, lat: p.lat, system: p.a[u.outfalls.system], type: p.a[u.outfalls.type] })),
+    // published size and id per outfall, same order (NYC: of_size, unitid), kept apart so the outfall records (and their
+    // hash in a run's utility fingerprint) are unchanged; only the drain builder's outfallCity option reads them (EXP-2026-706)
+    ...(u.outfalls?.size ? { outfallAttrs: outs.map(p => ({ size: p.a[u.outfalls.size] ?? null, id: p.a[u.outfalls.id] ?? null })) } : {}),
     combined: comb,
   };
 }

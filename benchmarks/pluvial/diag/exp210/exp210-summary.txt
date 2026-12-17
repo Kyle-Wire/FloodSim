@@ -1,0 +1,57 @@
+EXP-2026-210 T0, builds only (CPU, GPU stubbed, no solver step), FloodSim branch claude/project-thread-xbcjwz, THE-COW, 2026-12-16
+
+(i) Saved PLUVCB-* runs: verify.mjs --want cityDrains,drains
+project | run | verdict | city inlets | city outfalls | drawn layer (S1/S2)
+PLUVCB-Q-whitestone-expressway-lind-2025-10-30 | 2026-12-11_060318_2025-10-30-Existing-conditions | PASS | 94 | 14 | -
+PLUVCB-S1-e108-2025-10-30 | 2026-12-11_142524_2025-10-30-Existing-conditions | FAIL | 0 | 0 | {"manhole":62,"outfall":15,"pipe":62,"inlet":94}
+PLUVCB-S1-gunhill-2025-10-30 | 2026-12-11_141355_2025-10-30-Existing-conditions | FAIL | 0 | 0 | {"manhole":61,"outfall":23,"pipe":61,"inlet":77}
+PLUVCB-S1-linden-2025-10-30 | 2026-12-11_071113_2025-10-30-Existing-conditions | FAIL | 0 | 0 | {"manhole":77,"outfall":19,"pipe":77,"inlet":94}
+PLUVCB-S2-linden-2025-10-30 | 2026-12-11_072255_2025-10-30-Existing-conditions | FAIL | 0 | 0 | {"manhole":82,"outfall":17,"pipe":83,"inlet":94}
+
+PLUVCB projects with no saved run: PLUVCB-BK-utica-ave-rutland-rd-215z-2025-10-30, PLUVCB-BK-wallabout-st-throop-ave-1-2025-10-30, PLUVCB-M-w-125th-st-12th-ave-1yji80-2025-10-30, PLUVCB-Q-bell-blvd-northern-blvd-2k-2025-10-30, PLUVCB-S1-bell-2026-08-20, PLUVCB-S1-e108-2026-08-20, PLUVCB-S1-gunhill-2026-08-20, PLUVCB-S1-linden-2026-08-20, PLUVCB-S1-ocean-2026-08-20, PLUVCB-S1-q133-2026-08-20, PLUVCB-S1-q51-2026-08-20, PLUVCB-S1-utica-2026-08-20, PLUVCB-S1-w125-2026-08-20, PLUVCB-S1-wallabout-2026-08-20
+
+(ii) Fresh builds, utilities=all, outfallCity on, outfallReach 75 (warm = cache copied from earlier builds, no internet; nocity = same cache minus every data.cityofnewyork.us answer, no internet)
+box | warm cityDrains | city inlets (hash) | city outfalls | realInlets | grates | junctions | outfalls | offsite | joins (of mapped) | EXP-706 B | box-basins file | diff % | nocity cityDrains | nocity inlets
+ocean | PASS | 134 (108d36b0) | 0 | true | 127 | 122 | 22 | 22 | 0 (0) | 0 | 134 | 0 | FAIL | 0
+bell | PASS | 121 (354c9768) | 0 | true | 115 | 137 | 17 | 17 | 0 (0) | 0 | 121 | 0 | FAIL | 0
+utica | PASS | 89 (2707bca7) | 0 | true | 89 | 91 | 15 | 15 | 0 (0) | 0 | 89 | 0 | FAIL | 0
+q133 | PASS | 124 (9d333be5) | 0 | true | 119 | 133 | 25 | 25 | 0 (0) | 0 | 124 | 0 | FAIL | 0
+wallabout | PASS | 157 (3964dffa) | 0 | true | 153 | 141 | 21 | 21 | 0 (0) | 0 | 157 | 0 | FAIL | 0
+q51 | PASS | 109 (542fbf35) | 0 | true | 106 | 125 | 20 | 20 | 0 (0) | 0 | 109 | 0 | FAIL | 0
+linden | PASS | 94 (ace8ad16) | 14 | true | 89 | 99 | 16 | 15 | 1 (1) | 2 | 94 | 0 | FAIL | 0
+gunhill | PASS | 77 (2a380032) | 1 | true | 70 | 97 | 22 | 21 | 1 (1) | 1 | 77 | 0 | FAIL | 0
+w125 | PASS | 99 (185fce67) | 22 | true | 97 | 107 | 18 | 15 | 3 (3) | 4 | 99 | 0 | FAIL | 0
+e108 | PASS | 94 (305cf434) | 12 | true | 94 | 87 | 16 | 11 | 5 (7) | 3 | 94 | 0 | FAIL | 0
+
+Pass line: {"warm10of10":true,"nocityAllFail":true,"inletsWithin5":true,"baselineExists":true}
+
+(iii) Wallabout (sensor 40.702661,-73.946878): outlets, lowest street first
+outlet | street node | street ground m | invert m | D m | kind | edge | m from sensor
+O67X | J67 | 3.494 | 1.447 | 0.3 | offsite (builder edge outlet, NORMAL) | S | 396.6
+O6X | J6 | 3.569 | 0.532 | 0.75 | offsite (builder edge outlet, NORMAL) | W | 343.2
+O148X | J148 | 3.615 | 0.63 | 0.45 | offsite (builder edge outlet, NORMAL) | S | 353.2
+O65X | J65 | 3.615 | 0.559 | 0.525 | offsite (builder edge outlet, NORMAL) | S | 389.1
+O85X | J85 | 3.814 | -0.692 | 0.75 | offsite (builder edge outlet, NORMAL) | W | 397.2
+O121X | J121 | 3.877 | 0.038 | 0.9 | offsite (builder edge outlet, NORMAL) | S | 308.6
+O142X | J142 | 4.232 | 1.997 | 0.375 | offsite (builder edge outlet, NORMAL) | N | 325
+O147X | J147 | 4.244 | -0.366 | 0.9 | offsite (builder edge outlet, NORMAL) | N | 323.2
+O68X | J68 | 4.347 | 1.412 | 0.6 | offsite (builder edge outlet, NORMAL) | W | 312.9
+O107X | J107 | 4.446 | 0.843 | 0.675 | offsite (builder edge outlet, NORMAL) | N | 420.7
+O132X | J132 | 4.468 | 0.801 | 0.675 | offsite (builder edge outlet, NORMAL) | W | 319.1
+O101X | J101 | 4.592 | 1.715 | 0.3 | offsite (builder edge outlet, NORMAL) | W | 315.9
+O144X | J144 | 4.63 | 2.115 | 0.45 | offsite (builder edge outlet, NORMAL) | W | 360
+O135X | J135 | 4.997 | -0.96 | 0.9 | offsite (builder edge outlet, NORMAL) | N | 312.4
+O139X | J139 | 5.193 | 0.505 | 0.675 | offsite (builder edge outlet, NORMAL) | E | 327.5
+O62X | J62 | 5.237 | 1.72 | 0.6 | offsite (builder edge outlet, NORMAL) | E | 364.7
+O38X | J38 | 5.463 | 2.188 | 0.45 | offsite (builder edge outlet, NORMAL) | E | 307.8
+O122X | J122 | 5.664 | -0.141 | 0.9 | offsite (builder edge outlet, NORMAL) | E | 307.9
+O84X | J84 | 5.773 | 2.591 | 0.525 | offsite (builder edge outlet, NORMAL) | E | 327.8
+O32X | J32 | 6.172 | 1.366 | 0.75 | offsite (builder edge outlet, NORMAL) | S | 380.1
+O80X | J80 | 6.904 | 3.623 | 0.525 | offsite (builder edge outlet, NORMAL) | N | 360.2
+
+Sensor ground 3.457 m (1 m cell, road: false). Dip low (lowest road cell within 15 m): 3.116 m, 6.9 m from the sensor.
+Lowest street in the box: 2.838 m, 229.4 m from the sensor (W edge 131 m); dip low is the box's lowest street: false.
+Lowest outlet street: O67X at 3.494 m; lowest outlet invert -0.96 m.
+Manholes with ground below the lowest outlet street: 18 of 141: J14 2.793/0.918 (197.5 m); J29 2.794/1.069 (188.9 m); J30 2.889/1.389 (197.2 m); J18 3.015/1.215 (13.9 m); J27 3.103/1.603 (8.5 m); J28 3.148/1.573 (12 m); J26 3.15/1.176 (19.1 m); J31 3.165/0.135 (353.8 m); J56 3.24/1.426 (319.5 m); J81 3.278/1.403 (209.2 m); J39 3.347/1.472 (275.7 m); J58 3.356/-0.109 (381.6 m); J17 3.367/1.867 (95.8 m); J19 3.418/1.618 (103.7 m); J53 3.425/1.85 (299.3 m); J48 3.435/0.991 (249.2 m); J126 3.479/1.29 (169.1 m); J12 3.493/1.768 (218.5 m)
+Manholes with invert below the lowest outlet street: 133 of 141; with invert below the lowest outlet invert: 0.
+Within 30 m of the sensor: 4 manholes (J27 8.5 m, ground 3.103, invert 1.603; J28 12 m, ground 3.148, invert 1.573; J18 13.9 m, ground 3.015, invert 1.215; J26 19.1 m, ground 3.15, invert 1.176), 10 inlet structures with 10 grates (10 city basins).

@@ -1,0 +1,300 @@
+# EXP-2026-708: where the gated-outfall books go (FLD-E5b remainder, K5/K9 -1.6 %)  (short proposal, T1)
+
+Model / component: SWMM coupling books (src/swmm.js)   Owner (thread): Core cycle 4   Date: 2026-12-16   Status: Proposed
+Champion commit: PR 75 6285cd5 merged on uuzfjw   Candidate: none (diagnosis)   Flood type: compound / tidal (shared)
+
+1. **Question.** After the shaft (EXP-701) and outlet-half (EXP-702/703) terms, compound K5/K9 (tide 1.5 m over a gated
+   outfall, rain into the pipe) still miss -1.6 %. Is the remainder made by the flap gate? H1: with the gate shut SWMM
+   reports the outfall node's depth from the imposed stage, not the water in the pipe, so any ledger built on node depths
+   (and SWMM's own final storage) misreads the outlet half. H2: the gate chatters as the pipe level crosses the stage and
+   each open/close loses water (irreversible, grows with the number of toggles). H3: neither; the remainder is in the 2D
+   coupler, not SWMM (then the single-pipe ledger closes).
+2. **Prediction.** One 200 m, 1.5 m pipe, J0 -> gated outfall O1, stage held at 1.5 m (over the crown), 0.05 m3/s into
+   J0 for 40 min then 20 min dry: SWMM's error -1 to -3 % of inflow, gate open 0 times; the ledger on node depths misses by
+   about L/2 x (a(stage) - a(pipe end)) (H1). Same run ungated: the error is the outlet-half term only (EXP-703). Stage
+   0.4 m (gate toggles): toggles counted; if H2, the gap grows with toggles.
+3. **Test.** T1, `node benchmarks/core/exp708/ledger.mjs` (cloud CPU, seconds): per-second booked volume (inflow - pipe
+   end flow), per-minute pipe volume from node depths and from link volume (LINK_VOLUME if exposed, else depths), gate
+   state from the end flow sign, SWMM continuity, PR 75's corrected and fully corrected errors. Cases: gated stage 1.5,
+   ungated stage 1.5, gated stage 0.4, gated stage 0 (free).
+4. **Pass line (diagnosis).** H1 kept if, gated at 1.5, the node-depth ledger gap is within 20 % of L/2 x (a(stage) -
+   a(y_end)) and the ungated case does not show it; H2 kept if the gated 0.4 m gap rises monotonically with toggles
+   (>= 3 toggles); H3 kept if every gated case closes within 0.2 % of inflow. Drop the flap-gate lead if H3.
+5. **Cost.** Seconds of CPU; no GPU. Cheaper first than the K5 2D sandbox (minutes).
+
+## Result (append only, never edit the lines above)
+16 Dec 2026 ~02:35Z, cloud CPU (seconds), `ledger.mjs` -> `benchmarks/core/exp708/ledger.json`. **H3 dropped (the single pipe does
+not close: the remainder is SWMM's, not the coupler's). H1 not met as written, kept in a stronger form post hoc.**
+| Case | SWMM error | PR 75 fully corrected | J0 depth at 40 min | toggles |
+|---|---|---|---|---|
+| gated, stage 1.5 (over the crown) | -148.4 % | -1.16 % | 0.944 m | 0 |
+| ungated, stage 1.5 | -27.0 % | -4.59 % | (full, backflow) | 0 |
+| gated, stage 0.4 | -49.0 % | +5.97 % | 0.409 m | 2 |
+| gated, stage 0 | -11.2 % | +0.44 % | 0.155 m | 0 |
+- The written H1 formula, L/2 x (a(stage) - a(pipe end)), is about 0 here (both full), so line 4's H1 test is not met.
+  What the ledger shows: with the gate SHUT and no flow through it, the node-depth ledger holds 173.9 m3 nobody put in,
+  0.98 x L/2 x a(outfall depth) = 176.7. SWMM sets the conduit's downstream depth from the imposed stage whatever the gate
+  does: the outlet half of the pipe is filled by the tide behind a shut gate.
+- Not only books. Post hoc control (`control-dead-end.mjs`, same pipe ending in a junction with no outlet, 120 m3 in):
+  J0 0.454 m at 40 min. With the gated outfall at 1.5 m, J0 0.944 m: **0.49 m too high**, so the drains behind a shut
+  tide gate back up early (street flooding over-stated at high tide where gates exist). The coupler's `held` rule
+  (src/coupler.js: stage only while the upstream node holds water) cannot help once rain is in the pipe, which is K5/K9.
+- H2 not testable: 2 toggles at 0.4 m (< 3).
+- Post hoc candidate (`gate-orifice.mjs`, not a result): the gate as a flap-gated orifice (SIDE, 1.5 x 1.5, flap YES)
+  from a junction at the pipe end to an UNGATED outfall at the stage. Stage 1.5: J0 0.454 / 0.461 m (= the dead-end
+  control), out 0, SWMM -0.52 % (control -0.52 %). Stage 0.4 / 0 / free: drains, SWMM -0.1 to -2.3 %, no backflow.
+Next: A1 (next cycle, before any build): `gateOrifice` option in src/drainage.js toINP (off by default: each gated
+outfall becomes junction + flap orifice + ungated outfall; coupler, shaft and edge terms follow the new outfall), scored
+on compound K4/K5/K7/K9 (books within 1 %, sag levels in band) and the single pipe (J0 within 1 cm of the dead-end
+control), ungated runs bit-identical. Tidal and compound owners told.
+
+## A1 (16 Dec 2026 ~03:05Z, Core cycle 5; written and pushed before any A1 build is scored)
+Seen before writing: the result above (single pipe, `gate-orifice.mjs` post hoc). Nothing of the compound sandbox run
+with the new layout. The options-off K4/K5/K7/K9 run started at the same time is the baseline, not a look at the candidate.
+1. **Build.** `toINP(..., { gateOrifice: true })` (default false). Every outfall written Gated YES becomes: a junction
+   `<name>_g` at the outfall's invert (rim as the outfall stub's rule: the higher of the upstream manhole's rim and the
+   crown + 0.1 m), every link that ended at the outfall now ends at `<name>_g`, an ORIFICE `<name>_G` (SIDE, offset 0,
+   Cd 0.65, flap gate YES) from `<name>_g` to the outfall, and the outfall written Gated NO under its own name (the coupler
+   sets the stage on it as before). Orifice section RECT_CLOSED, rise = the tallest incoming pipe, span chosen so that
+   Cd x area = the summed full area of the incoming pipes (an open gate then costs one velocity head, as a free outlet).
+   An outfall stub (`outfallStub`) is not written on a pipe into a gate junction (that pipe no longer sees the stage).
+   Ungated outfalls, and every network with no gated outfall, write byte-identical .inp text.
+2. **Prediction.** Single pipe (built through toINP, stage 1.5 over a shut gate): J0 at 40 min 0.45-0.46 m (dead-end
+   control 0.454), SWMM error within 1 %; stage 0 (free): out >= 95 % of the inflow by 2 h, no backflow. Compound (both
+   rules): K4 dry; K5 and K9 sag level in band, and SWMM continuity |error| <= 1 % WITHOUT the outfall-half correction
+   (the tide no longer fills a pipe); K7 locked at 2 h and dry at 5 h (the gate opens on the falling tide). K5 sag level
+   within 0.03 m of off (the bowl holds the rain; the pipe now stores ~rain it could not before, so lower or equal).
+3. **Pass line.** A1 PASSES if: (a) single pipe J0 within 0.01 m of the dead-end control at 40 min and the free case
+   drains >= 95 %; (b) every compound check that passes with the option off passes with it on (K4, K5, K7, K9; stage and
+   local); (c) K5 and K9 raw SWMM |error| <= 1 %; (d) the ungated .inp is byte-identical and every unit/suite test passes.
+   Any miss = FAIL, option stays off and the miss is the next lead. A pass does not flip the default: that needs the
+   compound and tidal owners' real-box reruns and their sign-off.
+4. **Cost.** Cloud CPU, minutes (compound sandbox ~ minutes per case). No GPU. Standing approval (T1-T2, DEV).
+
+## A1 result (append only; 16 Dec 2026 ~03:20Z, cloud CPU, ~20 min)  **FAIL. gateOrifice stays off.**
+Built (`src/drainage.js` toINP `gateOrifice`, `COMPOUND_GATEORIFICE=1` in benchmarks/compound/run.mjs). Files:
+`benchmarks/core/exp708/a1-single.{mjs,json}`, `benchmarks/compound/results/exp708a1-{off,on}.json` (COMPOUND_SHAFT=1).
+- (a) PASS. Single pipe through toINP, stage 1.5 over the shut gate: J0 at 40 min 0.4539 m = dead-end control 0.4539
+  (off 0.9443); SWMM -0.52 % (= control; off -148 %). Free outfall drains 99.97 %, no backflow.
+- (d) PASS. Ungated .inp byte-identical with the option on; option off byte-identical to the pre-A1 toINP (gated and
+  ungated); phase1 suite 4 new checks pass, all pass.
+- (b) PASS as written: no check that passed off fails on. K4 dry; K5 sag 1.196 (band 1.197-1.205 +/- 0.02; off 1.203);
+  K7 locked 1.196 at 2 h, dry at 5 h; K9 local 1.196 (K9 stage dry both ways, an old fail).
+- (c) **FAIL.** Raw SWMM error K5 +15.4 % (off -202 %), K9 local +15.5 % (off -196 %), K9 stage +0.16 % (off -3.9 %).
+  K5 with the shaft water: -1.29 % (off, fully corrected, -73.8 %): the held-tide books are mostly fixed, but SWMM's raw
+  books hold the gate junction's surcharge out (2.5 m3, EXP-701's shaft term), so (c) as written fails.
+- **Worse, not in the pass line: K7 (falling tide) -1.17 % -> -5.2 %; the outfall passes 234.8 m3 for 223 m3 of rain.**
+  Post hoc single pipe with K7's tide (`a1-falling.mjs`, `a1-layouts.{mjs,txt}`): 12.0 m3 in, 25.5 m3 out through the
+  orifice, SWMM -112 %. As the stage falls the gate junction's depth follows the outfall's to the millimetre while the
+  orifice passes 0.02-0.03 m3/s against 0.006-0.01 coming down the pipe: SWMM makes water. Not cured by a 0.25 s step,
+  a fixed step, a 12 m2 node area, EXTRAN, or a 5 cm tall orifice of the same area. A conduit flap ([LOSSES] FlapGate)
+  behaves exactly as Gated YES (tide fills the pipe, J0 0.944). Orifice + 2 m stub to the outfall: books close
+  (-0.1 %) but the stub sloshes 18,000 m3 each way. Also seen: with Gated YES the held tide fills K7's 44 m pipe to J0's
+  rim (J0 1.500 at 40 min), so a shut SWMM gate passes the tide to the manhole when the pipe is short.
+Reading: the held-tide fault is real and the orifice layout fixes it; SWMM's flap orifice into an outfall is not
+trustworthy on a falling stage. Next lead (A2, next cycle, T1): read vendor/swmm link.c orifice flow and dynwave's node
+update for an orifice whose downstream node is an outfall (why the upstream depth is pinned to the outfall's), then
+either a FloodSim-side gate (the coupler holds the stage at the gate junction's own level while shut, opening only when
+the pipe head is above the stage) or a SWMM patch, scored on the same single-pipe pair plus K4/K5/K7/K9.
+Chart: project files flood-core/05-exp708a1-gate-orifice.png.
+
+## A2 (16 Dec 2026 ~17:50Z, Core cycle 6; written and pushed before any A2 code is run)
+Seen before writing: the A1 result above; A1's post hoc single-pipe and K7 diagnosis; EXP-713 A2 (the coupler's `held`
+rule drops gated outfalls to their invert and deletes the sea water startStage put behind shut gates, -452 m3 at
+edgemere); EXP-716 (H run: -465 m3 at gated outlet ends in hour 0, same mechanism). No link.c reading is needed for A2:
+A1 showed the SWMM flap orifice into an outfall makes water on a falling stage, so A2 leaves SWMM's gate alone.
+1. **Candidate `gateMirror` (coupler option, off).** A gated outfall's stage, set before EVERY routing step (stepTo's
+   onStep), is min(external level, head of the node upstream of its conduit), never below the invert. While the pipe
+   stands below the tide the outlet end sees the pipe's own water (a dead end: nothing pushed in, no outflow, the flap
+   stays shut); once the pipe head is above the tide the stage is the tide and the gate opens as today. It replaces the
+   `held` rule for the outfalls it covers (a dry node upstream gives the invert, as `held` did; a node at the tide after
+   startStage gives the tide, so the sea water already behind the gate stays). Gated YES stays in the .inp. Off:
+   every run byte-identical.
+2. **Prediction.** Single pipe (200 m, 1.5 m, 120 m3 in, a1-single setup) with the rule applied per step:
+   stage 1.5: J0 at 40 min within 0.01 m of the dead-end control 0.4539 (off 0.9443), leak through the gate <= 1 % of
+   the inflow, raw SWMM |error| <= 1 %; stage 0.4 and 0: J0 within 0.01 m of the control while the pipe stands below
+   the stage; free (-0.2): identical to off. Applied once per 60 s (exchange interval) instead: leak <= 5 %. Falling tide
+   (a1-falling K7 setup, 44 m pipe): out <= in + 0.5 m3 (no water made), raw |error| <= 1 %, J0 empties after the tide
+   drops below it. Compound K4/K5/K7/K9 with the option: every check that passes off passes on; K5, K7, K9 books
+   (fully corrected) within 1 %; K5 sag within 0.03 m of off. Edgemere-type start (startStage + gated): no deletion term
+   (gated outlet ends in hour 0 within 5 % of the S run's +21 m3 instead of H's -465 m3), checked on A3 with run312.
+3. **Pass line.** (a) single pipe: stage 1.5 J0 within 0.01 m of control, leak <= 1 %, raw |error| <= 1 %; free case
+   identical to off; (b) falling tide: out <= in + 0.5 m3 and raw |error| <= 1 %; (c) compound: no passing check fails,
+   K5/K7/K9 fully corrected within 1 %; (d) A3 S + gateMirror: |bookedPct| <= 1 % and no hour-0 deletion; (e) option off
+   byte-identical, npm test passes. Any miss = FAIL, option stays off. A pass does not flip a default (owners' real-box
+   reruns, then Kyle).
+4. **Cost.** Cloud CPU, minutes. No GPU. Standing approval (T1-T2, DEV).
+
+## A2 result (append only; 16 Dec 2026 ~18:00Z, cloud CPU, seconds; `benchmarks/core/exp708/a2-single.{mjs,json}`)
+**FAIL on (a); (b) passes. gateMirror is not built into the coupler.**
+- (a) FAIL. Stage 1.5 with the rule per step: J0 at 40 min 0.709 m (control 0.454, off 0.944), **68 % of the inflow
+  leaks out through the "shut" gate** (81.5 of 120 m3), raw -48.5 %. Per 60 s: leak 79 %. Mirroring the upstream head
+  puts the outlet end at the upstream level, so the pipe still has its friction slope downhill and flows as if free.
+  Free case (-0.2) identical to off (PASS); stage 0 identical (the pipe never stands below it).
+- (b) PASS. Falling tide (K7 single pipe): out 12.001 for 12.0 m3 in, raw 0.000 %, J0 empty from hour 1 (off: J0 stood
+  at the rim 1.5 m for 2 h and SWMM booked -21.7 %). But that is the same leak: water left while the tide was 1.5 m.
+- Reading: the mirrored stage must sit at or just above the pipe's own level so the flap stays shut. Next: A3.
+
+## A3 (16 Dec 2026 ~18:05Z; written and pushed before any A3 run; seen: the A2 result above)
+1. **Change.** Shut-gate stage = min(external level, upstream head + m), m = 0.01 m (a margin that keeps the gate's
+   head difference against outflow; the outlet half then holds at most m too much water: ~1 m3 on the 200 m pipe).
+   Everything else as A2.
+2. **Prediction.** Stage 1.5: J0 at 40 min 0.45-0.47 m (control 0.454), leak <= 1 % (gate shut), raw |error| <= 2 %,
+   bookedPct within 1 %; stage 0.4: J0 follows the control until it reaches ~0.4 m, then the gate opens (out > 0);
+   free and 0 identical to off. Falling tide: J0 holds the rain (no out while the tide is above the pipe level), drains
+   after the tide falls below it, out <= in + 0.5 m3, raw |error| <= 1 %. Per 60 s instead of per step: leak <= 5 %.
+3. **Pass line.** As A2 (a) and (b) with leak <= 1 % and J0 within 0.01 m of the control (0.4539 +- 0.01); then (c)-(e)
+   on the coupler build. Any miss = FAIL, stays off.
+
+## A3 result (append only; 16 Dec 2026 ~18:10Z, cloud CPU; `benchmarks/core/exp708/a3-single.{mjs,json}`)
+**FAIL on (a); (b) passes trivially. Coupler-side gates are dropped as a route.**
+- Stage 1.5 per step: leak 0 (gate shut, as predicted) but J0 at 40 min 0.932 m (control 0.454, off 0.944): the
+  margin ratchets. Each step the outlet end is set 1 cm above J0, the conduit stores that end at the higher level with no
+  flow booked, the water spreads up the pipe, J0 rises and the next stage is 1 cm higher again, until the pipe stands
+  near where the tide put it (raw -116 %). Per 60 s: J0 0.812, leak 15 %. Stage 0.4: J0 0.408, out 82.7 m3 (off 78.4).
+- Falling tide: identical to off in depths and outflow (out 6.83 of 12 m3, J0 at the rim 1.5 m for 2 h; booked 0.000 %
+  because the term-free run happens to close here): the rain is held, so the A2 "pass" was the leak.
+- Reading (A2 + A3): an OUTFALL node has no volume balance, so any stage the coupler sets at a shut gate's outlet end
+  writes unbooked water into the pipe (A3) or, set below the pipe level, lets it out (A2). A shut gate needs a node
+  with its own balance at the pipe end. A1's orifice gave that node but SWMM's flap orifice into an outfall makes water
+  on a falling stage.
+- Next lead (next Core cycle, A4, T1 native first): a SWMM patch, not a coupler rule: in the dynwave conduit update,
+  when the downstream node is a flap-gated outfall whose stage is above the conduit's upstream-end head, treat the
+  end as closed (y2 from the conduit's own water, as a dead end: no stage fill, no flow), and open it as today once the
+  pipe head is above the stage. Score natively on the single pipe (control 0.4539), the K7 falling tide and A3 (S + H),
+  then rebuild vendor/swmm-wasm (emsdk) and rerun compound K4/K5/K7/K9. A vendor SWMM change is a pin-level change:
+  it needs its own decision line and Kyle before any default.
+
+## A4 (16 Dec 2026 ~18:05Z, Core cycle 7; written and pushed before any A4 build is run)
+Seen before writing: A1-A3 results above; SWMM 5.2.4 source read (dwflow.c findConduitFlow + findSurfArea, dynwave.c
+findNodeDepths/setNodeDepth, node.c node_setOutletDepth/node_getSystemOutflow, link.c link_setFlapGate). Reading: the
+"gated, off" J0 0.944 is about twice the control's 0.454 because, with the outlet end held at the stage, J0 gets only the
+upstream half of the pipe's surface area and the other half is filled from the stage, unbooked. A shut gate needs an
+outlet-end node with its own volume balance (A1's junction gave one, but SWMM's flap orifice into an outfall makes
+water). Competing hypotheses for the patch:
+- H4a (closed end, level from J0): while shut, the conduit's outlet head = its upstream head, q = 0, all surface area to
+  J0. Simple, but always stores the wedge below J0's invert unbooked (~0.2 m drop on the single pipe): predicted J0 too
+  high by ~0.05 m. Not built unless H4b fails.
+- **H4b (built): dead-end outfall while shut.** A flap-gated outfall carries its own end depth y_g while shut,
+  integrated exactly as setNodeDepth does a junction (dV = 0.5 (oldNetInflow + inflow - outflow) dt over the node's
+  surface area from the conduit halves, at least MIN_SURFAREA), and books no system outflow (node_getSystemOutflow 0:
+  the water sits in the conduit's own volume). It opens when y_g reaches the stage depth (then the outfall depth is the
+  stage, as SWMM does today) and shuts again when the stage head is above every incoming conduit's upstream head with no
+  forward flow (y_g starts at that head, clipped to [0, stage depth]). Scratch build only, `-DFLAP_DEAD_END` (files
+  `benchmarks/core/exp708/a4/flap-dead-end.patch`); vendor/swmm and vendor/swmm-wasm are not changed. An unpatched
+  scratch build of the same emsdk must give the vendored numbers first (else the comparison is void).
+1. **Prediction.** Single pipe (a1-single setup): stage 1.5: J0 at 40 min 0.454 +- 0.01 m (control 0.4539), no system
+   outflow, raw SWMM |error| <= 1 %; stage 0.4: J0 follows the control until y_g at O1 reaches 0.6 m depth (0.4 m
+   elevation), then the gate opens and water leaves; stage 0 and free (-0.2): identical to off to 4 decimals. Falling
+   tide (a1-falling): out <= in + 0.5 m3, raw |error| <= 1 %, J0 holds the rain while the tide stands above the pipe and
+   drains after. Transitions may chatter (risk): <= 20 open/shut toggles per tide.
+   Compound K4/K5/K7/K9 (benchmarks/compound/run.mjs, patched wasm): every check passing off passes; K5/K7/K9 raw SWMM
+   |error| <= 1 % without the outfall-half correction; K5 sag within 0.03 m of off. Tidal A3 (run312, S): gated outlet
+   ends no longer fill; |bookedPct| <= 1 %.
+2. **Pass line.** (a) stage 1.5 J0 within 0.01 m of control and raw |error| <= 1 %; free and 0 identical to off;
+   (b) falling tide out <= in + 0.5 m3 and raw |error| <= 1 %; (c) compound: no passing check fails, K5/K7/K9 raw
+   |error| <= 1 %; (d) every network with no flap-gated outfall gives byte-identical SWMM results with the patch built in
+   (npm test suites that use SWMM, run against the patched wasm). Any miss = FAIL. A pass changes nothing by default:
+   moving the patch into vendor/swmm needs a decision line in CHI DECISIONS.md, Kyle's OK, and the tidal and compound
+   owners' reruns.
+3. **Cost.** Cloud CPU, minutes; emsdk build ~2 min. No GPU, no THE-COW job (no run id needed). Standing approval
+   (T1-T2, DEV, pre-registered here). Forecast for the residual gate: gridzip-lab physics/PROTOCOL-53F.md.
+
+## A4 result (append only; 16 Dec 2026 ~18:35Z, cloud CPU, emsdk 4.x scratch builds; `benchmarks/core/exp708/a4/`)
+**FAIL on (b). (a) passes, but only after two fixes made after the first look, so (a) is now a tuning case.**
+- Base check PASS: an unpatched scratch build of vendor/swmm gives the vendored wasm's single-pipe numbers exactly
+  (`a4-single-{vendor,base}.jsonl`), so patched vs base is a fair pair.
+- First build (as proposed): stage 1.5 J0 at 40 min 0.496 m (control 0.454, off 0.944), raw -10.4 %. Two causes seen in
+  the trace, both fixed before the numbers below: (i) the shut end started at J0's head, so the 0.2 m wedge below J0's
+  invert appeared in the pipe unbooked (start from the end's own last depth instead); (ii) SWMM's flap rule still blocked
+  flow from the end back up the pipe, so the levels froze 1.6 cm apart once the rain stopped (behind a shut gate the end
+  is the pipe's own water: no block). A third change after the 0.4 m case: the end re-shuts at its own depth, not J0's.
+- (a) after the fixes: stage 1.5 J0 0.4539 / 0.4607 at 40 / 120 min = the dead-end control to 4 decimals all 2 h, no
+  system outflow, raw -0.514 % (control -0.52 %, off -148 %). Stage 0.4: J0 0.393, 21 m3 leaves above the tide, raw
+  -0.68 % (off -49 %). Stage 0 and free: identical to off. Ungated outfalls identical at every stage.
+- (b) **FAIL**: falling tide raw **+58.3 %** (off -21.7 %): 12 m3 in, 5 m3 out, 7 m3 deleted. When the tide falls below
+  the held water the gate opens and the end depth snaps down to the stage, so the water held above the tide vanishes
+  from the conduit's volume instead of leaving through the gate. 495 flow-sign toggles (in-pipe sloshing while held).
+- Not run: (c) compound, (d) suites. The patch is `flap-dead-end-a4.patch` (scratch only).
+- Reading: the shut half is right (it reproduces the plant); the open half must drain through the gate, not jump.
+  Forecast 53F: partial ((a) met, (b) missed).
+
+## A5 (16 Dec 2026 ~18:40Z; written and pushed before any A5 build; seen: A4 result above)
+1. **Change.** One balanced end node from the moment a gate shuts until SWMM's own rule is back in charge: while in the
+   mode the end depth y is always integrated (as A4's shut state), the tailwater depth yT is the depth SWMM's rule would
+   set (stage, or critical/normal depth when the stage is low), and the gate discharges Qg = Ag sqrt(2 g (y - yT)) for
+   y > yT (Ag = summed full area of the incoming conduits, one velocity head, as A1's orifice), 0 otherwise; Qg is the
+   outfall's booked system outflow, capped so one step never draws y below yT. Leave the mode (hand back to SWMM's rule)
+   only when the stage is no longer the control and y is within 1 mm of yT. Enter as A4 (stage head above every far-end
+   head, no forward flow), at the end's own last depth. Free outfalls that never shut never enter (identical to off).
+2. **Prediction.** (a) unchanged from A4 (control to 0.01 m, raw |error| <= 1 %); (b) falling tide: out = in within
+   0.5 m3, raw |error| <= 1 %, J0 drains after the tide falls below the held water, toggles reported; stage 0.4: raw
+   |error| <= 1 %. Then (c) compound K4/K5/K7/K9 and (d) suites as A4.
+3. **Pass line.** As A4 (a)-(d). Any miss = FAIL. Same cost and approval; a pass changes nothing by default.
+
+## A5 result (append only; 16 Dec 2026 ~19:25Z, cloud CPU; `benchmarks/core/exp708/a4/`, patch `flap-dead-end-a5.patch`)
+**FAIL on tidal A3 (not in the A5 pass line by name, but in A4's (c)/(d) intent). (a), (b), (d) pass.**
+- (a) PASS: single pipe stage 1.5 = control to 4 decimals (raw -0.514 %); 0.4 raw -0.67 %; 0 and free identical to off.
+- (b) PASS: falling tide 12.0 in, 12.0 out, raw 0.000 % (off -21.7 %); also with J0 inverts 0.5 and 1.5 (steeper pipes).
+- (d) PASS: swmm, coupler, cso, inlettypes, xsect, checkpoint, infra and phase2 suites print identical results on the
+  patched wasm (timings aside).
+- Tidal A3 (run312, SWMM alone, 32 gated off-site outlets): R -40.9 -> -27.8 %, but S (startStage) **-2.1 -> -7.9 %**
+  raw. Native per-outfall books (`native/drvF.c`, `drvW.c`): ~110 m3 is made after step 1, at outfalls such as O263X:
+  while the tide is still below the far manhole's head but above the outfall invert, A4/A5 leave the outfall to SWMM's
+  rule, which fills the end from the sea unbooked (the original fault); when the tide passes the far head the gate
+  "shuts" and keeps that sea water as the end's own (y0 = its last depth), and the falling tide then drains it through
+  the gate as BOOKED outflow. No clipping (0.0 m3, checked). Cause: the entry rule, not the balance.
+- (c) compound: the on-run was stopped once A3 showed the fault; off-run kept as the baseline.
+
+## A6 (16 Dec 2026 ~19:30Z; written and pushed before any A6 run; seen: A5 result above)
+1. **Change.** Enter the balanced end node whenever the outfall's stage is the control of its depth (stage above the
+   invert and above the critical/normal-depth level of the conduit flow), not only once the stage passes the far
+   head; leave as A5 (stage no longer the control and y within 1 mm of yT). End node stepped by backward Euler with the
+   gate flow capped against this iteration's other flows (as A5 rebuilt). So SWMM's rule never sets a gated outfall's
+   depth from the stage; a gate whose end stands above the tide discharges through Qg, booked.
+2. **Prediction.** Tidal A3 S raw |error| <= 1.0 % (off -2.1 %), R better than off; single pipe (a) as A5; stage 0
+   (0.2 m of tide over the invert) now held behind the gate instead of filling: J0 within 0.01 m of off (the pipe
+   drains freely above the tide), raw |error| <= 1 %; free (-0.2) identical to off; falling tide raw <= 1 %; suites
+   identical; compound K4/K5/K7/K9 every passing check still passes, K5/K7/K9 raw |error| <= 1 %.
+3. **Pass line.** All of the above; any miss = FAIL. Same cost and approval. Kyle gave his OK (16 Dec 17:52Z, via the
+   coordinator) for the engine changes models need; a default still needs a pass here, a CHI decision line and the
+   tidal and compound owners' reruns.
+
+## A6 result (append only; 16 Dec 2026 ~19:45Z; `flap-dead-end-a6.patch`, `exp312-a6.json`, `a4-single-a6.jsonl`)
+**FAIL (A3 S raw -4.9 %, stage 0 raw -1.7 %).** Better than A5, not yet at the line.
+- Single pipe: stage 1.5 J0 0.4542 (control 0.4539), raw -0.51 %; 0.4 raw -0.67 %; free identical to off; stage 0 J0
+  within 0.001 m of off but raw -1.70 % (line 1 %; off -11.6 %). Falling tide raw 0.000 % (J0 inverts -0.3 and 0.5).
+- Tidal A3: R raw -40.9 (off) -> -23.0 %, after-step-1 unbooked 44.7 -> 23.2 m3; S raw -2.1 (off) -> **-4.9 %**,
+  after step 1 +31.6 -> +128 m3. Native per-outfall: the S offenders (O188X, O292X, O157X, O293X, O101X) are the
+  outfalls whose invert lies below the starting tide, so startStage starts their ends SURCHARGED with sea water. The end
+  node then drains with its surface area at the floor (MIN_SURFAREA, the conduit's slot width being tiny), booking
+  1.2 m2 x the fall in head as outflow while the conduit loses only slot volume: water made, the outfall version of
+  EXP-701's shaft term.
+- Reading: A3 S has become a tuning case for this patch (three looks); the compound K boxes are still unseen.
+
+## A7 (16 Dec 2026 ~19:50Z; written and pushed before any A7 run; seen: A6 result above)
+1. **Change.** The end node's own area is booked: surface area = the conduit halves' area + MIN_SURFAREA (not the MAX of
+   the two), and while in the mode the outfall's node volume = MIN_SURFAREA x y (set back to 0 when SWMM's rule takes
+   over), so every change in the end depth is in SWMM's stored volume. Nothing else changes.
+2. **Prediction.** A3 S after-step-1 unbooked <= 40 m3 and raw |error| <= 2.1 % (no worse than off); R raw better than
+   off; single pipe stage 1.5 J0 within 0.01 m of control, raw <= 1 %; stage 0 raw <= 1 %; falling tide <= 1 %;
+   suites identical. Then the unseen check: compound K4/K5/K7/K9/K14, every passing check passes, K5/K7/K9 raw <= 1 %.
+3. **Pass line.** As above; any miss = FAIL. If A7 fails, the loop stops here for this cycle (four looks) and the
+   result goes to the next Core cycle with the best build documented.
+
+## A7 result (append only; 16 Dec 2026 ~20:05Z; `flap-dead-end-a7.patch`, `exp312-a7.json`)
+**FAIL; the loop stops here for this cycle (four looks), as written.** A3 S raw -5.7 % (A6 -4.9, off -2.1); after
+step 1 +127.7 m3 (A6 +128.0): booking the end's own area changed nothing, so the A6 reading (shaft term) was wrong.
+Best build: A6 (`flap-dead-end-a6.patch`; A7 is A6 + an inert change).
+- Post hoc diagnosis (not a candidate; native `drvW` trace at O188X, S mode): startStage starts O188X's end SURCHARGED
+  with sea water (invert -2.51 m, start tide -0.96 m, 1.2 m pipe), the gate is shut, and that sea water runs up the
+  dry pipe at ~0.9 m3/s. SWMM gives the end node the "up-dry" half-conduit area (mid-depth width x L/2, ~30 m2) while the
+  conduit, still full at that end, cannot lose that volume: water is made. 24 of the 32 gated outfalls lie below the
+  start tide. This start state is physically wrong (a shut gate keeps the sea out), as EXP-522's reviewer said.
+- Post hoc look (native, SWMM-alone A3, raw continuity): start state G = startStage on the 4 ungated outfalls only,
+  gated ones dry: patched A6 **-1.01 %** (after step 1 +10.1 m3), off -17.4 % (+31.6 m3). S (all 36 filled): A6 -4.9,
+  off -2.1. R: A6 -23.0, off -40.9.
+- Forecast 53F score: partial (single pipe met, falling tide met, real network not).
+- **Next lead (A8, next Core cycle, proposal first):** A6 patch + `startStage` leaving flap-gated outfalls at their
+  invert (a coupler change, src/coupler.js startStages, with the patch only). Pass line to be written before the run:
+  A3 G raw |error| <= 1 %, then the compound K4/K5/K7/K9/K14 boxes (still unseen by any A4-A7 build) and the suites.

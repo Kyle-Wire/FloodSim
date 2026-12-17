@@ -1,0 +1,326 @@
+{
+ "experiment": "FloodSim/EXP-2026-119",
+ "made": "2026-12-16T02:24:07.448Z",
+ "rtPeakref": "benchmarks/cycles/c5/screen/peakref.json",
+ "note": "scatter rule not applied to peaks (their flows come from the rating)",
+ "sites": [
+  {
+   "id": "01467048",
+   "name": "Pennypack Creek at Philadelphia",
+   "region": "philadelphia-pa",
+   "stage": "passed",
+   "reached": "d",
+   "reason": null,
+   "structures": {
+    "comid": 4489178,
+    "lineKm": [
+     -8.47,
+     1.15
+    ],
+    "found": [
+     {
+      "kind": "joins",
+      "name": "Paul's Run",
+      "what": "stream",
+      "s": -8449
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -8100
+     },
+     {
+      "kind": "joins",
+      "name": "Slater's Run",
+      "what": "stream",
+      "s": -7023
+     },
+     {
+      "kind": "bridge",
+      "name": "Pennypack Trail",
+      "what": "cycleway",
+      "s": -7018
+     },
+     {
+      "kind": "joins",
+      "name": "Sedden's Run",
+      "what": "stream",
+      "s": -6896
+     },
+     {
+      "kind": "bridge",
+      "name": "Krewstown Road",
+      "what": "residential",
+      "s": -5902
+     },
+     {
+      "kind": "joins",
+      "name": "Three-Spring Hollow Run",
+      "what": "stream",
+      "s": -5205
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -4817
+     },
+     {
+      "kind": "bridge",
+      "name": "Bustleton Avenue",
+      "what": "primary",
+      "s": -4811
+     },
+     {
+      "kind": "bridge",
+      "name": "Bustleton Avenue",
+      "what": "primary",
+      "s": -4791
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -4783
+     },
+     {
+      "kind": "bridge",
+      "name": "Pennypack Trail",
+      "what": "cycleway",
+      "s": -4557
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -3532
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "path",
+      "s": -3444
+     },
+     {
+      "kind": "weir",
+      "name": "",
+      "what": "",
+      "s": -3381
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -3293
+     },
+     {
+      "kind": "bridge",
+      "name": "Roosevelt Boulevard",
+      "what": "trunk",
+      "s": -3289
+     },
+     {
+      "kind": "bridge",
+      "name": "Roosevelt Boulevard",
+      "what": "trunk",
+      "s": -3278
+     },
+     {
+      "kind": "bridge",
+      "name": "Roosevelt Boulevard",
+      "what": "trunk",
+      "s": -3263
+     },
+     {
+      "kind": "bridge",
+      "name": "Roosevelt Boulevard",
+      "what": "trunk",
+      "s": -3250
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -3243
+     },
+     {
+      "kind": "weir",
+      "name": "",
+      "what": "",
+      "s": -2549
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -2534
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -2146
+     },
+     {
+      "kind": "bridge",
+      "name": "Holme Avenue",
+      "what": "secondary",
+      "s": -2140
+     },
+     {
+      "kind": "bridge",
+      "name": "Holme Avenue",
+      "what": "secondary",
+      "s": -2131
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -2125
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -1480
+     },
+     {
+      "kind": "bridge",
+      "name": "Rhawn Street",
+      "what": "secondary",
+      "s": -1473
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -1466
+     },
+     {
+      "kind": "joins",
+      "name": "Sandy Run",
+      "what": "stream",
+      "s": -1065
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -98
+     },
+     {
+      "kind": "bridge",
+      "name": "Rhawn Street",
+      "what": "secondary",
+      "s": -92
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -88
+     },
+     {
+      "kind": "bridge",
+      "name": "Pennypack Trail",
+      "what": "cycleway",
+      "s": 47
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 566
+     },
+     {
+      "kind": "bridge",
+      "name": "Welsh Road",
+      "what": "tertiary",
+      "s": 576
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 584
+     },
+     {
+      "kind": "joins",
+      "name": "Wooden Bridge Run",
+      "what": "stream",
+      "s": 1148
+     },
+     {
+      "kind": "joins",
+      "name": "Pennypack Creek",
+      "what": "river",
+      "s": 1148
+     }
+    ],
+    "error": null,
+    "ok": true,
+    "why": null,
+    "up": 1000,
+    "joinM": null
+   },
+   "p1": {
+    "pass": true,
+    "why": null,
+    "boxCells": 2377364,
+    "maxHalfWidthM": 340,
+    "edgeLow": 0,
+    "widened": 15,
+    "corridorM2": 968692,
+    "upM": 1000,
+    "downM": 2472,
+    "entrySide": "west",
+    "crossBack": 0,
+    "ringCross": 0,
+    "sectionCheck": {
+     "gauge": [
+      5
+     ],
+     "outlet": [
+      3
+     ]
+    },
+    "edge": {
+     "side": "west",
+     "inflowInFromSideM": 0,
+     "crossing": {
+      "offFromInflowM": 0,
+      "chainageM": -958
+     },
+     "inflowInRing": true,
+     "ok": true
+    },
+    "holdMin": 350,
+    "totalH": 29.17,
+    "steps": 3,
+    "stepFlowsM3s": [
+     227.384,
+     120.095,
+     63.43
+    ],
+    "nMeasurements": 104,
+    "peakref": {
+     "file": "C:\\Users\\kylew\\FloodSim-c5\\benchmarks\\cycles\\c5\\screen\\peakref.json",
+     "nPeaks": 27,
+     "directHigh": 1
+    },
+    "hTop": 10.122,
+    "ghRange": [
+     7.120128,
+     10.122
+    ],
+    "gpuH": {
+     "est": 0.26,
+     "lo": 0.19,
+     "hi": 0.41
+    }
+   }
+  }
+ ]
+}

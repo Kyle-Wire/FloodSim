@@ -1,0 +1,958 @@
+{
+ "exp": "FloodSim/EXP-2026-519",
+ "bucket": "DEV",
+ "tier": "T2",
+ "region": "new-york-ny",
+ "capability": "new-york-ny.flood-compound",
+ "approval": "standing approval 12 Dec (coordinator)",
+ "run_id": null,
+ "run_id_note": "CHI tools/os not on THE-COW: followed by hand",
+ "input": {
+  "file": "C:/Users/kylew/sparc-scratch/core/exp706a1/raw/edgemere-B.inp",
+  "sha256": "fe923cc1206ff23603988e99931bf8e804268e830485a6371576e668fc348c76",
+  "build": "FloodSim claude/project-thread-fsgkde f067f6f, EXP-706 A1 T0 build B"
+ },
+ "table": {
+  "x1": {
+   "tide_only_m": 1.5314,
+   "tide_rain_m": 1.6036,
+   "added_in": 2.84,
+   "cont_dry_pct": -0.684,
+   "cont_wet_pct": -0.385
+  },
+  "x08": {
+   "tide_only_m": 1.521,
+   "tide_rain_m": 1.6033,
+   "added_in": 3.24,
+   "cont_dry_pct": -0.708,
+   "cont_wet_pct": -0.355
+  },
+  "x2": {
+   "tide_only_m": 1.5491,
+   "tide_rain_m": 1.6046,
+   "added_in": 2.19,
+   "cont_dry_pct": -0.418,
+   "cont_wet_pct": -0.316
+  },
+  "flap_x1": {
+   "tide_only_m": 1.5059,
+   "tide_rain_m": 1.602,
+   "added_in": 3.78,
+   "cont_dry_pct": -0.773,
+   "cont_wet_pct": -0.399
+  }
+ },
+ "added_in": {
+  "x1": 2.84,
+  "x08": 3.24,
+  "x2": 2.19
+ },
+ "largest_abs_continuity_pct": 0.708,
+ "pass_line_outcome": "PASS: rain is testable, T3 EXP-2026-520 may queue once approved",
+ "exp516_added_in": {
+  "x1": 3.08,
+  "x08": 3.77,
+  "x2": 2.18
+ },
+ "tide_only_rise_vs_516_m": 0.0058,
+ "network": {
+  "kept_nodes": 111,
+  "outfalls": [
+   [
+    "O157X",
+    "gated tide"
+   ],
+   [
+    "O343X",
+    "open tide"
+   ],
+   [
+    "O341X",
+    "open tide"
+   ],
+   [
+    "O331X",
+    "open tide"
+   ]
+  ],
+  "diag": {
+   "kept": {
+    "J331": true,
+    "J341": true,
+    "J17": false,
+    "O331X": true,
+    "O341X": true,
+    "O17X": false
+   },
+   "pocketTree": {
+    "J331": true,
+    "J341": true,
+    "J17": false,
+    "O331X": true,
+    "O341X": true,
+    "O17X": false
+   },
+   "pocketTreeNodes": 111,
+   "pocketTreeOutfalls": [
+    "O331X",
+    "O157X",
+    "O341X",
+    "O343X"
+   ],
+   "grates": 67,
+   "gratesBelowRim03": []
+  },
+  "grates_on_kept_nodes": 133,
+  "grates_on_kept_nodes_gt_0p3_below_rim": 0
+ },
+ "dropped_tide": [
+  {
+   "time": "2025-10-30T12:12:00+00:00",
+   "raw": -0.4724,
+   "filled": 0.1362
+  },
+  {
+   "time": "2025-10-30T12:18:00+00:00",
+   "raw": 0.125,
+   "filled": 0.1229
+  }
+ ],
+ "rain_total_mm": 45.00925999609749,
+ "independent_check": {
+  "experiment": "EXP-2026-519",
+  "by": "independent verifier",
+  "window": "2025-10-30T12:00Z to 2025-10-31T00:00Z",
+  "inputSha256ok": true,
+  "tide": {
+   "dropped": [
+    [
+     "2025-10-30T12:12:00+00:00",
+     -0.4724,
+     0.1362
+    ],
+    [
+     "2025-10-30T12:18:00+00:00",
+     0.125,
+     0.1229
+    ]
+   ],
+   "start_m": 0.1768,
+   "peak_m": 1.5911,
+   "peakAt": "2025-10-30T19:54:00.000Z"
+  },
+  "cases": {
+   "x1_none": {
+    "pocketPeak_m": 1.5314,
+    "pocketPeakAt": "20:08:56Z",
+    "restPeak_m": 1.5465,
+    "restPeakAt": "20:06:19Z",
+    "continuityPct": -0.684,
+    "continuity": {
+     "pct": -0.684,
+     "extInflow_ML": 2.271,
+     "extOutflow_ML": 2.271,
+     "flooding_ML": 0,
+     "init_ML": 2.001,
+     "final_ML": 2.03
+    },
+    "runoffIn_m3": 0,
+    "endT": 43199.5,
+    "nLinks": 107,
+    "outfalls": {
+     "O157X": "tide behind gate",
+     "O343X": "open tide",
+     "O341X": "open tide",
+     "O331X": "open tide"
+    }
+   },
+   "x1_rain": {
+    "pocketPeak_m": 1.6045,
+    "pocketPeakAt": "20:02:32Z",
+    "restPeak_m": 1.6045,
+    "restPeakAt": "20:02:33Z",
+    "continuityPct": -0.384,
+    "continuity": {
+     "pct": -0.384,
+     "extInflow_ML": 5.622,
+     "extOutflow_ML": 5.622,
+     "flooding_ML": 0,
+     "init_ML": 2.001,
+     "final_ML": 2.03
+    },
+    "runoffIn_m3": 5003,
+    "endT": 43199.5,
+    "nLinks": 107,
+    "outfalls": {
+     "O157X": "tide behind gate",
+     "O343X": "open tide",
+     "O341X": "open tide",
+     "O331X": "open tide"
+    }
+   },
+   "x2_none": {
+    "pocketPeak_m": 1.5491,
+    "pocketPeakAt": "20:05:47Z",
+    "restPeak_m": 1.5584,
+    "restPeakAt": "20:03:23Z",
+    "continuityPct": -0.425,
+    "continuity": {
+     "pct": -0.425,
+     "extInflow_ML": 3.953,
+     "extOutflow_ML": 3.963,
+     "flooding_ML": 0,
+     "init_ML": 5.17,
+     "final_ML": 5.199
+    },
+    "runoffIn_m3": 0,
+    "endT": 43199.898,
+    "nLinks": 107,
+    "outfalls": {
+     "O157X": "tide behind gate",
+     "O343X": "open tide",
+     "O341X": "open tide",
+     "O331X": "open tide"
+    }
+   },
+   "x2_rain": {
+    "pocketPeak_m": 1.6057,
+    "pocketPeakAt": "20:01:17Z",
+    "restPeak_m": 1.6057,
+    "restPeakAt": "20:00:00Z",
+    "continuityPct": -0.315,
+    "continuity": {
+     "pct": -0.315,
+     "extInflow_ML": 6.896,
+     "extOutflow_ML": 6.906,
+     "flooding_ML": 0,
+     "init_ML": 5.17,
+     "final_ML": 5.198
+    },
+    "runoffIn_m3": 5003,
+    "endT": 43199.449,
+    "nLinks": 107,
+    "outfalls": {
+     "O157X": "tide behind gate",
+     "O343X": "open tide",
+     "O341X": "open tide",
+     "O331X": "open tide"
+    }
+   },
+   "x08_none": {
+    "pocketPeak_m": 1.521,
+    "pocketPeakAt": "20:10:41Z",
+    "restPeak_m": 1.535,
+    "restPeakAt": "20:07:58Z",
+    "continuityPct": -0.708,
+    "continuity": {
+     "pct": -0.708,
+     "extInflow_ML": 2.001,
+     "extOutflow_ML": 2.001,
+     "flooding_ML": 0,
+     "init_ML": 1.468,
+     "final_ML": 1.493
+    },
+    "runoffIn_m3": 0,
+    "endT": 43199.5,
+    "nLinks": 107,
+    "outfalls": {
+     "O157X": "tide behind gate",
+     "O343X": "open tide",
+     "O341X": "open tide",
+     "O331X": "open tide"
+    }
+   },
+   "x08_rain": {
+    "pocketPeak_m": 1.6041,
+    "pocketPeakAt": "20:03:51Z",
+    "restPeak_m": 1.6041,
+    "restPeakAt": "20:03:52Z",
+    "continuityPct": -0.353,
+    "continuity": {
+     "pct": -0.353,
+     "extInflow_ML": 5.486,
+     "extOutflow_ML": 5.485,
+     "flooding_ML": 0,
+     "init_ML": 1.468,
+     "final_ML": 1.493
+    },
+    "runoffIn_m3": 5003,
+    "endT": 43199.5,
+    "nLinks": 107,
+    "outfalls": {
+     "O157X": "tide behind gate",
+     "O343X": "open tide",
+     "O341X": "open tide",
+     "O331X": "open tide"
+    }
+   },
+   "sx2box_none": {
+    "pocketPeak_m": 1.5491,
+    "pocketPeakAt": "20:05:50Z",
+    "restPeak_m": 1.5583,
+    "restPeakAt": "20:03:23Z",
+    "continuityPct": -0.327,
+    "continuity": {
+     "pct": -0.327,
+     "extInflow_ML": 4.224,
+     "extOutflow_ML": 4.235,
+     "flooding_ML": 0,
+     "init_ML": 7.103,
+     "final_ML": 7.128
+    },
+    "runoffIn_m3": 0,
+    "endT": 43199.841,
+    "nLinks": 107,
+    "outfalls": {
+     "O157X": "tide behind gate",
+     "O343X": "open tide",
+     "O341X": "open tide",
+     "O331X": "open tide"
+    }
+   },
+   "sx2box_rain": {
+    "pocketPeak_m": 1.6057,
+    "pocketPeakAt": "20:00:44Z",
+    "restPeak_m": 1.6057,
+    "restPeakAt": "20:00:00Z",
+    "continuityPct": -0.252,
+    "continuity": {
+     "pct": -0.252,
+     "extInflow_ML": 7.176,
+     "extOutflow_ML": 7.186,
+     "flooding_ML": 0,
+     "init_ML": 7.103,
+     "final_ML": 7.129
+    },
+    "runoffIn_m3": 5003,
+    "endT": 43199.449,
+    "nLinks": 107,
+    "outfalls": {
+     "O157X": "tide behind gate",
+     "O343X": "open tide",
+     "O341X": "open tide",
+     "O331X": "open tide"
+    }
+   },
+   "sflap_none": {
+    "pocketPeak_m": 1.5059,
+    "pocketPeakAt": "20:12:30Z",
+    "restPeak_m": 1.5208,
+    "restPeakAt": "20:09:18Z",
+    "continuityPct": -0.773,
+    "continuity": {
+     "pct": -0.773,
+     "extInflow_ML": 1.801,
+     "extOutflow_ML": 1.802,
+     "flooding_ML": 0,
+     "init_ML": 2.001,
+     "final_ML": 2.029
+    },
+    "runoffIn_m3": 0,
+    "endT": 43199.265,
+    "nLinks": 107,
+    "outfalls": {
+     "O157X": "tide behind gate",
+     "O343X": "open tide",
+     "O341X": "open tide",
+     "O331X": "tide behind gate"
+    }
+   },
+   "sflap_rain": {
+    "pocketPeak_m": 1.6026,
+    "pocketPeakAt": "20:02:54Z",
+    "restPeak_m": 1.6026,
+    "restPeakAt": "20:02:55Z",
+    "continuityPct": -0.397,
+    "continuity": {
+     "pct": -0.397,
+     "extInflow_ML": 5.397,
+     "extOutflow_ML": 5.398,
+     "flooding_ML": 0,
+     "init_ML": 2.001,
+     "final_ML": 2.029
+    },
+    "runoffIn_m3": 5003,
+    "endT": 43199.676999999996,
+    "nLinks": 107,
+    "outfalls": {
+     "O157X": "tide behind gate",
+     "O343X": "open tide",
+     "O341X": "open tide",
+     "O331X": "tide behind gate"
+    }
+   }
+  },
+  "added_in": {
+   "x1": 2.878,
+   "x2": 2.228,
+   "x08": 3.272,
+   "sx2box": 2.228,
+   "sflap": 3.807
+  },
+  "maxAbsContinuityMain6": 0.708,
+  "verdict": "PASS",
+  "membership": {
+   "J331": {
+    "kept": true,
+    "pocketTree": true
+   },
+   "J341": {
+    "kept": true,
+    "pocketTree": true
+   },
+   "J17": {
+    "kept": false,
+    "pocketTree": false
+   },
+   "O331X": {
+    "kept": true,
+    "pocketTree": true
+   },
+   "O341X": {
+    "kept": true,
+    "pocketTree": true
+   },
+   "O17X": {
+    "kept": false,
+    "pocketTree": false
+   }
+  },
+  "keptNodes": 111,
+  "keptJunctions": 107,
+  "keptOutfalls": {
+   "O157X": "NORMAL gate YES",
+   "O343X": "FREE gate NO",
+   "O341X": "FREE gate NO",
+   "O331X": "FREE gate NO"
+  },
+  "pocketTreeOutfalls": [
+   "O157X",
+   "O331X",
+   "O341X",
+   "O343X"
+  ],
+  "lowGroundGrateInlets": 67,
+  "lowGroundGrates": 71,
+  "grateInletsOnKept": 67,
+  "gratesBelowRimBy03": 0,
+  "gratesBelowRimList": []
+ },
+ "runs": {
+  "x1_none": {
+   "pocketPeak_m": 1.5314,
+   "pocketPeakAt": "20:08Z",
+   "restPeak_m": 1.5465,
+   "restPeakAt": "20:06Z",
+   "runoff_m3": 0,
+   "spill_m3": 0,
+   "continuityPct": -0.684,
+   "continuity": {
+    "externalInflow": 2.271,
+    "dryWeatherInflow": 0,
+    "externalOutflow": 2.272,
+    "flooding": 0,
+    "initialStored": 2.001,
+    "finalStored": 2.03,
+    "errorPct": -0.684
+   },
+   "nodes": 111,
+   "outfalls": [
+    [
+     "O157X",
+     "gated tide"
+    ],
+    [
+     "O343X",
+     "open tide"
+    ],
+    [
+     "O341X",
+     "open tide"
+    ],
+    [
+     "O331X",
+     "open tide"
+    ]
+   ],
+   "diag": {
+    "kept": {
+     "J331": true,
+     "J341": true,
+     "J17": false,
+     "O331X": true,
+     "O341X": true,
+     "O17X": false
+    },
+    "pocketTree": {
+     "J331": true,
+     "J341": true,
+     "J17": false,
+     "O331X": true,
+     "O341X": true,
+     "O17X": false
+    },
+    "pocketTreeNodes": 111,
+    "pocketTreeOutfalls": [
+     "O331X",
+     "O157X",
+     "O341X",
+     "O343X"
+    ],
+    "grates": 67,
+    "gratesBelowRim03": []
+   }
+  },
+  "x1_rain": {
+   "pocketPeak_m": 1.6036,
+   "pocketPeakAt": "20:02Z",
+   "restPeak_m": 1.6036,
+   "restPeakAt": "20:02Z",
+   "runoff_m3": 5003,
+   "spill_m3": 0,
+   "continuityPct": -0.385,
+   "continuity": {
+    "externalInflow": 5.594,
+    "dryWeatherInflow": 0,
+    "externalOutflow": 5.594,
+    "flooding": 0,
+    "initialStored": 2.001,
+    "finalStored": 2.03,
+    "errorPct": -0.385
+   },
+   "nodes": 111,
+   "outfalls": [
+    [
+     "O157X",
+     "gated tide"
+    ],
+    [
+     "O343X",
+     "open tide"
+    ],
+    [
+     "O341X",
+     "open tide"
+    ],
+    [
+     "O331X",
+     "open tide"
+    ]
+   ],
+   "diag": {
+    "kept": {
+     "J331": true,
+     "J341": true,
+     "J17": false,
+     "O331X": true,
+     "O341X": true,
+     "O17X": false
+    },
+    "pocketTree": {
+     "J331": true,
+     "J341": true,
+     "J17": false,
+     "O331X": true,
+     "O341X": true,
+     "O17X": false
+    },
+    "pocketTreeNodes": 111,
+    "pocketTreeOutfalls": [
+     "O331X",
+     "O157X",
+     "O341X",
+     "O343X"
+    ],
+    "grates": 67,
+    "gratesBelowRim03": []
+   },
+   "added_in": 2.84
+  },
+  "x08_none": {
+   "pocketPeak_m": 1.521,
+   "pocketPeakAt": "20:10Z",
+   "restPeak_m": 1.535,
+   "restPeakAt": "20:07Z",
+   "runoff_m3": 0,
+   "spill_m3": 0,
+   "continuityPct": -0.708,
+   "continuity": {
+    "externalInflow": 2.001,
+    "dryWeatherInflow": 0,
+    "externalOutflow": 2.001,
+    "flooding": 0,
+    "initialStored": 1.468,
+    "finalStored": 1.493,
+    "errorPct": -0.708
+   },
+   "nodes": 111,
+   "outfalls": [
+    [
+     "O157X",
+     "gated tide"
+    ],
+    [
+     "O343X",
+     "open tide"
+    ],
+    [
+     "O341X",
+     "open tide"
+    ],
+    [
+     "O331X",
+     "open tide"
+    ]
+   ],
+   "diag": {
+    "kept": {
+     "J331": true,
+     "J341": true,
+     "J17": false,
+     "O331X": true,
+     "O341X": true,
+     "O17X": false
+    },
+    "pocketTree": {
+     "J331": true,
+     "J341": true,
+     "J17": false,
+     "O331X": true,
+     "O341X": true,
+     "O17X": false
+    },
+    "pocketTreeNodes": 111,
+    "pocketTreeOutfalls": [
+     "O331X",
+     "O157X",
+     "O341X",
+     "O343X"
+    ],
+    "grates": 67,
+    "gratesBelowRim03": []
+   }
+  },
+  "x08_rain": {
+   "pocketPeak_m": 1.6033,
+   "pocketPeakAt": "20:04Z",
+   "restPeak_m": 1.6033,
+   "restPeakAt": "20:04Z",
+   "runoff_m3": 5003,
+   "spill_m3": 0,
+   "continuityPct": -0.355,
+   "continuity": {
+    "externalInflow": 5.464,
+    "dryWeatherInflow": 0,
+    "externalOutflow": 5.464,
+    "flooding": 0,
+    "initialStored": 1.468,
+    "finalStored": 1.493,
+    "errorPct": -0.355
+   },
+   "nodes": 111,
+   "outfalls": [
+    [
+     "O157X",
+     "gated tide"
+    ],
+    [
+     "O343X",
+     "open tide"
+    ],
+    [
+     "O341X",
+     "open tide"
+    ],
+    [
+     "O331X",
+     "open tide"
+    ]
+   ],
+   "diag": {
+    "kept": {
+     "J331": true,
+     "J341": true,
+     "J17": false,
+     "O331X": true,
+     "O341X": true,
+     "O17X": false
+    },
+    "pocketTree": {
+     "J331": true,
+     "J341": true,
+     "J17": false,
+     "O331X": true,
+     "O341X": true,
+     "O17X": false
+    },
+    "pocketTreeNodes": 111,
+    "pocketTreeOutfalls": [
+     "O331X",
+     "O157X",
+     "O341X",
+     "O343X"
+    ],
+    "grates": 67,
+    "gratesBelowRim03": []
+   },
+   "added_in": 3.24
+  },
+  "x2_none": {
+   "pocketPeak_m": 1.5491,
+   "pocketPeakAt": "20:05Z",
+   "restPeak_m": 1.5584,
+   "restPeakAt": "20:03Z",
+   "runoff_m3": 0,
+   "spill_m3": 0,
+   "continuityPct": -0.418,
+   "continuity": {
+    "externalInflow": 3.952,
+    "dryWeatherInflow": 0,
+    "externalOutflow": 3.961,
+    "flooding": 0,
+    "initialStored": 5.17,
+    "finalStored": 5.199,
+    "errorPct": -0.418
+   },
+   "nodes": 111,
+   "outfalls": [
+    [
+     "O157X",
+     "gated tide"
+    ],
+    [
+     "O343X",
+     "open tide"
+    ],
+    [
+     "O341X",
+     "open tide"
+    ],
+    [
+     "O331X",
+     "open tide"
+    ]
+   ],
+   "diag": {
+    "kept": {
+     "J331": true,
+     "J341": true,
+     "J17": false,
+     "O331X": true,
+     "O341X": true,
+     "O17X": false
+    },
+    "pocketTree": {
+     "J331": true,
+     "J341": true,
+     "J17": false,
+     "O331X": true,
+     "O341X": true,
+     "O17X": false
+    },
+    "pocketTreeNodes": 111,
+    "pocketTreeOutfalls": [
+     "O331X",
+     "O157X",
+     "O341X",
+     "O343X"
+    ],
+    "grates": 67,
+    "gratesBelowRim03": []
+   }
+  },
+  "x2_rain": {
+   "pocketPeak_m": 1.6046,
+   "pocketPeakAt": "20:01Z",
+   "restPeak_m": 1.6046,
+   "restPeakAt": "20:01Z",
+   "runoff_m3": 5003,
+   "spill_m3": 0,
+   "continuityPct": -0.316,
+   "continuity": {
+    "externalInflow": 6.874,
+    "dryWeatherInflow": 0,
+    "externalOutflow": 6.884,
+    "flooding": 0,
+    "initialStored": 5.17,
+    "finalStored": 5.198,
+    "errorPct": -0.316
+   },
+   "nodes": 111,
+   "outfalls": [
+    [
+     "O157X",
+     "gated tide"
+    ],
+    [
+     "O343X",
+     "open tide"
+    ],
+    [
+     "O341X",
+     "open tide"
+    ],
+    [
+     "O331X",
+     "open tide"
+    ]
+   ],
+   "diag": {
+    "kept": {
+     "J331": true,
+     "J341": true,
+     "J17": false,
+     "O331X": true,
+     "O341X": true,
+     "O17X": false
+    },
+    "pocketTree": {
+     "J331": true,
+     "J341": true,
+     "J17": false,
+     "O331X": true,
+     "O341X": true,
+     "O17X": false
+    },
+    "pocketTreeNodes": 111,
+    "pocketTreeOutfalls": [
+     "O331X",
+     "O157X",
+     "O341X",
+     "O343X"
+    ],
+    "grates": 67,
+    "gratesBelowRim03": []
+   },
+   "added_in": 2.19
+  },
+  "flap_x1_none": {
+   "pocketPeak_m": 1.5059,
+   "pocketPeakAt": "20:12Z",
+   "restPeak_m": 1.5208,
+   "restPeakAt": "20:09Z",
+   "runoff_m3": 0,
+   "spill_m3": 0,
+   "continuityPct": -0.773,
+   "continuity": {
+    "externalInflow": 1.801,
+    "dryWeatherInflow": 0,
+    "externalOutflow": 1.802,
+    "flooding": 0,
+    "initialStored": 2.001,
+    "finalStored": 2.029,
+    "errorPct": -0.773
+   },
+   "nodes": 111,
+   "outfalls": [
+    [
+     "O157X",
+     "gated tide"
+    ],
+    [
+     "O343X",
+     "open tide"
+    ],
+    [
+     "O341X",
+     "open tide"
+    ],
+    [
+     "O331X",
+     "gated tide"
+    ]
+   ],
+   "diag": {
+    "kept": {
+     "J331": true,
+     "J341": true,
+     "J17": false,
+     "O331X": true,
+     "O341X": true,
+     "O17X": false
+    },
+    "pocketTree": {
+     "J331": true,
+     "J341": true,
+     "J17": false,
+     "O331X": true,
+     "O341X": true,
+     "O17X": false
+    },
+    "pocketTreeNodes": 111,
+    "pocketTreeOutfalls": [
+     "O331X",
+     "O157X",
+     "O341X",
+     "O343X"
+    ],
+    "grates": 67,
+    "gratesBelowRim03": []
+   }
+  },
+  "flap_x1_rain": {
+   "pocketPeak_m": 1.602,
+   "pocketPeakAt": "20:03Z",
+   "restPeak_m": 1.602,
+   "restPeakAt": "20:03Z",
+   "runoff_m3": 5003,
+   "spill_m3": 0,
+   "continuityPct": -0.399,
+   "continuity": {
+    "externalInflow": 5.373,
+    "dryWeatherInflow": 0,
+    "externalOutflow": 5.374,
+    "flooding": 0,
+    "initialStored": 2.001,
+    "finalStored": 2.029,
+    "errorPct": -0.399
+   },
+   "nodes": 111,
+   "outfalls": [
+    [
+     "O157X",
+     "gated tide"
+    ],
+    [
+     "O343X",
+     "open tide"
+    ],
+    [
+     "O341X",
+     "open tide"
+    ],
+    [
+     "O331X",
+     "gated tide"
+    ]
+   ],
+   "diag": {
+    "kept": {
+     "J331": true,
+     "J341": true,
+     "J17": false,
+     "O331X": true,
+     "O341X": true,
+     "O17X": false
+    },
+    "pocketTree": {
+     "J331": true,
+     "J341": true,
+     "J17": false,
+     "O331X": true,
+     "O341X": true,
+     "O17X": false
+    },
+    "pocketTreeNodes": 111,
+    "pocketTreeOutfalls": [
+     "O331X",
+     "O157X",
+     "O341X",
+     "O343X"
+    ],
+    "grates": 67,
+    "gratesBelowRim03": []
+   },
+   "added_in": 3.78
+  }
+ }
+}

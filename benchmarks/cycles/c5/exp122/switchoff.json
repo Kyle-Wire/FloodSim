@@ -1,0 +1,9 @@
+{
+ "experiment": "FloodSim/EXP-2026-122",
+ "made": "2026-12-16T07:44:15Z",
+ "check": "RT_STEP_ORDER unset: exp121/build.mjs --site 01410784 --dx 2 (with the changed rt3/build.mjs) into a scratch projects folder, compared with the 'RT-3 01410784 A peaks' project EXP-121 built and ran",
+ "rt1JsonIdenticalExceptMade": true,
+ "projectJsonIdentical": true,
+ "analysisGeojsonIdentical": true,
+ "withOptIn": "exp122/build.mjs project differs from EXP-121's only in inputs.steadyTest (steps [[3.511,300],[14.611,900]], fill 3.511 m3/s 10 h, settle cap 42 h) and its name ('RT-3 01410784 A peaks rising'); analysis.geojson identical"
+}

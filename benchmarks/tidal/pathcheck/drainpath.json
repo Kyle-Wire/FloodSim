@@ -1,0 +1,1376 @@
+{
+ "peaks_m": {
+  "14 Nov 2024": 1.53,
+  "19 Apr 2026": 1.542
+ },
+ "low_m": {
+  "14 Nov 2024": -0.802,
+  "19 Apr 2026": -0.972
+ },
+ "sensors": [
+  {
+   "box": "beach84",
+   "sensor": "Q - Beach 84 St",
+   "ground": 1.023,
+   "onset": 1.121,
+   "nearest_basin": {
+    "id": "CB405791",
+    "m": 88,
+    "rim": 1.7
+   },
+   "lowest_basin_60m": null,
+   "city_outfalls": [
+    {
+     "id": "ROC-657",
+     "type": "MS4",
+     "size": "11' X 4' 6\"",
+     "m": 104,
+     "to": "GRASS HASSOCK CHANNEL"
+    },
+    {
+     "id": "ROC-656",
+     "type": "MS4",
+     "size": "18\" DIA",
+     "m": 237,
+     "to": "JAMAICA BAY, EASTERN, AND TRIBS (QUEENS)"
+    }
+   ],
+   "ceiling_in": {
+    "14 Nov 2024": 20.0,
+    "19 Apr 2026": 20.4
+   },
+   "net": {
+    "est": {
+     "nearest": {
+      "node": "J91",
+      "pipes": 6,
+      "path_m": 409,
+      "sill": -0.89,
+      "lowest_invert": -2.99,
+      "D": 0.9,
+      "out": "O49X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": -0.64,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 73,
+      "rim": 1.21,
+      "street_level": 1.221
+     },
+     "best": {
+      "node": "J91",
+      "pipes": 6,
+      "path_m": 409,
+      "sill": -0.89,
+      "lowest_invert": -2.99,
+      "D": 0.9,
+      "out": "O49X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": -0.64,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 73,
+      "rim": 1.21,
+      "street_level": 1.221
+     },
+     "drain_onset": 1.221,
+     "seen_minus_drain_in": -3.9,
+     "fill": {
+      "14 Nov 2024": {
+       "depth_in": 16.5,
+       "grates": 1,
+       "tide_when_wet": 1.29
+      },
+      "19 Apr 2026": {
+       "depth_in": 15.8,
+       "grates": 1,
+       "tide_when_wet": 1.3
+      }
+     }
+    },
+    "city": {
+     "nearest": {
+      "node": "J119",
+      "pipes": 4,
+      "path_m": 257,
+      "sill": -0.07,
+      "lowest_invert": -2.46,
+      "D": 0.45,
+      "out": "O98X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": -1.62,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 88,
+      "rim": 1.7,
+      "street_level": 1.747
+     },
+     "best": {
+      "node": "J99",
+      "pipes": 3,
+      "path_m": 227,
+      "sill": -1.33,
+      "lowest_invert": -2.46,
+      "D": 0.9,
+      "out": "O98X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": -1.62,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 91,
+      "rim": 1.62,
+      "street_level": 1.621
+     },
+     "drain_onset": 1.621,
+     "seen_minus_drain_in": -19.7,
+     "fill": {
+      "14 Nov 2024": {
+       "depth_in": 0.0,
+       "grates": 0,
+       "tide_when_wet": null
+      },
+      "19 Apr 2026": {
+       "depth_in": 0.0,
+       "grates": 0,
+       "tide_when_wet": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "box": "beach84",
+   "sensor": "Q - Beach 84 St (2)",
+   "ground": 0.955,
+   "onset": 1.077,
+   "nearest_basin": {
+    "id": "CB405780",
+    "m": 114,
+    "rim": 1.289
+   },
+   "lowest_basin_60m": null,
+   "city_outfalls": [
+    {
+     "id": "ROC-657",
+     "type": "MS4",
+     "size": "11' X 4' 6\"",
+     "m": 67,
+     "to": "GRASS HASSOCK CHANNEL"
+    },
+    {
+     "id": "ROC-656",
+     "type": "MS4",
+     "size": "18\" DIA",
+     "m": 244,
+     "to": "JAMAICA BAY, EASTERN, AND TRIBS (QUEENS)"
+    }
+   ],
+   "ceiling_in": {
+    "14 Nov 2024": 22.6,
+    "19 Apr 2026": 23.1
+   },
+   "net": {
+    "est": {
+     "nearest": {
+      "node": "J91",
+      "pipes": 6,
+      "path_m": 409,
+      "sill": -0.89,
+      "lowest_invert": -2.99,
+      "D": 0.9,
+      "out": "O49X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": -0.64,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 36,
+      "rim": 1.21,
+      "street_level": 1.221
+     },
+     "best": {
+      "node": "J91",
+      "pipes": 6,
+      "path_m": 409,
+      "sill": -0.89,
+      "lowest_invert": -2.99,
+      "D": 0.9,
+      "out": "O49X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": -0.64,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 36,
+      "rim": 1.21,
+      "street_level": 1.221
+     },
+     "drain_onset": 1.221,
+     "seen_minus_drain_in": -5.7,
+     "fill": {
+      "14 Nov 2024": {
+       "depth_in": 19.2,
+       "grates": 1,
+       "tide_when_wet": 1.24
+      },
+      "19 Apr 2026": {
+       "depth_in": 18.4,
+       "grates": 1,
+       "tide_when_wet": 1.24
+      }
+     }
+    },
+    "city": {
+     "nearest": {
+      "node": "J93",
+      "pipes": 6,
+      "path_m": 257,
+      "sill": -0.44,
+      "lowest_invert": -2.0,
+      "D": 0.525,
+      "out": "O95X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": -0.64,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 115,
+      "rim": 1.29,
+      "street_level": 1.7
+     },
+     "best": {
+      "node": "J99",
+      "pipes": 3,
+      "path_m": 227,
+      "sill": -1.33,
+      "lowest_invert": -2.46,
+      "D": 0.9,
+      "out": "O98X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": -1.62,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 128,
+      "rim": 1.62,
+      "street_level": 1.621
+     },
+     "drain_onset": 1.621,
+     "seen_minus_drain_in": -21.4,
+     "fill": {
+      "14 Nov 2024": {
+       "depth_in": 0.0,
+       "grates": 0,
+       "tide_when_wet": null
+      },
+      "19 Apr 2026": {
+       "depth_in": 0.0,
+       "grates": 0,
+       "tide_when_wet": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "box": "arverne",
+   "sensor": "Q - Beach Chn Dr/ Beach 59th St",
+   "ground": 1.193,
+   "onset": 1.231,
+   "nearest_basin": {
+    "id": "CB492479",
+    "m": 4,
+    "rim": 1.166
+   },
+   "lowest_basin_60m": {
+    "id": "CB492479",
+    "m": 4,
+    "rim": 1.166
+   },
+   "city_outfalls": [
+    {
+     "id": "ROC-636",
+     "type": "MS4",
+     "size": "DBL 7' X 4'",
+     "m": 128,
+     "to": "SOMMERVILLE BASIN"
+    },
+    {
+     "id": "ROC-688",
+     "type": "MS4",
+     "size": "13' X 5' FTRC",
+     "m": 199,
+     "to": "SOMMERVILLE BASIN"
+    }
+   ],
+   "ceiling_in": {
+    "14 Nov 2024": 13.3,
+    "19 Apr 2026": 13.8
+   },
+   "net": {
+    "est": {
+     "nearest": {
+      "node": "J148",
+      "pipes": 9,
+      "path_m": 565,
+      "sill": -0.58,
+      "lowest_invert": -3.43,
+      "D": 0.75,
+      "out": "O19X",
+      "tidal": false,
+      "gated": true,
+      "offsite": true,
+      "out_cell_z": null,
+      "out_on_water": false,
+      "grates": 1,
+      "m": 3,
+      "rim": 1.37,
+      "street_level": 1.374
+     },
+     "best": {
+      "node": "J135",
+      "pipes": 1,
+      "path_m": 21,
+      "sill": 0.03,
+      "lowest_invert": -0.07,
+      "D": 0.3,
+      "out": "O135X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": -1.62,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 397,
+      "rim": 1.53,
+      "street_level": 1.701
+     },
+     "drain_onset": 1.701,
+     "seen_minus_drain_in": -18.5,
+     "fill": {
+      "14 Nov 2024": {
+       "depth_in": 0.0,
+       "grates": 0,
+       "tide_when_wet": null
+      },
+      "19 Apr 2026": {
+       "depth_in": 0.0,
+       "grates": 0,
+       "tide_when_wet": null
+      }
+     }
+    },
+    "city": {
+     "nearest": {
+      "node": "J171",
+      "pipes": 16,
+      "path_m": 565,
+      "sill": -0.78,
+      "lowest_invert": -3.98,
+      "D": 0.75,
+      "out": "O27X",
+      "tidal": false,
+      "gated": true,
+      "offsite": true,
+      "out_cell_z": null,
+      "out_on_water": false,
+      "grates": 1,
+      "m": 4,
+      "rim": 1.17,
+      "street_level": 1.196
+     },
+     "best": {
+      "node": "J62",
+      "pipes": 7,
+      "path_m": 288,
+      "sill": -0.5,
+      "lowest_invert": -1.94,
+      "D": 0.75,
+      "out": "O161X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": -1.62,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 354,
+      "rim": 1.67,
+      "street_level": 1.788
+     },
+     "drain_onset": 1.788,
+     "seen_minus_drain_in": -21.9,
+     "fill": {
+      "14 Nov 2024": {
+       "depth_in": 0.0,
+       "grates": 0,
+       "tide_when_wet": null
+      },
+      "19 Apr 2026": {
+       "depth_in": 0.0,
+       "grates": 0,
+       "tide_when_wet": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "box": "edgemere",
+   "sensor": "Q - Beach 35 St/Beach Channel Dr",
+   "ground": 1.212,
+   "onset": 1.297,
+   "nearest_basin": {
+    "id": "CB486399",
+    "m": 6,
+    "rim": 1.136
+   },
+   "lowest_basin_60m": {
+    "id": "CB486399",
+    "m": 6,
+    "rim": 1.136
+   },
+   "city_outfalls": [
+    {
+     "id": "ROC-651",
+     "type": "MS4",
+     "size": "DBL 12' 9\" X 6'",
+     "m": 153,
+     "to": "GRASS HASSOCK CHANNEL"
+    },
+    {
+     "id": "ROC-670",
+     "type": "MS4",
+     "size": "9' X 4' FT",
+     "m": 225,
+     "to": "GRASS HASSOCK CHANNEL"
+    }
+   ],
+   "ceiling_in": {
+    "14 Nov 2024": 12.5,
+    "19 Apr 2026": 13.0
+   },
+   "net": {
+    "est": {
+     "nearest": {
+      "node": "J176",
+      "pipes": 6,
+      "path_m": 354,
+      "sill": -0.91,
+      "lowest_invert": -2.68,
+      "D": 0.675,
+      "out": "O165X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": 0.09,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 11,
+      "rim": 1.24,
+      "street_level": 1.243
+     },
+     "best": {
+      "node": "J176",
+      "pipes": 6,
+      "path_m": 354,
+      "sill": -0.91,
+      "lowest_invert": -2.68,
+      "D": 0.675,
+      "out": "O165X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": 0.09,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 11,
+      "rim": 1.24,
+      "street_level": 1.243
+     },
+     "drain_onset": 1.243,
+     "seen_minus_drain_in": 2.1,
+     "fill": {
+      "14 Nov 2024": {
+       "depth_in": 12.0,
+       "grates": 1,
+       "tide_when_wet": 1.24
+      },
+      "19 Apr 2026": {
+       "depth_in": 12.5,
+       "grates": 7,
+       "tide_when_wet": 1.24
+      }
+     }
+    },
+    "city": {
+     "nearest": {
+      "node": "J225",
+      "pipes": 11,
+      "path_m": 354,
+      "sill": -1.16,
+      "lowest_invert": -3.26,
+      "D": 0.75,
+      "out": "O343X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": 0.09,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 7,
+      "rim": 1.14,
+      "street_level": 1.243
+     },
+     "best": {
+      "node": "J225",
+      "pipes": 11,
+      "path_m": 354,
+      "sill": -1.16,
+      "lowest_invert": -3.26,
+      "D": 0.75,
+      "out": "O343X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": 0.09,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 7,
+      "rim": 1.14,
+      "street_level": 1.243
+     },
+     "drain_onset": 1.243,
+     "seen_minus_drain_in": 2.1,
+     "fill": {
+      "14 Nov 2024": {
+       "depth_in": 12.5,
+       "grates": 14,
+       "tide_when_wet": 1.24
+      },
+      "19 Apr 2026": {
+       "depth_in": 12.7,
+       "grates": 37,
+       "tide_when_wet": 1.24
+      }
+     }
+    }
+   }
+  },
+  {
+   "box": "edgemere",
+   "sensor": "Q - Beach Channel Dr/Beach 38th St",
+   "ground": 1.411,
+   "onset": 1.379,
+   "nearest_basin": {
+    "id": "CB486533",
+    "m": 2,
+    "rim": 1.184
+   },
+   "lowest_basin_60m": {
+    "id": "CB406496",
+    "m": 39,
+    "rim": 1.162
+   },
+   "city_outfalls": [
+    {
+     "id": "ROC-638",
+     "type": "MS4",
+     "size": "54\" DIA",
+     "m": 288,
+     "to": "GRASS HASSOCK CHANNEL"
+    },
+    {
+     "id": "ROC-651",
+     "type": "MS4",
+     "size": "DBL 12' 9\" X 6'",
+     "m": 326,
+     "to": "GRASS HASSOCK CHANNEL"
+    }
+   ],
+   "ceiling_in": {
+    "14 Nov 2024": 4.7,
+    "19 Apr 2026": 5.2
+   },
+   "net": {
+    "est": {
+     "nearest": {
+      "node": "J106",
+      "pipes": 5,
+      "path_m": 296,
+      "sill": -0.62,
+      "lowest_invert": -2.68,
+      "D": 0.675,
+      "out": "O165X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": 0.09,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 35,
+      "rim": 1.5,
+      "street_level": 1.547
+     },
+     "best": {
+      "node": "J161",
+      "pipes": 5,
+      "path_m": 298,
+      "sill": -0.79,
+      "lowest_invert": -2.68,
+      "D": 0.675,
+      "out": "O165X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": 0.09,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 147,
+      "rim": 1.41,
+      "street_level": 1.499
+     },
+     "drain_onset": 1.499,
+     "seen_minus_drain_in": -4.7,
+     "fill": {
+      "14 Nov 2024": {
+       "depth_in": 4.3,
+       "grates": 5,
+       "tide_when_wet": 1.44
+      },
+      "19 Apr 2026": {
+       "depth_in": 4.2,
+       "grates": 7,
+       "tide_when_wet": 1.44
+      }
+     }
+    },
+    "city": {
+     "nearest": {
+      "node": "J119",
+      "pipes": 12,
+      "path_m": 323,
+      "sill": -0.39,
+      "lowest_invert": -3.26,
+      "D": 0.375,
+      "out": "O343X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": 0.09,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 3,
+      "rim": 1.18,
+      "street_level": 1.411
+     },
+     "best": {
+      "node": "J119",
+      "pipes": 12,
+      "path_m": 323,
+      "sill": -0.39,
+      "lowest_invert": -3.26,
+      "D": 0.375,
+      "out": "O343X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": 0.09,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 3,
+      "rim": 1.18,
+      "street_level": 1.411
+     },
+     "drain_onset": 1.411,
+     "seen_minus_drain_in": -1.3,
+     "fill": {
+      "14 Nov 2024": {
+       "depth_in": 4.7,
+       "grates": 22,
+       "tide_when_wet": 1.44
+      },
+      "19 Apr 2026": {
+       "depth_in": 4.9,
+       "grates": 37,
+       "tide_when_wet": 1.44
+      }
+     }
+    }
+   }
+  },
+  {
+   "box": "broadchannel",
+   "sensor": "Q - Church Rd/E 6th Rd",
+   "ground": 0.859,
+   "onset": 1.332,
+   "nearest_basin": {
+    "id": "CB407807",
+    "m": 4,
+    "rim": 0.656
+   },
+   "lowest_basin_60m": {
+    "id": "CB407807",
+    "m": 4,
+    "rim": 0.656
+   },
+   "city_outfalls": [
+    {
+     "id": "ROC-705",
+     "type": "MS4",
+     "size": "15\" DIA",
+     "m": 199,
+     "to": "MARSH"
+    },
+    {
+     "id": "ROC-702",
+     "type": "MS4",
+     "size": "18\" DIA",
+     "m": 205,
+     "to": "MARSH"
+    }
+   ],
+   "ceiling_in": {
+    "14 Nov 2024": 26.4,
+    "19 Apr 2026": 26.9
+   },
+   "net": {
+    "est": {
+     "nearest": {
+      "node": "J40",
+      "pipes": 9,
+      "path_m": 353,
+      "sill": -1.14,
+      "lowest_invert": -3.82,
+      "D": 0.6,
+      "out": "O106X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": -0.37,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 4,
+      "rim": 0.66,
+      "street_level": 0.859
+     },
+     "best": {
+      "node": "J40",
+      "pipes": 9,
+      "path_m": 353,
+      "sill": -1.14,
+      "lowest_invert": -3.82,
+      "D": 0.6,
+      "out": "O106X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": -0.37,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 4,
+      "rim": 0.66,
+      "street_level": 0.859
+     },
+     "drain_onset": 0.859,
+     "seen_minus_drain_in": 18.6,
+     "fill": {
+      "14 Nov 2024": {
+       "depth_in": 12.4,
+       "grates": 13,
+       "tide_when_wet": 0.88
+      },
+      "19 Apr 2026": {
+       "depth_in": 12.3,
+       "grates": 13,
+       "tide_when_wet": 0.88
+      }
+     }
+    },
+    "city": {
+     "nearest": {
+      "node": "J38",
+      "pipes": 7,
+      "path_m": 195,
+      "sill": -0.74,
+      "lowest_invert": -3.49,
+      "D": 0.3,
+      "out": "O81X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": -1.62,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 4,
+      "rim": 0.79,
+      "street_level": 0.859
+     },
+     "best": {
+      "node": "J38",
+      "pipes": 7,
+      "path_m": 195,
+      "sill": -0.74,
+      "lowest_invert": -3.49,
+      "D": 0.3,
+      "out": "O81X",
+      "tidal": true,
+      "gated": false,
+      "offsite": false,
+      "out_cell_z": -1.62,
+      "out_on_water": true,
+      "grates": 1,
+      "m": 4,
+      "rim": 0.79,
+      "street_level": 0.859
+     },
+     "drain_onset": 0.859,
+     "seen_minus_drain_in": 18.6,
+     "fill": {
+      "14 Nov 2024": {
+       "depth_in": 14.9,
+       "grates": 25,
+       "tide_when_wet": 0.88
+      },
+      "19 Apr 2026": {
+       "depth_in": 13.1,
+       "grates": 26,
+       "tide_when_wet": 0.88
+      }
+     }
+    }
+   }
+  }
+ ],
+ "abandoned": {
+  "beach84": {
+   "abandoned": 5,
+   "all": 28,
+   "list": [
+    {
+     "id": "ROC-011X",
+     "nearest_built_outfall": "O33X",
+     "m": 390,
+     "nearest_live_outfall_m": 6
+    },
+    {
+     "id": "ROC-013X",
+     "nearest_built_outfall": "O33X",
+     "m": 235,
+     "nearest_live_outfall_m": 31
+    },
+    {
+     "id": "ROC-014X",
+     "nearest_built_outfall": "O33X",
+     "m": 76,
+     "nearest_live_outfall_m": 190
+    },
+    {
+     "id": "ROC-015X",
+     "nearest_built_outfall": "O19X",
+     "m": 97,
+     "nearest_live_outfall_m": 3
+    },
+    {
+     "id": "ROC-655X",
+     "nearest_built_outfall": "O33X",
+     "m": 26,
+     "nearest_live_outfall_m": 156
+    }
+   ]
+  },
+  "arverne": {
+   "abandoned": 1,
+   "all": 7,
+   "list": [
+    {
+     "id": "ROC-650X",
+     "nearest_built_outfall": "O80X",
+     "m": 893,
+     "nearest_live_outfall_m": 12
+    }
+   ]
+  },
+  "edgemere": {
+   "abandoned": 2,
+   "all": 12,
+   "list": [
+    {
+     "id": "ROC-660X",
+     "nearest_built_outfall": "O343X",
+     "m": 244,
+     "nearest_live_outfall_m": 5
+    },
+    {
+     "id": "ROC-640X",
+     "nearest_built_outfall": "O343X",
+     "m": 180,
+     "nearest_live_outfall_m": 9
+    }
+   ]
+  },
+  "broadchannel": {
+   "abandoned": 1,
+   "all": 21,
+   "list": [
+    {
+     "id": "ROC-668X",
+     "nearest_built_outfall": "O81X",
+     "m": 9,
+     "nearest_live_outfall_m": 120
+    }
+   ]
+  }
+ },
+ "live_outfalls": {
+  "beach84": [
+   {
+    "id": "ROC-200",
+    "type": "DIRECT",
+    "size": null,
+    "street_node_m": 82,
+    "mask_water_m": 41,
+    "ground_under_0p2_m": 1,
+    "usable": false
+   },
+   {
+    "id": "ROC-203",
+    "type": "DIRECT",
+    "size": null,
+    "street_node_m": 11,
+    "mask_water_m": 13,
+    "ground_under_0p2_m": 4,
+    "usable": true
+   },
+   {
+    "id": "ROC-653",
+    "type": "MS4",
+    "size": "7' 6\" X 4' 6\"",
+    "street_node_m": 85,
+    "mask_water_m": 38,
+    "ground_under_0p2_m": 1,
+    "usable": false
+   },
+   {
+    "id": "ROC-015X",
+    "type": "ABND",
+    "size": null,
+    "street_node_m": 86,
+    "mask_water_m": 0,
+    "ground_under_0p2_m": 1,
+    "usable": false
+   },
+   {
+    "id": "ROC-656",
+    "type": "MS4",
+    "size": "18\" DIA",
+    "street_node_m": 90,
+    "mask_water_m": 4,
+    "ground_under_0p2_m": 0,
+    "usable": false
+   },
+   {
+    "id": "ROC-657",
+    "type": "MS4",
+    "size": "11' X 4' 6\"",
+    "street_node_m": 29,
+    "mask_water_m": 23,
+    "ground_under_0p2_m": 0,
+    "usable": true
+   },
+   {
+    "id": "ROC-685",
+    "type": "MS4",
+    "size": null,
+    "street_node_m": 78,
+    "mask_water_m": 18,
+    "ground_under_0p2_m": 2,
+    "usable": false
+   },
+   {
+    "id": "ROC-819",
+    "type": "HIGHWAY",
+    "size": "12\" DIA",
+    "street_node_m": 112,
+    "mask_water_m": 27,
+    "ground_under_0p2_m": 0,
+    "usable": false
+   },
+   {
+    "id": "ROC-655X",
+    "type": "ABND",
+    "size": "15\" DIA",
+    "street_node_m": 43,
+    "mask_water_m": 26,
+    "ground_under_0p2_m": 0,
+    "usable": true
+   },
+   {
+    "id": "ROC-693",
+    "type": "MS4",
+    "size": "8' 2\" X 5' 3\"",
+    "street_node_m": 83,
+    "mask_water_m": 1,
+    "ground_under_0p2_m": 2,
+    "usable": false
+   },
+   {
+    "id": "ROC-535",
+    "type": "DIRECT",
+    "size": null,
+    "street_node_m": 122,
+    "mask_water_m": 26,
+    "ground_under_0p2_m": 0,
+    "usable": false
+   }
+  ],
+  "arverne": [
+   {
+    "id": "ROC-636",
+    "type": "MS4",
+    "size": "DBL 7' X 4'",
+    "street_node_m": 102,
+    "mask_water_m": 44,
+    "ground_under_0p2_m": 0,
+    "usable": false
+   },
+   {
+    "id": "ROC-635",
+    "type": "MS4",
+    "size": "42\" DIA",
+    "street_node_m": 90,
+    "mask_water_m": 19,
+    "ground_under_0p2_m": 1,
+    "usable": false
+   },
+   {
+    "id": "ROC-688",
+    "type": "MS4",
+    "size": "13' X 5' FTRC",
+    "street_node_m": 65,
+    "mask_water_m": 41,
+    "ground_under_0p2_m": 0,
+    "usable": false
+   }
+  ],
+  "edgemere": [
+   {
+    "id": "ROC-660X",
+    "type": "ABND",
+    "size": "24\" DIA",
+    "street_node_m": 238,
+    "mask_water_m": 35,
+    "ground_under_0p2_m": 1,
+    "usable": false
+   },
+   {
+    "id": "ROC-637",
+    "type": "MS4",
+    "size": "7' X  5'",
+    "street_node_m": 104,
+    "mask_water_m": 0,
+    "ground_under_0p2_m": 0,
+    "usable": false
+   },
+   {
+    "id": "ROC-638",
+    "type": "MS4",
+    "size": "54\" DIA",
+    "street_node_m": 93,
+    "mask_water_m": 0,
+    "ground_under_0p2_m": 1,
+    "usable": false
+   },
+   {
+    "id": "ROC-651",
+    "type": "MS4",
+    "size": "DBL 12' 9\" X 6'",
+    "street_node_m": 69,
+    "mask_water_m": 141,
+    "ground_under_0p2_m": 1,
+    "usable": false
+   },
+   {
+    "id": "ROC-670",
+    "type": "MS4",
+    "size": "9' X 4' FT",
+    "street_node_m": 70,
+    "mask_water_m": 68,
+    "ground_under_0p2_m": 0,
+    "usable": false
+   },
+   {
+    "id": "ROC-506",
+    "type": "DIRECT",
+    "size": "4\" DIA",
+    "street_node_m": 25,
+    "mask_water_m": 0,
+    "ground_under_0p2_m": 0,
+    "usable": true
+   },
+   {
+    "id": "ROC-534",
+    "type": "DIRECT",
+    "size": "4\" DIA",
+    "street_node_m": 22,
+    "mask_water_m": 0,
+    "ground_under_0p2_m": 1,
+    "usable": true
+   },
+   {
+    "id": "ROC-640X",
+    "type": "ABND",
+    "size": "24\" DIA",
+    "street_node_m": 62,
+    "mask_water_m": 138,
+    "ground_under_0p2_m": 0,
+    "usable": false
+   },
+   {
+    "id": "ROC-532",
+    "type": "DIRECT",
+    "size": "6\" DIA",
+    "street_node_m": 21,
+    "mask_water_m": 0,
+    "ground_under_0p2_m": 1,
+    "usable": true
+   },
+   {
+    "id": "ROC-533",
+    "type": "DIRECT",
+    "size": "4\" DIA",
+    "street_node_m": 22,
+    "mask_water_m": 1,
+    "ground_under_0p2_m": 1,
+    "usable": true
+   },
+   {
+    "id": "ROC-531",
+    "type": "DIRECT",
+    "size": "6\" DIA",
+    "street_node_m": 21,
+    "mask_water_m": 0,
+    "ground_under_0p2_m": 1,
+    "usable": true
+   },
+   {
+    "id": "ROC-694",
+    "type": "MS4",
+    "size": "42\" DIA",
+    "street_node_m": 240,
+    "mask_water_m": 36,
+    "ground_under_0p2_m": 4,
+    "usable": false
+   }
+  ],
+  "broadchannel": [
+   {
+    "id": "ROC-667",
+    "type": "MS4",
+    "size": "24\" DIA",
+    "street_node_m": 64,
+    "mask_water_m": 0,
+    "ground_under_0p2_m": 0,
+    "usable": false
+   },
+   {
+    "id": "ROC-666",
+    "type": "MS4",
+    "size": "18\" DIA",
+    "street_node_m": 96,
+    "mask_water_m": 11,
+    "ground_under_0p2_m": 0,
+    "usable": false
+   },
+   {
+    "id": "ROC-686",
+    "type": "MS4",
+    "size": null,
+    "street_node_m": 127,
+    "mask_water_m": 13,
+    "ground_under_0p2_m": 1,
+    "usable": false
+   },
+   {
+    "id": "ROC-841",
+    "type": "HIGHWAY",
+    "size": null,
+    "street_node_m": 67,
+    "mask_water_m": 178,
+    "ground_under_0p2_m": 1,
+    "usable": false
+   },
+   {
+    "id": "ROC-840",
+    "type": "HIGHWAY",
+    "size": null,
+    "street_node_m": 42,
+    "mask_water_m": 166,
+    "ground_under_0p2_m": 2,
+    "usable": false
+   },
+   {
+    "id": "ROC-844",
+    "type": "HIGHWAY",
+    "size": null,
+    "street_node_m": 23,
+    "mask_water_m": 16,
+    "ground_under_0p2_m": 0,
+    "usable": true
+   },
+   {
+    "id": "ROC-829",
+    "type": "CLVT",
+    "size": null,
+    "street_node_m": 33,
+    "mask_water_m": 43,
+    "ground_under_0p2_m": 1,
+    "usable": false
+   },
+   {
+    "id": "ROC-668X",
+    "type": "ABND",
+    "size": "12\" DIA",
+    "street_node_m": 42,
+    "mask_water_m": 0,
+    "ground_under_0p2_m": 0,
+    "usable": true
+   },
+   {
+    "id": "ROC-690",
+    "type": "MS4",
+    "size": null,
+    "street_node_m": 53,
+    "mask_water_m": 0,
+    "ground_under_0p2_m": 0,
+    "usable": false
+   },
+   {
+    "id": "ROC-712",
+    "type": "MS4",
+    "size": "30\" X 19\"",
+    "street_node_m": 13,
+    "mask_water_m": 1,
+    "ground_under_0p2_m": 1,
+    "usable": true
+   },
+   {
+    "id": "ROC-713",
+    "type": "MS4",
+    "size": "15\" DIA",
+    "street_node_m": 49,
+    "mask_water_m": 185,
+    "ground_under_0p2_m": 24,
+    "usable": false
+   },
+   {
+    "id": "ROC-702",
+    "type": "MS4",
+    "size": "18\" DIA",
+    "street_node_m": 23,
+    "mask_water_m": 106,
+    "ground_under_0p2_m": 0,
+    "usable": false
+   },
+   {
+    "id": "ROC-703",
+    "type": "MS4",
+    "size": "15\" DIA",
+    "street_node_m": 36,
+    "mask_water_m": 33,
+    "ground_under_0p2_m": 0,
+    "usable": false
+   },
+   {
+    "id": "ROC-704",
+    "type": "MS4",
+    "size": "15\" DIA",
+    "street_node_m": 38,
+    "mask_water_m": 33,
+    "ground_under_0p2_m": 0,
+    "usable": false
+   },
+   {
+    "id": "ROC-705",
+    "type": "MS4",
+    "size": "15\" DIA",
+    "street_node_m": 29,
+    "mask_water_m": 110,
+    "ground_under_0p2_m": 0,
+    "usable": false
+   },
+   {
+    "id": "ROC-829A",
+    "type": "INLT",
+    "size": null,
+    "street_node_m": 26,
+    "mask_water_m": 106,
+    "ground_under_0p2_m": 1,
+    "usable": false
+   }
+  ]
+ },
+ "ground_test": {
+  "n": 7,
+  "first_half": [
+   "Q - 102nd St/160th Ave",
+   "Q - 161st Ave/99th St",
+   "Q - Brookville Blvd/ Snake Rd 1"
+  ],
+  "held_back": [
+   "Q - Davenport Ct 1",
+   "Q - Russell St 1",
+   "Q - 1st St/104th St",
+   "BX - Ditmars St/Hunter Ave 2"
+  ],
+  "miss_in": {
+   "BX - Ditmars St/Hunter Ave 2": [
+    1.6,
+    6.2
+   ],
+   "Q - 102nd St/160th Ave": [
+    3.4,
+    0.9
+   ],
+   "Q - 161st Ave/99th St": [
+    1.5,
+    0.1
+   ],
+   "Q - 1st St/104th St": [
+    0.3,
+    0.8
+   ],
+   "Q - Brookville Blvd/ Snake Rd 1": [
+    8.6,
+    9.3
+   ],
+   "Q - Davenport Ct 1": [
+    4.4,
+    3.1
+   ],
+   "Q - Russell St 1": [
+    2.8,
+    1.2
+   ]
+  },
+  "held_back_model_in": 2.22,
+  "held_back_city_in": 2.15,
+  "gain_in": 0.08,
+  "first_half_gain_in": 2.48,
+  "all_gain_in": 1.65,
+  "share_of_held_back_halves_gaining_1in": 0.49,
+  "halves": 35,
+  "better_sensors": 4
+ }
+}

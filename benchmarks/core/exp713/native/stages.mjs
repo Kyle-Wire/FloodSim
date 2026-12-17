@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+const here='/home/user/FloodSim/benchmarks/core/exp713';
+const inp=fs.readFileSync(here+'/a3-swmm-alone.inp','utf8');
+const iv=JSON.parse(fs.readFileSync(here+'/inwood-01311850-iv-2026-04-17_19.json','utf8'));
+const ts=iv.value.timeSeries.find(t=>t.variable.variableCode[0].value==='62620');
+const HW=Date.parse('2026-04-19T01:54:00Z'),T0=HW-6*3600e3,T1=HW+6*3600e3;
+const W=ts.values[0].value.map(r=>[Date.parse(r.dateTime),+r.value*0.3048]).filter(([,v])=>Number.isFinite(v)).sort((a,b)=>a[0]-b[0]).filter(([t])=>t>=T0-6*60e3&&t<=T1+6*60e3).map(([t,v])=>[(t-T0)/1000,v]);
+const at=(t)=>{let k=0;while(k<W.length-2&&W[k+1][0]<=t)k++;const[a,va]=W[k],[b,vb]=W[k+1];return va+(vb-va)*Math.min(1,Math.max(0,(t-a)/(b-a)));};
+const {tideNames}=JSON.parse(fs.readFileSync(here+'/tide-outfalls.json','utf8'));
+const inv=tideNames.map(n=>+inp.match(new RegExp(`^${n}\\s+(\\S+)`,'m'))[1]);
+let out=`${tideNames.length}\n${tideNames.map((n,k)=>n+' '+inv[k]).join('\n')}\n`;
+for(let t=0;t<12*3600;t+=60) out+=at(t).toFixed(5)+'\n';
+fs.writeFileSync('/tmp/s713/stages.txt',out); fs.copyFileSync(here+'/a3-swmm-alone.inp','/tmp/s713/a3.inp');

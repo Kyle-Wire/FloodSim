@@ -55,7 +55,7 @@ Read from the code at main `6a0a3ba` and shown by the sandbox (CASES.md, RESULTS
 - **Keep your fix behind an app input that is off by default**, bit-identical when off, and add its row to the table.
 - **Rerun the one-system sandbox** after any change to the coupler, the stage edge, the inflow links or the drains:
   `node benchmarks/compound/run.mjs --check` (about 6 minutes on 4 cores, CPU only).
-- **Check every real run carried its blocks**: `node benchmarks/compound/verify.mjs <run folder> --want rain,coast,drains[,river][,localTail]`.
+- **Check every real run carried its blocks**: `node benchmarks/compound/verify.mjs <run folder> --want rain,coast,drains[,river][,localTail]`; add `cityDrains` on any run meant to use city drains (FASTLOOP A11: a failed utility fetch falls back to synthetic inlets with only a warning).
   FloodSim falls back quietly in several places (a tide that finds no edge water becomes a free outfall; a lost land
   cover layer becomes urban defaults; a scenario folder with a space runs existing conditions). A fast loop that
   scores a run missing a block is scoring the wrong model.

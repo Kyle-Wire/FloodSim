@@ -33,6 +33,17 @@ const FOLLOW_GAIN = 0.5;   // share of the head gap closed each interval
 /** 'local' tailwater: a return cell under this depth (m) is dry ground the outfall falls freely onto. */
 const LOCAL_WET = 0.01;
 
+/**
+ * Core EXP-2026-713 (option startStage, off by default): the outfalls the coupler puts on the one external level (tide or
+ * river outlet: toStream or tideGate), each at max(stage, invert), for SWMM.open(inp, { outfallStages }). SWMM books its
+ * starting storage before the first exchange sets these stages; without them the first routing step fills the outfall
+ * half of every such conduit unbooked (tidal EXP-305 A3: 1,070 m³, -40.9 % continuity). null when there is no stage.
+ */
+export function startStages(net, stage) {
+  if (stage == null || !Number.isFinite(stage)) return null;
+  return net.nodes.filter(n => n.outfall && (n.toStream || n.tideGate)).map(n => [n.name, Math.max(stage, n.invert)]);
+}
+
 export class Coupler {
   /**
    * @param solver GPUSolver created with `inlets` = net.inlets.map(i => i.cell) (same order)
@@ -41,7 +52,8 @@ export class Coupler {
    * @param swmm   SWMM engine already opened with the network's .inp
    * @param zs     solver bed elevations (absolute, m) to read the surface level at each inlet cell
    */
-  constructor(solver, net, swmm, zs, { interval = 2, roofArea = null, twoWay = false, returns = [], follow = true, nodeArea = 1.2, tailwater = 'stage', stageRamp = 0, gateHold = false, stageReturns = 'gross' } = {}) {
+  constructor(solver, net, swmm, zs, { interval = 2, roofArea = null, twoWay = false, returns = [], follow = true, nodeArea = 1.2, tailwater = 'stage', stageRamp = 0, gateHold = false, stageReturns = 'gross', exchangeLog = 0 } = {}) {
+    this.exchangeLog = exchangeLog > 0 ? exchangeLog : 0; // Core EXP-2026-713 A2: every this many s, each node's cumulative lateral volume into SWMM and each outfall's stage (exchangeRecord())
     // stageRamp (s): the level given to an outfall (the edge stage, or with 'local' its return cell's water) rises from
     // the outfall's invert to that level over this long, so empty pipes fill instead of taking the whole head at t = 0
     // (benchmarks/compound K12: 0.42 m overshoot at the manhole without it). 0 = off, as before. Same option and law as
@@ -170,9 +182,14 @@ export class Coupler {
     // off-site outlets (shoreOutfalls); gateHold: true extends it to every gated outfall (compound K7, K9)
     const up = this.gateUp ??= new Map(net.nodes.map((n, i) => (n.outfall && (n.tideGate || (this.gateHold && n.gated)) ? i : -1)).filter(i => i >= 0).map(i => [i, net.pipes.find(q => q.to === i)?.from ?? -1]));
     const held = (i, L, inv) => { const u = up.get(i) ?? -1; return u >= 0 && this.exchanged && this.state.head[u] - net.nodes[u].invert < 0.01 ? inv : L; };
-    if (this.stage != null) for (const i of this.streamOutfalls) { const inv = net.nodes[i].invert; swmm.setOutfallStage(this.swIdx[i], Math.max(ramp(held(i, this.stage, inv), inv, net.nodes[i].gated), inv)); }
+    if (this.stage != null) for (const i of this.streamOutfalls) { const inv = net.nodes[i].invert; this._setStage(i, Math.max(ramp(held(i, this.stage, inv), inv, net.nodes[i].gated), inv)); }
     // 'local': an outfall with a return cell sees that cell's water instead (a dry cell: its own invert, a free fall)
-    if (this.tailwater === 'local') this.returns.forEach((r, k) => { const L = h[M + k] > LOCAL_WET ? this.retZ[k] + h[M + k] : -Infinity; for (const i of r.nodes) { if (this.buried.has(i)) continue; const inv = net.nodes[i].invert; swmm.setOutfallStage(this.swIdx[i], Math.max(ramp(held(i, L, inv), inv, net.nodes[i].gated), inv)); } });
+    if (this.tailwater === 'local') this.returns.forEach((r, k) => { const L = h[M + k] > LOCAL_WET ? this.retZ[k] + h[M + k] : -Infinity; for (const i of r.nodes) { if (this.buried.has(i)) continue; const inv = net.nodes[i].invert; this._setStage(i, Math.max(ramp(held(i, L, inv), inv, net.nodes[i].gated), inv)); } });
+    if (this.exchangeLog) { // what SWMM was given: lateral flow held over the interval, and the outfall levels set for it
+      const X = this.xlog ??= { cum: new Float64Array(lat.length), rows: [], tLast: -Infinity, outfalls: net.nodes.map((n, i) => (n.outfall ? i : -1)).filter(i => i >= 0) };
+      for (let i = 0; i < lat.length; i++) if (this.perNode[i] || this.roofArea?.[i] || this.extraNodes?.has(i)) X.cum[i] += lat[i] * interval;
+      if (tNext - X.tLast >= this.exchangeLog - 1e-9) { X.rows.push([+tNext.toFixed(3), ...Array.from(X.cum, v => +v.toFixed(4)), ...X.outfalls.map(i => (this.xstage?.has(i) ? +this.xstage.get(i).toFixed(4) : null))]); X.tLast = tNext; }
+    }
     this.exchanged = true;
     // advance SWMM step by step, integrating each node's overflow (flooding) volume exactly as SWMM books it
     const flood = new Float64Array(net.nodes.length), junc = this.junctions ??= net.nodes.map((n, i) => (n.outfall ? -1 : i)).filter(i => i >= 0);
@@ -291,6 +308,15 @@ export class Coupler {
     }
     if (this.recordInlets) { r.cum ??= new Float64Array(M); for (let m = 0; m < M; m++) r.cum[m] += vol[m]; } // for window reruns: each inlet's exchange so far
     if (t - r.tLast >= 10 - 1e-9) { r.series.push([t, ...r.outfalls.map(i => swmm.node('INFLOW', this.swIdx[i]))]); if (r.cum) (r.inletSeries ??= []).push([t, ...r.cum]); r.tLast = t; }
+  }
+  /** An outfall's level for SWMM (m); kept for the exchange log (the stage as set, not SWMM's reported head). */
+  _setStage(i, z) { this.swmm.setOutfallStage(this.swIdx[i], z); if (this.exchangeLog) (this.xstage ??= new Map()).set(i, z); }
+  /** Core EXP-2026-713 A2: the exchange log (exchangeLog option), JSON-ready, or null. Each row: t (s, end of the
+   *  interval the values were set for), each node's cumulative lateral volume into SWMM so far (m³, negative = out),
+   *  then each outfall's level as set (m; null = never set, SWMM's own outfall type). A SWMM-alone replay applies the differences as lateral flows. */
+  exchangeRecord() {
+    const X = this.xlog; if (!X) return null;
+    return { every: this.exchangeLog, nodes: this.net.nodes.map(n => n.name), outfalls: X.outfalls.map(i => this.net.nodes[i].name), rows: X.rows };
   }
   /** The report books (see record), JSON-ready: infinities as null. */
   report() {
