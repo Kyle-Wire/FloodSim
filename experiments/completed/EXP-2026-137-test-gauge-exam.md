@@ -215,3 +215,14 @@ A5 result (run FLOOD-PHL-20261217-0009, CPU ~10 s, no GPU, no level read; `c8/ex
 peaks counted + 2 direct = 28 high-flow points, passes; **fails (c)**: NID dam Fairmount (PA00897, 32 ft) at 127 m and its weir at
 141 m below the gauge. The gauge is in Fairmount Dam's pool: its level is set by the crest plus the head over it. A test there scores
 the dam (as lidar ground) as much as the channel. Waiving (c) is Kyle's call.
+
+## Amendment A6 (17 Dec 2026, ~16:15Z; Kyle card 16:14Z "Yes, plan it with the dam"; written before the plan)
+
+Schuylkill 01474500: structure check (c) waived; Fairmount Dam stays as lidar ground (no weir code added). `plan-a6.mjs` plans
+as EXP-119/120 planned Pennypack: planSite with RT_PEAKREF = peaks-a5.json, every other setting default (BW_DS 5, 3 falling
+log-spaced steps), inflow edge by rule()'s join part only; P1 fault expression and edgeCheck unchanged. Plan only first; size,
+steps and a GPU estimate go to Kyle before any project, timing or GPU. A box over 20 M cells or a failed edge check = no test.
+Scoring (if run): A4/EXP-120 form; pass line band80 unchanged. Labelled "TEST, dam-pool test (area waived, regulated peaks,
+structures waived)": it tests the model's pool level behind Fairmount Dam, not the channel range alone. Known risk written now:
+below the dam the river is tidal, so the box's downstream edge sits in a tidal reach; at high flows the dam can drown and the
+tide would then matter. Prediction: plan ok under 20 M cells; if scored, median e -0.5 to +1.0 m.
