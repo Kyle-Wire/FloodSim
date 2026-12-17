@@ -36,4 +36,4 @@ because the stage cells' own south/north ghosts are walled corners that mirror; 
 Reading for tidal EXP-314: its summary fields record stageEdge on, sides closed and neither stageHead nor thinFilm,
 so the flag could not move any cell. EXP-314 is "not exercised", not evidence about ghosts. Consequence for the
 default-flip tally: stageEdge matters only for runs with stageHead or thinFilm on; an owner rerun only counts if it
-used one of them (surge EXP-417 did use stageHead per the surge fast loop; check before counting SLR 614/compound 521).
+used one of them (check each rerun's settings, surge 417, SLR 614 and compound 521, before counting it).

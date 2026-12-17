@@ -584,6 +584,10 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
   - EXP-2026-723 (tidal build B, startStage): nodePct S -0.036 % (bookedPct -0.31 %), H +0.195 % (bookedPct -0.079 %):
     FAIL as written on H. The "~50 m3 at J115/J169/J202" item is closed: start state (716), read by bookedPct (717)
     and, for startStage-only runs, nodePct (721). Chart: project files flood-core/13-core-cycle12.png.
+  - Hand-off from tidal cycle 5 (EXP-317, PR 124): starting gated outlets at their invert when the node upstream starts
+    dry removes the 393-546 m3 SWMM deletes behind build B's 32 gates. That is `startStages(net, stage, { gatedDry: true })`
+    (A8, off). toINP starts every junction dry, so the condition only matters for a hot start. Next cycle: settle the
+    condition and default with tidal (their 13 windows, heads and in/out unchanged).
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads
