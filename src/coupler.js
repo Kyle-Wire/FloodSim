@@ -39,12 +39,23 @@ const LOCAL_WET = 0.01;
  * starting storage before the first exchange sets these stages; without them the first routing step fills the outfall
  * half of every such conduit unbooked (tidal EXP-305 A3: 1,070 m³, -40.9 % continuity). null when there is no stage.
  */
-export function startStages(net, stage, { gatedDry = false } = {}) {
+export function startStages(net, stage, { gatedDry = false, heldStart = false, gateHold = false, startDepth = null } = {}) {
   if (stage == null || !Number.isFinite(stage)) return null;
+  // heldStart (Core EXP-2026-724; tidal EXP-2026-317 "G"): an outfall the coupler's held rule covers (tideGate, or any
+  // gated one with gateHold, as Coupler.gateUp) starts at its invert when the node upstream of it starts with < 0.01 m,
+  // which is what held() gives it at the first exchange. Without it SWMM is handed the stage at open and deletes that
+  // start fill when held() drops the outfall (tidal build B: 393-546 m³ behind 32 gates). startDepth: node name -> m
+  // (a Map or a function; default 0 = toINP's dry start; pass inpInitDepths(inp) for a hotStage build).
+  const depth0 = (name) => { const v = typeof startDepth === 'function' ? startDepth(name) : startDepth?.get?.(name); return Number.isFinite(v) ? v : 0; };
+  const heldDry = (n) => {
+    if (!heldStart || !(n.tideGate || (gateHold && n.gated))) return false;
+    const i = net.nodes.indexOf(n), u = (net.pipes ?? []).find(q => q.to === i)?.from ?? -1;
+    return u >= 0 && depth0(net.nodes[u].name) < 0.01;
+  };
   // gatedDry (Core EXP-2026-708 A8, off by default): a flap-gated outfall starts at its invert, not at the stage (a shut
   // gate keeps the sea out of the pipe at t = 0). Meant only with the A6 SWMM flap patch; with vendored SWMM 5.2.4 it
   // books worse (tidal A3: -17.4 % vs -2.1 %), because SWMM then fills the gated end from the stage unbooked.
-  return net.nodes.filter(n => n.outfall && (n.toStream || n.tideGate)).map(n => [n.name, gatedDry && n.gated ? n.invert : Math.max(stage, n.invert)]);
+  return net.nodes.filter(n => n.outfall && (n.toStream || n.tideGate)).map(n => [n.name, (gatedDry && n.gated) || heldDry(n) ? n.invert : Math.max(stage, n.invert)]);
 }
 
 export class Coupler {

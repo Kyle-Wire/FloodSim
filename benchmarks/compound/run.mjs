@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { CpuSim } from '../physics/street/exec-cpu.mjs';
 import { loadSWMM, SWMM } from '../../src/swmm.js';
 import { Coupler, startStages } from '../../src/coupler.js';
+// Core EXP-2026-708 A15/A16: COMPOUND_GATESTUB=1 writes every flap-gated outfall as A14's link-level gate via toINP's gateStub option (A15 ran it through a14/stub.mjs; results identical on the single pipe, A16)
 import { LinkHub } from '../../src/links.js';
 import { InflowLinks } from '../../src/inflow.js';
 import { toINP, outfallCells, DESIGN_DEFAULTS } from '../../src/drainage.js';
