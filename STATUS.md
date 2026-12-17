@@ -609,6 +609,24 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
     dry removes the 393-546 m3 SWMM deletes behind build B's 32 gates. That is `startStages(net, stage, { gatedDry: true })`
     (A8, off). toINP starts every junction dry, so the condition only matters for a hot start. Next cycle: settle the
     condition and default with tidal (their 13 windows, heads and in/out unchanged).
+- **Cycle 13 (17 Dec, thread "Fix shared FloodSim solver faults, cycle 13", branch 80zdsl on 47ol78 + tidal 9xce57 = PR 125 + 124 + this). Stopped early for Kyle's pause (17 Dec 03:04Z, reorganise before more model work).**
+  - EXP-2026-708 A15 FAIL (pass line pushed first; twin as the declared reference): A14's stub gate in the coupled scene
+    (`COMPOUND_GATESTUB=1`, vendored SWMM), W1-W6 both rules vs a no-gate twin, both read with nodePct. Case checks pass,
+    no water through the shut stub, J0 = twin to the mm, twin reads -0.11 m3; gate excess E = -0.19 m3 on all 12 (line
+    0.10). Post hoc: on the unsurcharged single pipe the reading closes the stub (-0.035 %), so the -0.19 m3 comes with a
+    surcharged stub end (lead: lengthened stub, modLength vs true length in the node-area term). K7/K14 and V4 not run.
+  - EXP-2026-724 (a) PASS, (b) NOT RUN: `startStages(..., { heldStart, gateHold, startDepth })` + `inpInitDepths()` in src
+    (off; unit tests). On tidal build B it gives tidal EXP-317's G start on 13/13 windows, results identical, nodePct
+    -0.43..+0.07 %. Sandbox check (b) is owed before heldStart becomes startStage's default; nothing that runs today changes.
+  - EXP-2026-725 (audit): of the stageEdge reruns, surge EXP-417 (Westport S7, stageHead on) and sea level EXP-614's three
+    stageHead cases exercised the flag (no harm: <= 1.19 mm on surge's map, GPU/CPU 1.000002-1.000082); compound 521 and
+    tidal 314 did not. A flip changes only surge's replays and app runs with the thin-film box ticked. The call is Kyle's.
+  - **Known state of the drain / tide-gate coupling (for the freeze):** books are read, not fixed, by SWMM.continuity
+    (bookedPct EXP-717, nodePct EXP-721: start state, node-area, outfall half). Flap gates: vendored SWMM backs drains up
+    early behind a shut gate under a held tide (EXP-708 finding, 0.49 m on the test pipe); the A10 patch (scratch, CHI
+    D102) is right while shut and late reopening; the A14 stub layout (no vendor change) is right while shut and on
+    reopening, with a fixed books gap of about 0.19 m3 per surcharged gate. Neither is in src. startStage (off) +
+    heldStart (off) is the clean start for tide runs. Chart: project files flood-core/14-core-cycle13.png.
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads

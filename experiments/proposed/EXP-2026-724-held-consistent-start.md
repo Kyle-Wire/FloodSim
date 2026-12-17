@@ -23,3 +23,14 @@ Seen before writing: tidal EXP-317 result (G PASS on 13 windows, script-only), A
    startStage's default (startStage itself stays off by default; runs without startStage unchanged); owners who name
    startStage in a pinned amendment say so in their next one. FAIL on (b) = keep it an option and report to tidal.
 5. **Cost.** Cloud CPU about 30 min. No GPU. Standing approval 12 Dec (T2, DEV, CPU, < 1 h).
+
+## Result (append only; 17 Dec 2026 ~03:45Z, cloud CPU about 2 min; `benchmarks/core/exp724/`: run724.mjs = tidal run316 + mode C, results/)
+**(a) PASS, (b) NOT RUN (Kyle's pause, 17 Dec 03:04Z). No verdict on the default: heldStart stays an option, off.**
+- Built: `startStages(net, stage, { heldStart, gateHold, startDepth })` in src/coupler.js (off by default; existing
+  calls unchanged), `inpInitDepths(inp)` in src/swmm.js, 3 new unit tests in tests/run-coupler-tests.mjs (pass).
+- (a) Tidal build B, A3 + 12 Battery tides: the src vector equals run316's G outfall for outfall on 13/13 windows; SWMM
+  alone with it gives traces and books identical to G, and G reproduces tidal's saved EXP-317 G results exactly (trace and
+  books equal). nodePct with it -0.43 to +0.07 % on all 13 (bookedPct -0.81 to +0.24 %, as tidal reported).
+- (b) Compound sandbox (K14, and K5/K7/K9 with gateHold, both rules) not run. Before any default flip: run (b) as
+  written; the app call would then pass heldStart with the coupler's gateHold and inpInitDepths(run.inp).
+- Not wired in the app or harness (no COMPOUND_STARTSTAGE=held yet): nothing that runs today changes.

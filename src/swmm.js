@@ -251,6 +251,13 @@ export function nodeArea(inp, depthOf) {
   return { m3, skipped };
 }
 
+/** Core EXP-2026-724: each [JUNCTIONS] node's InitDepth (m) from .inp text, as a Map name -> m (for startStages'
+ *  heldStart on a hotStage build). */
+export function inpInitDepths(inp) {
+  const body = (inp.split(/\[JUNCTIONS\]/)[1] ?? '').split(/\n\s*\[/)[0];
+  return new Map(body.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith(';')).map(l => l.split(/\s+/)).map(a => [a[0], Number(a[3]) || 0]));
+}
+
 /** From .inp text: each junction's crown (m above its invert: the highest conduit top at it, LINK_OFFSETS DEPTH) and
  *  MIN_SURFAREA (m², SWMM's default 12.566 ft² when unset). Storage units and outfalls are left out. */
 export function nodeCrowns(inp) {

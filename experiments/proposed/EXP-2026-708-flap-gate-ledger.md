@@ -593,3 +593,21 @@ stub build has seen (the coupled W set; A14 replayed one exchange log through SW
    option (off) in src with its own tests, then K1-K14 and the tidal build B windows.
 7. **Cost.** Cloud CPU about 45 min (28 coupled runs, 4 in parallel). No GPU. Standing approval 12 Dec (T1-T2, DEV,
    CPU, < 1 h). Forecast: gridzip-lab Protocol 53F A3 covers the gate (no new forecast line).
+
+## A15 result (append only; 17 Dec 2026 ~04:20Z, cloud CPU ~35 min; `benchmarks/core/exp708/a15/`: a15.mjs, out/, posthoc-single.mjs, chart.py)
+**FAIL as written (E line).** Cycle stopped at this point for Kyle's pause (17 Dec 03:04Z): the K7/K14 regression and V4
+runs were not started.
+- W1-W6, both rules, 12 stub + 12 twin coupled runs: every case check passes on both (SWMM continuity lines apart, as
+  A11); no water through the shut stub (outVol 0); J0 end head stub = twin to the mm (|dJ0| 0.000, both 1.196 m in the
+  bowl band). Twin reading carries: resid -0.105 to -0.110 m3 (line 0.15). Stub resid -0.292 to -0.305 m3.
+  **Gate excess E = -0.187 to -0.197 m3** on all 12 (line +-0.10): neither H1 (|E| <= 0.10) nor H2 (about -0.28).
+  The edge term read the stub's sea half (edgeHalfM3 0.283 on every stub run = L/2 x full area), so about 0.19 m3 of
+  booked-but-not-received water is left elsewhere in the stub.
+- Post hoc (not part of the verdict; `posthoc-single.mjs`): on A14's unsurcharged held single pipe the same reading closes
+  the stub (nodePct -0.035 %, resid -0.04 m3; twin -0.31 %; Gated YES -4.96 %). So the -0.19 m3 appears only when the
+  stub's junction end is surcharged (W set: J0 1.196 m on a 0.6 m pipe). Lead for whoever takes this up: SWMM lengthens
+  the 2 m stub (modLength about 2.7 m) and the node-area term uses modLength for the surcharged end's area while the books
+  hold the true length, or the slot half of the stub; a T1 surcharged stub fill against nodeArea, seconds, would split it.
+- State for D102 and the freeze: A10 patch = best held-tide build (A11), reopening fault (A12); A14/A15 stub = reopening
+  fixed, no vendor change, holds the same J0 as a dead end in coupled held tides, books carry a fixed -0.19 m3 per
+  surcharged gate (about 1.3 % of 15 m3 in this sandbox; would be well under 0.1 % on a real network's inflow).
