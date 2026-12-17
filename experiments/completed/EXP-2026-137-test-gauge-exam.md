@@ -5,7 +5,7 @@ Model: FloodSim (river, RT-3 rating test)
 Feature: the river level range (-0.36..+2.13 m) on the Philadelphia-area held-out (TEST) gauges: pin C's exam
 Owner: pin C thread ("Get Philadelphia river flooding to its exam")
 Date: 17 Dec 2026
-Status: Done, NO CLEAN TEST EXISTS (17 Dec 2026). Rule written and pushed before any TEST gauge was screened.
+Status: in-region part done, NO CLEAN TEST EXISTS (17 Dec 2026); A2 (near region) open. Rule written and pushed before any TEST gauge was screened.
 
 Flood type (FloodSim only): river
 Champion commit: FloodSim main (includes PR 129); runs on the commit each stage records (resume and estimates only on that build)
@@ -148,3 +148,15 @@ current screens.
 - Remaining routes (each a new rule, Kyle's call): nearby out-of-region TEST gauges (Rancocas Mount Holly, Mantua Pitman,
   Valley Creek, ...); a screen variant that converts NGVD29 with NOAA VDatum or models the culverts (a method change, not this
   exam).
+
+## Amendment A2 (17 Dec 2026, ~14:50Z; written after the in-region NO CLEAN TEST decision, before these gauges are screened)
+
+Kyle (card 14:47Z, "Screen nearby TEST gauges"): the same stage 1 screen, unchanged, on all 13 TEST gauges of the near-region
+validation domain vd-river-ne in c5/inventory/gauges.json, nearest first: 01475001 Mantua Pitman, 01467005 Rancocas Mount Holly,
+01389765 Molly Ann Brook, 01387905 Ramapo Oakland, 01473169 Valley Creek, 01382385 Pequannock, 01379773 Green Pond Brook,
+01379845 Rockaway Dover, 01407705 Shark River, 01472199 W Br Perkiomen, 01480015 Red Clay Stanton, 01408029 Manasquan,
+01374901 Cross River. `screen137.mjs --a2` writes screen-a2.json/md. Stages 2-4, the pass line and the per-gauge verdicts are
+unchanged. At most two scored runs: the two nearest passers, within Kyle's ~2.5 GPU h. The result is labelled HELD-OUT, NEAR
+REGION (not in-region): it tests whether the range transfers to unseen rivers next to northeast-1, and does not change the
+in-region decision above. Prediction: 3-6 of 13 pass the screen (the DEV screen passed 2 of 22); the two scored medians inside
+band80 (confidence ~55 %).
