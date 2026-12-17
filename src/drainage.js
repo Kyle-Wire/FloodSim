@@ -592,7 +592,7 @@ export const ROUTING_DEFAULTS = Object.freeze({ routingStep: 1, variableStep: 0.
 const ROUTING_CHOICES = { surcharge: ['SLOT', 'EXTRAN'], inertialDamping: ['PARTIAL', 'FULL', 'NONE'], normalFlowLimited: ['BOTH', 'SLOPE', 'FROUDE'] };
 
 /** SWMM 5 .inp for the network, metric (CMS), dynamic wave. Coordinates in the grid's UTM CRS. */
-export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge = 'SLOT', title = 'FloodSim synthetic network', pressurise = false, routing = {}, hotStage = null, outfallStub = 0, outfallStubNode = 'junction', gateOrifice = false } = {}) {
+export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge = 'SLOT', title = 'FloodSim synthetic network', pressurise = false, routing = {}, hotStage = null, outfallStub = 0, outfallStubNode = 'junction', gateOrifice = false, gateStub = false } = {}) {
   const r = { ...ROUTING_DEFAULTS, routingStep, surcharge, ...routing };
   // outfallStub (m, compound EXP-2026-501/502): every conduit that ends at an outfall which can see a stage (toStream or a
   // tideGate outlet) is written as its length minus the stub, a junction, and a stub of that length to the outfall. SWMM
@@ -625,11 +625,26 @@ export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge 
     if (!(rise > 0 && area > 0)) return;
     gates.set(i, { jn: `${o.name}_g`, on: `${o.name}_G`, inv: o.invert, depth: rim - o.invert, rise, span: area / 0.65 / rise, p: o.p });
   });
-  const toName = (q) => (gates.has(q.to) ? gates.get(q.to).jn : net.nodes[q.to].name);
+  // gateStub (Core EXP-2026-708 A14/A15, off by default): every gated outfall is written as a link-level gate made of
+  // vendored SWMM parts: a junction <name>_j at its invert where the links into it end (a dead end while shut, with its
+  // own storage balance), a 2 m stub conduit <name>_g of the first incoming pipe's section with [LOSSES] FlapGate YES,
+  // and the outfall itself, under its own name, ungated. SWMM solves the gate flow with the stub's momentum (no flow on
+  // reversal), so it reopens with the pipe head (A14: within 0.017 m of an unpatched control, A10 patch 0.37-0.45 m high).
+  // Only the stub's sea-side half fills from the stage, read as an outfall edge half (nodePct). false writes as before.
+  if (gateOrifice && gateStub) throw new Error('toINP: gateOrifice and gateStub are two layouts of one gate; choose one');
+  const gstubs = new Map(); // outfall index -> { jn, ln, inv, depth, q (pipe whose section the stub copies), p }
+  if (gateStub) net.nodes.forEach((o, i) => {
+    if (!o.outfall || !o.gated) return;
+    const ins = net.pipes.filter(q => q.to === i && q.kind == null); if (!ins.length) return;
+    let rim = o.invert + 0.1;
+    for (const q of ins) { const H = q.xs ? Number(q.xs.g[0]) || 0 : q.D ?? 0, up = net.nodes[q.from]; rim = Math.max(rim, up.invert + (up.depth ?? 0), o.invert + (q.outOffset ?? 0) + H + 0.1); }
+    gstubs.set(i, { jn: `${o.name}_j`, ln: `${o.name}_g`, inv: o.invert, depth: rim - o.invert, q: ins[0], p: o.p });
+  });
+  const toName = (q) => (gates.has(q.to) ? gates.get(q.to).jn : gstubs.has(q.to) ? gstubs.get(q.to).jn : net.nodes[q.to].name);
   const stubs = new Map(); // conduit -> { jn: junction name, inv, depth, p }
   if (outfallStub > 0) for (const q of net.pipes) {
     const o = net.nodes[q.to], a = net.nodes[q.from];
-    if (q.kind != null || !o.outfall || !(o.toStream || o.tideGate) || !(q.L > 2 * outfallStub) || gates.has(q.to)) continue;
+    if (q.kind != null || !o.outfall || !(o.toStream || o.tideGate) || !(q.L > 2 * outfallStub) || gates.has(q.to) || gstubs.has(q.to)) continue;
     const inv = o.invert + (q.outOffset ?? 0), rim = Math.max(a.invert + (a.depth ?? 0), inv + (q.D ?? 0) + 0.1), f = outfallStub / q.L;
     stubs.set(q, { jn: `${o.name}_s${stubs.size}`, inv, depth: rim - inv, p: [o.p[0] + (a.p[0] - o.p[0]) * f, o.p[1] + (a.p[1] - o.p[1]) * f] });
   }
@@ -667,6 +682,7 @@ export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge 
   net.nodes.forEach((n, i) => { if (!n.outfall && !n.storageArea) L.push(`${pad(n.name, 16)} ${pad(f3(n.invert), 10)} ${pad(f3(n.depth), 10)} ${pad(init(n, i), 10)} ${pad(surDepth, 10)} 0`); });
   const stubInit = (t) => (hotStage != null && Number.isFinite(hotStage) ? f3(Math.max(0, Math.min(hotStage - t.inv, t.depth))) : '0');
   for (const [, t] of gates) L.push(`${pad(t.jn, 16)} ${pad(f3(t.inv), 10)} ${pad(f3(t.depth), 10)} 0          ${pad(surDepth, 10)} 0`);
+  for (const [, t] of gstubs) L.push(`${pad(t.jn, 16)} ${pad(f3(t.inv), 10)} ${pad(f3(t.depth), 10)} 0          ${pad(surDepth, 10)} 0`);
   if (outfallStubNode === 'junction') for (const [, t] of stubs) L.push(`${pad(t.jn, 16)} ${pad(f3(t.inv), 10)} ${pad(f3(t.depth), 10)} ${pad(stubInit(t), 10)} ${pad(surDepth, 10)} 0`);
   const stubStore = outfallStubNode === 'storage' && stubs.size > 0;
   if (net.nodes.some(n => n.storageArea)) { // tanks: constant plan area over the manhole depth (FUNCTIONAL A = 0 + 0·d^0 + C)
@@ -676,7 +692,7 @@ export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge 
   if (stubStore && !net.nodes.some(n => n.storageArea)) L.push('', '[STORAGE]', ';;Name           Elev.      MaxDepth   InitDepth  Shape      Curve/Params                    SurDepth  Fevap');
   if (stubStore) for (const [, t] of stubs) L.push(`${pad(t.jn, 16)} ${pad(f3(t.inv), 10)} ${pad(f3(t.depth), 10)} ${pad(stubInit(t), 10)} FUNCTIONAL 0          0          ${pad(f3(r.minSurfArea), 10)} ${pad(surDepth, 9)} 0`);
   L.push('', '[OUTFALLS]', ';;Name           Elevation  Type       Stage Data       Gated');
-  for (const n of net.nodes) if (n.outfall) L.push(`${pad(n.name, 16)} ${pad(f3(n.invert), 10)} ${pad(n.outfallType ?? 'FREE', 10)}                  ${n.gated && !gates.has(net.nodes.indexOf(n)) ? 'YES' : 'NO'}`);
+  for (const n of net.nodes) if (n.outfall) L.push(`${pad(n.name, 16)} ${pad(f3(n.invert), 10)} ${pad(n.outfallType ?? 'FREE', 10)}                  ${n.gated && !gates.has(net.nodes.indexOf(n)) && !gstubs.has(net.nodes.indexOf(n)) ? 'YES' : 'NO'}`);
   // combined sewers (src/cso.js): dry-weather flow at the manholes on the local-time pattern, the pipes starting with it
   const dwf = net.dwfOn && net.nodes.some(n => n.dwf > 0), pat = dwf ? rotated(net.dwfStartHour ?? 0) : null, q0 = dwf ? dwfAbove(net).map(v => v * pat[0]) : null;
   const conduits = net.pipes.filter(q => q.kind == null), weirs = net.pipes.filter(q => q.kind === 'weir'), outlets = net.pipes.filter(q => q.kind === 'outlet');
@@ -687,6 +703,7 @@ export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge 
     L.push(`${pad(q.name, 16)} ${pad(net.nodes[q.from].name, 16)} ${pad(t.jn, 16)} ${pad(f3(q.L - outfallStub), 10)} ${pad(q.n ?? net.opts.n, 10)} ${pad(f3(q.inOffset), 10)} ${pad(f3(0), 10)} ${pad(qi, 10)} 0`);
     L.push(`${pad(q.name + '_s', 16)} ${pad(t.jn, 16)} ${pad(net.nodes[q.to].name, 16)} ${pad(f3(outfallStub), 10)} ${pad(q.n ?? net.opts.n, 10)} ${pad(f3(0), 10)} ${pad(f3(q.outOffset ?? 0), 10)} ${pad(qi, 10)} 0`);
   }
+  for (const [i, t] of gstubs) L.push(`${pad(t.ln, 16)} ${pad(t.jn, 16)} ${pad(net.nodes[i].name, 16)} ${pad(f3(2), 10)} ${pad(t.q.n ?? net.opts.n, 10)} ${pad(f3(0), 10)} ${pad(f3(0), 10)} 0          0`);
   if (weirs.length) { // regulators: the overflow weir and the interceptor outlet's rating (flow up to its capacity)
     L.push('', '[WEIRS]', ';;Name           From Node        To Node          Type         CrestHt    Qcoeff     Gated    EndCon   EndCoeff   Surcharge');
     for (const q of weirs) L.push(`${pad(q.name, 16)} ${pad(net.nodes[q.from].name, 16)} ${pad(toName(q), 16)} TRANSVERSE   ${pad(f3(q.crest), 10)} 1.84       NO       0        0          YES`);
@@ -708,11 +725,13 @@ export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge 
     ? `${pad(name, 16)} ${pad(q.xs.shape, 12)} ${pad(g(q.xs.g[0]), 16)} ${pad(g(q.xs.g[1]), 10)} ${pad(g(q.xs.g[2]), 10)} ${pad(g(q.xs.g[3]), 10)} ${q.xs.barrels ?? 1}${q.xs.culvert ? `          ${q.xs.culvert}` : ''}`
     : `${pad(name, 16)} ${pad(q.shape ?? 'CIRCULAR', 12)} ${pad(+q.D.toFixed(3), 16)} ${pad(+(q.W ?? 0).toFixed(3), 10)} 0          0          ${q.barrels ?? 1}`);
   for (const q of conduits) { L.push(xsLine(q, q.name)); if (stubs.has(q)) L.push(xsLine(q, q.name + '_s')); }
+  for (const [, t] of gstubs) L.push(xsLine(t.q, t.ln));
   for (const q of weirs) L.push(`${pad(q.name, 16)} RECT_OPEN    ${pad(+q.D.toFixed(3), 16)} ${pad(+q.W.toFixed(3), 10)} 0          0`);
   const lossy = conduits.filter(q => q.xs?.loss), shaped = conduits.filter(q => q.xs?.curve);
-  if (lossy.length) {
+  if (lossy.length || gstubs.size) {
     L.push('', '[LOSSES]', ';;Link           Kentry     Kexit      Kavg       FlapGate');
     for (const q of lossy) L.push(`${pad(q.name, 16)} ${pad(q.xs.loss.entry, 10)} ${pad(q.xs.loss.exit, 10)} ${pad(q.xs.loss.avg, 10)} NO`);
+    for (const [, t] of gstubs) L.push(`${pad(t.ln, 16)} 0          0          0          YES`);
   }
   if (outlets.length || shaped.length) {
     L.push('', '[CURVES]', ';;Name           Type       X-Value    Y-Value');
@@ -727,7 +746,7 @@ export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge 
   }
   L.push('', '[REPORT]', 'INPUT NO', 'CONTROLS NO', 'SUBCATCHMENTS NONE', 'NODES NONE', 'LINKS NONE', '');
   L.push('[COORDINATES]', ';;Node           X-Coord            Y-Coord');
-  for (const n of [...net.nodes, ...[...stubs.values(), ...gates.values()].map(t => ({ name: t.jn, p: t.p }))]) L.push(`${pad(n.name, 16)} ${(fine.x0 + n.p[0] * fine.dx).toFixed(2)} ${(fine.y1 - n.p[1] * fine.dx).toFixed(2)}`);
+  for (const n of [...net.nodes, ...[...stubs.values(), ...gates.values(), ...gstubs.values()].map(t => ({ name: t.jn, p: t.p }))]) L.push(`${pad(n.name, 16)} ${(fine.x0 + n.p[0] * fine.dx).toFixed(2)} ${(fine.y1 - n.p[1] * fine.dx).toFixed(2)}`);
   L.push('');
   return L.join('\n');
 }

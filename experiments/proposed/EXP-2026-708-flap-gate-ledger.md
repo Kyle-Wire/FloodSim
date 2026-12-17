@@ -587,3 +587,10 @@ node-area term + outfall edge halves + startJump; the stub's sea-side half is an
    proposal, and the burst has at most 3 cycles, decision 7 Jan).
 3. **Cost.** Cloud CPU < 2 h (singles seconds, replays seconds, W1-W6 x 2 rules x 2 builds ~1 h). No GPU. Standing
    approval 12 Dec (T1/T2, CPU, DEV).
+
+## Numbering note (17 Dec 2026 ~04:00Z, append only; written before any coupled result of the amendment above was read)
+The Core cycle 13 thread pushed its own A15 at ~03:20Z (branch claude/project-thread-80zdsl: stub vs twin coupled,
+`COMPOUND_STARTSTAGE=dry`, K7/K14 regression), unseen by this thread when it pushed the amendment above. **That one keeps
+the name A15. The amendment above (pin B cycle 1, ~03:45Z) is A16**: the src `gateStub` option, single pipe and V4
+replay through it, and W1-W6 + V4 coupled with `COMPOUND_STARTSTAGE=1` (the stub's outfall is ungated in SWMM, so it
+starts at the stage). Lines unchanged. Results so far read: (a), (b), (c) only.
