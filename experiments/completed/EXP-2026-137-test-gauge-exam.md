@@ -187,3 +187,12 @@ A3 result (run FLOOD-PHL-20261217-0007, CPU ~11 s, no GPU, no level read; `c8/ex
 (a) with the area waived, fails (b): 2 direct measurements at or above Q2/2 (3 needed; Q2 43,450 cfs). 01474501 passes (a)
 (not flagged tidal), fails (b): 0 direct measurements. Neither reached (c). Prediction (fail at (a) tidal / (c) dam) wrong in
 where it stopped; right that no Schuylkill gauge passes. **A3: no clean test exists on the Schuylkill under the unchanged (b).**
+
+## Amendment A4 (17 Dec 2026, ~16:03Z; Kyle card 16:02Z "Yes, add its flood peaks"; written before the run)
+
+Schuylkill at Philadelphia 01474500 only: EXP-2026-118's annual-peak route (Pennypack's DEV method), `c8/exp137/peaks137.mjs`
+(peakref.mjs copied; gauge, input and output names only). Clean peaks since WY 1990 at 0.5-2 x Q2 join the 2 direct
+measurements; >= 3 high-flow points go on to (c) structures and (d) P1 unchanged. A (c) fail (expected: Fairmount Dam) comes back
+to Kyle before any build. If it passes, the plan uses RT_PEAKREF = peaks-a4.json (as EXP-119) and scoring follows EXP-120:
+direct and peak points reported separately; the verdict reads the direct points when >= 3 are readable, else the clean peaks
+(rating-based flows, labelled). Pass line band80 unchanged. Labelled "TEST, area limit waived, peaks route".
