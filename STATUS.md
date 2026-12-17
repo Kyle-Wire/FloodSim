@@ -223,7 +223,7 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   PIN C, PHILADELPHIA RIVER (from 17 Dec 2026, thread "Get Philadelphia river flooding to its exam", `benchmarks/cycles/c8/`, branch
   mls5pz, includes PR 126; CHI `docs/standards/VALIDATION-MODE.md` section 6). Pinned: yes. Freeze 28 Jan 2027, mid-pin check 15 Jan.
   Exit: >= 2 in-region gauges scored inside the registered band, or "no clean test exists" if fewer reach a score within cap
-  (<= 2 GPU h per run, <= 6 GPU h total). Blocker now: the steady fill waits with the GPU idle (14 %) at low flow; Sicklerville = no clean test exists (EXP-133). One in-region gauge scored (Pennypack). Next: coordinator call on the second gauge (EXP-135 found the fill cause; pin GPU ~3.6 of 6).
+  (<= 2 GPU h per run, <= 6 GPU h total). Blocker now: the steady fill waits with the GPU idle (14 %) at low flow; Sicklerville = no clean test exists (EXP-133). One in-region gauge scored (Pennypack). Next: EXP-136 (Sicklerville at K 64 on the same build, cap 1.3, coordinator 12:31Z).
   - EXP-2026-128 PASS under A1 (cloud): stopped + checkpointed + rebuilt without fill + resumed = unbroken run (buffers but TL, clock,
     step count, books identical).
   - EXP-2026-129 WITHDRAWN before running: the checkpoint fingerprint includes the app commit, so EXP-124's older checkpoint would be
