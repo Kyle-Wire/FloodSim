@@ -1,0 +1,604 @@
+{
+ "experiment": "FloodSim/EXP-2026-137 A5 (EXP-2026-118 route)",
+ "made": "2026-12-17T16:07:15.719Z",
+ "ids": [
+  "01474500"
+ ],
+ "since": 1990,
+ "band": [
+  0.5,
+  2
+ ],
+ "note": "scatter rule not applied to peaks (their flows come from the rating); P1 plan sized from direct measurements only (planSite unchanged)",
+ "sites": [
+  {
+   "id": "01474500",
+   "name": "Schuylkill River at Philadelphia",
+   "state": "PA",
+   "region": "philadelphia-pa",
+   "kmToRegion": 0,
+   "stage": "c",
+   "reached": "peaks",
+   "reason": "NID dam at 127 m (Fairmount (PA00897, Schuylkill River, 32 ft, Water Supply, 0 m off)); weir at 141 m (Fairmount Dam)",
+   "note": "scatter rule not applied to peaks (their flows come from the rating); P1 plan sized from direct measurements only (planSite unchanged)",
+   "peaks": {
+    "q2Cfs": 43450,
+    "datumM": 1.384,
+    "all": 32,
+    "qualified": 2,
+    "noStageOrFlow": 2,
+    "clean": 28,
+    "inBand": 26,
+    "above2": 1,
+    "rows": [
+     {
+      "time": "1990-05-30",
+      "water_year": 1990,
+      "q_cfs": 40300,
+      "q_over_q2": 0.928,
+      "gh_m": 3.3040320000000003,
+      "stage_navd88": 4.688,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "1990-12-05",
+      "water_year": 1991,
+      "q_cfs": 16100,
+      "q_over_q2": 0.371,
+      "gh_m": 2.5847040000000003,
+      "stage_navd88": 3.968,
+      "qual_00060": [
+       "ESTIMATED",
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1992-03-28",
+      "water_year": 1992,
+      "q_cfs": 15100,
+      "q_over_q2": 0.348,
+      "gh_m": 2.548128,
+      "stage_navd88": 3.932,
+      "qual_00060": [
+       "ESTIMATED",
+       "UNKNOWNREGULATION"
+      ],
+      "qual_00065": null
+     },
+     {
+      "time": "1993-03-24",
+      "water_year": 1993,
+      "q_cfs": 29200,
+      "q_over_q2": 0.672,
+      "gh_m": 3.0083759999999997,
+      "stage_navd88": 4.392,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "1993-12-05",
+      "water_year": 1994,
+      "q_cfs": 62000,
+      "q_over_q2": 1.427,
+      "gh_m": 3.7825680000000004,
+      "stage_navd88": 5.166,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "1995-03-09",
+      "water_year": 1995,
+      "q_cfs": 45100,
+      "q_over_q2": 1.038,
+      "gh_m": 3.4229040000000004,
+      "stage_navd88": 4.807,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "1996-01-19",
+      "water_year": 1996,
+      "q_cfs": 79000,
+      "q_over_q2": 1.818,
+      "gh_m": 4.072128,
+      "stage_navd88": 5.456,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "1996-10-19",
+      "water_year": 1997,
+      "q_cfs": 54000,
+      "q_over_q2": 1.243,
+      "gh_m": 3.614928,
+      "stage_navd88": 4.999,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "1998-01-24",
+      "water_year": 1998,
+      "q_cfs": 19700,
+      "q_over_q2": 0.453,
+      "gh_m": 2.6852880000000003,
+      "stage_navd88": 4.069,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "1999-09-17",
+      "water_year": 1999,
+      "q_cfs": 92500,
+      "q_over_q2": 2.129,
+      "gh_m": 4.29768,
+      "stage_navd88": 5.681,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2000-03-22",
+      "water_year": 2000,
+      "q_cfs": 42700,
+      "q_over_q2": 0.983,
+      "gh_m": 3.364992,
+      "stage_navd88": 4.749,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2000-12-17",
+      "water_year": 2001,
+      "q_cfs": 38300,
+      "q_over_q2": 0.881,
+      "gh_m": 3.255264,
+      "stage_navd88": 4.639,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2002-05-14",
+      "water_year": 2002,
+      "q_cfs": 28400,
+      "q_over_q2": 0.654,
+      "gh_m": 2.9718,
+      "stage_navd88": 4.356,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2003-06-21",
+      "water_year": 2003,
+      "q_cfs": 52500,
+      "q_over_q2": 1.208,
+      "gh_m": 3.483864,
+      "stage_navd88": 4.868,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2004-09-29",
+      "water_year": 2004,
+      "q_cfs": 58500,
+      "q_over_q2": 1.346,
+      "gh_m": 3.614928,
+      "stage_navd88": 4.999,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2005-04-03",
+      "water_year": 2005,
+      "q_cfs": 56800,
+      "q_over_q2": 1.307,
+      "gh_m": 3.578352,
+      "stage_navd88": 4.962,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2006-06-28",
+      "water_year": 2006,
+      "q_cfs": 68100,
+      "q_over_q2": 1.567,
+      "gh_m": 3.813048,
+      "stage_navd88": 5.197,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2007-04-15",
+      "water_year": 2007,
+      "q_cfs": 51200,
+      "q_over_q2": 1.178,
+      "gh_m": 3.456432,
+      "stage_navd88": 4.84,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2008-02-13",
+      "water_year": 2008,
+      "q_cfs": 37100,
+      "q_over_q2": 0.854,
+      "gh_m": 3.1211520000000004,
+      "stage_navd88": 4.505,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2008-12-12",
+      "water_year": 2009,
+      "q_cfs": 45300,
+      "q_over_q2": 1.043,
+      "gh_m": 3.3192720000000002,
+      "stage_navd88": 4.703,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2010-03-14",
+      "water_year": 2010,
+      "q_cfs": 42000,
+      "q_over_q2": 0.967,
+      "gh_m": 3.243072,
+      "stage_navd88": 4.627,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2011-08-28",
+      "water_year": 2011,
+      "q_cfs": 83900,
+      "q_over_q2": 1.931,
+      "gh_m": 4.133088000000001,
+      "stage_navd88": 5.517,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2011-11-23",
+      "water_year": 2012,
+      "q_cfs": 43400,
+      "q_over_q2": 0.999,
+      "gh_m": 3.2766,
+      "stage_navd88": 4.66,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2013-01-31",
+      "water_year": 2013,
+      "q_cfs": 40800,
+      "q_over_q2": 0.939,
+      "gh_m": 3.212592,
+      "stage_navd88": 4.596,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2014-05-01",
+      "water_year": 2014,
+      "q_cfs": 85300,
+      "q_over_q2": 1.963,
+      "gh_m": 4.239768000000001,
+      "stage_navd88": 5.624,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2015-03-15",
+      "water_year": 2015,
+      "q_cfs": 22500,
+      "q_over_q2": 0.518,
+      "gh_m": 2.80416,
+      "stage_navd88": 4.188,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2016-02-25",
+      "water_year": 2016,
+      "q_cfs": 38200,
+      "q_over_q2": 0.879,
+      "gh_m": 3.212592,
+      "stage_navd88": 4.596,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2017-04-01",
+      "water_year": 2017,
+      "q_cfs": 24900,
+      "q_over_q2": 0.573,
+      "gh_m": 2.8590240000000002,
+      "stage_navd88": 4.243,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2018-08-14",
+      "water_year": 2018,
+      "q_cfs": 43500,
+      "q_over_q2": 1.001,
+      "gh_m": 3.349752,
+      "stage_navd88": 4.734,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2019-07-12",
+      "water_year": 2019,
+      "q_cfs": 52000,
+      "q_over_q2": 1.197,
+      "gh_m": 3.560064,
+      "stage_navd88": 4.944,
+      "qual_00060": null,
+      "qual_00065": null,
+      "reg_00060": [
+       "UNKNOWNREGULATION"
+      ]
+     },
+     {
+      "time": "2020-08-05",
+      "water_year": 2020,
+      "q_cfs": null,
+      "q_over_q2": null,
+      "gh_m": 4.0782240000000005,
+      "stage_navd88": 5.462,
+      "qual_00060": null,
+      "qual_00065": null
+     },
+     {
+      "time": "2021-09-02",
+      "water_year": 2021,
+      "q_cfs": null,
+      "q_over_q2": null,
+      "gh_m": 4.983480000000001,
+      "stage_navd88": 6.367,
+      "qual_00060": null,
+      "qual_00065": null
+     }
+    ]
+   },
+   "directAtOrAboveHalfQ2": 2,
+   "highFlowPoints": 28,
+   "structures": {
+    "comid": 4784831,
+    "lineKm": [
+     -4.57,
+     0.42
+    ],
+    "found": [
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -3911
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "drain",
+      "s": -3610
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -3408
+     },
+     {
+      "kind": "joins",
+      "name": "Schuylkill River",
+      "what": "river",
+      "s": -2729
+     },
+     {
+      "kind": "joins",
+      "name": "Schuylkill River",
+      "what": "river",
+      "s": -2626
+     },
+     {
+      "kind": "bridge",
+      "name": "Philadelphia Subdivision",
+      "what": "rail",
+      "s": -2624
+     },
+     {
+      "kind": "joins",
+      "name": "Schuylkill River",
+      "what": "river",
+      "s": -2555
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -2545
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -2279
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "rail",
+      "s": -1151
+     },
+     {
+      "kind": "bridge",
+      "name": "Northeast Corridor",
+      "what": "rail",
+      "s": -1151
+     },
+     {
+      "kind": "bridge",
+      "name": "Northeast Corridor",
+      "what": "rail",
+      "s": -1148
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "rail",
+      "s": -1146
+     },
+     {
+      "kind": "bridge",
+      "name": "Northeast Corridor",
+      "what": "rail",
+      "s": -1129
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -1041
+     },
+     {
+      "kind": "bridge",
+      "name": "West Girard Avenue",
+      "what": "primary",
+      "s": -1035
+     },
+     {
+      "kind": "bridge",
+      "name": "West Girard Avenue",
+      "what": "primary",
+      "s": -1035
+     },
+     {
+      "kind": "joins",
+      "name": "Schuylkill River",
+      "what": "river",
+      "s": -137
+     },
+     {
+      "kind": "joins",
+      "name": "Schuylkill River",
+      "what": "river",
+      "s": 106
+     },
+     {
+      "kind": "NID dam",
+      "name": "Fairmount (PA00897, Schuylkill River, 32 ft, Water Supply, 0 m off)",
+      "what": "",
+      "s": 127
+     },
+     {
+      "kind": "weir",
+      "name": "Fairmount Dam",
+      "what": "",
+      "s": 141
+     },
+     {
+      "kind": "joins",
+      "name": "Schuylkill River",
+      "what": "river",
+      "s": 419
+     }
+    ],
+    "error": null,
+    "ok": false,
+    "why": "NID dam at 127 m (Fairmount (PA00897, Schuylkill River, 32 ft, Water Supply, 0 m off)); weir at 141 m (Fairmount Dam)",
+    "up": null,
+    "joinM": null
+   },
+   "deferred": false
+  }
+ ],
+ "counts": {
+  "ids": 1,
+  "highFlow3": 1,
+  "c": 0,
+  "d": 0,
+  "deferred": []
+ }
+}
