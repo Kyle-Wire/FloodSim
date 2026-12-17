@@ -1,0 +1,47 @@
+2:31:05 PM  RT-3 01474500 A: opening
+2:31:06 PM  RT-3 01474500 A: fillK 64 (default)
+2:32:02 PM    layer: DEM 2,016 × 2,584 at 1 mnative # m lidar · DE_DelawareValleyHD_5A_2015, DE_DelawareValley_HD_2015
+2:32:02 PM    layer: 7,152 buildings, 1,120 road segmentsOpenStreetMap contributors, ODbL
+2:32:02 PM    layer: NLCD 2021 land cover → Manning’s n, impervious %
+2:32:02 PM    layer: 12 soil map units → infiltrationB, urban/none
+2:32:02 PM    layer: Terrain conditioned127.06 ha buildings as walls · 86.36 ha streets (lidar curbs kept as surveyed) · 1 mapped culverts linked · 7 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments, 1
+2:32:02 PM  RT-3 01474500 A: checkpoint every 3 min
+2:32:02 PM  RT-3 01474500 A: Run clicked
+2:38:07 PM    1 culvert through a fill with no mapped size (# m assumed under # m of fill)The model will pond water behind these until it spills. Give the crossing its culvert or bridge opening (Infrastructure layer), or read resu
+2:38:07 PM    Opened project RT-3 01474500 Asaved 
+2:38:07 PM    River inflow: steady-flow test at Schuylkill River: 2415.43 m³/s for 300 min, 1240.54 m³/s for 300 min, 637.13 m³/s for 300 minbenchmarks/rating
+2:38:07 PM    Fill: 1 of 10 h at 2415.427 m³/s (8,690,701 m³ in)
+2:40:07 PM    Fill: 2 of 10 h at 2415.427 m³/s (17,386,230 m³ in)
+2:43:37 PM    Fill: 3 of 10 h at 2415.427 m³/s (26,081,612 m³ in)
+2:48:37 PM    Fill: 4 of 10 h at 2415.427 m³/s (34,777,792 m³ in)
+2:53:37 PM    Fill: 5 of 10 h at 2415.427 m³/s (43,473,751 m³ in)
+2:58:07 PM    Fill: 6 of 10 h at 2415.427 m³/s (52,169,440 m³ in)
+2:59:37 PM    Fill: 7 of 10 h at 2415.427 m³/s (60,865,052 m³ in)
+3:01:08 PM    Fill: 8 of 10 h at 2415.427 m³/s (69,560,644 m³ in)
+3:02:38 PM    Fill: 9 of 10 h at 2415.427 m³/s (78,256,233 m³ in)
+3:03:38 PM    Fill: 10 of 10 h at 2415.427 m³/s (86,951,822 m³ in)
+3:03:38 PM    Settled after 10 h of fill
+3:03:38 PM    Fill: 10 h at 2415.427 m³/s before the steps (86,951,822 m³ in, 1895.5 s)
+3:04:08 PM    model time 0.3 h
+3:05:38 PM    model time 1.3 h
+3:07:08 PM    Checkpoint at 1:54 of the run: 62 MB in 2.8 s
+3:07:08 PM    model time 2.2 h
+3:08:38 PM    model time 3.2 h
+3:10:08 PM    Checkpoint at 3:49 of the run: 62 MB in 2.7 s
+3:10:08 PM    model time 4.1 h
+3:11:38 PM    model time 5.1 h
+3:13:08 PM    Checkpoint at 5:51 of the run: 61 MB in 2.6 s
+3:13:08 PM    model time 6.1 h
+3:14:38 PM    model time 7.3 h
+3:15:38 PM    model time 8.0 h
+3:16:08 PM    Checkpoint at 8:08 of the run: 60 MB in 2.6 s
+3:17:08 PM    model time 9.2 h
+3:18:38 PM    model time 10.3 h
+3:19:08 PM    Checkpoint at 10:27 of the run: 60 MB in 2.7 s
+3:19:38 PM    model time 11.1 h
+3:22:08 PM    Checkpoint at 13:01 of the run: 60 MB in 2.7 s
+3:22:08 PM    model time 13.2 h
+3:23:08 PM    model time 14.1 h
+3:24:38 PM    model time 15.0 h
+3:24:38 PM  RT-3 01474500 A: filed 2026-12-17_152415
+3:24:38 PM  queue done
