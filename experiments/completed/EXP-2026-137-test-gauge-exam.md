@@ -210,3 +210,8 @@ Schuylkill 01474500: `peaks137.mjs --a5` = A4 with one change: a peak whose flow
 unqualified (flag kept as reg_00060). ESTIMATED or any other flag still drops it; stage qualifiers unchanged. >= 3 high-flow points
 go on to (c) and (d) unchanged; a (c) fail comes back to Kyle before any build. Scoring as A4 (direct and peak points separate;
 the peaks carry "regulated flow" in the table). Labelled "TEST, area limit waived, regulated peaks counted".
+
+A5 result (run FLOOD-PHL-20261217-0009, CPU ~10 s, no GPU, no level read; `c8/exp137/peaks-a5.md`, 43fcf09): 26 of 28 clean
+peaks counted + 2 direct = 28 high-flow points, passes; **fails (c)**: NID dam Fairmount (PA00897, 32 ft) at 127 m and its weir at
+141 m below the gauge. The gauge is in Fairmount Dam's pool: its level is set by the crest plus the head over it. A test there scores
+the dam (as lidar ground) as much as the channel. Waiving (c) is Kyle's call.
