@@ -39,3 +39,18 @@ What it shows: the outer wind at 2-4 Rmax drives Apalachicola in both tests (siz
 Panama City barely moves with shape. Stacking tuned inputs to reach 0.30 would be fitting one storm, so it is not
 done. The bays still read 0.3-0.5 m low with every input inside its range: next is arm c (1/192 deg panhandle grid),
 which needs an approval (~2.5 h CPU, over the 1 h standing approval).
+
+## Amendment A2 (17 Dec 2026 00:45Z, before arm c runs)
+- Approval: coordinator, CHI `registry/approvals/FloodSim/EXP-2026-420.json` (142e3be), cloud CPU, cap 12 core-h, no GPU.
+- Arm c set-up: the full EXP-414 Michael box (-88.5..-82.0, 26.5..31.0) at 1/192 deg (1248 x 864), same mesh, same
+  `build-grid.mjs` 4x4 sub-point mean, forcing H, blend R (`--blend-dx 28000`), Rmax and B as fitted. Only the grid
+  changes. Gauge cells (nearest bed < -0.5 m): Cedar Key 0.32 km bed -2.85 (was 0.71, -2.85), Apalachicola 0.26 km
+  -1.10 (0.64, -1.02), Panama City 0.49 km -4.11 (0.73, -4.97), PC Beach 0.33 km -3.99 (0.16, -3.11).
+- Checkpoints: the parallel runner gained `resume` (restart from a sample-time state, bit for bit; new test in
+  tests/run-regional-surge-tests.mjs), and run-regional.mjs writes a checkpoint every 6 model hours.
+- Prediction: the narrow passes into St Andrew and Apalachicola bays carry more water at 500 m. Apalachicola up
+  0.10-0.25 m, Panama City up 0.05-0.20 m, PC Beach and Cedar Key within 0.10 m of 418 R. Core median 0.36-0.45 m:
+  FAIL against the 0.30 line. If the bays move less than 0.10 m, grid resolution is not the bay miss and the 1/96 grid
+  stays; the remaining miss is then the forcing (wind over the bays, ERA5 grid) and the nesting hook is not worth
+  building.
+- Pass line unchanged (418's).

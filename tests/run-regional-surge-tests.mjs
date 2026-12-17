@@ -104,6 +104,12 @@ const dlon = 1 / 111.195; // ~1 km at the equator
     let mx = 0; for (let k = 0; k < nx * ny; k++) if (g.mask[k] && g.z[k] < -1) mx = Math.max(mx, ser.etaMax[k]);
     check(`parallel runner = serial bit for bit (${name})`, ok && mx > 0.2, `${detail.join(', ')}; sea peak ${mx.toFixed(3)} m, ${rs.length} samples`);
   }
+  // EXP-2026-420 arm c: a run resumed from a sample-time state equals the unbroken run bit for bit
+  const fsp = { kind: 'hybrid', mode: 'H', bg, windScale: 1.2, cdCap: 0.003 }, snap = (t, st) => ({ t, eta: Float64Array.from(st.eta), qx: Float64Array.from(st.qx), qy: Float64Array.from(st.qy), etaMax: Float64Array.from(st.etaMax), tMax: Float64Array.from(st.tMax) });
+  const full = [], cks = [], a = await runStormParallel(g, T, t0, t1, { dt, sampleS: 1800, forceEveryS: 1100, workers: 3, opt, forcing: fsp, onSample: (t, st) => { full.push(Float64Array.from(st.eta.subarray(0, nx * ny))); if (full.length === 15) cks.push(snap(st.t, st)); } });
+  const rest = [], b = await runStormParallel(g, T, t0, t1, { dt, sampleS: 1800, forceEveryS: 1100, workers: 3, opt, forcing: fsp, resume: cks[0], onSample: grab(rest) });
+  const tail = full.slice(15), eqR = tail.length === rest.length && tail.every((r, k) => same(r, rest[k])) && ['eta', 'qx', 'qy', 'etaMax', 'tMax'].every(k => same(a[k], b[k]));
+  check('resumed run = unbroken run bit for bit (hybrid, 3 workers, forcing off the sample grid)', eqR, `resumed at ${(cks[0].t / 3600).toFixed(2)} h, ${rest.length} later samples`);
 }
 console.log(fails ? `${fails} FAILED` : 'all passed');
 process.exit(fails ? 1 : 0);
