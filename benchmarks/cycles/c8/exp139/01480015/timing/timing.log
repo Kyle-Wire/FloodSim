@@ -1,0 +1,17 @@
+4:48:03 PM  RT-3 01480015 A: opening
+4:48:05 PM  RT-3 01480015 A: fillK 64 (default)
+4:54:55 PM    layer: DEM 3,904 × 4,096 at 1 mnative # m lidar · DE_Snds_2013
+4:54:55 PM    layer: 402 buildings, 1,679 road segmentsOpenStreetMap contributors, ODbL
+4:54:55 PM    layer: Land cover unavailable, using urban defaultsNLCD request failed (502)
+4:54:55 PM    layer: 60 soil map units → infiltrationurban/none, B/D, C, B, C/D, D
+4:54:55 PM    layer: Terrain conditioned38.97 ha buildings as walls · 128.65 ha streets (lidar curbs kept as surveyed) · 13 mapped culverts linked · 39 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments,
+4:54:55 PM    layer: 2 stream crossings closed by the terrain: water must pond up to # m to pass (Mill Creek) · 8 culverts through a fill with no mapped size (# m assumed under # m of fill, Calf Run)The model will pond water behind th
+4:54:55 PM  RT-3 01480015 A: fill set in the page to 2 h at 170.184 m3/s, no settle (project file unchanged)
+4:54:55 PM  RT-3 01480015 A: checkpoint every 30 min
+4:54:55 PM  RT-3 01480015 A: Run clicked
+4:58:56 PM    Land cover unavailable, using urban defaultsNLCD request failed (502)
+4:58:56 PM    2 stream crossings closed by the terrain: water must pond up to # m to pass (Mill Creek) · 8 culverts through a fill with no mapped size (# m assumed under # m of fill, Calf Run)The model will pond water behind th
+4:58:56 PM    Opened project RT-3 01480015 Asaved 
+4:58:56 PM    River inflow: steady-flow test at Red Clay Creek: 170.18 m³/s for 530 min, 88.08 m³/s for 530 min, 45.59 m³/s for 530 minbenchmarks/rating
+4:58:56 PM    Fill: 1 of 2 h at 170.184 m³/s (612,322 m³ in)
+4:58:56 PM    Fill trace: hour 1: wall 198.9 s, windows 1800, submits 1800, steps 58649, K asked 115200, mean dt 0.061 s, advance 194.0 s, exchange 4.9 s
