@@ -477,6 +477,7 @@ Cycle 7 (16 Dec 2026, northeast-1; branch claude/project-thread-vyo1oi, includes
 - EXP-2026-625 (T0): `reach1m.py SEEDS=open` (seeds only no-lidar or z <= 0 inside the 10 m seed). PASS: Davenport S
   0.92 -> 1.31 m (onset 1.33-1.34), NYC 2100 Int reach -0.04 %, today -8.9 %, no 616 primary S fell. Default unchanged;
   change C IN FORCE (Kyle's card 17 Dec 02:20Z, CHI D97 A2 -> A3): report maps use SEEDS=open GAUGE_BY=water. Chart `results/exp624-625-reached-today.png`.
+- CLOSED 17 Dec 03:05Z on Kyle's pause (reorganization; nothing running, nothing queued). Blockers by kind: fix A held-out = validation data (FloodNet events carry non-tidal noise; no clean held-out set exists in NYC as built); the six dry real-path streets = input (2013-14 lidar vintage, unmapped bulkheads/gates; candidate Input Debt item); seed leak = tool, fixed (C in force).
 - Next (cycle 8): explain the six real-path dry streets (post-Sandy street raising, bulkheads; FloodNet uptime), a
   lidar-void rule for sensors at the water's edge (160th Ave, Kent St pick z = -1.62 m), per-address class lookup with C.
 
