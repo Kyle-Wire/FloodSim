@@ -638,3 +638,29 @@ The Core cycle 13 thread pushed its own A15 at ~03:20Z (branch claude/project-th
 the name A15. The amendment above (pin B cycle 1, ~03:45Z) is A16**: the src `gateStub` option, single pipe and V4
 replay through it, and W1-W6 + V4 coupled with `COMPOUND_STARTSTAGE=1` (the stub's outfall is ungated in SWMM, so it
 starts at the stage). Lines unchanged. Results so far read: (a), (b), (c) only.
+
+## A17 (17 Dec 2026 ~04:35Z, pin B cycle 1; written and pushed before the A17 reading was built or run; seen: A15 result
+## (E -0.19 m3, dry start), A16's first coupled pair (W1 stage/local, STARTSTAGE=1: stub nodePct -2.215 %, twin -0.71 %,
+## E -0.23 m3), and a post hoc SWMM-alone sweep on the 44 m x 0.6 m held pipe with the stub (tide 1.6/0.9/0.3 x stub
+## length 2/4/8 m: node-read loss 0.21/0.25/0.58, 0.20/0.24/0.56, 0.08/0.15/0.30 m3; the 8 m stub is not lengthened,
+## so lengthening is not the main cause: cycle 13's lead is unlikely)
+Question: is the stub's -0.2 m3 water SWMM lost, or the reading's error? J0 equals the twin to the mm (A15), so the water
+is physically where a dead end puts it; suspect the reading. **H1 (reading):** `nodeArea` integrates each junction as a
+level pool, both ends of every conduit at the junction's head. For a conduit that ends at an OUTFALL held at its own
+stage (the shut stub, sea end above the crown), SWMM's node equation takes the half-width at the mid depth (y_end +
+y_outfall)/2, which sits in the Sjoberg slot (near zero width) while the level pool puts it at the open section (up to
+D wide). The level pool over-counts node storage by about the stub's open half-area and the reading shows a loss that
+grows with stub length. **H2:** SWMM really loses it (closed-flap branch of dwflow.c books a1 = (a1+a2)/2 while the node
+ODE moved by a different area); then no reading closes it and the twin heads would drift with time (they do not, A15).
+1. **Reading (reading only, new fields, existing fields byte-identical).** `nodeArea(inp, depthOf, { outfallDepth })`:
+   for a conduit whose other end is an outfall, the far end sits at the outfall's present depth (read at the end of the
+   run; held tides only), not the junction's head. New fields in SWMM.continuity: `nodeAreaOutM3` start/end and
+   `nodeOutPct` (= nodePct with this term). No flow changes.
+2. **Prediction.** H1: on the 9 seen cases the stub's nodeOutPct-read loss falls within 0.05 m3 of the twin's; on UNSEEN
+   cases (pipes D 0.45 and 0.9 m, 44 and 80 m long, held tides 1.2 and 0.6 m above the outfall invert's datum as before,
+   stub 2 m; 8 cases) |E| <= 0.05 m3; coupled W1 and W4, both rules, stub and twin, STARTSTAGE=dry (A15's setting, 8 runs,
+   unseen by this reading) |E| <= 0.10 m3 (A15's line). H2: E stays near -0.2 m3 under the new reading.
+3. **Pass line.** All three of (2) under H1 = A17 PASS: then A15's E line is met under nodeOutPct and the stub's books
+   are SWMM's floor; pin B's W line is read with nodeOutPct. Any miss = FAIL, reported. The twin's own nodeOutPct must
+   equal its nodePct (it has no outfall-ended conduit with water) or the check is void.
+4. **Cost.** Cloud CPU: sweep seconds, 8 coupled runs ~25 min. No GPU. Standing approval 12 Dec (T1, DEV, reading only).
