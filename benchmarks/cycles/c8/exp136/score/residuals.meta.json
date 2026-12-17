@@ -1,0 +1,43 @@
+{
+ "experiment": "FloodSim/EXP-2026-136",
+ "site": "01410784",
+ "residual": "e = model level - observed level (model minus observed); positive = model high",
+ "unit": "m",
+ "vertical_datum": "NAVD88 (model z per gauge_cells.json; observed = rt1 datum + gh)",
+ "group": "site 01410784",
+ "bucket": "DEV",
+ "inputs_from_measurement": {
+  "q": "yes: USGS direct field discharge (rt1 measurements[].q), converted cfs->m3/s",
+  "gh": "yes: USGS gauge height at the measurement, ft->m",
+  "datum": "gauge datum from USGS site record (34.174176 m, +/-0.01524 m)",
+  "observed_level": "yes: datum + gh",
+  "model_step_flows": "partly: step inflows 3.511 and 14.611 m3/s were chosen equal to two of these measured q values (min and max >= Q2/2)",
+  "model_level": "no: model output (levels.json z), linear in ln q between the two steady steps"
+ },
+ "q2_m3s": 6.314656790016001,
+ "q2_half_m3s": 3.1573283950080007,
+ "model_steps": [
+  [
+   3.507633032690064,
+   36.024
+  ],
+  [
+   14.592795776829977,
+   36.279
+  ]
+ ],
+ "n_ge_half_q2": 7,
+ "n_readable": 6,
+ "median_e_m": 0.16719201418682417,
+ "verdict": "PASS",
+ "band80": [
+  -0.359,
+  2.134
+ ],
+ "band50": [
+  0.24,
+  1.22
+ ],
+ "median_in_band50": false,
+ "scorer": "/tmp/verify136/score136.py (fresh code, independent of repo scorers)"
+}

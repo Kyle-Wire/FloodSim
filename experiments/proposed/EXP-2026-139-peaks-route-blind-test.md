@@ -1,0 +1,76 @@
+# EXP-2026-139: Flood-peaks blind test on the 5 nearby held-out gauges (T1 screen + T3 timing + T4 scored runs; TEST; Kyle)
+
+Model / component: river level range   Owner: pin C thread ("Blind-test Philadelphia river flooding")   Date: 17 Dec 2026
+Status: Proposed. This rule is pushed before any gauge is screened, built or run. Kyle asked for it at 20:39Z ("yeah get started on step 1").
+Champion commit: FloodSim branch claude/project-thread-mls5pz (app as EXP-136/138). Flood type: river. Bucket: TEST (unspent).
+Region: validation domain vd-river-ne (the nearby gauges Kyle chose at EXP-137 A2). The in-region gauges were all used up by
+EXP-137 and EXP-138 with no clean test.
+
+1. **Question.** Does the river level range the reports carry (DEV pass: Pennypack +1.43 m, Sicklerville +0.17 m, both inside
+   band80) hold on gauges the model has never seen? The method is the one that scored Pennypack in EXP-120: EXP-2026-118's
+   annual-peak route. Earlier screens never tried it on held-out gauges.
+2. **Gauges (all five that failed EXP-137 A2 screen (b) only on "fewer than 3 direct measurements at or above Q2/2").**
+   Mantua Creek at Pitman 01475001, Pequannock River at Green Pond Junction 01382385, Rockaway River at Dover 01379845, Red Clay
+   Creek at Stanton 01480015, Manasquan River at Allenwood 01408029. No other gauge is added after a result is seen.
+3. **Method (frozen; nothing tuned on these gauges).**
+   - Stage 1 (CPU): `benchmarks/cycles/c8/exp139/peaks139.mjs`. This is EXP-118's `peakref.mjs` copied; only the gauge list,
+     the input file and the output names change. It counts USGS annual peaks since water year 1990 with no qualifier on flow or
+     stage, with a stage, at 0.5-2 x Q2. If peaks plus direct points at or above Q2/2 number at least 3, the gauge goes on to
+     screen (c) structures and screen (d) P1, exactly as EXP-117. Every qualifier drops a peak: there is no EXP-137 A5
+     regulation waiver here. As in EXP-118, the scatter rule is not applied to peaks.
+   - Stage 2 (CPU): the EXP-120 Pennypack build. That is RT-3 configuration A (`rt3/build.mjs` planSite + projectFor,
+     unchanged) with `RT_PEAKREF=c8/exp139/peaks-139.json`, the default box and step settings (no RT_BACKWATER_DS,
+     RT_STEP_ORDER or RT_RISE_FILL_MIN), 3 log-spaced steps over the high-flow set, and dx 2 m. The plan must pass P1's fault
+     check and edgeCheck again. A gauge that fails any stage is recorded as "no clean test exists" there. Measured levels are
+     never printed or compared before scoring.
+   - Stage 3 (GPU, timing): per built site, an idle-host check, then K 64 with fillTrace=1, set-up plus 2 fill hours, stopped
+     with no steps run and no level read (as EXP-138's `time137.sh`). Cap 0.3 GPU h per site, 1.0 GPU h in all.
+   - Stage 4 (GPU, scored): one run per site, sized only from that site's own stage 3 timing (cap = 1.5 x the estimate). Kyle
+     gets the total on a request and types his go before any scored run starts. The checks are `c6/exp124/check.mjs` and the
+     EXP-123 frames rule, both unchanged; a not-scored trigger means no level is read for that site. Scoring is done once, by
+     an independent verifier using fresh code, in the EXP-120 form (median e = model minus measured over the readable points,
+     peaks and direct points reported apart).
+4. **Pass line (fixed now).** Per site: median e inside the EXP-124 item 4 band80 [-0.359, +2.134] m with at least 3 readable
+   points. Exam outcomes:
+   - **PASS:** at least 2 sites scored, and at least 2/3 of the scored sites (rounded up) are inside band80.
+   - **FAIL:** at least 2 sites scored, and fewer than that share are inside band80.
+   - **No clean test exists:** fewer than 2 sites scored.
+   The result is labelled "TEST, nearby out-of-region gauges, annual-peak reference". It is not a channel-range validation.
+5. **Prediction (written first).** Stage 1: 1 to 3 of the 5 have at least 3 high-flow points and pass (c) and (d). (c)
+   removed 4 of 13 in A2, and small New Jersey streams often have qualified peaks. The model reads high, as at Pennypack, from
+   the bed deficit, with median e between +0.2 and +1.6 m. If 2 or more sites score, PASS is the expected outcome.
+6. **Cost.** Stages 1-2: CPU, minutes, run on THE-COW (OSM extracts and the USGS key are there). Stage 3: at most 1.0 GPU h.
+   Stage 4: from stage 3 only, Kyle's call. The pin GPU budget is about 5.6 of 6 GPU h used, so stage 4 needs Kyle to set a cap
+   above the pin budget.
+7. **Not in this experiment (step 2, noted for after the 15 Jan review).** A Schuylkill test that adds up the flow across both
+   channels at Fairmount Dam (the gauge pool and the Water Works channel). This is a new reading rule, so it is a
+   CHANGE-REQUESTS row, not a waiver here.
+
+## Amendments (each written before the step it changes)
+
+**A1 (17 Dec 2026 ~20:55Z, after stage 1, before any plan with peaks; no level seen or compared).** Stage 1 (run
+FLOOD-PHL-20261217-0018, d98c575) gave: Mantua and Rockaway fail (c) (dams/culverts by the gauge); Pequannock fails (peaks), with 0
+high-flow points; Manasquan passes (c) and fails (d) only because planSite, unchanged, still needs 3 *direct* points at or above
+Q2/2 (it has 1); Red Clay is deferred at (c) because THE-COW has no Delaware OSM extract. Pennypack, the DEV site this method copies,
+failed (d) in exactly the same way in EXP-118 and went on through EXP-119's peak-stepped plan (RT_PEAKREF in planSite, then
+(c) and P1 again). Item 3 left that step out by mistake: "the EXP-120 Pennypack build" already plans with RT_PEAKREF. So stage 1's (d)
+for these gauges is the EXP-119 plan, `c8/exp139/peakplan139.mjs` (peakplan.mjs copied; only the gauges, peak file and output names
+changed), for Manasquan and Red Clay. Red Clay's (c) needs the Geofabrik Delaware extract. That is open OSM data (ODbL) of the
+kind Kyle allowed for river screens on 12 Dec, and it goes in FLOODSIM_OSM_DIR next to the other state files. Nothing else
+changes: no gauge is added, and Mantua, Rockaway and Pequannock stay "no clean test exists".
+
+A1 note (20:50Z, tool fix, no rule change): run -0019 stopped before planning (peakplan139 read screen.mjs's DEV-only list).
+Red Clay's (c) deferral in stage 1 was a missing "DE" entry in screen.mjs's state table; the Delaware extract has been on THE-COW
+since 11 Dec. peakplan139.mjs now reads the full inventory and adds DE in memory; screen.mjs is unchanged.
+
+**A2 (Kyle card 20:51Z "Also shrink Manasquan's box", written before the re-plan; no level seen).** A1's plans (run -0020, 42d0977):
+Red Clay 01480015 passes P1 (15.8 M cells, steps 170.2/88.1/45.6 m3/s, 44.2 h, est 2.58 GPU h) and keeps that plan unchanged.
+Manasquan 01408029 fails (d) only on "over 20 M cells" (21.7 M). Manasquan is re-planned with a shorter downstream box using
+EXP-121's switch RT_BACKWATER_DS, trying two fixed values from precedent in this order: 3 (the frozen Sicklerville setting,
+EXP-121/122/136) and then 0.01 (the 2,000 m minimum, EXP-137 A7). The first value whose plan passes every P1 check is used. No
+other value is tried, and no level is read. If both fail, Manasquan is "no clean test exists", and with only Red Clay left the exam
+outcome can only be "no clean test exists". `peakplan139.mjs --ds <v>` writes `peakplan-139-ds<v>.json/md`. The label adds
+"short downstream box" for Manasquan. GPU: stage 3 timing for both sites (cap 0.3 GPU h each) needs Kyle's typed approval
+(exp.py), and stage 4 needs his go on the sized request.
+
+## Result (append only)

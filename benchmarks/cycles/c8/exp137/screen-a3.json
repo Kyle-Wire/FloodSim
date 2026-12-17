@@ -1,0 +1,72 @@
+{
+ "experiment": "FloodSim/EXP-2026-137",
+ "stage": "screen (EXP-2026-117 (a)-(d), unchanged)",
+ "bucket": "TEST",
+ "made": "2026-12-17T15:57:09.491Z",
+ "list": [
+  "01474500",
+  "01474501"
+ ],
+ "sites": [
+  {
+   "id": "01474500",
+   "name": "Schuylkill River at Philadelphia",
+   "state": "PA",
+   "region": "philadelphia-pa",
+   "bucket": "TEST",
+   "stage": "b",
+   "reached": "a",
+   "reason": "fewer than 3 at or above Q2/2 (2)",
+   "meta": {
+    "areaMi2": 1893,
+    "datum": "NAVD88",
+    "acyFt": 0.08,
+    "method": "L",
+    "siteType": "ST",
+    "lon": -75.18850066725597,
+    "lat": 39.96779083088484
+   },
+   "screen": {
+    "direct": 72,
+    "nPeaks": 30,
+    "aboveHalfQ2": 2,
+    "q2Cfs": 43450
+   },
+   "deferred": false,
+   "waived": {
+    "areaMi2": 1893,
+    "rule": "5-400 mi² (Kyle 15:54Z, A3)"
+   }
+  },
+  {
+   "id": "01474501",
+   "name": "Schuylkill River near Philadelphia near 30th Street",
+   "state": "PA",
+   "region": "philadelphia-pa",
+   "bucket": "TEST",
+   "stage": "b",
+   "reached": "a",
+   "reason": "fewer than 10 direct (0)",
+   "meta": {
+    "areaMi2": 1890,
+    "datum": "NAVD88",
+    "acyFt": 0.1,
+    "method": "D",
+    "siteType": "ST",
+    "lon": -75.1803055555556,
+    "lat": 39.9566388888889
+   },
+   "screen": {
+    "direct": 0,
+    "nPeaks": null,
+    "aboveHalfQ2": null,
+    "q2Cfs": null
+   },
+   "deferred": false,
+   "waived": {
+    "areaMi2": 1890,
+    "rule": "5-400 mi² (Kyle 15:54Z, A3)"
+   }
+  }
+ ]
+}

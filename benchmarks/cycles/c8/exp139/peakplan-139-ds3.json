@@ -1,0 +1,122 @@
+{
+ "experiment": "FloodSim/EXP-2026-139 A1 (EXP-2026-119 route)",
+ "made": "2026-12-17T20:52:13.644Z",
+ "rtPeakref": "benchmarks/cycles/c8/exp139/peaks-139.json",
+ "note": "scatter rule not applied to peaks (their flows come from the rating)",
+ "sites": [
+  {
+   "id": "01408029",
+   "name": "Manasquan River at Allenwood",
+   "region": "vd-river-ne",
+   "stage": "passed",
+   "reached": "d",
+   "reason": null,
+   "structures": {
+    "comid": 9441199,
+    "lineKm": [
+     -2.65,
+     4.23
+    ],
+    "found": [
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "path",
+      "s": -726
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 671
+     },
+     {
+      "kind": "bridge",
+      "name": "Hospital Road",
+      "what": "residential",
+      "s": 676
+     },
+     {
+      "kind": "bridge",
+      "name": "Garden State Parkway",
+      "what": "motorway",
+      "s": 1517
+     },
+     {
+      "kind": "bridge",
+      "name": "Garden State Parkway",
+      "what": "motorway",
+      "s": 1627
+     },
+     {
+      "kind": "bridge",
+      "name": "Lakewood-Allenwood Road",
+      "what": "tertiary",
+      "s": 2157
+     }
+    ],
+    "error": null,
+    "ok": true,
+    "why": null,
+    "up": 1000,
+    "joinM": null
+   },
+   "p1": {
+    "pass": true,
+    "why": null,
+    "boxCells": 9339519,
+    "maxHalfWidthM": 1534,
+    "edgeLow": 499,
+    "widened": 214,
+    "corridorM2": 3689626,
+    "upM": 1000,
+    "downM": 2652,
+    "entrySide": "north",
+    "crossBack": 0,
+    "ringCross": 0,
+    "sectionCheck": {
+     "gauge": [
+      5
+     ],
+     "outlet": [
+      3
+     ]
+    },
+    "edge": {
+     "side": "north",
+     "inflowInFromSideM": 0,
+     "crossing": {
+      "offFromInflowM": 0.1,
+      "chainageM": -938
+     },
+     "inflowInRing": true,
+     "ok": true
+    },
+    "holdMin": 370,
+    "totalH": 30.83,
+    "steps": 3,
+    "stepFlowsM3s": [
+     109.869,
+     60.846,
+     33.697
+    ],
+    "nMeasurements": 101,
+    "peakref": {
+     "file": "C:\\Users\\kylew\\FloodSim-c7\\benchmarks\\cycles\\c8\\exp139\\peaks-139.json",
+     "nPeaks": 25,
+     "directHigh": 1
+    },
+    "hTop": 4.849,
+    "ghRange": [
+     1.856232,
+     4.849
+    ],
+    "gpuH": {
+     "est": 1.06,
+     "lo": 0.77,
+     "hi": 1.71
+    }
+   }
+  }
+ ]
+}

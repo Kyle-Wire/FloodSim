@@ -1,0 +1,40 @@
+{
+ "id": "01474500",
+ "made": "2026-12-17T16:18:15.970Z",
+ "experiment": "FloodSim/EXP-2026-137 A7 (RT_BACKWATER_DS=0.01)",
+ "bucket": "TEST",
+ "waived": [
+  "area 5-400 mi² (A3)",
+  "structures (c): Fairmount Dam 127 m below (A6)"
+ ],
+ "peaksCounted": "regulation-only (A5)",
+ "q2Cfs": 43450,
+ "up": 1000,
+ "boxCells": 5153581,
+ "downM": 2000,
+ "holdMin": 300,
+ "totalH": 25,
+ "stepsM3s": [
+  2415.427,
+  1240.54,
+  637.129
+ ],
+ "fillQ": 2415.427,
+ "fillH": 10,
+ "peakref": {
+  "nPeaks": 26,
+  "directHigh": 2
+ },
+ "fault": null,
+ "edge": {
+  "side": "north",
+  "inflowInFromSideM": 0,
+  "crossing": {
+   "offFromInflowM": 0,
+   "chainageM": -911
+  },
+  "inflowInRing": true,
+  "ok": true
+ },
+ "ok": true
+}

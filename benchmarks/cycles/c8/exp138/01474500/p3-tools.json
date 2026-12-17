@@ -1,0 +1,119 @@
+{
+ "experiment": "FloodSim/EXP-2026-124",
+ "stage": "p3",
+ "run": "2026-12-17_152415",
+ "project": "RT-3 01474500 A",
+ "site": "01474500",
+ "commit": "3a0df0b4071e",
+ "gaugeCellsFile": true,
+ "gaugeCellsWithin50m": 195,
+ "usedGaugeCellsWithin50m": 195,
+ "steady": "1 of 3 steps not steady",
+ "setup": "ok",
+ "entry": [
+  "Schuylkill River"
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "qIn": 2415.427,
+   "qGauge": 1515.566,
+   "qOutlet": 2229.226,
+   "outletShareOfInflow": 0.9229,
+   "gaugeShare": 0.6275,
+   "wetCells": 195,
+   "deepCells": 195,
+   "steady": false,
+   "steadyLevel": false,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 2,
+   "samples": 9
+  },
+  {
+   "step": 2,
+   "qIn": 1240.54,
+   "qGauge": 830.821,
+   "qOutlet": 1150.461,
+   "outletShareOfInflow": 0.9274,
+   "gaugeShare": 0.6697,
+   "wetCells": 195,
+   "deepCells": 195,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 8
+  },
+  {
+   "step": 3,
+   "qIn": 637.129,
+   "qGauge": 419.089,
+   "qOutlet": 590.876,
+   "outletShareOfInflow": 0.9274,
+   "gaugeShare": 0.6578,
+   "wetCells": 195,
+   "deepCells": 195,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 9
+  }
+ ],
+ "frames": {
+  "rule": "EXP-2026-123",
+  "readings": 761,
+  "firstIntervalS": 64,
+  "medianSpacingS": 70,
+  "maxGapS": 90,
+  "ok": true,
+  "gapsOver3x": 0,
+  "gapsInReadWindows": 0
+ },
+ "books": {
+  "rain": 0,
+  "inflow": 77801333.34337637,
+  "infil": 0,
+  "outflow": 79681393.74959134,
+  "outfalls": null,
+  "stored": 1305740.3415026565,
+  "underdrain": 0,
+  "outletsOffsite": 0,
+  "roofs": 0,
+  "sanitary": 0,
+  "initial": 3185713.8538732016,
+  "pipesStart": 0,
+  "pipesEnd": 0,
+  "gapM3": -86.89384441566654,
+  "gapShareOfInflow": -0.000001072935085582643,
+  "surfaceRel": 0.000001072935085582643,
+  "within03pct": true,
+  "outflowShareOfWaterIn": 0.9838782435853202
+ },
+ "edge": {
+  "rimCells": 4574,
+  "wetOver": 0.05,
+  "inflow": 0,
+  "outlet": 82,
+  "side": 0,
+  "sideMaxDepthM": 0,
+  "sideNearestGaugeM": null,
+  "sideDeepest": null
+ },
+ "planEdgeLowCount": 0,
+ "p2RuleOnThisRun": {
+  "pass": false,
+  "why": "gauge section passes 63 % of the top inflow (90 % needed); not steady at step 1L"
+ },
+ "notScored": [
+  "step 1 (2415.427 m3/s): outlet section passes 92.3 % of the inflow (5 % allowed)",
+  "step 2 (1240.54 m3/s): outlet section passes 92.7 % of the inflow (5 % allowed)",
+  "step 3 (637.129 m3/s): outlet section passes 92.7 % of the inflow (5 % allowed)",
+  "P2 rule on this run: gauge section passes 63 % of the top inflow (90 % needed); not steady at step 1L"
+ ],
+ "wallClockS": 1235.0210999999642,
+ "simulatedS": 54000
+}

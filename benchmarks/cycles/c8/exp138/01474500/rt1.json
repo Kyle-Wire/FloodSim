@@ -1,0 +1,1212 @@
+{
+ "made": "2026-12-17T16:27:15.044Z",
+ "config": "A",
+ "experiment": "FloodSim/EXP-2026-137 A7 (RT_BACKWATER_DS=0.01)",
+ "bucket": "TEST",
+ "rtPeakref": "c8/exp137/peaks-a5.json",
+ "site": {
+  "id": "01474500",
+  "region": "Pennsylvania",
+  "up": 1000,
+  "curve": "USA",
+  "role": "site"
+ },
+ "name": "Schuylkill River at Philadelphia, PA",
+ "gauge": [
+  -75.18850066725597,
+  39.96779083088484
+ ],
+ "zone": 18,
+ "datum": 1.3837920000000001,
+ "datumAcyM": 0.024384000000000003,
+ "areaKm2": 4902.85107,
+ "bankfull": {
+  "W": 53.75287615359036,
+  "D": 1.8331028308027817
+ },
+ "slope": 0.00021452717955519512,
+ "backwaterM": 85.44851214673932,
+ "upM": 1000,
+ "upPlannedM": 1000,
+ "stemAboveGaugeM": 4572,
+ "downM": 2000,
+ "entrySide": "north",
+ "crossBack": 0,
+ "crossBackPlannedCut": 0,
+ "rev1": {
+  "appZone": 18,
+  "side": 4424944,
+  "plannedCutInM": 1.3,
+  "crossings": [
+   {
+    "s": -911,
+    "into": true
+   }
+  ],
+  "crossAtS": -911,
+  "crossFromCutM": 76.4,
+  "backAfter": 0
+ },
+ "noEntry": false,
+ "ringCross": 0,
+ "ringCorners": 848,
+ "box": [
+  -75.195567,
+  39.951307,
+  -75.172165,
+  39.9744524
+ ],
+ "boxCells": 5153581.421720501,
+ "corridorM2": 1597204.0125732422,
+ "maxHalfWidthM": 664,
+ "measurements": [
+  {
+   "q": 10.675451165184,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Good",
+   "time": "2016-08-31T17:40:39+00:00",
+   "visit": "497ee962-68d7-459c-e053-0100007f77a9",
+   "gh": 1.780032
+  },
+  {
+   "q": 13.393868438016,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2016-07-18T17:35:04+00:00",
+   "visit": "497edf9e-bd11-417d-e053-0100007ff1a3",
+   "gh": 1.7769840000000001
+  },
+  {
+   "q": 13.73367059712,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2010-09-10T16:15:00+00:00",
+   "visit": "497eddf8-3c2b-417b-e053-0100007f3314",
+   "gh": 1.795272
+  },
+  {
+   "gh": 1.801368,
+   "q": 21.265951790592002,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2012-07-19T16:04:38+00:00",
+   "visit": "497ed27b-63ef-3cef-e053-0100007fa742"
+  },
+  {
+   "gh": 1.804416,
+   "q": 21.52080340992,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2022-08-25T14:49:03+00:00",
+   "visit": "c122d62b-775f-4585-93a2-87ed73f0dc44"
+  },
+  {
+   "gh": 1.816608,
+   "q": 21.832288722432,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2023-08-31T15:34:05+00:00",
+   "visit": "83e91f08-bdcb-4174-8edc-f3ae1ec3ac2d"
+  },
+  {
+   "gh": 1.819656,
+   "q": 27.6089254272,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2015-08-06T15:30:54+00:00",
+   "visit": "497ef30c-aee8-48f3-e053-0100007fd076"
+  },
+  {
+   "gh": 1.8348959999999999,
+   "q": 27.665559120384,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2021-12-22T03:01:00+00:00",
+   "visit": "74bbc9e0-b245-4a22-95e3-6170497e0955"
+  },
+  {
+   "q": 28.03367812608,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2022-11-01T02:36:00+00:00",
+   "visit": "8ea30857-89eb-450d-8918-d44b828a40fc",
+   "gh": 1.847088
+  },
+  {
+   "gh": 1.831848,
+   "q": 28.118628665856,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2013-06-06T15:57:57+00:00",
+   "visit": "497ee8f3-9942-4580-e053-0100007f76ea"
+  },
+  {
+   "gh": 1.8288000000000002,
+   "q": 28.17526235904,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2024-06-17T14:52:37+00:00",
+   "visit": "e030b7ba-07bf-4084-98e0-41bc6683ef5d"
+  },
+  {
+   "q": 29.449520455680002,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2013-08-26T15:10:33+00:00",
+   "visit": "497ede56-6d74-418b-e053-0100007f57af",
+   "gh": 1.8409920000000002
+  },
+  {
+   "gh": 1.8348959999999999,
+   "q": 30.01585738752,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2020-10-15T14:24:28+00:00",
+   "visit": "52557321-b60f-456f-b8bc-d411627231f4"
+  },
+  {
+   "gh": 1.85928,
+   "q": 30.865362785280002,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2019-09-07T02:21:00+00:00",
+   "visit": "921d2ae6-192d-01ef-e053-0100007f47db"
+  },
+  {
+   "gh": 1.8501360000000002,
+   "q": 31.71486818304,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2025-02-26T19:40:38+00:00",
+   "visit": "c7c20e46-2408-4220-8095-440fa0e6cb16"
+  },
+  {
+   "q": 33.13071051264,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2014-07-31T15:12:56+00:00",
+   "visit": "497eddf1-1f43-4189-e053-0100007fd507",
+   "gh": 1.847088
+  },
+  {
+   "q": 33.41387897856,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2021-08-12T14:00:48+00:00",
+   "visit": "a5c6b1b9-a68f-4bd8-8287-9c9f5d5b2b2c",
+   "gh": 1.8531840000000002
+  },
+  {
+   "q": 33.69704744448,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2024-08-19T15:46:41+00:00",
+   "visit": "f357a28f-8dd9-4659-aac0-9dbadaadcb23",
+   "gh": 1.8531840000000002
+  },
+  {
+   "gh": 1.85928,
+   "q": 35.96239517184,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2017-10-19T16:17:07+00:00",
+   "visit": "5c3be704-35fd-7b9f-e053-0100007f7eda"
+  },
+  {
+   "gh": 1.8623280000000002,
+   "q": 41.0594275584,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2016-04-25T15:49:17+00:00",
+   "visit": "497ef034-f291-480c-e053-0100007fbd89"
+  },
+  {
+   "q": 41.90893295616,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2026-04-30T16:09:25+00:00",
+   "visit": "22762689-0b23-4e81-ab3a-abd9d0842737",
+   "gh": 1.883664
+  },
+  {
+   "q": 44.17428068352,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2011-06-24T15:31:00+00:00",
+   "visit": "497ee38c-07d0-4373-e053-0100007f7c3d",
+   "gh": 1.8745200000000002
+  },
+  {
+   "q": 47.57230227456,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2016-12-20T16:49:27+00:00",
+   "visit": "497ee8e4-87ed-457e-e053-0100007f25ca",
+   "gh": 1.8989040000000001
+  },
+  {
+   "gh": 1.883664,
+   "q": 48.1386392064,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Good",
+   "time": "2016-05-25T15:25:15+00:00",
+   "visit": "497eddf8-3c56-417b-e053-0100007f3314"
+  },
+  {
+   "q": 48.42180767232,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2013-04-09T16:48:14+00:00",
+   "visit": "497ef4b9-4104-497e-e053-0100007fe0d0",
+   "gh": 1.8867120000000002
+  },
+  {
+   "gh": 1.908048,
+   "q": 48.70497613824,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2023-06-13T17:57:32+00:00",
+   "visit": "36967da2-421f-44d3-9691-b26bc5616d5b"
+  },
+  {
+   "q": 49.837650001920004,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Good",
+   "time": "2022-06-29T00:08:00+00:00",
+   "visit": "a8f29c5c-19cf-464b-b1fe-56414b96548a",
+   "gh": 1.88976
+  },
+  {
+   "gh": 1.914144,
+   "q": 51.53666079744,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2025-04-17T16:43:59+00:00",
+   "visit": "88a134e0-ceb9-4bd3-9fba-6497ece63716"
+  },
+  {
+   "q": 63.712904832,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2025-06-27T14:31:50+00:00",
+   "visit": "50cfc47b-0c15-405c-b1d6-bbbad00eaa5e",
+   "gh": 1.9415760000000002
+  },
+  {
+   "q": 66.26142102528,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2023-12-07T16:54:59+00:00",
+   "visit": "a114d74e-86c1-46f3-806c-b9123248aad7",
+   "gh": 1.947672
+  },
+  {
+   "gh": 1.9659600000000002,
+   "q": 68.80993721856001,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2019-04-11T19:30:00+00:00",
+   "visit": "8990721f-957f-018f-e053-0100007f9d04"
+  },
+  {
+   "gh": 1.9415760000000002,
+   "q": 69.09310568448001,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2015-06-11T17:06:54+00:00",
+   "visit": "497ee38c-07dc-4373-e053-0100007f7c3d"
+  },
+  {
+   "q": 70.22577954816,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2012-12-19T16:04:25+00:00",
+   "visit": "497ee83f-59e6-44d8-e053-0100007f5ad1",
+   "gh": 1.956816
+  },
+  {
+   "gh": 1.972056,
+   "q": 76.4554857984,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2024-02-20T16:34:00+00:00",
+   "visit": "f7ce8b25-bb42-4274-87ec-1d1b26cc0c81"
+  },
+  {
+   "gh": 1.956816,
+   "q": 77.02182273024,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2014-06-06T14:39:30+00:00",
+   "visit": "497ee92a-6080-459e-e053-0100007fb819"
+  },
+  {
+   "gh": 1.969008,
+   "q": 77.02182273024,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Good",
+   "time": "2023-01-11T19:57:00+00:00",
+   "visit": "ff7db7c4-55df-4c92-8687-276a7e8c334b"
+  },
+  {
+   "gh": 1.9751040000000002,
+   "q": 77.871328128,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Good",
+   "time": "2016-03-09T16:56:28+00:00",
+   "visit": "497ef4e2-8f01-4980-e053-0100007f2f40"
+  },
+  {
+   "gh": 1.999488,
+   "q": 83.5346974464,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2017-06-08T14:55:56+00:00",
+   "visit": "518b5a32-103a-2ab2-e053-0100007f7e42"
+  },
+  {
+   "q": 86.3663821056,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2020-02-03T20:14:00+00:00",
+   "visit": "144c24ac-1696-4513-ab86-a509cd1dcbb9",
+   "gh": 1.987296
+  },
+  {
+   "gh": 1.999488,
+   "q": 87.7822244352,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2022-02-10T19:45:00+00:00",
+   "visit": "a092bccf-c367-4429-bd7f-a879d88ed53b"
+  },
+  {
+   "gh": 1.987296,
+   "q": 89.76440369664,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2015-04-02T16:40:35+00:00",
+   "visit": "497edebf-7fb4-417f-e053-0100007f2a33"
+  },
+  {
+   "gh": 2.01168,
+   "q": 90.04757216256,
+   "how": "Mid-section",
+   "rated": "Fair",
+   "time": "2010-07-16T19:35:00+00:00",
+   "visit": "497ef308-b9a9-48fd-e053-0100007fdf8f"
+  },
+  {
+   "q": 91.18024602624,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2018-03-28T18:36:00+00:00",
+   "visit": "687e7e34-3ff5-1f04-e053-0100007f04b8",
+   "gh": 2.002536
+  },
+  {
+   "q": 93.44559375360001,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Good",
+   "time": "2019-12-13T19:50:00+00:00",
+   "visit": "60ce7497-4a9a-4988-8799-df8010f694ab",
+   "gh": 2.0055840000000003
+  },
+  {
+   "gh": 2.01168,
+   "q": 96.84361534464,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2011-02-16T15:58:30+00:00",
+   "visit": "497eea6e-ecb8-4617-e053-0100007f58d3"
+  },
+  {
+   "q": 101.37431079936,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2018-01-29T15:41:04+00:00",
+   "visit": "63f0955a-26e2-e50c-e053-0100007fec3b",
+   "gh": 2.0391120000000003
+  },
+  {
+   "q": 104.77233239040001,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2024-04-17T16:16:48+00:00",
+   "visit": "3bd0df80-b251-4692-b21a-580a60eb152b",
+   "gh": 2.036064
+  },
+  {
+   "q": 109.30302784512,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Good",
+   "time": "2017-08-14T17:15:03+00:00",
+   "visit": "575efd6e-93a4-fe07-e053-0100007f1178",
+   "gh": 2.051304
+  },
+  {
+   "gh": 2.054352,
+   "q": 116.38223949312,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Good",
+   "time": "2017-01-26T16:09:24+00:00",
+   "visit": "497ef06b-82d2-4810-e053-0100007f8b0e"
+  },
+  {
+   "q": 126.29313580032,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2023-01-30T18:03:00+00:00",
+   "visit": "82f663f6-a614-484a-b99b-cb4268b3c45f",
+   "gh": 2.0665440000000004
+  },
+  {
+   "q": 133.93868438016,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2021-04-14T18:51:00+00:00",
+   "visit": "663a6e6b-650b-424e-9279-a0660434afea",
+   "gh": 2.084832
+  },
+  {
+   "q": 136.77036903936,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2018-12-19T18:03:00+00:00",
+   "visit": "7d734893-09d3-44fe-e053-0100007fc33e",
+   "gh": 2.100072
+  },
+  {
+   "gh": 2.075688,
+   "q": 140.1683906304,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2019-06-06T17:30:00+00:00",
+   "visit": "8abb2dfe-d120-7e21-e053-0100007fb784"
+  },
+  {
+   "gh": 2.10312,
+   "q": 144.98225455104,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2022-04-22T18:23:00+00:00",
+   "visit": "b56fa485-6511-4215-aa0a-7ddd2d04ebcb"
+  },
+  {
+   "q": 149.22978153984,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2019-02-15T17:33:00+00:00",
+   "visit": "81f35745-d042-4674-e053-0100007f914f",
+   "gh": 2.1305520000000002
+  },
+  {
+   "gh": 2.124456,
+   "q": 155.45948779008,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2021-01-06T15:43:24+00:00",
+   "visit": "b1d1a0a1-f589-4014-8878-d8f9f68c9919"
+  },
+  {
+   "gh": 2.154936,
+   "q": 168.76840568832,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2011-12-02T18:41:00+00:00",
+   "visit": "497ee977-07e3-45b1-e053-0100007f1cee"
+  },
+  {
+   "q": 174.71494347264002,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2018-05-16T18:12:51+00:00",
+   "visit": "6ccdf963-1430-f74f-e053-0100007f2c64",
+   "gh": 2.1336
+  },
+  {
+   "q": 196.8020838144,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Good",
+   "time": "2017-04-05T15:08:30+00:00",
+   "visit": "4cd31fe9-1a4c-5ca0-e053-0100007f1a2a",
+   "gh": 2.200656
+  },
+  {
+   "gh": 2.212848,
+   "q": 206.7129801216,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Good",
+   "time": "2012-09-19T15:46:00+00:00",
+   "visit": "497ed3a9-7c51-3d7d-e053-0100007f4a35"
+  },
+  {
+   "q": 233.61398438400002,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2014-03-20T16:10:25+00:00",
+   "visit": "497ee951-4b71-45af-e053-0100007f1296",
+   "gh": 2.246376
+  },
+  {
+   "gh": 2.27076,
+   "q": 242.39220682752,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2011-04-14T15:44:00+00:00",
+   "visit": "497ed402-fa79-3d7f-e053-0100007f5aca"
+  },
+  {
+   "q": 250.88726080512,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2010-12-03T17:01:00+00:00",
+   "visit": "497eca23-a1ef-3a16-e053-0100007f3e4f",
+   "gh": 2.30124
+  },
+  {
+   "q": 272.40806421504,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2011-09-30T16:05:30+00:00",
+   "visit": "497ee948-13e4-45ad-e053-0100007f6966",
+   "gh": 2.31648
+  },
+  {
+   "q": 273.82390654464,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Good",
+   "time": "2018-09-26T16:44:00+00:00",
+   "visit": "76da0c49-aea1-8aa6-e053-0100007f93f8",
+   "gh": 2.313432
+  },
+  {
+   "q": 275.80608580608003,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Good",
+   "time": "2014-01-13T16:54:40+00:00",
+   "visit": "497ef329-eccb-48f5-e053-0100007f0915",
+   "gh": 2.31648
+  },
+  {
+   "q": 294.4952045568,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Good",
+   "time": "2021-03-04T14:41:00+00:00",
+   "visit": "18a4e273-f040-4cb3-b94e-c4ddd9de949c",
+   "gh": 2.328672
+  },
+  {
+   "gh": 2.517648,
+   "q": 410.594275584,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2014-04-16T17:18:02+00:00",
+   "visit": "497ee948-13f0-45ad-e053-0100007f6966"
+  },
+  {
+   "gh": 2.5542240000000005,
+   "q": 455.9012301312,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Good",
+   "time": "2013-06-11T15:33:47+00:00",
+   "visit": "497ee9bc-c421-45a3-e053-0100007f49a8"
+  },
+  {
+   "q": 546.5151392256,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2023-05-01T15:08:38+00:00",
+   "visit": "7c6c08dc-1f87-45f6-a66c-9b8d38e45287",
+   "gh": 2.6852880000000003
+  },
+  {
+   "gh": 3.249168,
+   "q": 1070.3768011776,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2019-07-12T15:18:00+00:00",
+   "visit": "8db7539b-ed3f-3e53-e053-0100007fdbc8"
+  },
+  {
+   "gh": 3.9502080000000004,
+   "q": 1826.436605184,
+   "how": "Acoustic Doppler Current Profiler",
+   "rated": "Fair",
+   "time": "2014-05-01T16:13:04+00:00",
+   "visit": "497ede65-57ea-4165-e053-0100007f8f09"
+  }
+ ],
+ "peakref": {
+  "file": "C:\\Users\\kylew\\FloodSim-c7\\benchmarks\\cycles\\c8\\exp137\\peaks-a5.json",
+  "peaks": [
+   {
+    "time": "1990-05-30",
+    "q": 1141.1689176576,
+    "stage": 4.688
+   },
+   {
+    "time": "1993-03-24",
+    "q": 826.8519204864,
+    "stage": 4.392
+   },
+   {
+    "time": "1993-12-05",
+    "q": 1755.644488704,
+    "stage": 5.166
+   },
+   {
+    "time": "1995-03-09",
+    "q": 1277.0897812992,
+    "stage": 4.807
+   },
+   {
+    "time": "1996-01-19",
+    "q": 2237.030880768,
+    "stage": 5.456
+   },
+   {
+    "time": "1996-10-19",
+    "q": 1529.109715968,
+    "stage": 4.999
+   },
+   {
+    "time": "2000-03-22",
+    "q": 1209.1293494784,
+    "stage": 4.749
+   },
+   {
+    "time": "2000-12-17",
+    "q": 1084.5352244736,
+    "stage": 4.639
+   },
+   {
+    "time": "2002-05-14",
+    "q": 804.1984432128,
+    "stage": 4.356
+   },
+   {
+    "time": "2003-06-21",
+    "q": 1486.63444608,
+    "stage": 4.868
+   },
+   {
+    "time": "2004-09-29",
+    "q": 1656.5355256320001,
+    "stage": 4.999
+   },
+   {
+    "time": "2005-04-03",
+    "q": 1608.3968864256,
+    "stage": 4.962
+   },
+   {
+    "time": "2006-06-28",
+    "q": 1928.3772529152,
+    "stage": 5.197
+   },
+   {
+    "time": "2007-04-15",
+    "q": 1449.8225455104,
+    "stage": 4.84
+   },
+   {
+    "time": "2008-02-13",
+    "q": 1050.5550085632,
+    "stage": 4.505
+   },
+   {
+    "time": "2008-12-12",
+    "q": 1282.7531506176,
+    "stage": 4.703
+   },
+   {
+    "time": "2010-03-14",
+    "q": 1189.307556864,
+    "stage": 4.627
+   },
+   {
+    "time": "2011-08-28",
+    "q": 2375.7834290688,
+    "stage": 5.517
+   },
+   {
+    "time": "2011-11-23",
+    "q": 1228.9511420928,
+    "stage": 4.66
+   },
+   {
+    "time": "2013-01-31",
+    "q": 1155.3273409536,
+    "stage": 4.596
+   },
+   {
+    "time": "2014-05-01",
+    "q": 2415.4270142976,
+    "stage": 5.624
+   },
+   {
+    "time": "2015-03-15",
+    "q": 637.12904832,
+    "stage": 4.188
+   },
+   {
+    "time": "2016-02-25",
+    "q": 1081.7035398144,
+    "stage": 4.596
+   },
+   {
+    "time": "2017-04-01",
+    "q": 705.0894801408,
+    "stage": 4.243
+   },
+   {
+    "time": "2018-08-14",
+    "q": 1231.7828267520001,
+    "stage": 4.734
+   },
+   {
+    "time": "2019-07-12",
+    "q": 1472.476022784,
+    "stage": 4.944
+   }
+  ],
+  "directHigh": 2
+ },
+ "q2Cfs": 43450,
+ "qMean": 89.46035218344271,
+ "qMeanDays": 6209,
+ "hTop": 5.624,
+ "lidarAtGauge": 1.809999942779541,
+ "gaugeOffLineM": 132.00916125026492,
+ "steps": [
+  [
+   2415.427,
+   300
+  ],
+  [
+   1240.54,
+   300
+  ],
+  [
+   637.129,
+   300
+  ]
+ ],
+ "fill": {
+  "q": 2415.427,
+  "hours": 10
+ },
+ "holdMin": 300,
+ "totalH": 25,
+ "sections": {
+  "gauge": [
+   [
+    -75.184983,
+    39.970028
+   ],
+   [
+    -75.18749,
+    39.967695
+   ]
+  ],
+  "outlet": [
+   [
+    -75.17727,
+    39.953153
+   ],
+   [
+    -75.181151,
+    39.953909
+   ]
+  ]
+ },
+ "sectionCheck": {
+  "gauge": [
+   5
+  ],
+  "outlet": [
+   5
+  ]
+ },
+ "edgeLow": [],
+ "widened": 212,
+ "lidarNearGauge": -1.2000000476837158,
+ "ghRange": [
+  3.1607760000000003,
+  5.624
+ ],
+ "comid": 4784831,
+ "probe": {
+  "c": {
+   "x": 484028.6050542116,
+   "y": 4424236.980602557,
+   "ux": 0.7694480569368476,
+   "uy": -0.6387093921934369
+  },
+  "H": 7.124,
+  "vals": [
+   [
+    0,
+    1.809999942779541,
+    1.809999942779541
+   ],
+   [
+    30,
+    1.809999942779541,
+    1.809999942779541
+   ],
+   [
+    60,
+    1.809999942779541,
+    1.809999942779541
+   ],
+   [
+    120,
+    2.043879270553589,
+    6.395320892333984
+   ],
+   [
+    240,
+    7.170083045959473,
+    19.301597595214844
+   ],
+   [
+    480,
+    20.64311408996582,
+    31.973201751708984
+   ],
+   [
+    960,
+    33.15179443359375,
+    31.68661117553711
+   ]
+  ]
+ },
+ "grid": {
+  "x0": 479955.04109378374,
+  "y1": 4426505.942584195,
+  "nx": 2112,
+  "ny": 4871
+ },
+ "widths": [
+  [
+   -1000,
+   244,
+   70
+  ],
+  [
+   -950,
+   256,
+   70
+  ],
+  [
+   -900,
+   256,
+   70
+  ],
+  [
+   -850,
+   256,
+   70
+  ],
+  [
+   -800,
+   256,
+   208
+  ],
+  [
+   -750,
+   256,
+   232
+  ],
+  [
+   -700,
+   256,
+   256
+  ],
+  [
+   -650,
+   256,
+   256
+  ],
+  [
+   -600,
+   256,
+   256
+  ],
+  [
+   -550,
+   256,
+   256
+  ],
+  [
+   -500,
+   226,
+   256
+  ],
+  [
+   -450,
+   238,
+   256
+  ],
+  [
+   -400,
+   238,
+   256
+  ],
+  [
+   -350,
+   250,
+   238
+  ],
+  [
+   -300,
+   280,
+   238
+  ],
+  [
+   -250,
+   298,
+   190
+  ],
+  [
+   -200,
+   316,
+   60
+  ],
+  [
+   -150,
+   364,
+   70
+  ],
+  [
+   -100,
+   364,
+   70
+  ],
+  [
+   -50,
+   370,
+   70
+  ],
+  [
+   0,
+   370,
+   70
+  ],
+  [
+   50,
+   370,
+   70
+  ],
+  [
+   100,
+   370,
+   94
+  ],
+  [
+   150,
+   370,
+   94
+  ],
+  [
+   200,
+   370,
+   94
+  ],
+  [
+   250,
+   370,
+   94
+  ],
+  [
+   300,
+   298,
+   94
+  ],
+  [
+   350,
+   238,
+   94
+  ],
+  [
+   400,
+   202,
+   94
+  ],
+  [
+   450,
+   202,
+   60
+  ],
+  [
+   500,
+   184,
+   60
+  ],
+  [
+   550,
+   148,
+   60
+  ],
+  [
+   600,
+   154,
+   60
+  ],
+  [
+   650,
+   154,
+   60
+  ],
+  [
+   700,
+   154,
+   60
+  ],
+  [
+   750,
+   160,
+   84
+  ],
+  [
+   800,
+   250,
+   108
+  ],
+  [
+   850,
+   250,
+   204
+  ],
+  [
+   900,
+   226,
+   276
+  ],
+  [
+   950,
+   286,
+   276
+  ],
+  [
+   1000,
+   346,
+   300
+  ],
+  [
+   1050,
+   346,
+   324
+  ],
+  [
+   1100,
+   448,
+   372
+  ],
+  [
+   1150,
+   448,
+   372
+  ],
+  [
+   1200,
+   496,
+   394
+  ],
+  [
+   1250,
+   592,
+   418
+  ],
+  [
+   1300,
+   664,
+   370
+  ],
+  [
+   1350,
+   592,
+   370
+  ],
+  [
+   1400,
+   592,
+   490
+  ],
+  [
+   1450,
+   592,
+   490
+  ],
+  [
+   1500,
+   592,
+   466
+  ],
+  [
+   1550,
+   592,
+   442
+  ],
+  [
+   1600,
+   592,
+   346
+  ],
+  [
+   1650,
+   592,
+   156
+  ],
+  [
+   1700,
+   346,
+   60
+  ],
+  [
+   1750,
+   346,
+   60
+  ],
+  [
+   1800,
+   346,
+   60
+  ],
+  [
+   1850,
+   346,
+   142
+  ],
+  [
+   1900,
+   346,
+   142
+  ],
+  [
+   1950,
+   346,
+   142
+  ],
+  [
+   2000,
+   328,
+   142
+  ]
+ ],
+ "crossAt": [],
+ "inflowAt": [
+  -75.192634,
+  39.974493
+ ],
+ "plannedCutAt": [
+  -75.193529,
+  39.97448
+ ],
+ "gaugeXY": [
+  483902.07711151673,
+  4424199.336235496
+ ]
+}

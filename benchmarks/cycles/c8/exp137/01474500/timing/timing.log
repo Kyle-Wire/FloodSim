@@ -1,0 +1,22 @@
+2:03:36 PM  RT-3 01474500 A: opening
+2:03:37 PM  RT-3 01474500 A: fillK 64 (default)
+2:08:28 PM    layer: DEM 2,016 × 2,584 at 1 mnative # m lidar · DE_DelawareValleyHD_5A_2015, DE_DelawareValley_HD_2015
+2:08:28 PM    layer: 7,152 buildings, 1,120 road segmentsOpenStreetMap contributors, ODbL
+2:08:28 PM    layer: Land cover unavailable, using urban defaultsNLCD request failed (500)
+2:08:28 PM    layer: 12 soil map units → infiltrationB, urban/none
+2:08:28 PM    layer: FEMA flood zones unavailableFailed to fetch
+2:08:28 PM    layer: Terrain conditioned127.06 ha buildings as walls · 86.36 ha streets (lidar curbs kept as surveyed) · 1 mapped culverts linked · 7 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments, 1
+2:08:28 PM  RT-3 01474500 A: fill set in the page to 2 h at 2415.427 m3/s, no settle (project file unchanged)
+2:08:28 PM  RT-3 01474500 A: checkpoint every 30 min
+2:08:28 PM  RT-3 01474500 A: Run clicked
+2:12:51 PM    Land cover unavailable, using urban defaultsNLCD request failed (500)
+2:12:51 PM    FEMA flood zones unavailableFailed to fetch
+2:12:51 PM    1 culvert through a fill with no mapped size (# m assumed under # m of fill)The model will pond water behind these until it spills. Give the crossing its culvert or bridge opening (Infrastructure layer), or read resu
+2:12:51 PM    Opened project RT-3 01474500 Asaved 
+2:12:51 PM    River inflow: steady-flow test at Schuylkill River: 2415.43 m³/s for 300 min, 1240.54 m³/s for 300 min, 637.13 m³/s for 300 minbenchmarks/rating
+2:12:51 PM    Fill: 1 of 2 h at 2415.427 m³/s (8,690,712 m³ in)
+2:12:51 PM    Fill trace: hour 1: wall 186.9 s, windows 1800, submits 1800, steps 80222, K asked 115200, mean dt 0.045 s, advance 182.0 s, exchange 4.9 s
+2:13:51 PM    Fill: 2 of 2 h at 2415.427 m³/s (17,386,301 m³ in)
+2:13:51 PM    Fill trace: hour 2: wall 86.7 s, windows 1800, submits 1800, steps 84600, K asked 115200, mean dt 0.043 s, advance 81.4 s, exchange 5.4 s
+2:13:51 PM    Fill: 2 h at 2415.427 m³/s before the steps (17,386,301 m³ in, 273.8 s)
+2:13:51 PM    model time 0.3 h
