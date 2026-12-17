@@ -697,3 +697,48 @@ proposal 03:21Z, A17 proposal ~03:31Z). Order of writing, pushing and running is
   the unpatched control (A16 c), and its books sit at SWMM's own floor once outfall ends are read at their own depth.
   The pin B Core lines (single pipe held books, reopening 0.05 m, W books 1 %) are met on W1/W4 under nodeOutPct;
   W2/W3/W5/W6 under nodeOutPct and the K7/K14 falling-tide regression on the stub build are owed (cycle 2).
+
+## A18 (17 Dec 2026 ~12:30Z, pin B cycle 2, thread "Finish drain and tide-gate coupling"; written and pushed before any
+## A18 run; seen: A15-A17 results (W1/W4 only under nodeOutPct), tidal 305-r2 FAIL (street 12.5 vs 8.35 in, books
+## +0.108 % vs 0.1 %, Gated YES build), tidal EXP-316-318 on build B)
+Build = main's `gateStub` (A16) read with `nodeOutPct` (A17), vendored SWMM. Three parts, all cloud CPU, DEV only.
+1. **Held tides, rest of the set.** W2, W3, W5, W6 (A11's), rules stage and local, stub vs `COMPOUND_TWIN=1`, env as
+   A15/A17 (`COMPOUND_STARTSTAGE=dry COMPOUND_SHAFT=1`): 8 stub + 8 twin runs. Line (A15's): case checks pass on both;
+   |E| = |stub - twin| nodeOutPct-read loss <= 0.10 m3; |J0 stub - J0 twin| <= 0.10 m at the end; stub |nodeOutPct| <= 1 %.
+2. **Falling tides.** K7 and K14, both rules, stub, same env: case checks pass, |nodeOutPct| <= 1 %, no water made
+   (outVol <= rain + river in). 4 runs. (A15 owed these.)
+3. **Tidal build B (Beach 35, real drain network, 32 gated + 4 free outfalls), SWMM alone.** `a18/tidalb.mjs` = tidal's
+   `run316.mjs` (unchanged logic) with a stub layout: the committed A3 .inp rewritten by `a14/stub.mjs` after the
+   window's hot start (each new gate junction starts at its upstream junction's start depth), stage on every outfall
+   every 60 s (the stub's flap does the shutting; no held rule: mode "T"), startStage on. Compared with tidal's best
+   Gated YES mode G on the same 13 windows (A3 Inwood + 12 Battery tides). Lines: (i) books |nodeOutPct| <= 1 % on
+   13/13 (forecast: within -0.6 to +0.6 %, as G's bookedPct); (ii) forecast (no pass line, scored after): at the A3 /
+   305 window the stub's J225 peak head sits >= 0.05 m BELOW G's, because a shut Gated YES end still fills its pipe's
+   outlet half from the tide (A1: +0.49 m on the single pipe) and G's held rule only covers dry starts; if so it is
+   part of 305-r2's "pipes pass too much water", and the 305 street read moves the right way (no GPU run from this).
+   If the stub peak is within 0.05 m of G, the 305 miss is not this fault (tidal's leaky-flap input lead stands).
+4. **Pass line.** Parts 1 and 2 = pin B's W line on the full set; part 3 (i). Any miss = FAIL, reported; no stub length
+   or reading change after seeing. Then cycle 3 = decision write-up for 7 Jan (default-on proposal for owners + Kyle, or
+   freeze with the caveat).
+5. **Cost.** ~20 coupled runs x ~5 min on 4 cores (~30 min wall), build B 26 SWMM-alone runs (seconds each). No GPU.
+   Standing approval 12 Dec (T1/T2, CPU, DEV).
+
+## A18 result (append only; 17 Dec 2026 ~13:30Z, cloud CPU ~1 h wall; `benchmarks/core/exp708/a18/`: coupled.mjs, tidalb.mjs, stub-w/twin-w/stub-k.jsonl, results/)
+**FAIL as written on one clause of part 2 (outflow 0.17 m3 over the rain on falling tides); every other line passes.**
+- Part 1 (W2, W3, W5, W6, both rules): every case check passes on stub and twin; J0 stub = twin to the mm; stub
+  nodeOutPct -0.717 to -0.792 % (twin -0.691 to -0.730 %); **E -0.005 to -0.014 m3** (line 0.10): PASS 8/8. With A17's
+  W1/W4 that is the whole held set, 12/12.
+- Part 2 (K7, K14, both rules): case checks pass, nodeOutPct -0.109 to -0.113 % (line 1 %): pass. Outfall outflow
+  223.37-223.38 m3 against 223.2 m3 of rain (no river): **+0.17 to +0.18 m3, FAIL as written** ("outVol <= rain").
+  Post hoc reading: the 2 m stub's sea-side half (0.28 m3 full on the 0.6 m pipe) fills from the tide while the gate is
+  shut and drains back to the sea on the fall, and the coupler counts that as outfall outflow. It is sea water returning
+  to the sea, not rain made (books close at -0.11 %), but the line did not allow for it. 0.08 % of the rain.
+- Part 3 (tidal build B, 13 windows, SWMM alone): stub nodeOutPct -0.65 to +0.82 % (G -0.74 to +0.94 %): (i) PASS 13/13.
+  Forecast (ii) WRONG: stub peak heads at J225 / J216 / J303 equal G's within 0.6 mm on every window (A3: J225 1.5319 vs
+  1.5321 m). At Beach 35 the held rule plus startStage already keep the Gated YES ends right, so the 305-r2 street miss
+  (12.5 vs 8.35 in) is NOT this fault; tidal's input lead (a leaky or part-closed main flap) stands. Side note: on build
+  B nodePct (-0.45..+0.07 %) reads closer to zero than nodeOutPct, for both builds; A17's term is for held ends and the
+  tide moves there, so owners keep their own reading (bookedPct / nodePct) for build B.
+- What it settles for the 7 Jan decision: the stub gate (vendored SWMM, no patch) passes every pin B Core line on the
+  sandboxes and keeps the real Beach 35 network's books and heads unchanged; the remaining misses are a stated
+  bookkeeping clause (stub sea water) and tidal 305-r2, whose street miss is an input, not coupling.
