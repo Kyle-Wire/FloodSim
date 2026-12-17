@@ -4,7 +4,7 @@
 // median |miss| against the leave-one-out gauge (nearest other core gauge's observed peak).
 //   node benchmarks/surge/regional/run-regional.mjs <grid.bin> <hurdat2.txt> <era5.bin> <outDir> --storm michael|sandy
 //        [--forcing H|E|V] [--tag x] [--workers 4] [--wind-scale 1] [--cd-cap 0.0025] [--blend-dx 0 (m, EXP-418)] [--rm-scale 1 (EXP-419)] [--b-scale 1 (EXP-420)] [--coast-series]
-//        [--land-z0 <z0dir.bin> (EXP-422/423: directional land roughness on this grid, build-land-z0.py)]
+//        [--land-z0 <z0dir.bin> (EXP-422/423: directional land roughness on this grid, build-land-z0.py)] [--land-part all|vortex]
 //        [--ckpt <file> (EXP-420 c: state every 6 model hours; rerun with the same --ckpt to resume from it)]
 import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync } from 'node:fs';
 import { makeGrid, prepareTrack, parseHurdat2, stableDt } from '../../../src/regional-surge.js';
@@ -79,7 +79,7 @@ const saveCkpt = (s) => {
   writeFileSync(ckpt + '.tmp', Buffer.concat([len, hb, pad, ...KS.map(k => Buffer.from(Float64Array.from(s[k]).buffer))])); renameSync(ckpt + '.tmp', ckpt);
 };
 const wall0 = Date.now();
-const st = await runStormParallel(g, T, t0, t1, { dt, workers, sampleS: 360, forcing: { kind: 'hybrid', mode, bg, windScale, cdCap, blendDx, landZ0 }, resume,
+const st = await runStormParallel(g, T, t0, t1, { dt, workers, sampleS: 360, forcing: { kind: 'hybrid', mode, bg, windScale, cdCap, blendDx, landZ0, landZ0Part: arg('--land-part', 'all') }, resume,
   onProgress: (f) => console.log(`progress ${(100 * f).toFixed(1)} %  ${((Date.now() - wall0) / 1000).toFixed(0)} s`),
   onSample: (t, s) => { for (const G of Object.values(gauge)) G.series.push([t, s.eta[G.k]]); if (ckpt && ++nSamp % 60 === 0) saveCkpt(s); if (band) { bandT.push(t); const r = new Float32Array(band.length); for (let q = 0; q < band.length; q++) r[q] = s.eta[band[q]]; bandRows.push(r); } } });
 const wallS = (Date.now() - wall0) / 1000;
@@ -108,7 +108,7 @@ const km = (a, q) => Math.hypot((CO[a].lon - CO[q].lon) * Math.cos(CO[a].lat * M
 for (const id of S.core) { const o = S.core.filter(x => x !== id).sort((a, q) => km(id, a) - km(id, q))[0]; res[id].loo_gauge = o; res[id].loo_miss = +(res[o].obs_peak - res[id].obs_peak).toFixed(3); }
 const med = (v) => { const a = [...v].sort((x, y) => x - y), m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
 const core = S.core.map(id => res[id]);
-const summary = { storm, tag, forcing: mode, windScale, cdCap, blendDx, landZ0: z0p, workers, wall_s: +wallS.toFixed(0), grid: { nx: g.nx, ny: g.ny, dlon: H.dlon, lon0: H.lon0, lat0: H.lat0, source: H.source }, dt,
+const summary = { storm, tag, forcing: mode, windScale, cdCap, blendDx, landZ0: z0p, landZ0Part: z0p ? arg('--land-part', 'all') : null, workers, wall_s: +wallS.toFixed(0), grid: { nx: g.nx, ny: g.ny, dlon: H.dlon, lon0: H.lon0, lat0: H.lat0, source: H.source }, dt,
   core: { model_median_abs: +med(core.map(r => Math.abs(r.miss))).toFixed(3), model_lean: +med(core.map(r => r.miss)).toFixed(3), loo_median_abs: +med(core.map(r => Math.abs(r.loo_miss))).toFixed(3), median_abs_lag_h: +med(core.map(r => Math.abs(r.lag_h))).toFixed(2) },
   region: Object.fromEntries(S.region.filter(id => res[id]).map(id => [id, { name: res[id].name, miss: res[id].miss, cell_km: res[id].cell_km }])),
   far: Object.fromEntries(Object.keys(res).filter(id => !S.core.includes(id) && !S.region.includes(id)).map(id => [id, res[id].obs_complete ? res[id].miss : `${res[id].miss} (obs incomplete)`])) };

@@ -21,3 +21,21 @@ Champion commit: main (regional surge off by default)     Candidate branch/commi
 5. **Cost.** Seconds. Standing approval 12 Dec (T1, CPU, DEV, < 1 h).
 
 ## Result (append only, never edit the lines above)
+17 Dec 2026 ~03:40Z, cloud CPU (seconds), branch claude/project-thread-25hf7v; `landZ0Part: 'vortex'` (`--land-part
+vortex`); 'all' still reproduces EXP-422 exactly (landfall table identical). Tables `benchmarks/surge/results/exp423/`.
+
+| window | station | 421 (open water) | 422 (all) | 423 (vortex only) | band 0.9-1.5 |
+|---|---|---|---|---|---|
+| landfall | Panama City | 2.10 | 1.21 | 1.22 | yes |
+| landfall | PC Beach | 1.93 | 1.05 | 1.31 | yes |
+| landfall | Tyndall KPAM | 2.10 | 1.40 | 1.40 | yes |
+| landfall | KECP | 1.48 | 0.76 | 0.79 | no (low) |
+| landfall 15-18Z | Apalachicola pier | 1.16 | 0.92 | 0.95 | yes |
+| landfall 15-18Z | Apalachicola airport KAAF | 1.32 | 0.88 | 0.91 | yes (by 0.01) |
+| forerunner | all 7 | 1.01-1.83 | 0.61-1.03 | 1.01-1.83 (= 421) | 7 of 7 >= 0.9 |
+
+**PASS: (a) 3 of 4, (b) 0.95 and 0.91, (c) 7 of 7.** Prediction HELD at every station (KAAF inside its 0.88-0.95
+guess; it clears (b) by 0.011, so this pass is thin there). KECP (inland airfield, z0 ~0.55 all round) stays low in
+all three: its sensor sits on mown grass inside a forest, which a 30 km upwind average cannot see.
+What it shows: the vortex share alone carries the excess bay wind at landfall; ERA5-led hours are right as they are.
+Next: EXP-424, the Michael surge with only this change (T2), proposal first.
