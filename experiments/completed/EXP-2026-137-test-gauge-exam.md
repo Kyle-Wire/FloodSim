@@ -5,7 +5,7 @@ Model: FloodSim (river, RT-3 rating test)
 Feature: the river level range (-0.36..+2.13 m) on the Philadelphia-area held-out (TEST) gauges: pin C's exam
 Owner: pin C thread ("Get Philadelphia river flooding to its exam")
 Date: 17 Dec 2026
-Status: in-region part done, NO CLEAN TEST EXISTS (17 Dec 2026); A2 (near region) open. Rule written and pushed before any TEST gauge was screened.
+Status: Done, NO CLEAN TEST EXISTS in region (7 gauges) or nearby (A2, 13 gauges), 17 Dec 2026. Rule written and pushed before any TEST gauge was screened.
 
 Flood type (FloodSim only): river
 Champion commit: FloodSim main (includes PR 129); runs on the commit each stage records (resume and estimates only on that build)
@@ -160,3 +160,11 @@ unchanged. At most two scored runs: the two nearest passers, within Kyle's ~2.5 
 REGION (not in-region): it tests whether the range transfers to unseen rivers next to northeast-1, and does not change the
 in-region decision above. Prediction: 3-6 of 13 pass the screen (the DEV screen passed 2 of 22); the two scored medians inside
 band80 (confidence ~55 %).
+
+A2 result (run FLOOD-PHL-20261217-0006, CPU ~1 min, no GPU, no level read; `c8/exp137/screen-a2.md`, 583a1c2): **0 of 13 pass.**
+(a) 4: Rancocas altitude accuracy 5 ft; Molly Ann 3.89 mi²; Valley Creek and W Br Perkiomen datum NGVD29. (b) 5, all "fewer than
+3 direct measurements at or above Q2/2": Mantua 1, Pequannock 0, Rockaway 1, Red Clay 2, Manasquan 1. (c) 4: Ramapo dam 701 m +
+weir; Green Pond Brook dam ~1,950 m; Shark River tributary 77 m above; Cross River dam + culvert 9 m. Prediction (3-6 pass) wrong.
+**A2: NO CLEAN TEST EXISTS near the region either. 20 of 20 TEST gauges stop at the screen; 0 GPU h; all TEST gauges unspent.**
+The 5 (b) fails are the only ones the EXP-118 counted-peaks route (Pennypack's DEV method, rating-based flows) could reopen; that
+is a new rule, Kyle's call.
