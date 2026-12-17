@@ -203,3 +203,10 @@ ESTIMATED, 2 unqualified but missing a flow or stage. Counted after the run (fla
 peaks at 0.5-2 x Q2 with a flow and a stage, every one flagged UNKNOWNREGULATION only. Regulation (reservoirs, diversions
 upstream) changes how often a flow occurs, not the stage a given flow makes at the gauge; it does not touch a level-for-flow
 test. A further amendment counting regulation-only peaks is Kyle's call.
+
+## Amendment A5 (17 Dec 2026, ~16:07Z; Kyle card 16:06Z "Yes, count regulated peaks"; written before the run)
+
+Schuylkill 01474500: `peaks137.mjs --a5` = A4 with one change: a peak whose flow qualifier is ONLY UNKNOWNREGULATION counts as
+unqualified (flag kept as reg_00060). ESTIMATED or any other flag still drops it; stage qualifiers unchanged. >= 3 high-flow points
+go on to (c) and (d) unchanged; a (c) fail comes back to Kyle before any build. Scoring as A4 (direct and peak points separate;
+the peaks carry "regulated flow" in the table). Labelled "TEST, area limit waived, regulated peaks counted".
