@@ -21,8 +21,9 @@ commit() { local wt=$L/wt; git fetch -q origin $BR; rm -rf $wt; git worktree add
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && for i in 1 2 3 4; do git push -q origin HEAD:refs/heads/$BR && exit 0
     git fetch -q origin $BR && git rebase -q FETCH_HEAD; sleep $((i*15)); done; exit 1 ) || say "PUSH FAILED"; git worktree remove --force $wt; }
 say "EXP-2026-137 A7 timing start: $(git rev-parse --short HEAD); [1/3] build"
-node $X/plan-a6.mjs --ds 0.01 --write > $L/build.log 2>&1; r=$?; cat $L/build.log >> $SPARC_LIVE_LOG
-proj=$(grep -a '^PROJECT ' $L/build.log | sed 's/^PROJECT //'); [ $r -eq 0 ] && [ -n "$proj" ] || { say "build failed (rc $r)"; say "rc=4"; exit 4; }
+if [ -f "$P/RT-3 01474500 A/project.json" ]; then proj="RT-3 01474500 A"; say "project $proj already built (run -0013, 16:27Z): used as is, not rebuilt"; echo "PROJECT $proj (built by run -0013)" > $L/build.log
+else node $X/plan-a6.mjs --ds 0.01 --write > $L/build.log 2>&1; r=$?; cat $L/build.log >> $SPARC_LIVE_LOG
+proj=$(grep -a '^PROJECT ' $L/build.log | sed 's/^PROJECT //'); [ $r -eq 0 ] && [ -n "$proj" ] || { say "build failed (rc $r)"; say "rc=4"; exit 4; }; fi
 cp $L/build.log $D/build.log
 say "[2/3] idle-host check"; idle=0; w=0
 while [ $w -lt 1800 ]; do cpu=$(powershell.exe -NoProfile -Command "[math]::Round(((Get-Counter '\\Processor(_Total)\\% Processor Time' -SampleInterval 5 -MaxSamples 12).CounterSamples.CookedValue | Measure-Object -Average).Average)" | tr -dc '0-9')
