@@ -1,4 +1,4 @@
-# Tide on land: the report rule (IN FORCE from 16 Dec 2026, CHI D97 A2; clause 1 revised in cycle 5; fixes A and B from cycle 6)
+# Tide on land: the report rule (IN FORCE from 16 Dec 2026, CHI D97 A2; clause 1 revised in cycle 5; fixes A and B from cycle 6; change C from cycle 7, D97 A3)
 
 Sea-level rise thread. In force from 16 Dec 2026: Kyle chose "Yes, with both fixes" on the cycle 6 card (18:37Z),
 recorded as Climate Home Inspection D97 A2. Fixes A and B below are part of the rule; where they differ from clause 1,
@@ -64,7 +64,7 @@ nothing at Eastwick's channel end (EXP-617).
   NYC 26.8 → 28.1 km². Report runs set `GAUGE_BY=water` in `northeast/screen.py` and `reach1m.py`; the scripts' default stays
   straight-line so EXP-610/613/615 reproduce.
 
-## Cycle 7 findings (16 Dec 2026; a proposed change C, NOT in force)
+## Cycle 7 findings and change C (IN FORCE from 17 Dec 2026, CHI D97 A3, Kyle's card 02:20Z)
 
 - **Fix A on held-out sensors: unconfirmed.** EXP-2026-622 (17 tidally-flagged FloodNet sensors never used before) and
   623 (7 untagged sensors, tide flood defined first) both FAIL by their lines (5/17, 3/7 inside; shuffled ranges did as
@@ -79,7 +79,7 @@ nothing at Eastwick's channel end (EXP-617).
   (today -8.9 %). Six other streets the map calls reached-today still flood under 25 times a year through a real 1 m
   path (Broad Channel W 16th Rd, Chandler St: none in ~0.6 yr): the 2013-14 lidar may predate raised streets or miss
   bulkheads and gates.
-- **C (proposed, for Kyle).** Build report maps with `SEEDS=open` (with `GAUGE_BY=water`), and print the reached-today
+- **C (in force, D97 A3).** Build report maps with `SEEDS=open` (with `GAUGE_BY=water`), and print the reached-today
   class with "the lidar (2013-14) may predate raised streets, bulkheads or tide gates" until those six are explained.
 
 ## What it changes in a report

@@ -476,7 +476,7 @@ Cycle 7 (16 Dec 2026, northeast-1; branch claude/project-thread-vyo1oi, includes
   North Channel's MHHW. Six others have a real 1 m path yet rarely flood (lidar 2013-14 vintage? structures?).
 - EXP-2026-625 (T0): `reach1m.py SEEDS=open` (seeds only no-lidar or z <= 0 inside the 10 m seed). PASS: Davenport S
   0.92 -> 1.31 m (onset 1.33-1.34), NYC 2100 Int reach -0.04 %, today -8.9 %, no 616 primary S fell. Default unchanged;
-  proposed change C in `REPORT-RULE.md` (Kyle's, the rule is in force). Chart `results/exp624-625-reached-today.png`.
+  change C IN FORCE (Kyle's card 17 Dec 02:20Z, CHI D97 A2 -> A3): report maps use SEEDS=open GAUGE_BY=water. Chart `results/exp624-625-reached-today.png`.
 - Next (cycle 8): explain the six real-path dry streets (post-Sandy street raising, bulkheads; FloodNet uptime), a
   lidar-void rule for sensors at the water's edge (160th Ave, Kent St pick z = -1.62 m), per-address class lookup with C.
 
