@@ -13,8 +13,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(here, '..', '..', '..', '..'), RATING = path.join(ROOT, 'benchmarks', 'rating');
 const argv = process.argv.slice(2), opt = (k) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : null; }, planOnly = argv.includes('--plan-only');
 const id = opt('site');
-if (!['01467087', '01467081'].includes(id)) { console.error('usage: node build137.mjs --site 01467087|01467081 [--plan-only]'); process.exit(2); }
-const scr = JSON.parse(fs.readFileSync(path.join(here, 'screen.json'), 'utf8')).sites.find(s => s.id === id);
+const FILES = ['screen.json', 'screen-a1.json'].map(f => path.join(here, f)).filter(f => fs.existsSync(f));   // A1 adds screen-a1.json
+const scr = FILES.flatMap(f => JSON.parse(fs.readFileSync(f, 'utf8')).sites).find(s => s.id === id);
+if (!id || !scr) { console.error('usage: node build137.mjs --site <a screened EXP-137 gauge id> [--plan-only]'); process.exit(2); }
 if (!scr || scr.stage !== 'passed' || !scr.p1?.pass) { console.error(`${id}: did not pass the stage 1 screen (${scr?.stage ?? 'not screened'}: ${scr?.reason ?? ''}): no clean test exists at this gauge`); process.exit(3); }
 process.env.RT_BACKWATER_DS = '3'; process.env.RT_STEP_ORDER = 'rising'; process.env.RT_RISE_FILL_MIN = '600'; delete process.env.RT_PEAKREF; delete process.env.RT_STEPS;
 const STATE = { NJ: 'New Jersey', PA: 'Pennsylvania', NY: 'New York' }, CFS = 0.028316846592;

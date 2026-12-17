@@ -115,6 +115,17 @@ from his message 14:29Z, cap 2.0 GPU h). `c8/exp137/screen.md` (12e6da1):
 No build, no timing, no scored run. Exam as written: NO CLEAN TEST at both gauges; the rule is not changed. Next gauges or
 a close are Kyle's call (TEST).
 
+## Amendment A1 (17 Dec 2026, 14:45Z; written after stage 1's two fails, before these gauges are screened)
+
+Kyle (card 14:43Z, "Screen the other in-region gauges"): the same stage 1 screen, unchanged, on every other in-region TEST gauge
+in c5/inventory/gauges.json: Great Egg Harbor River near Blue Anchor 01410820 (camden-nj), Cooper River at Haddonfield 01467150
+(camden-nj), Darby Creek at Eastwick 01475553, Schuylkill River at Philadelphia 01474500 and near 30th Street 01474501
+(philadelphia-pa). `screen137.mjs --a1` writes screen-a1.json/md; build137.mjs reads both files. Stages 2-4, the pass line and
+the verdicts are unchanged and apply to each gauge that passes; at most two scored runs (the first two passers in this list's
+order, at most one per region if both regions have one), within Kyle's ~2.5 GPU h. The exam verdict counts every gauge
+screened, and the rule is not changed after this screen. Prediction: Schuylkill gauges fail (a) (area over 400 mi², or
+tidal); Darby likely fails (a) (tidal reach); Blue Anchor and Cooper may pass; so PA likely has no clean held-out gauge.
+
 ## 12. Decision
 
 (after the verifier)

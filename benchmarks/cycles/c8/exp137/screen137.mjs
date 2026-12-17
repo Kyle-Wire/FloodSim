@@ -13,7 +13,10 @@ const here = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(h
 const SCREEN = path.join(ROOT, 'benchmarks', 'cycles', 'c5', 'screen', 'screen.mjs');
 const argv = process.argv.slice(2), li = argv.indexOf('--log'), LIVE = li >= 0 ? argv[li + 1] : null;
 const say = (s) => { console.log(s); if (LIVE) fs.appendFileSync(LIVE, `${new Date().toISOString().slice(0, 19)}Z  ${s}\n`); };
-const IDS = ['01467087', '01467081'];
+// A1 (17 Dec, Kyle card 14:43Z, after the first two failed): --a1 screens the other in-region TEST gauges into screen-a1.json
+const A1 = argv.includes('--a1');
+const IDS = A1 ? ['01410820', '01467150', '01475553', '01474500', '01474501'] : ['01467087', '01467081'];
+const OUT = A1 ? 'screen-a1' : 'screen';
 
 // the copied lines must still be screen.mjs's own
 const mine = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').replace(/\r\n/g, '\n'), theirs = fs.readFileSync(SCREEN, 'utf8').replace(/\r\n/g, '\n');
@@ -31,7 +34,7 @@ const { screenSite } = await import(pathToFileURL(path.join(RATING, 'screen.mjs'
 const { referenceScatter } = await import(pathToFileURL(path.join(RATING, 'score.mjs')).href);
 const INV = JSON.parse(fs.readFileSync(path.join(ROOT, 'benchmarks', 'cycles', 'c5', 'inventory', 'gauges.json'), 'utf8')).gauges;
 const LIST = IDS.map(id => INV.find(r => r.usgsId === id));
-if (LIST.some(r => !r || r.bucket !== 'TEST' || r.tidal)) { console.error('exam gauges must be non-tidal TEST rows in c5/inventory/gauges.json'); process.exit(2); }
+if (LIST.some(r => !r || r.bucket !== 'TEST' || !['philadelphia-pa', 'camden-nj'].includes(r.region))) { console.error('exam gauges must be in-region TEST rows in c5/inventory/gauges.json (tidal ones fail screen (a))'); process.exit(2); }
 const DIRECT = /mid-section|acoustic doppler|adcp|current meter|mean-section|velocity/i;
 async function scatterOf(id) {      // the lines above, unchanged, in a function
   const fm = (await all(`${API}/field-measurements/items?monitoring_location_id=${id}&limit=10000&f=json`)).map(f => f.properties);
@@ -82,7 +85,7 @@ async function one(r, e, tag, stop) {
 
 // ---------------------------------------------------------------- the two gauges
 const out = { experiment: 'FloodSim/EXP-2026-137', stage: 'screen (EXP-2026-117 (a)-(d), unchanged)', bucket: 'TEST', made: new Date().toISOString(), list: IDS, sites: [] };
-const save = () => fs.writeFileSync(path.join(here, 'screen.json'), JSON.stringify(out, null, 1));
+const save = () => fs.writeFileSync(path.join(here, OUT + '.json'), JSON.stringify(out, null, 1));
 for (const [i, r] of LIST.entries()) {
   const id = r.usgsId, tag = `[${i + 1}/${LIST.length}] ${id}`;
   const e = { id, name: r.name, state: r.state, region: r.region, bucket: r.bucket, stage: null, reached: null, reason: null };
@@ -96,7 +99,7 @@ for (const [i, r] of LIST.entries()) {
   } catch (err) { stop(e.reached ? { a: 'b', b: 'c', c: 'd' }[e.reached] : 'a', 'error: ' + String(err.message ?? err).slice(0, 300)); }
 }
 save();
-fs.writeFileSync(path.join(here, 'screen.md'), `# EXP-2026-137 stage 1: EXP-2026-117's screens on the two TEST gauges (plan only; no model level compared with a measurement)
+fs.writeFileSync(path.join(here, OUT + '.md'), `# EXP-2026-137 stage 1: EXP-2026-117's screens on ${IDS.length} TEST gauges${A1 ? ' (A1)' : ''} (plan only; no model level compared with a measurement)
 
 Made ${out.made} by \`screen137.mjs\`. Measured levels are kept in screen.json only.
 
