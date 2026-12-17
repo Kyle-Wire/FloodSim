@@ -223,7 +223,7 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   PIN C, PHILADELPHIA RIVER (from 17 Dec 2026, thread "Get Philadelphia river flooding to its exam", `benchmarks/cycles/c8/`, branch
   mls5pz, includes PR 126; CHI `docs/standards/VALIDATION-MODE.md` section 6). Pinned: yes. Freeze 28 Jan 2027, mid-pin check 15 Jan.
   Exit: >= 2 in-region gauges scored inside the registered band, or "no clean test exists" if fewer reach a score within cap
-  (<= 2 GPU h per run, <= 6 GPU h total). Blocker now: the steady fill waits with the GPU idle (14 %) at low flow; Sicklerville = no clean test exists (EXP-133). One in-region gauge scored (Pennypack). Next: EXP-136 (Sicklerville at K 64 on the same build, cap 1.3, coordinator 12:31Z).
+  (<= 2 GPU h per run, <= 6 GPU h total). Blocker now: the steady fill waits with the GPU idle (14 %) at low flow; Sicklerville = no clean test exists (EXP-133). One in-region gauge scored (Pennypack). EXIT LINE MET ON DEV 17 Dec: Pennypack +1.43 m and Sicklerville +0.17 m inside band80. Next: the TEST-gauge exam, Kyle's call.
   - EXP-2026-128 PASS under A1 (cloud): stopped + checkpointed + rebuilt without fill + resumed = unbroken run (buffers but TL, clock,
     step count, books identical).
   - EXP-2026-129 WITHDRAWN before running: the checkpoint fingerprint includes the app commit, so EXP-124's older checkpoint would be
@@ -253,6 +253,8 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   - EXP-2026-135 (0.19 GPU h, run FLOOD-CAM-20261217-0003): on the EXP-133 build K 64 fills at ~80 s per hour (GPU 66 %); sized is fast
     for hour 1 only (23 s) then 130-152 s per hour: the same windows and steps, but each GPU-to-CPU round trip pays ~35-40 ms once the
     GPU idles at a low clock (post hoc: power state under light load). EXP-127's 18 s/h was hour 1 only. sized stays OFF for long fills.
+  - EXP-2026-136 PASS (0.89 GPU h, run FLOOD-CAM-20261217-0004, K 64, same build): 6 of 7 direct measurements readable, median e
+    +0.167 m (band80 yes, band50 no, just under), independent verifier. Pin GPU ~4.5 of 6.
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread ("Improve street ponding under the new standard" from 11 Dec; before: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11), Stages 1-4 in `benchmarks/pluvial/STAGES-1-4.md`.
 
