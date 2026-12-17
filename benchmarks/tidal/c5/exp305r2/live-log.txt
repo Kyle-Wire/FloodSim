@@ -1,0 +1,34 @@
+2026-12-17T02:52:48Z  [0/4] FloodSim/EXP-2026-305-r2 run FLOOD-NYC-20261217-0001: FloodSim 99ac1db, project TIDE-edgemere-2026-04-18-B35 (startStage on), pid 122228, cap 3024 s
+9:52:49 PM  project "TIDE-edgemere-2026-04-18-B35" on http://localhost:62426 (server started here)
+9:52:53 PM  storm (hist): Storm of 2026-04-18 (rain off), 0 mm over 2280 min, water level USGS 01311850
+9:52:53 PM  CHECK OK: the storm can run
+2026-12-17T02:52:53Z  storm check OK: storm (hist): Storm of 2026-04-18 (rain off), 0 mm over 2280 min, water level USGS 01311850
+2026-12-17T02:56:56Z  osm guard: extract new-york-latest.osm.pbf, buildings 1186, roads 715
+2026-12-17T02:57:02Z  drains check: OK sha fe923cc1 rebuild fe923cc1, 385 nodes 349 pipes, city inlets 472, outfalls 12, startStage True, stageEdge False, ckEvery 4
+2026-12-17T02:57:02Z  [1/4] CPU checks passed; waiting in the shared GPU queue
+exp gate: ok FloodSim/EXP-2026-305-r2 (Beach 35 St tide-only twin on build B (19 Apr 2026, Inwood edge): retry after NWIS 502 on attempt 1 (EXP-2026-305 failed); approved by coordinator, cap 0.84 GPU h)
+run gate: FLOOD-NYC-20261217-0001: OK
+2026-12-16 21:57:03  FloodSim/EXP-2026-305-r2: gate passed, waiting for the GPU
+21:57:03  joined the GPU queue (t-01797476223174373700-3b9433)
+21:57:04   9 FloodSim runner/browser process(es); GPU at 51 %;
+21:58:05   free (1 of 5)
+21:59:06   free (2 of 5)
+22:00:07   free (3 of 5)
+22:01:08   free (4 of 5)
+22:02:09   free (5 of 5)
+22:02:09  queue: first in line
+queue: claimed by FloodSim/EXP-2026-305-r2 for up to 1200 s while it starts
+2026-12-17T03:02:09Z  [2/4] run started on the GPU: TIDE-edgemere-2026-04-18-B35
+job 1 of 1: TIDE-edgemere-2026-04-18-B35
+10:02:09 PM  project "TIDE-edgemere-2026-04-18-B35" on http://localhost:64389 (server started here)
+10:02:12 PM  [batch] job 1 of 1: Tide replay · Existing conditions
+10:23:17 PM  [batch] job 1 done in 1266 s → runs/2026-12-16_222317_Tide-replay-Existing-condition
+
+10:23:19 PM  1 of 1 runs done in 0.35 h
+  Tide replay · Existing conditions → runs/2026-12-16_222317_Tide-replay-Existing-condition
+job 1 done in 1270 s: 2026-12-16_222317_Tide-replay-Existing-condition; tide from USGS 01311850, peak 1.54 m; historic: Storm of 2026-04-18 (rain off), 0 mm over 38 h from 2026-04-17 18:00 UTC (IEM Reanalysis hourly precipitation at the site); water level from NOAA CO-OPS USGS 01311850 (USGS 01311850), peak 1.54 m NAVD88 on 362 open-water edge cells
+2026-12-17T03:23:30Z  checkpoint 6 copied to /c/Users/kylew/sparc-scratch/tidal-c5-305r2/ckpts/ck06 (1270 s)
+2026-12-17T03:23:30Z  [3/4] run ended after 1281 s (GPU h 0.356), rc=0
+2026-12-17T03:23:30Z  [4/4] finished run: C:/Users/kylew/sparc-scratch/tidal-c5-305r2/projects/TIDE-edgemere-2026-04-18-B35/runs/2026-12-16_222317_Tide-replay-Existing-condition
+2026-12-17T03:23:30Z  ALL_DONE
+2026-12-17T03:23:30Z  rc=0
