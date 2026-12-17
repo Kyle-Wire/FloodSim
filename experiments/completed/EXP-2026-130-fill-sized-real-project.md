@@ -45,3 +45,12 @@ Region: philadelphia-pa (Pennypack Creek 01467048, DEV, already read by EXP-120;
    the files a run writes and the real fill/settle record.
 
 ## Result (append only, never edit the lines above)
+17 Dec 2026 05:23Z, run FLOOD-PHL-20261217-0001 (THE-COW, branch at 3d18271): **STOPPED AT CAP, NOT SCORED** (5,403 s = 1.50 GPU h;
+runner's own cap guard, no error). Arm 1 (fillK 64) filed `2026-12-17_000427` in 4,297 s, of which the 11.67 h fill took 3,057 s
+(Fill lines exactly 300 s apart after hour 2) and the steps ~930 s. Arm 2 (sized) reached fill hour 3 of 11.67 at the cap, about
+3.5-4.5 min per fill hour by the log; arm 3 not started. No verdict on either line.
+Why (post hoc): the estimate used EXP-120's `results.wallClockS` (1,250 s), which counts the steps only, not the fill: the same
+mistake the c7 lesson warned of. And at this project's fill flow (227 m3/s, deep channel, small dt) the fill needs about as many
+real steps per 2 s exchange as K 64 gives, so sizing saves little here (it saved 16.7x at Sicklerville's low fill flow): the fill
+is compute-bound, not batch-bound. Not measured as a finding (3 fill hours only). Killed-before-scoring incident logged (VALIDATION-MODE
+section 7 row to add). Next: EXP-2026-131, the same two questions on the same project with the fill set to 1 h in the page.

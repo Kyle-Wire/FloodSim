@@ -223,7 +223,7 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   PIN C, PHILADELPHIA RIVER (from 17 Dec 2026, thread "Get Philadelphia river flooding to its exam", `benchmarks/cycles/c8/`, branch
   mls5pz, includes PR 126; CHI `docs/standards/VALIDATION-MODE.md` section 6). Pinned: yes. Freeze 28 Jan 2027, mid-pin check 15 Jan.
   Exit: >= 2 in-region gauges scored inside the registered band, or "no clean test exists" if fewer reach a score within cap
-  (<= 2 GPU h per run, <= 6 GPU h total). Blocker now: GPU (needs THE-COW and EXP-130 approval). Next scoreable result: EXP-130.
+  (<= 2 GPU h per run, <= 6 GPU h total). Blocker now: GPU (EXP-131 approval). Next scoreable result: EXP-131.
   - EXP-2026-128 PASS under A1 (cloud): stopped + checkpointed + rebuilt without fill + resumed = unbroken run (buffers but TL, clock,
     step count, books identical).
   - EXP-2026-129 WITHDRAWN before running: the checkpoint fingerprint includes the app commit, so EXP-124's older checkpoint would be
@@ -231,6 +231,9 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   - EXP-2026-130 PROPOSED (T3, cap 1.5 GPU h, coordinator): Pennypack full runs, fillK 64 vs sized (fill switch) and sized unbroken vs
     stopped + resumed (resume path), judged by `c8/exp130/compare.mjs` (planted-fault checked).
   - Report wiring (step 3) done on the CHI side: D103, record F9 (CHI PR 264), not assessed until a place runs river inflow.
+  - EXP-2026-130 STOPPED AT CAP (1.50 GPU h, run FLOOD-PHL-20261217-0001), NOT SCORED: the estimate left out the 11.67 h fill (3,057 s at
+    K 64; compute-bound at 227 m3/s, so sizing saves little at this flow). Killed-before-scoring incident. EXP-2026-131 PROPOSED (cap 1.9):
+    same project, fill set to 1 h in the page, arm 1 K 64 vs arm 2 sized + stop + resume, joint pass line.
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread ("Improve street ponding under the new standard" from 11 Dec; before: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11), Stages 1-4 in `benchmarks/pluvial/STAGES-1-4.md`.
 
