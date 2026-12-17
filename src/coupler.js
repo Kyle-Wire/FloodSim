@@ -39,9 +39,23 @@ const LOCAL_WET = 0.01;
  * starting storage before the first exchange sets these stages; without them the first routing step fills the outfall
  * half of every such conduit unbooked (tidal EXP-305 A3: 1,070 m³, -40.9 % continuity). null when there is no stage.
  */
-export function startStages(net, stage) {
+export function startStages(net, stage, { gatedDry = false, heldStart = false, gateHold = false, startDepth = null } = {}) {
   if (stage == null || !Number.isFinite(stage)) return null;
-  return net.nodes.filter(n => n.outfall && (n.toStream || n.tideGate)).map(n => [n.name, Math.max(stage, n.invert)]);
+  // heldStart (Core EXP-2026-724; tidal EXP-2026-317 "G"): an outfall the coupler's held rule covers (tideGate, or any
+  // gated one with gateHold, as Coupler.gateUp) starts at its invert when the node upstream of it starts with < 0.01 m,
+  // which is what held() gives it at the first exchange. Without it SWMM is handed the stage at open and deletes that
+  // start fill when held() drops the outfall (tidal build B: 393-546 m³ behind 32 gates). startDepth: node name -> m
+  // (a Map or a function; default 0 = toINP's dry start; pass inpInitDepths(inp) for a hotStage build).
+  const depth0 = (name) => { const v = typeof startDepth === 'function' ? startDepth(name) : startDepth?.get?.(name); return Number.isFinite(v) ? v : 0; };
+  const heldDry = (n) => {
+    if (!heldStart || !(n.tideGate || (gateHold && n.gated))) return false;
+    const i = net.nodes.indexOf(n), u = (net.pipes ?? []).find(q => q.to === i)?.from ?? -1;
+    return u >= 0 && depth0(net.nodes[u].name) < 0.01;
+  };
+  // gatedDry (Core EXP-2026-708 A8, off by default): a flap-gated outfall starts at its invert, not at the stage (a shut
+  // gate keeps the sea out of the pipe at t = 0). Meant only with the A6 SWMM flap patch; with vendored SWMM 5.2.4 it
+  // books worse (tidal A3: -17.4 % vs -2.1 %), because SWMM then fills the gated end from the stage unbooked.
+  return net.nodes.filter(n => n.outfall && (n.toStream || n.tideGate)).map(n => [n.name, (gatedDry && n.gated) || heldDry(n) ? n.invert : Math.max(stage, n.invert)]);
 }
 
 export class Coupler {
@@ -52,13 +66,19 @@ export class Coupler {
    * @param swmm   SWMM engine already opened with the network's .inp
    * @param zs     solver bed elevations (absolute, m) to read the surface level at each inlet cell
    */
-  constructor(solver, net, swmm, zs, { interval = 2, roofArea = null, twoWay = false, returns = [], follow = true, nodeArea = 1.2, tailwater = 'stage', stageRamp = 0, gateHold = false, stageReturns = 'gross', exchangeLog = 0 } = {}) {
+  constructor(solver, net, swmm, zs, { interval = 2, roofArea = null, twoWay = false, returns = [], follow = true, nodeArea = 1.2, tailwater = 'stage', stageRamp = 0, gateHold = false, stageReturns = 'gross', exchangeLog = 0, gateFlow = false } = {}) {
     this.exchangeLog = exchangeLog > 0 ? exchangeLog : 0; // Core EXP-2026-713 A2: every this many s, each node's cumulative lateral volume into SWMM and each outfall's stage (exchangeRecord())
     // stageRamp (s): the level given to an outfall (the edge stage, or with 'local' its return cell's water) rises from
     // the outfall's invert to that level over this long, so empty pipes fill instead of taking the whole head at t = 0
     // (benchmarks/compound K12: 0.42 m overshoot at the manhole without it). 0 = off, as before. Same option and law as
     // the tidal thread's (branch fu9288), extended to 'local'.
     this.stageRamp = stageRamp; this.gateHold = gateHold;
+    // gateFlow (Core EXP-2026-708 A9, off by default; needs a SWMM build with the EXP-708 flap patch, which answers
+    // NODE_GATEFLOW): a flap-gated outfall passes on its gate discharge, not its INFLOW. Behind a shut gate the patched
+    // SWMM keeps the outlet end's water in the pipe, so the pipe's flow into that end is not water leaving (compound K5
+    // with the patch: 3.9 % of the rain put on the channel through a shut gate). Under 'local' the same read replaces the
+    // signed pipe flow at a gated outfall (a shut flap passes no backflow).
+    this.gateFlow = !!gateFlow;
     Object.assign(this, { solver, net, swmm, interval });
     // tailwater (benchmarks/compound, cases K8–K10): what an outfall that discharges inside the model discharges against.
     //   'stage' (default, as before)  the one external level (`this.stage`: the tide or the river outlet), and only at
@@ -197,10 +217,12 @@ export class Coupler {
     const drawn = this.tailwater === 'local' || this.stageReturns === 'net' ? new Float64Array(this.returns.length) : null; // m³ up the pipes from each return cell
     swmm.stepTo(tNext, (dt) => {
       for (const i of junc) { const q = swmm.node('OVERFLOW', this.swIdx[i]); if (q > 0) flood[i] += q * dt; }
-      for (const i of this.outNodes) { const v = swmm.node('INFLOW', this.swIdx[i]) * dt; this.outVol[i] += v; into[i] += v; }
+      for (const i of this.outNodes) { const v = swmm.node(this.gateFlow && net.nodes[i].gated ? 'GATEFLOW' : 'INFLOW', this.swIdx[i]) * dt; this.outVol[i] += v; into[i] += v; }
       // SWMM reports an outfall's INFLOW as a positive rate whichever way its pipe runs (seen in benchmarks/compound K3:
       // pipe −0.30 m³/s, outfall INFLOW +0.30), so 'local' reads the pipes at each returning outfall, signed
       if (drawn) for (let k = 0; k < drawn.length; k++) for (const s of this.retPipes[k]) {
+        const q = net.pipes[Math.abs(s) - 1], gi = this.gateFlow ? (s > 0 ? q.to : q.from) : -1; // gateFlow: read a gated outfall once, as its gate discharge
+        if (gi >= 0 && net.nodes[gi].gated) { if (this.retPipes[k].find(t => (t > 0 ? net.pipes[t - 1].to : net.pipes[-t - 1].from) === gi) === s) drawn[k] -= swmm.node('GATEFLOW', this.swIdx[gi]) * dt; continue; }
         const v = Math.sign(s) * swmm.link('FLOW', this.lkIdx[Math.abs(s) - 1]) * dt; drawn[k] -= v;
         if (this.stageReturns === 'net' && v < 0) this.totals.stageBackflowGross += -v; // per pipe, per SWMM step
       }

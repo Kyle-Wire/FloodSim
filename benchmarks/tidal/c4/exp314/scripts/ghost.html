@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>EXP-521 ghost check</title>
+<script type="module">
+// EXP-2026-521 GPU/CPU stage-edge ghost check (Core EXP-2026-710 method, scratch, not committed to the app):
+// one saved checkpoint state -> GPUSolver (SwiftShader, stageEdge off and on) and CPUSolver (fp64 reference), core
+// options only (grid, mask, Manning, stage cells, edge BCs; no rain, infiltration, inlets or sinks), advanced the same
+// T seconds from the same h, hu, hv and stage; compare the depth change at the stage-edge cells and the 2 rows inside.
+import { GPUSolver } from '../src/solver-gpu.js';
+import { CPUSolver } from '../src/solver-cpu.js';
+window.ghost = async (stateUrl, T) => {
+  const G = await (await fetch('grid.json')).json(), S = await (await fetch(stateUrl)).json();
+  const adapter = await navigator.gpu.requestAdapter(), device = await adapter.requestDevice({ requiredLimits: { maxStorageBuffersPerShaderStage: Math.min(10, adapter.limits.maxStorageBuffersPerShaderStage), maxStorageBufferBindingSize: adapter.limits.maxStorageBufferBindingSize, maxBufferSize: adapter.limits.maxBufferSize } });
+  const nx = G.nx, ny = G.ny, dx = G.dx, kOf = (x, y) => Math.floor(y / dx) * nx + Math.floor(x / dx);
+  const opts = { nx, ny, dx, z: Float32Array.from(G.z), mask: Uint8Array.from(G.mask), manning: Array.isArray(G.manning) ? Float32Array.from(G.manning) : G.manning, stageCells: G.stageCells, bc: G.bc, hdry: 1e-5, hfront: 1e-3, dtDry: 2 };
+  const init = s => { s.setDepth((x, y) => S.h[kOf(x, y)]); s.setVelocity((x, y) => { const k = kOf(x, y), h = S.h[k]; return h > 1e-6 ? [S.hu[k] / h, S.hv[k] / h] : [0, 0]; }); s.setStage(S.stage); };
+  const cpu = new CPUSolver(opts); init(cpu); let steps = 0; while (cpu.t < T - 1e-9) { const dt = cpu.step(T - cpu.t); cpu.t ??= 0; steps++; if (steps > 100000) break; }
+  const ch = new Float64Array(nx * ny); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) ch[j * nx + i] = cpu.h[cpu.idx(i, j)];
+  const out = { t: S.t, stage: S.stage, T, cpuSteps: steps, cpuT: cpu.t };
+  for (const se of [false, true]) {
+    const g = new GPUSolver(device, { ...opts, stageEdge: se || undefined }); init(g); await g.advance(T, 1); const st = await g.readState();
+    out[se ? 'gpuOn' : 'gpuOff'] = { h: Array.from(st.h), t: g.t }; g.destroy?.();
+  }
+  out.cpu = Array.from(ch); out.h0 = S.h;
+  return JSON.stringify(out);
+};
+window.ghostReady = true;
+</script>

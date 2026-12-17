@@ -1,0 +1,87 @@
+ran K1 stage in 88 s
+ran K2 stage in 38 s
+ran K3 stage in 155 s
+ran K4 stage in 118 s
+ran K5 stage in 164 s
+ran K6 stage in 171 s
+ran K7 stage in 165 s
+ran K1 local in 86 s
+ran K2 local in 39 s
+ran K3 local in 162 s
+ran K4 local in 124 s
+ran K5 local in 153 s
+ran K6 local in 179 s
+ran K7 local in 155 s
+PASS  K1 stage  channel flat at the tide (± 5 mm): 0.5000…0.5037 (want 0.500)
+PASS  K1 stage  sag dry: dry (want dry)
+PASS  K1 stage  surface books (rel ≤ 1e-6): -1.9e-15 (want ≤ 1e-6)
+FAIL  K1 stage  SWMM continuity (≤ 1 %): -7.215 % (want ≤ 1 %)
+FAIL  K1 stage  SWMM continuity with shaft water and outfall half (≤ 1 %, EXP-2026-702): -7.777 % (outfall half 0 m³) (want ≤ 1 %)
+FAIL  K1 stage  SWMM continuity with shaft water (≤ 1 %, EXP-2026-701): -7.777 % (shaft 0→0.236 m³) (want ≤ 1 %)
+PASS  K2 stage  sag dry: dry (want dry)
+PASS  K2 stage  ≥ 95 % of the rain left through the outfall: 100.0 % (want ≥ 95 %)
+PASS  K2 stage  surface books (rel ≤ 1e-6): 3.4e-15 (want ≤ 1e-6)
+PASS  K2 stage  SWMM continuity (≤ 1 %): -0.017 % (want ≤ 1 %)
+PASS  K2 stage  SWMM continuity with shaft water and outfall half (≤ 1 %, EXP-2026-702): -0.017 % (outfall half 0 m³) (want ≤ 1 %)
+PASS  K2 stage  SWMM continuity with shaft water (≤ 1 %, EXP-2026-701): -0.017 % (shaft 0→0 m³) (want ≤ 1 %)
+PASS  K3 stage  sag level = tide (1.50 ± 0.03 m): 1.500 (want 1.500)
+PASS  K3 stage  surface books (rel ≤ 1e-6): -3.2e-16 (want ≤ 1e-6)
+PASS  K3 stage  SWMM continuity (≤ 1 %): -0.197 % (want ≤ 1 %)
+PASS  K3 stage  SWMM continuity with shaft water and outfall half (≤ 1 %, EXP-2026-702): -0.324 % (outfall half 0 m³) (want ≤ 1 %)
+PASS  K3 stage  SWMM continuity with shaft water (≤ 1 %, EXP-2026-701): -0.324 % (shaft 0→1.44 m³) (want ≤ 1 %)
+FAIL  K3 stage  no water from nowhere (net taken from the outfall cell within 10 %): 0 m³ taken (want 1133 m³ gained)
+PASS  K4 stage  sag dry (gate holds): dry (want dry)
+PASS  K4 stage  surface books (rel ≤ 1e-6): -7.0e-13 (want ≤ 1e-6)
+PASS  K5 stage  sag level = bowl level for the rain: 1.203 (want 1.197–1.205 ± 0.02)
+PASS  K5 stage  < 2 % of the rain through the outfall: 0.0 % (want < 2 %)
+PASS  K5 stage  surface books (rel ≤ 1e-6): -6.9e-13 (want ≤ 1e-6)
+PASS  K6 stage  sag level = tide (1.50 ± 0.03 m): 1.500 (want 1.500)
+PASS  K6 stage  peak ≥ 1.47 m: 1.500 (want ≥ 1.470)
+PASS  K6 stage  surface books (rel ≤ 1e-6): -1.9e-14 (want ≤ 1e-6)
+PASS  K6 stage  SWMM continuity (≤ 1 %): -0.245 % (want ≤ 1 %)
+PASS  K6 stage  SWMM continuity with shaft water and outfall half (≤ 1 %, EXP-2026-702): -0.404 % (outfall half 0 m³) (want ≤ 1 %)
+PASS  K6 stage  SWMM continuity with shaft water (≤ 1 %, EXP-2026-701): -0.404 % (shaft 0→1.44 m³) (want ≤ 1 %)
+FAIL  K6 stage  no water from nowhere (net taken from the outfall cell within 10 %): 0 m³ taken (want 912 m³ gained)
+PASS  K6 stage  superposition: peak ≥ rain-only and tide-only peaks: 1.500 (want ≥ 1.500)
+PASS  K7 stage  at 2 h: locked at the bowl level: 1.203 (want 1.197–1.205 ± 0.02)
+PASS  K7 stage  at 5 h: sag dry: dry (want dry)
+PASS  K7 stage  surface books (rel ≤ 1e-6): -4.2e-13 (want ≤ 1e-6)
+FAIL  K7 stage  SWMM continuity (≤ 1 %): -1.171 % (want ≤ 1 %)
+FAIL  K7 stage  SWMM continuity with shaft water and outfall half (≤ 1 %, EXP-2026-702): -1.171 % (outfall half 0 m³) (want ≤ 1 %)
+FAIL  K7 stage  SWMM continuity with shaft water (≤ 1 %, EXP-2026-701): -1.171 % (shaft 0→0 m³) (want ≤ 1 %)
+PASS  K1 local  channel flat at the tide (± 5 mm): 0.5000…0.5006 (want 0.500)
+PASS  K1 local  sag dry: dry (want dry)
+PASS  K1 local  surface books (rel ≤ 1e-6): 8.0e-16 (want ≤ 1e-6)
+PASS  K2 local  sag dry: dry (want dry)
+PASS  K2 local  ≥ 95 % of the rain left through the outfall: 100.0 % (want ≥ 95 %)
+PASS  K2 local  surface books (rel ≤ 1e-6): 3.4e-15 (want ≤ 1e-6)
+PASS  K2 local  SWMM continuity (≤ 1 %): -0.017 % (want ≤ 1 %)
+PASS  K2 local  SWMM continuity with shaft water and outfall half (≤ 1 %, EXP-2026-702): -0.017 % (outfall half 0 m³) (want ≤ 1 %)
+PASS  K2 local  SWMM continuity with shaft water (≤ 1 %, EXP-2026-701): -0.017 % (shaft 0→0 m³) (want ≤ 1 %)
+PASS  K3 local  sag level = tide (1.50 ± 0.03 m): 1.499 (want 1.500)
+PASS  K3 local  surface books (rel ≤ 1e-6): 1.8e-15 (want ≤ 1e-6)
+PASS  K3 local  SWMM continuity (≤ 1 %): 0.059 % (want ≤ 1 %)
+PASS  K3 local  SWMM continuity with shaft water and outfall half (≤ 1 %, EXP-2026-702): -0.068 % (outfall half 0 m³) (want ≤ 1 %)
+PASS  K3 local  SWMM continuity with shaft water (≤ 1 %, EXP-2026-701): -0.068 % (shaft 0→1.44 m³) (want ≤ 1 %)
+PASS  K3 local  no water from nowhere (net taken from the outfall cell within 10 %): 1126 m³ taken (want 1133 m³ gained)
+PASS  K4 local  sag dry (gate holds): dry (want dry)
+PASS  K4 local  surface books (rel ≤ 1e-6): -7.0e-13 (want ≤ 1e-6)
+PASS  K5 local  sag level = bowl level for the rain: 1.203 (want 1.197–1.205 ± 0.02)
+PASS  K5 local  < 2 % of the rain through the outfall: 0.0 % (want < 2 %)
+PASS  K5 local  surface books (rel ≤ 1e-6): -6.9e-13 (want ≤ 1e-6)
+PASS  K6 local  sag level = tide (1.50 ± 0.03 m): 1.500 (want 1.500)
+PASS  K6 local  peak ≥ 1.47 m: 1.500 (want ≥ 1.470)
+PASS  K6 local  surface books (rel ≤ 1e-6): -8.0e-16 (want ≤ 1e-6)
+PASS  K6 local  SWMM continuity (≤ 1 %): 0.058 % (want ≤ 1 %)
+PASS  K6 local  SWMM continuity with shaft water and outfall half (≤ 1 %, EXP-2026-702): -0.093 % (outfall half 0 m³) (want ≤ 1 %)
+PASS  K6 local  SWMM continuity with shaft water (≤ 1 %, EXP-2026-701): -0.093 % (shaft 0→1.44 m³) (want ≤ 1 %)
+PASS  K6 local  no water from nowhere (net taken from the outfall cell within 10 %): 904 m³ taken (want 911 m³ gained)
+PASS  K6 local  superposition: peak ≥ rain-only and tide-only peaks: 1.500 (want ≥ 1.499)
+PASS  K7 local  at 2 h: locked at the bowl level: 1.203 (want 1.197–1.205 ± 0.02)
+PASS  K7 local  at 5 h: sag dry: dry (want dry)
+PASS  K7 local  surface books (rel ≤ 1e-6): -4.1e-13 (want ≤ 1e-6)
+FAIL  K7 local  SWMM continuity (≤ 1 %): -1.172 % (want ≤ 1 %)
+FAIL  K7 local  SWMM continuity with shaft water and outfall half (≤ 1 %, EXP-2026-702): -1.172 % (outfall half 0 m³) (want ≤ 1 %)
+FAIL  K7 local  SWMM continuity with shaft water (≤ 1 %, EXP-2026-701): -1.172 % (shaft 0→0 m³) (want ≤ 1 %)
+wrote benchmarks/compound/results/2026-12-16T18-16-09-643Z.json
+stage: 3 of 7 cases pass; local: 6 of 7 cases pass

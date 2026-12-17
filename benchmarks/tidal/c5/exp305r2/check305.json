@@ -1,0 +1,135 @@
+{
+ "sha": "fe923cc1206ff23603988e99931bf8e804268e830485a6371576e668fc348c76",
+ "sha2": "fe923cc1206ff23603988e99931bf8e804268e830485a6371576e668fc348c76",
+ "nodes": 385,
+ "pipes": 349,
+ "stats": {
+  "junctions": 349,
+  "outfalls": 36,
+  "pipes": 349,
+  "inlets": 437,
+  "grates": 446,
+  "lids": 104,
+  "realInlets": true,
+  "unconnectedGrates": 2,
+  "realOutfalls": 2,
+  "offsiteOutlets": 32,
+  "outfallJoins": [
+   {
+    "id": "ROC-637",
+    "type": "MS4",
+    "size": "7' X  5'",
+    "joined": false,
+    "node": null,
+    "outfallNodes": 0,
+    "dist": null,
+    "rule": null,
+    "section": null,
+    "outletInvert": null,
+    "outletCrown": null
+   },
+   {
+    "id": "ROC-638",
+    "type": "MS4",
+    "size": "54\" DIA",
+    "joined": false,
+    "node": null,
+    "outfallNodes": 0,
+    "dist": null,
+    "rule": null,
+    "section": null,
+    "outletInvert": null,
+    "outletCrown": null
+   },
+   {
+    "id": "ROC-651",
+    "type": "MS4",
+    "size": "DBL 12' 9\" X 6'",
+    "joined": true,
+    "node": "J331",
+    "outfallNodes": 1,
+    "dist": 68.9,
+    "rule": "reach",
+    "section": {
+     "shape": "RECT_CLOSED",
+     "rise": 1.8288000000000002,
+     "span": 3.8862000000000005,
+     "barrels": 2,
+     "flap": false
+    },
+    "outletInvert": -3.084,
+    "outletCrown": -1.255
+   },
+   {
+    "id": "ROC-670",
+    "type": "MS4",
+    "size": "9' X 4' FT",
+    "joined": true,
+    "node": "J341",
+    "outfallNodes": 1,
+    "dist": 69.5,
+    "rule": "reach",
+    "section": {
+     "shape": "RECT_CLOSED",
+     "rise": 1.2192,
+     "span": 2.7432000000000003,
+     "barrels": 1,
+     "flap": false
+    },
+    "outletInvert": -2.395,
+    "outletCrown": -1.176
+   },
+   {
+    "id": "ROC-694",
+    "type": "MS4",
+    "size": "42\" DIA",
+    "joined": false,
+    "node": null,
+    "outfallNodes": 0,
+    "dist": null,
+    "rule": null,
+    "section": null,
+    "outletInvert": null,
+    "outletCrown": null
+   }
+  ],
+  "skippedOutfalls": 7,
+  "pipeLength": 11715.892174239154,
+  "streetLength": 17130.8135289977,
+  "drainedFraction": 1,
+  "minD": 0.3,
+  "maxD": 1.8288000000000002,
+  "served": 1203648
+ },
+ "util": {
+  "utilityInlets": {
+   "n": 472,
+   "hash": "faec1a20"
+  },
+  "utilityOutfalls": {
+   "n": 12,
+   "hash": "31651a87"
+  }
+ },
+ "settings": {
+  "histDate": "2026-04-18",
+  "tideSite": "01311850",
+  "histDry": true,
+  "stageNet": true,
+  "outfallCity": true,
+  "outfallReach": "75",
+  "shoreOutfalls": true,
+  "shoreLow": "-0.5",
+  "dxSel": "2",
+  "spacing": "60",
+  "designAri": "10",
+  "downspout": "100",
+  "csoOn": false,
+  "twoWay": true,
+  "localTail": false,
+  "gutterDrop": null,
+  "startStage": true,
+  "ckEvery": "4",
+  "stageEdge": false
+ }
+}

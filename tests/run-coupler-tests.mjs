@@ -128,5 +128,16 @@ const nodes = [
     JSON.stringify(st) === JSON.stringify([['O1', 0.5], ['O2', 0.8]]) && startStages(net, null) === null && startStages(net, NaN) === null, JSON.stringify(st));
 }
 
+{ // Core EXP-2026-724: heldStart starts a held gated outfall at its invert while its upstream node starts dry
+  const net = { nodes: [{ name: 'J0', invert: 0 }, { name: 'J1', invert: 0 }, { name: 'O1', outfall: true, tideGate: true, gated: true, invert: -1 }, { name: 'O2', outfall: true, toStream: true, gated: true, invert: -1 }, { name: 'O3', outfall: true, toStream: true, invert: -1 }],
+    pipes: [{ from: 0, to: 2 }, { from: 1, to: 3 }, { from: 1, to: 4 }] };
+  const js = (x) => JSON.stringify(x);
+  check('heldStart off: startStages unchanged', js(startStages(net, 0.5)) === js([['O1', 0.5], ['O2', 0.5], ['O3', 0.5]]), js(startStages(net, 0.5)));
+  check('heldStart: tide-gated outfall behind a dry node at its invert; a plain gated one only with gateHold; ungated never',
+    js(startStages(net, 0.5, { heldStart: true })) === js([['O1', -1], ['O2', 0.5], ['O3', 0.5]]) && js(startStages(net, 0.5, { heldStart: true, gateHold: true })) === js([['O1', -1], ['O2', -1], ['O3', 0.5]]), js(startStages(net, 0.5, { heldStart: true, gateHold: true })));
+  check('heldStart: a wet upstream node (hot start, Map or function) keeps the stage',
+    js(startStages(net, 0.5, { heldStart: true, startDepth: new Map([['J0', 0.5]]) })) === js([['O1', 0.5], ['O2', 0.5], ['O3', 0.5]]) && js(startStages(net, 0.5, { heldStart: true, gateHold: true, startDepth: (n) => (n === 'J1' ? 0.02 : 0) })) === js([['O1', -1], ['O2', 0.5], ['O3', 0.5]]));
+}
+
 console.log(fails ? `\n${fails} FAILED` : '\nall passed');
 process.exit(fails ? 1 : 0);

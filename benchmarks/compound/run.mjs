@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { CpuSim } from '../physics/street/exec-cpu.mjs';
 import { loadSWMM, SWMM } from '../../src/swmm.js';
 import { Coupler, startStages } from '../../src/coupler.js';
+// Core EXP-2026-708 A15/A16: COMPOUND_GATESTUB=1 writes every flap-gated outfall as A14's link-level gate via toINP's gateStub option (A15 ran it through a14/stub.mjs; results identical on the single pipe, A16)
 import { LinkHub } from '../../src/links.js';
 import { InflowLinks } from '../../src/inflow.js';
 import { toINP, outfallCells, DESIGN_DEFAULTS } from '../../src/drainage.js';
@@ -41,6 +42,7 @@ function network(z, gated, deep = 0, shore = false) { // shore: the outfall is a
   const nodes = [node('J0', SAG, { invert: -0.30 - deep, depth: z[k(...SAG)] + 0.30 + deep, outfall: false }),
     node('O1', OUT, { invert: -0.60 - deep, depth: 0.6, outfall: true, ...(shore ? { offsite: true, tideGate: true } : deep ? { placed: true } : { toStream: true }), // K13: an outfall drawn on dry ground, not on mapped water
       outfallType: 'FREE', gated })];
+  if (process.env.COMPOUND_TWIN) Object.assign(nodes[1], { name: 'J1', outfall: false, gated: false, toStream: false, offsite: false, tideGate: false, placed: false }), nodes.push(node('OX', [59, 39], { invert: -9, depth: 0, outfall: true, offsite: true, outfallType: 'FREE', gated: false })); // Core EXP-2026-708 A11: the no-gate twin (O1 as a dead-end junction; OX an unconnected outlet SWMM requires)
   const pipes = [{ name: 'C0', from: 0, to: 1, L: 44, D: 0.6, inOffset: 0, outOffset: 0 }];
   return { nodes, pipes, inlets: [{ node: 0, cell: k(...SAG), grates: 6 }], opts: { ...DESIGN_DEFAULTS, capture: null } };
 }
@@ -90,9 +92,9 @@ export async function runCase(id, tailwater, { every = 300, log = () => {} } = {
   sim.setDepth((x, y, z) => (tide0 != null && y < CH * DX ? Math.max(0, tide0 - z) : 0));
   if (tide0 != null) sim.setStage(tide0);
   const swmm = await loadSWMM(); const HOT = !!process.env.COMPOUND_HOT, HOLD = !!process.env.COMPOUND_GATEHOLD; // diagnostics (amendment A4): pipes start full at the starting tide; shut-gate stage rule on every gated outfall
-  const START = !!process.env.COMPOUND_STARTSTAGE; // Core EXP-2026-713: tide outfalls at the starting tide before SWMM starts
-  swmm.open(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: true, hotStage: HOT ? tide0 : null, outfallStub: +(process.env.COMPOUND_STUB ?? 0), outfallStubNode: process.env.COMPOUND_STUB_NODE ?? 'junction', gateOrifice: !!process.env.COMPOUND_GATEORIFICE, routing: { ...(process.env.COMPOUND_NOLENGTHEN ? { lengthen: false } : {}), ...JSON.parse(process.env.COMPOUND_ROUTING ?? "{}") } }), START ? { outfallStages: startStages(net, tide0) } : {}); // COMPOUND_STUB (m): EXP-2026-503
-  const cp = new Coupler(sim, net, swmm, S.z, { exchangeLog: process.env.COMPOUND_XLOG ? +(process.env.COMPOUND_XLOG_EVERY ?? 60) : 0, interval: 2, twoWay: true, returns, tailwater, stageRamp: process.env.COMPOUND_NORAMP || HOT ? 0 : tailwater === 'local' ? 900 : K.ramp ?? 0, gateHold: HOLD, ...(tailwater === 'stage' && process.env.COMPOUND_STAGE_RETURNS ? { stageReturns: process.env.COMPOUND_STAGE_RETURNS } : {}) }); // the app sets 900 s with localTail (A3); COMPOUND_STAGE_RETURNS=net: Core EXP-2026-704
+  const START = !!process.env.COMPOUND_STARTSTAGE; // Core EXP-2026-713: tide outfalls at the starting tide before SWMM starts; =dry: flap-gated ones at their invert (Core EXP-2026-708 A8)
+  swmm.open(toINP(net, { x0: 0, y1: NY * DX, dx: DX }, { durationS: tEnd + 600, pressurise: true, hotStage: HOT ? tide0 : null, outfallStub: +(process.env.COMPOUND_STUB ?? 0), outfallStubNode: process.env.COMPOUND_STUB_NODE ?? 'junction', gateStub: !!process.env.COMPOUND_GATESTUB, gateOrifice: !!process.env.COMPOUND_GATEORIFICE, routing: { ...(process.env.COMPOUND_NOLENGTHEN ? { lengthen: false } : {}), ...JSON.parse(process.env.COMPOUND_ROUTING ?? "{}") } }), START ? { outfallStages: startStages(net, tide0, { gatedDry: process.env.COMPOUND_STARTSTAGE === 'dry' }) } : {}); // COMPOUND_STUB (m): EXP-2026-503
+  const cp = new Coupler(sim, net, swmm, S.z, { exchangeLog: process.env.COMPOUND_XLOG ? +(process.env.COMPOUND_XLOG_EVERY ?? 60) : 0, interval: 2, twoWay: true, returns, tailwater, stageRamp: process.env.COMPOUND_NORAMP || HOT ? 0 : tailwater === 'local' ? 900 : K.ramp ?? 0, gateHold: HOLD, gateFlow: !!process.env.COMPOUND_GATEFLOW, ...(tailwater === 'stage' && process.env.COMPOUND_STAGE_RETURNS ? { stageReturns: process.env.COMPOUND_STAGE_RETURNS } : {}) }); // the app sets 900 s with localTail (A3); COMPOUND_STAGE_RETURNS=net: Core EXP-2026-704
   if (tide0 != null) cp.stage = tide0;
   const members = [cp];
   let inflow = null;
@@ -124,7 +126,7 @@ export async function runCase(id, tailwater, { every = 300, log = () => {} } = {
   if (process.env.COMPOUND_XLOG) { fs.mkdirSync(process.env.COMPOUND_XLOG, { recursive: true }); const b = path.join(process.env.COMPOUND_XLOG, `${id}-${tailwater}`); fs.writeFileSync(b + '.exchange.json', JSON.stringify(cp.exchangeRecord())); fs.writeFileSync(b + '.rpt', rpt); fs.writeFileSync(b + '.inp', swmm.lastInp ?? ''); } // Core EXP-2026-713 A2
   if (process.env.COMPOUND_RPT) fs.writeFileSync(path.join(process.env.COMPOUND_RPT, `${id}-${tailwater}.rpt`), rpt); // Core EXP-2026-701: keep the report
   return { case: id, tailwater, hours: K.hours, wallSeconds: (Date.now() - t0) / 1000, series, peakHead, peakHeadT, channel: { min: chMin, max: chMax }, surfaceRel: s.mass.rel,
-    swmm: cont, totals: { ...cp.totals }, outVol: cp.outVol[1], riverIn: inflow?.totals.volume ?? 0, pipeDepthEnd: pipeDepth, rainV: K.rain ? RAIN_MM / 1000 * S.hood.length * A : 0 };
+    swmm: cont, headsEnd: [...cp.state.head], totals: { ...cp.totals }, outVol: cp.outVol[1], riverIn: inflow?.totals.volume ?? 0, pipeDepthEnd: pipeDepth, rainV: K.rain ? RAIN_MM / 1000 * S.hood.length * A : 0 };
 }
 
 /** Score a run against CASES.md. → [{ check, pass, got, want }] */

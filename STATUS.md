@@ -318,8 +318,8 @@ Owner: the ponding thread ("Improve street ponding under the new standard" from 
     minutes, a rain-timed trunk head proposal. Cycle 3 CLOSED 16 Dec.
 
 ## Tidal (sunny-day flooding)
-Owner: "Improve tidal flooding with the fixed drain books" (cycle 4, from 16 Dec 16:34Z; cycle 3 was "Improve tidal flooding for the Northeast"; EXP 300s; cycle 2 was "Improve tidal flooding, cycle 2"). Record: `benchmarks/tidal/FASTLOOP.md` (through A7.1),
-`benchmarks/tidal/STAGES-1-4.md`, branches claude/project-thread-xqkrke (PR 85) and claude/project-thread-727kyj (cycle 2). Updated 16 Dec 2026.
+Owner: "Improve tidal flooding, cycle 5" (from 17 Dec 02:23Z; cycle 4 was "Improve tidal flooding with the fixed drain books", from 16 Dec 16:34Z; cycle 3 was "Improve tidal flooding for the Northeast"; EXP 300s; cycle 2 was "Improve tidal flooding, cycle 2"). Record: `benchmarks/tidal/FASTLOOP.md` (through A7.1),
+`benchmarks/tidal/STAGES-1-4.md`, branches claude/project-thread-xqkrke (PR 85) and claude/project-thread-727kyj (cycle 2). Updated 17 Dec 2026.
 
 - Read rule (A5) kept: median water surface on open wet cells within 5 m minus raw lidar ground at the mapped point.
   EXP-303: FloodNet "height above local low" fails as an anchor (1 of 4 within 2 in); printed flag only (>0.10 m).
@@ -372,8 +372,29 @@ Owner: "Improve tidal flooding with the fixed drain books" (cycle 4, from 16 Dec
   Chart project files flood-tidal/16-exp312-startstage-books.png.
   EXP-313 (T0, browser): USGS 01311875 manuscript names no 2023 change (radar sensor since Mar 2019, not density
   corrected); the 2 Oct 2023 step stays UNEXPLAINED, A8 flag stays, no more spend on it.
-  EXP-314 (T3 GPU, proposed, cap 1.0 GPU h, waits on coordinator approval): stageEdge off/on on Hamilton (EXP-304 set-up)
-  with Other edges = closed, the wall-bounded tide edge Core needs for the default flip (replaces EXP-311's rethink).
+  EXP-314 (T3, 0.75 GPU h of 1.0, run FLOOD-NYC-20261216-0005): stageEdge off/on on Hamilton (EXP-304 set-up) with Other
+  edges = closed (all four sides walled, 1,674 stage cells). PASS by its rule on (ii)-(iii): the 5 scored sensors' A5
+  peaks E1 - E0 = 0.00 in, combined books -0.020 % both, closed vs free <= 0.03 in. No ghost with it off at low tide
+  (100 % in band); near high water 94 % in band with it off AND on, cell for cell, so stageEdge changed nothing here.
+  Safe for tidal reads; not evidence that it fixes ghosts (Core to check it acts on these cells). EXP-311 retired.
+  Chart flood-tidal/17-exp314-stageedge-walled-hamilton.png; files benchmarks/tidal/c4/exp314/.
+  Cycle 4 CLOSED 16 Dec. Next owner: on Core's fix for the ~50 m3 residual (EXP-312), rerun run312.mjs (cloud, 22 s); a
+  305-r2 with startStage needs a new pass line written with the residual in view. Rockaway step: stop spending.
+- Cycle 5 (17 Dec, thread "Improve tidal flooding, cycle 5", branch claude/project-thread-9xce57 = PR 121 + cycle 5;
+  cloud CPU only, 0 GPU h; `benchmarks/tidal/c5/run316.mjs`, chart project files flood-tidal/18-exp316-318-books-fresh-tides.png).
+  The ~50 m3 EXP-312 residual was already Core's start-state term (EXP-716/717, `bookedPct`, on main).
+  EXP-315: 305-r2 pass line with startStage written as EXP-305 A4 before any run (books read as bookedPct; precondition
+  P1 A3, P2 unseen tides, P3 held-rule deletion). P3 was mis-specified (it measured the start fill itself) and FAILED as
+  written; A5 replaced it with P3' (running deletion) before its six confirmation tides were fetched.
+  EXP-316 PASS: build B H bookedPct within +-1 % on 12 Battery tides it had not seen (worst -0.60 %).
+  EXP-317 PASS: held-consistent start G (gated outlet starts at its invert when its upstream node starts dry) removes
+  H's 393-546 m3 deletion entirely, |edgeHalf| <= 4.5 m3, heads and in/out identical to H; the deletion is a start
+  artefact of startStage on gated outlets. Idea for Core's coupler startStages(), not patched here.
+  EXP-318: drain path undamped at Beach 35 (J225 peak 1.0 cm under Inwood, 1 min late; wet level 00:41Z vs onset
+  00:47Z), so 305's (b) tests the grates; A5 forecast peak 11-13 in (best 12.0), (b) 20 %.
+  Precondition P HOLDS: 305-r2 may queue with startStage on (approved, cap 0.84 GPU h unused; needs a run id, Live log,
+  the GPU queue). Cycle 5 CLOSED 17 Dec. Next owner: queue 305-r2 (startStage on; G if Core adopts it first), score it
+  with the A4 books line and an independent verifier.
 - Lessons: build every tidal run with watch_points.json and keep its first checkpoint; time 100 steps on the real box
   before quoting a CPU budget; tideSite has no spike screen (one bad Inwood point found, 30 Oct 2025, none in scored runs).
 
@@ -560,6 +581,123 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
     surge EXP-417 (THE-COW GPU, Westport S7) on-off <= 0.008 mm at marks, <= 1.19 mm on the map; compound EXP-521 on =
     off (but edgemere has no wall-bounded stage side); tidal EXP-314 (Hamilton, sides closed) proposed, awaiting
     approval. No rerun shows a harm; the flip is Kyle's call once tidal 314 is in.
+- **Cycle 8 (16 Dec, thread "Fix shared FloodSim solver faults, cycle 8", branch vvsnm7 on unhx6d = PR 111).**
+  - EXP-2026-708 A8 FAIL (pass line pushed first): A6 SWMM patch + flap-gated outfalls starting at their invert
+    (`startStages(net, stage, { gatedDry: true })`, off). Real Edgemere network, SWMM alone, unseen: tide windows
+    18 Apr 01:00Z -1.08 % (line 1 %) and 19 Apr 14:30Z -0.003 %, compound TB523 replay +0.007 % (vendored, same start:
+    -10.8, -12.0, -7.8 %). Sandbox: falling tides fixed (K7 -1.17 -> -0.04 %, K14 -1.16 -> +0.02 %, K9 stage -3.9 ->
+    +0.3 %); held tide over a shut gate with rain (K5, K9 local) +15.5 % and 3.9 % of the rain put on the channel.
+    Ungated cases identical; npm test 65/65 with the patched wasm.
+  - EXP-2026-708 A9 FAIL: patch A9 (A7's booked end column + toolkit property 310 NODE_GATEFLOW) and coupler option
+    `gateFlow` (off; the coupler read an outfall's INFLOW, i.e. the pipe filling its shut end, as discharge). Rain
+    through a shut gate 3.9 -> 0 %; unseen slow fall V4 PASS +0.05 %; held tides V1 (1.3 m) / V2 (2.0 m) +2.0 % after
+    shaft water (raw +8.7 %), about 0.3 m3: the surcharged shut end still climbs 1.2 m above the crown on SWMM's
+    MIN_SURFAREA. V3 (K9, river 20) stage miss was a variant whose premise did not fit K9's rule (said in the ledger).
+  - Next (A10, proposal first): a shut end held at the crown while the pipe is full; fresh held-tide variants with
+    premises checked; then stage-0 shallow-tide miss (single pipe -1.70 %). Patch stays out of vendor/ (CHI D102).
+    Chart: project files flood-core/09-exp708-a8a9.png. stageEdge: tidal EXP-314 still the only rerun owed.
+- **Cycle 9 (16 Dec, thread "Fix shared FloodSim solver faults, cycle 9", branch xo28fk on vvsnm7 = PR 115).**
+  - EXP-2026-708 A10 FAIL (pass line pushed first): the shut gate end's own column capped at the crown, slot-only head
+    above it. Fresh held-tide variants W1-W4 (tides 1.25-1.8 m, scene A and B, premises checked): every case check
+    passes, books after shaft water +2.41 to +2.46 % (line 1 %); the same ~0.37 m3 on every variant, so it is not the
+    gate end. V4 regression moved 0.71 pt (+0.05 -> -0.66 %). Single pipe, falling tide, TB523, window, npm 65/65 pass.
+  - EXP-2026-718 (gate-free control, same pipe and inflow): neither hypothesis; SWMM misses on its own (+1.55 %
+    unsurcharged at 8 m3, -2.43 % after shaft when surcharged). Post hoc: the loss follows a sloped-pool term.
+  - EXP-2026-719 PASS: on three unseen gate-free pipes (15 fills), SWMM's books loss = 0.723 x (level-pool integral
+    minus its L (a1 + a2) / 2 storage), R2 0.999, signs agree at every fill; raw -15 % to +6 %. A geometric reading term
+    of SWMM, several per cent on short sloped pipes: the sandbox's 1 % absolute line on its 44 m pipe is below SWMM's
+    own floor. Chart: project files flood-core/10-exp708a10-exp718.png.
+- **Cycle 11 (16 Dec, thread "Fix shared FloodSim solver faults, cycle 11", branch ac4h93 on gbbmk3 = PR 118).**
+  - EXP-2026-708 A12 (pass line pushed first): an UNPATCHED control (vendored SWMM: junction end + side orifice to an
+    ungated outfall, opened by a control rule when the pipe head beats the tide), replaying V4's coupled exchange log.
+    H1 confirmed: over the falling-tide reopening the control's upstream manhole follows A9 within 0.03 m and sits
+    0.37-0.45 m below A10; on the held tide it agrees with A10 (1.12 vs 1.20 m; A9 0.61, wrong). So A10 is right while
+    shut and throttles the reopening (~20 min late, upstream head ~0.4 m high). Candidates A12a/A12b (cap released
+    while open) rejected on V4 books (+30.7 %, -97.7 %: a storage-rule switch makes or deletes water).
+  - EXP-2026-708 A13 FAIL: gate cap counted on the bigger area, storage unchanged: books +20.4 %, the end empties under
+    the sea. Loop stopped as the proposal fixed. Chart: project files flood-core/12-exp708a12-reopening.png.
+  - For D102: A10 is the best build (held tides at SWMM's own floor, A11) with one known fault, the reopening. Fixing it
+    needs the gate solved with the conduit flow (link level), a design question for the next cycle, not another end-node
+    amendment. EXP-721 A1 (node-area reading on the candidate config) not started; waits on which build ships.
+  - Next (proposals first): EXP-720 surcharged gate-free fills (shaft term vs near-crown MIN_SURFAREA floor, the
+    held-tide 0.37 m3); a `wedgeM3` reading in SWMM.continuity (reading only); EXP-708 A11 held-tide gated cases scored
+    against a dead-end control in the same coupled scene. Patch stays out of vendor/ (CHI D102); stage-0 -1.70 % open.
+- **Cycle 10 (16 Dec, thread "Fix shared FloodSim solver faults, cycle 10", branch gbbmk3 on xo28fk = PR 117).**
+  - EXP-2026-720 PASS: SWMM's books error on a still pool is its **node-area term** = node storage (each junction
+    moved by dV / max(conduit halves (w_end + w_mid) modLength / 4 with the Sjoberg slot, MIN_SURFAREA)) minus booked
+    conduit storage L (a1 + a2) / 2; k = 1, no fit. 21 unseen fills (14 surcharged, a flat pipe, a 2-pipe network,
+    MIN_SURFAREA 0.5): R2 0.9999, 21/21 within 0.10 m3 / 10 %. EXP-719's 0.723 was this term seen through the wedge;
+    EXP-701's shaft reading over-reads surcharge (median leftover 0.38 vs 0.04 m3).
+  - EXP-2026-708 A11 PASS (A10 build unchanged, judged against a no-gate twin in the same coupled scene, both read
+    with the term): W1-W6, both rules, case checks pass, gate excess -0.019 to -0.040 m3 (line 0.10). A10's "0.37 m3"
+    was the shaft reading's own over-read. Open for the patch: V4 (gate reopening, -0.66 %, flow-time, reading 0),
+    then stage-0 single pipe -1.70 %. Harness switch `COMPOUND_TWIN=1` (benchmarks only).
+  - EXP-2026-721 FAIL as written: `nodeArea()` and `nodePct` in SWMM.continuity (reading only, fields unchanged,
+    npm 65/65, 3 new SWMM tests). On the vendored K1-K14 set |nodePct| <= 1 % on 15/28 (bar 24/26); never worse than
+    bookedPct (median 0.33 vs 0.40 %); misses are no-inflow runs and the vendored tide-start / shut-gate faults.
+    Owners may name nodePct by their own amendments (EXP-717 rule); no owner line changed.
+  - Next (proposals first): 721 A1 = the reading on the candidate config (A10 + gatedDry + gateFlow); 708 A12 =
+    the reopening phase (V4) by the A11 pair rule. Patch stays out of vendor/ (CHI D102). Chart: project files
+    flood-core/11-exp720-a11.png.
+- **Cycle 12 (17 Dec, thread "Fix shared FloodSim solver faults, cycle 12", branch 47ol78 on ac4h93 = PR 119 + this).**
+  - EXP-2026-708 A14 FAIL as written, but the reopening is fixed without a SWMM patch: a gated outfall written as a
+    flap-gated stub CONDUIT (pipe -> junction -> 2 m stub with [LOSSES] FlapGate YES -> ungated outfall;
+    `benchmarks/core/exp708/a14/stub.mjs`). V4 replay: over the reopening J0 within 0.017 m of the unpatched control
+    (A10 0.37-0.45 m high), books -0.11 % (best of any build); falling tide makes no water (12.19 out / 12.00 in; A1
+    orifice 25.5). Fails: held single pipe books -1.19 % (stub's sea-side half filled unbooked, ~0.8 m3) and held head
+    0.17 m below A10. Post hoc: a dead-end twin holds 1.12 m, so A10 sits 0.08 m high and the stub 0.09 m low on the
+    held phase (the stub's pipe-side half stores pipe water). Next: A15 (proposal first, reference change declared):
+    held phase scored against the twin, a reading term for the stub's sea-side half, then W1-W6 by the A11 pair rule.
+    A link-level gate made of vendored SWMM parts would remove the need for the D102 patch.
+  - EXP-2026-722 PASS (SwiftShader): stageEdge is live but can only act with stageHead or thinFilm (implicitFriction)
+    on; off vs on is bit-identical otherwise (the inner ghost already holds the edge cell's velocity, the outer layer
+    reaches the face only through stageHead's un^2/2g or the predictor friction). Tidal EXP-314 used neither, so it
+    did not exercise the flag. For Kyle's flip call, an owner rerun counts only if it ran with stageHead or thinFilm.
+    New gpu-suite section `--only stageedge`.
+  - EXP-2026-723 (tidal build B, startStage): nodePct S -0.036 % (bookedPct -0.31 %), H +0.195 % (bookedPct -0.079 %):
+    FAIL as written on H. The "~50 m3 at J115/J169/J202" item is closed: start state (716), read by bookedPct (717)
+    and, for startStage-only runs, nodePct (721). Chart: project files flood-core/13-core-cycle12.png.
+  - Hand-off from tidal cycle 5 (EXP-317, PR 124): starting gated outlets at their invert when the node upstream starts
+    dry removes the 393-546 m3 SWMM deletes behind build B's 32 gates. That is `startStages(net, stage, { gatedDry: true })`
+    (A8, off). toINP starts every junction dry, so the condition only matters for a hot start. Next cycle: settle the
+    condition and default with tidal (their 13 windows, heads and in/out unchanged).
+- **Cycle 13 (17 Dec, thread "Fix shared FloodSim solver faults, cycle 13", branch 80zdsl on 47ol78 + tidal 9xce57 = PR 125 + 124 + this). Stopped early for Kyle's pause (17 Dec 03:04Z, reorganise before more model work).**
+  - EXP-2026-708 A15 FAIL (pass line pushed first; twin as the declared reference): A14's stub gate in the coupled scene
+    (`COMPOUND_GATESTUB=1`, vendored SWMM), W1-W6 both rules vs a no-gate twin, both read with nodePct. Case checks pass,
+    no water through the shut stub, J0 = twin to the mm, twin reads -0.11 m3; gate excess E = -0.19 m3 on all 12 (line
+    0.10). Post hoc: on the unsurcharged single pipe the reading closes the stub (-0.035 %), so the -0.19 m3 comes with a
+    surcharged stub end (lead: lengthened stub, modLength vs true length in the node-area term). K7/K14 and V4 not run.
+  - EXP-2026-724 (a) PASS, (b) NOT RUN: `startStages(..., { heldStart, gateHold, startDepth })` + `inpInitDepths()` in src
+    (off; unit tests). On tidal build B it gives tidal EXP-317's G start on 13/13 windows, results identical, nodePct
+    -0.43..+0.07 %. Sandbox check (b) is owed before heldStart becomes startStage's default; nothing that runs today changes.
+  - EXP-2026-725 (audit): of the stageEdge reruns, surge EXP-417 (Westport S7, stageHead on) and sea level EXP-614's three
+    stageHead cases exercised the flag (no harm: <= 1.19 mm on surge's map, GPU/CPU 1.000002-1.000082); compound 521 and
+    tidal 314 did not. A flip changes only surge's replays and app runs with the thin-film box ticked. The call is Kyle's.
+  - **Known state of the drain / tide-gate coupling (for the freeze):** books are read, not fixed, by SWMM.continuity
+    (bookedPct EXP-717, nodePct EXP-721: start state, node-area, outfall half). Flap gates: vendored SWMM backs drains up
+    early behind a shut gate under a held tide (EXP-708 finding, 0.49 m on the test pipe); the A10 patch (scratch, CHI
+    D102) is right while shut and late reopening; the A14 stub layout (no vendor change) is right while shut and on
+    reopening, with a fixed books gap of about 0.19 m3 per surcharged gate. Neither is in src. startStage (off) +
+    heldStart (off) is the clean start for tide runs. Chart: project files flood-core/14-core-cycle13.png.
+- **PIN B (Kyle's pick, 17 Dec 03:17Z; CHI VALIDATION-MODE.md section 6): drain + tide-gate coupling burst, at most 3
+  cycles, DECISION 7 Jan 2027, frozen by 28 Jan. Owner thread "Finish drain and tide-gate coupling", branch rcq6ee (on
+  80zdsl). Contract: `experiments/active/PIN-B-coupling-burst.md`.** Pinned: yes. Blocker: coupling (books reading now,
+  plus a tidal input: gate state). Next scoreable result: W2/W3/W5/W6 + K7/K14 on the stub, then tidal build B on it.
+  - Cycle 1 (17 Dec): EXP-708 A16 (= the amendment first written as a second "A15"): `toINP` option `gateStub` (off,
+    bit-identical when off, tests in run-phase1): each gated outfall = junction + 2 m flap-gated stub conduit + ungated
+    outfall, vendored SWMM, no patch. Single pipe held: J0 0.007 m from the dead end, nodePct -0.035 %; reopening within
+    0.017 m of the unpatched control; V4 coupled -0.10 %. FAIL on the coupled held set as read by nodePct (E -0.19 to
+    -0.23 m3 against a no-gate twin; A15 the same on all 12 W runs), with heads equal to the mm.
+  - EXP-708 A17: that gap is the reading's. `nodeArea(..., { outfallDepth: true })` / `nodeOutPct` (reading only, new
+    field) puts an outfall-ended conduit's far end at the outfall's own depth. Coupled W1/W4 both rules: E -0.009 to
+    -0.012 m3, stub books -0.78 % vs twin -0.71 % (PASS); pipe sweep 16/17 within 0.05 m3, one miss +0.076 m3 where the
+    gate drains (outside the reading's held-tide premise): FAIL as written.
+  - Tidal EXP-305-r2 (tidal thread, Gated YES build, startStage): FAIL. Street 12.5 in vs 8.35 measured (line 2.3 in;
+    bathtub 13.0); books -0.08 %, combined +0.108 % vs 0.1 %. Tidal's lead: a partly closed or leaky main-outfall flap
+    = a gate-state INPUT, not coupling. So pin B's 305-r2 books line misses by 0.008 pt and its street miss is input-led.
+  - Cycle 2 plan (proposal first): rest of the W set + K7/K14 falling tides on the stub under nodeOutPct; tidal build B
+    windows on the stub vs Gated YES (SWMM alone, seconds); a leaky-flap stub (stub with a small parallel orifice) only if
+    tidal names it as their input test. Owed on THE-COW, first real session: exp.py records for 708 A15/A16/A17, 724, 725.
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads

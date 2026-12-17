@@ -1,0 +1,46 @@
+tide: peak 1.542 m at t=114840 s (04-19 01:54Z); first pt t=-3600
+watch points: ['Beach 35 St sensor (A5 5 m)', 'J216 grate cell 911532', 'J216 grate cell 929659', 'J225 grate cell 882547', 'J225 grate cell 876514', 'J303 grate cell 853617']
+  Beach 35 St sensor (A5 5 m)      first wet 04-18 00:11Z; max wse 1.53 at 04-19 01:57Z; max depth 0.340 m
+  J216 grate cell 911532           first wet 04-19 01:04Z; max wse 1.529 at 04-19 01:56Z; max depth 0.125 m
+  J216 grate cell 929659           first wet 04-19 01:35Z; max wse 1.532 at 04-19 01:55Z; max depth 0.043 m
+  J225 grate cell 882547           first wet 04-17 23:55Z; max wse 1.53 at 04-19 01:56Z; max depth 0.358 m
+  J225 grate cell 876514           first wet 04-18 00:11Z; max wse 1.53 at 04-19 01:56Z; max depth 0.303 m
+  J303 grate cell 853617           first wet -; max wse None at 04-17 18:00Z; max depth 0.000 m
+sensor proxy (max surface within 5 m - lidar >= 2 in): onset 04-18 00:25Z; peak 12.53 in
+grates within 100 m: 39 on 30 nodes; street->pipe 527.2 m3, pipe->street 579.5 m3
+  J225   n=2 in    141.3  back    138.9  ret      0.0  back share  24.0 %
+  J240   n=2 in     98.2  back    107.6  ret      0.0  back share  18.6 %
+  J215   n=1 in     52.9  back     73.8  ret      0.0  back share  12.7 %
+  J198   n=2 in     57.4  back     48.8  ret      0.0  back share   8.4 %
+  J201   n=1 in     38.9  back     44.9  ret      0.0  back share   7.8 %
+  J202   n=2 in     34.6  back     38.6  ret      0.0  back share   6.7 %
+  J196   n=2 in     35.0  back     28.7  ret      0.0  back share   5.0 %
+  J73    n=2 in     22.6  back     25.5  ret      0.0  back share   4.4 %
+  J70    n=1 in     14.1  back     18.3  ret      0.0  back share   3.2 %
+  J330   n=2 in      7.3  back     16.6  ret      0.0  back share   2.9 %
+  J199   n=1 in      7.6  back     11.8  ret      0.0  back share   2.0 %
+  J218   n=1 in      9.8  back     11.7  ret      0.0  back share   2.0 %
+  J216   n=2 in      3.9  back      5.4  ret      0.0  back share   0.9 %
+  J200   n=2 in      0.4  back      4.9  ret      0.0  back share   0.8 %
+  J299   n=1 in      3.1  back      3.8  ret      0.0  back share   0.7 %
+  J71    n=1 in      0.0  back      0.0  ret      0.0  back share   0.0 %
+  J72    n=1 in      0.0  back      0.0  ret      0.0  back share   0.0 %
+  J74    n=1 in      0.0  back      0.0  ret      0.0  back share   0.0 %
+  J75    n=1 in      0.0  back      0.0  ret      0.0  back share   0.0 %
+  J76    n=1 in      0.0  back      0.0  ret      0.0  back share   0.0 %
+  J197   n=1 in      0.0  back      0.0  ret      0.0  back share   0.0 %
+  J217   n=1 in      0.0  back      0.0  ret      0.0  back share   0.0 %
+  J219   n=1 in      0.0  back      0.0  ret      0.0  back share   0.0 %
+  J223   n=1 in      0.0  back      0.0  ret      0.0  back share   0.0 %
+  J275   n=1 in      0.0  back      0.0  ret      0.0  back share   0.0 %
+  J276   n=1 in      0.0  back      0.0  ret      0.0  back share   0.0 %
+  J298   n=1 in      0.0  back      0.0  ret      0.0  back share   0.0 %
+  J301   n=1 in      0.0  back      0.0  ret      0.0  back share   0.0 %
+  J302   n=1 in      0.0  back      0.0  ret      0.0  back share   0.0 %
+  J303   n=1 in      0.0  back      0.0  ret      0.0  back share   0.0 %
+J216+J303: 0.9 % of pipe->street within 100 m; 0.8 % of gross exchange (in+back)
+books: {"errorPct": 3.783, "correctedPct": 3.398, "fullyCorrectedPct": -0.535, "bookedPct": -0.078, "startJumpM3": 40.935, "edgeHalfM3": -351.816, "shaftStartM3": 2.839, "shaftEndM3": 37.292, "combinedRel": 0.0010830919741942938}
+combined raw balance 0.1083 %; surface rel -0.00199 %
+coupling: {"twoWay": true, "tailwater": "stage", "buriedOutfalls": 0, "outfallCells": 4, "offsite": {"n": 0, "inverts": [], "outM3": 0}, "stageReturns": "net", "stageBackflowM3": 4653, "stageBackflowGrossM3": 4655, "stageNettedM3": 1.2, "multiPipeReturns": 0}
+sensor proxy >= 2 in: 04-18 00:25Z -> 04-18 01:17Z (edge 1.274 m); 04-19 00:41Z -> 04-19 03:01Z (edge 1.28 m)
+J225 cell 882547 depth > 1 mm: 04-17 23:55Z -> 04-18 01:40Z (edge 1.189 m); 04-19 00:26Z -> 04-19 03:42Z (edge 1.207 m)

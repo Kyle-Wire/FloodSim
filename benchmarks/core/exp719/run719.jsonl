@@ -1,0 +1,16 @@
+{"pipe":"P1","fill":0.1,"VM3":6.36,"rawPct":-15.363,"shaftPct":-15.363,"lossM3":-0.977,"wedgeM3":-1.281,"h0":0.001,"h1":-0.247}
+{"pipe":"P1","fill":0.25,"VM3":15.9,"rawPct":-11.76,"shaftPct":-11.76,"lossM3":-1.87,"wedgeM3":-2.527,"h0":0.001,"h1":-0.008}
+{"pipe":"P1","fill":0.5,"VM3":31.81,"rawPct":-0.172,"shaftPct":-0.172,"lossM3":-0.055,"wedgeM3":0.01,"h0":0.195,"h1":0.206}
+{"pipe":"P1","fill":0.75,"VM3":47.71,"rawPct":3.77,"shaftPct":3.768,"lossM3":1.799,"wedgeM3":2.589,"h0":0.41,"h1":0.401}
+{"pipe":"P1","fill":0.9,"VM3":57.26,"rawPct":5.854,"shaftPct":5.524,"lossM3":3.352,"wedgeM3":4.611,"h0":0.57,"h1":0.557}
+{"pipe":"P2","fill":0.1,"VM3":0.95,"rawPct":-8.518,"shaftPct":-8.518,"lossM3":-0.081,"wedgeM3":-0.107,"h0":0.017,"h1":0.018}
+{"pipe":"P2","fill":0.25,"VM3":2.39,"rawPct":-1.59,"shaftPct":-1.59,"lossM3":-0.038,"wedgeM3":-0.045,"h0":0.084,"h1":0.083}
+{"pipe":"P2","fill":0.5,"VM3":4.77,"rawPct":0,"shaftPct":0,"lossM3":0,"wedgeM3":0,"h0":0.176,"h1":0.175}
+{"pipe":"P2","fill":0.75,"VM3":7.16,"rawPct":0.416,"shaftPct":0.416,"lossM3":0.03,"wedgeM3":0.045,"h0":0.269,"h1":0.267}
+{"pipe":"P2","fill":0.9,"VM3":8.59,"rawPct":0.718,"shaftPct":0.718,"lossM3":0.062,"wedgeM3":0.088,"h0":0.338,"h1":0.33}
+{"pipe":"P3","fill":0.1,"VM3":3.39,"rawPct":-14.891,"shaftPct":-14.891,"lossM3":-0.505,"wedgeM3":-0.696,"h0":0,"h1":-0.261}
+{"pipe":"P3","fill":0.25,"VM3":8.48,"rawPct":-8.753,"shaftPct":-8.753,"lossM3":-0.742,"wedgeM3":-1.002,"h0":0.039,"h1":0.034}
+{"pipe":"P3","fill":0.5,"VM3":16.96,"rawPct":0,"shaftPct":0,"lossM3":0,"wedgeM3":0.005,"h0":0.293,"h1":0.31}
+{"pipe":"P3","fill":0.75,"VM3":25.45,"rawPct":2.683,"shaftPct":2.683,"lossM3":0.683,"wedgeM3":0.954,"h0":0.576,"h1":0.555}
+{"pipe":"P3","fill":0.9,"VM3":30.54,"rawPct":5.388,"shaftPct":4.667,"lossM3":1.645,"wedgeM3":2.29,"h0":0.771,"h1":0.786}
+{"summary":true,"R2_k0723":0.999,"kFit":0.724,"R2_kFit":0.999,"signDisagree":0,"n":15}

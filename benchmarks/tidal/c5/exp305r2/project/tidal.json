@@ -1,0 +1,13 @@
+{
+ "made": "2026-12-16T02:49:58.096Z",
+ "box": "edgemere",
+ "date": "2026-04-18",
+ "drain": "network",
+ "exp": "FloodSim/EXP-2026-305-r2",
+ "build": "B (CR + stageNet + outfallReach 75 + outfallCity), gutterDrop off",
+ "scored": [
+  "Q - Beach 35 St/Beach Channel Dr",
+  "Q - Beach Channel Dr/Beach 38th St"
+ ],
+ "made_r2": "2026-12-17 copy of the 16 Dec r2 project; one change: startStage true (EXP-305 A4); ckEvery 4"
+}

@@ -204,6 +204,27 @@ export async function runGpuSuite(device, log = console.log, { only } = {}) {
     if (bad.length) throw new Error(`stepEnergy: ${bad.join('; ')}`);
   }
   if (only === 'stepenergy') { await stepEnergy(); return results; }
+  // EXP-2026-722: where stageEdge (EXP-2026-710) can act. T1 reading: the inner stage ghost already carries the edge
+  // cell's velocity, so the flag only changes the outer layer, which reaches a face only through stageHead's un^2/2g
+  // or (RK stage 1) the predictor friction; open sides copy the edge cell into both layers already. Off vs on, 120 s
+  // from rest, manning 0.03: bit-identical expected with stageHead and implicitFriction both off, different otherwise
+  async function stageEdgeReach() {
+    const rows = [], bad = [];
+    const same = (x, y) => ['h', 'hu', 'hv'].every(k => x[k].every((v, q) => Object.is(v, y[k][q])));
+    const dmax = (x, y) => { let m = 0; for (let q = 0; q < x.h.length; q++) m = Math.max(m, Math.abs(x.h[q] - y.h[q])); return m; };
+    const scenes = { weir: () => weirScene({ H: 0.05, dz: 0.5 }), diag: () => diagScene({ H: 0.05, dz: 0.5 }), weirOpen: () => { const sc = weirScene({ H: 0.05, dz: 0.5 }); sc.opts = { ...sc.opts, bc: { ...sc.opts.bc, west: 'open' } }; return sc; } };
+    for (const [name, mk] of Object.entries(scenes)) for (const stageHead of [false, true]) for (const implicitFriction of [false, true]) {
+      const st = {};
+      for (const se of [false, true]) { const sc = mk(), g = new GPUSolver(device, { ...sc.opts, manning: 0.03, stageHead, implicitFriction, stageEdge: se }); g.setDepth(sc.depth); g.setStage(0.05); await g.advance(120); st[se] = await g.readState(); g.destroy(); }
+      const r = { scene: name, stageHead, implicitFriction, identical: same(st[false], st[true]), maxDh: dmax(st[false], st[true]) };
+      const expectSame = !stageHead && !implicitFriction; // weirOpen: logged only (its stage cells' walled south/north ghosts still mirror)
+      if (name !== 'weirOpen' && r.identical !== expectSame) bad.push(`${name} stageHead ${stageHead} implicitFriction ${implicitFriction}: identical ${r.identical}, expected ${expectSame}`);
+      rows.push(r); log(`stageEdge reach ${name} stageHead ${stageHead} implicitFriction ${implicitFriction}: off vs on identical ${r.identical}, max |dh| ${r.maxDh.toExponential(2)} m`);
+    }
+    results.stageEdgeReach = { rows, bad };
+    if (bad.length) throw new Error(`stageEdge reach: ${bad.join('; ')}`);
+  }
+  if (only === 'stageedge') { await stageEdgeReach(); return results; }
 
 
   // Dam breaks

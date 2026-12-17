@@ -1,0 +1,5 @@
+name,lon,lat,kind,observed_m,model_m,error_m,ground_m,model_depth_m,call
+"Q-beach-channel-dr-beach-38th-st-1zduho",-73.770498,40.595733,flooded,,,,1.411,0.08,
+"Q-beach-42nd-st-beach-channel-dr-1zduec",-73.773651,40.595867,flooded,,,,1.454,0,
+"Q-beach-35-st-beach-channel-dr-1oeug0",-73.767808,40.596618,flooded,,,,1.212,0.318,
+"Q-beach-43rd-st-15qgw0",-73.775326,40.600158,flooded,,,,1.498,0.039,
