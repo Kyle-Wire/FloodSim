@@ -16,11 +16,15 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2), li = argv.indexOf('--log'), LIVE = li >= 0 ? argv[li + 1] : null;
 const say = (s) => { console.log(s); if (LIVE) fs.appendFileSync(LIVE, `${new Date().toISOString().slice(0, 19)}Z  ${s}\n`); };
 const IDS = ['01474500'];
+// A5 (Kyle's word, written first): --a5 treats a flow qualifier that is ONLY regulation (UNKNOWNREGULATION) as no qualifier; the
+// flag is kept in reg_00060. ESTIMATED and every other flag still drop the peak. Writes peaks-a5.json/md (RT_PEAKREF for the build).
+const A5 = argv.includes('--a5'), TAG = A5 ? 'a5' : 'a4', REG = new Set(['UNKNOWNREGULATION']);
+const regOnly = (q) => Array.isArray(q) && q.length > 0 && q.every(x => REG.has(x));
 const SINCE = 1990, BAND = [0.5, 2], NOTE = 'scatter rule not applied to peaks (their flows come from the rating); P1 plan sized from direct measurements only (planSite unchanged)';
 const prev = JSON.parse(fs.readFileSync(path.join(here, 'screen-a3.json'), 'utf8')).sites;   // A3's screen: Q2 and the direct count
 
-const out = { experiment: 'FloodSim/EXP-2026-137 A4 (EXP-2026-118 route)', made: new Date().toISOString(), ids: IDS, since: SINCE, band: BAND, note: NOTE, sites: [] };
-const save = () => fs.writeFileSync(path.join(here, 'peaks-a4.json'), JSON.stringify(out, null, 1));
+const out = { experiment: 'FloodSim/EXP-2026-137 ' + (A5 ? 'A5' : 'A4') + ' (EXP-2026-118 route)', made: new Date().toISOString(), ids: IDS, since: SINCE, band: BAND, note: NOTE, sites: [] };
+const save = () => fs.writeFileSync(path.join(here, 'peaks-' + TAG + '.json'), JSON.stringify(out, null, 1));
 say(`EXP-2026-137 A4 (EXP-118 peaks route): ${IDS.length} gauges: ${IDS.join(' ')}`);
 for (const [i, id] of IDS.entries()) {
   const tag = `[${i + 1}/${IDS.length}] ${id}`, uid = 'USGS-' + id, r = LIST.find(x => x.usgsId === id), p117 = prev.find(x => x.id === id);
@@ -42,6 +46,7 @@ for (const [i, id] of IDS.entries()) {
       const qCfs = v.q == null || v.q === '' ? null : +v.q, gh = v.gh == null || v.gh === '' ? null : +v.gh * FT;
       return { time: v.time, water_year: v.water_year, q_cfs: qCfs, q_over_q2: qCfs == null ? null : +(qCfs / q2Cfs).toFixed(3), gh_m: gh, stage_navd88: gh == null ? null : +(gh + datum).toFixed(3), qual_00060: v.qual_00060 ?? null, qual_00065: v.qual_00065 ?? null };
     });
+    if (A5) for (const p of peaks) if (regOnly(p.qual_00060)) { p.reg_00060 = p.qual_00060; p.qual_00060 = null; }
     const clean = peaks.filter(p => p.qual_00060 == null && p.qual_00065 == null && p.q_cfs > 0 && p.gh_m != null);
     const inBand = clean.filter(p => p.q_over_q2 >= BAND[0] && p.q_over_q2 <= BAND[1]);
     e.peaks = { q2Cfs, datumM: +datum.toFixed(3), all: peaks.length, qualified: peaks.filter(p => p.qual_00060 != null || p.qual_00065 != null).length, noStageOrFlow: peaks.filter(p => p.qual_00060 == null && p.qual_00065 == null && !(p.q_cfs > 0 && p.gh_m != null)).length,
@@ -55,7 +60,7 @@ for (const [i, id] of IDS.entries()) {
 const ORDER = ['peaks', 'c', 'd'], n = (k) => out.sites.filter(s => ORDER.indexOf(s.reached) >= ORDER.indexOf(k)).length;
 out.counts = { ids: IDS.length, highFlow3: n('peaks'), c: n('c'), d: n('d'), deferred: out.sites.filter(s => s.deferred).map(s => s.id) };
 save();
-fs.writeFileSync(path.join(here, 'peaks-a4.md'), `# EXP-2026-137 A4: EXP-2026-118's annual-peak route on the Schuylkill at Philadelphia (TEST) (plan only, not scored; no model level compared with anything)
+fs.writeFileSync(path.join(here, 'peaks-' + TAG + '.md'), `# EXP-2026-137 ${A5 ? 'A5 (regulation-only peaks counted)' : 'A4'}: EXP-2026-118's annual-peak route on the Schuylkill at Philadelphia (TEST) (plan only, not scored; no model level compared with anything)
 
 Made ${out.made} by \`peaks137.mjs\` (peakref.mjs copied; only the gauge, inputs and outputs changed). USGS annual peaks since water year ${SINCE}, no qualifier on flow or stage, with a stage; counted at ${BAND[0]}-${BAND[1]} x Q2 (Q2 as EXP-117).
 High-flow points = those peaks + the EXP-117 direct measurements at or above Q2/2. Then (c) structures and (d) RT-3 P1 exactly as EXP-117.
