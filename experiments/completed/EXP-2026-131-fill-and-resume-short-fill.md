@@ -25,3 +25,19 @@ Replaces EXP-2026-130, stopped at its cap unscored (its result explains why; see
    arm 1 is not possible (that run had the 11.67 h fill).
 
 ## Result (append only, never edit the lines above)
+17 Dec 2026 06:13Z, run FLOOD-PHL-20261217-0002 (THE-COW, 49eabee+dirty = the worktree's uncommitted package-lock.json, same for both
+arms), 2,246 GPU s = 0.62 GPU h of 1.9: **FAIL as written.** Both arms filed (arm 1 K 64 unbroken `2026-12-17_005321`, 1,097 s;
+arm 2 sized, stopped at the 11,552 s checkpoint, resume accepted at 3.21 h with the fill skipped, `2026-12-17_011226`, 1,149 s).
+`compare.mjs`: 16 of 17 output files byte-identical (max_depth included); gauge series within 0.001 m (28 common times exact; 702 and
+41,289 steady checks); NOT allowed: `max_speed.asc` (17,279 of 602,880 cells, largest 0.31 m/s, 99 % within 0.09 m/s, by the device
+session's own read of the rasters) and 6 JSON fields that are all one number, edge outflow 9,107,378.00 vs 9,107,378.92 m3 (1e-7)
+and the mass error derived from it (-1.57e-6 vs -1.48e-6).
+Post hoc (code read after the result, not a verdict): both differences come from reads timed by the wall clock, like the gauge series
+the comparator already allowed for. `max_speed` is "sampled at frame rate" (app/map.js 2454, 3661: `run.smax` updated only when a frame
+is read back); the outflow books are fp32 per-cell GPU totals folded into fp64 at each `readState()` (src/solver-gpu.js 682-697),
+whose times follow the frames, so the fp32 rounding differs with the read times. Neither is the water state. The comparator
+should have treated them as sampled; it did not, and the line stands. Fill hour 1 at 227 m3/s: 57.3 s at K 64, 86.6 s sized.
+Decision: sized stays OFF by default and the resume path is not cleared for scored runs. Next (EXP-2026-132, proposed, not run): a
+control, the K 64 arm run again unbroken, read with the same comparator: if two identical runs differ in the same two places by the
+same order, the fill and resume differences are inside run-to-run noise and a comparator with those two outputs as sampled is
+registered before any further arm.
