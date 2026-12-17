@@ -1359,6 +1359,17 @@ extreme water levels load with the model:
   the scenario's rise from the event's year to the scenario year.
   A run waits for the site's record search to find the tide gauge before it checks the design tide (a batch job
   that started within seconds of the project opening used to be refused with "no tide gauge within 60 km").
+- **Regional storm-surge edge level** (storm surge thread, cycle 2; test switch, off by default). Our own coarse
+  regional surge solve (`src/regional-surge.js`): depth-averaged shallow water on a ~1 km longitude/latitude grid
+  over the shelf (local inertial form with Coriolis, wind stress, the air-pressure gradient, Manning friction,
+  wet/dry, exact mass, Flather open sides to the inverse-barometer level), driven by a Holland (1980) vortex built
+  from the NHC best track (HURDAT2), alone or blended with ERA5's large-scale wind and pressure. Bed from NOAA's
+  STOFS-3D-Atlantic mesh (`benchmarks/surge/regional/build-grid.mjs`). Its level at a box becomes the box's edge
+  level through the replay path: `tCoastSrc 'regional'` with `tCoastFile` (a file in the project folder:
+  `{ t, v }` in UTC and m NAVD88, plus source, model commit, track id and grid). The run record's `tide` block then
+  carries `source: 'regional'`, the file and its SHA-256 (so the forcing fingerprint never matches a gauge run),
+  and `peakS`; the gauge guard, blend and reanalysis lift do not apply. Equal series give a bit-identical run
+  (`tests/run-regional-surge-tests.mjs`, with the solver's textbook checks). Evidence: EXP-2026-411 on.
 - **Joint rain–surge probability** (button). Two-sided conditional sampling (Bender and Jensen 2017; Jane et al. 2020):
   - each year's wettest day with the highest water within ±1 day (rain-driven), and each year's highest water with
     the most rain within ±1 day (surge-driven);

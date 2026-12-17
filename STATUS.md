@@ -326,7 +326,7 @@ Owner: "Improve tidal flooding with the fixed drain books" (cycle 4, from 16 Dec
   before quoting a CPU budget; tideSite has no spike screen (one bad Inwood point found, 30 Oct 2025, none in scored runs).
 
 ## Storm surge
-Owner: "Improve storm surge flooding under the new standard" (11 Dec; before: "Build and test storm surge flooding").
+Owner: "Run storm surge with our own model" (cycle 2, 12-16 Dec); before: "Improve storm surge flooding under the new standard" (11-12 Dec), "Build and test storm surge flooding".
 Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; experiments FloodSim/EXP-2026-401 on.
 
 - Sandy (DEV): split of each miss (chart `benchmarks/surge/results/11-surge-error-split.png`): gauge edge, edge error
@@ -360,7 +360,72 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
   inside the worst modelled category and none deeper than it; generous (Cat 1 ~4 ft above Sandy). ENVELOPE HOLDS.
 - EXP-2026-410 (done 12 Dec, CPU): same envelope at Michael's TEST marks (Cat 5 landfall): 114 of 114 inside, none
   deeper; Cat-1 map alone covers 80 %. Across both storms NHC MOM never under-called real water (346 marks).
-- Next: Kyle's call on a report surge layer (NHC worst case by category at the house); surge replay stays a test tool. BR-4 still-water: Core logged it as the GPU's fp32 lake-at-rest floor (not a fault).
+- Report (CHI D100, PR 247 merged 12 Dec): buyer reports show NHC's worst-case surge depth at the house for
+  Category 1-5, labeled a ceiling (CHI `tools/surge/mom.py`, record SU1). Both Philadelphia samples read 0 ft (Cat 1-4).
+- CYCLE CLOSED 12 Dec 2026 (Kyle). Final state: FloodSim moves surge water inland well (transfer error 0.8-2.9 in at
+  Sandy) but cannot set the sea level at its edge for a storm where no sensor stood (gauge, sensor and CORA edges all
+  16-39 in low at Michael). Surge replay stays a test tool; the product number is NHC's envelope, not a FloodSim run.
+  Switches: `stageHead` (proven, off by default), `replayInflow` (proven), `edgeGaps`, wlGuard/wlBlend/wlLiftM test-only.
+- Open leads and what would reopen them:
+  1. Edge sea level from our own storm-surge solve (a coarse regional surge run from wind and pressure on the shelf,
+     feeding the 1 m box edge). Kyle's direction for the next cycle: our own model runs surge, folded into COMPOUND
+     flooding (surge + rain + river together), not just reported levels. Reopens with a compound-owned cycle; first
+     test = Michael TEST edge peaks (Panama City 1.86 m) on CPU before any box run.
+  2. `stageHead` default-on: needs tidal and compound sign-off (shared stage edges).
+  3. Michael SEALED half (278 marks) stays unread: the final exam for any edge method that first passes Sandy DEV
+     and Michael TEST.
+  4. Waves on open coast (Sandy +9 in, Michael open coast 19-21 in): no wave setup in FloodSim; reopen only with a
+     wave term proposal.
+
+- CYCLE 2 (12-16 Dec, "Run storm surge with our own model"; Kyle: "i'd rather our model be able to run for storm
+  surge ... I don't want to default to just reported levels"). Built our own regional surge solve
+  (`src/regional-surge.js`, ~1 km lon/lat, local inertial shallow water + Coriolis, wind stress, pressure gradient,
+  wet/dry, Flather sides; Holland vortex from HURDAT2, optional ERA5 background; bed from NOAA STOFS-3D-Atlantic mesh,
+  all open and reachable from the cloud) and the coast-block hook (`tCoastSrc 'regional'` + `tCoastFile`, agreed with
+  compound; bit-identical K1 check). Records: `experiments/completed/EXP-2026-411`, `-412`, `-414`; charts
+  `benchmarks/surge/results/20-`, `21-`.
+  - EXP-411 (T1): textbook checks PASS (lake at rest 0 mm, wind setup and inverse barometer to <0.2 %, mass 1e-15).
+  - EXP-412 (T2, DEV gauges): vortex alone 0.68 m LOW at Michael's four core gauges (line 0.30 m): FAIL. Cause: a
+    coast-wide forerunner of +0.6-0.9 m twelve hours before landfall that a vortex does not make.
+  - EXP-414 (T2, DEV): ERA5 background blended with the vortex: 0.51 m low (vortex 0.70, ERA5 alone 0.58,
+    leave-one-out gauge 0.59): FAIL, but beats the gauge by 3 in and fixes the open shelf (Cedar Key -0.65 -> +0.06 m).
+    Still short: the forerunner by 0.2-0.4 m everywhere, and the panhandle bay peaks (Panama City, Apalachicola) by
+    0.6-0.7 m, with a vortex drawdown at Panama City's eye passage the gauge did not see (bay resolution or track).
+  - Not ready for any box or GPU run; Michael TEST (EXP-413) and SEALED stay unread. Report keeps NHC's envelope.
+  - Next (proposed, CPU): EXP-415 inputs before physics: ERA5 wind x1.1/x1.2, drag cap, 1/192 deg grid (needs the
+    solver split across worker threads first: one core runs a 6-day 1 km case in ~40 min).
+
+- CYCLE 3 (16 Dec, "Improve storm surge for the Northeast"; Northeast release focus). Records
+  `experiments/completed/EXP-2026-415`, `-416`, `-417`, proposed `-418`; charts `benchmarks/surge/results/22-`, `23-`.
+  - Parallel regional solver (`src/regional-surge-parallel.js`, row bands on worker threads): bit-identical to serial
+    (tests at 1/3/4 workers; reproduced EXP-414 H at 7 gauges to the last digit); 2.4x on 4 cores. Runner
+    `benchmarks/surge/regional/run-regional.mjs --storm michael|sandy`.
+  - EXP-416 (Sandy 2012, DEV, first northeast-1 surge test): core four (Battery, Kings Point, Atlantic City, Cape May)
+    H 0.177 m = PASS by its line (leave-one-out 0.237), but V alone is as good (0.172) and Atlantic City is +1.3 m with
+    any vortex (+0.2 ERA5 alone): the vortex core at landfall. ERA5 alone 0.36 m low (NY Harbor/Sound 0.5-0.7 low).
+    Philadelphia -0.96 (one 1 km river cell). Pass NOT trusted: no box run or report use on this forcing.
+  - EXP-415 (Michael, inputs before physics): ERA5 x1.2 + drag cap 0.003 = 0.407 m, FAIL; wind level lifts the open
+    shelf 0.5 m high before the bays close. Panama City eye drawdown 1.3-1.5 m in every variant.
+  - EXP-417 (Core's ask) PASS: stageEdge on/off at Westport S7 on one commit: marks move <= 0.008 mm, map <= 1.2 mm;
+    edge GPU/CPU (3 h CPUSolver) 0.99999-1.00001 on, 0.9989-1.0000 off. Wet held cells are north/south rows only, no
+    wet corner, so EXP-710's corner case is untested here. EXP-403 Westport numbers stand. 0.75 GPU h.
+  - CYCLE 3 CLOSED 16 Dec 2026 (~21:45Z). Champion main unchanged; regional surge stays off by default; report keeps NHC's
+    envelope. PR 98 (includes 91 + 82) waits on Kyle.
+  - Next: EXP-418 resolution-aware blend (both storms, line includes "no core gauge > 0.6 m"); then Sandy mark-box
+    edge test and compound's coastline switch on one NYC box (Staten Island or Red Hook). Report keeps NHC's envelope.
+
+- CYCLE 4 (16 Dec, "Improve storm surge, cycle 4"; cloud CPU only). Records `experiments/completed/EXP-2026-418`,
+  `-419`, proposed `-420`; charts `benchmarks/surge/results/25-`, `26-`. FloodSim PR 122 (includes 98).
+  - EXP-418 (rule R, `blendDx`: vortex weight cut where Rmax spans > 4 ERA5 cells; off by default): FAIL both storms.
+    Sandy Atlantic City +1.33 -> +0.51 m, core 0.177 -> 0.222 m (only 0.6 in better than leave-one-out); NYC peak comes
+    at landfall, where the core keeps ~0.6 weight. Michael unchanged (0.510): its miss is inside the core.
+    R kept as a candidate: it removes the worst Sandy gauge and costs nothing at Michael.
+  - EXP-419 (Michael Rmax x0.8/x1.25, blend R): FAIL. 0.559 / 0.510 / 0.343 m; Apalachicola -0.91/-0.67/-0.31.
+    Rmax is first order at the bays but +-25 % explains about half; the core still leans 0.3-0.5 m low.
+  - EXP-420 a/b (Holland B x0.85/x1.15): FAIL, 0.446 / 0.556 m; the outer wind drives Apalachicola, Panama City
+    barely moves. With every input inside its range the bays stay 0.3-0.5 m low.
+  - CYCLE 4 CLOSED 17 Dec. Next: EXP-420 c (1/192 deg panhandle bays, ~2.5 h CPU, needs an approval). Sandy mark-box
+    edge test and compound's coastline switch on Staten Island / Red Hook wait until one forcing passes both storms.
 
 ## Compound (rain + tide + river) and the one-run interface
 Owner: the compound thread (last: "Build and test compound flooding"). Record: `benchmarks/compound/FASTLOOP.md` (A1-A10), `INTERFACE.md`, open PR 64.
