@@ -1,0 +1,295 @@
+{
+ "experiment": "FloodSim/EXP-2026-137",
+ "stage": "screen (EXP-2026-117 (a)-(d), unchanged)",
+ "bucket": "TEST",
+ "made": "2026-12-17T14:40:21.685Z",
+ "list": [
+  "01467087",
+  "01467081"
+ ],
+ "sites": [
+  {
+   "id": "01467087",
+   "name": "Frankford Creek at Philadelphia",
+   "state": "PA",
+   "region": "philadelphia-pa",
+   "bucket": "TEST",
+   "stage": "a",
+   "reached": null,
+   "reason": "datum NGVD29 (NAVD88 needed)",
+   "meta": {
+    "areaMi2": 30.4,
+    "datum": "NGVD29",
+    "acyFt": 0.1,
+    "method": "L",
+    "siteType": "ST",
+    "lon": -75.0968411139898,
+    "lat": 40.0159453972511
+   },
+   "deferred": false
+  },
+  {
+   "id": "01467081",
+   "name": "South Branch Pennsauken Creek at Cherry Hill",
+   "state": "NJ",
+   "region": "camden-nj",
+   "bucket": "TEST",
+   "stage": "c",
+   "reached": "b",
+   "reason": "culvert at 237 m; culvert at 2368 m (South Branch Pennsauken Creek)",
+   "meta": {
+    "areaMi2": 8.98,
+    "datum": "NAVD88",
+    "acyFt": 0.05,
+    "method": "X",
+    "siteType": "ST",
+    "lon": -75.0011111111111,
+    "lat": 39.9416666666667
+   },
+   "screen": {
+    "direct": 108,
+    "nPeaks": 35,
+    "aboveHalfQ2": 3,
+    "q2Cfs": 555,
+    "scatterM": 0.076
+   },
+   "structures": {
+    "comid": 4495672,
+    "lineKm": [
+     -11.23,
+     6.28
+    ],
+    "found": [
+     {
+      "kind": "culvert",
+      "name": "South Branch Pennsauken Creek",
+      "what": "",
+      "s": -9784
+     },
+     {
+      "kind": "culvert",
+      "name": "South Branch Pennsauken Creek",
+      "what": "",
+      "s": -9637
+     },
+     {
+      "kind": "joins",
+      "name": "Cropwell Branch",
+      "what": "stream",
+      "s": -9097
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -8469
+     },
+     {
+      "kind": "culvert",
+      "name": "South Branch Pennsauken Creek",
+      "what": "",
+      "s": -8329
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -7466
+     },
+     {
+      "kind": "culvert",
+      "name": "South Branch Pennsauken Creek",
+      "what": "",
+      "s": -6338
+     },
+     {
+      "kind": "culvert",
+      "name": "South Branch Pennsauken Creek",
+      "what": "",
+      "s": -6237
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -5285
+     },
+     {
+      "kind": "culvert",
+      "name": "South Branch Pennsauken Creek",
+      "what": "",
+      "s": -5140
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -4067
+     },
+     {
+      "kind": "culvert",
+      "name": "South Branch Pennsauken Creek",
+      "what": "",
+      "s": -3684
+     },
+     {
+      "kind": "bridge",
+      "name": "Church Road",
+      "what": "primary",
+      "s": -3620
+     },
+     {
+      "kind": "culvert",
+      "name": "South Branch Pennsauken Creek",
+      "what": "",
+      "s": -3608
+     },
+     {
+      "kind": "bridge",
+      "name": "Old Kings Highway",
+      "what": "tertiary",
+      "s": -1887
+     },
+     {
+      "kind": "culvert",
+      "name": "South Branch Pennsauken Creek",
+      "what": "",
+      "s": -1814
+     },
+     {
+      "kind": "bridge",
+      "name": "Kaighns Avenue",
+      "what": "trunk",
+      "s": -75
+     },
+     {
+      "kind": "bridge",
+      "name": "Kaighns Avenue",
+      "what": "trunk",
+      "s": -68
+     },
+     {
+      "kind": "bridge",
+      "name": "West Mill Road",
+      "what": "tertiary",
+      "s": 0
+     },
+     {
+      "kind": "culvert",
+      "name": "",
+      "what": "",
+      "s": 237
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 486
+     },
+     {
+      "kind": "bridge",
+      "name": "South Coles Avenue",
+      "what": "tertiary",
+      "s": 899
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 1297
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 1701
+     },
+     {
+      "kind": "culvert",
+      "name": "South Branch Pennsauken Creek",
+      "what": "",
+      "s": 2368
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 2627
+     },
+     {
+      "kind": "bridge",
+      "name": "Pemberton Industrial Track",
+      "what": "rail",
+      "s": 2647
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 2662
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 3654
+     },
+     {
+      "kind": "bridge",
+      "name": "Park Avenu",
+      "what": "tertiary",
+      "s": 4107
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 4178
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 4703
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 5375
+     },
+     {
+      "kind": "bridge",
+      "name": "Betsy Ross Bridge",
+      "what": "motorway",
+      "s": 5597
+     },
+     {
+      "kind": "bridge",
+      "name": "Betsy Ross Bridge",
+      "what": "motorway",
+      "s": 5608
+     },
+     {
+      "kind": "bridge",
+      "name": "Palmyra Bridge Boulevard",
+      "what": "trunk",
+      "s": 5978
+     },
+     {
+      "kind": "bridge",
+      "name": "Palmyra Bridge Boulevard",
+      "what": "trunk",
+      "s": 5990
+     }
+    ],
+    "error": null,
+    "ok": false,
+    "why": "culvert at 237 m; culvert at 2368 m (South Branch Pennsauken Creek)",
+    "up": null,
+    "joinM": null
+   },
+   "deferred": false
+  }
+ ]
+}
