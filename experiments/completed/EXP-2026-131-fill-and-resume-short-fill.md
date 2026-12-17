@@ -41,3 +41,18 @@ Decision: sized stays OFF by default and the resume path is not cleared for scor
 control, the K 64 arm run again unbroken, read with the same comparator: if two identical runs differ in the same two places by the
 same order, the fill and resume differences are inside run-to-run noise and a comparator with those two outputs as sampled is
 registered before any further arm.
+
+## Amendment A1 (17 Dec 2026 ~06:30Z, written and pushed BEFORE the EXP-2026-132 control ran; seen: this experiment's result only)
+Why: the result above found both differing outputs are read on wall-clock frame times (post hoc). A1 says now, before the control,
+exactly when that reading would let this pair be re-read as a pass. The FAIL above stands unless every condition below holds.
+Rule as code: `benchmarks/cycles/c8/exp132/judge.mjs` (with `rasterdiff.mjs` on `max_speed.asc`; planted tests: identical control ->
+FAIL, a control 30x smaller -> FAIL, a control the same size -> PASS).
+1. EXP-2026-132's own pass line holds ("noise"): the control (EXP-131 arm 1 run again, unchanged) vs arm 1 differs ONLY in
+   `max_speed.asc` and the outflow books (books.outflow and the mass fields derived from it), with a max_speed share of differing
+   cells 0.5-2x this pair's and an outflow difference within 10x either way, and nonzero.
+2. This pair (arm 1 vs arm 2) differs only in those same two outputs (true above).
+3. This pair is no bigger than the control by more than 2x in max_speed share of differing cells, largest difference and 99th
+   percentile of the differing cells, and 10x in outflow difference.
+If all hold: "PASS under A1" = the sized fill and the resume path are inside run-to-run noise on this set-up, and both may be cleared
+(the joint test still cannot say which would fail alone). Any other outcome: FAIL stands and EXP-130's split arms come next.
+Limitation either way: `max_speed.asc` is then a frame-sampled product (not a strict maximum); that goes into STATUS as a known limit.
