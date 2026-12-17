@@ -1,7 +1,7 @@
 # EXP-2026-138: Schuylkill at Philadelphia, blind dam-pool test (T3 timing + T4 scored run; TEST; Kyle's approval)
 
 Model / component: river level range   Owner: pin C thread ("Blind-test Philadelphia river flooding")   Date: 17 Dec 2026
-Status: Proposed. Kyle's approval to be recorded in exp.py from his own message (cap 2.0 GPU h: timing + one scored run).
+Status: Done, NOT SCORED (17 Dec 2026): no clean test exists at the Schuylkill with this method. Kyle approved 18:58Z (cap 2.0).
 Champion commit: FloodSim branch claude/project-thread-mls5pz (app as EXP-136/137). Flood type: river. Bucket: TEST (unspent).
 Region: philadelphia-pa, USGS 01474500 Schuylkill River at Philadelphia (pool of Fairmount Dam).
 
@@ -19,3 +19,16 @@ Region: philadelphia-pa, USGS 01474500 Schuylkill River at Philadelphia (pool of
 4. **Pass line.** EXP-124 item 4 band80 [-0.359, +2.134] m with >= 3 readable points; labelled "TEST, dam-pool test (area waived,
    regulated peaks, structures waived, short box)". Not a channel-range validation.
 5. **Cost.** Timing <= 0.3 GPU h; scored run from the timing.
+
+## Result (append only)
+
+Timing run FLOOD-PHL-20261217-0016 (617 GPU s): set-up ~340 s; fill hour 1 187 s, hour 2 87 s (2,415 m3/s, K 64); NLCD 500 seen.
+Scored run FLOOD-PHL-20261217-0017 (Kyle 19:25Z go, cap 5,400 s): **3,224 GPU s = 0.90 GPU h**; NLCD 2021 loaded; fill 10 h in
+1,896 s (slower than the timing: ~90 -> ~300 s/h), steps ~100 s per model hour; run 2026-12-17_152415 filed, outputs
+`c8/exp138/01474500/` (1ec49f4). check.mjs (unchanged rule): books gap -0.00011 %, frames ok (761 readings), set-up ok, but
+**not-scored triggers**: outlet section passes 92.3 / 92.7 / 92.7 % of inflow at the 3 steps (within 5 % needed); gauge section
+passes 63-67 % of the inflow (90 % needed); step 1 (2,415 m3/s) not steady. Outlet rim wet at 82 cells.
+**NOT SCORED.** No level was read or compared, by rule; the gauge stays unspent. Reading (flows only, not proven): the river splits
+past the gauge section (the Fairmount Water Works channel and the dam), so the gauge line sees ~2/3 of the flow, and ~7 % is held
+in or leaves the short box outside the outlet section. Under the frozen rule the Schuylkill at Fairmount is **"no clean test
+exists"** with this method. GPU total for EXP-138: ~1.07 GPU h of 2.0.
