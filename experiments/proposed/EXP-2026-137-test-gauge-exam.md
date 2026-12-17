@@ -1,0 +1,117 @@
+# Experiment Proposal
+
+Experiment ID: FloodSim/EXP-2026-137
+Model: FloodSim (river, RT-3 rating test)
+Feature: the river level range (-0.36..+2.13 m) on the Philadelphia-area held-out (TEST) gauges: pin C's exam
+Owner: pin C thread ("Get Philadelphia river flooding to its exam")
+Date: 17 Dec 2026
+Status: Proposed. Rule written and pushed before any TEST gauge is screened, built or run.
+
+Flood type (FloodSim only): river
+Champion commit: FloodSim main (includes PR 129); runs on the commit each stage records (resume and estimates only on that build)
+Candidate branch/commit: none (no model change; the method is frozen)
+Data buckets used: TEST. Frankford Creek at Philadelphia PA 01467087 (philadelphia-pa) and South Branch Pennsauken Creek at
+Cherry Hill NJ 01467081 (camden-nj), both non-tidal, both TEST in c5/inventory/gauges.json (EXP-116 rule). Looks spent at
+these gauges: none. DEV evidence behind the method: Pennypack 01467048 (EXP-120, +1.43 m) and Sicklerville 01410784 (EXP-136,
++0.17 m).
+Approval: Kyle chose "Two TEST gauges (PA + NJ)" on the exam card, 17 Dec 2026 13:58Z (TEST look and exam are Kyle's;
+exp.py --bucket TEST uses that card as its ref). Each GPU stage is sized from its own build's timing and approved before it runs
+(coordinator up to ~2 GPU h per run; Kyle accepted the pin going past 6 GPU h, to about 7, on the same card).
+Independent verifier: a one-off subagent, fresh code, scores each scored run once after it is filed (as EXP-120/136).
+SPARC Live log or card: Flood--<run_id>.log per stage (run ids from tools/os/runs.py new; none by hand).
+
+## 1. Problem
+
+Reports print the river range for unsurveyed rivers (CHI D103, record F9). Pin C's DEV exit line is met (2 in-region DEV
+gauges inside band80). Whether the range holds where nobody has looked is the held-out question; it gates the river records of
+philadelphia-pa and camden-nj (capability gate D evidence; release gate F stays Kyle's).
+
+## 2. Baseline
+
+The range: -0.36..+2.13 m (band80), median +0.54, model high, from 23 out-of-region rivers near bankfull; band50 +0.24..+1.22.
+DEV in region: Pennypack +1.43 m (13 clean annual peaks, in band80, out of band50), Sicklerville +0.167 m (6 of 7 direct
+measurements readable, in band80, just under band50). Method as run at Sicklerville: EXP-122 build, EXP-136 run (K 64 fill).
+
+## 3. Diagnosis
+
+Not a fix. Known limits carried in: the model bed is lidar (bed deficit: model high where the lidar sees water, not bed);
+step flows are picked from the same measurements that are scored; the top measurement is the upper step flow and lies on or
+just past the readable edge; the build reads the highest measured stage to set the domain top (as at every RT-3 site; no
+model level is compared with a measurement before the scored run).
+
+## 4. Scientific Research
+
+No new research: RT-2/RT-3 registrations (benchmarks/rating), EXP-116-125 records, EXP-123 frames rule, EXP-135 fill timing.
+
+## 5. Competing Hypotheses
+
+- H1, range holds: both medians inside band80. Falsified by either median outside band80.
+- H2, urban channel breaks it: Frankford is a concrete-walled urban channel in parts, unlike every range river; a median above
+  +2.13 m (lidar of a lined channel far above its bed) or below -0.36 m (walls the 2 m grid does not hold) would show it.
+- H3, small Coastal Plain stream breaks it: Pennsauken drains ~9 mi², low banks, ponds; a median below -0.36 m (model water
+  spreads out of a channel the grid under-resolves) would show it.
+
+## 6. Predicted Outcomes (written before any TEST gauge is screened)
+
+- Frankford 01467087: median e +0.3 to +1.5 m. Pennsauken 01467081: median e +0.1 to +1.0 m. Both inside band80; at least
+  one inside band50. Confidence both pass: ~55 %. Chance at least one gauge ends "no clean test exists" (screen, plan, or < 3
+  readable): ~35 %.
+- Unchanged: no code change; DEV results stay as filed.
+- Possible surprises: a screen fail (few direct measurements at or above Q2/2 on a flashy urban creek), a box over 20 M cells,
+  backwater from the Delaware at Frankford's low end (box cut at 3 D/S as EXP-121).
+
+## 7. Historical Residual Screening
+
+Residual table + sidecar per gauge (bucket TEST, group = site), written by the verifier beside each score; no lead is drawn from
+two sites (the gate needs groups).
+
+## 8. Test Plan
+
+Method frozen (no change between stages or between gauges):
+- Stage 1, T1 CPU, no solver, no level compared: `c8/exp137/screen137.mjs` = EXP-117's screens (a)-(d) unchanged (it refuses
+  to run if c5/screen/screen.mjs's lines differ). Q2 = screenSite's median of the annual peaks. A gauge that fails a screen,
+  or is deferred, is "no clean test exists" at that gauge: no build, no GPU. No peaks route (EXP-118) unless Kyle asks.
+- Stage 2, CPU: `c8/exp137/build137.mjs --site <id>` = rt3/build.mjs planSite + projectFor, configuration A, 2 m,
+  RT_BACKWATER_DS=3, RT_STEP_ORDER=rising, RT_RISE_FILL_MIN=600, 2 steps = lowest and highest direct measurement at or above
+  Q2/2 (EXP-121/122); the plan must pass P1's fault expression and edgeCheck again; plan.json filed. A failed plan = "no clean
+  test exists" at that gauge.
+- Stage 3, GPU timing (T3, no level read): one short run per build, default fill (K 64), set-up + 2 fill hours, stopped there
+  (c8/exp135 runner, one arm, fillTrace=1), idle-host check as EXP-136. Gives set-up s and fill s per hour on that build.
+- Stage 4, GPU scored run (T4): per gauge one run at the default fill, checkpoints every 3 min, idle-host check, cap = 1.5 x
+  the stage 3 estimate and <= 2 GPU h. c6/exp124/check.mjs (steady steps, outlet share, set-up, books) and the EXP-123 frames
+  rule; any not-scored trigger = not scored. Then the independent verifier scores it once.
+- T5: the verifier is the independent check; no further run.
+
+## 9. Compute Requirements
+
+Expected runtime: stages 1-2 minutes of CPU each (THE-COW, needs USGS and 3DEP network). Stage 3 ~0.1-0.2 GPU h per gauge.
+Stage 4 sized from stage 3 only (coordinator rule 17 Dec 08:05Z: no estimate from another build); Kyle's card guessed ~2.5 GPU h
+for both gauges in all. GPU: THE-COW through CHI tools/gate2/wait_for_gpu.sh with SPARC_EXP, SPARC_RUN_ID and a Live log.
+Memory: a box <= 20 M cells (P1 limit). Dependencies: FloodSim main, CHI tools/os.
+Cheaper alternatives considered: none reads a held-out level without the solver; a rating-curve-only score is not a model test.
+
+## 10. Acceptance Criteria (fixed now)
+
+Per gauge (EXP-124 item 4, unchanged): points = direct measurements (USGS field measurements, mid-section/ADCP/current meter,
+not rated poor) with q >= Q2/2; readable = q within the two model step flows, level interpolated linear in ln q, no
+extrapolation; e = model level - observed level (gauge datum NAVD88, checked by screen (a), + gage height).
+- PASS: median e inside band80 [-0.359, +2.134] m with >= 3 readable.
+- FAIL: median e outside band80 with >= 3 readable.
+- NO CLEAN TEST: screen or plan fail, < 3 readable, a not-scored trigger, or a stop at the cap. Not rerun unless the cause is
+  tooling and no level was read, then once, with a new approval.
+- Band50 [+0.24, +1.22] reported only.
+Exam (both gauges): PASS = both PASS. FAIL = either FAIL: the range is not adopted for that region without a new look and the
+report keeps its out-of-region label. One PASS + one NO CLEAN TEST = "passed at one held-out gauge": Kyle's call. Each gauge's
+score is read once; the look is then spent (CHI test ledger). The rule does not change after any stage's result.
+
+## 11. Results
+
+(append only)
+
+## 12. Decision
+
+(after the verifier)
+
+## 13. Findings
+
+(after the verifier)
