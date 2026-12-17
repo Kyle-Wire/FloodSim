@@ -14,7 +14,7 @@ CK.gpuRestore(C.s, Object.fromEntries(Object.keys(parts).filter(k => k.startsWit
 const sv = CK.partsState('solver', parts); CK.applyState(C.s, sv.tree, sv.blobs);
 const rv = CK.partsState('run', parts); CK.applyState({ links: C.links, hub: C.hub }, rv.tree, rv.blobs);
 const resumedAt = C.s.t; await H.fillTo(C, T2, true); const snC = await H.snap(C.s), stC = await C.s.readState();
-const d = H.diff(snA, snC, new Set()), dtA = new Float32Array(snA.DT.buffer, 0, 4), dtC = new Float32Array(snC.DT.buffer, 0, 4);
+const d = H.diff(snA, snC, new Set()), dPass = Object.keys(d).filter(k => k !== "TL"), dtA = new Float32Array(snA.DT.buffer, 0, 4), dtC = new Float32Array(snC.DT.buffer, 0, 4);
 const books = (r, st) => JSON.stringify({ mass: st.mass, vol: r.s.vol, acc: r.s.acc, inflow: r.links.totals.volume, tNext: r.hub.tNext, steps: r.s.steps });
 return { T1, T2, Tstop, resumedAt, bufferDiffs: d, dtA: [...dtA], dtC: [...dtC], booksA: books(A, stA), booksC: books(C, stC),
-  identical: Object.keys(d).length === 0 && books(A, stA) === books(C, stC), buffers: Object.keys(snA) };
+  identical: Object.keys(d).length === 0 && books(A, stA) === books(C, stC), passA1: dPass.length === 0 && books(A, stA) === books(C, stC) && dtA[1] === dtC[1], buffers: Object.keys(snA) };

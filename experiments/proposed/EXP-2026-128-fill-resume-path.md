@@ -27,3 +27,9 @@ minutes.
 17 Dec 2026: NOT RUN. The path is built (61f1de6: prepareRun { resume }, warm restored before the fingerprint check, resumeRun()),
 tests/run-checkpoint-tests.mjs has the two warm-restore cases (PASS) and `npm test` passes all 65 suites with it; the component
 test `benchmarks/cycles/c7/exp128/case.js` is written but was not run: Kyle paused all model work at 03:04Z. Reopen by running it.
+
+### A1 (17 Dec 2026, before any run of case.js; pin C, thread "Get Philadelphia river flooding to its exam")
+Seen before writing this: EXP-126's result only (TL, the GPU tile scratch list, differs between two runs that are otherwise
+identical, because its order comes from GPU atomics). Change: TL is compared and reported but left out of the pass line, as
+EXP-126 left DT's step counter out; every other solver buffer, DT's clock and the JS books must still match byte for byte.
+Nothing else changes. Run in the cloud (SwiftShader), result in `benchmarks/cycles/c7/exp128/result.json`.
