@@ -5,7 +5,7 @@ Model: FloodSim (river, RT-3 rating test)
 Feature: the river level range (-0.36..+2.13 m) on the Philadelphia-area held-out (TEST) gauges: pin C's exam
 Owner: pin C thread ("Get Philadelphia river flooding to its exam")
 Date: 17 Dec 2026
-Status: Proposed. Rule written and pushed before any TEST gauge is screened, built or run.
+Status: Done, NO CLEAN TEST EXISTS (17 Dec 2026). Rule written and pushed before any TEST gauge was screened.
 
 Flood type (FloodSim only): river
 Champion commit: FloodSim main (includes PR 129); runs on the commit each stage records (resume and estimates only on that build)
@@ -126,10 +126,25 @@ order, at most one per region if both regions have one), within Kyle's ~2.5 GPU 
 screened, and the rule is not changed after this screen. Prediction: Schuylkill gauges fail (a) (area over 400 mi², or
 tidal); Darby likely fails (a) (tidal reach); Blue Anchor and Cooper may pass; so PA likely has no clean held-out gauge.
 
+A1 result (run FLOOD-PHL-20261217-0005, CPU ~20 s, no GPU, no level read; `c8/exp137/screen-a1.md`, d99c0e9):
+- Blue Anchor 01410820: fails (b), reference scatter 0.335 m (0.15 allowed). Q2 361 cfs.
+- Cooper River 01467150: fails (c), dams/weirs just upstream and at 23 m, culvert 331 m, dam 567 m. Q2 862 cfs.
+- Darby Creek Eastwick 01475553: fails (b), 0 direct measurements.
+- Schuylkill 01474500 / 01474501: fail (a), drainage area 1,893 / 1,890 mi² (5-400).
+Prediction for A1: Schuylkill fail (a) right; Darby fails, but at (b) not (a); Blue Anchor and Cooper "may pass" wrong (both fail).
+
 ## 12. Decision
 
-(after the verifier)
+**NO CLEAN TEST EXISTS.** All seven in-region TEST gauges stop at the unchanged EXP-117 screen; no build, no GPU, no level
+read, 0 GPU h. The rule was not changed after any screen. The TEST gauges are not spent (no model level compared). Pin C ends
+with its DEV exit line met (Pennypack +1.43 m, Sicklerville +0.17 m) and no held-out in-region river test available under the
+current screens.
 
 ## 13. Findings
 
-(after the verifier)
+- Philadelphia-area river gauges are mostly unfit for a clean 1D-box rating test: old datum (Frankford), dams, weirs and
+  culverts in the reach (Pennsauken, Cooper), loose gauge records (Blue Anchor), no direct measurements (Darby), or rivers too
+  big (Schuylkill). The two DEV passes were the only clean in-region rating sites.
+- Remaining routes (each a new rule, Kyle's call): nearby out-of-region TEST gauges (Rancocas Mount Holly, Mantua Pitman,
+  Valley Creek, ...); a screen variant that converts NGVD29 with NOAA VDatum or models the culverts (a method change, not this
+  exam).
