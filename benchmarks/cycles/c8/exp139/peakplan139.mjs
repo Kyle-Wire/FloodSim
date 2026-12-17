@@ -8,16 +8,21 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), SCR = path.resolve(here, '..', '..', 'c5', 'screen');
-process.env.RT_PEAKREF = path.join(here, 'peaks-139.json');   // read by rt3/build.mjs when it is imported (below, through screen.mjs)
+process.env.RT_PEAKREF = path.join(here, 'peaks-139.json');
+// A2 (Kyle card 20:51Z "Also shrink Manasquan's box"): --ds <D/S lengths> sets RT_BACKWATER_DS (EXP-121's switch) before
+// rt3/build.mjs is imported, for Manasquan only; outputs go to peakplan-139-ds<value>.json/md. Unset = A1 exactly.
+const DSI = process.argv.indexOf('--ds'), DS = DSI > 0 ? process.argv[DSI + 1] : null;
+if (DS) process.env.RT_BACKWATER_DS = DS; else delete process.env.RT_BACKWATER_DS;
+const SUF = DS ? '-ds' + DS : '';   // read by rt3/build.mjs when it is imported (below, through screen.mjs)
 const { STATE, get, API, tmp, structuresAndP1 } = await import(pathToFileURL(path.join(SCR, 'screen.mjs')).href);
 // screen.mjs's LIST holds the DEV gauges only: the TEST gauges come from the full inventory, as peaks139.mjs reads them.
 const LIST = JSON.parse(fs.readFileSync(path.resolve(SCR, '..', 'inventory', 'gauges.json'), 'utf8')).gauges;
 STATE.DE ??= 'Delaware';   // screen.mjs's state table lacks Delaware (tool gap): Red Clay's extract is delaware-latest.osm.pbf
 const argv = process.argv.slice(2), li = argv.indexOf('--log'), LIVE = li >= 0 ? argv[li + 1] : null;
 const say = (s) => { console.log(s); if (LIVE) fs.appendFileSync(LIVE, `${new Date().toISOString().slice(0, 19)}Z  ${s}\n`); };
-const IDS = ['01408029', '01480015'], ref = JSON.parse(fs.readFileSync(process.env.RT_PEAKREF, 'utf8')).sites;
+const IDS = DS ? ['01408029'] : ['01408029', '01480015'], ref = JSON.parse(fs.readFileSync(process.env.RT_PEAKREF, 'utf8')).sites;
 const out = { experiment: 'FloodSim/EXP-2026-139 A1 (EXP-2026-119 route)', made: new Date().toISOString(), rtPeakref: 'benchmarks/cycles/c8/exp139/peaks-139.json', note: ref[0].note.split(';')[0], sites: [] };
-const save = () => fs.writeFileSync(path.join(here, 'peakplan-139.json'), JSON.stringify(out, null, 1));
+const save = () => fs.writeFileSync(path.join(here, 'peakplan-139' + SUF + '.json'), JSON.stringify(out, null, 1));
 say(`EXP-2026-139 A1: ${IDS.join(' ')} with RT_PEAKREF`);
 for (const [i, id] of IDS.entries()) {
   const tag = `[${i + 1}/${IDS.length}] ${id}`, r = LIST.find(x => x.usgsId === id), p = ref.find(x => x.id === id);
@@ -34,9 +39,9 @@ for (const [i, id] of IDS.entries()) {
 }
 save();
 const f = (x, d = 1) => (Number.isFinite(x) ? x.toFixed(d) : '–');
-fs.writeFileSync(path.join(here, 'peakplan-139.md'), `# EXP-2026-139 A1 peak-stepped plans (TEST) (plan only, not scored; no model level compared with anything)
+fs.writeFileSync(path.join(here, 'peakplan-139' + SUF + '.md'), `# EXP-2026-139 A1 peak-stepped plans (TEST) (plan only, not scored; no model level compared with anything)
 
-Made ${out.made} by \`peakplan139.mjs\` with RT_PEAKREF=peaks-139.json (rt3/build.mjs opt-in, as EXP-2026-119).
+Made ${out.made} by \`peakplan139.mjs\` with RT_PEAKREF=peaks-139.json (rt3/build.mjs opt-in, as EXP-2026-119)${DS ? `, RT_BACKWATER_DS=${DS} (A2)` : ''}.
 High-flow set = direct measurements at or above Q2/2 + EXP-139 stage 1's counted peaks (no qualifier, 0.5-2 x Q2); the scatter rule is not applied to peaks.
 
 | id | name | P1 | reason | cells | max half-width (m) | edgeLow | widened | corridor (km²) | steps (m³/s) | simulated (h) | GPU estimate (h) |

@@ -63,4 +63,14 @@ A1 note (20:50Z, tool fix, no rule change): run -0019 stopped before planning (p
 Red Clay's (c) deferral in stage 1 was a missing "DE" entry in screen.mjs's state table; the Delaware extract has been on THE-COW
 since 11 Dec. peakplan139.mjs now reads the full inventory and adds DE in memory; screen.mjs is unchanged.
 
+**A2 (Kyle card 20:51Z "Also shrink Manasquan's box", written before the re-plan; no level seen).** A1's plans (run -0020, 42d0977):
+Red Clay 01480015 passes P1 (15.8 M cells, steps 170.2/88.1/45.6 m3/s, 44.2 h, est 2.58 GPU h) and keeps that plan unchanged.
+Manasquan 01408029 fails (d) only on "over 20 M cells" (21.7 M). Manasquan is re-planned with a shorter downstream box using
+EXP-121's switch RT_BACKWATER_DS, trying two fixed values from precedent in this order: 3 (the frozen Sicklerville setting,
+EXP-121/122/136) and then 0.01 (the 2,000 m minimum, EXP-137 A7). The first value whose plan passes every P1 check is used. No
+other value is tried, and no level is read. If both fail, Manasquan is "no clean test exists", and with only Red Clay left the exam
+outcome can only be "no clean test exists". `peakplan139.mjs --ds <v>` writes `peakplan-139-ds<v>.json/md`. The label adds
+"short downstream box" for Manasquan. GPU: stage 3 timing for both sites (cap 0.3 GPU h each) needs Kyle's typed approval
+(exp.py), and stage 4 needs his go on the sized request.
+
 ## Result (append only)
