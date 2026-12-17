@@ -1,0 +1,339 @@
+{
+ "experiment": "FloodSim/EXP-2026-139 A1 (EXP-2026-119 route)",
+ "made": "2026-12-17T20:48:47.662Z",
+ "rtPeakref": "benchmarks/cycles/c8/exp139/peaks-139.json",
+ "note": "scatter rule not applied to peaks (their flows come from the rating)",
+ "sites": [
+  {
+   "id": "01408029",
+   "name": "Manasquan River at Allenwood",
+   "region": "vd-river-ne",
+   "stage": "d",
+   "reached": "c",
+   "reason": "over 20 M cells",
+   "structures": {
+    "comid": 9441199,
+    "lineKm": [
+     -2.65,
+     4.23
+    ],
+    "found": [
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "path",
+      "s": -726
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 671
+     },
+     {
+      "kind": "bridge",
+      "name": "Hospital Road",
+      "what": "residential",
+      "s": 676
+     },
+     {
+      "kind": "bridge",
+      "name": "Garden State Parkway",
+      "what": "motorway",
+      "s": 1517
+     },
+     {
+      "kind": "bridge",
+      "name": "Garden State Parkway",
+      "what": "motorway",
+      "s": 1627
+     },
+     {
+      "kind": "bridge",
+      "name": "Lakewood-Allenwood Road",
+      "what": "tertiary",
+      "s": 2157
+     }
+    ],
+    "error": null,
+    "ok": true,
+    "why": null,
+    "up": 1000,
+    "joinM": null
+   },
+   "p1": {
+    "pass": false,
+    "why": "over 20 M cells",
+    "boxCells": 21674521,
+    "maxHalfWidthM": 1534,
+    "edgeLow": 1007,
+    "widened": 512,
+    "corridorM2": 6831205,
+    "upM": 1000,
+    "downM": 4419,
+    "entrySide": "north",
+    "crossBack": 0,
+    "ringCross": 0,
+    "sectionCheck": {
+     "gauge": [
+      5
+     ],
+     "outlet": [
+      -4
+     ]
+    },
+    "edge": {
+     "side": "north",
+     "inflowInFromSideM": 0,
+     "crossing": {
+      "offFromInflowM": 0.1,
+      "chainageM": -938
+     },
+     "inflowInRing": true,
+     "ok": true
+    },
+    "holdMin": 545,
+    "totalH": 45.42,
+    "steps": 3,
+    "stepFlowsM3s": [
+     109.869,
+     60.846,
+     33.697
+    ],
+    "nMeasurements": 101,
+    "peakref": {
+     "file": "C:\\Users\\kylew\\FloodSim-c7\\benchmarks\\cycles\\c8\\exp139\\peaks-139.json",
+     "nPeaks": 25,
+     "directHigh": 1
+    },
+    "hTop": 4.849,
+    "ghRange": [
+     1.856232,
+     4.849
+    ],
+    "gpuH": {
+     "est": 3.64,
+     "lo": 2.64,
+     "hi": 5.86
+    }
+   },
+   "deferred": false
+  },
+  {
+   "id": "01480015",
+   "name": "Red Clay Creek at Stanton",
+   "region": "vd-river-ne",
+   "stage": "passed",
+   "reached": "d",
+   "reason": null,
+   "structures": {
+    "comid": 4651930,
+    "lineKm": [
+     -3.8,
+     1.46
+    ],
+    "found": [
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "river",
+      "s": -3357
+     },
+     {
+      "kind": "bridge",
+      "name": "Wilmington and Western Railroad",
+      "what": "rail",
+      "s": -3299
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -3252
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -3230
+     },
+     {
+      "kind": "bridge",
+      "name": "Greenbank Road",
+      "what": "tertiary",
+      "s": -3224
+     },
+     {
+      "kind": "bridge",
+      "name": "Newport Gap Pike",
+      "what": "primary",
+      "s": -3033
+     },
+     {
+      "kind": "bridge",
+      "name": "Newport Gap Pike",
+      "what": "primary",
+      "s": -3024
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -3019
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -2612
+     },
+     {
+      "kind": "weir",
+      "name": "",
+      "what": "",
+      "s": -2567
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -2567
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "abandoned",
+      "s": -2557
+     },
+     {
+      "kind": "bridge",
+      "name": "Newport Road",
+      "what": "tertiary",
+      "s": -1937
+     },
+     {
+      "kind": "bridge",
+      "name": "Old Capitol Trail",
+      "what": "tertiary",
+      "s": -1789
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -1784
+     },
+     {
+      "kind": "weir",
+      "name": "",
+      "what": "",
+      "s": -1383
+     },
+     {
+      "kind": "bridge",
+      "name": "Philadelphia Subdivision",
+      "what": "rail",
+      "s": -1372
+     },
+     {
+      "kind": "bridge",
+      "name": "Kiamensi Road",
+      "what": "tertiary",
+      "s": -1265
+     },
+     {
+      "kind": "bridge",
+      "name": "West Newport Pike",
+      "what": "primary",
+      "s": 61
+     },
+     {
+      "kind": "bridge",
+      "name": "Mitch Road",
+      "what": "primary",
+      "s": 127
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 132
+     },
+     {
+      "kind": "joins",
+      "name": "Calf Run",
+      "what": "stream",
+      "s": 481
+     },
+     {
+      "kind": "joins",
+      "name": "Back Channel",
+      "what": "stream",
+      "s": 1154
+     }
+    ],
+    "error": null,
+    "ok": true,
+    "why": null,
+    "up": 1000,
+    "joinM": null
+   },
+   "p1": {
+    "pass": true,
+    "why": null,
+    "boxCells": 15801731,
+    "maxHalfWidthM": 1534,
+    "edgeLow": 5148,
+    "widened": 1656,
+    "corridorM2": 9286287,
+    "upM": 1000,
+    "downM": 4272,
+    "entrySide": "north",
+    "crossBack": 0,
+    "ringCross": 0,
+    "sectionCheck": {
+     "gauge": [
+      -5
+     ],
+     "outlet": [
+      3
+     ]
+    },
+    "edge": {
+     "side": "north",
+     "inflowInFromSideM": 0,
+     "crossing": {
+      "offFromInflowM": 0,
+      "chainageM": -957
+     },
+     "inflowInRing": true,
+     "ok": true
+    },
+    "holdMin": 530,
+    "totalH": 44.17,
+    "steps": 3,
+    "stepFlowsM3s": [
+     170.184,
+     88.084,
+     45.59
+    ],
+    "nMeasurements": 160,
+    "peakref": {
+     "file": "C:\\Users\\kylew\\FloodSim-c7\\benchmarks\\cycles\\c8\\exp139\\peaks-139.json",
+     "nPeaks": 25,
+     "directHigh": 2
+    },
+    "hTop": 5.739,
+    "ghRange": [
+     1.9385280000000003,
+     5.739
+    ],
+    "gpuH": {
+     "est": 2.58,
+     "lo": 1.87,
+     "hi": 4.16
+    }
+   }
+  }
+ ]
+}
