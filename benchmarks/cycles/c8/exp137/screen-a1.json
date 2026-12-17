@@ -1,0 +1,509 @@
+{
+ "experiment": "FloodSim/EXP-2026-137",
+ "stage": "screen (EXP-2026-117 (a)-(d), unchanged)",
+ "bucket": "TEST",
+ "made": "2026-12-17T14:44:09.870Z",
+ "list": [
+  "01410820",
+  "01467150",
+  "01475553",
+  "01474500",
+  "01474501"
+ ],
+ "sites": [
+  {
+   "id": "01410820",
+   "name": "Great Egg Harbor River near Blue Anchor",
+   "state": "NJ",
+   "region": "camden-nj",
+   "bucket": "TEST",
+   "stage": "b",
+   "reached": "a",
+   "reason": "reference scatter 0.335 m (<= 0.15)",
+   "meta": {
+    "areaMi2": 37.3,
+    "datum": "NAVD88",
+    "acyFt": 0.01,
+    "method": "L",
+    "siteType": "ST",
+    "lon": -74.9133333333333,
+    "lat": 39.6691666666667
+   },
+   "screen": {
+    "direct": 104,
+    "nPeaks": 14,
+    "aboveHalfQ2": 11,
+    "q2Cfs": 361,
+    "scatterM": 0.335
+   },
+   "deferred": false
+  },
+  {
+   "id": "01467150",
+   "name": "Cooper River at Haddonfield",
+   "state": "NJ",
+   "region": "camden-nj",
+   "bucket": "TEST",
+   "stage": "c",
+   "reached": "b",
+   "reason": "weir at -261 m (Evans Pond Dam); NID dam at -256 m (Evans Pond Dam (NJ00394, Cooper River, 7 ft, Recreation, 9 m off)); weir at 23 m (Wallworth Lake Dam); culvert at 331 m; NID dam at 567 m (Hopkins Lake Dam (NJ00648, Cooper River, 25 ft, Recreation, 128 m off))",
+   "meta": {
+    "areaMi2": 17,
+    "datum": "NAVD88",
+    "acyFt": 0.05,
+    "method": "X",
+    "siteType": "ST",
+    "lon": -75.0213888888889,
+    "lat": 39.9030555555556
+   },
+   "screen": {
+    "direct": 128,
+    "nPeaks": 35,
+    "aboveHalfQ2": 3,
+    "q2Cfs": 862,
+    "scatterM": 0.032
+   },
+   "structures": {
+    "comid": 4495892,
+    "lineKm": [
+     -4.51,
+     8.58
+    ],
+    "found": [
+     {
+      "kind": "joins",
+      "name": "Cooper River",
+      "what": "stream",
+      "s": -4506
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -4506
+     },
+     {
+      "kind": "bridge",
+      "name": "Melrose Avenue",
+      "what": "tertiary",
+      "s": -4204
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "motorway_link",
+      "s": -4119
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "motorway_link",
+      "s": -4119
+     },
+     {
+      "kind": "culvert",
+      "name": "Cooper River",
+      "what": "",
+      "s": -3847
+     },
+     {
+      "kind": "culvert",
+      "name": "Cooper River",
+      "what": "",
+      "s": -3833
+     },
+     {
+      "kind": "culvert",
+      "name": "Cooper River",
+      "what": "",
+      "s": -3654
+     },
+     {
+      "kind": "culvert",
+      "name": "Cooper River",
+      "what": "",
+      "s": -3541
+     },
+     {
+      "kind": "culvert",
+      "name": "",
+      "what": "",
+      "s": -1838
+     },
+     {
+      "kind": "culvert",
+      "name": "Cooper River",
+      "what": "",
+      "s": -1077
+     },
+     {
+      "kind": "joins",
+      "name": "Cooper River",
+      "what": "stream",
+      "s": -573
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -272
+     },
+     {
+      "kind": "weir",
+      "name": "Evans Pond Dam",
+      "what": "",
+      "s": -261
+     },
+     {
+      "kind": "NID dam",
+      "name": "Evans Pond Dam (NJ00394, Cooper River, 7 ft, Recreation, 9 m off)",
+      "what": "",
+      "s": -256
+     },
+     {
+      "kind": "bridge",
+      "name": "Bortons Mill Road",
+      "what": "pedestrian",
+      "s": -248
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": -163
+     },
+     {
+      "kind": "weir",
+      "name": "Wallworth Lake Dam",
+      "what": "",
+      "s": 23
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 53
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 68
+     },
+     {
+      "kind": "bridge",
+      "name": "Kings Highway South",
+      "what": "primary",
+      "s": 75
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 84
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 100
+     },
+     {
+      "kind": "culvert",
+      "name": "",
+      "what": "",
+      "s": 331
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "path",
+      "s": 332
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 538
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 553
+     },
+     {
+      "kind": "NID dam",
+      "name": "Hopkins Lake Dam (NJ00648, Cooper River, 25 ft, Recreation, 128 m off)",
+      "what": "",
+      "s": 567
+     },
+     {
+      "kind": "bridge",
+      "name": "Maria Barnaby Greenwald Trail",
+      "what": "footway",
+      "s": 602
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 902
+     },
+     {
+      "kind": "joins",
+      "name": "North Branch Cooper River",
+      "what": "stream",
+      "s": 922
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 1047
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 1807
+     },
+     {
+      "kind": "bridge",
+      "name": "Cooper River Trail",
+      "what": "footway",
+      "s": 2112
+     },
+     {
+      "kind": "bridge",
+      "name": "Grove Street",
+      "what": "primary",
+      "s": 2115
+     },
+     {
+      "kind": "bridge",
+      "name": "Grove Street",
+      "what": "primary",
+      "s": 2125
+     },
+     {
+      "kind": "bridge",
+      "name": "Cooper River Trail",
+      "what": "footway",
+      "s": 2129
+     },
+     {
+      "kind": "joins",
+      "name": "Cooper River",
+      "what": "stream",
+      "s": 2697
+     },
+     {
+      "kind": "bridge",
+      "name": "Atlantic City Line",
+      "what": "rail",
+      "s": 2840
+     },
+     {
+      "kind": "bridge",
+      "name": "Atlantic City Line",
+      "what": "rail",
+      "s": 2844
+     },
+     {
+      "kind": "bridge",
+      "name": "Cooper River Trail - North",
+      "what": "cycleway",
+      "s": 2853
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 2894
+     },
+     {
+      "kind": "bridge",
+      "name": "Cuthbert Boulevard",
+      "what": "secondary",
+      "s": 4171
+     },
+     {
+      "kind": "bridge",
+      "name": "Cuthbert Boulevard",
+      "what": "secondary",
+      "s": 4178
+     },
+     {
+      "kind": "bridge",
+      "name": "Cooper River Trail",
+      "what": "cycleway",
+      "s": 4186
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 4520
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "cycleway",
+      "s": 6773
+     },
+     {
+      "kind": "bridge",
+      "name": "South Crescent Boulevard",
+      "what": "trunk",
+      "s": 6784
+     },
+     {
+      "kind": "bridge",
+      "name": "South Crescent Boulevard",
+      "what": "trunk",
+      "s": 6795
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 6803
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 7619
+     },
+     {
+      "kind": "dam",
+      "name": "Kaighn Avenue Dam",
+      "what": "",
+      "s": 7621
+     },
+     {
+      "kind": "NID dam",
+      "name": "Cooper River Parkway (Kaighn Ave) Dam (NJ00393, Cooper River, 15 ft, Flood Risk Reduction, 37 m off)",
+      "what": "",
+      "s": 7621
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "service",
+      "s": 7623
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 7624
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "service",
+      "s": 7624
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "cycleway",
+      "s": 7767
+     },
+     {
+      "kind": "bridge",
+      "name": "Kaighns Avenue",
+      "what": "secondary",
+      "s": 7775
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 7783
+     },
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "stream",
+      "s": 7890
+     }
+    ],
+    "error": null,
+    "ok": false,
+    "why": "weir at -261 m (Evans Pond Dam); NID dam at -256 m (Evans Pond Dam (NJ00394, Cooper River, 7 ft, Recreation, 9 m off)); weir at 23 m (Wallworth Lake Dam); culvert at 331 m; NID dam at 567 m (Hopkins Lake Dam (NJ00648, Cooper River, 25 ft, Recreation, 128 m off))",
+    "up": null,
+    "joinM": null
+   },
+   "deferred": false
+  },
+  {
+   "id": "01475553",
+   "name": "Darby Creek at 84th Street Bridge at Eastwick",
+   "state": "PA",
+   "region": "philadelphia-pa",
+   "bucket": "TEST",
+   "stage": "b",
+   "reached": "a",
+   "reason": "fewer than 10 direct (0)",
+   "meta": {
+    "areaMi2": 62.6,
+    "datum": "NAVD88",
+    "acyFt": 0.1,
+    "method": "L",
+    "siteType": "ST",
+    "lon": -75.2552777777778,
+    "lat": 39.8986111111111
+   },
+   "screen": {
+    "direct": 0,
+    "nPeaks": null,
+    "aboveHalfQ2": null,
+    "q2Cfs": null
+   },
+   "deferred": false
+  },
+  {
+   "id": "01474500",
+   "name": "Schuylkill River at Philadelphia",
+   "state": "PA",
+   "region": "philadelphia-pa",
+   "bucket": "TEST",
+   "stage": "a",
+   "reached": null,
+   "reason": "drainage area 1893 mi² (5-400)",
+   "meta": {
+    "areaMi2": 1893,
+    "datum": "NAVD88",
+    "acyFt": 0.08,
+    "method": "L",
+    "siteType": "ST",
+    "lon": -75.18850066725597,
+    "lat": 39.96779083088484
+   },
+   "deferred": false
+  },
+  {
+   "id": "01474501",
+   "name": "Schuylkill River near Philadelphia near 30th Street",
+   "state": "PA",
+   "region": "philadelphia-pa",
+   "bucket": "TEST",
+   "stage": "a",
+   "reached": null,
+   "reason": "drainage area 1890 mi² (5-400)",
+   "meta": {
+    "areaMi2": 1890,
+    "datum": "NAVD88",
+    "acyFt": 0.1,
+    "method": "D",
+    "siteType": "ST",
+    "lon": -75.1803055555556,
+    "lat": 39.9566388888889
+   },
+   "deferred": false
+  }
+ ]
+}
