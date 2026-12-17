@@ -1,0 +1,142 @@
+{
+ "summary": {
+  "storm": "michael",
+  "tag": "H-R-192",
+  "forcing": "H",
+  "windScale": 1,
+  "cdCap": 0.0025,
+  "workers": 4,
+  "wall_s": 7883,
+  "grid": {
+   "nx": 1248,
+   "ny": 864,
+   "dlon": 0.005208333333333333,
+   "lon0": -88.5,
+   "lat0": 26.5,
+   "source": "NOAA STOFS-3D-Atlantic hgrid.ll (noaa-gestofs-pds _hindcast_archive/STOFS3DAlt/R01a), 4x4 sub-points, mean"
+  },
+  "dt": 1.9269065851119296,
+  "core": {
+   "model_median_abs": 0.588,
+   "model_lean": -0.588,
+   "loo_median_abs": 0.587,
+   "median_abs_lag_h": 0.75,
+   "gain_m": -0.001
+  },
+  "region": {},
+  "far": {
+   "8726520": -0.158,
+   "8726724": -0.467,
+   "8729840": -0.169
+  },
+  "verdict": "FAIL"
+ },
+ "gauges": {
+  "8726520": {
+   "name": "St. Petersburg",
+   "cell_km": 0.28,
+   "bed": -2.11,
+   "anomaly": 0.216,
+   "obs_complete": true,
+   "model_peak": 0.755,
+   "model_peak_utc": "2018-10-10T20:12:00.422Z",
+   "obs_peak": 0.913,
+   "obs_peak_utc": "2018-10-10T06:42:00.000Z",
+   "miss": -0.158,
+   "lag_h": 13.5,
+   "surge_peak": 0.341
+  },
+  "8726724": {
+   "name": "Clearwater Beach",
+   "cell_km": 0.22,
+   "bed": -1.55,
+   "anomaly": 0.23,
+   "obs_complete": true,
+   "model_peak": 0.928,
+   "model_peak_utc": "2018-10-10T17:18:00.442Z",
+   "obs_peak": 1.395,
+   "obs_peak_utc": "2018-10-10T03:48:00.000Z",
+   "miss": -0.467,
+   "lag_h": 13.5,
+   "surge_peak": 0.395
+  },
+  "8727520": {
+   "name": "Cedar Key",
+   "cell_km": 0.32,
+   "bed": -2.85,
+   "anomaly": 0.295,
+   "obs_complete": true,
+   "model_peak": 1.774,
+   "model_peak_utc": "2018-10-10T20:00:01.686Z",
+   "obs_peak": 1.717,
+   "obs_peak_utc": "2018-10-10T19:54:00.000Z",
+   "miss": 0.057,
+   "lag_h": 0.1,
+   "surge_peak": 0.935,
+   "loo_gauge": "8728690",
+   "loo_miss": 0.896
+  },
+  "8728690": {
+   "name": "Apalachicola",
+   "cell_km": 0.26,
+   "bed": -1.1,
+   "anomaly": 0.253,
+   "obs_complete": true,
+   "model_peak": 1.671,
+   "model_peak_utc": "2018-10-10T17:42:01.768Z",
+   "obs_peak": 2.613,
+   "obs_peak_utc": "2018-10-10T18:12:00.000Z",
+   "miss": -0.942,
+   "lag_h": -0.5,
+   "surge_peak": 1.429,
+   "loo_gauge": "8729108",
+   "loo_miss": -0.757
+  },
+  "8729108": {
+   "name": "Panama City",
+   "cell_km": 0.49,
+   "bed": -4.11,
+   "anomaly": 0.262,
+   "obs_complete": true,
+   "model_peak": 1.13,
+   "model_peak_utc": "2018-10-10T19:06:00.629Z",
+   "obs_peak": 1.856,
+   "obs_peak_utc": "2018-10-10T18:06:00.000Z",
+   "miss": -0.726,
+   "lag_h": 1,
+   "surge_peak": 0.706,
+   "loo_gauge": "8729210",
+   "loo_miss": -0.417
+  },
+  "8729210": {
+   "name": "Panama City Beach",
+   "cell_km": 0.33,
+   "bed": -3.99,
+   "anomaly": 0.265,
+   "obs_complete": true,
+   "model_peak": 0.99,
+   "model_peak_utc": "2018-10-10T19:00:00.297Z",
+   "obs_peak": 1.439,
+   "obs_peak_utc": "2018-10-10T15:48:00.000Z",
+   "miss": -0.449,
+   "lag_h": 3.2,
+   "surge_peak": 0.523,
+   "loo_gauge": "8729108",
+   "loo_miss": 0.417
+  },
+  "8729840": {
+   "name": "Pensacola",
+   "cell_km": 0.09,
+   "bed": -0.95,
+   "anomaly": 0.272,
+   "obs_complete": true,
+   "model_peak": 0.856,
+   "model_peak_utc": "2018-10-10T20:48:00.484Z",
+   "obs_peak": 1.025,
+   "obs_peak_utc": "2018-10-10T09:18:00.000Z",
+   "miss": -0.169,
+   "lag_h": 11.5,
+   "surge_peak": 0.386
+  }
+ }
+}

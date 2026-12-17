@@ -264,6 +264,17 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
     barely moves. With every input inside its range the bays stay 0.3-0.5 m low.
   - CYCLE 4 CLOSED 17 Dec. Next: EXP-420 c (1/192 deg panhandle bays, ~2.5 h CPU, needs an approval). Sandy mark-box
     edge test and compound's coastline switch on Staten Island / Red Hook wait until one forcing passes both storms.
+- CYCLE 5 (17 Dec, "Run the fine-grid Michael surge test"; cloud CPU only). Branch claude/project-thread-2ywfu3 (on
+  hjdn1w); record `experiments/completed/EXP-2026-420` (A2 + arm c); chart `benchmarks/surge/results/27-`.
+  - Parallel runner gained `resume` (bit for bit, tested); `run-regional.mjs --ckpt` checkpoints every 6 model hours.
+  - EXP-420 c (1/192 deg full Michael box, only the grid changes; 8.8 core-h, run FLOOD-VDHURRIC-20261217-5001):
+    FAIL 0.588 m, prediction missed in sign. Bays go DOWN at 500 m (Apalachicola -0.67 -> -0.94, Panama City
+    -0.61 -> -0.73, PC Beach -0.41 -> -0.45). Resolution is ruled out as the bay fix; no nesting hook. 1/96 is not
+    grid-converged in the bays: say so beside any 1 km bay number.
+  - Same at both grids: bays 0.15-0.30 m low a day before the core (forerunner), and a 1.0-1.6 m landfall drawdown at
+    Panama City / PC Beach where the gauges peak. Both = forcing over the bays.
+  - CYCLE 5 CLOSED 17 Dec. Next (proposal only): EXP-421, bay wind at 16-18Z 10 Oct against station records (CPU T1)
+    before any forcing change.
 
 ## Compound (rain + tide + river) and the one-run interface
 Owner: the compound thread (last: "Build and test compound flooding"). Record: `benchmarks/compound/FASTLOOP.md` (A1-A10), `INTERFACE.md`, open PR 64.

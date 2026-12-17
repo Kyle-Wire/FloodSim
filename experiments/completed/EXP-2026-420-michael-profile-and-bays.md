@@ -54,3 +54,24 @@ which needs an approval (~2.5 h CPU, over the 1 h standing approval).
   stays; the remaining miss is then the forcing (wind over the bays, ERA5 grid) and the nesting hook is not worth
   building.
 - Pass line unchanged (418's).
+
+## Result, arm c (17 Dec 2026 ~02:36Z; cloud CPU 4 cores, 7883 s = 8.8 core-h of the 12 cap; run FLOOD-VDHURRIC-20261217-5001)
+Note: A2's header says 00:45Z; it was written and pushed at ~00:22Z (45da31a), before the run started at 00:24Z.
+
+| run | Cedar Key | Apalachicola | Panama City | PC Beach | median | gain vs leave-one-out (0.587) |
+|---|---|---|---|---|---|---|
+| 1/96 deg (418 R) | +0.06 | -0.67 | -0.61 | -0.41 | 0.510 | 0.077 |
+| 1/192 deg (arm c) | +0.06 | -0.94 | -0.73 | -0.45 | 0.588 | -0.001 |
+
+**Arm c: FAIL** (0.588 m, no gain over leave-one-out). Prediction MISSED in sign: the bays went DOWN at 500 m
+(Apalachicola -0.27, Panama City -0.12, PC Beach -0.04), Cedar Key unchanged. Far gauges (not scored): St Petersburg
+-0.16, Clearwater Beach -0.47, Pensacola -0.17.
+
+What it shows: the 1 km grid is not grid-converged in the bays, but finer cells widen the miss instead of closing it,
+so "1 km cells cannot carry a narrow bay's peak" is ruled out as the cause of the low bays. The nesting hook is not
+built (A2's rule). Two shapes are the same at both grids (chart 27): every bay reads 0.15-0.30 m low from 9 Oct, a day
+before the core (the forerunner the 418 R blend still lacks), and Panama City and PC Beach draw down 1.0-1.6 m at
+landfall where the gauges peak (offshore wind in the vortex at the hour the water came in). Both point at the forcing
+over the bays (outer wind direction and the vortex/ERA5 hand-over), not the bed or the grid.
+Next lead (proposal only): EXP-421, the wind over St Andrew Bay at 16-18Z 10 Oct against station records
+(candidates Tyndall AFB, Panama City airport ASOS, NDBC 42039; first check which kept recording), CPU T1, before any forcing change. Chart: results/27-surge-420c-michael-192.png.
