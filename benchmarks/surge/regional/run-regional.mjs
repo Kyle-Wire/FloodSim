@@ -4,7 +4,8 @@
 // median |miss| against the leave-one-out gauge (nearest other core gauge's observed peak).
 //   node benchmarks/surge/regional/run-regional.mjs <grid.bin> <hurdat2.txt> <era5.bin> <outDir> --storm michael|sandy
 //        [--forcing H|E|V] [--tag x] [--workers 4] [--wind-scale 1] [--cd-cap 0.0025] [--blend-dx 0 (m, EXP-418)] [--rm-scale 1 (EXP-419)] [--b-scale 1 (EXP-420)] [--coast-series]
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+//        [--ckpt <file> (EXP-420 c: state every 6 model hours; rerun with the same --ckpt to resume from it)]
+import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync } from 'node:fs';
 import { makeGrid, prepareTrack, parseHurdat2, stableDt } from '../../../src/regional-surge.js';
 import { runStormParallel } from '../../../src/regional-surge-parallel.js';
 
@@ -52,10 +53,27 @@ const band = rest.includes('--coast-series') ? Int32Array.from([...g.z.keys()].f
 const b = readFileSync(era5Path), n = b.readUInt32LE(0), h = JSON.parse(b.subarray(4, 4 + n).toString()), plane = h.nt * h.ny * h.nx;
 const all = new Float32Array(b.buffer.slice(b.byteOffset + 4 + n, b.byteOffset + 4 + n + 3 * plane * 4));
 const bg = { ...h, t0: Date.parse(h.t0), dtH: h.dt_h, u10: all.subarray(0, plane), v10: all.subarray(plane, 2 * plane), msl: all.subarray(2 * plane) };
+// EXP-2026-420 arm c: checkpoint every 6 model hours; a rerun with the same --ckpt resumes bit for bit (runStormParallel resume)
+const ckpt = arg('--ckpt', null), KS = ['eta', 'qx', 'qy', 'etaMax', 'tMax'];
+if (ckpt && rest.includes('--coast-series')) throw new Error('--ckpt does not keep the coast series; run without one of them');
+let resume = null, nSamp = 0;
+if (ckpt && existsSync(ckpt)) {
+  const cb = readFileSync(ckpt), cn = cb.readUInt32LE(0), ch = JSON.parse(cb.subarray(4, 4 + cn).toString()), N = g.nx * g.ny;
+  if (ch.nx !== g.nx || ch.ny !== g.ny || ch.tag !== tag) throw new Error('checkpoint is for another grid or tag');
+  const f = new Float64Array(cb.buffer.slice(cb.byteOffset + 4 + cn)); resume = { t: ch.t };
+  KS.forEach((k, q) => { resume[k] = f.subarray(q * N, (q + 1) * N); });
+  for (const [id, sr] of Object.entries(ch.series)) gauge[id].series = sr;
+  nSamp = ch.nSamp; console.log(`resuming from model hour ${(ch.t / 3600).toFixed(2)}`);
+}
+const saveCkpt = (s) => {
+  const hb = Buffer.from(JSON.stringify({ tag, nx: g.nx, ny: g.ny, t: s.t, nSamp, series: Object.fromEntries(Object.entries(gauge).map(([id, G]) => [id, G.series])) }));
+  const pad = Buffer.alloc((8 - ((hb.length + 4) % 8)) % 8, 32), len = Buffer.alloc(4); len.writeUInt32LE(hb.length + pad.length);
+  writeFileSync(ckpt + '.tmp', Buffer.concat([len, hb, pad, ...KS.map(k => Buffer.from(Float64Array.from(s[k]).buffer))])); renameSync(ckpt + '.tmp', ckpt);
+};
 const wall0 = Date.now();
-const st = await runStormParallel(g, T, t0, t1, { dt, workers, sampleS: 360, forcing: { kind: 'hybrid', mode, bg, windScale, cdCap, blendDx },
+const st = await runStormParallel(g, T, t0, t1, { dt, workers, sampleS: 360, forcing: { kind: 'hybrid', mode, bg, windScale, cdCap, blendDx }, resume,
   onProgress: (f) => console.log(`progress ${(100 * f).toFixed(1)} %  ${((Date.now() - wall0) / 1000).toFixed(0)} s`),
-  onSample: (t, s) => { for (const G of Object.values(gauge)) G.series.push([t, s.eta[G.k]]); if (band) { bandT.push(t); const r = new Float32Array(band.length); for (let q = 0; q < band.length; q++) r[q] = s.eta[band[q]]; bandRows.push(r); } } });
+  onSample: (t, s) => { for (const G of Object.values(gauge)) G.series.push([t, s.eta[G.k]]); if (ckpt && ++nSamp % 60 === 0) saveCkpt(s); if (band) { bandT.push(t); const r = new Float32Array(band.length); for (let q = 0; q < band.length; q++) r[q] = s.eta[band[q]]; bandRows.push(r); } } });
 const wallS = (Date.now() - wall0) / 1000;
 console.log(`ran in ${wallS.toFixed(0)} s`);
 
