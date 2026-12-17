@@ -26,3 +26,14 @@ Champion commit: main (stageEdge off)   Candidate branch/commit: claude/project-
 5. **Cost.** Cloud CPU minutes (SwiftShader). No GPU, no THE-COW launch (so no run id). Standing approval 12 Dec (T2, DEV).
 
 ## Result (append only, never edit the lines above)
+2026-12-17 ~03:20Z, branch claude/project-thread-47ol78, cloud SwiftShader WebGPU (`tests/run-gpu-browser.mjs --only stageedge`,
+new suite section `stageEdgeReach`; `benchmarks/core/exp722/results.json`, `run.log`). **PASS.** Walled weir and
+45-degree scenes, manning 0.03, 120 s: off vs on BIT-IDENTICAL with stageHead and implicitFriction both off; different
+in the other three cells of each (weir max |dh| 2.6-6.1e-6 m; 45-degree corner 5e-7 m with friction only, 9.3e-4 m
+with stageHead). So the branch is live, and acts only through stageHead's un^2/2g and thin-film friction, as the T1
+reading said. Extra row (not in the pass line, my premise wrong): with the west side open the flag still acts,
+because the stage cells' own south/north ghosts are walled corners that mirror; logged, not asserted.
+Reading for tidal EXP-314: its summary fields record stageEdge on, sides closed and neither stageHead nor thinFilm,
+so the flag could not move any cell. EXP-314 is "not exercised", not evidence about ghosts. Consequence for the
+default-flip tally: stageEdge matters only for runs with stageHead or thinFilm on; an owner rerun only counts if it
+used one of them (surge EXP-417 did use stageHead per the surge fast loop; check before counting SLR 614/compound 521).

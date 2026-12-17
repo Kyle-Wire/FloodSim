@@ -566,6 +566,24 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
   - Next (proposals first): 721 A1 = the reading on the candidate config (A10 + gatedDry + gateFlow); 708 A12 =
     the reopening phase (V4) by the A11 pair rule. Patch stays out of vendor/ (CHI D102). Chart: project files
     flood-core/11-exp720-a11.png.
+- **Cycle 12 (17 Dec, thread "Fix shared FloodSim solver faults, cycle 12", branch 47ol78 on ac4h93 = PR 119 + this).**
+  - EXP-2026-708 A14 FAIL as written, but the reopening is fixed without a SWMM patch: a gated outfall written as a
+    flap-gated stub CONDUIT (pipe -> junction -> 2 m stub with [LOSSES] FlapGate YES -> ungated outfall;
+    `benchmarks/core/exp708/a14/stub.mjs`). V4 replay: over the reopening J0 within 0.017 m of the unpatched control
+    (A10 0.37-0.45 m high), books -0.11 % (best of any build); falling tide makes no water (12.19 out / 12.00 in; A1
+    orifice 25.5). Fails: held single pipe books -1.19 % (stub's sea-side half filled unbooked, ~0.8 m3) and held head
+    0.17 m below A10. Post hoc: a dead-end twin holds 1.12 m, so A10 sits 0.08 m high and the stub 0.09 m low on the
+    held phase (the stub's pipe-side half stores pipe water). Next: A15 (proposal first, reference change declared):
+    held phase scored against the twin, a reading term for the stub's sea-side half, then W1-W6 by the A11 pair rule.
+    A link-level gate made of vendored SWMM parts would remove the need for the D102 patch.
+  - EXP-2026-722 PASS (SwiftShader): stageEdge is live but can only act with stageHead or thinFilm (implicitFriction)
+    on; off vs on is bit-identical otherwise (the inner ghost already holds the edge cell's velocity, the outer layer
+    reaches the face only through stageHead's un^2/2g or the predictor friction). Tidal EXP-314 used neither, so it
+    did not exercise the flag. For Kyle's flip call, an owner rerun counts only if it ran with stageHead or thinFilm.
+    New gpu-suite section `--only stageedge`.
+  - EXP-2026-723 (tidal build B, startStage): nodePct S -0.036 % (bookedPct -0.31 %), H +0.195 % (bookedPct -0.079 %):
+    FAIL as written on H. The "~50 m3 at J115/J169/J202" item is closed: start state (716), read by bookedPct (717)
+    and, for startStage-only runs, nodePct (721). Chart: project files flood-core/13-core-cycle12.png.
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads

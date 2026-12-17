@@ -14,3 +14,11 @@ Champion commit: main   Candidate branch/commit: claude/project-thread-47ol78   
 5. **Cost.** Cloud CPU minutes. No GPU, no THE-COW launch (no run id). Standing approval 12 Dec (T1, DEV).
 
 ## Result (append only, never edit the lines above)
+2026-12-17 ~03:20Z, branch claude/project-thread-47ol78 (`benchmarks/tidal/c4/exp312/exp312-723.json`). **FAIL as written
+(S passes, H does not).** Raw, fully corrected and bookedPct identical to EXP-717 (S -2.115 / -1.506 / -0.310 %; H
++12.147 / -1.274 / -0.079 %). nodePct: S -0.036 % (PASS, the S residual is the node-area term: node storage -8.3 ->
+-16.5 m3 unbooked), H +0.195 % (worse than bookedPct -0.079: FAIL). H's held rule deletes sea water inside the edge
+term, so the node term over-corrects it there. Reading for tidal: with startStage alone the build-B books close to
+-0.04 % once SWMM's start jump and node-area term are read; the "J115/J169/J202 ~50 m3" item is closed (EXP-716:
+start state; EXP-717 + 721: read). Tidal may name nodePct for S-type runs by its own amendment; for held-rule runs
+bookedPct stays the better reading.
