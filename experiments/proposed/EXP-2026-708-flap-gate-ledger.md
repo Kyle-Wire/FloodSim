@@ -566,3 +566,24 @@ the stub's outfall half fills from the tide unbooked (~0.3 m3 per 0.6 m gate at 
   twin is the right one. Next (A15, proposal first, reference change declared): the same stub build, scored on the
   held phase against the twin, with a reading term for the stub's sea-side half (stage water in the stub, as EXP-717's
   startJump), then W1-W6 coupled by the A11 pair rule.
+
+## A15 (17 Dec 2026 ~03:45Z, pin B cycle 1, thread "Finish drain and tide-gate coupling"; written and pushed before any
+## A15 build or run; seen: A1-A14 results incl. A14's post hoc dead-end twin (stub held phase 0.09 m below it))
+Build = A14's layout (vendored SWMM, no patch) as a `toINP` option `gateStub` (off by default; off writes every .inp
+byte for byte as before): each gated outfall O becomes junction O_j at O's invert (the links into O end there), a 2 m
+flap-gated stub conduit O_g (O_j -> O, section of the first pipe in, [LOSSES] FlapGate YES), and O itself ungated.
+Compound harness switch `COMPOUND_GATESTUB=1` (benchmarks only). Coupler unchanged (its held rule still keys on the
+net's gated/tideGate flags). **Reference change, declared:** the held phase is scored against the dead-end twin (A11's
+reference), not A10. **Reading, declared:** books are read with the existing node-area reading `nodePct` (EXP-721:
+node-area term + outfall edge halves + startJump; the stub's sea-side half is an outfall edge half), no new term.
+1. **Prediction.** (a) Held single pipe: |nodePct| <= 1 % (raw was -1.19 %), J0 at 40 min within 0.01 m of the dead-end
+   control (A14 0.007). (b) Falling single pipe: |out - in| <= 0.3 m3. (c) V4 exchange-log replay: reopening J0 within
+   0.05 m of the unpatched control (A14 0.017); held phase within 0.10 m of the dead-end twin (A14 0.09, seen);
+   |nodePct| <= 1 %. (d) W1-W6 coupled, both rules, with COMPOUND_STARTSTAGE=1 COMPOUND_SHAFT=1: |nodePct| <= 1 % and
+   gate excess E = (nodePct_stub - nodePct_twin) x inflow / 100 within +-0.10 m3 against COMPOUND_TWIN=1 runs read the
+   same way; no case check newly failed against the twin. (e) V4 coupled: |nodePct| <= 1 %. (f) npm test unchanged.
+2. **Pass line.** All of (a)-(f) = A15 PASS = the pin B Core lines met; then cycle 2 runs tidal build B and the K boxes
+   on it. Any miss = FAIL, reported; no stub length or shape tuning after seeing (a new amendment would need a new
+   proposal, and the burst has at most 3 cycles, decision 7 Jan).
+3. **Cost.** Cloud CPU < 2 h (singles seconds, replays seconds, W1-W6 x 2 rules x 2 builds ~1 h). No GPU. Standing
+   approval 12 Dec (T1/T2, CPU, DEV).
