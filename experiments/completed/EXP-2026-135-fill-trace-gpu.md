@@ -1,6 +1,6 @@
 # EXP-2026-135: Where the low-flow fill's wall time goes, on the exact EXP-133 build (short proposal, T2 GPU, coordinator approval)
 
-Model / component: steady-flow fill loop   Owner (thread): pin C   Date: 17 Dec 2026   Status: Proposed (not approved)
+Model / component: steady-flow fill loop   Owner (thread): pin C   Date: 17 Dec 2026   Status: Approved (coordinator 08:23Z, cap 0.8 GPU h)
 Champion commit: main 903cec0   Candidate: branch claude/project-thread-mls5pz (fillTrace=1 counters only; no effect on results)
 Flood type: river. Region: camden-nj (Sicklerville 01410784, DEV; nothing scored).
 

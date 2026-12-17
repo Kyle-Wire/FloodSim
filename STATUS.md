@@ -248,7 +248,7 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
     estimate used EXP-127's 18 s/h from another project build). GPU 14 %, CPU 4 % during the fill: waiting, not computing (cause untested).
     Sicklerville = "no clean test exists" for pin C (one-run rule). Pin GPU 3.42 of 6.
   - EXP-2026-134 (cloud, done): one submit per 2 s window in both fill modes, so no submit storm there (front not reproduced; weak kill).
-    EXP-133's page-log times are collection times (30 s batches). EXP-2026-135 PROPOSED (cap 0.8 GPU h): fillTrace on the exact build.
+    EXP-133's page-log times are collection times (30 s batches). EXP-2026-135 APPROVED (cap 0.8 GPU h, coordinator 08:23Z): fillTrace on the exact build.
     Rule from tonight (coordinator 08:05Z): every GPU estimate is built from timings on the same project build.
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread ("Improve street ponding under the new standard" from 11 Dec; before: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11), Stages 1-4 in `benchmarks/pluvial/STAGES-1-4.md`.
