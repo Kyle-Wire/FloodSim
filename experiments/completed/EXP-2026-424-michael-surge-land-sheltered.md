@@ -26,3 +26,30 @@ Champion commit: main (regional surge off by default)     Candidate branch/commi
    Cheaper test: done (EXP-421-423).
 
 ## Result (append only, never edit the lines above)
+17 Dec 2026 ~03:10Z, cloud CPU 4 cores, 1190 s wall (~1.3 core-h), run FLOOD-VDHURRIC-20261217-5001 (container record;
+this id repeats cycle 5's because each fresh container's ~/sparc-live starts at 5001: noted for the CR-5 A9 import).
+Result JSON (series dropped) and read-out B in `benchmarks/surge/results/exp424/`.
+
+| run | Cedar Key | Apalachicola | Panama City | PC Beach | median | gain vs leave-one-out (0.587) |
+|---|---|---|---|---|---|---|
+| 418 R (open-water vortex) | +0.06 | -0.67 | -0.61 | -0.41 | 0.510 | 0.077 |
+| 424 (land-sheltered vortex) | +0.06 | -0.67 | -0.67 | -0.42 | 0.542 | 0.045 |
+
+**FAIL** (0.542 m). Panama City moved -0.06 m (< 0.10): by the line the bay-wind idea is dropped for the drawdown.
+Prediction MISSED in sign at Panama City (up 0.2-0.5 predicted, went down) and at Apalachicola (no change, not down).
+Far gauges: St Petersburg -0.15, Clearwater Beach -0.47, Pensacola -0.15.
+
+Read-out B (forerunner, 9 Oct 00Z to 10 Oct 06Z, mean model minus observed): St Petersburg -0.20, Clearwater -0.24,
+Cedar Key -0.18, Apalachicola -0.12, Panama City -0.13, PC Beach -0.12, Pensacola -0.15 m. All seven low by > 0.10 m,
+spread 0.11 m: by the rule written above the forerunner deficit is basin-wide (largest on the Tampa side, away from the
+track), not shelf set-up near the storm.
+
+What it shows: making the landfall wind match the stations does not lift the bays; a weaker wind over St Andrew Bay
+lowers Panama City a little (less push from the E/NE in the hours before). So the landfall drawdown is not the local
+wind size, and the low bays are not an open-water-wind artefact. Two water-side items remain: (1) a basin-wide
+0.12-0.24 m low level through the forerunner day at every gauge, which a 6.5 x 4.5 deg box with a level-clamped open
+edge cannot make (remote Gulf set-up or the background-level rule, an input/boundary item); (2) the Panama City pass
+and bay exchange at landfall. The land-sheltered wind stays in the code as an option (off), correct against stations
+but with no surge gain on Michael.
+Next (proposal only, paused): EXP-425, the forerunner as a boundary input: feed the box edge from a larger,
+coarser Gulf-wide run (or a measured offshore level), CPU T2, before any bay physics.

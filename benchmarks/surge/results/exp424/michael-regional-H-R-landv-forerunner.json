@@ -1,0 +1,44 @@
+{
+ "8726520": {
+  "name": "St. Petersburg",
+  "mean_res": -0.196,
+  "n": 301,
+  "lon": null
+ },
+ "8726724": {
+  "name": "Clearwater Beach",
+  "mean_res": -0.236,
+  "n": 301,
+  "lon": null
+ },
+ "8727520": {
+  "name": "Cedar Key",
+  "mean_res": -0.178,
+  "n": 301,
+  "lon": null
+ },
+ "8728690": {
+  "name": "Apalachicola",
+  "mean_res": -0.122,
+  "n": 301,
+  "lon": null
+ },
+ "8729108": {
+  "name": "Panama City",
+  "mean_res": -0.125,
+  "n": 301,
+  "lon": null
+ },
+ "8729210": {
+  "name": "Panama City Beach",
+  "mean_res": -0.124,
+  "n": 301,
+  "lon": null
+ },
+ "8729840": {
+  "name": "Pensacola",
+  "mean_res": -0.147,
+  "n": 301,
+  "lon": null
+ }
+}

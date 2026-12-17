@@ -275,6 +275,22 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
     Panama City / PC Beach where the gauges peak. Both = forcing over the bays.
   - CYCLE 5 CLOSED 17 Dec. Next (proposal only): EXP-421, bay wind at 16-18Z 10 Oct against station records (CPU T1)
     before any forcing change.
+- CYCLE 6 (17 Dec, "Check surge bay winds against stations"; cloud CPU only). Branch claude/project-thread-25hf7v (on
+  2ywfu3 = PR 123); records `experiments/completed/EXP-2026-421` to `-424`; charts `benchmarks/surge/results/28-`, `29-`.
+  Blocker type: INPUT / BOUNDARY (not solver, not wind). Pinned: no (paused by Kyle 17 Dec for reorganising).
+  - EXP-421 (T1): modelled 10 m wind vs 7 stations (CO-OPS piers at the core gauges, ASOS Tyndall/KECP/KAAF). Direction,
+    timing of the turn offshore and the forerunner wind all match (wind cleared by its line); landfall speed 1.5-2.1 x
+    measured at the St Andrew Bay stations (land upwind).
+  - EXP-422/423 (T1): directional upwind land roughness (ESA WorldCover, ADCIRC/Westerink form) as option `landZ0`
+    (off by default). On the whole wind it over-cuts ERA5 (FAIL); on the vortex share only (`landZ0Part: 'vortex'`)
+    all 7 stations sit in the 0.9-1.5 exposure band (PASS).
+  - EXP-424 (T2): Michael surge with that wind: FAIL 0.542 m (418 R 0.510); Panama City -0.61 -> -0.67. Matching the
+    wind does not lift the bays: the bay-wind idea is dropped for the drawdown.
+  - Forerunner read (424): all 7 gauges 0.12-0.24 m low on 9 Oct, spread 0.11 m: basin-wide, not shelf set-up.
+  - Input debt: (1) remote Gulf level at the box edge during the forerunner (a 6.5 x 4.5 deg box with a level-clamped
+    open edge cannot make it); (2) Panama City pass / bay exchange at landfall. Next scoreable step (proposal only):
+    EXP-425, box edge fed from a coarser Gulf-wide run or a measured offshore level, CPU T2.
+  - CYCLE 6 CLOSED 17 Dec (~03:20Z) for Kyle's pause. Regional surge stays off; report keeps NHC's envelope.
 
 ## Compound (rain + tide + river) and the one-run interface
 Owner: the compound thread (last: "Build and test compound flooding"). Record: `benchmarks/compound/FASTLOOP.md` (A1-A10), `INTERFACE.md`, open PR 64.
