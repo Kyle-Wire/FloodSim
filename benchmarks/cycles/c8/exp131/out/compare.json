@@ -1,0 +1,150 @@
+{
+ "A": "C:\\Users\\kylew\\Documents\\FloodSim Projects\\RT-3 01467048 A\\runs\\2026-12-17_005321",
+ "B": "C:\\Users\\kylew\\Documents\\FloodSim Projects\\RT-3 01467048 A\\runs\\2026-12-17_011226",
+ "json": {
+  "summary.json": [
+   {
+    "path": "savedUTC",
+    "a": "2026-12-17T05:53:20.415Z",
+    "b": "2026-12-17T06:12:25.100Z",
+    "allowed": true
+   },
+   {
+    "path": "resume.at",
+    "a": "null",
+    "b": "11552",
+    "allowed": true
+   },
+   {
+    "path": "books.outflow",
+    "a": "9107378.002695993",
+    "b": "9107378.921983102",
+    "allowed": false
+   },
+   {
+    "path": "validation.mass.surface",
+    "a": "-0.000001573905507667975",
+    "b": "-0.0000014763071594860834",
+    "allowed": false
+   },
+   {
+    "path": "results.wallClockS",
+    "a": "922.458300000012",
+    "b": "915.5379000000357",
+    "allowed": true
+   },
+   {
+    "path": "results.surfaceMass.outflow",
+    "a": "9107378.002695993",
+    "b": "9107378.921983102",
+    "allowed": false
+   },
+   {
+    "path": "results.surfaceMass.expected",
+    "a": "311706.7141301073",
+    "b": "311705.79484299757",
+    "allowed": false
+   },
+   {
+    "path": "results.surfaceMass.rel",
+    "a": "-0.000001573905507667975",
+    "b": "-0.0000014763071594860834",
+    "allowed": false
+   },
+   {
+    "path": "results.surfaceMass.relExClip",
+    "a": "-0.000001573905507667975",
+    "b": "-0.0000014763071594860834",
+    "allowed": false
+   }
+  ],
+  "gauge_cells.json": [],
+  "lines.json": []
+ },
+ "files": {
+  "analysis.geojson": "identical",
+  "arrival_min.asc": "identical",
+  "collapse_wetted.asc": "identical",
+  "control_lines.csv": "identical",
+  "flood_duration_min.asc": "identical",
+  "hazard_arr.asc": "identical",
+  "hazard_fd2320.asc": "identical",
+  "hazard_fd2320_urban.asc": "identical",
+  "hyetograph.csv": "identical",
+  "infrastructure.geojson": "identical",
+  "max_bed_shear.asc": "identical",
+  "max_depth.asc": "identical",
+  "max_dv.asc": "identical",
+  "max_force.asc": "identical",
+  "max_speed.asc": "DIFFERENT",
+  "scour_class.asc": "identical",
+  "scour_potential_cm.asc": "identical"
+ },
+ "missing": [],
+ "sampled": {
+  "pairs": [
+   {
+    "name": "summary gauge 01467048",
+    "nA": 918,
+    "nB": 918,
+    "common": 28,
+    "steadyChecked": 702,
+    "worstSteadyM": 0.0009
+   },
+   {
+    "name": "gauge_cells 01467048",
+    "nA": 918,
+    "nB": 918,
+    "common": 28,
+    "steadyChecked": 41289,
+    "worstSteadyM": 0.001
+   }
+  ],
+  "bad": []
+ },
+ "verdict": "FAIL",
+ "notAllowed": [
+  {
+   "path": "books.outflow",
+   "a": "9107378.002695993",
+   "b": "9107378.921983102",
+   "allowed": false
+  },
+  {
+   "path": "validation.mass.surface",
+   "a": "-0.000001573905507667975",
+   "b": "-0.0000014763071594860834",
+   "allowed": false
+  },
+  {
+   "path": "results.surfaceMass.outflow",
+   "a": "9107378.002695993",
+   "b": "9107378.921983102",
+   "allowed": false
+  },
+  {
+   "path": "results.surfaceMass.expected",
+   "a": "311706.7141301073",
+   "b": "311705.79484299757",
+   "allowed": false
+  },
+  {
+   "path": "results.surfaceMass.rel",
+   "a": "-0.000001573905507667975",
+   "b": "-0.0000014763071594860834",
+   "allowed": false
+  },
+  {
+   "path": "results.surfaceMass.relExClip",
+   "a": "-0.000001573905507667975",
+   "b": "-0.0000014763071594860834",
+   "allowed": false
+  }
+ ],
+ "filesNotIdentical": [
+  [
+   "max_speed.asc",
+   "DIFFERENT"
+  ]
+ ]
+}

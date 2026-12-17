@@ -1,0 +1,21 @@
+2026-12-17T02:44:55.390Z  [98 s]  project open; fill at 3.511 m3/s (project: 10 h + settle on); arms: idle64, idleK, load64, loadK; cap 1800 s
+2026-12-17T02:45:05.406Z  [108 s]  host CPU 10 % before idle64
+2026-12-17T02:45:53.771Z  [157 s]  idle64: Run clicked (fillK 64)
+2026-12-17T02:51:02.687Z  [466 s]  idle64: Fill: 1 of 2 h at 3.511 m³/s (# m³ in)
+2026-12-17T02:56:04.661Z  [768 s]  idle64: Fill: 2 of 2 h at 3.511 m³/s (# m³ in)
+2026-12-17T02:56:18.105Z  [781 s]  [page] AbortError: Failed to execute 'mapAsync' on 'GPUBuffer': Buffer was destroyed before mapping was resolved.
+    at GPUSolver.destroy (http://localhost:52889/src/solver-gpu.js:715:113)
+    at stopRun (h
+2026-12-17T02:56:18.105Z  [781 s]  idle64: fill hour 301.975 s (start-up 341.863 s)
+2026-12-17T02:56:28.119Z  [791 s]  host CPU 9 % before idleK
+2026-12-17T02:56:43.244Z  [806 s]  idleK: Run clicked (fillK sized)
+2026-12-17T02:57:10.377Z  [833 s]  idleK: Fill: 1 of 2 h at 3.511 m³/s (# m³ in)
+2026-12-17T02:57:28.489Z  [852 s]  idleK: Fill: 2 of 2 h at 3.511 m³/s (# m³ in)
+2026-12-17T02:57:37.249Z  [860 s]  [page] AbortError: Failed to execute 'mapAsync' on 'GPUBuffer': Buffer was destroyed before mapping was resolved.
+    at GPUSolver.destroy (http://localhost:52889/src/solver-gpu.js:715:113)
+    at stopRun (h
+2026-12-17T02:57:37.249Z  [860 s]  idleK: fill hour 18.112 s (start-up 27.142 s)
+2026-12-17T02:57:37.249Z  [860 s]  STOP before load64: 860 s used + estimate would pass the cap 1800 s
+2026-12-17T02:57:37.249Z  [860 s]  STOP before loadK: 860 s used + estimate would pass the cap 1800 s
+2026-12-17T02:57:37.250Z  [860 s]  verdict {"H1_loadSlows":null,"H2_sizedSpeeds":16.67,"H1":"not measured","H2":"holds"}; wall 860 s
+2026-12-17T02:57:37.250Z  [860 s]  ALL_DONE

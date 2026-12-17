@@ -1,0 +1,24 @@
+{
+ "site": "01410784",
+ "stage": "p3",
+ "run": null,
+ "paused": true,
+ "why": "per-job GPU cap 5400 s reached",
+ "lastModelTime": "model time 19.1 h",
+ "checkpoint": "C:\\Users\\kylew\\Documents\\FloodSim Projects\\RT-3 01410784 A peaks rising\\runs\\_checkpoint",
+ "checkpointFiles": [
+  {
+   "file": "meta.json",
+   "bytes": 200
+  },
+  {
+   "file": "state.ckpt",
+   "bytes": 109539445
+  }
+ ],
+ "notScored": [
+  "paused partial at the GPU cap"
+ ],
+ "project": "RT-3 01410784 A peaks rising",
+ "note": "checkpoint and rt1.json filled in by hand after the run: exp124.sh lost the project name (proj is local to run1) on the cap path"
+}

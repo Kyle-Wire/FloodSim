@@ -150,3 +150,14 @@ export function conveyanceEntry(z, n, cells, wse) {
   for (let q = 0; q < w.length; q++) w[q] /= s;
   return w;
 }
+
+/**
+ * River cycle c7, EXP-2026-126 (the fill switch `fillK=sized`, a page URL parameter; off by default): the steps to put in one
+ * submit of the fill's advance(), sized as the run loop sizes its batches, ceil(need / dtAvg) + 2 (at most 64, today's fixed
+ * K). Steps past the target are zero-length but still run every kernel over the grid, so 64 per 2 s exchange is mostly empty
+ * work where a 2 s window needs 8-20 steps. Too few only costs another submit: advance() loops until the target.
+ */
+export function fillBatchK(need, dtAvg, cap = 64) {
+  if (!(need > 0)) return 1;
+  return dtAvg > 0 ? Math.max(1, Math.min(cap, Math.ceil(need / dtAvg) + 2)) : cap;
+}

@@ -1,0 +1,97 @@
+{
+ "experiment": "FloodSim/EXP-2026-123",
+ "cases": [
+  {
+   "name": "clean 90 s series",
+   "kind": "control",
+   "expect": true,
+   "got": true,
+   "old": true,
+   "hit": true,
+   "why": []
+  },
+  {
+   "name": "three 540 s gaps mid-hold, none in a window (EXP-122-r2 shape)",
+   "kind": "control",
+   "expect": true,
+   "got": true,
+   "old": false,
+   "hit": true,
+   "why": []
+  },
+  {
+   "name": "540 s gap inside step 2 read window",
+   "kind": "spoiling",
+   "expect": false,
+   "got": false,
+   "old": false,
+   "hit": true,
+   "why": [
+    "R1 step 2: 5 readings in the last 10 min, 1 interval(s) over 270 s in the last 20 min"
+   ]
+  },
+  {
+   "name": "540 s gap inside step 1 20 min window (before the 10 min read)",
+   "kind": "spoiling",
+   "expect": false,
+   "got": false,
+   "old": false,
+   "hit": true,
+   "why": [
+    "R1 step 1: 5 readings in the last 10 min, 1 interval(s) over 270 s in the last 20 min"
+   ]
+  },
+  {
+   "name": "< 5 readings in step 2 last 10 min (4, 150 s apart)",
+   "kind": "spoiling",
+   "expect": false,
+   "got": false,
+   "old": true,
+   "hit": true,
+   "why": [
+    "R1 step 2: 4 readings in the last 10 min, 0 interval(s) over 270 s in the last 20 min"
+   ]
+  },
+  {
+   "name": "2000 s hole mid-hold",
+   "kind": "spoiling",
+   "expect": false,
+   "got": false,
+   "old": false,
+   "hit": true,
+   "why": [
+    "R2: 775 readings, largest interval 2070 s (cap 1800), missing 2.50 % (cap 5 %)"
+   ]
+  },
+  {
+   "name": "many 600 s gaps adding to > 5 % missing time",
+   "kind": "spoiling",
+   "expect": false,
+   "got": false,
+   "old": false,
+   "hit": true,
+   "why": [
+    "R2: 605 readings, largest interval 630 s (cap 1800), missing 16.00 % (cap 5 %)"
+   ]
+  },
+  {
+   "name": "9 readings only",
+   "kind": "spoiling",
+   "expect": false,
+   "got": false,
+   "old": false,
+   "hit": true,
+   "why": [
+    "R1 step 1: 0 readings in the last 10 min, 0 interval(s) over 270 s in the last 20 min",
+    "R1 step 2: 0 readings in the last 10 min, 0 interval(s) over 270 s in the last 20 min",
+    "R2: 9 readings, largest interval 90 s (cap 1800), missing 0.00 % (cap 5 %)"
+   ]
+  }
+ ],
+ "equivalence": {
+  "tried": 50,
+  "newPassesWhereOldFails": 0,
+  "ok": true
+ },
+ "pass": true
+}

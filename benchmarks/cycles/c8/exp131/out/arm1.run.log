@@ -1,0 +1,31 @@
+12:35:53 AM  RT-3 01467048 A: opening
+12:35:54 AM  RT-3 01467048 A: fillK 64 (default)
+12:36:09 AM    layer: DEM 1,920 × 1,256 at 1 mnative # m lidar · DE_DelawareValley_HD_2015, PA_17County_D24
+12:36:09 AM    layer: 2,421 buildings, 259 road segmentsOpenStreetMap contributors, ODbL
+12:36:09 AM    layer: NLCD 2021 land cover → Manning’s n, impervious %
+12:36:09 AM    layer: 38 soil map units → infiltrationB/D, B, C, urban/none
+12:36:09 AM    layer: Terrain conditioned20.89 ha buildings as walls · 19.52 ha streets (lidar curbs kept as surveyed) · 1 mapped culverts linked · 1 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments, 0 
+12:36:09 AM  RT-3 01467048 A: fill set in the page to 1 h at 227.384 m3/s, no settle (project file unchanged)
+12:36:09 AM  RT-3 01467048 A: checkpoint every 3 min
+12:36:09 AM  RT-3 01467048 A: Run clicked
+12:38:30 AM    Opened project RT-3 01467048 Asaved 
+12:38:30 AM    River inflow: steady-flow test at Pennypack Creek: 227.38 m³/s for 350 min, 120.09 m³/s for 350 min, 63.43 m³/s for 350 minbenchmarks/rating
+12:38:30 AM    Fill: 1 of 1 h at 227.384 m³/s (818,128 m³ in)
+12:38:30 AM    Fill: 1 h at 227.384 m³/s before the steps (818,128 m³ in, 57.3 s)
+12:39:00 AM    model time 1.1 h
+12:40:00 AM    model time 2.2 h
+12:41:00 AM    Checkpoint at 3:12 of the run: 34 MB in 1.4 s
+12:41:00 AM    model time 3.2 h
+12:42:00 AM    model time 4.3 h
+12:44:30 AM    Checkpoint at 6:25 of the run: 34 MB in 1.5 s
+12:45:30 AM    model time 8.1 h
+12:46:30 AM    model time 9.3 h
+12:47:30 AM    Checkpoint at 9:52 of the run: 34 MB in 1.5 s
+12:48:00 AM    model time 11.0 h
+12:49:00 AM    model time 12.2 h
+12:50:30 AM    Checkpoint at 13:25 of the run: 33 MB in 1.5 s
+12:51:30 AM    model time 15.2 h
+12:53:00 AM    model time 17.1 h
+12:53:30 AM    Checkpoint at 17:11 of the run: 33 MB in 1.4 s
+12:54:00 AM  RT-3 01467048 A: filed 2026-12-17_005321
+12:54:00 AM  queue done

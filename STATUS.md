@@ -148,6 +148,12 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   - NY unscored: needs USGS daily values on a lidar flight day (new lidar or recovered record).
   - Carve impact on water level never run on GPU: only if a gauge-free bed estimate passes its worst-site rule.
   - App: a gauge on a wall cell is dropped silently (core EXP-700 warning + gaugeSnap off by default).
+  Sicklerville cycle (16 Dec, thread "Score the Sicklerville river test", `benchmarks/cycles/c6/`): EXP-2026-123 PASS, a frames rule
+  tied to the read windows (`c6/frames.mjs`, registered first, 8/8 planted faults). EXP-124 and EXP-125 (same run as EXP-122-r2) both
+  STOPPED AT THEIR GPU CAPS (1.5 h, 2.0 h): the 22 h low fill took 3817 s and 6492 s against r2's 2453 s, wall-clock bound with the GPU
+  mostly idle; the steps run fast. NOT SCORED; Sicklerville closed for the probe. Checkpoints kept in the project (19.1 h and 11.2 h
+  step time). Next: why the fill is wall-clock bound (CPU load on THE-COW?), and a checked resume path for steady-fill runs in the
+  RT-3 runner, then resume the 19.1 h checkpoint (minutes of GPU). Pennypack's +1.43 m (EXP-120) stays the only Northeast read.
   STANDARD CYCLE 2 (from 12 Dec 2026, thread "Improve river flooding, cycle 2", `benchmarks/cycles/c4/STAGES-1-4.md`):
   - D1: the low readers CO and SD sit inside the model's own ±50 m level spread (steep: 30 m of gauge position = 2.0 / 0.5 m)
     and measure in sections 12-25× smaller than the model channel (gauge control sections). CA = flume, RI = structure. The
@@ -198,6 +204,52 @@ Owner: the river thread (last: "Run flood cycle 2"). Record: `benchmarks/cycles/
   rising-step order for flat floodplains, then one Sicklerville run (~1.1 GPU h on the EXP-121 box); (2) the 7 in-region TEST gauges
   for the release test need the peak route + Kyle's look; (3) queue: use only CHI PR 251's gpu_queue, no queue_ahead scripts.
 
+  RIVER CYCLE c7 (17 Dec 2026, thread "Improve river flooding, next cycle", `benchmarks/cycles/c7/`, branch x81oxb, includes PR 120):
+  - Cause of the slow fill found: the fill (app/map.js warmUp) dispatched 64 solver steps per 2 s inflow exchange whatever the step
+    needed; steps past the target are zero-length but run every kernel. URL switch `fillK=sized` (src/steady.js fillBatchK, as the run
+    loop sizes batches), OFF by default.
+  - EXP-2026-126 (T2 cloud): water state and books byte-identical with the switch; only the GPU tile scratch list differs, which also
+    differs between two identical runs. FAIL as written (that buffer; 2.1x < 3x fewer steps on the deep synthetic case). Switch stays off.
+  - EXP-2026-127 (T2 GPU, 0.24 h, THE-COW idle): Sicklerville fill hour 302 s at K 64 vs 18.1 s sized = 16.7x. A 22 h fill would take
+    ~400 s, not 2,453-6,492 s. Host-load hypothesis not measured (arms skipped at cap); idle K 64 was as slow as EXP-125, so load is not
+    supported as the cause.
+  - Resume path built: `prepareRun(r, { resume: true })` skips the fill, the checkpoint's `run.warm` goes back before the fingerprint
+    check, `window.__floodsim.resumeRun()` for runners (c7/exp129/run-resume.mjs). Unit tests pass, npm test 65/65. EXP-128 (component
+    equality test) and EXP-129 (finish EXP-124 from its 19.1 h checkpoint, `runs/_checkpoint.aside-202740`, untouched) NOT RUN.
+  PAUSED 17 Dec 03:04Z by Kyle (all models, reorganization). Next when reopened: run EXP-128 (cloud, ~20 min), then a T3 on a real
+  project, full run with and without fillK=sized compared (outputs equal), to make sized the default; then EXP-129 (minutes of GPU).
+  Input debt for river stays as before: riverbed depth (measured only), gauge-site controls; Northeast clean gauges are 2 (Pennypack, Sicklerville).
+
+  PIN C, PHILADELPHIA RIVER (from 17 Dec 2026, thread "Get Philadelphia river flooding to its exam", `benchmarks/cycles/c8/`, branch
+  mls5pz, includes PR 126; CHI `docs/standards/VALIDATION-MODE.md` section 6). Pinned: yes. Freeze 28 Jan 2027, mid-pin check 15 Jan.
+  Exit: >= 2 in-region gauges scored inside the registered band, or "no clean test exists" if fewer reach a score within cap
+  (<= 2 GPU h per run, <= 6 GPU h total). Blocker now: the steady fill waits with the GPU idle (14 %) at low flow; Sicklerville = no clean test exists (EXP-133). One in-region gauge scored (Pennypack). Next: EXP-135 (GPU fill trace on the exact build) after EXP-134 (cloud) found no submit storm.
+  - EXP-2026-128 PASS under A1 (cloud): stopped + checkpointed + rebuilt without fill + resumed = unbroken run (buffers but TL, clock,
+    step count, books identical).
+  - EXP-2026-129 WITHDRAWN before running: the checkpoint fingerprint includes the app commit, so EXP-124's older checkpoint would be
+    refused. Sicklerville gets a fresh sized-fill run instead (~1 GPU h, proposal after EXP-130).
+  - EXP-2026-130 PROPOSED (T3, cap 1.5 GPU h, coordinator): Pennypack full runs, fillK 64 vs sized (fill switch) and sized unbroken vs
+    stopped + resumed (resume path), judged by `c8/exp130/compare.mjs` (planted-fault checked).
+  - Report wiring (step 3) done on the CHI side: D103, record F9 (CHI PR 264), not assessed until a place runs river inflow.
+  - EXP-2026-130 STOPPED AT CAP (1.50 GPU h, run FLOOD-PHL-20261217-0001), NOT SCORED: the estimate left out the 11.67 h fill (3,057 s at
+    K 64; compute-bound at 227 m3/s, so sizing saves little at this flow). Killed-before-scoring incident. EXP-2026-131 PROPOSED (cap 1.9):
+    same project, fill set to 1 h in the page, arm 1 K 64 vs arm 2 sized + stop + resume, joint pass line.
+  - EXP-2026-131 FAIL as written (0.62 GPU h, run FLOOD-PHL-20261217-0002): resume accepted, 16 of 17 outputs byte-identical, gauges within
+    1 mm; max_speed.asc (2.9 % of cells) and the edge-outflow books (1e-7) differ. Post hoc: both are read on wall-clock frame times. Sized
+    stays off; resume not cleared. EXP-2026-132 (control: identical default run twice, 0.3 GPU h) proposed, not approved.
+  CYCLE CLOSED 17 Dec ~06:30Z (4 experiments: 128 pass, 129 withdrawn, 130 stopped at cap, 131 fail as written; 2.12 GPU h).
+  - EXP-2026-132 PASS (0.30 GPU h, run FLOOD-PHL-20261217-0003): two identical default runs differ in the same two outputs by the same
+    order (max_speed 6.28 % of cells vs 131's 7.16 %; outflow 0.29 vs 0.92 m3). EXP-131 PASS under its pre-written A1: resume path
+    CLEARED (same commit + code diff only); fillK=sized CLEARED but OFF by default (slower at high flow, 16.7x faster at low flow).
+    Known limit: max_speed.asc is a frame-sampled maximum (~0.3 m/s run to run in ~6 % of wet cells).
+  - EXP-2026-133 APPROVED (cap 1.0 GPU h, coordinator, one run): Sicklerville scored with the sized fill, EXP-124's pass line. Pin GPU so far 2.42 of 6.
+  STRETCH CLOSED 17 Dec ~07:00Z.
+  - EXP-2026-133 STOPPED AT CAP (1.00 GPU h, run FLOOD-CAM-20261217-0002), NOT SCORED: the 22 h sized fill took 3,120 s (142 s/h; the
+    estimate used EXP-127's 18 s/h from another project build). GPU 14 %, CPU 4 % during the fill: waiting, not computing (cause untested).
+    Sicklerville = "no clean test exists" for pin C (one-run rule). Pin GPU 3.42 of 6.
+  - EXP-2026-134 (cloud, done): one submit per 2 s window in both fill modes, so no submit storm there (front not reproduced; weak kill).
+    EXP-133's page-log times are collection times (30 s batches). EXP-2026-135 APPROVED (cap 0.8 GPU h, coordinator 08:23Z): fillTrace on the exact build.
+    Rule from tonight (coordinator 08:05Z): every GPU estimate is built from timings on the same project build.
 ## Street ponding and drains (pluvial)
 Owner: the ponding thread ("Improve street ponding under the new standard" from 11 Dec; before: "Close near-house flood gaps"; also owns shared drain settings). Record: `benchmarks/pluvial/FASTLOOP.md` (through A11), Stages 1-4 in `benchmarks/pluvial/STAGES-1-4.md`.
 

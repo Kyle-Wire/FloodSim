@@ -50,5 +50,18 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
   check('SWMM: both close with the same continuity', JSON.stringify(ea) === JSON.stringify(eb), JSON.stringify(ea)?.slice(0, 80));
 }
 
+{ // river cycle c7, EXP-2026-128: a run prepared to resume without its fill (run.warm null) gets the fill's end state and record
+  // back from the checkpoint's run part alone, before anything else is applied (app/map.js resumeCheckpoint)
+  const live = { t: 68800, warm: { hours: 22, h: new Float32Array([0, 1.25, 2.5]), hu: new Float32Array([0, 0.5, 1]), hv: new Float32Array(3), volumeIn: 1.2e6,
+    settle: { settled: false, fillH: 20, extraH: 2, history: [{ hour: 21, p95ChangeM: 0.012 }, { hour: 22, p95ChangeM: 0.011 }] } }, gauges: new Float32Array([7, 8]) };
+  const parts = await unpack(await pack(stateParts('run', captureState(live)))), rv = partsState('run', parts);
+  const fresh = { t: 0, warm: null, gauges: new Float32Array(2) };
+  applyState(fresh, { warm: rv.tree.warm }, rv.blobs);
+  const w = fresh.warm;
+  check('resume: the fill record and end state come back from the run part alone (warm was null)', w && w.hours === 22 && w.h instanceof Float32Array && w.h[2] === 2.5 && w.hu[1] === 0.5 && w.settle.history[1].hour === 22 && w.settle.settled === false && fresh.t === 0 && fresh.gauges[0] === 0);
+  applyState(fresh, rv.tree, rv.blobs);
+  check('resume: the rest of the run part then applies on top as before', fresh.t === 68800 && fresh.gauges[1] === 8 && fresh.warm.h[1] === 1.25);
+}
+
 console.log(fails ? `\n${fails} FAILED` : '\nall checkpoint tests passed');
 process.exit(fails ? 1 : 0);

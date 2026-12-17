@@ -1,0 +1,60 @@
+{
+ "project": "RT-3 01410784 A peaks rising",
+ "commit": "61f1de6",
+ "cores": 24,
+ "wallS": 860.297,
+ "results": [
+  {
+   "arm": "idle64",
+   "loaded": false,
+   "sized": false,
+   "startupS": 341.863,
+   "hourS": 301.975,
+   "fillLine": "Fill: 2 h at 3.511 m³/s before the steps (# m³ in, 610.6 s)",
+   "cpuDuring": [
+    15,
+    17,
+    15,
+    21,
+    18,
+    13,
+    15,
+    13,
+    5,
+    7,
+    68,
+    9,
+    11,
+    11,
+    9
+   ],
+   "capHit": false
+  },
+  {
+   "arm": "idleK",
+   "loaded": false,
+   "sized": true,
+   "startupS": 27.142,
+   "hourS": 18.112,
+   "fillLine": "Fill: 2 h at 3.511 m³/s before the steps (# m³ in, 45.3 s)",
+   "cpuDuring": [
+    7
+   ],
+   "capHit": false
+  },
+  {
+   "arm": "load64",
+   "skipped": "cap"
+  },
+  {
+   "arm": "loadK",
+   "skipped": "cap"
+  }
+ ],
+ "verdict": {
+  "H1_loadSlows": null,
+  "H2_sizedSpeeds": 16.67,
+  "H1": "not measured",
+  "H2": "holds"
+ }
+}

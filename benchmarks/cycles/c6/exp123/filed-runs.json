@@ -1,0 +1,90 @@
+[
+ {
+  "run": "EXP-2026-120 Pennypack",
+  "steps": 3,
+  "readings": 850,
+  "old": {
+   "ok": true,
+   "medianSpacingS": 76,
+   "maxGapS": 94
+  },
+  "new": {
+   "ok": true,
+   "why": [],
+   "medianSpacingS": 76,
+   "r2": {
+    "readings": 850,
+    "maxGapS": 94,
+    "missingS": 0,
+    "missingShare": 0,
+    "ok": true
+   },
+   "gaps": []
+  }
+ },
+ {
+  "run": "EXP-2026-121 Sicklerville",
+  "steps": 2,
+  "readings": 417,
+  "old": {
+   "ok": true,
+   "medianSpacingS": 82,
+   "maxGapS": 160
+  },
+  "new": {
+   "ok": true,
+   "why": [],
+   "medianSpacingS": 82,
+   "r2": {
+    "readings": 417,
+    "maxGapS": 160,
+    "missingS": 0,
+    "missingShare": 0,
+    "ok": true
+   },
+   "gaps": []
+  }
+ },
+ {
+  "run": "EXP-2026-122-r2 Sicklerville (not rescored)",
+  "steps": 2,
+  "readings": 776,
+  "old": {
+   "ok": false,
+   "medianSpacingS": 89,
+   "maxGapS": 540
+  },
+  "new": {
+   "ok": true,
+   "why": [],
+   "medianSpacingS": 89,
+   "r2": {
+    "readings": 776,
+    "maxGapS": 540,
+    "missingS": 489,
+    "missingShare": 0.006791666666666666,
+    "ok": true
+   },
+   "gaps": [
+    {
+     "fromS": 32500,
+     "toS": 32856,
+     "gapS": 356,
+     "inReadWindow": false
+    },
+    {
+     "fromS": 43260,
+     "toS": 43800,
+     "gapS": 540,
+     "inReadWindow": false
+    },
+    {
+     "fromS": 63120,
+     "toS": 63514,
+     "gapS": 394,
+     "inReadWindow": false
+    }
+   ]
+  }
+ }
+]

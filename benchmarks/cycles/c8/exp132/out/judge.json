@@ -1,0 +1,54 @@
+{
+ "control": {
+  "notAllowed": [
+   "books.outflow",
+   "validation.mass.surface",
+   "results.surfaceMass.outflow",
+   "results.surfaceMass.expected",
+   "results.surfaceMass.rel",
+   "results.surfaceMass.relExClip"
+  ],
+  "filesNotIdentical": [
+   "max_speed.asc"
+  ],
+  "outflowDiff": 0.29297640174627304,
+  "maxSpeed": {
+   "a": "C:/Users/kylew/Documents/FloodSim Projects/RT-3 01467048 A/runs/2026-12-17_005321/max_speed.asc",
+   "b": "C:/Users/kylew/Documents/FloodSim Projects/RT-3 01467048 A/runs/2026-12-17_014629/max_speed.asc",
+   "cells": 241205,
+   "differing": 15144,
+   "share": 0.06278476814328061,
+   "largest": 0.268,
+   "p99": 0.13,
+   "median": 0.009000000000000119,
+   "ndMismatch": 0
+  }
+ },
+ "exp131": {
+  "notAllowed": [
+   "books.outflow",
+   "validation.mass.surface",
+   "results.surfaceMass.outflow",
+   "results.surfaceMass.expected",
+   "results.surfaceMass.rel",
+   "results.surfaceMass.relExClip"
+  ],
+  "filesNotIdentical": [
+   "max_speed.asc"
+  ],
+  "outflowDiff": 0.919287109747529,
+  "maxSpeed": {
+   "a": "C:/Users/kylew/Documents/FloodSim Projects/RT-3 01467048 A/runs/2026-12-17_005321/max_speed.asc",
+   "b": "C:/Users/kylew/Documents/FloodSim Projects/RT-3 01467048 A/runs/2026-12-17_011226/max_speed.asc",
+   "cells": 241205,
+   "differing": 17279,
+   "share": 0.07163616011276715,
+   "largest": 0.314,
+   "p99": 0.092,
+   "median": 0.0040000000000000036,
+   "ndMismatch": 0
+  }
+ },
+ "exp132": "PASS (noise holds)",
+ "exp131A1": "PASS under A1"
+}

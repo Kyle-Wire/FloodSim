@@ -1,0 +1,22 @@
+{
+ "site": "01410784",
+ "stage": "p3",
+ "run": null,
+ "paused": true,
+ "why": "per-job GPU cap 3600 s reached",
+ "lastModelTime": "model time 6.3 h",
+ "checkpoint": "C:\\Users\\kylew\\Documents\\FloodSim Projects\\RT-3 01410784 A peaks rising\\runs\\_checkpoint",
+ "checkpointFiles": [
+  {
+   "file": "meta.json",
+   "bytes": 185
+  },
+  {
+   "file": "state.ckpt",
+   "bytes": 91837083
+  }
+ ],
+ "notScored": [
+  "paused partial at the GPU cap"
+ ]
+}
