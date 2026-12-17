@@ -22,6 +22,10 @@ if (near != null && near < 150) { console.error(`${id}: a waterway joins ${near}
 const up = near == null ? 1000 : Math.max(100, near - 50);
 process.env.RT_PEAKREF = path.join(here, 'peaks-a5.json');
 for (const k of ['RT_BACKWATER_DS', 'RT_STEP_ORDER', 'RT_RISE_FILL_MIN', 'RT_STEPS', 'RT_SIZE_LEVEL']) delete process.env[k];
+// A7 option (plan only until Kyle decides): --ds <D/S lengths> sets RT_BACKWATER_DS (EXP-121's switch); a tiny value leaves the
+// 2,000 m minimum below the gauge, i.e. the box ends ~1.9 km below Fairmount Dam, the pool's control. Output goes to plan-a7.json.
+const DSI = process.argv.indexOf('--ds'), DS = DSI > 0 ? process.argv[DSI + 1] : null;
+if (DS) process.env.RT_BACKWATER_DS = DS;
 const RT3CAND = path.join(RATING, 'rt3', 'candidates.json'), realRead = fs.readFileSync;
 const memRows = [{ id: 'USGS-' + id, name: pk.name, state: 'Pennsylvania', areaMi2: a3.meta.areaMi2, q2: pk.peaks.q2Cfs, from: 'EXP-2026-137 A6 (in memory, TEST)' }];
 fs.readFileSync = function (f, ...rest) {
@@ -38,11 +42,11 @@ const pl = await planSite({ id, region: 'Pennsylvania', up, curve: 'USA', role: 
 const fault = pl.noEntry ? 'the stem does not cross the app side into the box' : pl.boxCells > 20e6 ? 'over 20 M cells' : pl.crossBack ? 'the stem crosses back over the inflow cut' : pl.ringCross ? 'ring crosses itself' : sectionFault(pl);
 const stem = await mainStem(pl.gauge, geo.gridFromLonLatBox(...pl.box, 1).zone, Math.max(4, Math.ceil(pl.upM / 1000) + 2), 30);
 const ec = edgeCheck(pl, stem);
-const plan = { id, made: new Date().toISOString(), experiment: 'FloodSim/EXP-2026-137 A6', bucket: 'TEST', waived: ['area 5-400 mi² (A3)', 'structures (c): Fairmount Dam 127 m below (A6)'], peaksCounted: 'regulation-only (A5)',
+const plan = { id, made: new Date().toISOString(), experiment: 'FloodSim/EXP-2026-137 ' + (DS ? 'A7 (RT_BACKWATER_DS=' + DS + ')' : 'A6'), bucket: 'TEST', waived: ['area 5-400 mi² (A3)', 'structures (c): Fairmount Dam 127 m below (A6)'], peaksCounted: 'regulation-only (A5)',
   q2Cfs: pk.peaks.q2Cfs, up, boxCells: Math.round(pl.boxCells), downM: Math.round(pl.downM), holdMin: pl.holdMin, totalH: +pl.totalH.toFixed(2), stepsM3s: pl.steps.map(s => s[0]), fillQ: pl.fill.q, fillH: pl.fill.hours,
   peakref: pl.peakref ? { nPeaks: pl.peakref.peaks.length, directHigh: pl.peakref.directHigh } : null, fault: fault ?? null, edge: ec, ok: !fault && ec.ok };
 fs.mkdirSync(path.join(here, id), { recursive: true });
-fs.writeFileSync(path.join(here, id, 'plan-a6.json'), JSON.stringify(plan, null, 1));
+fs.writeFileSync(path.join(here, id, DS ? 'plan-a7.json' : 'plan-a6.json'), JSON.stringify(plan, null, 1));
 console.log(`${id}: ${plan.ok ? 'plan ok' : 'plan invalid: ' + (fault ?? 'edge check failed')}: ${(pl.boxCells / 1e6).toFixed(2)} M cells, down ${plan.downM} m, steps ${plan.stepsM3s.map(q => q.toFixed(1)).join(', ')} m3/s x ${pl.holdMin} min, fill ${pl.fill.q} m3/s ${pl.fill.hours} h, ${plan.totalH} h simulated`);
 if (!plan.ok || !WRITE) process.exit(plan.ok ? 0 : 3);
 const projectsDir = process.env.FLOODSIM_PROJECTS || path.join(homedir(), 'Documents', 'FloodSim Projects');
@@ -51,5 +55,5 @@ if (fs.existsSync(path.join(dir, 'project.json'))) { console.error(`"${name}" al
 fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(path.join(dir, 'project.json'), JSON.stringify(project, null, 1));
 fs.writeFileSync(path.join(dir, 'analysis.geojson'), JSON.stringify(lines));
-fs.writeFileSync(path.join(dir, 'rt1.json'), JSON.stringify({ made: plan.made, config: 'A', experiment: 'FloodSim/EXP-2026-137 A6', bucket: 'TEST', rtPeakref: 'c8/exp137/peaks-a5.json', ...pl, ring: undefined }, null, 1));
+fs.writeFileSync(path.join(dir, 'rt1.json'), JSON.stringify({ made: plan.made, config: 'A', experiment: 'FloodSim/EXP-2026-137 ' + (DS ? 'A7 (RT_BACKWATER_DS=' + DS + ')' : 'A6'), bucket: 'TEST', rtPeakref: 'c8/exp137/peaks-a5.json', ...pl, ring: undefined }, null, 1));
 console.log(`PROJECT ${name}`);
