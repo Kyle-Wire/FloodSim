@@ -15,10 +15,11 @@ const argv = process.argv.slice(2), li = argv.indexOf('--log'), LIVE = li >= 0 ?
 const say = (s) => { console.log(s); if (LIVE) fs.appendFileSync(LIVE, `${new Date().toISOString().slice(0, 19)}Z  ${s}\n`); };
 // A1 (17 Dec, Kyle card 14:43Z, after the first two failed): --a1 screens the other in-region TEST gauges into screen-a1.json
 // A2 (17 Dec, Kyle card 14:47Z, after all 7 in-region failed): --a2 screens the 13 nearby TEST gauges (vd-river-ne), nearest first
-const A1 = argv.includes('--a1'), A2 = argv.includes('--a2');
+// A3 (17 Dec, Kyle 15:54Z, Schuylkill blind test): --a3 screens 01474500 and 01474501 with ONLY the 5-400 mi² area limit waived
+const A1 = argv.includes('--a1'), A2 = argv.includes('--a2'), A3 = argv.includes('--a3');
 const A2IDS = ['01475001', '01467005', '01389765', '01387905', '01473169', '01382385', '01379773', '01379845', '01407705', '01472199', '01480015', '01408029', '01374901'];
-const IDS = A2 ? A2IDS : A1 ? ['01410820', '01467150', '01475553', '01474500', '01474501'] : ['01467087', '01467081'];
-const OUT = A2 ? 'screen-a2' : A1 ? 'screen-a1' : 'screen';
+const IDS = A3 ? ['01474500', '01474501'] : A2 ? A2IDS : A1 ? ['01410820', '01467150', '01475553', '01474500', '01474501'] : ['01467087', '01467081'];
+const OUT = A3 ? 'screen-a3' : A2 ? 'screen-a2' : A1 ? 'screen-a1' : 'screen';
 
 // the copied lines must still be screen.mjs's own
 const mine = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').replace(/\r\n/g, '\n'), theirs = fs.readFileSync(SCREEN, 'utf8').replace(/\r\n/g, '\n');
@@ -31,12 +32,17 @@ if (!block.length || missing.length) { console.error(`screen.mjs lines changed (
 const realFetch = globalThis.fetch;
 globalThis.fetch = (u, o) => (/overpass/i.test(new URL(typeof u === 'string' ? u : u.url ?? String(u)).hostname) ? Promise.reject(new Error('Overpass blocked (EXP-2026-137)')) : realFetch(u, o));
 
-const { STATE, get, all, API, CFS, FT, tmp, structuresAndP1 } = await import(pathToFileURL(SCREEN).href);
+const { STATE, get: get0, all, API, CFS, FT, tmp, structuresAndP1 } = await import(pathToFileURL(SCREEN).href);
+// A3: the monitoring location reads with drainage_area capped at 400 for screen (a) only; the true area is kept in realArea and
+// written back into the record (planSite fetches its own copy, so the build uses the true area)
+const realArea = new Map();
+const get = !A3 ? get0 : async (u) => { const loc = await get0(u); const id = /monitoring-locations\/items\/(USGS-\d+)/.exec(u)?.[1];
+  if (loc?.properties && id && loc.properties.drainage_area > 400) { realArea.set(id, loc.properties.drainage_area); return { ...loc, properties: { ...loc.properties, drainage_area: 400 } }; } return loc; };
 const { screenSite } = await import(pathToFileURL(path.join(RATING, 'screen.mjs')).href);
 const { referenceScatter } = await import(pathToFileURL(path.join(RATING, 'score.mjs')).href);
 const INV = JSON.parse(fs.readFileSync(path.join(ROOT, 'benchmarks', 'cycles', 'c5', 'inventory', 'gauges.json'), 'utf8')).gauges;
 const LIST = IDS.map(id => INV.find(r => r.usgsId === id));
-if (LIST.some(r => !r || r.bucket !== 'TEST' || !(A2 ? ['vd-river-ne'] : ['philadelphia-pa', 'camden-nj']).includes(r.region))) { console.error('exam gauges must be in-region TEST rows in c5/inventory/gauges.json (tidal ones fail screen (a))'); process.exit(2); }
+if (LIST.some(r => !r || r.bucket !== 'TEST' || !(A3 ? ['philadelphia-pa'] : A2 ? ['vd-river-ne'] : ['philadelphia-pa', 'camden-nj']).includes(r.region))) { console.error('exam gauges must be in-region TEST rows in c5/inventory/gauges.json (tidal ones fail screen (a))'); process.exit(2); }
 const DIRECT = /mid-section|acoustic doppler|adcp|current meter|mean-section|velocity/i;
 async function scatterOf(id) {      // the lines above, unchanged, in a function
   const fm = (await all(`${API}/field-measurements/items?monitoring_location_id=${id}&limit=10000&f=json`)).map(f => f.properties);
@@ -95,13 +101,14 @@ for (const [i, r] of LIST.entries()) {
   const stop = (stage, reason, deferred = false) => { e.stage = stage; e.reason = reason; e.deferred = deferred; say(`${tag} ${deferred ? 'deferred' : 'failed'} (${stage}): ${reason}`); save(); };
   try {
     const ab = await one(r, e, tag, stop);
+    if (A3 && realArea.has('USGS-' + id)) { if (e.meta) e.meta.areaMi2 = realArea.get('USGS-' + id); e.waived = { areaMi2: realArea.get('USGS-' + id), rule: '5-400 mi² (Kyle 15:54Z, A3)' }; if (ab) ab.s.drainage_area = realArea.get('USGS-' + id); save(); }
     if (!ab) continue;
     await structuresAndP1(e, r, ab.s, ab.q2, tag, stop, say, 'EXP-2026-137 (in memory, TEST)');
     save();
   } catch (err) { stop(e.reached ? { a: 'b', b: 'c', c: 'd' }[e.reached] : 'a', 'error: ' + String(err.message ?? err).slice(0, 300)); }
 }
 save();
-fs.writeFileSync(path.join(here, OUT + '.md'), `# EXP-2026-137 stage 1: EXP-2026-117's screens on ${IDS.length} TEST gauges${A2 ? ' (A2)' : A1 ? ' (A1)' : ''} (plan only; no model level compared with a measurement)
+fs.writeFileSync(path.join(here, OUT + '.md'), `# EXP-2026-137 stage 1: EXP-2026-117's screens on ${IDS.length} TEST gauges${A3 ? ' (A3, area limit waived)' : A2 ? ' (A2)' : A1 ? ' (A1)' : ''} (plan only; no model level compared with a measurement)
 
 Made ${out.made} by \`screen137.mjs\`. Measured levels are kept in screen.json only.
 

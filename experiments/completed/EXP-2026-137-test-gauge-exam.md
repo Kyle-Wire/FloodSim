@@ -5,7 +5,7 @@ Model: FloodSim (river, RT-3 rating test)
 Feature: the river level range (-0.36..+2.13 m) on the Philadelphia-area held-out (TEST) gauges: pin C's exam
 Owner: pin C thread ("Get Philadelphia river flooding to its exam")
 Date: 17 Dec 2026
-Status: Done, NO CLEAN TEST EXISTS in region (7 gauges) or nearby (A2, 13 gauges), 17 Dec 2026. Rule written and pushed before any TEST gauge was screened.
+Status: NO CLEAN TEST EXISTS in region (7 gauges) or nearby (A2, 13 gauges), 17 Dec 2026; A3 (Schuylkill, area limit waived) open on Kyle's word. Rule written and pushed before any TEST gauge was screened.
 
 Flood type (FloodSim only): river
 Champion commit: FloodSim main (includes PR 129); runs on the commit each stage records (resume and estimates only on that build)
@@ -170,3 +170,15 @@ The 5 (b) fails are the only ones the EXP-118 counted-peaks route (Pennypack's D
 is a new rule, Kyle's call.
 
 **Kyle (card 17 Dec 14:56Z): "Close pin C".** The peaks route is not taken. Pin C closed: DEV exit met (Pennypack +1.43 m, Sicklerville +0.17 m), no clean held-out test exists at any of 20 TEST gauges (in region and near), river frozen at this state until 28 Jan 2027.
+
+## Amendment A3 (17 Dec 2026, ~16:05Z; Kyle 15:54Z: "it should work for the Schuylkill ... might as well"; written before the screen)
+
+A blind test on the Schuylkill. Gauges 01474500 (at Philadelphia, above Fairmount Dam) and 01474501 (near 30th Street), both
+TEST and unspent; they failed only screen (a)'s 5-400 mi² drainage-area limit (1,893 / 1,890 mi²) and never met (b)-(d).
+`screen137.mjs --a3`: ONLY the area limit is waived (the screen reads the area as 400 for that one check; the true area is
+recorded and the build uses it). (a)'s datum, accuracy and tidal checks, (b), (c) and (d) are unchanged. Expected: 01474501
+fails (a) as tidal; 01474500 likely fails (c) on Fairmount Dam just below the gauge. A further waiver (for example the dam as the
+pool's control, kept as lidar ground) would be a new amendment on Kyle's word, written before any build. If a gauge passes,
+stages 2-4 run unchanged; a box over 20 M cells at 2 m comes back to Kyle with its size before any GPU. Pass line unchanged.
+The result is labelled "TEST, area limit waived". Prediction: no Schuylkill gauge passes the unchanged (c); if one does, median
+e -0.2 to +0.8 m (inside band80).
