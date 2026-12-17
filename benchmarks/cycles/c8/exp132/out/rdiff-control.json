@@ -1,0 +1,11 @@
+{
+ "a": "C:/Users/kylew/Documents/FloodSim Projects/RT-3 01467048 A/runs/2026-12-17_005321/max_speed.asc",
+ "b": "C:/Users/kylew/Documents/FloodSim Projects/RT-3 01467048 A/runs/2026-12-17_014629/max_speed.asc",
+ "cells": 241205,
+ "differing": 15144,
+ "share": 0.06278476814328061,
+ "largest": 0.268,
+ "p99": 0.13,
+ "median": 0.009000000000000119,
+ "ndMismatch": 0
+}
