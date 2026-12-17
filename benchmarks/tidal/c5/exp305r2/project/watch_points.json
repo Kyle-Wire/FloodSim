@@ -1,0 +1,40 @@
+{
+ "points": [
+  {
+   "name": "Beach 35 St sensor (A5 5 m)",
+   "lon": -73.7678,
+   "lat": 40.5966,
+   "radiusM": 5
+  },
+  {
+   "name": "J216 grate cell 911532",
+   "lon": -73.7678982,
+   "lat": 40.5963352,
+   "radiusM": 1
+  },
+  {
+   "name": "J216 grate cell 929659",
+   "lon": -73.7678179,
+   "lat": 40.5961993,
+   "radiusM": 1
+  },
+  {
+   "name": "J225 grate cell 882547",
+   "lon": -73.7678115,
+   "lat": 40.5965505,
+   "radiusM": 1
+  },
+  {
+   "name": "J225 grate cell 876514",
+   "lon": -73.7677279,
+   "lat": 40.5965947,
+   "radiusM": 1
+  },
+  {
+   "name": "J303 grate cell 853617",
+   "lon": -73.7670749,
+   "lat": 40.5967589,
+   "radiusM": 1
+  }
+ ]
+}

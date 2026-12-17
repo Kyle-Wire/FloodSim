@@ -1,0 +1,36 @@
+{
+ "grid": {
+  "crs": "EPSG:32618",
+  "zone": 18,
+  "x0": 603552,
+  "y0": 4494352,
+  "x1": 604760,
+  "y1": 4495432,
+  "dx": 1,
+  "nx": 1208,
+  "ny": 1080,
+  "rowOrder": "north-up"
+ },
+ "curb": 0,
+ "stats": {
+  "buildings": 1444,
+  "roads": 201,
+  "soilUnits": 21,
+  "buildingArea": 156502,
+  "roadArea": 156814,
+  "curb": 0
+ },
+ "waterways": [
+  {
+   "kind": "tidal_channel",
+   "name": "Norton Basin",
+   "n": 5
+  },
+  {
+   "kind": "tidal_channel",
+   "name": "Little Bay",
+   "n": 4
+  }
+ ],
+ "nlcd": true
+}

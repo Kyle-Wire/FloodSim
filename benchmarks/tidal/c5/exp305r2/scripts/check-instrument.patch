@@ -1,0 +1,21 @@
+diff --git a/app/map.js b/app/map.js
+index 8fe16aa..6c7975b 100644
+--- a/app/map.js
++++ b/app/map.js
+@@ -127,7 +127,7 @@ let runGen = 0; // never reset: stopRun clears `run`, so a fresh run must not re
+ const ws = { last: null, busy: null }; // the area's watershed, once traced
+ 
+ // ------------------------------------------------------------------ WebGPU
+-async function initGPU() {
++async function initGPU() { device = { limits: { maxStorageBuffersPerShaderStage: 10, maxStorageBufferBindingSize: 2 ** 31, maxBufferSize: 2 ** 31 } }; setEngine(false, 'build-only stub: no GPU'); return;
+   try {
+     if (!navigator.gpu) throw new Error('WebGPU not available in this browser');
+     const a = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+@@ -4834,6 +4834,7 @@ const projects = initProjects({ capture: captureProject, layer: () => infra.laye
+   else if (pf) projects.open(pf).then(built).then(required).then(() => batchUI.opened({ auto: qp.get('batch') === 'run' })).then(st => { window.__batchDone = { ok: true, study: st }; })
+     .catch(e => { log('Opening the project failed: ' + e.message, 'err'); window.__batchDone = { ok: false, error: e.message }; });
+ }
++window.__t305 = { makeNetwork, toINP, utilityData, get run() { return run; }, get model() { return model; } };
+ window.__floodsim = { batchUI, analyzeRecord, eadFamily, checksOf, loadSaved, damageAssets, saveCheckpoint: () => saveCheckpoint(run), resumeCheckpoint: () => resumeCheckpoint(run), get run() { return run; }, get model() { return model; }, nc, rollLive, captureProject, get records() { return records; }, map, setArea, infra, design, projects, buildPackage, runFiles, rasFiles, reportUI, compareUI, runWindowPair,
+   // emulator studies driven headless (tools/emulator-runs.mjs): one training run with overrides, the parameters on offer, a design's build log
+   runAt, emuParams, designLog: (scName, values) => designAt(scName, values).log }; // console debugging

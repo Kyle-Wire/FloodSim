@@ -1,0 +1,5 @@
+a00fe326c048d04c  17597447 bytes  ck01/state.ckpt  t=28042
+8622a9cd7ae840c3  17107843 bytes  ck02/state.ckpt  t=57982
+0e7ea6873dad1b4a  17134410 bytes  ck03/state.ckpt  t=84152
+2f7c887ad0fb7461  18794071 bytes  ck04/state.ckpt  t=112982
+7bb3ea85057ace8c  18514255 bytes  ck05/state.ckpt  t=139952
