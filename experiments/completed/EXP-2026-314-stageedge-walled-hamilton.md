@@ -26,3 +26,18 @@ Replaces the rethink of EXP-311 (compound EXP-521: on edgemere's free-outflow si
    Cheaper test considered: CPU-only ratio from a checkpoint (as 521) answers (i) but not (ii)-(iii); the flip needs (ii).
 
 ## Result (append only, never edit the lines above)
+
+16 Dec 2026, run FLOOD-NYC-20261216-0005, FloodSim 0dd24fb, 2709 s GPU (E0 1515 s, E1 1194 s; cap 3600 s). Details:
+benchmarks/tidal/c4/exp314/README.md. (i) Off already 100 % of scored stage cells within 0.98-1.02 at the first
+checkpoint (on identical): "no ghost on this box", pass line read on (ii)-(iii). (ii) All 5 scored sensors' A5 peak
+reads E1 - E0 = 0.00 in. (iii) Combined books -0.020 % both runs. (iv) Closed vs free (EXP-304 TR2): <= 0.03 in.
+Reading by the written rule: PASS. Caveat: stageEdge changed nothing measurable (max depth identical in every cell;
+ghost ratios identical in every cell at 4 states incl. near high water, where off has 94 % of edge cells in band);
+Core to check the branch acts on this box's stage cells before citing it as a ghost fix.
+
+Owner's reading (tidal cycle 4, 16 Dec ~23:15Z): PASS by the written rule, on (ii)-(iii). Prediction (i) was wrong: off
+showed no ghost at low tide (I expected >= 1 % out of band). The ghost ratios are SwiftShader WebGPU against the fp64 CPU
+on saved checkpoints, as in EXP-521, not the RTX card. Near high water 6 % of edge cells sit out of band with the flag
+off AND on, identically, so that spread is not the outer-ghost case stageEdge treats. stageEdge is safe for tidal on
+this box (reads and books unchanged), and this run says nothing about whether it fixes ghosts. Chart: project files
+flood-tidal/17-exp314-stageedge-walled-hamilton.png.

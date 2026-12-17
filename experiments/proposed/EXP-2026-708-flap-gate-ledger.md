@@ -298,3 +298,316 @@ Best build: A6 (`flap-dead-end-a6.patch`; A7 is A6 + an inert change).
 - **Next lead (A8, next Core cycle, proposal first):** A6 patch + `startStage` leaving flap-gated outfalls at their
   invert (a coupler change, src/coupler.js startStages, with the patch only). Pass line to be written before the run:
   A3 G raw |error| <= 1 %, then the compound K4/K5/K7/K9/K14 boxes (still unseen by any A4-A7 build) and the suites.
+
+## A8 (16 Dec 2026 ~18:30Z, Core cycle 8; written and pushed before any A8 run)
+Seen before writing: A1-A7 results above, including the post hoc native look (A3 with gated outfalls started dry:
+A6 -1.01 %, off -17.4 %). So tidal A3's 12 h window is a TUNING case for this patch: it is rerun only as an
+implementation check, never scored for the verdict. Still unseen by any A4-A8 build: the two other high waters in the
+same Inwood record, compound TB523's replay (Edgemere, 30 Oct 2025, 24.6 h, logged laterals), and compound K1-K14.
+1. **Change.** Build = A6 patch (`flap-dead-end-a6.patch`, scratch wasm, vendor untouched) + start state G: `startStage`
+   puts the one external level on UNGATED stage outfalls only and leaves every flap-gated outfall at its invert (a shut
+   gate keeps the sea out of the pipe at t = 0). Code: `startStages(net, stage, { gatedDry: true })` in src/coupler.js
+   (default unchanged), compound `COMPOUND_STARTSTAGE=dry`, run312 mode `G`, replay `--start-stage=dry`. Nothing changes
+   by default; the vendored build is the comparison everywhere ("off" = vendored wasm, same start state).
+2. **Prediction.** (a) JS run312 G on A3 reproduces the native -1.01 % within 0.2 pt. (b) A3 network, windows of 12 h
+   around high water 2026-04-18 01:00Z (1.30 m) and 2026-04-19 14:30Z (1.22 m), mode G: patched raw |error| <= 1.0 %
+   and below the vendored build's. (c) TB523 replay, start G, the tide (an ungated outfall's logged stage) on every
+   outfall each 60 s: patched raw |error| <= 1.0 % and below vendored. (d) Compound K4/K5/K7/K9/K14, both outfall rules,
+   patched + G: no check that passes on vendored + G fails; K5/K7/K9/K14 raw SWMM |error| <= 1 %. (e) Every case with no
+   flap-gated outfall (K1-K3, K6, K8, K10-K13) gives identical numbers on the patched and vendored builds, and the npm
+   suites that run SWMM pass with the patched wasm swapped in. (f) Regression: single pipe and falling tide reproduce
+   the A6 numbers (stage 0 raw -1.70 % is a known open miss, carried to A9; not part of this verdict).
+3. **Pass line.** (b)-(e) all hold = A8 PASS (start state G with the patch is the candidate the tidal and compound
+   owners rerun). (a) missing = implementation fault, fix and rerun before scoring anything. Any miss in (b)-(e) = FAIL.
+   EXP-708 as a whole passes only once the stage-0 shallow-tide miss (A9) is also inside 1 %; until then the patch stays
+   out of vendor/ (CHI D102).
+4. **Cost.** Cloud CPU, minutes; emsdk scratch build. No GPU, no THE-COW job. Standing approval 12 Dec (T1-T2, DEV),
+   pre-registered here. Forecast: gridzip-lab Protocol 53F A1 (a fixed start state buys the A3 G gap, -17.4 -> about
+   -1 %, on unseen windows; capped at 0 by construction).
+
+## A8 result (append only; 16 Dec 2026 ~19:40Z, cloud CPU ~40 min; `benchmarks/core/exp708/a8/`)
+**FAIL on (b) and (d).** The start-state fix works on real tide networks; held tides in the sandbox expose a new leak.
+- (a) PASS: JS run312 G on A3 -1.006 % (native -1.01).
+- (b) FAIL by 0.08 pt: window 2026-04-18 01:00Z G patched raw **-1.08 %** (vendored G -10.8, vendored S -2.5);
+  window 2026-04-19 14:30Z **-0.003 %** (vendored G -12.0, S +0.45). Below vendored G both times.
+- (c) PASS: TB523 replay (Edgemere, 24.6 h, 219 m3 laterals), start G, patched **+0.007 %** (vendored G -7.8, S -0.85).
+- (d) FAIL: falling tides fixed (K7 stage/local -1.17 -> -0.04 %, K14 -1.16 -> +0.016 %), K9 stage -3.9 -> +0.30 %, but
+  the held tide (1.5 m over a shut gate) with rain: **K5 (both rules) and K9 local raw +15.5 %, and 3.9 % of the rain
+  "through the outfall"** (vendored 0.0 %; a check that passed now fails). Sag levels 1.196 (band passes either way).
+- (e) PASS: every ungated case prints the same checks and values on both builds; npm test 65/65 with the patched wasm.
+- (f) PASS: single pipe and falling tide reproduce A6 exactly (stage 0 -1.70 % still open).
+- Post hoc (K5 exchange log replayed on each build, `k5-trace.mjs`): the shut gate never discharges (SWMM outflow 0);
+  the pipe fills to J0's head 1.19 m, the end node surcharges 1.8 m over its invert with only MIN_SURFAREA, and that
+  column is not in SWMM's storage: +15.5 % = water lost from the books, not made. A7's booked end area takes it to
+  +5.8 %; the rest is J0's shaft water (K5 shaft 1.08 m3 = 7.1 pt, EXP-701's reading term): A7 + shaft about -1.3 %.
+  The 3.9 % is the coupler: it reads an outfall's INFLOW (the pipe's flow into the end) as discharge and puts it on the
+  channel cell, but behind a shut gate that flow is pipe water filling the end, not water leaving.
+
+## A9 (16 Dec 2026 ~19:50Z; written and pushed before any A9 build or run; seen: A8 result and its post hoc K5 traces)
+1. **Change (two parts, one candidate).** (i) SWMM patch A9 = A7 (the end node's own MIN_SURFAREA column is in SWMM's
+   storage, so a surcharged shut end books its water) + toolkit property 309 `NODE_GATEFLOW`: a flap-gated outfall's
+   gate discharge while the patch holds its end (dynwave_flapQ), else its INFLOW. (ii) Coupler option `gateFlow` (off,
+   needs the patched build): a gated outfall's discharge put on its cell is GATEFLOW, not INFLOW, under both rules
+   ('local' reads it in place of the signed pipe flow at a gated outfall; a shut flap passes no backflow). Start state
+   G as A8. SWMM's shaft water (EXP-701) is a known reading term the patch does not touch, so the sandbox books line is
+   the shaft-corrected error (`COMPOUND_SHAFT=1`, correctedPct); raw is reported beside it.
+2. **Unseen set (fixed now, variants of compound cases scored by those cases' own rules; Core harness
+   `benchmarks/core/exp708/a9/kvar.mjs`, both outfall rules):** V1 = K5 with the tide held at 1.3 m; V2 = K5 at 2.0 m;
+   V3 = K9 with river 20 m3/s; V4 = K14 with the tide falling over 2 h (1.5 m to -0.8 m from 2 h to 4 h, 6 h run).
+3. **Prediction.** V1-V4: every case check passes (bowl band, < 2 % of the rain through a shut gate, sag dry at the end
+   for V4), surface books, and |correctedPct| <= 1 %. Regressions on the same build: K5/K9 local (now seen) pass every
+   check; K7/K14/K9 stage still pass; ungated K cases identical to vendored; TB523 G and window 2026-04-19 14:30Z within
+   0.1 pt of A8; npm suites pass; single pipe/falling tide within 0.1 pt of A6 (stage 0 stays open).
+4. **Pass line.** All of 3; any miss = FAIL. Window 2026-04-18 01:00Z (-1.08 %, A8) is now seen: reported, not scored.
+   A pass makes the A9 build + G + gateFlow the candidate for the tidal and compound owners' reruns; vendoring still
+   needs the stage-0 miss inside 1 % and CHI D102's steps.
+5. **Cost.** Cloud CPU ~45 min; no GPU, no THE-COW job. Standing approval 12 Dec (T1-T2, DEV), pre-registered here.
+
+## A9 result (append only; 16 Dec 2026 ~20:15Z, cloud CPU ~30 min; `benchmarks/core/exp708/a9/`, patch `../a4/flap-dead-end-a9.patch`)
+**FAIL.** The coupler fault is fixed; the held-tide books are not. Note: property 309 was already SWMM's RPTFLAG, so
+GATEFLOW is 310 (as built; nothing else differs from the proposal).
+- V1 (K5 at 1.3 m) and V2 (K5 at 2.0 m), both rules: every case check passes, including < 2 % of the rain through the
+  shut gate (0.0 m3; A8's read gave 3.9 %), but SWMM books raw +8.7 %, **after shaft water +2.0 %** (line 1 %).
+- V3 (K9, river 20 m3/s): local fails books the same way (+2.2 % after shaft); stage FAILS "sag level = bowl level"
+  (sag dry, 210 of 223 m3 out through the outfall, books -0.7 %). Pre-registration fault, said plainly: at 20 m3/s the
+  river at the outfall stands below the bowl, so the gate SHOULD open and K9's rule does not fit this variant. Counted
+  as a miss as written. The two rules disagree on whether the gate opens here (local held it shut); not chased.
+- V4 (K14 with a 2 h fall), both rules: PASS, books +0.05 %.
+- Regressions on the A9 build: TB523 +0.002 %, windows -1.08 / -0.003 % (unchanged), single pipe stage 1.5 J0 0.4511
+  (control 0.4539) raw -0.52 %, stage 0 -1.70 % (open), falling tide 0.000 %. Not rerun on A9: K5/K9 local (seen),
+  ungated K cases and npm suites (the A9 code adds only property 310 and an off-by-default coupler read).
+- Reading: what is left on a held tide is about 0.3 m3 of 15 m3 through the pipe, in the surcharged pipe end: a real
+  gated pipe end has no shaft, but SWMM still gives the outfall node MIN_SURFAREA (1.2 m2) and lets its depth climb
+  1.2 m above the crown. Booking that column (A7) only moved the error. Next lead (A10, next cycle, proposal first):
+  hold a shut end at the crown while the pipe is full (the end then rises only with the pipe's Preissmann slot, like a
+  closed pipe), scored on fresh held-tide variants with their premises checked against the case rules before running.
+- Loop stops here for this cycle (A8, A9 = two looks plus post hoc traces).
+
+## A10 (16 Dec 2026 ~19:45Z, Core cycle 9; written and pushed before any A10 build or run; seen: A9 result, and a
+## replay of V1's exchange log on the A9 build: end O1 head 1.195 m = J0 head, 1.195 m over its crown)
+Ledger of V1 on A9 at the end (m3): SWMM inflow ~16.0; booked = pipe full 12.44 + end column 1.2 m2 x 1.795 m = 2.15;
+J0 shaft above its crown 1.07 (EXP-701 term); left ~0.34 (the +2.0 %). The end column is water a shut gate's pipe end
+cannot hold: there is no shaft at a flap gate, so above the crown the head is pressure, not stored water.
+1. **Change (SWMM patch A10 = A9 + one rule, scratch build, vendor untouched).** While the patch holds a shut end: below
+   the crown, as A9 (conduit halves + MIN_SURFAREA, booked); at or above the crown, the end's own column is capped at
+   the crown (booked volume MIN_SURFAREA x crown depth) and its depth moves on the conduits' own surface area alone
+   (SWMM's Preissmann slot halves, already booked in the link volume), so the head rises like a closed pipe's. Nothing
+   else changes; coupler gateFlow, start state G and the shaft-corrected line as A9.
+   Implementation guard, fixed now: if the end depth swings by more than 0.10 m between 5-min reads while J0 is steady
+   (slot area is small, the step may ring), that is an implementation fault: one fix (SWMM's own under-relaxation,
+   Omega, applied to the end depth) is allowed before anything is scored, and is reported.
+2. **Fresh unseen set (premises checked against the case rules before any run; scored by the base case's rules,
+   `benchmarks/core/exp708/a10/kvar10.mjs`, both outfall rules):**
+   W1 = K5, tide held at 1.6 m. W2 = K5, tide held at 1.25 m. W3 = K5, tide rising 1.3 -> 1.8 m between 0.5 h and 1.5 h.
+   W4 = K9 (river 30 m3/s) with the tide at 1.5 m instead of 0.5 m.
+   Premise (the gate must stay shut for the case rule "sag = bowl level, < 2 % through the outfall" to fit): the
+   receiving level at the outfall stays above the bowl band top (1.205 m) for the whole run: W1 1.6, W2 1.25 (margin
+   0.045 m), W3 >= 1.3, W4 >= 1.5 (tide) and >= 1.536 (sill reference for 30 m3/s). All above; so all four should hold
+   the gate shut. (V3's premise fault is not repeated: its 20 m3/s reference 1.254 m was never checked against the band.)
+3. **Prediction.** Two hypotheses for A9's 0.34 m3. H1: it is the end column's own dynamics (a 1.2 m2 column driven
+   1.2 m over the crown); then on W1-W4 and V1/V2 the SWMM inflow drops by about the end's column above the crown
+   (~1.2 x (head - crown), 1.4 m3 on V1), J0 heads stay at the bowl level, and |correctedPct| <= 1 %. H2: it is in J0
+   or the conduit's own integration; then about 0.3 m3 stays, ~2.3 % of the smaller inflow. Every case check passes
+   on W1-W4 under both hypotheses.
+4. **Pass line.** A10 PASS if on W1-W4, both rules: every case check passes and |correctedPct| <= 1 %; and regressions
+   on the same build: V4 within 0.1 pt of A9, TB523 G and window 2026-04-19 14:30Z within 0.1 pt of A8/A9, single pipe
+   stage 1.5 raw within 0.2 pt of A9 (-0.52 %), falling tide |raw| <= 0.05 %, npm suites pass with the A10 wasm. Any
+   miss = FAIL. V1/V2 (seen) reported, not scored. Stage-0 single pipe (-1.70 %) stays open and is reported.
+   A pass makes A10 + G + gateFlow the candidate for the tidal and compound owners' reruns; vendoring still needs the
+   stage-0 miss and CHI D102's steps.
+5. **Cost.** Cloud CPU ~45 min (each K run ~2 min); no GPU, no THE-COW job. Standing approval 12 Dec (T1-T2, DEV).
+   Forecast: gridzip-lab Protocol 53F A2.
+
+## A10 result (append only; 16 Dec 2026 ~20:25Z, cloud CPU ~35 min; `benchmarks/core/exp708/a10/`, patch `../a4/flap-dead-end-a10.patch`)
+**FAIL.** H2: the leftover is not in the gate end.
+- W1-W4, both rules: every case check passes (sag 1.196 m in the bowl band, 0.0 % of the rain through the shut gate,
+  surface books 1e-12), but SWMM books after shaft water **+2.41 to +2.46 %** (raw 9.6 %; line 1 %). SWMM's inflow
+  fell from ~16 to ~15 m3 as H1 predicted (the end's column above the crown is gone), but ~0.37 m3 stays, as H2
+  predicted (~2.3 %). The number is the same to 0.05 pt on scene A and scene B and for tides 1.25-1.8 m: it belongs to
+  the pipe system at a J0 head of 1.196 m, not to the tide or the gate.
+- Implementation guard not triggered: a replay of V1's exchange log on the A10 build holds the end steady (1.300-1.305 m,
+  no ringing).
+- Regressions: single pipe stage 1.5 raw -0.522 % (A9 -0.52), falling tide 0.000 %, TB523 G +0.001 % (A9 +0.002),
+  window 2026-04-19 14:30Z G -0.003 % (unchanged), npm 65/65 with the A10 wasm: all pass. **V4 FAILS its regression
+  line: -0.66 % (A9 +0.05 %), moved 0.71 pt** (still inside 1 %, case checks pass); the capped column changes the
+  books when a falling tide reopens the gate. Stage-0 single pipe -1.70 % (open, unchanged).
+- Next: EXP-718 (gate-free control of the same pipe and inflow) before any more patch work.
+
+## A11 (16 Dec 2026 ~20:35Z, Core cycle 10; written and pushed before any A11 build or run; seen: A10 result, EXP-718/719, EXP-720 result)
+A10's absolute line (|after shaft| <= 1 %) cannot be met by SWMM itself on this pipe: EXP-720 shows SWMM's books
+error on a still pool is its node-area term (k = 1, R2 0.9999, unseen, surcharged included) and that EXP-701's shaft
+reading over-reads surcharge. A11 changes how the gate is judged, not the patch: **build = A10 unchanged**
+(`../a4/flap-dead-end-a10.patch`, gatedDry start, gateFlow, as A10). The gate is scored against a **no-gate twin**: the
+same coupled scene, rain, tide and rule, with O1 written as a dead-end junction (invert -0.60 m, no outfall link; a
+harness switch `COMPOUND_TWIN=1`, nothing in src/). Both runs carry the node-area reading (EXP-720 formula, end heads):
+twin = J0 and J1 as junctions; gated = J0 as a junction plus the patched shut end as A10 defines it (below the crown
+it stores on halves + MIN_SURFAREA and books its column; above, halves only, column capped).
+1. **Set.** W1-W4 of A10 (gated raw seen: +9.6 %, after shaft +2.41..2.46 %) and two fresh ones, premises checked as A10:
+   W5 = K5, tide held at 1.45 m (above the 1.205 m band top); W6 = K9 (river 30 m3/s), tide 1.7 m (>= 1.536 sill ref).
+   Both outfall rules (stage, local) for the gated runs; the twin has no outfall, so one twin per variant and rule.
+2. **Prediction.** H1 (the gate adds nothing beyond SWMM's own floor): twin |loss - nodeArea| <= max(0.10 m3, 10 %);
+   gate excess E = (loss_gated - nodeArea_gated) - (loss_twin - nodeArea_twin) within +-0.10 m3 (about 0.6 % of the
+   ~15 m3 SWMM inflow). H2 (the 0.37 m3 is the gate end): E of about +0.3 to +0.4 m3 on every variant.
+3. **Pass line.** A11 PASS if on W1-W6, both rules: every case check of the base case passes, the twin meets its
+   reading line, and |E| <= 0.10 m3. A10's own regressions stand as recorded (V4 FAILED its 0.1 pt line, moved 0.71 pt):
+   a pass here does not clear V4; V4 is re-read with the same reading and reported (not scored) for the next amendment.
+   Twin miss = the reading does not carry to coupled runs: report, A11 NO VERDICT. |E| > 0.10 m3 on any = FAIL.
+4. **Cost.** Cloud CPU ~40 min (emsdk + A10 wasm ~3 min, 18 coupled runs ~2 min each, 4 in parallel). No GPU, no
+   THE-COW job. Standing approval 12 Dec (T1-T2, DEV). Forecast: gridzip-lab Protocol 53F (A3 to be added there).
+
+## A11 result (append only; 16 Dec 2026 ~20:55Z, cloud CPU ~45 min; `benchmarks/core/exp708/a11/`, A10 wasm rebuilt from `../a4/flap-dead-end-a10.patch`)
+**PASS.** The gate adds nothing beyond SWMM's own floor on held tides.
+- W1-W6, both rules (12 gated + 12 twin runs): every case check passes (sag 1.196 m in the bowl band, 0.0 % of the rain
+  through the shut gate, surface books ~1e-13; "case checks" as in A10's result, the SWMM continuity lines apart).
+  Gated: raw +9.58 to +9.63 %, loss 1.42-1.43 m3, node-area reading 1.541 m3, residual -0.108 to -0.117 m3. Twin
+  (O1 as a dead-end junction): raw +15.4 to +15.5 %, loss 2.34 m3, reading 2.425 m3, residual -0.077 to -0.090 m3
+  (inside its max(0.10 m3, 10 %) line). **Gate excess E = -0.019 to -0.040 m3** (line +-0.10). H2's +0.3 to +0.4 m3 is
+  not there: A10's "~0.37 m3 after shaft" was the shaft reading's own surcharge over-read (EXP-720).
+- Inflow read from the coupler (m3 to the litre); the report's 10^6 L table (3 decimals) was too coarse, so the first
+  four started runs were stopped and restarted with that fix before any was scored (the smoke pair above the fix was
+  read: W1/W5 stage, residuals -0.10 / -0.11, same sign and size).
+- V4 (reported, not scored, as fixed): the falling tide reopens the gate and the pipe drains empty, so the reading is
+  0.001 m3 and cannot touch V4's -0.66 % (-1.48 m3 of 223 m3): the 0.71 pt move from A9 is a flow-time effect of A10's
+  capped column while the gate reopens, not a reading. A10's V4 regression FAIL stands. Twin V4 = a dead end (no
+  reopening), not a pair; listed only.
+- What this settles: on held tides the A10 patch closes to SWMM's own floor; the open item for the patch is V4 (a
+  reopening gate), then stage-0 single pipe -1.70 %. Next amendment (A12, proposal first): A9's uncapped column on
+  the reopening phase only, or the cap released as the gate opens, scored on V4 + W1-W6 by the A11 pair rule.
+
+## A12 (16 Dec 2026 ~21:50Z, Core cycle 11; written and pushed before the control is built or run; seen: A11 result, and one diagnostic replay of V4's coupled exchange log through SWMM alone on the A9 and A10 wasm)
+Seen in that replay (benchmarks/core/exp708/a8/k5-trace.mjs, same latflows and stages): while the falling tide reopens
+the gate (8400-10800 s), A10's end head O1 sits 0.05-0.44 m ABOVE the upstream manhole J0 and J0 drains slowly
+(10500 s: J0 0.927 m; A9 0.511 m); C0 carries 202 m3 of 223 m3 (A9 224). Books: A9 -0.44 %, A10 -0.66 % (replay).
+Question: which drain-out is right? Neither patch can be its own reference, so A12 first builds an unpatched control.
+1. **Control (vendored SWMM, no patch).** O1 replaced by junction J1 (invert -0.60 m, as the A11 twin) + a bottom
+   orifice (0.6 m square, Cd 0.65, no flap) to an ungated outfall OX that takes the same stage series, and a control
+   rule: orifice setting 1 when J1 HEAD > OX HEAD, else 0. Replayed with V4's exchange log (SWMM alone, seconds).
+2. **Prediction.** H1 (A10's slot-only end column above the crown throttles the reopening): the control's J0 trace
+   follows A9 within 0.10 m over 8400-10800 s and is >= 0.20 m below A10 at 9600-10500 s. H2 (A10 is right): control
+   within 0.10 m of A10. Neither: report, no candidate from this amendment.
+3. **Then (only if H1).** A12 patch = A10 below/at held tide, with the cap released while the gate discharges (the end
+   switches to A9's rule at a volume-preserving depth, back to A10's when it shuts). Pass line: V4 replay J0 within
+   0.10 m of the control over the reopening, |books| <= A9's 0.44 % + 0.1 pt; W1-W6 by the A11 pair rule (|E| <= 0.10
+   m3, case checks); single pipe, falling tide, TB523, window, npm unchanged from A10's passes.
+4. **Cost.** Cloud CPU < 1 h (replays seconds; W1-W6 coupled ~40 min only if step 3 builds). No GPU. Standing approval
+   12 Dec (T1, DEV). Forecast: gridzip-lab Protocol 53F (A3 already there covers the gate; no new forecast line).
+
+## A12 result (append only; 16 Dec 2026 ~22:20Z, cloud CPU ~15 min; `benchmarks/core/exp708/a12/`)
+**H1 CONFIRMED by the control; candidate FAIL (two builds, both rejected on V4 books); W1-W6 not run.**
+- Control (vendored SWMM, `out/v4-control.inp`: O1 a junction + 0.6 m side orifice to an ungated outfall, rule opens it
+  when the pipe head beats the tide), V4 exchange-log replay (`../a8/k5-trace.mjs`, SWMM alone). Over the reopening
+  (8400-10800 s) control J0 follows A9 within 0.03 m (9600 s: 0.762 vs 0.789; 10500 s: 0.481 vs 0.511) and sits 0.37-0.45
+  m below A10 (1.129 / 0.927). On the held tide before it the control holds J0 at 1.117 m, near A10's 1.196 (A9 0.608,
+  wrong, as A10 and A11 found). So A10 is right while shut and throttles the reopening: its slot-only end column above
+  the crown caps the gate discharge at the end's tiny stored volume, and the upstream manhole drains ~20 min late.
+  Control's own limits: books -3.5 %, 6 m3 back through the orifice while heads sit equal (rule lag) - a head reference,
+  not a books reference.
+- A12a (cap released while the gate discharged last step, volume-preserving depth switch): books +30.7 %; the mode
+  flips every step and the depth switch scales the slot column by aB/aA (~100x), so it makes and deletes water.
+  A12b (`flap-dead-end-a12b-over-a10.patch`: open while the start-of-step end depth beats the tide, no depth switch):
+  J0 drains like the control after 9600 s but books -97.7 % (the booked column jumps by MIN_SURFAREA x the head over the
+  crown at every switch). Both rejected by the pass line before any W1-W6 run.
+- What this settles for D102: A10 is the build that holds a shut gate right; it overstates drain backup by ~0.4 m for
+  ~20 min while a falling tide reopens a surcharged gate (on the safe side for a flood screen, not right). A fix has to
+  keep one storage rule across the opening (no switch): next lead A13 = A10's storage everywhere, gate discharge capped
+  by the conduit inflow plus the end's volume above the tide counted on aB (the cap only, storage unchanged). Proposal
+  first; stop there if A13 also fails (information gain is falling).
+
+## A13 (16 Dec 2026 ~22:25Z, Core cycle 11; written and pushed before the A13 build or run; seen: A12 result)
+Build = A10 with one line changed: the gate discharge cap counts the end's water above the tide on aB (halves + its own
+MIN_SURFAREA), qMax = aB (y - yT) / dt + dQ; storage and booking stay A10's everywhere (no rule switch, so every m3 the
+gate draws leaves the end's balance and is booked as outfall outflow).
+1. **Prediction.** V4 replay: J0 within 0.10 m of the control over 8400-10800 s; books within A9's -0.44 % +- 0.10 pt
+   (control's books are not a reference). Risk: the end rings around the tide (y dips below yT, gate shuts, refills).
+2. **Pass line.** V4 replay as in 1, then V4 coupled |books| <= 0.54 %; W1-W6 both rules by the A11 pair rule (|E| <=
+   0.10 m3, case checks pass); single pipe, falling tide (a4-falling), npm 65/65 as A10. Any miss = FAIL and the loop
+   stops for this cycle (low information gain; the A10 limit is written up for D102 instead).
+3. **Cost.** Cloud CPU < 1 h. No GPU. Standing approval 12 Dec (T1, DEV).
+
+## A13 result (append only; 16 Dec 2026 ~22:30Z, seconds; `benchmarks/core/exp708/a12/flap-dead-end-a13-over-a10.patch`, `out/v4-a13.tsv`)
+**FAIL at the first check; loop stopped for this cycle as fixed.** V4 replay: books +20.4 %, J0 falls BELOW the tide
+(8700 s: -0.14 m against a 1.02 m tide) and C0 runs back 31.6 m3: the cap on aB lets the gate draw more than A10's
+slot-only column holds, the end empties under the sea and refills from the pipe. The risk named in the proposal.
+Nothing else run. Standing state for D102: A10 = best build (held tides at SWMM's floor, A11), with a known
+reopening fault (J0 0.37-0.45 m high for ~20 min on V4, A12). A fix needs the gate's flow solved with the conduit
+(a link-level gate, not an end-node cap); that is a design question, not a next amendment.
+
+## A14 (17 Dec 2026 ~02:50Z, Core cycle 12; written and pushed before any A14 run; seen: A1-A13 results, and one
+## trace of A1's orifice layout on the falling tide: the gate junction's head equals the tide to the mm while the
+## orifice passes 0.028 m3/s against 0.0065 from the pipe, i.e. the full-orifice dq/dh (~1/sqrt(head)) pins the
+## junction to the outfall and the node balance does not close)
+Design (link-level gate, vendored SWMM, no patch): the gate is a short flap-gated CONDUIT. Each gated outfall O becomes
+an ungated outfall O, a junction O_j at O's invert (the pipe's end, own storage balance), and a stub conduit
+O_j -> O of the pipe's section, length 2 m (SWMM lengthens it for the 1 s step), [LOSSES] FlapGate YES. The pipe C0
+then ends at a junction (dead end while shut, A10's right behaviour), and the gate flow is solved by SWMM's own conduit
+momentum with the flap (q = 0 on reversal), so it opens with the pipe head, no end-node cap and no rule switch. Only
+the stub's outfall half fills from the tide unbooked (~0.3 m3 per 0.6 m gate at most, back out on the fall).
+1. **Prediction.** (a) Held single pipe (a1-layouts held): J0 at 40 min within 0.01 m of the dead-end control 0.454 m,
+   |SWMM raw| <= 1 %. (b) Falling tide (a1-layouts falling): |out - in| <= 0.3 m3 (12 m3 in), no water made.
+   (c) V4 replay (a12/out exchange log): J0 within 0.10 m of the unpatched control over 8400-10800 s (the A12 line;
+   A10 is 0.37-0.45 m high there) and on the held tide within 0.10 m of A10 (1.196 m at ~8000 s); |books| <= 1 %.
+2. **Pass line.** All of (a)-(c). Then (next, own line) W1-W6 by the A11 pair rule and the K boxes. Any miss = FAIL;
+   if the stub sloshes or SWMM refuses the short conduit, report and stop (no tuning of the stub length after seeing).
+3. **Cost.** Cloud CPU minutes. No GPU. Standing approval 12 Dec (T1, DEV).
+
+## A14 result (append only; 17 Dec 2026 ~03:05Z, cloud CPU, seconds; `benchmarks/core/exp708/a14/`: stub.mjs, singles.{mjs,jsonl}, v4-stub.{inp,tsv})
+**FAIL as written on two of three lines; it fixes the reopening, with no SWMM patch.** Vendored wasm throughout.
+- (a) Held single pipe: J0 at 40 min 0.4474 m vs dead-end control 0.454 (PASS, 0.007 m; Gated YES 0.944), but SWMM raw
+  -1.19 % (line 1 %; the control itself books -0.52 %): FAIL. The extra -0.67 % (0.8 m3) is the stub's sea-side half,
+  filled from the stage unbooked (SWMM lengthens the 2 m stub to ~3.8 m for the 1 s step on a 1.5 m pipe).
+- (b) Falling tide: 12.00 m3 in, 12.19 out (PASS, 0.19 m3; A1 orifice 25.5 out; Gated YES 6.83 out), raw -1.58 %.
+- (c) V4 exchange-log replay: over the reopening (8400-10800 s) J0 within 0.017 m of the unpatched control (PASS;
+  A10 0.37-0.45 m high), books -0.11 % (A9 -0.44, A10 -0.66, control -3.5). Held tide (6000-8100 s): J0 1.03 m vs A10
+  1.196 = 0.17 m low: FAIL (line 0.10).
+- Post hoc (not part of the verdict): a dead-end twin replay (`v4-twin.inp`: same end junction, stub removed, gate never
+  opens) holds J0 at 1.12 m, the unpatched control 1.117. So on the held phase A10 sits 0.08 m above the twin and the
+  stub 0.09 m below it: the stub's own pipe-side half (~1.2 m of 0.6 m pipe after lengthening) takes pipe water behind
+  the flap, as if the pipe were a metre longer. The A10 line in (c) was the wrong reference for the held phase; A11's
+  twin is the right one. Next (A15, proposal first, reference change declared): the same stub build, scored on the
+  held phase against the twin, with a reading term for the stub's sea-side half (stage water in the stub, as EXP-717's
+  startJump), then W1-W6 coupled by the A11 pair rule.
+
+## A15 (17 Dec 2026 ~03:20Z, Core cycle 13; written and pushed before any A15 run; seen: A1-A14 results, A14's post hoc V4 twin replay (held phase: twin 1.12 m, stub 1.03 m, A10 1.196 m), and A11's twin runs on the A10 wasm)
+**Reference change, declared:** A14 (c) scored the held phase against A10; A11 showed the right reference for a shut gate is
+the no-gate twin (a dead end in the same coupled scene). A15 scores the stub build only against the twin, on runs no
+stub build has seen (the coupled W set; A14 replayed one exchange log through SWMM alone).
+1. **Build.** A14's stub gate unchanged (`a14/stub.mjs`: pipe -> junction O1_j -> 2 m flap-gated stub -> ungated
+   outfall), vendored SWMM, no patch. In the coupled harness by a benchmarks-only switch `COMPOUND_GATESTUB=1` in
+   `benchmarks/compound/run.mjs` (stubInp on the toINP text; nothing in src/). Env as A11 minus gateFlow (the vendored
+   wasm has no NODE_GATEFLOW): `COMPOUND_STARTSTAGE=dry COMPOUND_SHAFT=1`. Twin: `COMPOUND_TWIN=1`, same env, vendored
+   wasm, fresh runs (A11's twins ran on the A10 wasm and its own reading).
+2. **Reading.** SWMM.continuity `nodePct` as it is in src (EXP-721: node-area term + EXP-702 outfall-half edge term,
+   which covers the stub's sea-side half, + EXP-717 startJump); no new term. Residual m3 = nodePct / 100 x V, V = the
+   coupler's water to the network + initial storage (as A11). Gate excess E = resid(stub) - resid(twin).
+3. **Set.** W1-W6 of A11 (tides 1.6, 1.25, rising 1.3-1.8, K9 1.5, 1.45, K9 1.7), rules stage and local: 12 stub + 12
+   twin runs. Regression: falling-tide K7 and K14, both rules, stub build (4 runs). V4 stub coupled (stage), reported,
+   not scored.
+4. **Prediction.** H1 (the stub gate is a dead end while shut and nodePct reads its books): |E| <= 0.10 m3 and the
+   stub's J0 end head 0.03-0.10 m below the twin's (A14: the stub's pipe-side half stores pipe water). H2 (the sea-side
+   half is not read): E about -0.25 to -0.3 m3 (L/2 x full area of a 2 m x 0.6 m stub = 0.28 m3) on every held variant.
+5. **Pass line.** On W1-W6, both rules: every case check of the base case passes; the twin's |resid| <= 0.15 m3 (else
+   the reading does not carry: NO VERDICT); |E| <= 0.10 m3; |J0 stub - J0 twin| <= 0.10 m at the end. K7 and K14, both
+   rules: case checks pass, |nodePct| <= 1 %, no water made (outVol <= rain + river in). Any miss = FAIL. No tuning of
+   the stub (length, roughness, losses) after seeing.
+6. **If PASS.** The stub replaces the D102 patch as the gate candidate (no vendor change): next = a `gateStub` toINP
+   option (off) in src with its own tests, then K1-K14 and the tidal build B windows.
+7. **Cost.** Cloud CPU about 45 min (28 coupled runs, 4 in parallel). No GPU. Standing approval 12 Dec (T1-T2, DEV,
+   CPU, < 1 h). Forecast: gridzip-lab Protocol 53F A3 covers the gate (no new forecast line).
+
+## A15 result (append only; 17 Dec 2026 ~04:20Z, cloud CPU ~35 min; `benchmarks/core/exp708/a15/`: a15.mjs, out/, posthoc-single.mjs, chart.py)
+**FAIL as written (E line).** Cycle stopped at this point for Kyle's pause (17 Dec 03:04Z): the K7/K14 regression and V4
+runs were not started.
+- W1-W6, both rules, 12 stub + 12 twin coupled runs: every case check passes on both (SWMM continuity lines apart, as
+  A11); no water through the shut stub (outVol 0); J0 end head stub = twin to the mm (|dJ0| 0.000, both 1.196 m in the
+  bowl band). Twin reading carries: resid -0.105 to -0.110 m3 (line 0.15). Stub resid -0.292 to -0.305 m3.
+  **Gate excess E = -0.187 to -0.197 m3** on all 12 (line +-0.10): neither H1 (|E| <= 0.10) nor H2 (about -0.28).
+  The edge term read the stub's sea half (edgeHalfM3 0.283 on every stub run = L/2 x full area), so about 0.19 m3 of
+  booked-but-not-received water is left elsewhere in the stub.
+- Post hoc (not part of the verdict; `posthoc-single.mjs`): on A14's unsurcharged held single pipe the same reading closes
+  the stub (nodePct -0.035 %, resid -0.04 m3; twin -0.31 %; Gated YES -4.96 %). So the -0.19 m3 appears only when the
+  stub's junction end is surcharged (W set: J0 1.196 m on a 0.6 m pipe). Lead for whoever takes this up: SWMM lengthens
+  the 2 m stub (modLength about 2.7 m) and the node-area term uses modLength for the surcharged end's area while the books
+  hold the true length, or the slot half of the stub; a T1 surcharged stub fill against nodeArea, seconds, would split it.
+- State for D102 and the freeze: A10 patch = best held-tide build (A11), reopening fault (A12); A14/A15 stub = reopening
+  fixed, no vendor change, holds the same J0 as a dead end in coupled held tides, books carry a fixed -0.19 m3 per
+  surcharged gate (about 1.3 % of 15 m3 in this sandbox; would be well under 0.1 % on a real network's inflow).

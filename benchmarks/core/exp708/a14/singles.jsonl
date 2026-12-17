@@ -1,0 +1,4 @@
+{"case":"held","layout":"off","J0at40min":0.9443,"J0peak":0.944,"inM3":120,"outM3":0,"backM3":0,"swmmErrorPct":-148.424}
+{"case":"held","layout":"stub","J0at40min":0.4474,"J0peak":0.464,"inM3":120,"outM3":0,"backM3":0,"swmmErrorPct":-1.185}
+{"case":"falling","layout":"off","J0at40min":1.5,"J0peak":1.5,"inM3":12,"outM3":6.83,"backM3":0,"swmmErrorPct":-21.668}
+{"case":"falling","layout":"stub","J0at40min":0.4279,"J0peak":0.437,"inM3":12,"outM3":12.19,"backM3":0,"swmmErrorPct":-1.58}

@@ -1,0 +1,19 @@
+browser: /opt/pw-browsers/chromium
+flags:   --no-sandbox --enable-unsafe-webgpu --enable-unsafe-swiftshader --use-webgpu-adapter=swiftshader --ignore-gpu-blocklist
+server:  http://localhost:41025 (started here)
+storage buffers per stage: 10
+adapter: swiftshader
+stageEdge reach weir stageHead false implicitFriction false: off vs on identical true, max |dh| 0.00e+0 m
+stageEdge reach weir stageHead false implicitFriction true: off vs on identical false, max |dh| 2.99e-6 m
+stageEdge reach weir stageHead true implicitFriction false: off vs on identical false, max |dh| 2.60e-6 m
+stageEdge reach weir stageHead true implicitFriction true: off vs on identical false, max |dh| 6.14e-6 m
+stageEdge reach diag stageHead false implicitFriction false: off vs on identical true, max |dh| 0.00e+0 m
+stageEdge reach diag stageHead false implicitFriction true: off vs on identical false, max |dh| 4.95e-7 m
+stageEdge reach diag stageHead true implicitFriction false: off vs on identical false, max |dh| 9.30e-4 m
+stageEdge reach diag stageHead true implicitFriction true: off vs on identical false, max |dh| 9.50e-4 m
+stageEdge reach weirOpen stageHead false implicitFriction false: off vs on identical true, max |dh| 0.00e+0 m
+stageEdge reach weirOpen stageHead false implicitFriction true: off vs on identical false, max |dh| 3.55e-6 m
+stageEdge reach weirOpen stageHead true implicitFriction false: off vs on identical false, max |dh| 1.31e-6 m
+stageEdge reach weirOpen stageHead true implicitFriction true: off vs on identical false, max |dh| 2.19e-6 m
+
+GPU suite passed in 119 s; results in benchmarks/core/exp722/results.json
