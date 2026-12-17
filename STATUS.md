@@ -260,7 +260,9 @@ Record: `benchmarks/surge/STAGES-1-4.md`, `FASTLOOP.md`, `STORM2-PLAN.md`; exper
     R kept as a candidate: it removes the worst Sandy gauge and costs nothing at Michael.
   - EXP-419 (Michael Rmax x0.8/x1.25, blend R): FAIL. 0.559 / 0.510 / 0.343 m; Apalachicola -0.91/-0.67/-0.31.
     Rmax is first order at the bays but +-25 % explains about half; the core still leans 0.3-0.5 m low.
-  - Next: EXP-420 (Holland B arms on CPU, then 1/192 deg panhandle bays, which needs an approval). Sandy mark-box
+  - EXP-420 a/b (Holland B x0.85/x1.15): FAIL, 0.446 / 0.556 m; the outer wind drives Apalachicola, Panama City
+    barely moves. With every input inside its range the bays stay 0.3-0.5 m low.
+  - CYCLE 4 CLOSED 17 Dec. Next: EXP-420 c (1/192 deg panhandle bays, ~2.5 h CPU, needs an approval). Sandy mark-box
     edge test and compound's coastline switch on Staten Island / Red Hook wait until one forcing passes both storms.
 
 ## Compound (rain + tide + river) and the one-run interface
