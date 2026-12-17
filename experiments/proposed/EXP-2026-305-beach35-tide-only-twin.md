@@ -158,3 +158,11 @@ sea water (EXP-317). Written before 316-318 run.
   reaches its ground 1.136 m at 00:22Z and the sensor wet level 1.263 m at 00:41Z): onset 00:41Z +- 10 min (6 min
   early, (a) likely holds); peak 11.0-13.0 in, best guess 12.0 (the pipes add no damping, so only grate capacity and the
   2D spread can hold the pocket under the bathtub's 13.0 in). (b) passing: 20 % (was 30 %). Pass line unchanged.
+
+**Precondition P (A4 + A5), 17 Dec 2026 ~03:35Z, cloud CPU: HOLDS. 305-r2 may queue.**
+- P1: A3 H bookedPct -0.08 %. P2: H |bookedPct| <= 1 % on the six EXP-316 tides (worst -0.60 %) and on the six A5
+  tides (worst +0.58 %). P3 (A4) failed as written (mis-specified, see A5). P3' on the six A5 tides: running deletion
+  0.00-0.07 % of inflow (<= 5 %). G (if Core puts it in the app): |bookedPct| <= 0.36 % on the A5 tides.
+- 305-r2 still needs, before its gate: startStage on in the project's saved settings, a run id from tools/os/runs.py,
+  SPARC_EXP=FloodSim/EXP-2026-305-r2 (approved, cap 0.84 GPU h, unused), a Live log, and the GPU queue. Not queued by
+  this cycle (cloud only).
