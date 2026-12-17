@@ -107,6 +107,13 @@ score is read once; the look is then spent (CHI test ledger). The rule does not 
 ## 11. Results
 
 (append only)
+17 Dec 2026, stage 1 only (run FLOOD-PHL-20261217-0004, THE-COW, CPU ~15 s, no GPU, no level read; Kyle's approval recorded
+from his message 14:29Z, cap 2.0 GPU h). `c8/exp137/screen.md` (12e6da1):
+- Frankford Creek 01467087: fails screen (a), gauge datum NGVD29 (NAVD88 needed). **No clean test exists at this gauge.**
+- S Br Pennsauken Creek 01467081: passes (a) and (b) (Q2 555 cfs), fails screen (c), culverts 237 m and 2,368 m along the
+  reach. **No clean test exists at this gauge.**
+No build, no timing, no scored run. Exam as written: NO CLEAN TEST at both gauges; the rule is not changed. Next gauges or
+a close are Kyle's call (TEST).
 
 ## 12. Decision
 
