@@ -68,7 +68,7 @@ export class SWMM {
     this.shaft.startJump = sj.m3; this.shaft.startJumpSkipped = sj.skipped;
     // Core EXP-2026-721: SWMM's node-area storage minus its booked conduit storage (see nodeArea), start state
     this._nodeDepth = (name) => { const i = this.index('NODE', name); return i >= 0 ? this.node('DEPTH', i) : NaN; };
-    const na = nodeArea(inp, this._nodeDepth); this.shaft.nodeAreaStart = na.m3; this.shaft.nodeSkipped = na.skipped;
+    const na = nodeArea(inp, this._nodeDepth); this.shaft.nodeAreaStart = na.m3; this.shaft.nodeSkipped = na.skipped; this.shaft.nodeOutStart = nodeArea(inp, this._nodeDepth, { outfallDepth: true }).m3;
   }
   /**
    * Water (m³) standing above the crown in the junctions' shafts. SWMM since 5.1.013 leaves the volume it holds at
@@ -120,7 +120,7 @@ export class SWMM {
   }
   /** End the run and return the SWMM report text (continuity tables, node flooding, link surcharge). */
   finish() {
-    if (this.shaft) { this.shaft.end = this.shaftVolume(); this.shaft.edgeEnd = this.edgeHalfVolume(); if (this.lastInp && this._nodeDepth) this.shaft.nodeAreaEnd = nodeArea(this.lastInp, this._nodeDepth).m3; }
+    if (this.shaft) { this.shaft.end = this.shaftVolume(); this.shaft.edgeEnd = this.edgeHalfVolume(); if (this.lastInp && this._nodeDepth) { this.shaft.nodeAreaEnd = nodeArea(this.lastInp, this._nodeDepth).m3; this.shaft.nodeOutEnd = nodeArea(this.lastInp, this._nodeDepth, { outfallDepth: true }).m3; } }
     this._end(); this._report(); const rpt = this.M.FS.readFile('/m.rpt', { encoding: 'utf8' }); this._close();
     return rpt;
   }
@@ -154,6 +154,8 @@ function shaftCorrection(block, row, shaft) {
     const dn = shaft.nodeAreaEnd - shaft.nodeAreaStart, sj = Number.isFinite(shaft.startJump) ? shaft.startJump : 0;
     Object.assign(out, { nodeAreaStartM3: +shaft.nodeAreaStart.toFixed(3), nodeAreaEndM3: +shaft.nodeAreaEnd.toFixed(3), nodeSkipped: shaft.nodeSkipped ?? 0,
       nodePct: ins > 0 ? +(err - 100 * (dn - e - sj) / ins).toFixed(3) : null });
+    // Core EXP-2026-708 A17: the same with outfall-ended conduits at the outfall's own depth (reading only)
+    if (Number.isFinite(shaft.nodeOutStart) && Number.isFinite(shaft.nodeOutEnd)) out.nodeOutPct = ins > 0 ? +(err - 100 * (shaft.nodeOutEnd - shaft.nodeOutStart - e - sj) / ins).toFixed(3) : null;
   }
   return out;
 }
@@ -215,7 +217,11 @@ export function slotWidth(shape, H, W, y, slot = true) {
  * surcharged or not, SWMM's own continuity error equals this term (k = 1, R2 0.9999). Shapes other than CIRCULAR /
  * RECT_CLOSED and non-conduit links are skipped and counted. Reading only: no flow or depth changes.
  */
-export function nodeArea(inp, depthOf) {
+// outfallDepth (Core EXP-2026-708 A17, reading only, off by default): a conduit whose far end is an OUTFALL keeps that
+// end at the outfall's present depth (depthOf), not at the junction's head; SWMM's node equation takes the half-width
+// at the mid depth (y_end + y_far)/2, so a shut stub with the sea above its crown sits in the slot while the level pool
+// puts it in the open section. Valid where the outfall's depth held still while the junction filled (held tides).
+export function nodeArea(inp, depthOf, { outfallDepth = false } = {}) {
   const sec = (h) => (inp.split(new RegExp('\\[' + h + '\\]'))[1] ?? '').split(/\n\s*\[/)[0].split('\n').map(l => l.trim()).filter(l => l && !l.startsWith(';')).map(l => l.split(/\s+/));
   const opt = new Map(sec('OPTIONS').map(a => [a[0].toUpperCase(), (a[1] ?? '').toUpperCase()]));
   const slot = (opt.get('SURCHARGE_METHOD') ?? 'EXTRAN') === 'SLOT', elevOffsets = opt.get('LINK_OFFSETS') === 'ELEVATION';
@@ -225,6 +231,7 @@ export function nodeArea(inp, depthOf) {
   const inv = new Map(['JUNCTIONS', 'OUTFALLS', 'STORAGE', 'DIVIDERS'].flatMap(h => sec(h).map(a => [a[0], Number(a[1]) || 0])));
   const xs = new Map(sec('XSECTIONS').map(a => [a[0], { shape: a[1], H: Number(a[2]) || 0, W: Number(a[3]) || 0, barrels: Number(a[6]) || 1 }]));
   const ends = new Map([...junctions.keys()].map(n => [n, []])); let skipped = 0;
+  const outs = new Map(sec('OUTFALLS').map(a => [a[0], Number(a[1]) || 0]));
   for (const a of sec('CONDUITS')) {
     const x = xs.get(a[0]); if (!x) continue;
     if (x.shape !== 'CIRCULAR' && x.shape !== 'RECT_CLOSED') { skipped++; continue; }
@@ -233,8 +240,9 @@ export function nodeArea(inp, depthOf) {
     // lengthening (link.c conduit_getLengthFactor; SI): ratio = (sqrt(g yFull) + vFull) tStep / L
     const aFull = xsectArea(x.shape, x.H, x.W, x.H), pFull = x.shape === 'CIRCULAR' ? Math.PI * x.H : 2 * (x.H + x.W), vFull = (aFull / pFull) ** (2 / 3) * Math.sqrt(Math.abs(z1 - z2) / Math.max(L, 1e-6)) / n;
     const ratio = lstep > 0 && L > 0 ? (Math.sqrt(9.80665 * x.H) + vFull) * tStep / L : 1, modL = L * Math.max(1, ratio);
-    if (ends.has(a[1])) ends.get(a[1]).push({ x, L, modL, zE: z1, zO: z2 });
-    if (ends.has(a[2])) ends.get(a[2]).push({ x, L, modL, zE: z2, zO: z1 });
+    const far = (node, z) => (outfallDepth && outs.has(node) ? Math.max(0, outs.get(node) + depthOf(node) - z) : null);
+    if (ends.has(a[1])) ends.get(a[1]).push({ x, L, modL, zE: z1, zO: z2, yFar: far(a[2], z2) });
+    if (ends.has(a[2])) ends.get(a[2]).push({ x, L, modL, zE: z2, zO: z1, yFar: far(a[1], z1) });
   }
   let m3 = 0;
   for (const [name, zN] of junctions) {
@@ -244,7 +252,7 @@ export function nodeArea(inp, depthOf) {
     const steps = Math.min(20000, Math.max(200, Math.ceil((top - zN) / 0.002)));
     for (let i = 0; i < steps; i++) {
       const h = zN + (top - zN) * (i + 0.5) / steps; let sa = 0;
-      for (const c of mine) { const ye = h - c.zE, yo = Math.max(0, h - c.zO); sa += (slotWidth(c.x.shape, c.x.H, c.x.W, ye, slot) + slotWidth(c.x.shape, c.x.H, c.x.W, (Math.max(0, ye) + yo) / 2, slot)) * c.modL / 4 * c.x.barrels; }
+      for (const c of mine) { const ye = h - c.zE, yo = c.yFar != null && Number.isFinite(c.yFar) ? c.yFar : Math.max(0, h - c.zO); sa += (slotWidth(c.x.shape, c.x.H, c.x.W, ye, slot) + slotWidth(c.x.shape, c.x.H, c.x.W, (Math.max(0, ye) + yo) / 2, slot)) * c.modL / 4 * c.x.barrels; }
       m3 += Math.max(sa, minSurf) * (top - zN) / steps;
     }
   }

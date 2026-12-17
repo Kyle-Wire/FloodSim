@@ -627,6 +627,25 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
     D102) is right while shut and late reopening; the A14 stub layout (no vendor change) is right while shut and on
     reopening, with a fixed books gap of about 0.19 m3 per surcharged gate. Neither is in src. startStage (off) +
     heldStart (off) is the clean start for tide runs. Chart: project files flood-core/14-core-cycle13.png.
+- **PIN B (Kyle's pick, 17 Dec 03:17Z; CHI VALIDATION-MODE.md section 6): drain + tide-gate coupling burst, at most 3
+  cycles, DECISION 7 Jan 2027, frozen by 28 Jan. Owner thread "Finish drain and tide-gate coupling", branch rcq6ee (on
+  80zdsl). Contract: `experiments/active/PIN-B-coupling-burst.md`.** Pinned: yes. Blocker: coupling (books reading now,
+  plus a tidal input: gate state). Next scoreable result: W2/W3/W5/W6 + K7/K14 on the stub, then tidal build B on it.
+  - Cycle 1 (17 Dec): EXP-708 A16 (= the amendment first written as a second "A15"): `toINP` option `gateStub` (off,
+    bit-identical when off, tests in run-phase1): each gated outfall = junction + 2 m flap-gated stub conduit + ungated
+    outfall, vendored SWMM, no patch. Single pipe held: J0 0.007 m from the dead end, nodePct -0.035 %; reopening within
+    0.017 m of the unpatched control; V4 coupled -0.10 %. FAIL on the coupled held set as read by nodePct (E -0.19 to
+    -0.23 m3 against a no-gate twin; A15 the same on all 12 W runs), with heads equal to the mm.
+  - EXP-708 A17: that gap is the reading's. `nodeArea(..., { outfallDepth: true })` / `nodeOutPct` (reading only, new
+    field) puts an outfall-ended conduit's far end at the outfall's own depth. Coupled W1/W4 both rules: E -0.009 to
+    -0.012 m3, stub books -0.78 % vs twin -0.71 % (PASS); pipe sweep 16/17 within 0.05 m3, one miss +0.076 m3 where the
+    gate drains (outside the reading's held-tide premise): FAIL as written.
+  - Tidal EXP-305-r2 (tidal thread, Gated YES build, startStage): FAIL. Street 12.5 in vs 8.35 measured (line 2.3 in;
+    bathtub 13.0); books -0.08 %, combined +0.108 % vs 0.1 %. Tidal's lead: a partly closed or leaky main-outfall flap
+    = a gate-state INPUT, not coupling. So pin B's 305-r2 books line misses by 0.008 pt and its street miss is input-led.
+  - Cycle 2 plan (proposal first): rest of the W set + K7/K14 falling tides on the stub under nodeOutPct; tidal build B
+    windows on the stub vs Gated YES (SWMM alone, seconds); a leaky-flap stub (stub with a small parallel orifice) only if
+    tidal names it as their input test. Owed on THE-COW, first real session: exp.py records for 708 A15/A16/A17, 724, 725.
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads

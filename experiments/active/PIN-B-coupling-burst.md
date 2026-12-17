@@ -35,3 +35,7 @@ Cycles + dates:        at most 3 cycles. Cycle 1 from 17 Dec. DECISION 7 Jan 202
 Pinned: yes (B). Blocker class: coupling. Next scoreable result: A15 lines (a)-(c), cloud CPU, same day.
 
 ## Cycle log (append only)
+- 17 Dec (cycle 1): A16 stub option FAIL on coupled books by nodePct; A17 reading nodeOutPct closes it on the coupled
+  scene (E 0.01 m3, PASS) with one pipe-sweep miss outside its premise (FAIL as written). Tidal 305-r2 FAIL (books
+  +0.108 % vs 0.1 %; street 12.5 vs 8.35 in, tidal's lead = gate-state input). Status vs acceptance: single pipe and
+  reopening lines met; W line met on W1/W4 under nodeOutPct, rest owed; 305-r2 line not met (Gated YES build).

@@ -664,3 +664,36 @@ ODE moved by a different area); then no reading closes it and the twin heads wou
    are SWMM's floor; pin B's W line is read with nodeOutPct. Any miss = FAIL, reported. The twin's own nodeOutPct must
    equal its nodePct (it has no outfall-ended conduit with water) or the check is void.
 4. **Cost.** Cloud CPU: sweep seconds, 8 coupled runs ~25 min. No GPU. Standing approval 12 Dec (T1, DEV, reading only).
+
+## Clock note (17 Dec 2026 03:35Z, append only)
+The "~03:45Z", "~04:00Z" and "~04:35Z" stamps on A16, the numbering note and A17 above (and cycle 13's "~04:20Z" on A15's
+result) were mis-estimated; the git commit times on branch claude/project-thread-rcq6ee and 80zdsl are the record (A16
+proposal 03:21Z, A17 proposal ~03:31Z). Order of writing, pushing and running is as stated in each heading.
+
+## A16 result (append only; 17 Dec 2026 03:35Z, cloud CPU; `benchmarks/core/exp708/a16/`)
+**FAIL as written on (d); (a), (b), (c) PASS; (e) running; (f) below.**
+- (a) Held single pipe (200 m x 1.5 m), toINP gateStub: J0 at 40 min 0.4474 m vs dead-end control 0.454 (0.007 m),
+  nodePct -0.035 % (raw -1.19 %). The option's output gives results identical to A14's stub.mjs on every field.
+- (b) Falling single pipe: 12.19 out / 12.00 in (0.19 m3). Raw and nodePct -1.58 % (not a line here).
+- (c) V4 exchange-log replay (vendored SWMM): reopening J0 within 0.017 m of the unpatched control (line 0.05); held
+  phase within 0.094 m of the dead-end twin (line 0.10; A14's post hoc 0.09 was seen); nodePct -0.109 %.
+- (d) W1 coupled, STARTSTAGE=1, both rules: stub nodePct -2.215 % (line 1 %), twin -0.71 %, E = -0.233 m3 (line 0.10):
+  FAIL. W2-W6 were stopped after W1 (any miss = FAIL; A15 had already run W1-W6 with the dry start, E -0.19 on all 12).
+- (e) V4 coupled (K14 falling tide, stage rule, gateStub, STARTSTAGE=1): case checks pass, raw +0.023 %, nodePct
+  -0.100 % (line 1 %): PASS. (f) npm test 65/65 with the option and A17's reading in src.
+
+## A17 result (append only; 17 Dec 2026 ~03:55Z, cloud CPU ~25 min; `benchmarks/core/exp708/a17/`: sweep.{mjs,jsonl}, coupled.mjs, stub-dry/twin-dry.jsonl)
+**FAIL as written (one unseen sweep case); the coupled line passes. H1 kept: the -0.19 m3 is the reading's, not SWMM's.**
+- Twin check valid: nodeOutPct = nodePct on every twin run (no outfall-ended conduit holds water).
+- Seen 9 cases (44 m x 0.6 m, tides 1.6/0.9/0.3, stub 2/4/8 m): |E| under nodeOutPct <= 0.046 m3 (nodePct -0.06 to -0.56).
+- Unseen 8 cases (D 0.45/0.9, L 44/80, tides 1.2/0.6, stub 2 m): |E| -0.017, -0.003, -0.009, -0.005, +0.047, **+0.076**,
+  +0.026, +0.050 m3: 7 of 8 within 0.05 (0.050 at the line). The miss (D 0.9 x 44 m, tide 0.6) is a case where the
+  gate opens and the pipe drains to the tide, so the far end's depth is not "held while the junction filled": outside
+  the reading's stated premise, said here rather than dropped. +0.076 m3 is 0.5 % of the 15 m3 inflow.
+- Coupled W1 and W4, both rules, STARTSTAGE=dry (A15's setting; unseen by this reading): every case check passes, J0 =
+  twin to the mm (1.196 m), stub nodeOutPct -0.760 to -0.779 % (twin -0.710 to -0.713 %), **E = -0.009 to -0.012 m3**
+  (line 0.10; nodePct read E -0.192 to -0.196): PASS.
+- What it settles: with the stub gate (vendored SWMM, no patch) the shut gate holds the dead end's head, reopens with
+  the unpatched control (A16 c), and its books sit at SWMM's own floor once outfall ends are read at their own depth.
+  The pin B Core lines (single pipe held books, reopening 0.05 m, W books 1 %) are met on W1/W4 under nodeOutPct;
+  W2/W3/W5/W6 under nodeOutPct and the K7/K14 falling-tide regression on the stub build are owed (cycle 2).
