@@ -168,3 +168,5 @@ weir; Green Pond Brook dam ~1,950 m; Shark River tributary 77 m above; Cross Riv
 **A2: NO CLEAN TEST EXISTS near the region either. 20 of 20 TEST gauges stop at the screen; 0 GPU h; all TEST gauges unspent.**
 The 5 (b) fails are the only ones the EXP-118 counted-peaks route (Pennypack's DEV method, rating-based flows) could reopen; that
 is a new rule, Kyle's call.
+
+**Kyle (card 17 Dec 14:56Z): "Close pin C".** The peaks route is not taken. Pin C closed: DEV exit met (Pennypack +1.43 m, Sicklerville +0.17 m), no clean held-out test exists at any of 20 TEST gauges (in region and near), river frozen at this state until 28 Jan 2027.
