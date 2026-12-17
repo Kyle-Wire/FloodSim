@@ -121,3 +121,24 @@ FloodSim/EXP-2026-305-r2 left "approved" (cap 0.84 GPU h, unused) on the coordin
 - For Core as a second case: benchmarks/tidal/c3/exp305/a3/ (a3-swmm-alone.inp, .rpt, .json with the 10-min trace,
   inwood-01311850-iv-2026-04-17_19.json, a3-instrument.patch) and tools/swmm305.mjs (re-runs it in about 11 s after the
   build).
+
+## A4 (17 Dec 2026 ~02:45Z, tidal cycle 5, EXP-2026-315; before any 305 run; no Beach 35 depth read)
+Seen first, and why the line changes: A3's precondition (SWMM alone, |raw| and |shaft-corrected| <= 1 %) cannot be met
+by a run with startStage even when nothing is lost, because SWMM's first routing step stores 41 m3 that its Initial
+Stored Volume never held (Core EXP-716; reading term `startJumpM3` / `bookedPct`, EXP-717, PASS, on main). With
+startStage, A3 reads raw -2.12 %, fully corrected -1.51 %, bookedPct -0.31 % (S) and raw +12.15 %, fully -1.27 %,
+bookedPct -0.08 % (H, the app's held rule on 32 gated outlets). Those A3 numbers are already seen, so this line does
+not let A3 pass by itself: it needs tides it has not seen (EXP-316) and a check that H's books do not close by deleting
+sea water (EXP-317). Written before 316-318 run.
+- **Run settings for 305-r2.** As A2 (build B, sha fe923cc1), plus `startStage` on (app checkbox, Core EXP-713). If
+  EXP-317's held-consistent start (G) passes AND Core puts it in the app before 305-r2 is queued, G is used and said so;
+  otherwise the app's rule as it stands (S start + held rule = H). No other change.
+- **Precondition P (replaces A3's line; all CPU, SWMM alone, cloud).** (P1) A3 window, 19 Apr 2026 Inwood, H:
+  |bookedPct| <= 1 %. (P2) On every EXP-316 fresh tide, H: |bookedPct| <= 1 %. (P3) The held rule's books close is not
+  a deletion of running sea water: under H, |edgeHalfM3| minus |edgeHalfM3| of the same tide under G (start-only
+  artefact removed) <= 5 % of the window's external inflow, on A3 and every 316 tide. Any miss: 305-r2 stays held, case
+  to Core, approval and cap kept unused.
+- **GPU pass line, books part (d) only, replaced.** Combined |raw| balance <= 0.1 % (unchanged, coupler books);
+  SWMM side |bookedPct| <= 1 % read from the run's own .rpt with `SWMM.continuity(rpt, swmm.shaft)` (was "SWMM
+  corrected <= 1 %"). stageBackflow, multiPipeReturns, startJumpM3 and edgeHalfM3 printed. (a), (b), (c) unchanged.
+- Prediction for the GPU run unchanged here; EXP-318 may sharpen it by its own dated amendment before any run.
