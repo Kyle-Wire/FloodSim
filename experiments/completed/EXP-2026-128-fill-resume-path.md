@@ -33,3 +33,10 @@ Seen before writing this: EXP-126's result only (TL, the GPU tile scratch list, 
 identical, because its order comes from GPU atomics). Change: TL is compared and reported but left out of the pass line, as
 EXP-126 left DT's step counter out; every other solver buffer, DT's clock and the JS books must still match byte for byte.
 Nothing else changes. Run in the cloud (SwiftShader), result in `benchmarks/cycles/c7/exp128/result.json`.
+17 Dec 2026 (pin C, branch claude/project-thread-mls5pz at eb641e1, cloud SwiftShader WebGPU, 630 s wall): **PASS under A1.**
+Unbroken run to 1,200 s vs stopped at 900 s, packed and unpacked as a checkpoint, rebuilt fresh with no fill, restored and run on:
+every solver buffer identical except TL (271 words, the scratch list A1 sets outside the line); DT identical (clock 1,200 s, step
+counter 15,172 both); JS books identical to the last digit (volume 12,262.92 m³, inflow 125,700.01 m³, outflow 124,543.09 m³,
+relative error -1.3e-8). `npm test` (node 22 in the cloud) passes as before, including tests/run-checkpoint-tests.mjs (warm restore
+before the fingerprint, refusal with no checkpoint or a changed fingerprint). Result `benchmarks/cycles/c7/exp128/result.json`.
+Next: EXP-129 (finish EXP-124 from its checkpoint, already approved, cap 0.3 GPU h) and EXP-130 (real project, fill switch).

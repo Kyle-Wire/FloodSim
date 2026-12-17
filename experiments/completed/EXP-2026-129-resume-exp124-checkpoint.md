@@ -25,3 +25,10 @@ The run is DEV and was to be scored by an independent verifier with `c6/exp124/c
 ## Result (append only, never edit the lines above)
 17 Dec 2026: NOT RUN (no GPU used). Waited on EXP-128, then Kyle paused all model work (03:04Z). Approval recorded on THE-COW (CHI
 inbox 7eb6020); EXP-124's checkpoint still sits in the project as runs/_checkpoint.aside-202740, untouched.
+
+17 Dec 2026 (pin C thread, before any run): **WITHDRAWN, not run.** A static read of app/map.js found that the forcing fingerprint a
+checkpoint must match includes the app's commit (`forcingRecord().commit`, from the server's checkout). EXP-124's checkpoint was made
+on the c6 runner's commit; the resume path exists only on later commits, so `resumeRun()` would refuse it ("the checkpoint is of a run
+with different settings"). Making it match would mean weakening that check, which is not worth it for one run. The resume test on a
+real project moves to EXP-2026-130 arm 3 (one commit). Sicklerville gets a fresh full run with the sized fill instead (next
+proposal, after EXP-130). The checkpoint `runs/_checkpoint.aside-202740` stays untouched. No GPU used.
