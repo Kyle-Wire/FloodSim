@@ -142,3 +142,19 @@ sea water (EXP-317). Written before 316-318 run.
   SWMM side |bookedPct| <= 1 % read from the run's own .rpt with `SWMM.continuity(rpt, swmm.shaft)` (was "SWMM
   corrected <= 1 %"). stageBackflow, multiPipeReturns, startJumpM3 and edgeHalfM3 printed. (a), (b), (c) unchanged.
 - Prediction for the GPU run unchanged here; EXP-318 may sharpen it by its own dated amendment before any run.
+
+## A5 (17 Dec 2026 ~03:20Z, after EXP-316/317/318 were run and read; disclosed as post hoc; no Beach 35 depth read)
+- Seen: P1 holds (A3 H bookedPct -0.08 %), P2 holds (EXP-316: H |bookedPct| <= 0.60 % on six unseen tides), but **P3
+  FAILS as written** (18.7-76.6 % of inflow). The line was mis-specified: |edgeHalf H| - |edgeHalf G| is the start fill
+  itself (the tide startStage puts behind the 32 shut flaps, 398-546 m3), not the running deletion it was meant to
+  bound. By the rule, 305-r2 stays held on A4.
+- P3 replaced by **P3'** (the quantity A4 meant): running deletion = |edgeHalfM3(H) + F|, F = edgeStart(H) -
+  edgeStart(G) (the start fill), <= 5 % of the window's external inflow. On the seven tides already run it is 0.00-0.22 %
+  and G's heads equal H's to 0.00 cm, but that is seen, so P3' counts only on six more tides fixed now and fetched after
+  this is pushed: NOAA 8518750, same rule as EXP-316, on 2024-02-03, 2024-07-03, 2024-12-03, 2025-03-03, 2025-08-03,
+  2025-12-03. P1-P2 are re-read on them too (H |bookedPct| <= 1 %), and, for the case where Core puts G in the app,
+  G |bookedPct| <= 1 % on them. Any miss: 305-r2 stays held.
+- Prediction sharpened by EXP-318 (undamped drain path: J225 peak 1.0 cm under the Inwood peak, 1 min late; J225
+  reaches its ground 1.136 m at 00:22Z and the sensor wet level 1.263 m at 00:41Z): onset 00:41Z +- 10 min (6 min
+  early, (a) likely holds); peak 11.0-13.0 in, best guess 12.0 (the pipes add no damping, so only grate capacity and the
+  2D spread can hold the pocket under the bathtub's 13.0 in). (b) passing: 20 % (was 30 %). Pass line unchanged.
