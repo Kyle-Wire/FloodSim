@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# FloodSim/EXP-2026-138 scored run (T4 GPU, TEST, Kyle approval 17 Dec 18:58Z cap 2.0 GPU h; this run's cap 3960 s = 1.1 GPU h):
+# FloodSim/EXP-2026-138 scored run (T4 GPU, TEST, Kyle approval 17 Dec 18:58Z cap 2.0 GPU h; this run's cap 5400 s = 1.5 GPU h, Kyle 19:25Z "two hour cap if needed"):
 # Schuylkill at Philadelphia 01474500, dam-pool blind test (EXP-137 A3-A7 rule). c8/exp136/exp136.sh copied with: SPARC_EXP, site,
 # project "RT-3 01474500 A" (built by run -0013, not rebuilt), cap 3960 s, estimate 2610 s from this build's own timing (run -0016:
 # set-up ~340 s, fill hour 1 187 s then 87 s/h at 2,415 m3/s x 10 h ~970 s, 15 step hours at <= 87 s/h ~1300 s), and an early stop
@@ -12,7 +12,7 @@ export SPARC_PYTHON=/c/Python314/python.exe FLOODSIM_PYTHON=C:/Python314/python.
 [ -n "$USGS_API_KEY" ] || . /c/Users/kylew/rt2-runner/key.sh
 FS=${FS:-/c/Users/kylew/FloodSim-c7}; cd $FS || exit 9
 CHI=${CHI:-/c/Users/kylew/Desktop/CHI-runner}; BR=${BR:-claude/project-thread-mls5pz}; id=01474500; B=benchmarks/cycles/c5/exp122
-X=benchmarks/cycles/c8/exp138; D=$X/$id; L=/c/Users/kylew/sparc-live/logs/exp138; P="$HOME/Documents/FloodSim Projects"; CAP=3960; mkdir -p $L/tmp $D
+X=benchmarks/cycles/c8/exp138; D=$X/$id; L=/c/Users/kylew/sparc-live/logs/exp138; P="$HOME/Documents/FloodSim Projects"; CAP=5400; mkdir -p $L/tmp $D
 export TEMP='C:\Users\kylew\sparc-live\logs\exp138\tmp' TMP='C:\Users\kylew\sparc-live\logs\exp138\tmp'
 say() { echo "$(date -u +%FT%TZ)  $*" >> $SPARC_LIVE_LOG; }
 used() { cat $L/used.s 2>/dev/null || echo 0; }
@@ -77,5 +77,5 @@ echo "{\"landCoverUnavailable\": $lc, \"http429\": $n4, \"buildingsRoads\": $(no
 say "[1/1] log check: land cover unavailable $lc, 429s $n4, $bl; newest local-OSM cache answer: $exf"
 say "[1/1] $id done in $WALL s (run $RUN); GPU time so far $(used) s"
 commit "EXP-2026-138 $id: one 2 m run filed (outputs only, not scored); no level read"
-say "GPU time used $(used) s ($(awk -v u=$(used) 'BEGIN{printf "%.2f", u/3600}') h of 1.1)"
+say "GPU time used $(used) s ($(awk -v u=$(used) 'BEGIN{printf "%.2f", u/3600}') h of 1.5)"
 say "ALL_DONE"
