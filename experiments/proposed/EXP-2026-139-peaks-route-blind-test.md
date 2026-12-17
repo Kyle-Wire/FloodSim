@@ -74,3 +74,17 @@ outcome can only be "no clean test exists". `peakplan139.mjs --ds <v>` writes `p
 (exp.py), and stage 4 needs his go on the sized request.
 
 ## Result (append only)
+Stage 3 timing (cap 0.6, raised to 0.9 GPU h by Kyle's typed message at 22:43Z; no level read):
+- Manasquan, run -0022: 1,028 s. Set-up ~142 s; fill hour 1 155 s, hour 2 716 s, with an ~8 min GPU-idle block.
+- Red Clay, run -0023: 1,081 s, stopped at its cap in fill hour 2. Set-up ~413 s; hour 1 199 s, then a ~3-4 min block. The NLCD
+  request returned 502, so the runner now stops early on "Land cover unavailable".
+- Diagnostic, Manasquan, run -0024 (DIAG=1, b8595c8): 910 s. One block of ~9.7 min at the start of the fill, with the renderer's
+  main thread busy on one core and the GPU idle. There was no memory pressure (12.6-14.2 GB free, page-ins ~0/s, pagefile 4.5 %),
+  and the GPU process was idle. A CPU profile could not attach (the page was blocked). Clean fill: hour 2 105.6 s.
+- Reading: one block per run, from a synchronous job in the page (not the solver); the function is not yet found. It is a fixed
+  cost of ~10 min per run, not per hour. Timing GPU used: 3,019 s of 3,240.
+Stage 4 sizing (rule item 3, each site's own timing; cap = 1.5 x estimate):
+- Manasquan: 140 + 600 + 30.8 h x 155 s/h = ~5,520 s (1.53 h), cap 8,280 s (2.30 h).
+- Red Clay: 415 + 900 + 44.2 h x 199 s/h = ~10,110 s (2.81 h), cap 15,170 s (4.21 h).
+- Both: ~4.3 GPU h expected, 6.5 GPU h at the caps. Runner `c8/exp139/exp139.sh <site>` (exp138.sh copied; no-progress stop
+  raised to 1,800 s for the block).
