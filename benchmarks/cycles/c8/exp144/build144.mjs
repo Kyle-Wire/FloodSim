@@ -5,7 +5,9 @@
 // c5/exp122/build.mjs (ds 3, rising steps 3.511 then 14.611, fill 600 min); Red Clay 01480015 c8/exp143/build143.mjs up 1500 ds 3
 // (White Clay scale 1.516 and the 0.97 m outlet as filed in flows143-up1500-ds3.json). Writes build144-<id>[-off].json here and,
 // for a qualifying RT_AREA plan without --dry, the project; prints no measured level.
-//   node build144.mjs --site <01467048|01410784|01480015> [--off] [--dry]
+//   node build144.mjs --site <01467048|01410784|01480015> [--off] [--dry] [--outfall]
+// --outfall (FloodSim/EXP-2026-145, Red Clay): adds RT_AREA_OUTFALL=pad (pad-cut low ring points become a free outfall,
+// project input polySinks) and that rule's item 4 checks (a) outfall ground above 0.97 m, (b) none within 1,500 m of the gauge
 import fs from 'node:fs';
 import path from 'node:path';
 import { homedir } from 'node:os';
@@ -13,8 +15,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), RATING = path.resolve(here, '..', '..', '..', 'rating'), C5 = path.resolve(here, '..', '..', 'c5'), C8 = path.resolve(here, '..');
 const argv = process.argv.slice(2), opt = (k) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : null; };
-const ID = opt('site'), OFF = argv.includes('--off'), DRY = argv.includes('--dry') || OFF;
-for (const k of ['RT_STEP_ORDER', 'RT_RISE_FILL_MIN', 'RT_STEPS', 'RT_SIZE_LEVEL', 'RT_JOIN_SCALE', 'RT_OUTLET_LEVEL', 'RT_PEAKREF', 'RT_BACKWATER_DS', 'RT_CORRIDOR_CAP', 'RT_JOIN', 'RT_JOIN_SNAP', 'RT_OUTLET_CUT', 'RT_AREA', 'RT_AREA_PAD']) delete process.env[k];
+const ID = opt('site'), OFF = argv.includes('--off'), OUTF = argv.includes('--outfall'), DRY = argv.includes('--dry') || OFF;
+for (const k of ['RT_STEP_ORDER', 'RT_RISE_FILL_MIN', 'RT_STEPS', 'RT_SIZE_LEVEL', 'RT_JOIN_SCALE', 'RT_OUTLET_LEVEL', 'RT_PEAKREF', 'RT_BACKWATER_DS', 'RT_CORRIDOR_CAP', 'RT_JOIN', 'RT_JOIN_SNAP', 'RT_OUTLET_CUT', 'RT_AREA', 'RT_AREA_PAD', 'RT_AREA_OUTFALL']) delete process.env[k];
 const SITES = {
   '01467048': { name: 'Pennypack Creek at Philadelphia', state: 'Pennsylvania', q2: 4275, area: () => JSON.parse(fs.readFileSync(path.join(C5, 'screen', 'screen.json'), 'utf8')).sites.find(x => x.id === '01467048').meta.areaMi2,
     env: { RT_PEAKREF: path.join(C5, 'screen', 'peakref.json') }, filed: () => { const f = JSON.parse(fs.readFileSync(path.join(C5, 'screen', 'peakplan.json'), 'utf8')).sites.find(x => x.id === '01467048'); return { up: f.structures.up, boxCells: f.p1.boxCells, totalH: f.p1.totalH }; } },
@@ -27,7 +29,7 @@ const SITES = {
       return { up, boxCells: f.boxCells, totalH: f.totalH, edgeLowRing: f.join.edgeLowRing, inflowAt: f.join.inflowAt, scale: f.scale, outletLevel: f.outletLevel, outletSide: f.join.outletSide }; } },
 };
 const S = SITES[ID]; if (!S) { console.error('usage: node build144.mjs --site 01467048|01410784|01480015 [--off] [--dry]'); process.exit(2); }
-Object.assign(process.env, S.env, OFF ? {} : { RT_AREA: 'fill' });
+Object.assign(process.env, S.env, OFF ? {} : { RT_AREA: 'fill' }, OUTF && !OFF ? { RT_AREA_OUTFALL: 'pad' } : {});
 const F = S.filed();
 // the site's Q2 row in memory (as its filed builder did), never written to rt3/candidates.json
 let memRow;
@@ -44,9 +46,9 @@ const fails = [], note = (ok, what) => { if (!ok) fails.push(what); console.log(
 const t0 = Date.now();
 const pl = withSteps(await planSite({ id: ID, region: S.state, up: F.up, curve: 'USA', role: 'site' }), S.steps);
 const fault = pl.noEntry ? 'stem does not cross the app side' : pl.boxCells > 20e6 ? 'over 20 M cells' : pl.crossBack ? 'crosses back' : pl.ringCross ? 'ring crosses itself' : sectionFault(pl);
-const tag = `${ID}${OFF ? '-off' : ''}${process.env.RUN_TAG ? '-' + process.env.RUN_TAG : ''}`, out = { made: new Date().toISOString(), experiment: 'FloodSim/EXP-2026-144', site: ID, off: OFF, env: { ...S.env, ...(OFF ? {} : { RT_AREA: 'fill' }) }, cpuS: null,
+const tag = `${ID}${OFF ? '-off' : ''}${OUTF ? '-outfall' : ''}${process.env.RUN_TAG ? '-' + process.env.RUN_TAG : ''}`, out = { made: new Date().toISOString(), experiment: OUTF ? 'FloodSim/EXP-2026-145' : 'FloodSim/EXP-2026-144', site: ID, off: OFF, env: { ...S.env, ...(OFF ? {} : { RT_AREA: 'fill' }), ...(OUTF && !OFF ? { RT_AREA_OUTFALL: 'pad' } : {}) }, cpuS: null,
   boxCells: Math.round(pl.boxCells), totalH: pl.totalH, holdMin: pl.holdMin, steps: pl.steps, entrySide: pl.entrySide, ringCross: pl.ringCross, sectionCheck: pl.sectionCheck, corridorKm2: pl.corridorM2 / 1e6,
-  filed: F, area: pl.area ? { ...pl.area, ringXY: undefined, boxXY: pl.area.boxXY } : null, join: pl.join ? { entrySide: pl.join.entrySide, inflowAt: pl.join.inflowAt, crossFromCutM: pl.join.crossFromCutM, edgeLowRing: pl.join.edgeLowRing, outletSide: pl.join.outletSide, outletDot: pl.join.outletDot, outletCrossBack: pl.join.outletCrossBack, cutDot: pl.join.cutDot, cutByDirection: pl.join.cutByDirection } : null,
+  filed: F, area: pl.area ? { ...pl.area, ringXY: undefined, boxXY: pl.area.boxXY, outfall: pl.area.outfall ? { ...pl.area.outfall, ll: undefined } : undefined } : null, outfallLL: pl.area?.outfall?.ll ?? null, join: pl.join ? { entrySide: pl.join.entrySide, inflowAt: pl.join.inflowAt, crossFromCutM: pl.join.crossFromCutM, edgeLowRing: pl.join.edgeLowRing, outletSide: pl.join.outletSide, outletDot: pl.join.outletDot, outletCrossBack: pl.join.outletCrossBack, cutDot: pl.join.cutDot, cutByDirection: pl.join.cutByDirection } : null,
   ringXY: pl.area?.ringXY ?? pl.join?.ringXY ?? null, stemXY: pl.join?.stemXY ?? null, stem2XY: pl.join?.stem2XY ?? null, gauge: pl.gauge, zone: pl.zone, fails };
 if (OFF) { // item 3: the switch-off, against the filed plan
   note(!fault, `P1 faults clear${fault ? ' (' + fault + ')' : ''}`);
@@ -63,6 +65,10 @@ if (OFF) { // item 3: the switch-off, against the filed plan
   note(new Set(sides).size === sides.length && !A.outletShared && A.outletCrossBack === 0, `inflow(s) and outlet each on a side of their own: ${sides.join(' / ')}; nothing beyond the outlet cut ${A.outletCrossBack}`);
   note(A.ringLow === 0, `ring boundary on ground below its level within 1000 m of the gauge, cut off by the pad (A1): ${A.ringLow} points (0); behind higher ground (reported): ${A.ringLowBehind}`);
   console.log(`  reported: pad-limited ring ${A.padLimitedM} m at pad ${A.pad} m; reach ${(A.reachCells * 9 / 1e6).toFixed(2)} km²; area ${(pl.corridorM2 / 1e6).toFixed(2)} km²; outlet dot ${A.outletDot}`);
+  if (OUTF) { const O = A.outfall; // EXP-2026-145 item 4 (a), (b)
+    console.log(`  outfall: ${O.points} ring points (${O.ringM} m), ground ${O.groundMin}-${O.groundMax} m, nearest ${O.gaugeDistMinM} m from the gauge`);
+    note(O.points > 0 && O.groundMin > 0.97, `outfall ground above the 0.97 m tide (MHHW, NOAA 8540433): lowest ${O.groundMin} m`);
+    note(O.points > 0 && O.gaugeDistMinM >= 1500, `no outfall point within 1,500 m of the gauge: nearest ${O.gaugeDistMinM} m`); }
   if (J) note(J.snapped === true && J.crossFromCutM <= 50 && J.crossBack === 0 && J.cutByMain === 0, `White Clay's cut on the app grid ${J.crossFromCutM} m from plan, nothing crosses back`);
 }
 out.cpuS = Math.round((Date.now() - t0) / 1000); out.fails = fails;
@@ -73,11 +79,12 @@ if (S.join) Object.assign(process.env, { RT_JOIN_SCALE: String(F.scale), RT_OUTL
 const projectsDir = process.env.FLOODSIM_PROJECTS || path.join(homedir(), 'Documents', 'FloodSim Projects');
 const { name, project, lines } = projectFor(pl, 'A'), dir = path.join(projectsDir, name), inp = project.inputs;
 note(inp.polyEdge === 'wall' && inp.sideEdges === (S.join ? 'closed' : 'closedOut') && inp.outSide === pl.area.outletSide, `project: walls outside the polygon, edges ${inp.sideEdges}, outlet ${inp.outSide}`);
+if (OUTF) note(JSON.parse(inp.polySinks ?? '[]').length === pl.area.outfall.points, `project: polySinks ${JSON.parse(inp.polySinks ?? '[]').length} points (free outfall)`);
 if (S.join) note(JSON.parse(inp.steadyTest).inflow2?.scale === F.scale && inp.outStage === String(F.outletLevel), `project: White Clay x ${F.scale}, outlet held at ${F.outletLevel} m`);
 if (fails.length) process.exit(3);
 fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(path.join(dir, 'project.json'), JSON.stringify(project, null, 1));
 fs.writeFileSync(path.join(dir, 'analysis.geojson'), JSON.stringify(lines));
-fs.writeFileSync(path.join(dir, 'rt1.json'), JSON.stringify({ made: new Date().toISOString(), config: 'A', experiment: 'FloodSim/EXP-2026-144', ...pl, ring: undefined, area: { ...pl.area, ringXY: undefined }, join: pl.join ? { ...pl.join, ringXY: undefined, stemXY: undefined, stem2XY: undefined } : undefined }, null, 1));
+fs.writeFileSync(path.join(dir, 'rt1.json'), JSON.stringify({ made: new Date().toISOString(), config: 'A', experiment: OUTF ? 'FloodSim/EXP-2026-145' : 'FloodSim/EXP-2026-144', ...pl, ring: undefined, area: { ...pl.area, ringXY: undefined }, join: pl.join ? { ...pl.join, ringXY: undefined, stemXY: undefined, stem2XY: undefined } : undefined }, null, 1));
 console.log(`wrote "${name}" (${(pl.boxCells / 1e6).toFixed(2)} M cells, ${pl.totalH.toFixed(1)} h)`);
 console.log(`PROJECT ${name}`);

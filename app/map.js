@@ -1876,9 +1876,18 @@ function resetRun() {
   // polygon area: cells outside become sinks; FloodSim/EXP-2026-144, input polyEdge "wall": they join the wall mask instead
   // (no flow, rain or infiltration there, and no sink anywhere), so water reaching the edge of the area stays in the model
   const polyIn = model.poly ? polygonCells(model.fine, model.poly, F) : null, polyWall = !!polyIn && $('polyEdge')?.value === 'wall';
-  if (polyWall) { c.mask = Uint8Array.from(c.mask); let n = 0; for (let k = 0; k < c.mask.length; k++) if (!polyIn[k] && c.mask[k]) { c.mask[k] = 0; n++; }
-    c.polyWall = n; log(`Model area edge: ${n.toLocaleString()} cells outside the polygon are walls, not sinks`, 'ok'); }
-  c.inside = polyWall ? null : polyIn;
+  // FloodSim/EXP-2026-145, hidden input polySinks [[lon, lat], …] (with polyEdge wall): outside cells within 30 m of a listed
+  // point stay open as sinks (a free outfall where the area meets low ground it could drain on to); every other outside cell is a wall
+  let sinkNear = null;
+  if (polyWall) { let pts = null; try { pts = JSON.parse($('polySinks')?.value || 'null'); } catch { pts = null; }
+    if (Array.isArray(pts) && pts.length) { sinkNear = new Uint8Array(c.mask.length); const fine = model.fine, R = 30 / (F * fine.dx);
+      for (const [lo, la] of pts) { const [fx, fy] = fine.lonlatToCell(lo, la), I = fx / F, J = fy / F;
+        for (let j = Math.max(0, Math.floor(J - R)); j <= Math.min(c.ny - 1, Math.ceil(J + R)); j++) for (let i = Math.max(0, Math.floor(I - R)); i <= Math.min(c.nx - 1, Math.ceil(I + R)); i++)
+          if (Math.hypot(i + 0.5 - I, j + 0.5 - J) <= R) sinkNear[j * c.nx + i] = 1; } } }
+  if (polyWall) { c.mask = Uint8Array.from(c.mask); let n = 0, ns = 0; for (let k = 0; k < c.mask.length; k++) if (!polyIn[k] && c.mask[k]) { if (sinkNear?.[k]) { ns++; continue; } c.mask[k] = 0; n++; }
+    c.polyWall = n; if (sinkNear) c.polySinks = ns;
+    log(`Model area edge: ${n.toLocaleString()} cells outside the polygon are walls, not sinks${sinkNear ? `; ${ns.toLocaleString()} stay sinks (free outfall, input polySinks)` : ''}`, 'ok'); }
+  c.inside = polyWall && !c.polySinks ? null : polyIn;
   const win = windowNext; // a window rerun: outside the window becomes sinks; both runs book the window's edge in segments
   if (win?.mode === 'rerun') { const m = WIN.insideMask(win.rect, c.nx, c.ny); c.inside = c.inside ? c.inside.map((v, k) => (v && m[k] ? 1 : 0)) : m; }
   const winSegs = win ? WIN.windowSegments(win.rect, c.nx, Math.max(4, Math.round(20 / (F * model.fine.dx)))) : [];
@@ -4780,7 +4789,7 @@ async function runFiles() {
     resume: { at: run.resumedAt ?? null },
     // the solver options and the steady-flow fill as run (plan A15 settle history, hour by hour), kept here and not only
     // in the forcing fingerprint, which summary.json stores as hashes
-    solver: { thinFilm: !!run.thinFilm, implicitFriction: !!run.thinFilm, stepFlux: !!run.thinFilm && !run.solver?.lts, lts: !!run.solver?.lts, sides: run.sides ?? 'free', ...(run.outfall ? { outfall: run.outfall } : {}), ...(run.c?.polyWall != null ? { polyEdge: 'wall', polyWallCells: run.c.polyWall } : {}), ...(run.bridgeLoss ? { bridgeLoss: { K: run.bridgeLoss.K, bridges: run.bridgeLoss.bridges, cells: run.bridgeLoss.cells } } : {}) },
+    solver: { thinFilm: !!run.thinFilm, implicitFriction: !!run.thinFilm, stepFlux: !!run.thinFilm && !run.solver?.lts, lts: !!run.solver?.lts, sides: run.sides ?? 'free', ...(run.outfall ? { outfall: run.outfall } : {}), ...(run.c?.polyWall != null ? { polyEdge: 'wall', polyWallCells: run.c.polyWall, ...(run.c.polySinks != null ? { polySinkCells: run.c.polySinks } : {}) } : {}), ...(run.bridgeLoss ? { bridgeLoss: { K: run.bridgeLoss.K, bridges: run.bridgeLoss.bridges, cells: run.bridgeLoss.cells } } : {}) },
     steadyFill: run.warm ? { hours: run.warm.hours, volumeInM3: Math.round(run.warm.volumeIn), ...(run.warm.settle ? { settle: run.warm.settle } : {}) } : null,
     forcing: run.record?.forcing ?? CMP.fingerprint(forcingRecord(run)), utilityData: utilityData(), drainSettings: run.record ? run.record.drainSettings : drainSettings(), commit: run.record?.commit ?? appCommit, ...(run.record ? (run.record.codeChanged ? { codeChanged: run.record.codeChanged } : {}) : appChanged.length ? { codeChanged: appChanged } : {}), grids: run.record ? Object.fromEntries(Object.entries(CMP.GRIDS).map(([k, v]) => [`grids/${k}.f32`, v])) : null,
     books: run.record?.books ?? null, validation: run.record?.validation ?? null, inflow: run.record?.inflow ?? null, ponds: run.record?.ponds ?? null, cso: run.record?.cso ?? null, controlLines: run.record?.lines.map(l => ({ id: l.id, name: l.name, volumeM3: l.volume, plusM3: l.plus, minusM3: l.minus, faces: l.faces, ...(l.endDepth ? { endDepthM: l.endDepth } : {}), ...CMP.lineStats(l) })) ?? null,

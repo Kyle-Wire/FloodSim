@@ -70,6 +70,9 @@ if (!(CAP >= 1500)) throw new Error('RT_CORRIDOR_CAP takes metres, at least 1500
 // low-side widening is not run (one pass, reported). plan.area reports ringLow (ring boundary inside the box on ground
 // below its level, within 1000 m of the gauge along the river) and padLimitedM (ring boundary where the fill stopped at the pad).
 if (process.env.RT_AREA && process.env.RT_AREA !== 'fill') throw new Error('RT_AREA takes "fill"');
+// EXP-2026-145 RT_AREA_OUTFALL=pad (with RT_AREA=fill): ring points where the fill stopped at the pad on ground below its level
+// (A1 (a), any s, either stem) become the project's polySinks, a free outfall there instead of a wall
+const AREA_OUTFALL = process.env.RT_AREA_OUTFALL === 'pad';
 const AREA = process.env.RT_AREA === 'fill', AREA_PAD = process.env.RT_AREA_PAD ? Number(process.env.RT_AREA_PAD) : 3000;
 if (AREA && !(AREA_PAD >= 500)) throw new Error('RT_AREA_PAD takes metres, at least 500');
 const PAD = AREA ? Math.max(CAP + 100, AREA_PAD) : CAP + 100;
@@ -369,16 +372,20 @@ export async function planSite(site) {
     }
     if (area.outletSide === entrySide || area.outletSide === J?.side) area.outletShared = true;
     // the ring boundary every 3 m inside the box: ground below its nearest section's level, and where the fill stopped at the pad
-    let low = [], padM = 0;
+    let low = [], padM = 0; const outfall = [];
     for (let i = 0; i < ringXY.length; i++) { const a = ringXY[i], b = ringXY[(i + 1) % ringXY.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
       for (let d = 0; d < L; d += 3) { const x = a[0] + (b[0] - a[0]) * d / L, y = a[1] + (b[1] - a[1]) * d / L;
         if (x < bx.x0 + 3 || x > bx.x1 - 3 || y < bx.y0 + 3 || y > bx.y1 - 3) continue;
         const [h, dist] = near(x, y), v = zAt(x, y);
         if (dist > PAD - 60) padM += 3;
+        if (AREA_OUTFALL && dist > PAD - 60 && v < lvOf(h)) outfall.push([x, y, v]);
         if (v < lvOf(h) && h.stem !== 2 && Math.abs(h.s) <= 1000) low.push({ s: h.s, ground: +v.toFixed(2), level: +lvOf(h).toFixed(2), x: Math.round(x), y: Math.round(y), dist: Math.round(dist) }); } }
     // EXP-2026-144 A1: a low ring point counts only where the fill was stopped by the pad (cut off from ground it could reach);
     // a low point behind ground above the level (the fill stopped there, the ring's 30 m margin crossed it) is reported apart
-    const cut = low.filter(q => q.dist > PAD - 60), behind = low.filter(q => q.dist <= PAD - 60);
+    const cut = low.filter(q => q.dist > PAD - 60 && !AREA_OUTFALL), behind = low.filter(q => q.dist <= PAD - 60);
+    if (AREA_OUTFALL) { const gU0 = toUTM(gauge[0], gauge[1], zone), gU = { x: gU0[0], y: gU0[1] }, gz = outfall.map(q => q[2]);
+      area.outfall = { points: outfall.length, ringM: outfall.length * 3, groundMin: outfall.length ? +Math.min(...gz).toFixed(2) : null, groundMax: outfall.length ? +Math.max(...gz).toFixed(2) : null,
+        gaugeDistMinM: outfall.length ? Math.round(Math.min(...outfall.map(q => Math.hypot(q[0] - gU.x, q[1] - gU.y)))) : null, ll: outfall.map(q => fromUTM(q[0], q[1], zone).map(v => +v.toFixed(6))) }; }
     Object.assign(area, { pad: PAD, ringLow: cut.length, ringLowAt: cut.slice(0, 20), ringLowBehind: behind.length, ringLowBehindAt: behind.slice(0, 20), padLimitedM: padM, reachCells: reach.reduce((a2, v2) => a2 + v2, 0) });
   }
   const clip = ([x, y]) => [Math.max(bx.x0, Math.min(bx.x1, x)), Math.max(bx.y0, Math.min(bx.y1, y))];
@@ -502,7 +509,7 @@ export function projectFor(pl, config) {
   const j2 = pl.join && process.env.RT_JOIN_SCALE ? { at: pl.join.inflowAt, scale: Number(process.env.RT_JOIN_SCALE) } : null;
   const outLv = pl.join && process.env.RT_OUTLET_LEVEL ? Number(process.env.RT_OUTLET_LEVEL) : null;
   if (j2 && !(j2.scale > 0)) throw new Error('RT_JOIN_SCALE takes a positive number'); if (outLv != null && !Number.isFinite(outLv)) throw new Error('RT_OUTLET_LEVEL takes metres NAVD88');
-  const name = `RT-3 ${pl.site.id} ${config}${tag ? ' ' + tag : ''}${DX === '4' ? ' dry' : ''}${pl.stepsOverride ? ' peaks' : ''}${pl.stepOrder === 'rising' ? ' rising' : ''}${j2 ? ' join' : ''}${outLv != null ? ' tide' : ''}${pl.area ? ' area' : ''}`;
+  const name = `RT-3 ${pl.site.id} ${config}${tag ? ' ' + tag : ''}${DX === '4' ? ' dry' : ''}${pl.stepsOverride ? ' peaks' : ''}${pl.stepOrder === 'rising' ? ' rising' : ''}${j2 ? ' join' : ''}${outLv != null ? ' tide' : ''}${pl.area ? ' area' : ''}${pl.area?.outfall?.points ? ' outfall' : ''}`;
   const steadyTest = { steps: pl.steps, fill: pl.fill, settle: { startLevel: false, change: 0.01, capHours: +(pl.totalH + 12).toFixed(2) }, ramp: 10, inflow: pl.inflowAt, ...(j2 ? { inflow2: j2 } : {}), gauge: { site: pl.site.id, name: pl.name, lon: pl.gauge[0], lat: pl.gauge[1] } };
   const inputs = {
     dxSel: DX, bathySel: config === 'B' ? pl.site.curve : 'off', steadyTest: JSON.stringify(steadyTest),
@@ -511,6 +518,7 @@ export function projectFor(pl, config) {
     ...(outLv != null ? { outGauge: '', outStage: String(outLv), outSide: pl.join.outletSide } : {}),
     // EXP-2026-144 (RT_AREA): walls outside the polygon, every box side closed but the outlet (held: all walls, the held cells drain)
     ...(pl.area ? { polyEdge: 'wall', sideEdges: outLv != null ? 'closed' : 'closedOut', ...(outLv != null ? {} : { outSide: pl.area.outletSide }) } : {}),
+    ...(pl.area?.outfall?.points ? { polySinks: JSON.stringify(pl.area.outfall.ll) } : {}), // EXP-2026-145
   };
   const lines = { type: 'FeatureCollection', features: [
     { type: 'Feature', properties: { type: 'cline', name: 'gauge section' }, geometry: { type: 'LineString', coordinates: pl.sections.gauge } },
@@ -532,6 +540,7 @@ async function main() {
     if (pl.ringCross) console.log(`${site.id} INVALID SETUP: the domain ring crosses itself ${pl.ringCross} times`);
     const secBad = sectionFault(pl); if (secBad) console.log(`${site.id} INVALID SETUP: ${secBad}`);
     if (pl.area) console.log(`  area (EXP-2026-144): outlet ${pl.area.outletSide} (dot ${pl.area.outletDot}, ${pl.area.outletCrossBack} stem points beyond)${pl.area.outletShared ? ' SHARED with an inflow side' : ''}; ringLow ${pl.area.ringLow} within 1000 m of the gauge; pad-limited ring ${pl.area.padLimitedM} m at pad ${pl.area.pad} m; reach ${(pl.area.reachCells * 9 / 1e6).toFixed(2)} km²`);
+    if (pl.area?.outfall) console.log(`  outfall (EXP-2026-145): ${pl.area.outfall.points} ring points (${pl.area.outfall.ringM} m), ground ${pl.area.outfall.groundMin}-${pl.area.outfall.groundMax} m, nearest ${pl.area.outfall.gaugeDistMinM} m from the gauge`);
     const f = (v, d = 0) => v.toFixed(d);
     console.log(`${site.id} ${pl.name}\n  ${pl.measurements.length} measurements, Q ${f(pl.steps.at(-1)[0], 2)}–${f(pl.steps[0][0], 1)} m³/s (filled ${pl.fill.hours} h at the top, then stepped down); slope ${pl.slope.toExponential(2)}; bankfull D ${f(pl.bankfull.D, 2)} m (${site.curve}); 5D/S ${f(pl.backwaterM)} m` +
       `\n  domain ${pl.upM} m up, ${f(pl.downM)} m down; entry from the ${pl.entrySide}${pl.crossBack ? ` (WARNING: the line crosses back over the cut at ${pl.crossBack} points)` : ''}; box ${f(pl.boxCells / 1e6, 1)} M cells at 1 m, ring ${pl.ringCorners} corners, ${pl.ringCross} self-crossings, corridor ${f(pl.corridorM2 / 1e6, 2)} km², widest half ${f(pl.maxHalfWidthM)} m` +

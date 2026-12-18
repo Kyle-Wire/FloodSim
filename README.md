@@ -903,6 +903,10 @@ Catonsville and Elkridge gauges).
   fill over the 3 m lidar, out to `RT_AREA_PAD` m, default 3000) joined with the corridor, grown 30 m, the box cut at the
   inflow(s) and the outlet, walls outside and every box side closed but the outlet (`corridorRing(..., { fill, grow })` in
   `benchmarks/rating/rt2/corridor.mjs`). `npm run test:rating` checks the ring.
+  A hidden input `polySinks` (a JSON list of [lon, lat] points; FloodSim/EXP-2026-145) keeps the outside cells within 30 m
+  of each point open as sinks, a free outfall where the area meets low ground the water could go on to; `summary.json` then
+  also carries `solver.polySinkCells`. The builder's `RT_AREA_OUTFALL=pad` lists the ring points where the fill stopped at
+  its pad on ground below the flood level.
 - **Steady-test gauge cells** (`steadyGaugeCells`, `src/waterlevels.js`). A steady-flow test reads its gauge from the
   named river's mapped cells within 60 m. Where that mapped line passes farther than 60 m from the gauge, it reads the
   200 lowest model cells within 50 m instead, nearest first, keeping those over 10 cm deep as before. Before 4 Dec 2026 such a
