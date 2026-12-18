@@ -1,0 +1,24 @@
+ran K4 stage in 216 s
+ran K5 stage in 323 s
+ran K7 stage in 331 s
+ran K9 stage in 349 s
+ran K14 stage in 326 s
+PASS  K4 stage  sag dry (gate holds): dry (want dry)
+PASS  K4 stage  surface books (rel ≤ 1e-6): -7.0e-13 (want ≤ 1e-6)
+PASS  K5 stage  sag level = bowl level for the rain: 1.196 (want 1.197–1.205 ± 0.02)
+PASS  K5 stage  < 2 % of the rain through the outfall: 0.0 % (want < 2 %)
+PASS  K5 stage  surface books (rel ≤ 1e-6): -6.0e-13 (want ≤ 1e-6)
+FAIL  K5 stage  SWMM continuity (≤ 1 %): 12.839 % (want ≤ 1 %)
+PASS  K7 stage  at 2 h: locked at the bowl level: 1.196 (want 1.197–1.205 ± 0.02)
+PASS  K7 stage  at 5 h: sag dry: dry (want dry)
+PASS  K7 stage  surface books (rel ≤ 1e-6): -4.0e-13 (want ≤ 1e-6)
+PASS  K7 stage  SWMM continuity (≤ 1 %): -0.112 % (want ≤ 1 %)
+FAIL  K9 stage  sag level = bowl level for the rain: dry (want 1.197–1.205 ± 0.02)
+PASS  K9 stage  surface books (rel ≤ 1e-6): 1.6e-15 (want ≤ 1e-6)
+PASS  K9 stage  SWMM continuity (≤ 1 %): 0.143 % (want ≤ 1 %)
+PASS  K14 stage  at 2 h: locked at the bowl level: 1.196 (want 1.197–1.205 ± 0.02)
+PASS  K14 stage  at 5 h: sag dry: dry (want dry)
+PASS  K14 stage  surface books (rel ≤ 1e-6): -3.8e-13 (want ≤ 1e-6)
+PASS  K14 stage  SWMM continuity (≤ 1 %): -0.109 % (want ≤ 1 %)
+wrote benchmarks/compound/results/a19-new-stage.json
+stage: 3 of 5 cases pass

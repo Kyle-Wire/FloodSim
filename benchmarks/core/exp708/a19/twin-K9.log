@@ -1,0 +1,8 @@
+ran K9 local in 359 s
+PASS  K9 local  sag level = bowl level for the rain: 1.196 (want 1.197–1.205 ± 0.02)
+PASS  K9 local  surface books (rel ≤ 1e-6): -3.3e-12 (want ≤ 1e-6)
+FAIL  K9 local  SWMM continuity (≤ 1 %): 15.483 % (want ≤ 1 %)
+FAIL  K9 local  SWMM continuity with shaft water and outfall half (≤ 1 %, EXP-2026-702): -1.254 % (outfall half 0 m³) (want ≤ 1 %)
+FAIL  K9 local  SWMM continuity with shaft water (≤ 1 %, EXP-2026-701): -1.254 % (shaft 0→2.511 m³) (want ≤ 1 %)
+wrote benchmarks/compound/results/a19-twin-K9.json
+local: 0 of 1 cases pass

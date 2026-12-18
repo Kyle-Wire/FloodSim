@@ -763,3 +763,25 @@ Beach 35 / 305-r2 does not hold it back (A18: its miss is not coupling).
    dead-end level); tidal sandbox gated cases T7/T8/T9 keep their verdicts; outfall outflow on K7/K14 up ~0.17 m3 (A18).
 5. **Cost.** ~20 coupled compound runs (~5 min each, 4 cores in parallel, ~30 min wall) + sandboxes (minutes). No GPU.
    Standing approval 12 Dec (T1/T2, CPU, DEV); the default flip itself is Kyle's (above).
+
+## A19 result (append only; 18 Dec 2026 ~04:50Z, cloud CPU ~1 h wall; `benchmarks/core/exp708/a19/`: compare.mjs, compound.jsonl, results/, *.log, chart.py)
+**PASS as written: the stub gate moves nothing outside the gate fix. Default flipped on in this change.**
+- R1: a network with no gated outfall writes the same `.inp` (test, `tests/run-phase1-tests.mjs`, plus the code path:
+  no gated outfall = no stub). Ungated sandbox cases (tidal T1-T6, D1, M0-M2; compound K1-K3, K6, K8, K10-K13) are
+  identical by construction; the tidal ones were rerun anyway and read the same to the last digit.
+- R2: no case check goes from PASS to FAIL. Compound gated cases, both rules: street checks identical; raw SWMM books
+  K7/K14 FAIL -> PASS (-1.17 % -> -0.11 %), K9 stage FAIL -> PASS (-3.91 % -> +0.14 %). Two raw-books checks newly
+  APPLY on K5/K9 local (the pipe behind the shut gate now takes the rain, so routed >= 10 m3; on the old build the tide
+  filled it and the check was skipped, raw books then -202 %): they read +12.8 %, which is SWMM's own held-pipe floor
+  (no-gate twin +15.4 %); the pin B reading (nodeOutPct) gives -0.75 / -0.71 % (twin -0.73 / -0.69 %). Tidal sandbox
+  T1-T9 + M0-M2: every verdict the same (T7 1.459 -> 1.460 m; T9 T7-scene books -0.16 -> +0.53 %). Surge sandbox: log
+  byte-identical. `npm test`: 65 suites pass after the one gate test was updated to ask for `gateStub: false` by name.
+- R3: peak sag level -0.007 m on K5/K7/K9-local/K14 (1.2028 -> 1.1959), within 0.2 mm of the no-gate twin (1.1961);
+  largest sag-depth gap during the fill 0.047 m (line 0.05). Volume changes above 1 %: street volume -11 m3 on
+  K5/K7/K14/K9-local (= the 0.6 m pipe's 11.3 m3 that the old build filled with tide water behind the shut gate, now
+  holding rain) and K9-stage outfall outflow -9.6 m3 (the old build passed 8.8 m3 more than went in: books -3.9 %;
+  the new build closes, +0.14 %). Both are the gate fix itself, in the gated outfall's own pipe, and make no water.
+- Forecast: R1/R2 held; heads moved <= 0.02 m (peak 7 mm) except during the fill (0.047 m, nearer the line than
+  forecast); T7/T8/T9 verdicts held; K7/K14 outflow over rain +0.17 m3 as in A18 (old build +2.5 m3).
+- Not rerun: tidal build B (A18 part 3 stands: books 13/13, heads = G within 0.6 mm); real projects on THE-COW (owners'
+  runs at their next unfrozen look). The CHI pin does not move here (D102 A1).

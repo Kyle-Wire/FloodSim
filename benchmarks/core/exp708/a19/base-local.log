@@ -1,0 +1,22 @@
+ran K4 local in 213 s
+ran K5 local in 322 s
+ran K7 local in 329 s
+ran K9 local in 388 s
+ran K14 local in 313 s
+PASS  K4 local  sag dry (gate holds): dry (want dry)
+PASS  K4 local  surface books (rel ≤ 1e-6): -7.0e-13 (want ≤ 1e-6)
+PASS  K5 local  sag level = bowl level for the rain: 1.203 (want 1.197–1.205 ± 0.02)
+PASS  K5 local  < 2 % of the rain through the outfall: 0.0 % (want < 2 %)
+PASS  K5 local  surface books (rel ≤ 1e-6): -6.9e-13 (want ≤ 1e-6)
+PASS  K7 local  at 2 h: locked at the bowl level: 1.203 (want 1.197–1.205 ± 0.02)
+PASS  K7 local  at 5 h: sag dry: dry (want dry)
+PASS  K7 local  surface books (rel ≤ 1e-6): -4.1e-13 (want ≤ 1e-6)
+FAIL  K7 local  SWMM continuity (≤ 1 %): -1.172 % (want ≤ 1 %)
+PASS  K9 local  sag level = bowl level for the rain: 1.203 (want 1.197–1.205 ± 0.02)
+PASS  K9 local  surface books (rel ≤ 1e-6): -3.3e-12 (want ≤ 1e-6)
+PASS  K14 local  at 2 h: locked at the bowl level: 1.203 (want 1.197–1.205 ± 0.02)
+PASS  K14 local  at 5 h: sag dry: dry (want dry)
+PASS  K14 local  surface books (rel ≤ 1e-6): -4.2e-13 (want ≤ 1e-6)
+FAIL  K14 local  SWMM continuity (≤ 1 %): -1.157 % (want ≤ 1 %)
+wrote benchmarks/compound/results/a19-base-local.json
+local: 3 of 5 cases pass

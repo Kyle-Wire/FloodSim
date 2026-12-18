@@ -1,0 +1,9 @@
+ran K5 local in 331 s
+PASS  K5 local  sag level = bowl level for the rain: 1.196 (want 1.197–1.205 ± 0.02)
+PASS  K5 local  < 2 % of the rain through the outfall: 0.0 % (want < 2 %)
+PASS  K5 local  surface books (rel ≤ 1e-6): 7.0e-15 (want ≤ 1e-6)
+FAIL  K5 local  SWMM continuity (≤ 1 %): 12.839 % (want ≤ 1 %)
+FAIL  K5 local  SWMM continuity with shaft water and outfall half (≤ 1 %, EXP-2026-702): -2.011 % (outfall half 0.283 m³) (want ≤ 1 %)
+FAIL  K5 local  SWMM continuity with shaft water (≤ 1 %, EXP-2026-701): -3.896 % (shaft 0→2.51 m³) (want ≤ 1 %)
+wrote benchmarks/compound/results/a19-shaft-K5.json
+local: 0 of 1 cases pass

@@ -1,0 +1,6 @@
+PASS  S1 empty pipes, 900 s ramp: the surge shows (peak above the tide > 0.30 m)  got 0.385 m at J12, 1210 s  want > 0.30
+PASS  S2 hot start, no ramp: peak head ≤ tide + 0.05 m in 2 h  got 0.042 m at J12, 258 s  want ≤ 0.05
+PASS  S2 far-end head 1.15 ± 0.02 m at 2 h  got 1.152  want 1.150
+PASS  S3 the tide-gated branch starts empty, the open chain starts full  got G1..3 0,0,0; J1 2.09, J12 1.43  want G = 0, J = tide − invert
+PASS  off = identical .inp (no hotStage)  got same text, every InitDepth 0  want identical
+all checks passed
