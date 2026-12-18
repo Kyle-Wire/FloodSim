@@ -46,3 +46,13 @@
   check moves into the start of the timing run (GPU), which needs Kyle's typed approval.
 - Prediction scored: "ds 3 fails on the outlet" WRONG (ds 3 passed, outlet south); "first qualifier ds 5 at 2,000-3,000 m" WRONG;
   cells 12-18 M WRONG (7.3 M). The 40 % "none" branch did not happen.
+
+### A1 (18 Dec 2026 ~14:25Z, before the scored run; no level read): the item 5 outlet evidence
+Timing run FLOOD-PHL-20261218-0007 (791 s wall, outputs 545b8ed) logged both inflows ("steady-flow test at Red Clay Creek" and
+"second inflow at White Clay Creek: 1.516 x the steps"). time143.sh's outlet grep found 0 because the batch runner passes only
+some app log lines and blanks metre values: the "Downstream level: ..." line never reaches the log. The run's own fill line
+says "the river outlet held at # m on 318 edge cells", and the project holds outGauge '' / outStage 0.97 / outSide south, the
+only source of a held level in a steady run with no tide. Item 5 is read as PASS on that evidence (a log gap in my runner, not a
+model change). Timing: set-up 353 s, fill hour 1 315.2 s, hour 2 157.8 s, page load ~280 s. Estimate NEED ~6,200 s (29.6 h x
+157.8 s + ~650 s set-up + 900 s block); 1.5 x NEED is over Kyle's scored cap, so CAP = 5,760 s; if it stops at the cap it is
+filed as a paused partial and finished from its checkpoint (EXP-139 A3 path) only after Kyle types a raise.
