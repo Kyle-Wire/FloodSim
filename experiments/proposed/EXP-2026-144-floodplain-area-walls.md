@@ -80,3 +80,14 @@ Runners: c8/exp144/time144.sh <site> (cap 900 s each, K 64, 2 fill hours, item 5
 NEED and <= LEFT of the 3.0 h; no pre-start guard, a capped run is a paused partial), check144.mjs (c6/exp124/check.mjs unchanged,
 then item 6(b)'s wall-contact trigger and the recorded solver.polyEdge). Scoring after each filed run: an independent verifier,
 fresh code, as EXP-120 (Pennypack) and EXP-136 (Sicklerville), against item 6(b)'s 0.15 m line.
+
+### 18 Dec 2026, Sicklerville DEV scored run (run FLOOD-PHL-20261218-0016, commit 642a270, run 2026-12-18_144048, outputs 83f34c7)
+- GPU 5,638 s (cap 6,450). Timing 1,541 s (Sicklerville 640 + Pennypack 901, the latter stopped at its 900 s cap inside the
+  start-up pause, before any fill hour). EXP-144 total 7,179 s = 1.99 of 3.0 GPU h.
+- check144: no not-scored trigger; polyEdge wall (1,536,750 wall cells), sides closedOut; 0 wet cells against the wall within
+  1,000 m of the gauge; outlet section 98.1 % / 99.8 % of the inflow; books gap 0.00047 %; frames ok. Fill not settled at the
+  42 h cap (p95 change 2.0 cm/h at hour 22), exactly as EXP-136's own fill (2.0 cm/h, same wet-area growth), so not a wall effect.
+- Independent verifier (fresh Python, /tmp/verify144, c8/exp144/01410784/verify/VERIFY.md): median e +0.167 m, 6 of 7
+  readable, inside band80, below band50; the same code reproduces EXP-136's +0.167 m. Step levels equal EXP-136's to 1 mm.
+  **Item 6(b) Sicklerville: PASS** (|Δ| 0.0002 m <= 0.15). Prediction ("moves under 0.10 m") right. The walls do no harm here;
+  this gauge cannot show they help, since EXP-136's box was already clean.

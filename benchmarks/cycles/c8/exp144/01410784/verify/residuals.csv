@@ -1,0 +1,8 @@
+time,q_m3s,gh_m,observed_level_m_navd88,model_level_m_navd88,e_m,readable,why,method,rated,model_level_exp136_m_navd88,delta_144_minus_136_m
+2015-06-29T14:04:46+00:00,3.5113,1.6368,35.8110,36.0242,0.2132,yes,q inside model step flows,Acoustic Doppler Current Profiler,Fair,36.0242,0.00001
+2011-04-18T14:46:30+00:00,4.2758,1.6185,35.7927,36.0594,0.2668,yes,q inside model step flows,Acoustic Doppler Current Profiler,Good,36.0594,0.00001
+2011-08-16T13:57:00+00:00,5.2953,1.6977,35.8719,36.0977,0.2258,yes,q inside model step flows,Acoustic Doppler Current Profiler,Fair,36.0977,0.00001
+2017-07-25T17:50:12+00:00,5.8333,1.8197,35.9938,36.1150,0.1212,yes,q inside model step flows,Acoustic Doppler Current Profiler,Fair,36.1150,0.00001
+2011-08-15T17:04:30+00:00,9.9675,1.9355,36.1097,36.2108,0.1012,yes,q inside model step flows,Acoustic Doppler Current Profiler,Fair,36.2108,0.00002
+2011-08-15T14:11:30+00:00,10.2224,1.9782,36.1523,36.2154,0.0630,yes,q inside model step flows,Acoustic Doppler Current Profiler,Fair,36.2153,0.00002
+2011-08-28T21:21:00+00:00,14.6115,2.2738,36.4480,,,no,"q 14.6115 outside model step flows [3.5075, 14.5909] (no extrapolation)",Acoustic Doppler Current Profiler,Fair,,
