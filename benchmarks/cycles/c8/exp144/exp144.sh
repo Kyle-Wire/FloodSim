@@ -8,6 +8,7 @@
 # and the check: exp144/check144.mjs (c6/exp124/check.mjs unchanged + the wall-contact trigger, rule item 6(b)). ONE scored run
 # per site; no level read here (the independent verifier scores).
 #   SPARC_RUN_ID=<runs.py new ... --exp FloodSim/EXP-2026-144> NEED=<s> CAP=<s> LEFT=<s> bash benchmarks/cycles/c8/exp144/exp144.sh <site>
+#   EXP-2026-144 A2: GROW=<m> rebuilds with --grow <m> (the "area g<m>" project).
 [ -n "$SPARC_RUN_ID" ] || { echo "SPARC_RUN_ID missing"; exit 2; }
 id=$1; case "$id" in 01467048|01410784) ;; *) echo "site 01467048 or 01410784"; exit 2;; esac
 need=${NEED:-}; [ -n "$need" ] && [ -n "$CAP" ] && [ -n "$LEFT" ] || { echo "NEED=<s>, CAP=<s> and LEFT=<s> (from the EXP-144 timing) are required"; exit 2; }
@@ -38,7 +39,7 @@ say "queue: CHI wait_for_gpu.sh gpu_queue only"
 # No pre-start guard (EXP-144): the run starts and, at its cap, is filed as a paused partial with its checkpoint kept.
 run1() { local log=$L/$id.p3.log t0 base pid r mt="" since m age g1 g2 g3
   if [ -n "$RESUME" ]; then proj=$(cat $L/project 2>/dev/null); [ -d "$P/$proj/runs/_checkpoint" ] || { say "[1/1] no checkpoint in $proj"; return 1; }; say "[1/1] resume $proj from runs/_checkpoint (not rebuilt)"
-  else RUN_TAG=scored node $X/build144.mjs --site $id > $L/build.log 2>&1 || { say "[1/1] build failed: $(tail -1 $L/build.log)"; return 1; }; cat $L/build.log >> $SPARC_LIVE_LOG
+  else RUN_TAG=scored node $X/build144.mjs --site $id ${GROW:+--grow $GROW} > $L/build.log 2>&1 || { say "[1/1] build failed: $(tail -1 $L/build.log)"; return 1; }; cat $L/build.log >> $SPARC_LIVE_LOG
   proj=$(grep -a '^PROJECT ' $L/build.log | sed 's/^PROJECT //'); echo "$proj" > $L/project; [ -d "$P/$proj" ] || { say "[1/1] project $proj not found"; return 1; }; fi
   local idle=0 w=0 cpu; while [ $w -lt 1800 ]; do cpu=$(powershell.exe -NoProfile -Command "[math]::Round(((Get-Counter '\\Processor(_Total)\\% Processor Time' -SampleInterval 5 -MaxSamples 12).CounterSamples.CookedValue | Measure-Object -Average).Average)" | tr -dc '0-9')
     say "[1/1] idle-host check: CPU ${cpu:-?} % over 60 s"; if [ -n "$cpu" ] && [ "$cpu" -lt 25 ]; then idle=1; break; fi; sleep 120; w=$((w+180)); done
