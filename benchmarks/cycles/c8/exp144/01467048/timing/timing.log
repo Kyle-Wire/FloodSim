@@ -1,0 +1,11 @@
+12:45:50 PM  RT-3 01467048 A area: opening
+12:45:50 PM  RT-3 01467048 A area: fillK 64 (default)
+12:51:38 PM    layer: DEM 4,840 × 1,696 at 1 mnative # m lidar · DE_DelawareValley_HD_2015, PA_17County_D24
+12:51:38 PM    layer: 8,169 buildings, 1,178 road segmentsOpenStreetMap contributors, ODbL
+12:51:38 PM    layer: NLCD 2021 land cover → Manning’s n, impervious %
+12:51:38 PM    layer: 59 soil map units → infiltrationB/D, B, urban/none, C
+12:51:38 PM    layer: FEMA flood zones unavailableNFHL 502
+12:51:38 PM    layer: Terrain conditioned99.21 ha buildings as walls · 98.47 ha streets (lidar curbs kept as surveyed) · 3 mapped culverts linked · 9 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments, 1 
+12:51:38 PM  RT-3 01467048 A area: fill set in the page to 2 h at 227.384 m3/s, no settle (project file unchanged)
+12:51:38 PM  RT-3 01467048 A area: checkpoint every 30 min
+12:51:38 PM  RT-3 01467048 A area: Run clicked
