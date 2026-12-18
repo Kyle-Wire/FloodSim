@@ -742,3 +742,24 @@ Build = main's `gateStub` (A16) read with `nodeOutPct` (A17), vendored SWMM. Thr
 - What it settles for the 7 Jan decision: the stub gate (vendored SWMM, no patch) passes every pin B Core line on the
   sandboxes and keeps the real Beach 35 network's books and heads unchanged; the remaining misses are a stated
   bookkeeping clause (stub sea water) and tidal 305-r2, whose street miss is an input, not coupling.
+
+## A19 proposal: stub gate as the default, with/without reruns (pin B cycle 3; 18 Dec 2026, pushed before any run)
+Kyle's word (18 Dec 03:52Z, relayed by the coordinator): "let's make it default". Recommended condition he agreed to:
+the default flips once the owners' with/without reruns show the stub moves no result outside the gate fix itself.
+Beach 35 / 305-r2 does not hold it back (A18: its miss is not coupling).
+1. **Change.** `toINP` `gateStub` unset = ON (unless `gateOrifice` is asked for); `gateStub: false` = the old Gated YES
+   outfall. Compound harness follows the default (`COMPOUND_GATESTUB=0` = old). D102 SWMM patch retired (never in
+   vendor/; `gateFlow` stays an off option that needs that patch).
+2. **Reruns (base = main 5d60840a, Gated YES; new = this branch).** (a) every closed sandbox that can hold a gated
+   outfall: tidal sandbox `run.mjs` (T1-T9, D1), tidal `surge.mjs`, compound `run.mjs` gated cases K4, K5, K7, K9, K14
+   under both rules (stage, local); (b) CSO gates and toINP tests via `npm test`; (c) tidal build B = A18 part 3 (13
+   windows, reused, not rerun); (d) for every other case the .inp is compared byte for byte instead of rerun.
+3. **Pass line ("nothing outside the gate fix").** R1: every .inp with no gated outfall is byte-identical. R2: no case
+   check changes from PASS to FAIL. R3: for each gated case, |change| in peak street level / sag level and every
+   watched node head <= 0.05 m, and in flooded or outfall volume <= 1 % of the rain + tide-in total, EXCEPT where the
+   change is the gate fix itself (lower backup behind a shut gate, traced to the gated outfall's own pipe) and makes no
+   water. Any other miss = FAIL: the default stays off and that is reported.
+4. **Forecast.** R1, R2 hold; heads move <= 0.02 m except behind shut gates on held tides (K4/K5 J0 may drop toward the
+   dead-end level); tidal sandbox gated cases T7/T8/T9 keep their verdicts; outfall outflow on K7/K14 up ~0.17 m3 (A18).
+5. **Cost.** ~20 coupled compound runs (~5 min each, 4 cores in parallel, ~30 min wall) + sandboxes (minutes). No GPU.
+   Standing approval 12 Dec (T1/T2, CPU, DEV); the default flip itself is Kyle's (above).
