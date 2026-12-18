@@ -1,0 +1,27 @@
+{
+ "table": "residuals-01408029.csv",
+ "experiment": "FloodSim/EXP-2026-139",
+ "residual": "e_m",
+ "sign": "model minus observed: positive means the model water level is higher than the measured level",
+ "unit": "m",
+ "datum": "NAVD88",
+ "group": "site 01408029",
+ "group_column": null,
+ "bucket": "TEST",
+ "from_measurement": {
+  "observed_m": "measured: USGS annual peak stage (stage_navd88) or USGS field measurement gage height + gauge datum",
+  "q_m3s": "peaks: USGS annual peak flow (from the station rating); direct: USGS field-measured discharge",
+  "model_m": "model output; step flows planned from the USGS peaks (RT_PEAKREF), so the step range depends on measured flows",
+  "q2": "USGS-derived Q2 (rt1.q2Cfs)"
+ },
+ "columns": {
+  "kind": "peak or direct",
+  "time": "event date/time",
+  "q_m3s": "reference flow",
+  "observed_m": "measured level NAVD88",
+  "model_m": "model level at q (ln-q interpolation)",
+  "e_m": "model - observed",
+  "readable": "yes if q inside step range",
+  "why": "reason"
+ }
+}

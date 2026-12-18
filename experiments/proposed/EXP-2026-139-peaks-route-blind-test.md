@@ -98,3 +98,16 @@ from that checkpoint: `exp139.sh 01480015` with RESUME=1 and CAP=5400 (1.5 GPU h
 stopped run's own commit 8cb3fc8 (detached; benchmarks/ restored from the branch tip), not rebuilt, with the same settings. The
 resumed and filed run counts as Red Clay's one scored run. A refused checkpoint or a second cap stop means Red Clay is "no clean
 test exists" and the exam outcome is "no clean test exists" (only Manasquan scored). Check and scoring are unchanged.
+
+Stage 4 results (17-18 Dec):
+- Manasquan 01408029, run -0025 (8cb3fc8, 2026-12-17_192805, 3,935 GPU s): check.mjs found no not-scored triggers.
+  **Independent verifier (one-off subagent, fresh code `c8/exp139/score/score139.py`): INSIDE band80.** Median e = **+0.202 m**
+  (range +0.107..+0.432; model high at every point). n = 26 readable: 25 peaks (median +0.201) and 1 direct (+0.220). Not inside
+  band50 (0.24-1.22). The 1989 DIFFDATUM row was dropped by the filter. The step flows come from these peaks by design, so all are
+  readable. Sensitivity with planned step flows: n 25, median +0.202 m.
+- Red Clay 01480015, run 2026-12-18-0001 (8cb3fc8, 2026-12-17_230355, 12,335 GPU s; no resume needed): check.mjs **not-scored
+  trigger**: step 1 (170.2 m3/s) outlet section passes 94.5 % of the inflow (5 % allowed). Steps 2-3 pass (95.9 %, 103.3 %);
+  gauge share ~1.00 at all steps; books -0.013 %; frames ok; side rim wet at 382 cells. **NOT SCORED by item 3: no level read,
+  gauge unspent.**
+- **Exam outcome under item 4: NO CLEAN TEST EXISTS** (1 site scored, 2 needed). The one held-out result is Manasquan inside
+  band80. GPU: 0.84 timing + 1.09 + 3.43 = 5.36 GPU h of 9.0.

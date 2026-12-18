@@ -1,0 +1,27 @@
+kind,time,q_m3s,observed_m,model_m,e_m,readable,why
+peak,1991-01-12,56.6337,4.188,4.4927,0.3047,yes,ln(q) interp between 33.657 and 60.892
+peak,1992-06-20,50.9703,4.115,4.4253,0.3103,yes,ln(q) interp between 33.657 and 60.892
+peak,1992-12-12,73.6238,4.505,4.6935,0.1885,yes,ln(q) interp between 60.892 and 109.908
+peak,1994-01-29,65.1287,4.307,4.5937,0.2867,yes,ln(q) interp between 60.892 and 109.908
+peak,1996-01-20,67.9604,4.426,4.6284,0.2024,yes,ln(q) interp between 60.892 and 109.908
+peak,1996-10-20,68.2436,4.432,4.6317,0.1997,yes,ln(q) interp between 60.892 and 109.908
+peak,1998-03-10,73.0575,4.514,4.6872,0.1732,yes,ln(q) interp between 60.892 and 109.908
+peak,1999-01-04,54.9347,4.197,4.4732,0.2762,yes,ln(q) interp between 33.657 and 60.892
+peak,2001-03-31,59.4654,4.276,4.5238,0.2478,yes,ln(q) interp between 33.657 and 60.892
+peak,2004-02-07,46.7228,4.039,4.3697,0.3307,yes,ln(q) interp between 33.657 and 60.892
+peak,2005-03-29,35.9624,3.770,4.2024,0.4324,yes,ln(q) interp between 33.657 and 60.892
+peak,2005-10-14,109.8694,4.849,5.0192,0.1702,yes,ln(q) interp between 60.892 and 109.908
+peak,2007-04-16,66.8278,4.508,4.6147,0.1067,yes,ln(q) interp between 60.892 and 109.908
+peak,2008-12-12,58.0495,4.398,4.5084,0.1104,yes,ln(q) interp between 33.657 and 60.892
+peak,2010-03-14,75.0396,4.566,4.7090,0.1430,yes,ln(q) interp between 60.892 and 109.908
+peak,2012-12-27,93.1624,4.685,4.8850,0.2000,yes,ln(q) interp between 60.892 and 109.908
+peak,2014-05-01,98.2595,4.727,4.9283,0.2013,yes,ln(q) interp between 60.892 and 109.908
+peak,2014-12-10,38.2277,4.042,4.2414,0.1994,yes,ln(q) interp between 33.657 and 60.892
+peak,2017-05-06,53.2357,4.285,4.4531,0.1681,yes,ln(q) interp between 33.657 and 60.892
+peak,2018-05-28,97.9763,4.724,4.9260,0.2020,yes,ln(q) interp between 60.892 and 109.908
+peak,2018-11-25,85.5169,4.621,4.8153,0.1943,yes,ln(q) interp between 60.892 and 109.908
+peak,2021-08-23,33.6970,3.947,4.1608,0.2138,yes,ln(q) interp between 33.657 and 60.892
+peak,2021-10-27,38.5109,4.051,4.2461,0.1951,yes,ln(q) interp between 33.657 and 60.892
+peak,2023-05-01,63.7129,4.313,4.5758,0.2628,yes,ln(q) interp between 60.892 and 109.908
+peak,2023-12-19,75.8891,4.462,4.7181,0.2561,yes,ln(q) interp between 60.892 and 109.908
+direct,2011-08-22T15:36:00+00:00,102.5070,4.743,4.9628,0.2201,yes,ln(q) interp between 60.892 and 109.908

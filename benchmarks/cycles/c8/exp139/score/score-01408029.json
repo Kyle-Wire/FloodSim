@@ -1,0 +1,72 @@
+{
+ "experiment": "FloodSim/EXP-2026-139",
+ "site": "01408029",
+ "name": "Manasquan River near Allenwood NJ",
+ "label": "TEST, nearby out-of-region gauges, annual-peak reference, short downstream box",
+ "scorer": "independent verifier, fresh code (score139.py)",
+ "run": "2026-12-17_192805",
+ "steady": "all steps steady",
+ "step_flow_field": "q",
+ "steps": [
+  {
+   "q_m3s": 33.65667707493218,
+   "z_m": 4.16
+  },
+  {
+   "q_m3s": 60.89235132268009,
+   "z_m": 4.539
+  },
+  {
+   "q_m3s": 109.90768369986287,
+   "z_m": 5.0195
+  }
+ ],
+ "q2_m3s": 56.633693184,
+ "half_q2_m3s": 28.316846592,
+ "datum_m": -0.32308800000000004,
+ "fields_used": {
+  "peaks": "peaks-139.json sites[id=01408029].peaks.rows: qual_00060, qual_00065, q_cfs, gh_m, q_over_q2, stage_navd88, time",
+  "direct": "rt1.json measurements[]: q (m3/s), gh (m, gauge datum), time; rt1.datum; rt1.q2Cfs",
+  "model": "levels.json levels[]: q, z, steady/steadyLevel/steadyFlow; top-level steady",
+  "not_used": "rt1.peakref (would double count the peaks)"
+ },
+ "counts": {
+  "reference_points": 26,
+  "peaks": 25,
+  "direct": 1,
+  "readable": 26,
+  "readable_peaks": 25,
+  "readable_direct": 1,
+  "peak_rows_dropped": 10,
+  "direct_below_half_q2": 100
+ },
+ "all": {
+  "n": 26,
+  "median_m": 0.2017,
+  "min_m": 0.1067,
+  "max_m": 0.4324
+ },
+ "peaks": {
+  "n": 25,
+  "median_m": 0.2013,
+  "min_m": 0.1067,
+  "max_m": 0.4324
+ },
+ "direct": {
+  "n": 1,
+  "median_m": 0.2201,
+  "min_m": 0.2201,
+  "max_m": 0.2201
+ },
+ "band80_m": [
+  -0.359,
+  2.134
+ ],
+ "verdict": "INSIDE",
+ "band50_m": [
+  0.24,
+  1.22
+ ],
+ "inside_band50": false,
+ "sign": "e = model minus observed; positive = model level above measured level"
+}
