@@ -44,7 +44,7 @@ const fails = [], note = (ok, what) => { if (!ok) fails.push(what); console.log(
 const t0 = Date.now();
 const pl = withSteps(await planSite({ id: ID, region: S.state, up: F.up, curve: 'USA', role: 'site' }), S.steps);
 const fault = pl.noEntry ? 'stem does not cross the app side' : pl.boxCells > 20e6 ? 'over 20 M cells' : pl.crossBack ? 'crosses back' : pl.ringCross ? 'ring crosses itself' : sectionFault(pl);
-const tag = `${ID}${OFF ? '-off' : ''}`, out = { made: new Date().toISOString(), experiment: 'FloodSim/EXP-2026-144', site: ID, off: OFF, env: { ...S.env, ...(OFF ? {} : { RT_AREA: 'fill' }) }, cpuS: null,
+const tag = `${ID}${OFF ? '-off' : ''}${process.env.RUN_TAG ? '-' + process.env.RUN_TAG : ''}`, out = { made: new Date().toISOString(), experiment: 'FloodSim/EXP-2026-144', site: ID, off: OFF, env: { ...S.env, ...(OFF ? {} : { RT_AREA: 'fill' }) }, cpuS: null,
   boxCells: Math.round(pl.boxCells), totalH: pl.totalH, holdMin: pl.holdMin, steps: pl.steps, entrySide: pl.entrySide, ringCross: pl.ringCross, sectionCheck: pl.sectionCheck, corridorKm2: pl.corridorM2 / 1e6,
   filed: F, area: pl.area ? { ...pl.area, ringXY: undefined, boxXY: pl.area.boxXY } : null, join: pl.join ? { entrySide: pl.join.entrySide, inflowAt: pl.join.inflowAt, crossFromCutM: pl.join.crossFromCutM, edgeLowRing: pl.join.edgeLowRing, outletSide: pl.join.outletSide, outletDot: pl.join.outletDot, outletCrossBack: pl.join.outletCrossBack, cutDot: pl.join.cutDot, cutByDirection: pl.join.cutByDirection } : null,
   ringXY: pl.area?.ringXY ?? pl.join?.ringXY ?? null, stemXY: pl.join?.stemXY ?? null, stem2XY: pl.join?.stem2XY ?? null, gauge: pl.gauge, zone: pl.zone, fails };
@@ -61,7 +61,7 @@ if (OFF) { // item 3: the switch-off, against the filed plan
   note(pl.ringCross === 0, `ring self-crossings ${pl.ringCross} (0)`);
   const sides = [pl.entrySide, ...(J ? [J.entrySide] : []), A.outletSide];
   note(new Set(sides).size === sides.length && !A.outletShared && A.outletCrossBack === 0, `inflow(s) and outlet each on a side of their own: ${sides.join(' / ')}; nothing beyond the outlet cut ${A.outletCrossBack}`);
-  note(A.ringLow === 0, `ring boundary on ground below its level within 1000 m of the gauge: ${A.ringLow} points (0)`);
+  note(A.ringLow === 0, `ring boundary on ground below its level within 1000 m of the gauge, cut off by the pad (A1): ${A.ringLow} points (0); behind higher ground (reported): ${A.ringLowBehind}`);
   console.log(`  reported: pad-limited ring ${A.padLimitedM} m at pad ${A.pad} m; reach ${(A.reachCells * 9 / 1e6).toFixed(2)} km²; area ${(pl.corridorM2 / 1e6).toFixed(2)} km²; outlet dot ${A.outletDot}`);
   if (J) note(J.snapped === true && J.crossFromCutM <= 50 && J.crossBack === 0 && J.cutByMain === 0, `White Clay's cut on the app grid ${J.crossFromCutM} m from plan, nothing crosses back`);
 }

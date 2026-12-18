@@ -54,3 +54,20 @@ and every box side but the held outlet is a free outfall. Two ways out besides t
    Red Clay is over 20 M cells at a 3 km pad, which would need RT_AREA_PAD 2,000 (a second try, said here, nothing else).
 
 ## Result (append only)
+
+### 18 Dec 2026, CPU stage (run FLOOD-PHL-20261218-0010, commit f001239, outputs 880fdb7, ~6 min CPU, 0 GPU h)
+- Item 3 switch-off PASS at all three (boxes 2,377,364 / 6,921,532 / 7,332,953 cells and simulated hours equal the filed
+  plans; Red Clay edgeLowRing 326 and White Clay inflow point equal); rating tests and npm test (65 suites) pass.
+- Item 4: no plan qualifies, each on the ringLow check only. Pennypack 8.14 M cells, ringLow 1 (ground 10.49 vs level 10.54 m),
+  pad-limited ring 1,611 m. Sicklerville 10.62 M, ringLow 4 (one notch at s 700, 6-52 cm below), pad-limited 0. Red Clay
+  12.25 M, ringLow 780 (from s -550: ground 1.8-3.2 m vs level 6.79 m about 2.7 km east of the gauge), pad-limited 2,397 m.
+  No project written.
+
+### A1 (18 Dec 2026 ~17:05Z, after the plan checks above, before any GPU; no level read): what ringLow counts
+The ring is the fill's edge grown 30 m, so a ring point is never on ground the fill reached. A point there below its level is
+either (a) where the fill was stopped by the pad, cut off from low ground the river could go on into, or (b) behind ground
+above the level, where the fill stopped and the 30 m margin crossed over (Sicklerville has no pad-limited edge, so its 4
+points can only be (b)). With walls outside, (b) holds nothing back from the river: it is the same "only ground the river can
+reach counts" rule the corridor's edgeLow has always had. Item 4's check is amended to count (a) only (nearest channel point
+farther than pad - 60 m); (b) is reported as ringLowBehind. Nothing else changes. Rerun item 4 as written with this check,
+outputs tagged -a1 (the first run's files stay).

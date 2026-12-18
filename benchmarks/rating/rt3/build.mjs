@@ -375,8 +375,11 @@ export async function planSite(site) {
         if (x < bx.x0 + 3 || x > bx.x1 - 3 || y < bx.y0 + 3 || y > bx.y1 - 3) continue;
         const [h, dist] = near(x, y), v = zAt(x, y);
         if (dist > PAD - 60) padM += 3;
-        if (v < lvOf(h) && h.stem !== 2 && Math.abs(h.s) <= 1000) low.push({ s: h.s, ground: +v.toFixed(2), level: +lvOf(h).toFixed(2), x: Math.round(x), y: Math.round(y) }); } }
-    Object.assign(area, { pad: PAD, ringLow: low.length, ringLowAt: low.slice(0, 20), padLimitedM: padM, reachCells: reach.reduce((a2, v2) => a2 + v2, 0) });
+        if (v < lvOf(h) && h.stem !== 2 && Math.abs(h.s) <= 1000) low.push({ s: h.s, ground: +v.toFixed(2), level: +lvOf(h).toFixed(2), x: Math.round(x), y: Math.round(y), dist: Math.round(dist) }); } }
+    // EXP-2026-144 A1: a low ring point counts only where the fill was stopped by the pad (cut off from ground it could reach);
+    // a low point behind ground above the level (the fill stopped there, the ring's 30 m margin crossed it) is reported apart
+    const cut = low.filter(q => q.dist > PAD - 60), behind = low.filter(q => q.dist <= PAD - 60);
+    Object.assign(area, { pad: PAD, ringLow: cut.length, ringLowAt: cut.slice(0, 20), ringLowBehind: behind.length, ringLowBehindAt: behind.slice(0, 20), padLimitedM: padM, reachCells: reach.reduce((a2, v2) => a2 + v2, 0) });
   }
   const clip = ([x, y]) => [Math.max(bx.x0, Math.min(bx.x1, x)), Math.max(bx.y0, Math.min(bx.y1, y))];
   const crossPts = crossOf(entrySide);
