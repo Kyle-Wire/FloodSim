@@ -38,3 +38,25 @@ opt-in). Flood type: river. Bucket: TEST. Red Clay Creek at Stanton DE 01480015 
    at Manasquan +0.20 and Pennypack +1.43), inside band80.
 
 ## Result (append only)
+
+### 18 Dec 2026, stage 1 CPU checks (run FLOOD-PHL-20261218-0002, commit 1737af9, 0 GPU h)
+- (a) Switch-off PASS: with RT_CORRIDOR_CAP unset Red Clay's plan equals the filed EXP-139 plan (15.8 M cells, 44.2 h, steps
+  170.2/88.1/45.6 m3/s, edgeLow 5148); Pennypack is identical unset and at cap 3000 (2,377,364 cells, half-width 340 m, edgeLow 0).
+- (b) DEV look: the cap does not bind at Pennypack.
+- (c) Red Clay, fixed order (files benchmarks/cycles/c8/exp140/plan140-cap*.md):
+
+  | plan | P1 | cells | edgeLow | rule |
+  |---|---|---|---|---|
+  | cap 2000 | fail (d) | 20.06 M | 6094 | no |
+  | cap 2000 + ds 3 | pass | 15.94 M | 5088 | no (edgeLow > 1000) |
+  | cap 3000 | fail (d) | 30.21 M | 6302 | no |
+  | cap 3000 + ds 3 | fail (d) | 25.99 M | 7568 | no |
+
+  The low edge grows as the box widens: the Red Clay floodplain below Stanton joins the White Clay Creek / Christina River
+  lowland, so no side wall within 3 km stands above the needed level (sides a median ~2.9 m below it).
+- **Outcome under item 3(c): Red Clay = "no clean test exists" with this fix. No GPU used, no timing, no scored run, no level
+  read. The gauge stays unspent.** The EXP-139 exam stays "no clean test exists" (1 of 2 scored, Manasquan inside band80).
+- Prediction scored: "cap 2000 not enough" right; "cap 3000 + ds 3 passes at 14-20 M" WRONG (26 M cells, edgeLow 7568).
+- What a real Red Clay test would need (new work, not under this rule): a box that takes in the joined White Clay / Christina
+  lowland with White Clay Creek's own inflow (gauge 01479000) as a second boundary, likely over 20 M cells.
+- RT_CORRIDOR_CAP stays in rt3/build.mjs as an opt-in (unset = byte-identical, checked in (a)).
