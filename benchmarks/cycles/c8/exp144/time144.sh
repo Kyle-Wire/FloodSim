@@ -5,7 +5,7 @@
 # filed plan files stay), the cap (900 s per site, 1800 s = 0.5 GPU h for both), the paths and messages, and the rule item 5 setup
 # check: one river inflow logged, "cells outside the polygon are walls, not sinks" logged, the other edges closed except the
 # outlet side; written to <timing>/setup.json. No level read.
-#   SPARC_RUN_ID=<runs.py new ...> bash benchmarks/cycles/c8/exp144/time144.sh <site>
+#   SPARC_RUN_ID=<runs.py new ...> [TCAP=<s>, default 900; Kyle raised the timing cap 18:23Z] bash benchmarks/cycles/c8/exp144/time144.sh <site>
 [ -n "$SPARC_RUN_ID" ] || { echo "SPARC_RUN_ID missing"; exit 2; }
 SITE=$1; case "$SITE" in 01467048|01410784) ;; *) echo "site 01467048 or 01410784"; exit 2;; esac
 export SPARC_EXP=${SPARC_EXP:-FloodSim/EXP-2026-144} SPARC_LIVE_LOG=/c/Users/kylew/sparc-live/logs/Flood--$SPARC_RUN_ID.log
@@ -13,7 +13,7 @@ export SPARC_PYTHON=/c/Python314/python.exe FLOODSIM_PYTHON=C:/Python314/python.
 [ -n "$USGS_API_KEY" ] || . /c/Users/kylew/rt2-runner/key.sh
 FS=${FS:-/c/Users/kylew/FloodSim-c7}; cd $FS || exit 9
 CHI=${CHI:-/c/Users/kylew/Desktop/CHI-runner}; BR=${BR:-claude/project-thread-mls5pz}
-X=benchmarks/cycles/c8/exp144; D=$X/$SITE/timing${DIAG:+-diag}; L=/c/Users/kylew/sparc-live/logs/exp144/$SITE; P="$HOME/Documents/FloodSim Projects"; CAP=900
+X=benchmarks/cycles/c8/exp144; D=$X/$SITE/timing${DIAG:+-diag}; L=/c/Users/kylew/sparc-live/logs/exp144/$SITE; P="$HOME/Documents/FloodSim Projects"; CAP=${TCAP:-900}
 mkdir -p $L/tmp $D; export TEMP="$(cygpath -w $L/tmp)" TMP="$(cygpath -w $L/tmp)"
 say() { echo "$(date -u +%FT%TZ)  $*" >> $SPARC_LIVE_LOG; }
 mine_off() { powershell.exe -NoProfile -Command "Get-CimInstance Win32_Process | ?{ \$_.Name -match 'msedge|chrome' -and \$_.CommandLine -like '*exp144\\$SITE\\tmp\\floodsim-batch*' } | %{ Stop-Process -Id \$_.ProcessId -Force -ErrorAction SilentlyContinue }" > /dev/null 2>&1; }
