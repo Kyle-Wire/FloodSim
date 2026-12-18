@@ -71,3 +71,12 @@ points can only be (b)). With walls outside, (b) holds nothing back from the riv
 reach counts" rule the corridor's edgeLow has always had. Item 4's check is amended to count (a) only (nearest channel point
 farther than pad - 60 m); (b) is reported as ringLowBehind. Nothing else changes. Rerun item 4 as written with this check,
 outputs tagged -a1 (the first run's files stay).
+
+### Kyle's approval and the GPU runners (18 Dec 2026, before any GPU)
+Kyle typed 17:11:44Z (cmsg_013HE6sc1CeGVyUp17zsv9UmW9CXYcTFiyYPjbM4E6wnWf): "approve EXP-2026-144: timing runs cap 0.5 GPU h, then
+the two DEV scored runs, total cap 3.0 GPU h" (recorded in exp.py by THE-COW). A1 qualified Pennypack (8.14 M cells) and
+Sicklerville (10.62 M) (run FLOOD-PHL-20261218-0011, outputs 09d0734); Red Clay did not (746 low ring points cut off by the pad).
+Runners: c8/exp144/time144.sh <site> (cap 900 s each, K 64, 2 fill hours, item 5 setup lines), exp144.sh <site> (NEED, CAP <= 1.5 x
+NEED and <= LEFT of the 3.0 h; no pre-start guard, a capped run is a paused partial), check144.mjs (c6/exp124/check.mjs unchanged,
+then item 6(b)'s wall-contact trigger and the recorded solver.polyEdge). Scoring after each filed run: an independent verifier,
+fresh code, as EXP-120 (Pennypack) and EXP-136 (Sicklerville), against item 6(b)'s 0.15 m line.
