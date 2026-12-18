@@ -56,3 +56,16 @@ only source of a held level in a steady run with no tide. Item 5 is read as PASS
 model change). Timing: set-up 353 s, fill hour 1 315.2 s, hour 2 157.8 s, page load ~280 s. Estimate NEED ~6,200 s (29.6 h x
 157.8 s + ~650 s set-up + 900 s block); 1.5 x NEED is over Kyle's scored cap, so CAP = 5,760 s; if it stops at the cap it is
 filed as a paused partial and finished from its checkpoint (EXP-139 A3 path) only after Kyle types a raise.
+
+### 18 Dec 2026, scored run (run FLOOD-PHL-20261218-0009, commit 313a696, outputs 95ce198; 5,236 GPU s; EXP-143 total 6,027 s = 1.67 of 2.0 GPU h)
+- Filed 2026-12-18_110110, inside the 5,760 s cap (no resume). Fill 11.83 h settled; outlet held on 318 edge cells.
+- check.mjs (unchanged): no triggers on Red Clay's own flow (outlet 99.1 / 102.3 / 104.1 % of Red Clay's step flow; gauge share
+  1.000 / 0.999 / 1.000; steady; books gap -0.0024 %; frames ok, 934 readings). Rim wet > 5 cm: inflow 0, outlet 178, side 431.
+- **check143 (item 6): NOT SCORED.** The outlet section passes 39.4 / 40.7 / 41.4 % of both inflows (5 % allowed).
+- Both inflows went in (summary.json: steady 170.2 / 88.1 / 45.6, steady2 258.0 / 133.5 / 69.1 m3/s; fill 18.23 M m3 = both at
+  the fill flow; step books inflow 16.37 M m3 = both), and 92 % of the water in left the box, so White Clay's water leaves by
+  another way than the outlet section: the free edges (431 wet side rim cells, deepest 1.63 m at UTM 444843, 4394665) and/or the
+  held south edge outside the section. Not looked into further (no level read).
+- **Outcome: Red Clay NOT SCORED, no level read, the gauge stays unspent. By item 3 this line of work stops here (no fifth
+  layout). The EXP-139 exam stays "no clean test exists" (Manasquan inside band80, 1 of 2 scored).**
+- Prediction scored: GPU 1-1.5 h right (1.67 in all); the run was expected to score, WRONG.
