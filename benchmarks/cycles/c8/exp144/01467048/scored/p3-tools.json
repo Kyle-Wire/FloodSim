@@ -1,0 +1,223 @@
+{
+ "experiment": "FloodSim/EXP-2026-124",
+ "stage": "p3",
+ "run": "2026-12-18_175129",
+ "project": "RT-3 01467048 A area",
+ "site": "01467048",
+ "commit": "6d73c6db87d7",
+ "gaugeCellsFile": true,
+ "gaugeCellsWithin50m": 45,
+ "usedGaugeCellsWithin50m": 45,
+ "steady": "all steps steady",
+ "setup": "ok",
+ "entry": [
+  "Pennypack Creek"
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "qIn": 227.384,
+   "qGauge": 227.422,
+   "qOutlet": 227.421,
+   "outletShareOfInflow": 1.0002,
+   "gaugeShare": 1.0002,
+   "wetCells": 45,
+   "deepCells": 45,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 8
+  },
+  {
+   "step": 2,
+   "qIn": 120.095,
+   "qGauge": 120.165,
+   "qOutlet": 120.166,
+   "outletShareOfInflow": 1.0006,
+   "gaugeShare": 1.0006,
+   "wetCells": 45,
+   "deepCells": 45,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 8
+  },
+  {
+   "step": 3,
+   "qIn": 63.43,
+   "qGauge": 63.547,
+   "qOutlet": 63.578,
+   "outletShareOfInflow": 1.0023,
+   "gaugeShare": 1.0019,
+   "wetCells": 45,
+   "deepCells": 45,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 8
+  }
+ ],
+ "frames": {
+  "rule": "EXP-2026-123",
+  "readings": 806,
+  "firstIntervalS": 64,
+  "medianSpacingS": 78,
+  "maxGapS": 100,
+  "ok": true,
+  "gapsOver3x": 0,
+  "gapsInReadWindows": 0
+ },
+ "books": {
+  "rain": 0,
+  "inflow": 8679288.201978415,
+  "infil": 0,
+  "outflow": 9297371.590525987,
+  "outfalls": null,
+  "stored": 310167.4402257324,
+  "underdrain": 0,
+  "outletsOffsite": 0,
+  "roofs": 0,
+  "sanitary": 0,
+  "initial": 928261.6981015392,
+  "pipesStart": 0,
+  "pipesEnd": 0,
+  "gapM3": 10.869328235392459,
+  "gapShareOfInflow": 0.000001131331957516245,
+  "surfaceRel": -0.000001131331957516245,
+  "within03pct": true,
+  "outflowShareOfWaterIn": 0.96771514977493
+ },
+ "edge": {
+  "rimCells": 7886,
+  "wetOver": 0.05,
+  "inflow": 0,
+  "outlet": 49,
+  "side": 19,
+  "sideMaxDepthM": 0.436,
+  "sideNearestGaugeM": 908,
+  "sideDeepest": [
+   498013,
+   4433833
+  ]
+ },
+ "planEdgeLowCount": 14,
+ "p2RuleOnThisRun": {
+  "pass": true,
+  "why": null
+ },
+ "notScored": [
+  "19 wet cell(s) (> 0.05 m) against the outside wall within 1000 m of the gauge (nearest 908 m)"
+ ],
+ "wallClockS": 1326.6443999999763,
+ "simulatedS": 63000,
+ "exp144": {
+  "rule": "EXP-2026-144 item 6(b)",
+  "polyEdge": "wall",
+  "polyWallCells": 1307196,
+  "sides": "closedOut",
+  "wallContactNearGauge": 19,
+  "wallContactAt": [
+   {
+    "x": 498007,
+    "y": 4433833,
+    "distM": 951
+   },
+   {
+    "x": 498009,
+    "y": 4433833,
+    "distM": 952
+   },
+   {
+    "x": 498011,
+    "y": 4433833,
+    "distM": 954
+   },
+   {
+    "x": 498013,
+    "y": 4433833,
+    "distM": 956
+   },
+   {
+    "x": 498015,
+    "y": 4433833,
+    "distM": 957
+   },
+   {
+    "x": 498017,
+    "y": 4433833,
+    "distM": 959
+   },
+   {
+    "x": 498019,
+    "y": 4433833,
+    "distM": 961
+   },
+   {
+    "x": 498021,
+    "y": 4433833,
+    "distM": 962
+   },
+   {
+    "x": 498023,
+    "y": 4433833,
+    "distM": 964
+   },
+   {
+    "x": 497983,
+    "y": 4433817,
+    "distM": 922
+   },
+   {
+    "x": 497985,
+    "y": 4433817,
+    "distM": 924
+   },
+   {
+    "x": 497981,
+    "y": 4433815,
+    "distM": 919
+   },
+   {
+    "x": 497981,
+    "y": 4433813,
+    "distM": 918
+   },
+   {
+    "x": 497981,
+    "y": 4433811,
+    "distM": 917
+   },
+   {
+    "x": 497981,
+    "y": 4433809,
+    "distM": 916
+   },
+   {
+    "x": 497981,
+    "y": 4433807,
+    "distM": 915
+   },
+   {
+    "x": 497981,
+    "y": 4433805,
+    "distM": 914
+   },
+   {
+    "x": 497979,
+    "y": 4433803,
+    "distM": 911
+   },
+   {
+    "x": 497977,
+    "y": 4433801,
+    "distM": 908
+   }
+  ]
+ }
+}
