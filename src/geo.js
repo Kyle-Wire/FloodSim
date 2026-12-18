@@ -90,13 +90,31 @@ export function insideRing(x, y, ring) {
   return inside;
 }
 
-/** Cells of `grid` at cell size F (m) whose centres fall inside a lon/lat ring: 1 inside, 0 outside. */
+/**
+ * Cells of `grid` at cell size F (m) whose centres fall inside a lon/lat ring: 1 inside, 0 outside.
+ * One scanline per row: the row's edge crossings, sorted, then each cell's parity of crossings to its right. The same
+ * even–odd test as insideRing, with the same arithmetic, so the same 0/1 for every cell; cells × vertices became rows ×
+ * vertices + cells (FloodSim/EXP-2026-144 D2: a river-grown 3,346-vertex area ring held the page ~2.5-25 min in findWatershed).
+ */
 export function polygonCells(grid, ring, F = grid.dx) {
   const nx = Math.round(grid.nx * grid.dx / F), ny = Math.round(grid.ny * grid.dx / F), m = new Uint8Array(nx * ny);
-  const pts = ring.map(([lo, la]) => toUTM(lo, la, grid.zone));
+  const pts = ring.map(([lo, la]) => toUTM(lo, la, grid.zone)), n = pts.length, xs = new Float64Array(n);
   for (let j = 0; j < ny; j++) {
     const y = grid.y1 - (j + 0.5) * F;
-    for (let i = 0; i < nx; i++) m[j * nx + i] = insideRing(grid.x0 + (i + 0.5) * F, y, pts) ? 1 : 0;
+    let c = 0;
+    for (let i = 0, k = n - 1; i < n; k = i++) {
+      const [xi, yi] = pts[i], [xj, yj] = pts[k];
+      if ((yi > y) !== (yj > y)) xs[c++] = (xj - xi) * (y - yi) / (yj - yi) + xi;
+    }
+    if (!c) continue;
+    const row = xs.subarray(0, c).sort();
+    // cell i is inside when an odd number of crossings lie strictly right of its centre x (insideRing's x < crossing)
+    let q = 0; // crossings <= x so far
+    for (let i = 0; i < nx; i++) {
+      const x = grid.x0 + (i + 0.5) * F;
+      while (q < c && row[q] <= x) q++;
+      if ((c - q) & 1) m[j * nx + i] = 1;
+    }
   }
   return m;
 }

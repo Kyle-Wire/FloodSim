@@ -100,3 +100,13 @@ to stop, so the profile covers the whole stalled job (c8/exp144/profile144cpu.sh
 Prediction: one app function holds > 80 % of the samples, set up once per run from the floodplain area's 8,169 buildings,
 1,178 roads or the wall mask (Sicklerville, 101 buildings, passed Run in ~1 min). If no stall appears on SwiftShader, the job
 needs the real GPU device and D2 says so. CPU < 1 h, DEV, diagnostic only (rule 9 standing approval).
+
+D2 result (run FLOOD-PHL-20261218-0019, bc03424, SwiftShader CPU, 0 GPU s, 268 s wall, outputs 12d7bf1): the stall is
+findWatershed (app/map.js:370) -> polygonCells -> insideRing, 145 of 151 s profiled (96 %): every search-grid cell tested
+against every one of the area ring's vertices (cells x vertices). The same polygonCells also runs at 1 m for the wall mask
+and the edge-distance map, so on the GPU runs, with the page also building its GPU data, it held the page ~25 min. Prediction
+right in kind (one function > 80 %), wrong in cause (the ring's length, not buildings or roads). After it, the inflow set up.
+Fix (bug fix, no model change): polygonCells scans one row at a time (the row's crossings, sorted, then each cell's parity),
+the same arithmetic and strict test as insideRing, so the same 0/1 for every cell: 0 of 10.6 M cells differ on 40 random
+rings (concave, self-crossing, 3-3,000 vertices, 1-8 m) and a new phase-1 test checks it; a 3,346-vertex ring on a
+5,128 x 1,680 1 m grid now takes 0.22 s (the old test ~630 s, from 9.9 s at 8 m). Runs before it are unchanged in output.

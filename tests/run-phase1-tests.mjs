@@ -436,6 +436,15 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
   const m = polygonCells(g, tri, 4), frac = m.reduce((a, b) => a + b, 0) / m.length;
   const m1 = polygonCells(g, tri, 1), f1 = m1.reduce((a, b) => a + b, 0) / m1.length;
   check('triangle covers ~half its box', Math.abs(frac - 0.5) < 0.06 && Math.abs(f1 - frac) < 0.01 && m.length === (g.nx / 4) * (g.ny / 4), `${(100 * frac).toFixed(1)}% at 4 m, ${(100 * f1).toFixed(1)}% at 1 m`);
+  // the scanline polygonCells gives insideRing's own answer cell for cell (EXP-2026-144 D2), concave and self-crossing rings too
+  let seed = 11, bad = 0, cnt = 0; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let t = 0; t < 12; t++) {
+    const V = 3 + Math.floor(rnd() * 400), ring = [];
+    for (let v = 0; v < V; v++) { const a = 2 * Math.PI * v / V, r = 0.2 + 0.8 * rnd(); ring.push(t % 4 === 0 ? [w + (e - w) * rnd(), s + (n - s) * rnd()] : [(w + e) / 2 + 0.005 * r * Math.cos(a), (s + n) / 2 + 0.0035 * r * Math.sin(a)]); }
+    const F = [1, 2, 4, 8][t % 4], got = polygonCells(g, ring, F), pts = ring.map(([lo, la]) => toUTM(lo, la, g.zone)), gx = Math.round(g.nx / F);
+    for (let k = 0; k < got.length; k++) { const i = k % gx, j = (k / gx) | 0; cnt++; if (got[k] !== (insideRing(g.x0 + (i + 0.5) * F, g.y1 - (j + 0.5) * F, pts) ? 1 : 0)) bad++; }
+  }
+  check('polygonCells = insideRing cell for cell (scanline)', bad === 0, `${bad} of ${cnt.toLocaleString()} cells differ`);
 }
 
 if (process.argv.includes('--live')) {
