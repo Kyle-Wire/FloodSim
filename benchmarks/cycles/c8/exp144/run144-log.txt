@@ -1,0 +1,52 @@
+== switch-off 01467048
+PASS  P1 faults clear
+PASS  box 2377364 cells = filed 2377364
+PASS  simulated 29.17 h = filed 29.17 h
+PASS  no area block with RT_AREA unset
+switch-off: plan equals the filed one (24 s)
+== switch-off 01410784
+PASS  P1 faults clear
+PASS  box 6921532 cells = filed 6921532
+PASS  simulated 30.00 h = filed 30.00 h
+PASS  no area block with RT_AREA unset
+switch-off: plan equals the filed one (0 s)
+== switch-off 01480015
+PASS  P1 faults clear
+PASS  box 7332953 cells = filed 7332953
+PASS  simulated 29.58 h = filed 29.58 h
+PASS  edgeLowRing 326 = 326, White Clay inflow -75.657865,39.700483 = -75.657865,39.700483
+PASS  no area block with RT_AREA unset
+switch-off: plan equals the filed one (0 s)
+all rating tests passed
+PASS  run-xsect-tests.mjs             0.7 s
+
+all 65 suites passed
+== area plan 01467048
+PASS  P1 faults clear
+PASS  cells 8.14 M (<= 20 M; filed corridor build 2.38 M)
+PASS  ring self-crossings 0 (0)
+PASS  inflow(s) and outlet each on a side of their own: west / south; nothing beyond the outlet cut 0
+FAIL  ring boundary on ground below its level within 1000 m of the gauge: 1 points (0)
+  reported: pad-limited ring 1611 m at pad 3000 m; reach 8.16 km²; area 2.10 km²; outlet dot 0.999
+NOT QUALIFIED (01467048): 1 check(s) failed
+rc 01467048 = 3
+== area plan 01410784
+PASS  P1 faults clear
+PASS  cells 10.62 M (<= 20 M; filed corridor build 6.92 M)
+PASS  ring self-crossings 0 (0)
+PASS  inflow(s) and outlet each on a side of their own: north / south; nothing beyond the outlet cut 0
+FAIL  ring boundary on ground below its level within 1000 m of the gauge: 4 points (0)
+  reported: pad-limited ring 0 m at pad 3000 m; reach 7.07 km²; area 4.50 km²; outlet dot 0.939
+NOT QUALIFIED (01410784): 1 check(s) failed
+rc 01410784 = 3
+== area plan 01480015
+PASS  P1 faults clear
+PASS  cells 12.25 M (<= 20 M; filed corridor build 7.33 M)
+PASS  ring self-crossings 0 (0)
+PASS  inflow(s) and outlet each on a side of their own: north / west / south; nothing beyond the outlet cut 0
+FAIL  ring boundary on ground below its level within 1000 m of the gauge: 780 points (0)
+  reported: pad-limited ring 2397 m at pad 3000 m; reach 10.29 km²; area 8.01 km²; outlet dot 0.96
+PASS  White Clay's cut on the app grid 10 m from plan, nothing crosses back
+NOT QUALIFIED (01480015): 1 check(s) failed
+rc 01480015 = 3
+ALL_DONE
