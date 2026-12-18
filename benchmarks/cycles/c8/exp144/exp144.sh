@@ -20,12 +20,12 @@ export SPARC_PYTHON=/c/Python314/python.exe FLOODSIM_PYTHON=C:/Python314/python.
 [ -n "$USGS_API_KEY" ] || . /c/Users/kylew/rt2-runner/key.sh
 FS=${FS:-/c/Users/kylew/FloodSim-c7}; cd $FS || exit 9
 CHI=${CHI:-/c/Users/kylew/Desktop/CHI-runner}; BR=${BR:-claude/project-thread-mls5pz}
-X=benchmarks/cycles/c8/exp144; D=$X/$id/scored; L=/c/Users/kylew/sparc-live/logs/exp144/$id-scored${RESUME:+-resume}; P="$HOME/Documents/FloodSim Projects"; mkdir -p $L/tmp $D
+X=benchmarks/cycles/c8/exp144; G=${GROW:+-g$GROW}; D=$X/$id/scored$G; L=/c/Users/kylew/sparc-live/logs/exp144/$id-scored$G${RESUME:+-resume}; P="$HOME/Documents/FloodSim Projects"; mkdir -p $L/tmp $D
 export TEMP="$(cygpath -w $L/tmp)" TMP="$(cygpath -w $L/tmp)"
 say() { echo "$(date -u +%FT%TZ)  $*" >> $SPARC_LIVE_LOG; }
 used() { cat $L/used.s 2>/dev/null || echo 0; }
 gpu() { nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits | tr -d ' \r'; }
-mine_off() { powershell.exe -NoProfile -Command "Get-CimInstance Win32_Process | ?{ \$_.Name -match 'msedge|chrome' -and \$_.CommandLine -like '*exp144\\$id-scored\\tmp\\floodsim-batch*' } | %{ Stop-Process -Id \$_.ProcessId -Force -ErrorAction SilentlyContinue }" > /dev/null 2>&1; }
+mine_off() { powershell.exe -NoProfile -Command "Get-CimInstance Win32_Process | ?{ \$_.Name -match 'msedge|chrome' -and \$_.CommandLine -like '*exp144\\$id-scored$G\\tmp\\floodsim-batch*' } | %{ Stop-Process -Id \$_.ProcessId -Force -ErrorAction SilentlyContinue }" > /dev/null 2>&1; }
 # Results are committed from a separate worktree at the branch tip, so the run's own checkout (and its code state) is never touched.
 commit() { local wt=$L/wt; git fetch -q origin $BR; rm -rf $wt; git worktree add -q --detach $wt FETCH_HEAD || { say "PUSH FAILED (worktree)"; return 1; }
   mkdir -p $wt/$D; cp -r $D/. $wt/$D/; ( cd $wt && git add $D && git commit -q -m "$1
@@ -84,6 +84,6 @@ exf=""; [ -n "$ex" ] && exf=$(node -e "try{const j=JSON.parse(require('fs').read
 echo "{\"landCoverUnavailable\": $lc, \"http429\": $n4, \"buildingsRoads\": $(node -e 'console.log(JSON.stringify(process.argv[1]))' "$bl"), \"newestOsmLocalCache\": \"$exf\", \"layers\": $(grep -a '  layer: ' $L/$id.p3.log | sed 's/^.*  layer: //' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.stringify(s.split("\n").filter(Boolean))))')}" > $D/logcheck.json
 say "[1/1] log check: land cover unavailable $lc, 429s $n4, $bl; newest local-OSM cache answer: $exf"
 say "[1/1] $id done in $WALL s (run $RUN); GPU time so far $(used) s"
-commit "EXP-2026-144 $id: one 2 m run filed (outputs only, not scored); no level read"
+commit "EXP-2026-144 $id$G: one 2 m run filed (outputs only, not scored); no level read"
 say "GPU time used $(used) s ($(awk -v u=$(used) 'BEGIN{printf "%.2f", u/3600}') h of this run's cap $(awk -v c=$CAP 'BEGIN{printf "%.2f", c/3600}'))"
 say "ALL_DONE"
