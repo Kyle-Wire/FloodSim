@@ -1,0 +1,145 @@
+[1/5] switch-off (a): build142.mjs --dry
+build142 dry rc=3
+switch-off (a): PASS/FAIL lines identical
+[2/5] switch-off (b): plan140.mjs cap 1500
+plan140 rc=0
+[3/5] switch-off (b): Pennypack
+c5 rc=0
+[4/5] switch-off (c): rating tests
+rating tests rc=0
+all rating tests passed
+[5/5] run143.sh
+== try up 1000 ds 3
+PASS  P1 faults clear
+PASS  step flows equal the filed EXP-141 plan
+PASS  cells 6.84 M (<= 20 M)
+FAIL  White Clay's cut on the side it runs from (west; by direction false), square to it: 0.993 (>= 0.7)
+PASS  outlet cut on the south side, square to the river 0.96 (>= 0.7), nothing beyond it 0
+PASS  edgeLow on the ring boundary inside the box 328 (<= 1000; all section sides 4994)
+FAIL  joining cut on the app grid: White Clay crosses its west side null m from the planned cut (<= 50 m), 0 crossing(s)
+PASS  nothing crosses back over either cut (crossBack 0, cut by main 0)
+PASS  three sides of their own: Red Clay north, White Clay west, outlet south
+NOT QUALIFIED (up1000-ds3): 2 plan check(s) failed
+== try up 1500 ds 3
+PASS  P1 faults clear
+PASS  step flows equal the filed EXP-141 plan
+PASS  cells 7.33 M (<= 20 M)
+PASS  White Clay's cut on the side it runs from (west; by direction true), square to it: 0.853 (>= 0.7)
+PASS  outlet cut on the south side, square to the river 0.964 (>= 0.7), nothing beyond it 0
+PASS  edgeLow on the ring boundary inside the box 326 (<= 1000; all section sides 5152)
+PASS  joining cut on the app grid: White Clay crosses its west side 1 m from the planned cut (<= 50 m), 1 crossing(s)
+PASS  nothing crosses back over either cut (crossBack 0, cut by main 0)
+PASS  three sides of their own: Red Clay north, White Clay west, outlet south
+PASS  25 of 25 peak dates have daily means at both gauges (>= 15)
+PASS  area transfer: 233.5 km² at the joining cut / 230.8 km² at 01479000 = 1.012 (0.5-1.5), k_area 1.009
+White Clay share: median daily ratio 1.502 (range 0.604-2.655) x 1.009 = 1.516; steps 258.0/133.5/69.1 m3/s, fill 258.0 m3/s
+dry run: checks pass, no project written
+== try up 2000 ds 3
+PASS  P1 faults clear
+PASS  step flows equal the filed EXP-141 plan
+PASS  cells 8.41 M (<= 20 M)
+PASS  White Clay's cut on the side it runs from (west; by direction true), square to it: 0.798 (>= 0.7)
+PASS  outlet cut on the south side, square to the river 0.96 (>= 0.7), nothing beyond it 0
+PASS  edgeLow on the ring boundary inside the box 328 (<= 1000; all section sides 5183)
+PASS  joining cut on the app grid: White Clay crosses its west side 29 m from the planned cut (<= 50 m), 1 crossing(s)
+PASS  nothing crosses back over either cut (crossBack 0, cut by main 0)
+PASS  three sides of their own: Red Clay north, White Clay west, outlet south
+PASS  25 of 25 peak dates have daily means at both gauges (>= 15)
+PASS  area transfer: 233.5 km² at the joining cut / 230.8 km² at 01479000 = 1.012 (0.5-1.5), k_area 1.009
+White Clay share: median daily ratio 1.502 (range 0.604-2.655) x 1.009 = 1.516; steps 258.0/133.5/69.1 m3/s, fill 258.0 m3/s
+dry run: checks pass, no project written
+== try up 2500 ds 3
+PASS  P1 faults clear
+PASS  step flows equal the filed EXP-141 plan
+PASS  cells 9.02 M (<= 20 M)
+FAIL  White Clay's cut on the side it runs from (west; by direction false), square to it: 0.713 (>= 0.7)
+FAIL  outlet cut on the south side, square to the river 0.96 (>= 0.7), nothing beyond it 7
+PASS  edgeLow on the ring boundary inside the box 330 (<= 1000; all section sides 5309)
+PASS  joining cut on the app grid: White Clay crosses its west side 43 m from the planned cut (<= 50 m), 1 crossing(s)
+PASS  nothing crosses back over either cut (crossBack 0, cut by main 0)
+PASS  three sides of their own: Red Clay north, White Clay west, outlet south
+NOT QUALIFIED (up2500-ds3): 2 plan check(s) failed
+== try up 3000 ds 3
+PASS  P1 faults clear
+PASS  step flows equal the filed EXP-141 plan
+PASS  cells 10.03 M (<= 20 M)
+PASS  White Clay's cut on the side it runs from (west; by direction true), square to it: 0.955 (>= 0.7)
+FAIL  outlet cut on the south side, square to the river 0.96 (>= 0.7), nothing beyond it 12
+PASS  edgeLow on the ring boundary inside the box 332 (<= 1000; all section sides 5586)
+PASS  joining cut on the app grid: White Clay crosses its west side 34 m from the planned cut (<= 50 m), 1 crossing(s)
+PASS  nothing crosses back over either cut (crossBack 0, cut by main 0)
+PASS  three sides of their own: Red Clay north, White Clay west, outlet south
+NOT QUALIFIED (up3000-ds3): 1 plan check(s) failed
+== try up 1000 ds 5
+PASS  P1 faults clear
+PASS  step flows equal the filed EXP-141 plan
+PASS  cells 6.97 M (<= 20 M)
+FAIL  White Clay's cut on the side it runs from (west; by direction false), square to it: 0.993 (>= 0.7)
+FAIL  outlet cut on the east side, square to the river 0.926 (>= 0.7), nothing beyond it 4
+PASS  edgeLow on the ring boundary inside the box 0 (<= 1000; all section sides 5545)
+FAIL  joining cut on the app grid: White Clay crosses its west side null m from the planned cut (<= 50 m), 0 crossing(s)
+PASS  nothing crosses back over either cut (crossBack 0, cut by main 0)
+PASS  three sides of their own: Red Clay north, White Clay west, outlet east
+NOT QUALIFIED (up1000-ds5): 3 plan check(s) failed
+== try up 1500 ds 5
+PASS  P1 faults clear
+PASS  step flows equal the filed EXP-141 plan
+PASS  cells 7.83 M (<= 20 M)
+PASS  White Clay's cut on the side it runs from (west; by direction true), square to it: 0.853 (>= 0.7)
+FAIL  outlet cut on the east side, square to the river 0.938 (>= 0.7), nothing beyond it 4
+PASS  edgeLow on the ring boundary inside the box 0 (<= 1000; all section sides 5738)
+PASS  joining cut on the app grid: White Clay crosses its west side 1 m from the planned cut (<= 50 m), 1 crossing(s)
+PASS  nothing crosses back over either cut (crossBack 0, cut by main 0)
+PASS  three sides of their own: Red Clay north, White Clay west, outlet east
+NOT QUALIFIED (up1500-ds5): 1 plan check(s) failed
+== try up 2000 ds 5
+PASS  P1 faults clear
+PASS  step flows equal the filed EXP-141 plan
+PASS  cells 9.61 M (<= 20 M)
+PASS  White Clay's cut on the side it runs from (west; by direction true), square to it: 0.798 (>= 0.7)
+FAIL  outlet cut on the east side, square to the river 0.926 (>= 0.7), nothing beyond it 4
+PASS  edgeLow on the ring boundary inside the box 0 (<= 1000; all section sides 5757)
+PASS  joining cut on the app grid: White Clay crosses its west side 29 m from the planned cut (<= 50 m), 1 crossing(s)
+PASS  nothing crosses back over either cut (crossBack 0, cut by main 0)
+PASS  three sides of their own: Red Clay north, White Clay west, outlet east
+NOT QUALIFIED (up2000-ds5): 1 plan check(s) failed
+== try up 2500 ds 5
+PASS  P1 faults clear
+PASS  step flows equal the filed EXP-141 plan
+PASS  cells 10.60 M (<= 20 M)
+FAIL  White Clay's cut on the side it runs from (west; by direction false), square to it: 0.713 (>= 0.7)
+FAIL  outlet cut on the east side, square to the river 0.899 (>= 0.7), nothing beyond it 4
+PASS  edgeLow on the ring boundary inside the box 0 (<= 1000; all section sides 5902)
+PASS  joining cut on the app grid: White Clay crosses its west side 43 m from the planned cut (<= 50 m), 1 crossing(s)
+PASS  nothing crosses back over either cut (crossBack 0, cut by main 0)
+PASS  three sides of their own: Red Clay north, White Clay west, outlet east
+NOT QUALIFIED (up2500-ds5): 2 plan check(s) failed
+== try up 3000 ds 5
+PASS  P1 faults clear
+PASS  step flows equal the filed EXP-141 plan
+PASS  cells 12.31 M (<= 20 M)
+PASS  White Clay's cut on the side it runs from (west; by direction true), square to it: 0.955 (>= 0.7)
+FAIL  outlet cut on the east side, square to the river 0.91 (>= 0.7), nothing beyond it 4
+PASS  edgeLow on the ring boundary inside the box 0 (<= 1000; all section sides 6124)
+PASS  joining cut on the app grid: White Clay crosses its west side 34 m from the planned cut (<= 50 m), 1 crossing(s)
+PASS  nothing crosses back over either cut (crossBack 0, cut by main 0)
+PASS  three sides of their own: Red Clay north, White Clay west, outlet east
+NOT QUALIFIED (up3000-ds5): 1 plan check(s) failed
+EXP-143: first qualifying plan up 1500 ds 3; building
+PASS  P1 faults clear
+PASS  step flows equal the filed EXP-141 plan
+PASS  cells 7.33 M (<= 20 M)
+PASS  White Clay's cut on the side it runs from (west; by direction true), square to it: 0.853 (>= 0.7)
+PASS  outlet cut on the south side, square to the river 0.964 (>= 0.7), nothing beyond it 0
+PASS  edgeLow on the ring boundary inside the box 326 (<= 1000; all section sides 5152)
+PASS  joining cut on the app grid: White Clay crosses its west side 1 m from the planned cut (<= 50 m), 1 crossing(s)
+PASS  nothing crosses back over either cut (crossBack 0, cut by main 0)
+PASS  three sides of their own: Red Clay north, White Clay west, outlet south
+PASS  25 of 25 peak dates have daily means at both gauges (>= 15)
+PASS  area transfer: 233.5 km² at the joining cut / 230.8 km² at 01479000 = 1.012 (0.5-1.5), k_area 1.009
+White Clay share: median daily ratio 1.502 (range 0.604-2.655) x 1.009 = 1.516; steps 258.0/133.5/69.1 m3/s, fill 258.0 m3/s
+PASS  project carries inflow2 and the fixed outlet level
+wrote "RT-3 01480015 A join tide" (7.33 M cells, 29.6 h, White Clay x 1.516, outlet south held at 0.97 m)
+PROJECT RT-3 01480015 A join tide
+run143 rc=0
+ALL_DONE

@@ -1,0 +1,34 @@
+{
+ "made": "2026-12-18T13:41:20.833Z",
+ "experiment": "FloodSim/EXP-2026-143",
+ "up": 2000,
+ "ds": 3,
+ "boxCells": 8408721,
+ "totalH": 29.583333333333336,
+ "holdMin": 355,
+ "steps": [
+  170.184,
+  88.084,
+  45.59
+ ],
+ "entrySide": "north",
+ "join": {
+  "id": "01479000",
+  "name": "WHITE CLAY CREEK NEAR NEWARK, DE",
+  "entrySide": "west",
+  "inflowAt": [
+   -75.663002,
+   39.700915
+  ],
+  "crossFromCutM": 29,
+  "edgeLowRing": 328,
+  "edgeLowAll": 5183,
+  "outletSide": "south",
+  "outletLidar": 0.12047621607780457,
+  "cutDot": 0.798,
+  "outletDot": 0.96
+ },
+ "scale": 1.516,
+ "outletLevel": 0.97,
+ "fails": []
+}

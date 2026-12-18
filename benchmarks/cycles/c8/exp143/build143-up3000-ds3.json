@@ -1,0 +1,21 @@
+{
+ "made": "2026-12-18T13:41:40.158Z",
+ "experiment": "FloodSim/EXP-2026-143",
+ "up": 3000,
+ "ds": 3,
+ "boxCells": 10027818,
+ "join": {
+  "entrySide": "west",
+  "cutDot": 0.955,
+  "cutByDirection": true,
+  "edgeLowRing": 332,
+  "outletSide": "south",
+  "outletDot": 0.96,
+  "outletCrossBack": 12,
+  "crossFromCutM": 34
+ },
+ "entrySide": "north",
+ "fails": [
+  "outlet cut on the south side, square to the river 0.96 (>= 0.7), nothing beyond it 12"
+ ]
+}

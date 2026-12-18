@@ -1,0 +1,23 @@
+{
+ "made": "2026-12-18T13:41:40.660Z",
+ "experiment": "FloodSim/EXP-2026-143",
+ "up": 1000,
+ "ds": 5,
+ "boxCells": 6973248,
+ "join": {
+  "entrySide": "west",
+  "cutDot": 0.993,
+  "cutByDirection": false,
+  "edgeLowRing": 0,
+  "outletSide": "east",
+  "outletDot": 0.926,
+  "outletCrossBack": 4,
+  "crossFromCutM": null
+ },
+ "entrySide": "north",
+ "fails": [
+  "White Clay's cut on the side it runs from (west; by direction false), square to it: 0.993 (>= 0.7)",
+  "outlet cut on the east side, square to the river 0.926 (>= 0.7), nothing beyond it 4",
+  "joining cut on the app grid: White Clay crosses its west side null m from the planned cut (<= 50 m), 0 crossing(s)"
+ ]
+}
