@@ -1,0 +1,106 @@
+{
+ "experiment": "FloodSim/EXP-2026-124",
+ "stage": "p3",
+ "run": "2026-12-18_144048",
+ "project": "RT-3 01410784 A peaks rising area",
+ "site": "01410784",
+ "commit": "642a2700e9a1",
+ "gaugeCellsFile": true,
+ "gaugeCellsWithin50m": 57,
+ "usedGaugeCellsWithin50m": 57,
+ "steady": "all steps steady",
+ "setup": "ok",
+ "entry": [
+  ""
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "qIn": 3.511,
+   "qGauge": 3.507,
+   "qOutlet": 3.444,
+   "outletShareOfInflow": 0.9809,
+   "gaugeShare": 0.999,
+   "wetCells": 42,
+   "deepCells": 42,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 7
+  },
+  {
+   "step": 2,
+   "qIn": 14.611,
+   "qGauge": 14.591,
+   "qOutlet": 14.584,
+   "outletShareOfInflow": 0.9982,
+   "gaugeShare": 0.9986,
+   "wetCells": 48,
+   "deepCells": 48,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 9
+  }
+ ],
+ "frames": {
+  "rule": "EXP-2026-123",
+  "readings": 978,
+  "firstIntervalS": 100,
+  "medianSpacingS": 70,
+  "maxGapS": 132,
+  "ok": true,
+  "gapsOver3x": 0,
+  "gapsInReadWindows": 0
+ },
+ "books": {
+  "rain": 0,
+  "inflow": 848970.7484969905,
+  "infil": 0,
+  "outflow": 622609.1925616025,
+  "outfalls": null,
+  "stored": 501583.9897238449,
+  "underdrain": 0,
+  "outletsOffsite": 0,
+  "roofs": 0,
+  "sanitary": 0,
+  "initial": 275227.72784160636,
+  "pipesStart": 0,
+  "pipesEnd": 0,
+  "gapM3": 5.294053149642423,
+  "gapShareOfInflow": 0.000004709180150185427,
+  "surfaceRel": -0.000004709180150081873,
+  "within03pct": true,
+  "outflowShareOfWaterIn": 0.5538249745626581
+ },
+ "edge": {
+  "rimCells": 5626,
+  "wetOver": 0.05,
+  "inflow": 0,
+  "outlet": 191,
+  "side": 0,
+  "sideMaxDepthM": 0,
+  "sideNearestGaugeM": null,
+  "sideDeepest": null
+ },
+ "planEdgeLowCount": 167,
+ "p2RuleOnThisRun": {
+  "pass": true,
+  "why": null
+ },
+ "notScored": [],
+ "wallClockS": 1256.4342000000477,
+ "simulatedS": 72000,
+ "exp144": {
+  "rule": "EXP-2026-144 item 6(b)",
+  "polyEdge": "wall",
+  "polyWallCells": 1536750,
+  "sides": "closedOut",
+  "wallContactNearGauge": 0,
+  "wallContactAt": []
+ }
+}
