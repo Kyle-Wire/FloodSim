@@ -124,5 +124,6 @@ export async function openBrowser({ exe = findBrowser(), headed = false, flags =
     listeners.push(l);
     S('Page.navigate', { url }).then(r => { if (r.errorText) fail(new Error(r.errorText + ': ' + url)); }, fail);
   });
-  return { evaluate, navigate, close, crashed: () => crashed };
+  // send: a raw DevTools call on the page's session (e.g. Profiler.start), for diagnostics (FloodSim/EXP-2026-144)
+  return { evaluate, navigate, close, crashed: () => crashed, send: S };
 }
