@@ -365,10 +365,10 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
     pipes: [{ name: 'C0', from: 0, to: 1, L: 40, D: 0.6, inOffset: 0, outOffset: 0.1 }, { name: 'C1', from: 2, to: 3, L: 39, D: 0.45, inOffset: 0, outOffset: 0 }], opts: { ...DESIGN_DEFAULTS } });
   const g = { x0: 0, y1: 10, dx: 1 }, sec = (t, h) => (t.split('[' + h + ']')[1] ?? '').split('\n\n')[0].split('\n').filter(l => l && !l.startsWith(';;')).map(l => l.trim().split(/\s+/));
   check('gateOrifice: a network with no gated outfall writes the same .inp', toINP(mk(false), g, { gateOrifice: true }) === toINP(mk(false), g));
-  const on = toINP(mk(true), g, { gateOrifice: true }), off = toINP(mk(true), g), cond = Object.fromEntries(sec(on, 'CONDUITS').map(a => [a[0], a]));
+  const on = toINP(mk(true), g, { gateOrifice: true }), off = toINP(mk(true), g, { gateStub: false }), cond = Object.fromEntries(sec(on, 'CONDUITS').map(a => [a[0], a]));
   const orf = sec(on, 'ORIFICES'), xs = Object.fromEntries(sec(on, 'XSECTIONS').map(a => [a[0], a])), outf = Object.fromEntries(sec(on, 'OUTFALLS').map(a => [a[0], a]));
   const jn = sec(on, 'JUNCTIONS').find(a => a[0] === 'O1_g');
-  check('gateOrifice: pipe ends at O1_g; flap SIDE orifice O1_G to O1 (Cd 0.65); O1 ungated; X1 untouched; option off still Gated YES',
+  check('gateOrifice: pipe ends at O1_g; flap SIDE orifice O1_G to O1 (Cd 0.65); O1 ungated; X1 untouched; gateStub: false still Gated YES',
     cond.C0[2] === 'O1_g' && +cond.C0[6] === 0.1 && cond.C1[2] === 'X1' && orf.length === 1 && orf[0].join(' ') === 'O1_G O1_g O1 SIDE 0 0.65 YES 0' &&
     outf.O1.at(-1) === 'NO' && sec(off, 'OUTFALLS').find(a => a[0] === 'O1').at(-1) === 'YES' && !/\[ORIFICES\]/.test(off) && jn && +jn[1] === -0.8 && +jn[2] === 2.8, JSON.stringify({ C0: cond.C0, orf, jn }));
   check('gateOrifice: orifice rise = pipe D, Cd x area = pipe area; node on the map', xs.O1_G[1] === 'RECT_CLOSED' && +xs.O1_G[2] === 0.6 && Math.abs(0.65 * 0.6 * xs.O1_G[3] - Math.PI / 4 * 0.36) < 2e-3 &&
@@ -385,6 +385,9 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
     sec(gs, 'COORDINATES').some(a => a[0] === 'O1_j') && !/\[ORIFICES\]/.test(gs), JSON.stringify({ C0: gc.C0, stub: gc.O1_g, gl, gj }));
   let both = null; try { toINP(mk(true), g, { gateStub: true, gateOrifice: true }); } catch (e) { both = e.message; }
   check('gateStub and gateOrifice together are refused', /choose one/.test(both ?? ''));
+  // A19 (18 Dec 2026, Kyle): the stub gate is the default; gateOrifice alone still gets the orifice, gateStub: false the old outfall
+  check('gateStub is the default (unset = stub; gateOrifice alone = orifice; gateStub: false = Gated YES outfall)',
+    toINP(mk(true), g) === gs && toINP(mk(true), g, { gateOrifice: true }) === on && sec(off, 'OUTFALLS').find(a => a[0] === 'O1').at(-1) === 'YES' && !/O1_j/.test(off));
 }
 
 // ---- site-record design storms (where Atlas 14 has none)

@@ -700,9 +700,20 @@ Owner: none standing; the coordinator assigns. Record: `benchmarks/FINDINGS.md` 
     tides: checks pass, books -0.11 %, but outflow 0.17 m3 over the rain (the stub's sea-side half draining back):
     FAIL as written on that clause. Tidal build B, 13 windows, SWMM alone: stub books within 1 % on 13/13, heads equal
     the Gated YES G build within 0.6 mm, so the forecast that the stub lowers Beach 35's drain heads was WRONG: 305-r2's
-    street miss is not the coupling fault (tidal's leaky-flap input lead stands). Next = cycle 3, the 7 Jan decision
-    write-up: stub (gateStub) as an off switch for owners, default only on owners' reruns + Kyle; D102 patch retired.
-    Owed on THE-COW, first real session: exp.py records for 708 A15-A18, 724, 725.
+    street miss is not the coupling fault (tidal's leaky-flap input lead stands).
+  - Cycle 3 (18 Dec, A19), DECIDED EARLY: Kyle made the stub gate the DEFAULT (18 Dec 03:52Z, "let's make it
+    default", on the condition that the with/without reruns move nothing outside the gate fix). A19 PASS: compound
+    gated K4/K5/K7/K9/K14 both rules, tidal sandbox T1-T9/M0-M2, surge sandbox, old (main 5d60840a) vs new: no check
+    PASS -> FAIL; peak street level -7 mm = the no-gate twin within 0.2 mm; raw books K7/K14 -1.2 -> -0.1 %, K9 stage
+    -3.9 -> +0.1 %; the only larger changes are the gated pipe's own ~11 m3 (tide water behind a shut gate, now rain).
+    K5/K9 local: a raw-books check newly applies and reads SWMM's held-pipe floor (+12.8 %, twin +15.4 %); owners read
+    nodeOutPct (-0.75 %) or their own reading (build B: bookedPct / nodePct). `toINP` gateStub unset = ON;
+    `gateStub: false` = the old Gated YES outfall. D102 SWMM patch retired (never in vendor/; CHI D102 A1); coupler
+    `gateFlow` needs that patch and stays off. CHI pin unchanged: reports move only with a DEPENDENCIES.md line.
+    Pin B state: Core lines met; 305-r2 books line (d) narrowly missed on the Gated YES build and its street miss is
+    tidal's input. Remaining before the 7 Jan write-up: freeze note only. Chart: project files
+    flood-core/16-pinB-cycle3-default.png.
+    Owed on THE-COW, first real session: exp.py records for 708 A15-A19, 724, 725.
 - Ops: overpass-api.de banned THE-COW (use `FLOODSIM_OSM_DIR` Geofabrik extracts); IEM rate limits (1 request per 6 s).
 
 ## Notes from other threads

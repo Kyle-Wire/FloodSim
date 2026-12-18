@@ -592,7 +592,7 @@ export const ROUTING_DEFAULTS = Object.freeze({ routingStep: 1, variableStep: 0.
 const ROUTING_CHOICES = { surcharge: ['SLOT', 'EXTRAN'], inertialDamping: ['PARTIAL', 'FULL', 'NONE'], normalFlowLimited: ['BOTH', 'SLOPE', 'FROUDE'] };
 
 /** SWMM 5 .inp for the network, metric (CMS), dynamic wave. Coordinates in the grid's UTM CRS. */
-export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge = 'SLOT', title = 'FloodSim synthetic network', pressurise = false, routing = {}, hotStage = null, outfallStub = 0, outfallStubNode = 'junction', gateOrifice = false, gateStub = false } = {}) {
+export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge = 'SLOT', title = 'FloodSim synthetic network', pressurise = false, routing = {}, hotStage = null, outfallStub = 0, outfallStubNode = 'junction', gateOrifice = false, gateStub: gateStubOpt } = {}) {
   const r = { ...ROUTING_DEFAULTS, routingStep, surcharge, ...routing };
   // outfallStub (m, compound EXP-2026-501/502): every conduit that ends at an outfall which can see a stage (toStream or a
   // tideGate outlet) is written as its length minus the stub, a junction, and a stub of that length to the outfall. SWMM
@@ -625,13 +625,16 @@ export function toINP(net, fine, { durationS = 7200, routingStep = 1, surcharge 
     if (!(rise > 0 && area > 0)) return;
     gates.set(i, { jn: `${o.name}_g`, on: `${o.name}_G`, inv: o.invert, depth: rim - o.invert, rise, span: area / 0.65 / rise, p: o.p });
   });
-  // gateStub (Core EXP-2026-708 A14/A15, off by default): every gated outfall is written as a link-level gate made of
+  // gateStub (Core EXP-2026-708 A14/A15/A19): every gated outfall is written as a link-level gate made of
   // vendored SWMM parts: a junction <name>_j at its invert where the links into it end (a dead end while shut, with its
   // own storage balance), a 2 m stub conduit <name>_g of the first incoming pipe's section with [LOSSES] FlapGate YES,
   // and the outfall itself, under its own name, ungated. SWMM solves the gate flow with the stub's momentum (no flow on
   // reversal), so it reopens with the pipe head (A14: within 0.017 m of an unpatched control, A10 patch 0.37-0.45 m high).
-  // Only the stub's sea-side half fills from the stage, read as an outfall edge half (nodePct). false writes as before.
-  if (gateOrifice && gateStub) throw new Error('toINP: gateOrifice and gateStub are two layouts of one gate; choose one');
+  // Only the stub's sea-side half fills from the stage, read as an outfall edge half (nodePct, or nodeOutPct for held ends).
+  // DEFAULT ON since 18 Dec 2026 (Kyle, pin B; EXP-2026-708 A19 with/without reruns): unset means on unless gateOrifice
+  // is asked for. gateStub: false writes the plain SWMM Gated YES outfall as before (the pre-pin-B build).
+  if (gateOrifice && gateStubOpt) throw new Error('toINP: gateOrifice and gateStub are two layouts of one gate; choose one');
+  const gateStub = gateStubOpt ?? !gateOrifice;
   const gstubs = new Map(); // outfall index -> { jn, ln, inv, depth, q (pipe whose section the stub copies), p }
   if (gateStub) net.nodes.forEach((o, i) => {
     if (!o.outfall || !o.gated) return;

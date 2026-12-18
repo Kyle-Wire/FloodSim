@@ -1390,6 +1390,17 @@ that ends in an open tidal outfall start filled to the starting tide (`toINP` op
 start empty under a standing tide fill in a rush and surge at their far ends. Off is identical to before. Known
 answers: `benchmarks/tidal/sandbox` (`run.mjs --check`, `surge.mjs --check`). Real-tide tests so far do not keep it
 (`benchmarks/tidal/FASTLOOP.md`): it floods Beach 84 St through its drain but does not lower the typical miss.
+
+**Flap gates as a stub conduit (default since 18 Dec 2026, Kyle; Core EXP-2026-708 A14-A19).** EPA SWMM 5.2.4 sets a
+gated outfall's pipe end from the imposed stage even while the flap is shut, so the tide filled the outlet half of the
+last pipe behind a shut gate, unbooked, and the manholes upstream backed up early (single pipe: 0.94 m against 0.45 m
+for a dead end). `toINP` now writes every flap-gated outfall (tide gates on shore outlets, CSO overflow gates) as a
+junction `<name>_j` where the pipes end, a 2 m stub conduit `<name>_g` of the first incoming pipe's section with
+`[LOSSES]` FlapGate YES, and the outfall itself, ungated. Vendored SWMM, no patch: the junction is a dead end while shut
+and the stub reopens with the pipe head (within 0.017 m of a control). Only the stub's own sea-side half fills from the
+stage (about 0.3 m3 on a 0.6 m pipe), which then drains back on a falling tide and counts as outfall outflow. A
+network with no gated outfall writes the same `.inp` as before. `gateStub: false` writes the old `Gated YES` outfall;
+`gateOrifice: true` the A1 orifice layout instead. Tests: `tests/run-phase1-tests.mjs`; reruns in the EXP-708 ledger.
 *Shore low ground below* (`shoreLow`, m NAVD88, blank = off): the tidal-water mask is NLCD open water and mapped
 streams, which misses narrow canals (30 m pixels) where OSM maps none; with a level set, every cell below it that is
 8-connected through such cells to open water joins the mask (`tidalLow` in `src/waterlevels.js`; a dry pit not joined

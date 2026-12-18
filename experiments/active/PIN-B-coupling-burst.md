@@ -42,3 +42,7 @@ Pinned: yes (B). Blocker class: coupling. Next scoreable result: A15 lines (a)-(
 - 17 Dec (cycle 2, A18): W set 12/12 under nodeOutPct; K7/K14 books pass, outflow clause FAIL by 0.17 m3 (stub sea
   water); build B 13/13 books, heads = Gated YES G. 305-r2's miss is not coupling. Acceptance now: single pipe, reopening
   and W lines met; 305-r2 books line not met (+0.108 vs 0.1 %, Gated YES, input-led street miss). Cycle 3 = decision.
+- 18 Dec (cycle 3, A19): Kyle chose the default (03:52Z, "let's make it default"; the contract's "default flips =
+  owners + Kyle" met by Kyle's word plus the owners' sandbox reruns run here, owner threads frozen). A19 PASS: nothing
+  moves outside the gate fix (no check PASS -> FAIL, street level = no-gate twin, larger changes = the gated pipe's own
+  tide water). gateStub ON by default, D102 patch retired, CHI pin unchanged. Left for 7 Jan: the freeze note.
