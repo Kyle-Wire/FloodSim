@@ -6,6 +6,8 @@
 //     "fill": { "q": 32.5, "hours": 5 },     a warm-up at this flow before the steps (app/map.js warmUp), so the
 //                                            reach and its floodplain hollows start full (RT-1 Revision 2)
 //     "inflow": [lon, lat],                  the river entry nearest this point takes the flow (default the first)
+//     "inflow2": { "at": [lon, lat],         FloodSim/EXP-2026-142, opt-in: a second river entry (nearest this point)
+//                  "scale": 0.8 },           takes scale × the stepped flow, fill included (a joining river)
 //     "gauge": { "site": "05470000", "name": "…", "lon": …, "lat": … },
 //     "settle": { "startLevel": true,        the low ground connected to the held outlet edge starts at its level
 //                 "change": 0.01,            then, after the fill hours, the fill goes on in 1 h chunks until the 95th
@@ -25,6 +27,12 @@ export function parseSteady(text) {
   const settle = st && typeof st === 'object' ? { startLevel: st.startLevel !== false, change: Number(st.change) > 0 ? Number(st.change) : 0.01,
     capHours: Number(st.capHours) > 0 ? Number(st.capHours) : 24, wetMin: Number(st.wetMin) > 0 ? Number(st.wetMin) : 0.05 } : undefined;
   return { ...s, fill, settle, steps, ramp: Number.isFinite(Number(s.ramp)) ? Math.max(0, Number(s.ramp)) : 10 };
+}
+
+/** FloodSim/EXP-2026-142: the test's second inflow, or null (absent or not valid: then the run has one inflow, as before). */
+export function steadyInflow2(s) {
+  const j = s?.inflow2; if (!j || !Array.isArray(j.at) || j.at.length !== 2 || !j.at.every(Number.isFinite)) return null;
+  const scale = Number(j.scale); return scale > 0 && Number.isFinite(scale) ? { at: [Number(j.at[0]), Number(j.at[1])], scale } : null;
 }
 
 /** Total length of the stepped hydrograph, minutes. */

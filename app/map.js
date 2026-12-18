@@ -76,7 +76,7 @@ import * as RAS from '../src/hecras.js'; // HEC-RAS handoff: the 2D package expo
 import { MANNING } from '../src/terrain.js';
 import { layerInputs, transformFor, pickInlets } from '../src/infra.js';
 import { toUTM } from '../src/geo.js';
-import { fillToLevel, settleStat, settleNext, parseSteady, steadyMinutes, steadyFlow, steadyEntryAt, fillBatchK } from '../src/steady.js';
+import { fillToLevel, settleStat, settleNext, parseSteady, steadyMinutes, steadyFlow, steadyEntryAt, fillBatchK, steadyInflow2 } from '../src/steady.js';
 /** The steady-flow test setup (src/steady.js; RT-1), or null: opt-in, from the hidden #steadyTest input. */
 const steady = () => parseSteady($('steadyTest')?.value);
 import * as SSX from '../src/streamstats.js'; // ungauged inflows
@@ -2322,7 +2322,7 @@ async function warmUp(r) {
   const sd = steady(), fill = sd?.fill, hours = fill ? fill.hours : Number($('warmUp').value) || 0; r.warm = null;
   if (!(hours > 0) || !r.inflowReady?.length || r.c.sg || !device) return;
   const { c, F } = r, T = hours * 3600, t0 = performance.now();
-  const { entries, mask } = edgeEntries(c, r.inflowReady.map(e => { const q0 = fill ? fill.q : Math.max(0, typeof e.flow === 'function' ? e.flow(0) : e.flow); return { ...e, flow: () => q0 }; }), new Set());
+  const { entries, mask } = edgeEntries(c, r.inflowReady.map(e => { const q0 = fill ? fill.q * (e.fillScale ?? 1) : Math.max(0, typeof e.flow === 'function' ? e.flow(0) : e.flow); return { ...e, flow: () => q0 }; }), new Set());
   if (!entries.length) return;
   const storm = currentStorm(); let stageCells = stageEdgeCells(c, F, mask, storm); // the tide (or a river outlet) held at its level at the storm's start
   if (!stageCells) { r.outlet = outletFor(r, c, F, mask); stageCells = r.outlet?.cells; }
@@ -4236,7 +4236,17 @@ function steadyInflow(sd) {
   const en = steadyEntry(sd); if (!en) throw new Error('steady-flow test: no river enters the area');
   const label = `steady-flow test at ${en.name || 'the river entry'}: ${sd.steps.map(([q, m]) => `${q.toFixed(2)} m³/s for ${m} min`).join(', ')}`;
   log('River inflow: ' + label, 'ok', 'benchmarks/rating');
-  return [{ at: en.at, flow: steadyFlow(sd), label, site: 'steady', name: en.name }];
+  const out = [{ at: en.at, flow: steadyFlow(sd), label, site: 'steady', name: en.name }];
+  // FloodSim/EXP-2026-142 (steadyTest.inflow2, opt-in): a joining river's entry takes scale × the same steps (and fill)
+  const j = steadyInflow2(sd);
+  if (j) {
+    const f = model.fine, [x, y] = toUTM(j.at[0], j.at[1], f.zone), e2 = steadyEntryAt(inflow.entries.filter(e => e !== en), [(x - f.x0) / f.dx, (f.y1 - y) / f.dx], 100 / f.dx);
+    if (e2.fromStem) log('Steady-flow test: no mapped river enters within 100 m of the second inflow point; its flow goes in at that point', 'warn');
+    const q = steadyFlow(sd), label2 = `steady-flow test, second inflow at ${e2.name || 'the river entry'}: ${j.scale.toFixed(3)} × the steps`;
+    log('River inflow: ' + label2, 'ok', 'benchmarks/rating');
+    out.push({ at: e2.at, flow: (t) => j.scale * q(t), fillScale: j.scale, label: label2, site: 'steady2', name: e2.name });
+  }
+  return out;
 }
 
 // ---- ungauged inflows (src/streamstats.js)

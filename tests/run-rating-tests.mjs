@@ -4,7 +4,7 @@
 // The cases under "Revision 4" are the departures from the README found on 16 Nov 2026 and fixed in that revision
 // (benchmarks/rating/REGISTRATION.md).
 // Usage: node tests/run-rating-tests.mjs
-import { parseSteady, steadyMinutes, stepWindows, steadyFlow, fillToLevel, settleStat, settleBudgetH, settleNext, steadyEntryAt } from '../src/steady.js';
+import { parseSteady, steadyMinutes, stepWindows, steadyFlow, fillToLevel, settleStat, settleBudgetH, settleNext, steadyEntryAt, steadyInflow2 } from '../src/steady.js';
 import { score, verdict, curve, referenceScatter, THRESHOLDS } from '../benchmarks/rating/score.mjs';
 import { score as scoreRt2 } from '../benchmarks/rating/rt2/score.mjs';
 
@@ -21,6 +21,10 @@ const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol;
   check('parse: ramp given, negative ramp clamped to 0', parseSteady('{"steps":[[1,60]],"ramp":4}').ramp === 4 && parseSteady('{"steps":[[1,60]],"ramp":-3}').ramp === 0);
   check('parse: fill kept only when its flow and hours are valid', parseSteady('{"steps":[[1,60]],"fill":{"q":3,"hours":2}}').fill.hours === 2
     && parseSteady('{"steps":[[1,60]],"fill":{"q":3,"hours":0}}').fill === undefined && parseSteady('{"steps":[[1,60]],"fill":{"q":-1,"hours":2}}').fill === undefined);
+  // FloodSim/EXP-2026-142: the second inflow is opt-in; absent or malformed means one inflow, as before
+  check('inflow2: absent or malformed → null; valid → point and scale', steadyInflow2(parseSteady('{"steps":[[1,60]]}')) === null
+    && [{ at: [1] , scale: 1 }, { at: [1, 2], scale: 0 }, { at: [1, 2], scale: -1 }, { at: ['a', 2], scale: 1 }, { at: [1, 2] }].every(j => steadyInflow2(parseSteady(JSON.stringify({ steps: [[1, 60]], inflow2: j }))) === null)
+    && JSON.stringify(steadyInflow2(parseSteady('{"steps":[[1,60]],"inflow2":{"at":[-75.6,39.7],"scale":0.85}}'))) === JSON.stringify({ at: [-75.6, 39.7], scale: 0.85 }));
   check('parse: a step that is not a pair, or steps that are not a list of pairs → null, never a throw', ['{"steps":[5]}', '{"steps":[null]}', '{"steps":[[1]]}', '{"steps":[{}]}', '{"steps":"abc"}', '[]', '5', 'null'].every(t => { try { return parseSteady(t) === null; } catch { return false; } }));
 }
 {
