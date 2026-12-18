@@ -1,0 +1,11 @@
+2026-12-18T20:28:51.686Z  RT-3 01467048 A area: opening
+2026-12-18T20:30:49.528Z  Run clicked; profiling 240 s
+file:///C:/Users/kylew/FloodSim-c7/benchmarks/cycles/c8/exp144/profile144.mjs:27
+  const { profile } = await Promise.race([page.send('Profiler.stop'), sleep(120000).then(() => { throw new Error('Profiler.stop did not answer in 120 s (main thread blocked)'); })]); say(`profiler stopped after ${Math.round((Date.now() - t0) / 1000)} s; ${profile.nodes.length} nodes, ${profile.samples.length} samples`);
+                                                                                                       ^
+
+Error: Profiler.stop did not answer in 120 s (main thread blocked)
+    at file:///C:/Users/kylew/FloodSim-c7/benchmarks/cycles/c8/exp144/profile144.mjs:27:104
+    at async file:///C:/Users/kylew/FloodSim-c7/benchmarks/cycles/c8/exp144/profile144.mjs:27:23
+
+Node.js v24.16.0
