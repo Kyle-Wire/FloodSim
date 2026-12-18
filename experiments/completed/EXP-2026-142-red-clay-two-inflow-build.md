@@ -39,3 +39,19 @@
    checks pass and the GPU ask is about 1 to 1.5 GPU h for timing plus scored run together.
 
 ## Result (append only)
+
+### 18 Dec 2026 (run FLOOD-PHL-20261218-0004, commit 8144ef9, outputs a95a176, ~30 s CPU, 0 GPU h)
+- 5a switch-off PASS: Red Clay cap 1500 = filed (15,801,731 cells, edgeLow 5148); Pennypack = filed (2,377,364, edgeLow 0);
+  `node tests/run-rating-tests.mjs` passes on THE-COW (cloud: `npm test` 65/65).
+- 5b build142: PASS P1, step flows, cells 9.12 M, **edgeLowRing 725** (all sides 4994), no crossing back, 25/25 dates, area
+  ratio 1.012. **FAIL** joining cut: White Clay never crosses its west app side (0 crossings). **FAIL** outlet side: the main
+  stem's end is nearest the west side (519 m; south 741 m), the side White Clay enters by.
+- Diagnosis (geometry, not a code bug): 1 km above the junction White Clay's NHD stem runs north (443872,4395119 to
+  443884,4395290, UTM 18N), so the west side chosen for its cut runs alongside the river (the channel point used for the cut is
+  ~57 m west of the stem), and the joined reach turns back west toward the Christina, so the outlet also lands on the west side.
+- White Clay scale (flows only, recorded): median daily ratio 1.502 (0.604-2.655, n 25) x area 1.009 = 1.516.
+- **Outcome under item 5: stage 2 stops; Red Clay = "no clean test exists" with this design. No project built, no app setup, no
+  GPU, no level read; the gauge stays unspent.** EXP-139 exam unchanged.
+- Prediction scored: cells ~9.1 M right; edgeLowRing 700-800 right (725); scale 0.9-1.8 right (1.52); "all checks pass" WRONG.
+- What another design would need (not tried; a new rule): the White Clay cut where it flows across a box side (further up, or
+  a south cut), and the box run on past the turn so the outlet leaves by the south or another side of its own.
