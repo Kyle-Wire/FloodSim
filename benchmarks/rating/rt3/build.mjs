@@ -57,6 +57,12 @@ export function peakLevel(id, plus = 0) {
 // RT-2's 5 D/S. The 2000 m minimum and the stem's end still apply; the hold follows the new reach length by the same rule.
 const BW_DS = process.env.RT_BACKWATER_DS ? Number(process.env.RT_BACKWATER_DS) : 5;
 if (!(BW_DS > 0)) throw new Error('RT_BACKWATER_DS takes a positive number of D/S lengths');
+// EXP-2026-140, opt-in (unset: the build is unchanged): RT_CORRIDOR_CAP="<m>" lifts the corridor's 1500 m half-width cap (the
+// side scan and the low-side widening) to that many metres, with the lidar pad and the reach fill distance (1600 m) moved to
+// cap + 100 m. For a floodplain wider than 1.5 km, where the top step spills over the box side (EXP-2026-139, Red Clay 01480015).
+const CAP = process.env.RT_CORRIDOR_CAP ? Number(process.env.RT_CORRIDOR_CAP) : 1500;
+if (!(CAP >= 1500)) throw new Error('RT_CORRIDOR_CAP takes metres, at least 1500');
+const PAD = CAP + 100;
 const PEAKREF = process.env.RT_PEAKREF ? JSON.parse(fs.readFileSync(process.env.RT_PEAKREF, 'utf8')) : null;
 export function peakSet(id) {
   const e = PEAKREF?.sites?.find(x => x.id === id); if (!e?.peaks?.rows) return null;
@@ -155,7 +161,7 @@ export async function planSite(site) {
   const line = await mainStem(gauge, zone, 4, 30);
   const sMin = line.pts[0].s, sMax = line.pts.at(-1).s;
   // lidar at 3 m over the line's box, padded for the floodplain
-  const pad = 1600, xs = line.pts.map(q => q.x), ys = line.pts.map(q => q.y), dx = 3;
+  const pad = PAD, xs = line.pts.map(q => q.x), ys = line.pts.map(q => q.y), dx = 3;
   // Revision 6: where the NLDI stem stops short of the planned inflow cut, the cut moves to 50 m below the stem's upper
   // end (at() clamps to the end, so the cut landed on the gauge at 04125460); under 150 m above the gauge is invalid
   const avail = -line.pts[0].s, upUsed = Math.min(site.up + shift, avail - 50);
@@ -193,7 +199,7 @@ export async function planSite(site) {
     const c0 = at(line, s); let oc = 0, lo = Infinity;
     for (let o = -100; o <= 100; o += 2) { const v = zAt(c0.x - c0.uy * o, c0.y + c0.ux * o); if (v < lo) { lo = v; oc = o; } }
     const c = { ...c0, x: c0.x - c0.uy * oc, y: c0.y + c0.ux * oc }, H = hTop + 1.5 - S * s, w = [];
-    for (const side of [1, -1]) { let o = 10; for (; o < 1500; o += 6) { const v = zAt(c.x - side * c.uy * o, c.y + side * c.ux * o); if (!(v < H)) break; } w.push(Math.max(60, o + 30)); }
+    for (const side of [1, -1]) { let o = 10; for (; o < CAP; o += 6) { const v = zAt(c.x - side * c.uy * o, c.y + side * c.ux * o); if (!(v < H)) break; } w.push(Math.max(60, o + 30)); }
     half.push({ s, c, l: w[0], r: w[1] });
   }
   // the channel points: a running median over 250 m, so one low spot in a side ditch does not swing the corridor
@@ -216,7 +222,7 @@ export async function planSite(site) {
     while (q.length) { const k = q.pop(), i = k % grid.nx;
       for (const n of [i > 0 ? k - 1 : -1, i < grid.nx - 1 ? k + 1 : -1, k - grid.nx, k + grid.nx]) {
         if (n < 0 || n >= reach.length || reach[n]) continue; const v = z[n]; if (!(v > -1000)) continue;
-        const [x, y] = cellXY(n), [h, dist] = near(x, y); if (dist > 1600 || v >= hTop + 0.5 - S * h.s) continue;
+        const [x, y] = cellXY(n), [h, dist] = near(x, y); if (dist > PAD || v >= hTop + 0.5 - S * h.s) continue;
         reach[n] = 1; q.push(n); } } }
   const reached = (x, y) => { const i = Math.floor((x - grid.x0) / dx), j = Math.floor((grid.y1 - y) / dx); return i >= 0 && j >= 0 && i < grid.nx && j < grid.ny && reach[j * grid.nx + i] === 1; };
   const sideAt = (h, side) => (side === 'left' ? [h.c.x - h.c.uy * h.l, h.c.y + h.c.ux * h.l] : [h.c.x + h.c.uy * h.r, h.c.y - h.c.ux * h.r]);
@@ -230,7 +236,7 @@ export async function planSite(site) {
     }
     if (!bump.size) break;
     let grew = false;
-    for (const k of bump) { const [side, i] = k.split(' '), h = sm[+i], key = side === 'left' ? 'l' : 'r'; if (h[key] < 1500) { h[key] += 24; grew = true; widened++; } }
+    for (const k of bump) { const [side, i] = k.split(' '), h = sm[+i], key = side === 'left' ? 'l' : 'r'; if (h[key] < CAP) { h[key] += 24; grew = true; widened++; } }
     if (!grew) break;
   }
   const left = sm.map(h => sideAt(h, 'left')), right = sm.map(h => sideAt(h, 'right'));
