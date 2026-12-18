@@ -39,3 +39,12 @@ then works out how much really goes that way, instead of the plan assuming 0 % (
    high flow Red Clay spills to the lowland above the gauge).
 
 ## Result (append only)
+
+### 18 Dec 2026, CPU (run FLOOD-PHL-20261218-0023 at 7233aec; same as -0022 at f6145e5; outputs 793da56; 0 GPU)
+- Item 3 switch-off PASS (42 lines): the three EXP-144 A1 plans equal their filed versions with RT_AREA_OUTFALL unset;
+  EXP-144's own switch-off identical; rating tests and npm test (65 suites) pass.
+- Item 4 Red Clay outfall plan: NOT QUALIFIED. 746 outfall ring points (2,238 m), nearest 3,196 m from the gauge (b PASS),
+  but ground -0.12 to 6.61 m: (a) FAIL, part of the outfall edge is below the 0.97 m MHHW tide, where a free outfall and a
+  held tide differ. Per item 4(a): stop, **no clean test with this design**; Red Clay stays unspent. The prediction (ground
+  1.8-3.2 m) was wrong: the first 20 points reported in EXP-144 were not the lowest. A held tide level along that edge (stage
+  cells on the polygon edge, new app work) is the design this points to.
