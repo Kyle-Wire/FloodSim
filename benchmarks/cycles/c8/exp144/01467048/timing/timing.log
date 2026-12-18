@@ -1,10 +1,20 @@
-2:47:21 PM  RT-3 01467048 A area: opening
-2:47:22 PM  RT-3 01467048 A area: fillK 64 (default)
-2:49:19 PM    layer: DEM 4,840 × 1,696 at 1 mnative # m lidar · DE_DelawareValley_HD_2015, PA_17County_D24
-2:49:19 PM    layer: 8,169 buildings, 1,178 road segmentsOpenStreetMap contributors, ODbL
-2:49:19 PM    layer: NLCD 2021 land cover → Manning’s n, impervious %
-2:49:19 PM    layer: 59 soil map units → infiltrationB/D, B, urban/none, C
-2:49:19 PM    layer: Terrain conditioned99.21 ha buildings as walls · 98.47 ha streets (lidar curbs kept as surveyed) · 3 mapped culverts linked · 9 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments, 1 
-2:49:19 PM  RT-3 01467048 A area: fill set in the page to 2 h at 227.384 m3/s, no settle (project file unchanged)
-2:49:19 PM  RT-3 01467048 A area: checkpoint every 30 min
-2:49:19 PM  RT-3 01467048 A area: Run clicked
+4:09:35 PM  RT-3 01467048 A area: opening
+4:09:36 PM  RT-3 01467048 A area: fillK 64 (default)
+4:10:12 PM    layer: DEM 4,840 × 1,696 at 1 mnative # m lidar · DE_DelawareValley_HD_2015, PA_17County_D24
+4:10:12 PM    layer: 8,169 buildings, 1,178 road segmentsOpenStreetMap contributors, ODbL
+4:10:12 PM    layer: NLCD 2021 land cover → Manning’s n, impervious %
+4:10:12 PM    layer: 59 soil map units → infiltrationB/D, B, urban/none, C
+4:10:12 PM    layer: Terrain conditioned99.21 ha buildings as walls · 98.47 ha streets (lidar curbs kept as surveyed) · 3 mapped culverts linked · 9 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments, 1 
+4:10:12 PM  RT-3 01467048 A area: fill set in the page to 2 h at 227.384 m3/s, no settle (project file unchanged)
+4:10:12 PM  RT-3 01467048 A area: checkpoint every 30 min
+4:10:12 PM  RT-3 01467048 A area: Run clicked
+4:16:12 PM    No NOAA Atlas 14 estimates here: design storms come from the site recordAtlas 14 request failed (502)
+4:16:12 PM    4 culverts through a fill with no mapped size (# m assumed under # m of fill, Wooden Bridge Run)The model will pond water behind these until it spills. Give the crossing its culvert or bridge opening (Infrastructure 
+4:16:12 PM    Opened project RT-3 01467048 A areasaved 
+4:16:12 PM    River inflow: steady-flow test at Pennypack Creek: 227.38 m³/s for 350 min, 120.09 m³/s for 350 min, 63.43 m³/s for 350 minbenchmarks/rating
+4:16:12 PM    Fill: 1 of 2 h at 227.384 m³/s (818,127 m³ in)
+4:16:12 PM    Fill trace: hour 1: wall 310.3 s, windows 1800, submits 1800, steps 60280, K asked 115200, mean dt 0.060 s, advance 198.6 s, exchange 111.7 s
+4:17:12 PM    Fill: 2 of 2 h at 227.384 m³/s (1,636,713 m³ in)
+4:17:12 PM    Fill trace: hour 2: wall 92.0 s, windows 1800, submits 1800, steps 61200, K asked 115200, mean dt 0.059 s, advance 86.8 s, exchange 5.3 s
+4:17:12 PM    Fill: 2 h at 227.384 m³/s before the steps (1,636,713 m³ in, 402.5 s)
+4:17:12 PM    model time 0.2 h

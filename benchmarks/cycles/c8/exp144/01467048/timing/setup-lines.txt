@@ -1,0 +1,1 @@
+4:16:12 PM    River inflow: steady-flow test at Pennypack Creek: 227.38 m³/s for 350 min, 120.09 m³/s for 350 min, 63.43 m³/s for 350 minbenchmarks/rating
