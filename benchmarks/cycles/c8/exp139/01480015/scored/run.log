@@ -1,0 +1,153 @@
+7:39:14 PM  RT-3 01480015 A: opening
+7:39:15 PM  RT-3 01480015 A: fillK 64 (default)
+7:40:40 PM    layer: DEM 3,904 × 4,096 at 1 mnative # m lidar · DE_Snds_2013
+7:40:40 PM    layer: 402 buildings, 1,679 road segmentsOpenStreetMap contributors, ODbL
+7:40:40 PM    layer: NLCD 2021 land cover → Manning’s n, impervious %
+7:40:40 PM    layer: 60 soil map units → infiltrationurban/none, B/D, C, B, C/D, D
+7:40:40 PM    layer: Terrain conditioned38.97 ha buildings as walls · 128.65 ha streets (lidar curbs kept as surveyed) · 13 mapped culverts linked · 39 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments,
+7:40:40 PM    layer: 2 stream crossings closed by the terrain: water must pond up to # m to pass (Mill Creek) · 8 culverts through a fill with no mapped size (# m assumed under # m of fill, Calf Run)The model will pond water behind th
+7:40:40 PM  RT-3 01480015 A: checkpoint every 3 min
+7:40:41 PM  RT-3 01480015 A: Run clicked
+7:50:34 PM    2 stream crossings closed by the terrain: water must pond up to # m to pass (Mill Creek) · 8 culverts through a fill with no mapped size (# m assumed under # m of fill, Calf Run)The model will pond water behind th
+7:50:34 PM    Opened project RT-3 01480015 Asaved 
+7:50:34 PM    River inflow: steady-flow test at Red Clay Creek: 170.18 m³/s for 530 min, 88.08 m³/s for 530 min, 45.59 m³/s for 530 minbenchmarks/rating
+7:50:34 PM    Fill: 1 of 17.67 h at 170.184 m³/s (612,322 m³ in)
+7:53:04 PM    Fill: 2 of 17.67 h at 170.184 m³/s (1,224,987 m³ in)
+7:56:34 PM    Fill: 3 of 17.67 h at 170.184 m³/s (1,837,662 m³ in)
+8:00:04 PM    Fill: 4 of 17.67 h at 170.184 m³/s (2,450,321 m³ in)
+8:04:34 PM    Fill: 5 of 17.67 h at 170.184 m³/s (3,062,982 m³ in)
+8:08:35 PM    Fill: 6 of 17.67 h at 170.184 m³/s (3,675,753 m³ in)
+8:13:05 PM    Fill: 7 of 17.67 h at 170.184 m³/s (4,288,589 m³ in)
+8:18:05 PM    Fill: 8 of 17.67 h at 170.184 m³/s (4,901,448 m³ in)
+8:22:35 PM    Fill: 9 of 17.67 h at 170.184 m³/s (5,514,314 m³ in)
+8:27:35 PM    Fill: 10 of 17.67 h at 170.184 m³/s (6,126,646 m³ in)
+8:32:35 PM    Fill: 11 of 17.67 h at 170.184 m³/s (6,738,919 m³ in)
+8:37:35 PM    Fill: 12 of 17.67 h at 170.184 m³/s (7,351,192 m³ in)
+8:42:35 PM    Fill: 13 of 17.67 h at 170.184 m³/s (7,963,465 m³ in)
+8:47:05 PM    Fill: 14 of 17.67 h at 170.184 m³/s (8,575,738 m³ in)
+8:52:05 PM    Fill: 15 of 17.67 h at 170.184 m³/s (9,188,012 m³ in)
+8:57:05 PM    Fill: 16 of 17.67 h at 170.184 m³/s (9,800,285 m³ in)
+9:02:06 PM    Fill: 17 of 17.67 h at 170.184 m³/s (10,412,559 m³ in)
+9:05:06 PM    Settled after 17.67 h of fill
+9:05:06 PM    Fill: 17.67 h at 170.184 m³/s before the steps (10,822,782 m³ in, 5062.4 s)
+9:05:06 PM    model time 0.0 h
+9:05:36 PM    model time 0.1 h
+9:06:06 PM    model time 0.2 h
+9:06:36 PM    model time 0.3 h
+9:08:43 PM    Checkpoint at 0:36 of the run: 231 MB in 9.3 s
+9:10:13 PM    model time 1.0 h
+9:10:43 PM    model time 1.1 h
+9:11:13 PM    model time 1.2 h
+9:11:43 PM    Checkpoint at 1:12 of the run: 232 MB in 9.1 s
+9:11:43 PM    model time 1.3 h
+9:14:43 PM    Checkpoint at 1:49 of the run: 233 MB in 9.3 s
+9:15:43 PM    model time 2.1 h
+9:16:13 PM    model time 2.2 h
+9:16:44 PM    model time 2.3 h
+9:17:44 PM    Checkpoint at 2:25 of the run: 233 MB in 9.2 s
+9:20:52 PM    model time 3.0 h
+9:21:22 PM    Checkpoint at 3:01 of the run: 233 MB in 9.5 s
+9:21:22 PM    model time 3.1 h
+9:21:52 PM    model time 3.2 h
+9:22:22 PM    model time 3.3 h
+9:24:23 PM    Checkpoint at 3:37 of the run: 234 MB in 9.4 s
+9:26:23 PM    model time 4.1 h
+9:26:53 PM    model time 4.2 h
+9:27:23 PM    Checkpoint at 4:13 of the run: 234 MB in 9.4 s
+9:27:23 PM    model time 4.3 h
+9:30:24 PM    Checkpoint at 4:50 of the run: 234 MB in 9.7 s
+9:31:24 PM    model time 5.0 h
+9:31:54 PM    model time 5.2 h
+9:32:24 PM    model time 5.3 h
+9:34:03 PM    Checkpoint at 5:27 of the run: 234 MB in 9.5 s
+9:36:33 PM    model time 6.1 h
+9:37:03 PM    Checkpoint at 6:04 of the run: 235 MB in 9.3 s
+9:37:03 PM    model time 6.1 h
+9:37:33 PM    model time 6.2 h
+9:40:03 PM    Checkpoint at 6:40 of the run: 235 MB in 9.4 s
+9:41:33 PM    model time 7.0 h
+9:42:03 PM    model time 7.1 h
+9:42:33 PM    model time 7.2 h
+9:43:04 PM    Checkpoint at 7:17 of the run: 235 MB in 9.8 s
+9:43:04 PM    model time 7.3 h
+9:46:42 PM    Checkpoint at 7:54 of the run: 235 MB in 9.4 s
+9:47:12 PM    model time 8.1 h
+9:47:42 PM    model time 8.2 h
+9:48:12 PM    model time 8.3 h
+9:49:42 PM    Checkpoint at 8:31 of the run: 236 MB in 9.2 s
+9:51:42 PM    model time 9.0 h
+9:52:12 PM    model time 9.1 h
+9:52:42 PM    Checkpoint at 9:08 of the run: 236 MB in 9.2 s
+9:52:42 PM    model time 9.2 h
+9:53:12 PM    model time 9.3 h
+9:55:43 PM    Checkpoint at 9:49 of the run: 235 MB in 9.3 s
+9:56:43 PM    model time 10.1 h
+9:57:13 PM    model time 10.2 h
+9:57:43 PM    model time 10.3 h
+9:59:20 PM    Checkpoint at 10:32 of the run: 235 MB in 9.4 s
+10:00:51 PM    model time 11.0 h
+10:01:21 PM    model time 11.1 h
+10:01:51 PM    model time 11.2 h
+10:02:21 PM    Checkpoint at 11:15 of the run: 234 MB in 9.3 s
+10:02:21 PM    model time 11.3 h
+10:05:22 PM    Checkpoint at 11:57 of the run: 234 MB in 9.4 s
+10:05:52 PM    model time 12.1 h
+10:06:22 PM    model time 12.2 h
+10:08:22 PM    Checkpoint at 12:40 of the run: 234 MB in 9.6 s
+10:09:52 PM    model time 13.0 h
+10:10:22 PM    model time 13.1 h
+10:10:52 PM    model time 13.3 h
+10:12:01 PM    Checkpoint at 13:22 of the run: 234 MB in 9.6 s
+10:14:31 PM    model time 14.1 h
+10:15:01 PM    Checkpoint at 14:05 of the run: 234 MB in 9.6 s
+10:15:01 PM    model time 14.2 h
+10:15:31 PM    model time 14.3 h
+10:18:01 PM    Checkpoint at 14:47 of the run: 233 MB in 9.6 s
+10:19:01 PM    model time 15.1 h
+10:19:31 PM    model time 15.2 h
+10:20:01 PM    model time 15.3 h
+10:21:31 PM    Checkpoint at 15:30 of the run: 233 MB in 9.6 s
+10:23:32 PM    model time 16.1 h
+10:24:10 PM    model time 16.2 h
+10:24:40 PM    Checkpoint at 16:13 of the run: 233 MB in 9.4 s
+10:24:40 PM    model time 16.3 h
+10:27:40 PM    Checkpoint at 16:55 of the run: 233 MB in 9.5 s
+10:27:40 PM    model time 17.0 h
+10:28:10 PM    model time 17.1 h
+10:28:40 PM    model time 17.2 h
+10:30:41 PM    Checkpoint at 17:38 of the run: 233 MB in 9.4 s
+10:32:11 PM    model time 18.0 h
+10:32:41 PM    model time 18.2 h
+10:33:11 PM    model time 18.3 h
+10:33:41 PM    Checkpoint at 18:23 of the run: 233 MB in 9.6 s
+10:36:12 PM    model time 19.1 h
+10:36:49 PM    model time 19.2 h
+10:37:19 PM    Checkpoint at 19:11 of the run: 233 MB in 9.4 s
+10:37:19 PM    model time 19.3 h
+10:39:50 PM    model time 20.0 h
+10:40:20 PM    Checkpoint at 20:02 of the run: 232 MB in 9.5 s
+10:40:20 PM    model time 20.1 h
+10:40:50 PM    model time 20.3 h
+10:43:20 PM    Checkpoint at 20:54 of the run: 232 MB in 9.5 s
+10:43:50 PM    model time 21.1 h
+10:44:20 PM    model time 21.2 h
+10:46:21 PM    Checkpoint at 21:45 of the run: 231 MB in 9.7 s
+10:47:21 PM    model time 22.1 h
+10:47:51 PM    model time 22.2 h
+10:49:58 PM    Checkpoint at 22:37 of the run: 231 MB in 9.5 s
+10:50:58 PM    model time 23.0 h
+10:51:28 PM    model time 23.2 h
+10:51:58 PM    model time 23.3 h
+10:52:58 PM    Checkpoint at 23:28 of the run: 230 MB in 9.7 s
+10:54:59 PM    model time 24.1 h
+10:55:29 PM    model time 24.3 h
+10:55:59 PM    Checkpoint at 24:19 of the run: 230 MB in 9.4 s
+10:58:29 PM    model time 25.1 h
+10:58:59 PM    Checkpoint at 25:11 of the run: 230 MB in 9.7 s
+10:58:59 PM    model time 25.2 h
+11:02:07 PM    model time 26.0 h
+11:02:37 PM    Checkpoint at 26:02 of the run: 230 MB in 9.7 s
+11:02:37 PM    model time 26.2 h
+11:03:08 PM    model time 26.3 h
+11:04:38 PM  RT-3 01480015 A: filed 2026-12-17_230355
+11:04:38 PM  queue done

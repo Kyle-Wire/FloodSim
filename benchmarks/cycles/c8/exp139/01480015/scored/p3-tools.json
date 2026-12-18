@@ -1,0 +1,119 @@
+{
+ "experiment": "FloodSim/EXP-2026-124",
+ "stage": "p3",
+ "run": "2026-12-17_230355",
+ "project": "RT-3 01480015 A",
+ "site": "01480015",
+ "commit": "8cb3fc8c24d1",
+ "gaugeCellsFile": true,
+ "gaugeCellsWithin50m": 45,
+ "usedGaugeCellsWithin50m": 45,
+ "steady": "all steps steady",
+ "setup": "ok",
+ "entry": [
+  "Red Clay Creek"
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "qIn": 170.184,
+   "qGauge": 170.217,
+   "qOutlet": 160.848,
+   "outletShareOfInflow": 0.9451,
+   "gaugeShare": 1.0002,
+   "wetCells": 45,
+   "deepCells": 45,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 9
+  },
+  {
+   "step": 2,
+   "qIn": 88.084,
+   "qGauge": 88.024,
+   "qOutlet": 84.426,
+   "outletShareOfInflow": 0.9585,
+   "gaugeShare": 0.9993,
+   "wetCells": 45,
+   "deepCells": 45,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 8
+  },
+  {
+   "step": 3,
+   "qIn": 45.59,
+   "qGauge": 45.661,
+   "qOutlet": 47.102,
+   "outletShareOfInflow": 1.0332,
+   "gaugeShare": 1.0016,
+   "wetCells": 45,
+   "deepCells": 45,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 11
+  }
+ ],
+ "frames": {
+  "rule": "EXP-2026-123",
+  "readings": 1376,
+  "firstIntervalS": 79.57482153320312,
+  "medianSpacingS": 67.94140625,
+  "maxGapS": 91.921875,
+  "ok": true,
+  "gapsOver3x": 0,
+  "gapsInReadWindows": 0
+ },
+ "books": {
+  "rain": 0,
+  "inflow": 9700391.035480265,
+  "infil": 0,
+  "outflow": 11604031.97764636,
+  "outfalls": null,
+  "stored": 1662980.7541402194,
+  "underdrain": 0,
+  "outletsOffsite": 0,
+  "roofs": 0,
+  "sanitary": 0,
+  "initial": 3564882.591988565,
+  "pipesStart": 0,
+  "pipesEnd": 0,
+  "gapM3": -1739.1043177496176,
+  "gapShareOfInflow": -0.00013110203125764387,
+  "surfaceRel": 0.0001338665512566463,
+  "within03pct": true,
+  "outflowShareOfWaterIn": 0.874767630395314
+ },
+ "edge": {
+  "rimCells": 8468,
+  "wetOver": 0.05,
+  "inflow": 0,
+  "outlet": 0,
+  "side": 382,
+  "sideMaxDepthM": 0.863,
+  "sideNearestGaugeM": 1841,
+  "sideDeepest": [
+   442967,
+   4394623
+  ]
+ },
+ "planEdgeLowCount": 5148,
+ "p2RuleOnThisRun": {
+  "pass": true,
+  "why": null
+ },
+ "notScored": [
+  "step 1 (170.184 m3/s): outlet section passes 94.5 % of the inflow (5 % allowed)"
+ ],
+ "wallClockS": 7123.829,
+ "simulatedS": 95400
+}
