@@ -1,0 +1,23 @@
+PASS  switch-off: grow unset = A1 plan (8140962 = 8140962 cells)
+== Pennypack grow 100 m
+PASS  P1 faults clear
+PASS  cells 8.60 M (<= 20 M; filed corridor build 2.38 M)
+PASS  ring self-crossings 0 (0)
+PASS  inflow(s) and outlet each on a side of their own: west / south; nothing beyond the outlet cut 0
+PASS  ring boundary on ground below its level within 1000 m of the gauge, cut off by the pad (A1): 0 points (0); behind higher ground (reported): 0
+  reported: pad-limited ring 1779 m at pad 3000 m; reach 8.16 km²; area 3.02 km²; outlet dot 0.999
+PASS  A2: ring (grown 100 m) within 1000 m of the gauge on ground below its level + 0.5 m: 0 points (0)
+dry run: checks pass, no project written (0 s)
+rc grow 100 = 0
+PASS  P1 faults clear
+PASS  cells 8.60 M (<= 20 M; filed corridor build 2.38 M)
+PASS  ring self-crossings 0 (0)
+PASS  inflow(s) and outlet each on a side of their own: west / south; nothing beyond the outlet cut 0
+PASS  ring boundary on ground below its level within 1000 m of the gauge, cut off by the pad (A1): 0 points (0); behind higher ground (reported): 0
+  reported: pad-limited ring 1779 m at pad 3000 m; reach 8.16 km²; area 3.02 km²; outlet dot 0.999
+PASS  A2: ring (grown 100 m) within 1000 m of the gauge on ground below its level + 0.5 m: 0 points (0)
+PASS  project: walls outside the polygon, edges closedOut, outlet south
+wrote "RT-3 01467048 A area g100" (8.60 M cells, 29.2 h)
+PROJECT RT-3 01467048 A area g100
+built grow 100: rc 0
+ALL_DONE
