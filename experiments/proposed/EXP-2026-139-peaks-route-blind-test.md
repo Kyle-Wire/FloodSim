@@ -88,3 +88,13 @@ Stage 4 sizing (rule item 3, each site's own timing; cap = 1.5 x estimate):
 - Red Clay: 415 + 900 + 44.2 h x 199 s/h = ~10,110 s (2.81 h), cap 15,170 s (4.21 h).
 - Both: ~4.3 GPU h expected, 6.5 GPU h at the caps. Runner `c8/exp139/exp139.sh <site>` (exp138.sh copied; no-progress stop
   raised to 1,800 s for the block).
+
+**A3 (Kyle card 02:21Z "Finish from the checkpoint", written before the resume; no level seen).** Manasquan scored run -0025
+(8cb3fc8, run 2026-12-17_192805, 3,935 GPU s): check.mjs found no not-scored triggers. Red Clay scored run 2026-12-18-0001 runs at
+~300 s per model hour (the fill slowed from 210 to 300 s/h, and the steps run at ~300 s/h), so it is expected to stop at its
+15,170 s cap near model hour 33 of 44.2. The runner keeps runs/_checkpoint every 3 min. If it stops at the cap, it is finished
+from that checkpoint: `exp139.sh 01480015` with RESUME=1 and CAP=5400 (1.5 GPU h), using c8/exp131/run.mjs's resume path
+(EXP-128; cleared by EXP-131 under A1 and EXP-132: resume = unbroken on the same commit and checkout). The run is resumed on the
+stopped run's own commit 8cb3fc8 (detached; benchmarks/ restored from the branch tip), not rebuilt, with the same settings. The
+resumed and filed run counts as Red Clay's one scored run. A refused checkpoint or a second cap stop means Red Clay is "no clean
+test exists" and the exam outcome is "no clean test exists" (only Manasquan scored). Check and scoring are unchanged.
