@@ -1,0 +1,117 @@
+{
+ "experiment": "FloodSim/EXP-2026-124",
+ "stage": "p3",
+ "run": "2026-12-17_192805",
+ "project": "RT-3 01408029 A",
+ "site": "01408029",
+ "commit": "8cb3fc8c24d1",
+ "gaugeCellsFile": true,
+ "gaugeCellsWithin50m": 54,
+ "usedGaugeCellsWithin50m": 54,
+ "steady": "all steps steady",
+ "setup": "ok",
+ "entry": [
+  "Manasquan River"
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "qIn": 109.869,
+   "qGauge": 109.908,
+   "qOutlet": 109.907,
+   "outletShareOfInflow": 1.0003,
+   "gaugeShare": 1.0004,
+   "wetCells": 54,
+   "deepCells": 54,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 7
+  },
+  {
+   "step": 2,
+   "qIn": 60.846,
+   "qGauge": 60.892,
+   "qOutlet": 61.294,
+   "outletShareOfInflow": 1.0074,
+   "gaugeShare": 1.0008,
+   "wetCells": 54,
+   "deepCells": 54,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 7
+  },
+  {
+   "step": 3,
+   "qIn": 33.697,
+   "qGauge": 33.657,
+   "qOutlet": 34.257,
+   "outletShareOfInflow": 1.0166,
+   "gaugeShare": 0.9988,
+   "wetCells": 54,
+   "deepCells": 54,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 8
+  }
+ ],
+ "frames": {
+  "rule": "EXP-2026-123",
+  "readings": 734,
+  "firstIntervalS": 68,
+  "medianSpacingS": 92,
+  "maxGapS": 110,
+  "ok": true,
+  "gapsOver3x": 0,
+  "gapsInReadWindows": 0
+ },
+ "books": {
+  "rain": 0,
+  "inflow": 4561172.250598026,
+  "infil": 0,
+  "outflow": 5241754.977004714,
+  "outfalls": null,
+  "stored": 620467.8598560478,
+  "underdrain": 0,
+  "outletsOffsite": 0,
+  "roofs": 0,
+  "sanitary": 0,
+  "initial": 1301058.0427953554,
+  "pipesStart": 0,
+  "pipesEnd": 0,
+  "gapM3": 7.4565326197771356,
+  "gapShareOfInflow": 0.0000012719617358227126,
+  "surfaceRel": -0.0000012719617358227126,
+  "within03pct": true,
+  "outflowShareOfWaterIn": 0.8941571235971519
+ },
+ "edge": {
+  "rimCells": 6600,
+  "wetOver": 0.05,
+  "inflow": 0,
+  "outlet": 0,
+  "side": 130,
+  "sideMaxDepthM": 0.893,
+  "sideNearestGaugeM": 2290,
+  "sideDeepest": [
+   576439,
+   4442839
+  ]
+ },
+ "planEdgeLowCount": 499,
+ "p2RuleOnThisRun": {
+  "pass": true,
+  "why": null
+ },
+ "notScored": [],
+ "wallClockS": 1681.245199999988,
+ "simulatedS": 66600
+}

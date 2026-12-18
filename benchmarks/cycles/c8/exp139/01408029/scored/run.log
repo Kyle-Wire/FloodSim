@@ -1,0 +1,54 @@
+6:23:20 PM  RT-3 01408029 A: opening
+6:23:21 PM  RT-3 01408029 A: fillK 64 (default)
+6:24:27 PM    layer: DEM 4,016 × 2,368 at 1 mnative # m lidar · NJ_SdL5_2014, NJ_South_Jersey_Lidar_2018_B18_FEMA
+6:24:27 PM    layer: 18 buildings, 261 road segmentsOpenStreetMap contributors, ODbL
+6:24:27 PM    layer: NLCD 2021 land cover → Manning’s n, impervious %
+6:24:27 PM    layer: 99 soil map units → infiltrationA, B, urban/none, C, A/D, C/D, D
+6:24:27 PM    layer: Terrain conditioned1.40 ha buildings as walls · 32.68 ha streets (lidar curbs kept as surveyed) · 0 mapped culverts linked · 1 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments, 0 f
+6:24:27 PM  RT-3 01408029 A: checkpoint every 3 min
+6:24:27 PM  RT-3 01408029 A: Run clicked
+6:37:10 PM    Opened project RT-3 01408029 Asaved 
+6:37:10 PM    River inflow: steady-flow test at Manasquan River: 109.87 m³/s for 370 min, 60.85 m³/s for 370 min, 33.70 m³/s for 370 minbenchmarks/rating
+6:37:10 PM    Fill: 1 of 12.33 h at 109.869 m³/s (395,309 m³ in)
+6:38:40 PM    Fill: 2 of 12.33 h at 109.869 m³/s (790,835 m³ in)
+6:40:40 PM    Fill: 3 of 12.33 h at 109.869 m³/s (1,186,325 m³ in)
+6:42:40 PM    Fill: 4 of 12.33 h at 109.869 m³/s (1,581,805 m³ in)
+6:44:40 PM    Fill: 5 of 12.33 h at 109.869 m³/s (1,977,369 m³ in)
+6:46:40 PM    Fill: 6 of 12.33 h at 109.869 m³/s (2,373,038 m³ in)
+6:49:11 PM    Fill: 7 of 12.33 h at 109.869 m³/s (2,768,706 m³ in)
+6:51:11 PM    Fill: 8 of 12.33 h at 109.869 m³/s (3,164,374 m³ in)
+6:53:11 PM    Fill: 9 of 12.33 h at 109.869 m³/s (3,560,042 m³ in)
+6:55:11 PM    Fill: 10 of 12.33 h at 109.869 m³/s (3,955,710 m³ in)
+6:57:11 PM    Fill: 11 of 12.33 h at 109.869 m³/s (4,351,378 m³ in)
+6:59:41 PM    Fill: 12 of 12.33 h at 109.869 m³/s (4,747,046 m³ in)
+7:00:11 PM    Settled after 12.33 h of fill
+7:00:11 PM    Fill: 12.33 h at 109.869 m³/s before the steps (4,877,616 m³ in, 2131.9 s)
+7:00:11 PM    model time 0.1 h
+7:01:41 PM    model time 1.0 h
+7:03:11 PM    Checkpoint at 1:51 of the run: 93 MB in 4.6 s
+7:03:41 PM    model time 2.2 h
+7:05:11 PM    model time 3.2 h
+7:06:11 PM    Checkpoint at 3:42 of the run: 93 MB in 4.9 s
+7:06:41 PM    model time 4.0 h
+7:08:41 PM    model time 5.3 h
+7:09:44 PM    Checkpoint at 5:34 of the run: 93 MB in 4.5 s
+7:10:14 PM    model time 6.2 h
+7:11:44 PM    model time 7.2 h
+7:12:44 PM    Checkpoint at 7:29 of the run: 93 MB in 4.4 s
+7:13:14 PM    model time 8.1 h
+7:14:44 PM    model time 9.1 h
+7:15:44 PM    Checkpoint at 9:31 of the run: 92 MB in 4.5 s
+7:16:14 PM    model time 10.1 h
+7:17:44 PM    model time 11.1 h
+7:18:44 PM    Checkpoint at 11:34 of the run: 92 MB in 4.7 s
+7:19:14 PM    model time 12.1 h
+7:20:44 PM    model time 13.1 h
+7:21:44 PM    Checkpoint at 13:38 of the run: 88 MB in 4.0 s
+7:22:14 PM    model time 14.2 h
+7:23:44 PM    model time 15.3 h
+7:24:44 PM    Checkpoint at 15:53 of the run: 92 MB in 4.1 s
+7:26:15 PM    model time 17.2 h
+7:27:45 PM    Checkpoint at 18:15 of the run: 92 MB in 4.2 s
+7:27:45 PM    model time 18.3 h
+7:28:45 PM  RT-3 01408029 A: filed 2026-12-17_192805
+7:28:45 PM  queue done
