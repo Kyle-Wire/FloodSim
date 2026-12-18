@@ -73,6 +73,9 @@ if (process.env.RT_AREA && process.env.RT_AREA !== 'fill') throw new Error('RT_A
 // EXP-2026-145 RT_AREA_OUTFALL=pad (with RT_AREA=fill): ring points where the fill stopped at the pad on ground below its level
 // (A1 (a), any s, either stem) become the project's polySinks, a free outfall there instead of a wall
 const AREA_OUTFALL = process.env.RT_AREA_OUTFALL === 'pad';
+// EXP-2026-144 A2: RT_AREA_GROW m (default 30) the fill is grown by before the ring is traced; plan.area.ringFreeboard counts ring
+// points within 1000 m of the gauge (main stem, inside the box) on ground below their level + 0.5 m
+const AREA_GROW = process.env.RT_AREA_GROW ? Number(process.env.RT_AREA_GROW) : 30;
 const AREA = process.env.RT_AREA === 'fill', AREA_PAD = process.env.RT_AREA_PAD ? Number(process.env.RT_AREA_PAD) : 3000;
 if (AREA && !(AREA_PAD >= 500)) throw new Error('RT_AREA_PAD takes metres, at least 500');
 const PAD = AREA ? Math.max(CAP + 100, AREA_PAD) : CAP + 100;
@@ -324,7 +327,7 @@ export async function planSite(site) {
   // EXP-2026-141 (RT_JOIN): the joining reach's strips join the union, run 150 m on past its own inflow section as the main one
   const more = J ? (() => { const u0 = sm2[0].c, b2 = ([x, y]) => [x - u0.ux * 150, y - u0.uy * 150], l2 = sm2.map(h => sideAt(h, 'left')), r2 = sm2.map(h => sideAt(h, 'right')), cb = b2([u0.x, u0.y]);
     return [[{ c: { x: cb[0], y: cb[1] }, L: b2(l2[0]), R: b2(r2[0]) }, ...sm2.map((h, i) => ({ c: h.c, L: l2[i], R: r2[i] }))]]; })() : undefined;
-  const ringOpt = { ...(more ? { more } : {}), ...(AREA ? { fill: { x0: grid.x0, y1: grid.y1, dx, nx: grid.nx, ny: grid.ny, m: reach }, grow: 30 } : {}) };   // EXP-2026-144
+  const ringOpt = { ...(more ? { more } : {}), ...(AREA ? { fill: { x0: grid.x0, y1: grid.y1, dx, nx: grid.nx, ny: grid.ny, m: reach }, grow: AREA_GROW } : {}) };   // EXP-2026-144
   const ringXY = corridorRing([{ c: { x: c0b[0], y: c0b[1] }, L: back(left[0]), R: back(right[0]) }, ...sm.map((h, i) => ({ c: h.c, L: left[i], R: right[i] }))], Object.keys(ringOpt).length ? ringOpt : undefined);
   const ringCross = selfCrossings(ringXY);
   const stem0 = (a, b) => { const o = []; for (let s1 = a - 200; s1 <= b + 200; s1 += 10) { const [x, y] = pos(line, s1); o.push({ x, y, s: s1 }); } return o; };
@@ -372,13 +375,14 @@ export async function planSite(site) {
     }
     if (area.outletSide === entrySide || area.outletSide === J?.side) area.outletShared = true;
     // the ring boundary every 3 m inside the box: ground below its nearest section's level, and where the fill stopped at the pad
-    let low = [], padM = 0; const outfall = [];
+    let low = [], padM = 0, fb = 0; const outfall = [];
     for (let i = 0; i < ringXY.length; i++) { const a = ringXY[i], b = ringXY[(i + 1) % ringXY.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
       for (let d = 0; d < L; d += 3) { const x = a[0] + (b[0] - a[0]) * d / L, y = a[1] + (b[1] - a[1]) * d / L;
         if (x < bx.x0 + 3 || x > bx.x1 - 3 || y < bx.y0 + 3 || y > bx.y1 - 3) continue;
         const [h, dist] = near(x, y), v = zAt(x, y);
         if (dist > PAD - 60) padM += 3;
         if (AREA_OUTFALL && dist > PAD - 60 && v < lvOf(h)) outfall.push([x, y, v]);
+        if (v < lvOf(h) + 0.5 && h.stem !== 2 && Math.abs(h.s) <= 1000) fb++;
         if (v < lvOf(h) && h.stem !== 2 && Math.abs(h.s) <= 1000) low.push({ s: h.s, ground: +v.toFixed(2), level: +lvOf(h).toFixed(2), x: Math.round(x), y: Math.round(y), dist: Math.round(dist) }); } }
     // EXP-2026-144 A1: a low ring point counts only where the fill was stopped by the pad (cut off from ground it could reach);
     // a low point behind ground above the level (the fill stopped there, the ring's 30 m margin crossed it) is reported apart
@@ -386,7 +390,7 @@ export async function planSite(site) {
     if (AREA_OUTFALL) { const gU0 = toUTM(gauge[0], gauge[1], zone), gU = { x: gU0[0], y: gU0[1] }, gz = outfall.map(q => q[2]);
       area.outfall = { points: outfall.length, ringM: outfall.length * 3, groundMin: outfall.length ? +Math.min(...gz).toFixed(2) : null, groundMax: outfall.length ? +Math.max(...gz).toFixed(2) : null,
         gaugeDistMinM: outfall.length ? Math.round(Math.min(...outfall.map(q => Math.hypot(q[0] - gU.x, q[1] - gU.y)))) : null, ll: outfall.map(q => fromUTM(q[0], q[1], zone).map(v => +v.toFixed(6))) }; }
-    Object.assign(area, { pad: PAD, ringLow: cut.length, ringLowAt: cut.slice(0, 20), ringLowBehind: behind.length, ringLowBehindAt: behind.slice(0, 20), padLimitedM: padM, reachCells: reach.reduce((a2, v2) => a2 + v2, 0) });
+    Object.assign(area, { pad: PAD, ringLow: cut.length, ringLowAt: cut.slice(0, 20), ringLowBehind: behind.length, ringLowBehindAt: behind.slice(0, 20), padLimitedM: padM, grow: AREA_GROW, ringFreeboard: fb, reachCells: reach.reduce((a2, v2) => a2 + v2, 0) });
   }
   const clip = ([x, y]) => [Math.max(bx.x0, Math.min(bx.x1, x)), Math.max(bx.y0, Math.min(bx.y1, y))];
   const crossPts = crossOf(entrySide);
@@ -509,7 +513,7 @@ export function projectFor(pl, config) {
   const j2 = pl.join && process.env.RT_JOIN_SCALE ? { at: pl.join.inflowAt, scale: Number(process.env.RT_JOIN_SCALE) } : null;
   const outLv = pl.join && process.env.RT_OUTLET_LEVEL ? Number(process.env.RT_OUTLET_LEVEL) : null;
   if (j2 && !(j2.scale > 0)) throw new Error('RT_JOIN_SCALE takes a positive number'); if (outLv != null && !Number.isFinite(outLv)) throw new Error('RT_OUTLET_LEVEL takes metres NAVD88');
-  const name = `RT-3 ${pl.site.id} ${config}${tag ? ' ' + tag : ''}${DX === '4' ? ' dry' : ''}${pl.stepsOverride ? ' peaks' : ''}${pl.stepOrder === 'rising' ? ' rising' : ''}${j2 ? ' join' : ''}${outLv != null ? ' tide' : ''}${pl.area ? ' area' : ''}${pl.area?.outfall?.points ? ' outfall' : ''}`;
+  const name = `RT-3 ${pl.site.id} ${config}${tag ? ' ' + tag : ''}${DX === '4' ? ' dry' : ''}${pl.stepsOverride ? ' peaks' : ''}${pl.stepOrder === 'rising' ? ' rising' : ''}${j2 ? ' join' : ''}${outLv != null ? ' tide' : ''}${pl.area ? ' area' : ''}${pl.area?.outfall?.points ? ' outfall' : ''}${pl.area && pl.area.grow !== 30 ? ' g' + pl.area.grow : ''}`;
   const steadyTest = { steps: pl.steps, fill: pl.fill, settle: { startLevel: false, change: 0.01, capHours: +(pl.totalH + 12).toFixed(2) }, ramp: 10, inflow: pl.inflowAt, ...(j2 ? { inflow2: j2 } : {}), gauge: { site: pl.site.id, name: pl.name, lon: pl.gauge[0], lat: pl.gauge[1] } };
   const inputs = {
     dxSel: DX, bathySel: config === 'B' ? pl.site.curve : 'off', steadyTest: JSON.stringify(steadyTest),

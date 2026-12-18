@@ -110,3 +110,23 @@ Fix (bug fix, no model change): polygonCells scans one row at a time (the row's 
 the same arithmetic and strict test as insideRing, so the same 0/1 for every cell: 0 of 10.6 M cells differ on 40 random
 rings (concave, self-crossing, 3-3,000 vertices, 1-8 m) and a new phase-1 test checks it; a 3,346-vertex ring on a
 5,128 x 1,680 1 m grid now takes 0.22 s (the old test ~630 s, from 9.9 s at 8 m). Runs before it are unchanged in output.
+
+### 18 Dec 2026, Pennypack DEV scored run (run FLOOD-PHL-20261218-0021, app 78d3ee0, run 2026-12-18_175129, outputs 4473791)
+- GPU 4,815 s (cap 6,000). EXP-144 total 14,440 s = 4.01 of 4.4 GPU h (Kyle typed 21:26:15Z). Fill 11.67 h, no settle hours;
+  fill ~4-5 min per model hour, steps ~85 s per model hour.
+- check.mjs: steady, books 0.00011 %, frames ok, no trigger; outlet 100.0 / 100.1 / 100.2 % of the inflow, gaugeShare ~1.
+- check144: **NOT SCORED**: 19 wet cells (> 0.05 m) against the outside wall within 1,000 m of the gauge (nearest 908 m,
+  around UTM 497,980-498,023 E / 4,433,811-4,433,833 N). No level read. Item 6(b) is not met (Pennypack unscored), so item
+  6(c), the Red Clay blind run, does not start.
+- Where: not where the fill stopped at the pad (pad-limited points are > 2.9 km from the channel); ~1 km from the gauge, where
+  the fill stopped on ground above its planning level (hTop + 0.5 m carried down the slope) and the ring is that edge grown
+  30 m. The model's water reached that edge: the planning level was not high enough there, or 30 m was not enough margin.
+
+### A2 (18 Dec 2026 ~23:00Z, after the Pennypack result above; no level read): a wider margin, Pennypack only
+Item 6(b)'s wall trigger stays as written and the run above stays NOT SCORED. For one new Pennypack area build: the fill is
+grown RT_AREA_GROW = 100 m (then 200 m if 100 fails, nothing else) before the ring is traced, and the plan must also pass a
+freeboard check: no ring point inside the box within 1,000 m of the gauge (main stem, along the river) on ground below its
+level + 0.5 m (plan.area.ringFreeboard = 0). Item 4's other checks unchanged. Runner c8/exp144/run144a2.sh (switch-off first:
+grow unset = the A1 plan). GPU after that only on Kyle's typed raise: one scored rerun, same triggers, same verifier and
+0.15 m line. Prediction: grow 100 passes with 8.3-9.0 M cells; the rerun has 0 wall contacts near the gauge and scores within
+0.15 m of +1.43 m (70 %).
