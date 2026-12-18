@@ -1,0 +1,316 @@
+{
+ "project": "RT-3 01467048 A area",
+ "profiledS": 60,
+ "samples": 14811,
+ "self": [
+  {
+   "fn": "insideRing src/geo.js:84",
+   "ms": 144858
+  },
+  {
+   "fn": "(garbage collector) :0",
+   "ms": 1979
+  },
+  {
+   "fn": "getShaderParameter :0",
+   "ms": 1144
+  },
+  {
+   "fn": "pop src/watershed.js:16",
+   "ms": 826
+  },
+  {
+   "fn": "priorityFlood src/watershed.js:12",
+   "ms": 483
+  },
+  {
+   "fn": "outline src/watershed.js:62",
+   "ms": 337
+  },
+  {
+   "fn": "(anonymous) src/watershed.js:38",
+   "ms": 272
+  },
+  {
+   "fn": "polygonCells src/geo.js:94",
+   "ms": 270
+  },
+  {
+   "fn": "_build src/solver-gpu.js:193",
+   "ms": 100
+  },
+  {
+   "fn": "watershed src/watershed.js:117",
+   "ms": 92
+  },
+  {
+   "fn": "flowDirections src/watershed.js:34",
+   "ms": 89
+  },
+  {
+   "fn": "(anonymous) src/watershed.js:53",
+   "ms": 63
+  },
+  {
+   "fn": "push src/watershed.js:15",
+   "ms": 42
+  },
+  {
+   "fn": "inside src/watershed.js:70",
+   "ms": 42
+  },
+  {
+   "fn": "GPUSolver src/solver-gpu.js:37",
+   "ms": 42
+  },
+  {
+   "fn": "findWatershed app/map.js:370",
+   "ms": 32
+  },
+  {
+   "fn": "(anonymous) src/watershed.js:138",
+   "ms": 32
+  },
+  {
+   "fn": "upstreamOf src/watershed.js:48",
+   "ms": 28
+  },
+  {
+   "fn": "(program) :0",
+   "ms": 22
+  },
+  {
+   "fn": "(anonymous) src/ingest.js:35",
+   "ms": 18
+  },
+  {
+   "fn": "setDepth src/solver-gpu.js:322",
+   "ms": 16
+  },
+  {
+   "fn": "cyclonesNear src/history.js:84",
+   "ms": 15
+  },
+  {
+   "fn": "step app/logo.js:44",
+   "ms": 11
+  },
+  {
+   "fn": "take src/watershed.js:81",
+   "ms": 11
+  },
+  {
+   "fn": "continuePlacement 4.7.1/maplibre-gl.js:46",
+   "ms": 10
+  },
+  {
+   "fn": "getProgramParameter :0",
+   "ms": 7
+  },
+  {
+   "fn": "count src/watershed.js:119",
+   "ms": 7
+  },
+  {
+   "fn": "listens 4.7.1/maplibre-gl.js:42",
+   "ms": 6
+  },
+  {
+   "fn": "fetch :0",
+   "ms": 4
+  },
+  {
+   "fn": "waterCells src/waterlevels.js:141",
+   "ms": 3
+  },
+  {
+   "fn": "set 4.7.1/maplibre-gl.js:42",
+   "ms": 3
+  },
+  {
+   "fn": "fillNoData src/ingest.js:64",
+   "ms": 3
+  },
+  {
+   "fn": "setLineDash :0",
+   "ms": 2
+  },
+  {
+   "fn": "haversineKm src/history.js:18",
+   "ms": 1
+  },
+  {
+   "fn": "annualMaxima24h src/storm.js:126",
+   "ms": 1
+  },
+  {
+   "fn": "bind 4.7.1/maplibre-gl.js:46",
+   "ms": 0
+  }
+ ],
+ "total": [
+  {
+   "fn": "(root) :0",
+   "ms": 150871
+  },
+  {
+   "fn": "findWatershed app/map.js:370",
+   "ms": 147482
+  },
+  {
+   "fn": "polygonCells src/geo.js:94",
+   "ms": 145127
+  },
+  {
+   "fn": "insideRing src/geo.js:84",
+   "ms": 144858
+  },
+  {
+   "fn": "watershed src/watershed.js:117",
+   "ms": 2323
+  },
+  {
+   "fn": "(garbage collector) :0",
+   "ms": 1979
+  },
+  {
+   "fn": "priorityFlood src/watershed.js:12",
+   "ms": 1351
+  },
+  {
+   "fn": "_render 4.7.1/maplibre-gl.js:46",
+   "ms": 1172
+  },
+  {
+   "fn": "(anonymous) 4.7.1/maplibre-gl.js:46",
+   "ms": 1172
+  },
+  {
+   "fn": "Xi 4.7.1/maplibre-gl.js:46",
+   "ms": 1155
+  },
+  {
+   "fn": "renderLayer 4.7.1/maplibre-gl.js:46",
+   "ms": 1155
+  },
+  {
+   "fn": "render 4.7.1/maplibre-gl.js:46",
+   "ms": 1155
+  },
+  {
+   "fn": "xe 4.7.1/maplibre-gl.js:46",
+   "ms": 1152
+  },
+  {
+   "fn": "useProgram 4.7.1/maplibre-gl.js:46",
+   "ms": 1152
+  },
+  {
+   "fn": "getShaderParameter :0",
+   "ms": 1144
+  },
+  {
+   "fn": "pop src/watershed.js:16",
+   "ms": 826
+  },
+  {
+   "fn": "outline src/watershed.js:62",
+   "ms": 390
+  },
+  {
+   "fn": "flowDirections src/watershed.js:34",
+   "ms": 361
+  },
+  {
+   "fn": "(anonymous) src/watershed.js:38",
+   "ms": 272
+  },
+  {
+   "fn": "prepareRun app/map.js:2124",
+   "ms": 161
+  },
+  {
+   "fn": "warmUp app/map.js:2325",
+   "ms": 158
+  },
+  {
+   "fn": "GPUSolver src/solver-gpu.js:37",
+   "ms": 142
+  },
+  {
+   "fn": "_build src/solver-gpu.js:193",
+   "ms": 100
+  },
+  {
+   "fn": "upstreamOf src/watershed.js:48",
+   "ms": 91
+  },
+  {
+   "fn": "(anonymous) src/watershed.js:53",
+   "ms": 63
+  },
+  {
+   "fn": "push src/watershed.js:15",
+   "ms": 42
+  },
+  {
+   "fn": "inside src/watershed.js:70",
+   "ms": 42
+  },
+  {
+   "fn": "(anonymous) src/watershed.js:138",
+   "ms": 32
+  },
+  {
+   "fn": "(program) :0",
+   "ms": 22
+  },
+  {
+   "fn": "(anonymous) src/ingest.js:35",
+   "ms": 18
+  },
+  {
+   "fn": "loadHistory app/map.js:1072",
+   "ms": 17
+  },
+  {
+   "fn": "cyclonesNear src/history.js:84",
+   "ms": 16
+  },
+  {
+   "fn": "setDepth src/solver-gpu.js:322",
+   "ms": 16
+  },
+  {
+   "fn": "tick app/logo.js:135",
+   "ms": 13
+  },
+  {
+   "fn": "step app/logo.js:44",
+   "ms": 11
+  },
+  {
+   "fn": "take src/watershed.js:81",
+   "ms": 11
+  },
+  {
+   "fn": "continuePlacement 4.7.1/maplibre-gl.js:46",
+   "ms": 10
+  },
+  {
+   "fn": "_updatePlacement 4.7.1/maplibre-gl.js:46",
+   "ms": 10
+  },
+  {
+   "fn": "getProgramParameter :0",
+   "ms": 7
+  },
+  {
+   "fn": "fetchDEM src/ingest.js:29",
+   "ms": 7
+  }
+ ],
+ "logSinceRun": [
+  "River inflow: steady-flow test at Pennypack Creek: 227.38 m³/s for 350 min, 120.09 m³/s for 350 min, 63.43 m³/s for 350 minbenchmarks/rating"
+ ]
+}

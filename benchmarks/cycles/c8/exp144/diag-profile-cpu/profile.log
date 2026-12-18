@@ -1,0 +1,4 @@
+2026-12-18T20:43:31.790Z  RT-3 01467048 A area: opening
+2026-12-18T20:45:26.857Z  Run clicked; profiling 60 s
+2026-12-18T20:47:57.718Z  profiler stopped after 151 s; 63 nodes, 14811 samples
+2026-12-18T20:47:57.784Z  top self: insideRing src/geo.js:84 144858 ms | (garbage collector) :0 1979 ms | getShaderParameter :0 1144 ms | pop src/watershed.js:16 826 ms | priorityFlood src/watershed.js:12 483 ms | outline src/watershed.js:62 337 ms | (anonymous) src/watershed.js:38 272 ms | polygonCells src/geo.js:94 270 ms
