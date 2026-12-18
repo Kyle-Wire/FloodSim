@@ -62,7 +62,17 @@ if (!(BW_DS > 0)) throw new Error('RT_BACKWATER_DS takes a positive number of D/
 // cap + 100 m. For a floodplain wider than 1.5 km, where the top step spills over the box side (EXP-2026-139, Red Clay 01480015).
 const CAP = process.env.RT_CORRIDOR_CAP ? Number(process.env.RT_CORRIDOR_CAP) : 1500;
 if (!(CAP >= 1500)) throw new Error('RT_CORRIDOR_CAP takes metres, at least 1500');
-const PAD = CAP + 100;
+// EXP-2026-144, opt-in (unset: the build is unchanged): RT_AREA=fill makes the model area the ground the river reaches at the
+// flood level (the reach fill below, out to RT_AREA_PAD m from the channel, default 3000) joined with the corridor strips,
+// grown 30 m and traced once; the box is cut at the inflow(s) and at the outlet (100 m above the downstream end, on the side
+// the river runs toward; with RT_JOIN this needs RT_OUTLET_CUT=1); sections walk out to the ring; projectFor makes the
+// cells outside the polygon walls (input polyEdge) and closes every box side but the outlet (sideEdges). The corridor's
+// low-side widening is not run (one pass, reported). plan.area reports ringLow (ring boundary inside the box on ground
+// below its level, within 1000 m of the gauge along the river) and padLimitedM (ring boundary where the fill stopped at the pad).
+if (process.env.RT_AREA && process.env.RT_AREA !== 'fill') throw new Error('RT_AREA takes "fill"');
+const AREA = process.env.RT_AREA === 'fill', AREA_PAD = process.env.RT_AREA_PAD ? Number(process.env.RT_AREA_PAD) : 3000;
+if (AREA && !(AREA_PAD >= 500)) throw new Error('RT_AREA_PAD takes metres, at least 500');
+const PAD = AREA ? Math.max(CAP + 100, AREA_PAD) : CAP + 100;
 // EXP-2026-141, opt-in (unset: the build is unchanged): RT_JOIN="<USGS id>:<up m>" adds a second river that joins the main stem
 // below the gauge (a two-inflow box; Red Clay 01480015 with White Clay Creek, EXP-2026-140's lowland). The joining river's own
 // NLDI stem is followed down from its gauge to the junction (the first point it shares with the main stem below the gauge), and
@@ -282,7 +292,7 @@ export async function planSite(site) {
   const reached = (x, y) => { const i = Math.floor((x - grid.x0) / dx), j = Math.floor((grid.y1 - y) / dx); return i >= 0 && j >= 0 && i < grid.nx && j < grid.ny && reach[j * grid.nx + i] === 1; };
   const sideAt = (h, side) => (side === 'left' ? [h.c.x - h.c.uy * h.l, h.c.y + h.c.ux * h.l] : [h.c.x + h.c.uy * h.r, h.c.y - h.c.ux * h.r]);
   let edgeLow = [], widened = 0;
-  for (let pass = 0; pass < 80; pass++) {
+  for (let pass = 0; pass < (AREA ? 1 : 80); pass++) {   // EXP-2026-144 (RT_AREA): one pass, reported, no widening
     edgeLow = []; const bump = new Set();
     for (const side of ['left', 'right']) for (let i = 1; i < sm.length; i++) {
       const [ax, ay] = sideAt(sm[i - 1], side), [bx2, by2] = sideAt(sm[i], side), L = Math.hypot(bx2 - ax, by2 - ay);
@@ -295,7 +305,7 @@ export async function planSite(site) {
       for (let d = 0; d < L; d += 3) { const t = d / L, x = ax + t * (bx2 - ax), y = ay + t * (by2 - ay), s = sm2[i - 1].s + t * (sm2[i].s - sm2[i - 1].s), v = zAt(x, y), lv = sm2[i - 1].lv + t * (sm2[i].lv - sm2[i - 1].lv);
         if (v < lv && reached(x, y)) { edgeLow.push({ stem: 2, side, s: Math.round(s), ground: +v.toFixed(2), level: +lv.toFixed(2), x: Math.round(x), y: Math.round(y) }); bump.add('2 ' + side + ' ' + (i - 1)).add('2 ' + side + ' ' + i); } }
     }
-    if (!bump.size) break;
+    if (!bump.size || AREA) break;
     let grew = false;
     for (const k of bump) { const two = k.startsWith('2 '), [side, i] = (two ? k.slice(2) : k).split(' '), h = (two ? sm2 : sm)[+i], key = side === 'left' ? 'l' : 'r'; if (h[key] < CAP) { h[key] += 24; grew = true; widened++; } }
     if (!grew) break;
@@ -311,7 +321,8 @@ export async function planSite(site) {
   // EXP-2026-141 (RT_JOIN): the joining reach's strips join the union, run 150 m on past its own inflow section as the main one
   const more = J ? (() => { const u0 = sm2[0].c, b2 = ([x, y]) => [x - u0.ux * 150, y - u0.uy * 150], l2 = sm2.map(h => sideAt(h, 'left')), r2 = sm2.map(h => sideAt(h, 'right')), cb = b2([u0.x, u0.y]);
     return [[{ c: { x: cb[0], y: cb[1] }, L: b2(l2[0]), R: b2(r2[0]) }, ...sm2.map((h, i) => ({ c: h.c, L: l2[i], R: r2[i] }))]]; })() : undefined;
-  const ringXY = corridorRing([{ c: { x: c0b[0], y: c0b[1] }, L: back(left[0]), R: back(right[0]) }, ...sm.map((h, i) => ({ c: h.c, L: left[i], R: right[i] }))], more ? { more } : undefined);
+  const ringOpt = { ...(more ? { more } : {}), ...(AREA ? { fill: { x0: grid.x0, y1: grid.y1, dx, nx: grid.nx, ny: grid.ny, m: reach }, grow: 30 } : {}) };   // EXP-2026-144
+  const ringXY = corridorRing([{ c: { x: c0b[0], y: c0b[1] }, L: back(left[0]), R: back(right[0]) }, ...sm.map((h, i) => ({ c: h.c, L: left[i], R: right[i] }))], Object.keys(ringOpt).length ? ringOpt : undefined);
   const ringCross = selfCrossings(ringXY);
   const stem0 = (a, b) => { const o = []; for (let s1 = a - 200; s1 <= b + 200; s1 += 10) { const [x, y] = pos(line, s1); o.push({ x, y, s: s1 }); } return o; };
   // the box: the ring's bounds, cut at the inflow section on the side the river enters from, so the river enters
@@ -344,6 +355,28 @@ export async function planSite(site) {
       Object.assign(J, { outletCut: true, outletSide: so, outletDot: +Math.max(Math.abs(uo.ux), Math.abs(uo.uy)).toFixed(3),
         outletCrossBack: [...line.pts.filter(q => q.s > sUp && q.s < Ldn - 200), ...J.line.pts.filter(q => q.s > J.sUp2 && q.s <= J.sJ2)].filter(beyondO).length });
     }
+  }
+  // EXP-2026-144 (RT_AREA, one river): the outlet cut as EXP-2026-143's, so the fill below the downstream end stays outside
+  let area = null;
+  if (AREA) {
+    if (J && !OUTLET_CUT) throw new Error('RT_AREA with RT_JOIN needs RT_OUTLET_CUT=1');
+    if (J) area = { outletSide: J.outletSide, outletDot: J.outletDot, outletCrossBack: J.outletCrossBack };
+    else {
+      const uo = at(line, Ldn - 100), so = Math.abs(uo.ux) > Math.abs(uo.uy) ? (uo.ux > 0 ? 'east' : 'west') : (uo.uy > 0 ? 'north' : 'south');
+      const beyondO = (q) => (so === 'east' ? q.x > uo.x : so === 'west' ? q.x < uo.x : so === 'north' ? q.y > uo.y : q.y < uo.y);
+      if (so === 'west') bx.x0 = Math.max(bx.x0, uo.x); if (so === 'east') bx.x1 = Math.min(bx.x1, uo.x); if (so === 'south') bx.y0 = Math.max(bx.y0, uo.y); if (so === 'north') bx.y1 = Math.min(bx.y1, uo.y);
+      area = { outletSide: so, outletDot: +Math.max(Math.abs(uo.ux), Math.abs(uo.uy)).toFixed(3), outletCrossBack: line.pts.filter(q => q.s > sUp && q.s < Ldn - 200).filter(beyondO).length };
+    }
+    if (area.outletSide === entrySide || area.outletSide === J?.side) area.outletShared = true;
+    // the ring boundary every 3 m inside the box: ground below its nearest section's level, and where the fill stopped at the pad
+    let low = [], padM = 0;
+    for (let i = 0; i < ringXY.length; i++) { const a = ringXY[i], b = ringXY[(i + 1) % ringXY.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      for (let d = 0; d < L; d += 3) { const x = a[0] + (b[0] - a[0]) * d / L, y = a[1] + (b[1] - a[1]) * d / L;
+        if (x < bx.x0 + 3 || x > bx.x1 - 3 || y < bx.y0 + 3 || y > bx.y1 - 3) continue;
+        const [h, dist] = near(x, y), v = zAt(x, y);
+        if (dist > PAD - 60) padM += 3;
+        if (v < lvOf(h) && h.stem !== 2 && Math.abs(h.s) <= 1000) low.push({ s: h.s, ground: +v.toFixed(2), level: +lvOf(h).toFixed(2), x: Math.round(x), y: Math.round(y) }); } }
+    Object.assign(area, { pad: PAD, ringLow: low.length, ringLowAt: low.slice(0, 20), padLimitedM: padM, reachCells: reach.reduce((a2, v2) => a2 + v2, 0) });
   }
   const clip = ([x, y]) => [Math.max(bx.x0, Math.min(bx.x1, x)), Math.max(bx.y0, Math.min(bx.y1, y))];
   const crossPts = crossOf(entrySide);
@@ -431,7 +464,7 @@ export async function planSite(site) {
   const otherStem = (x, y, s0) => stem.some(q => Math.abs(q.s - s0) > 150 && (q.x - x) ** 2 + (q.y - y) ** 2 < 625);
   const section = (s) => {
     const h = sm.reduce((a, b) => (Math.abs(b.s - s) < Math.abs(a.s - s) ? b : a)), c = at(line, s), ends = [];
-    for (const [sign, max] of [[-1, h.l], [1, h.r]]) { let o = 0;
+    for (const [sign, max] of [[-1, AREA ? PAD : h.l], [1, AREA ? PAD : h.r]]) { let o = 0;   // EXP-2026-144: to the ring
       for (let d = 3; d <= max - 5; d += 3) { const x = c.x + sign * c.uy * d, y = c.y - sign * c.ux * d; if (!inRing(x, y) || !inBox(x, y) || otherStem(x, y, s)) break; o = d; }
       ends.push([c.x + sign * c.uy * o, c.y - sign * c.ux * o]); }
     return ends.map(ll);
@@ -445,6 +478,7 @@ export async function planSite(site) {
     site, name: p.monitoring_location_name, gauge, zone, datum, datumAcyM: (p.altitude_accuracy ?? 0) * FT, areaKm2, bankfull: bf, slope: S, backwaterM: Lbw,
     upM: upUsed, upPlannedM: site.up + shift, stemAboveGaugeM: Math.round(avail), downM: Ldn, entrySide, crossBack: Math.max(crossBack, rev1.backAfter ?? 0), crossBackPlannedCut: crossBack, rev1, noEntry: !entryCross, ringCross, ringCorners: ringXY.length, box: [w, s0, e, n], ring, boxCells: cells, corridorM2: ringArea, maxHalfWidthM: Math.max(...sm.map(h => Math.max(h.l, h.r))),
     measurements: ms, ...(pk ? { peakref: { file: process.env.RT_PEAKREF, peaks: pk, directHigh: qHigh.length - pk.length } } : {}), q2Cfs: cand.q2, qMean, qMeanDays: days, hTop, lidarAtGauge: zg, gaugeOffLineM: line.gaugeOffM, steps: levels.map(q => [+q.toFixed(3), hold]).reverse(), fill: { q: +qHi.toFixed(3), hours: +(2 * hold / 60).toFixed(2) }, holdMin: hold, totalH: hold * nLv / 60 + 2 * hold / 60,
+    ...(area ? { area: { ...area, ringXY: J ? undefined : ringXY, boxXY: bx } } : {}),   // EXP-2026-144
     ...(J ? { join: { id: J.id, name: J.name, gauge: J.gauge, areaKm2: J.areaKm2, junctionS: Math.round(J.sJ1), junctionS2: Math.round(J.sJ2), upM: J.up2, slope: J.slope, entrySide: J.side, crossBack: J.crossBack, cutByMain: J.cutByMain, inflowAt: J.inflowAt, edgeLow: edgeLow.filter(q => q.stem === 2).length, ...(JOIN_SNAP ? { snapped: J.snapped, appSide: J.appSide, crossFromCutM: J.crossFromCutM, sideCrossings: J.sideCrossings } : {}), edgeLowRing: J.edgeLowRing, outletSide: J.outletSide, cutDot: J.cutDot, cutByDirection: J.cutByDirection, ...(J.outletCut ? { outletCut: true, outletDot: J.outletDot, outletCrossBack: J.outletCrossBack } : {}), maxHalfWidthM: Math.max(...sm2.map(h => Math.max(h.l, h.r))), widths: sm2.map(h => [h.s, h.l, h.r]), outletLidar: prof.reduce((a, b) => (Math.abs(b[0] - (Ldn - 200)) < Math.abs(a[0] - (Ldn - 200)) ? b : a))[1], ringXY, boxXY: bx, stemXY: line.pts.filter(q => q.s >= sUp && q.s <= Ldn).map(q => [Math.round(q.x), Math.round(q.y)]), stem2XY: J.line.pts.filter(q => q.s >= J.sUp2 && q.s <= J.sJ2).map(q => [Math.round(q.x), Math.round(q.y)]), ...(JOIN_SNAP ? {} : { snapped: false }) } } : {}),
     sections: { gauge: section(0), outlet: section(Ldn - 200) }, sectionCheck: { gauge: crossings(section(0), 0), outlet: crossings(section(Ldn - 200), Ldn - 200) }, edgeLow, widened, lidarNearGauge: (() => { let lo = Infinity; for (let a = -60; a <= 60; a += 3) for (let b = -60; b <= 60; b += 3) if (a * a + b * b <= 3600) { const v = zAt(gaugeXY[0] + a, gaugeXY[1] + b); if (v < lo) lo = v; } return lo; })(), ghRange: [Math.min(...ms.map(m => m.gh)) + datum, hTop], comid: line.comid, probe: (() => { const c = at(line, 0); return { c, H: hTop + 1.5, vals: [0, 30, 60, 120, 240, 480, 960].map(o => [o, zAt(c.x - c.uy * o, c.y + c.ux * o), zAt(c.x + c.uy * o, c.y - c.ux * o)]) }; })(), grid: { x0: grid.x0, y1: grid.y1, nx: grid.nx, ny: grid.ny }, widths: sm.map(h => [h.s, h.l, h.r]), crossAt: crossPts.map(q => Math.round(q.s)), inflowAt: inflowLL ?? ll([u.x, u.y]), plannedCutAt: ll([u.x, u.y]), gaugeXY,
   };
@@ -465,13 +499,15 @@ export function projectFor(pl, config) {
   const j2 = pl.join && process.env.RT_JOIN_SCALE ? { at: pl.join.inflowAt, scale: Number(process.env.RT_JOIN_SCALE) } : null;
   const outLv = pl.join && process.env.RT_OUTLET_LEVEL ? Number(process.env.RT_OUTLET_LEVEL) : null;
   if (j2 && !(j2.scale > 0)) throw new Error('RT_JOIN_SCALE takes a positive number'); if (outLv != null && !Number.isFinite(outLv)) throw new Error('RT_OUTLET_LEVEL takes metres NAVD88');
-  const name = `RT-3 ${pl.site.id} ${config}${tag ? ' ' + tag : ''}${DX === '4' ? ' dry' : ''}${pl.stepsOverride ? ' peaks' : ''}${pl.stepOrder === 'rising' ? ' rising' : ''}${j2 ? ' join' : ''}${outLv != null ? ' tide' : ''}`;
+  const name = `RT-3 ${pl.site.id} ${config}${tag ? ' ' + tag : ''}${DX === '4' ? ' dry' : ''}${pl.stepsOverride ? ' peaks' : ''}${pl.stepOrder === 'rising' ? ' rising' : ''}${j2 ? ' join' : ''}${outLv != null ? ' tide' : ''}${pl.area ? ' area' : ''}`;
   const steadyTest = { steps: pl.steps, fill: pl.fill, settle: { startLevel: false, change: 0.01, capHours: +(pl.totalH + 12).toFixed(2) }, ramp: 10, inflow: pl.inflowAt, ...(j2 ? { inflow2: j2 } : {}), gauge: { site: pl.site.id, name: pl.name, lon: pl.gauge[0], lat: pl.gauge[1] } };
   const inputs = {
     dxSel: DX, bathySel: config === 'B' ? pl.site.curve : 'off', steadyTest: JSON.stringify(steadyTest),
     tail: '0', startWater: 'lidar', infilModel: 'const', roof: '0', bankOn: false, sedOn: false, debrisOn: false, csoOn: false,
     giPave: '0', giGarden: '0', giRoof: '0', giTank: '0', speed: '100', calManning: '1', calInfil: '1', frameEvery: '300',
     ...(outLv != null ? { outGauge: '', outStage: String(outLv), outSide: pl.join.outletSide } : {}),
+    // EXP-2026-144 (RT_AREA): walls outside the polygon, every box side closed but the outlet (held: all walls, the held cells drain)
+    ...(pl.area ? { polyEdge: 'wall', sideEdges: outLv != null ? 'closed' : 'closedOut', ...(outLv != null ? {} : { outSide: pl.area.outletSide }) } : {}),
   };
   const lines = { type: 'FeatureCollection', features: [
     { type: 'Feature', properties: { type: 'cline', name: 'gauge section' }, geometry: { type: 'LineString', coordinates: pl.sections.gauge } },
@@ -492,6 +528,7 @@ async function main() {
     if (pl.crossBack) console.log(`${site.id} INVALID SETUP: the main stem crosses back over the inflow cut`);
     if (pl.ringCross) console.log(`${site.id} INVALID SETUP: the domain ring crosses itself ${pl.ringCross} times`);
     const secBad = sectionFault(pl); if (secBad) console.log(`${site.id} INVALID SETUP: ${secBad}`);
+    if (pl.area) console.log(`  area (EXP-2026-144): outlet ${pl.area.outletSide} (dot ${pl.area.outletDot}, ${pl.area.outletCrossBack} stem points beyond)${pl.area.outletShared ? ' SHARED with an inflow side' : ''}; ringLow ${pl.area.ringLow} within 1000 m of the gauge; pad-limited ring ${pl.area.padLimitedM} m at pad ${pl.area.pad} m; reach ${(pl.area.reachCells * 9 / 1e6).toFixed(2)} km²`);
     const f = (v, d = 0) => v.toFixed(d);
     console.log(`${site.id} ${pl.name}\n  ${pl.measurements.length} measurements, Q ${f(pl.steps.at(-1)[0], 2)}–${f(pl.steps[0][0], 1)} m³/s (filled ${pl.fill.hours} h at the top, then stepped down); slope ${pl.slope.toExponential(2)}; bankfull D ${f(pl.bankfull.D, 2)} m (${site.curve}); 5D/S ${f(pl.backwaterM)} m` +
       `\n  domain ${pl.upM} m up, ${f(pl.downM)} m down; entry from the ${pl.entrySide}${pl.crossBack ? ` (WARNING: the line crosses back over the cut at ${pl.crossBack} points)` : ''}; box ${f(pl.boxCells / 1e6, 1)} M cells at 1 m, ring ${pl.ringCorners} corners, ${pl.ringCross} self-crossings, corridor ${f(pl.corridorM2 / 1e6, 2)} km², widest half ${f(pl.maxHalfWidthM)} m` +

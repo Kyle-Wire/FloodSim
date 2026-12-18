@@ -13,9 +13,13 @@
 //   selfCrossings(ring) → number of proper crossings between non-adjacent edges
 
 /** sections: [{ c: {x, y}, L: [x, y] (left side), R: [x, y] (right side) }] in order along the river. */
-export function corridorRing(sections, { cell = 6, simplify = 3, more = [] } = {}) {
+export function corridorRing(sections, { cell = 6, simplify = 3, more = [], fill = null, grow = 0 } = {}) {
+  // FloodSim/EXP-2026-144: `fill` = a raster { x0, y1, dx, nx, ny, m } (row 0 north; m[k] = 1 where the river reaches) joined
+  // into the union, then the union grown `grow` m; null (the default) leaves this unchanged
   // FloodSim/EXP-2026-141: `more` = further section lists (a joining river) filled into the same union; [] leaves this unchanged
   const pts = [sections, ...more].flat().flatMap(s => [[s.c.x, s.c.y], s.L, s.R]);
+  if (fill) { let i0 = Infinity, i1 = -1, j0 = Infinity, j1 = -1; for (let k = 0; k < fill.m.length; k++) if (fill.m[k]) { const i = k % fill.nx, j = (k / fill.nx) | 0; if (i < i0) i0 = i; if (i > i1) i1 = i; if (j < j0) j0 = j; if (j > j1) j1 = j; }
+    if (i1 >= 0) pts.push([fill.x0 + i0 * fill.dx - grow, fill.y1 - (j1 + 1) * fill.dx - grow], [fill.x0 + (i1 + 1) * fill.dx + grow, fill.y1 - j0 * fill.dx + grow]); }
   const x0 = Math.min(...pts.map(p => p[0])) - 3 * cell, y0 = Math.min(...pts.map(p => p[1])) - 3 * cell;
   const nx = Math.ceil((Math.max(...pts.map(p => p[0])) - x0) / cell) + 4, ny = Math.ceil((Math.max(...pts.map(p => p[1])) - y0) / cell) + 4;
   const m = new Uint8Array(nx * ny);
@@ -37,6 +41,11 @@ export function corridorRing(sections, { cell = 6, simplify = 3, more = [] } = {
   }
   // grow one cell, so ground a strip only grazes (a cell centre just outside a thin tip) still counts
   { const g = Uint8Array.from(m); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (m[j * nx + i]) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const p = i + a, q = j + b; if (p >= 0 && q >= 0 && p < nx && q < ny) g[q * nx + p] = 1; } m.set(g); }
+  if (fill) { // the reached ground, then grow by `grow` m (4- and 8-neighbour steps in turn, close to a disc)
+    for (let k = 0; k < fill.m.length; k++) if (fill.m[k]) { const x = fill.x0 + (k % fill.nx + 0.5) * fill.dx, y = fill.y1 - (((k / fill.nx) | 0) + 0.5) * fill.dx, i = Math.floor((x - x0) / cell), j = Math.floor((y - y0) / cell); if (i >= 0 && j >= 0 && i < nx && j < ny) m[j * nx + i] = 1; }
+    for (let it = 0; it < Math.round(grow / cell); it++) { const g = Uint8Array.from(m), nb = it % 2 ? [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]] : [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (m[j * nx + i]) for (const [a, b] of nb) { const p = i + a, q = j + b; if (p >= 0 && q >= 0 && p < nx && q < ny) g[q * nx + p] = 1; } m.set(g); }
+  }
   // one connected piece: keep the component holding the first channel point (a far fold could otherwise stand apart)
   const keep = new Uint8Array(nx * ny), st = [];
   const s0 = sections[0].c, k0 = Math.floor((s0.y - y0) / cell) * nx + Math.floor((s0.x - x0) / cell);

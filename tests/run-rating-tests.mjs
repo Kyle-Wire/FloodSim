@@ -7,11 +7,25 @@
 import { parseSteady, steadyMinutes, stepWindows, steadyFlow, fillToLevel, settleStat, settleBudgetH, settleNext, steadyEntryAt, steadyInflow2 } from '../src/steady.js';
 import { score, verdict, curve, referenceScatter, THRESHOLDS } from '../benchmarks/rating/score.mjs';
 import { score as scoreRt2 } from '../benchmarks/rating/rt2/score.mjs';
+import { corridorRing, selfCrossings } from '../benchmarks/rating/rt2/corridor.mjs';
 
 let fails = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  ' + detail : ''}`); if (!ok) fails++; };
 const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol;
 
+// ---- FloodSim/EXP-2026-144: corridorRing's fill raster is opt-in; with it the ring takes the reached ground, grown
+{
+  const secs = Array.from({ length: 21 }, (_, i) => ({ c: { x: i * 50, y: 0 }, L: [i * 50, 60], R: [i * 50, -60] }));
+  const area = (r) => Math.abs(r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+  const base = corridorRing(secs), same = corridorRing(secs, { fill: null, grow: 0 });
+  // a reached floodplain lobe north of the channel at x 300-600, y 60-400 (3 m cells; row 0 north at y1 = 400)
+  const g = { x0: 0, y1: 400, dx: 3, nx: 340, ny: 160 }; g.m = new Uint8Array(g.nx * g.ny);
+  for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) { const x = (i + 0.5) * 3, y = 400 - (j + 0.5) * 3; if (x >= 300 && x <= 600 && y >= 60 && y <= 400) g.m[j * g.nx + i] = 1; }
+  const withFill = corridorRing(secs, { fill: g, grow: 30 }), a0 = area(base), a1 = area(withFill), lobe = (300 + 60) * (340 + 30);
+  const inR = (r, x, y) => { let c = false; for (let i = 0, k = r.length - 1; i < r.length; k = i++) { const [xi, yi] = r[i], [xk, yk] = r[k]; if ((yi > y) !== (yk > y) && x < (xk - xi) * (y - yi) / (yk - yi) + xi) c = !c; } return c; };
+  check('area fill: unset or null leaves the ring identical', JSON.stringify(base) === JSON.stringify(same));
+  check('area fill: the lobe and its 30 m margin join the ring, which stays simple', inR(withFill, 450, 420) && !inR(withFill, 450, 450) && inR(withFill, 280, 300) && !selfCrossings(withFill) && a1 - a0 > 300 * 340 && a1 - a0 < lobe + 2 * 1100 * 30, `added ${Math.round(a1 - a0)} m² (lobe ${300 * 340} plus the 30 m margin round the whole area)`);
+}
 // ---- src/steady.js
 {
   check('parse: empty, blank, not JSON, no steps → null', [null, '', '   ', '{', '{}', '{"steps":[]}', '{"steps":5}'].every(t => parseSteady(t) === null));

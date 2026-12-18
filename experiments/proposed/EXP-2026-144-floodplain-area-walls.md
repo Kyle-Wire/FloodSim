@@ -1,0 +1,56 @@
+# FloodSim/EXP-2026-144: model areas grown from the river over the floodplain, walls outside (CPU build; GPU only on Kyle's typed OK)
+
+- Owner: river thread (pin C). Tier T2 for the build and CPU checks (no solver steps); the GPU stages are T4 and wait on
+  Kyle's own typed approval with caps. Bucket: DEV for Pennypack 01467048 and Sicklerville 01410784 (both already scored
+  on DEV); TEST for Red Clay 01480015, which stays unspent until its scored run (no model level read or compared here).
+- Asked by Kyle, 18 Dec 2026 16:31Z (via coordinator, cited cmsg_013HE6sc1CeGVyUp17zsv9UmYA7Z7QxmDAz3wv9L3KFPMk): "we need to do
+  whatever we need to test and validate ... where the river curved, the like site got cut off ... Which I'm assuming is also
+  like where the model was leaking. ... We just need to get this working." and 16:35Z (cmsg_013HE6sc1CeGVyUp17zsv9Um8e7sFaH4rQCEF3HVEskybr):
+  "there's a gauge here. Where's the nearest river? And then we build a buffer around the river until the gauge is included".
+  This replaces the corridor-strip line that EXP-2026-143 stopped ("no fifth layout"): a new method, not a fifth layout.
+
+## Why (from EXP-2026-143's own output, model only)
+The filed max depth (diag/maxdepth10.*, 04a4a15; picture project files flood-river/exp143-where-water-left.png): the corridor
+ring runs west and south past the box, the box crops it, and White Clay's floodplain spreads out of the free west edge beside
+its inflow (137 x 10 m edge cells wet). Every cell outside the ring is a sink (app/map.js `sink: c.inside?.map(v => 1 - v)`),
+and every box side but the held outlet is a free outfall. Two ways out besides the outlet, both silent.
+
+## Rule (pushed before any run)
+1. **Change A, app (opt-in; unset = as now).** Input `polyEdge`: `sink` (default, today's behaviour) or `wall`. With `wall`,
+   cells outside the polygon join the wall mask (as buildings: no flow, no rain, no infiltration) and no cell is a sink.
+   Logged once. Both solvers see the same mask, so the CPU reference and the GPU agree by construction.
+2. **Change B, builder (opt-in; unset = as now).** rt3/build.mjs `RT_AREA=fill`: starting from the gauge's main stem (and the
+   joining stem with RT_JOIN), the model area is the ground the river reaches at the flood level: the existing reach fill
+   (from every section's channel point over the 3 m lidar, through cells below the level of their nearest section, hTop + 0.5 m
+   carried down the slope; the joining reach at its own levels), out to `RT_AREA_PAD` m from the channel (default 3,000), joined
+   with the corridor strips (so the channel is always in), grown 30 m, holes filled, traced once (corridor.mjs `fill`). The box
+   is the ring's bounds, cut at the inflow(s) (and at the outlet with RT_OUTLET_CUT) as before. Sections for the books walk out
+   to the ring, the box or another meander (not to the strip half-width). projectFor adds `polyEdge: wall` and closes every
+   box side but the outlet: with a held outlet level `sideEdges: closed`; with none `sideEdges: closedOut` on `outSide` = the
+   box side nearest the main stem's downstream end. Plans report `area.padLimitedM` (ring boundary where the fill stopped at
+   the pad, not on high ground) and `area.ringLow` (ring boundary points inside the box on ground below their level).
+3. **Switch-off.** Every new variable unset: Red Clay (EXP-143 env) and Pennypack dry builds equal their filed plans;
+   `node tests/run-rating-tests.mjs` and `npm test` pass; polyEdge unset gives the same solver inputs as now.
+4. **Plans, CPU, this order, nothing else tried:** Pennypack 01467048 and Sicklerville 01410784 with their scored builds' own
+   env (EXP-120 / EXP-136) plus RT_AREA=fill; then Red Clay with EXP-143's plan env (RT_JOIN 01479000:1500, ds 3, snap, outlet
+   cut, scale 1.516, outlet 0.97 m) plus RT_AREA=fill. A plan qualifies on: P1 faults clear; <= 20 M cells; ring 0 self-crossings;
+   gauge inside the area, gauge section crossing the stem once within 30 m; each inflow and the outlet on a side of its own;
+   area.ringLow = 0 within 1,000 m of the gauge (along the river). padLimitedM and ringLow elsewhere are reported, not judged (a
+   wall on low ground far off stores water; it no longer drains it).
+5. **App setup on CPU where possible** (SwiftShader in the cloud, no scored steps): polyEdge wall logged, the edge modes logged,
+   0 sink cells, inflows and outlet as planned.
+6. **GPU stages, each only after Kyle types the approval and cap (not run here):** (a) timing on each built project; (b) DEV
+   reproduction: one scored run each for Pennypack and Sicklerville, check.mjs triggers unchanged plus two new not-scored
+   triggers: outlet section < 90 % of the total inflow at any step, or any wet cell (> 0.05 m) against the outside wall within
+   1,000 m of the gauge; scored with the same verifier and band80 as before. Pass = both scored and each median e within 0.15 m
+   of its filed value (Pennypack +1.43 m EXP-120, Sicklerville +0.167 m EXP-136). (c) Only after (b) passes: the Red Clay blind
+   run, same triggers, independent verifier, EXP-124 band80; its gauge is spent then.
+7. **Then** re-screen the in-region gauges that failed only for leaks or splits (not dams, culverts or datum): Red Clay here,
+   Schuylkill 01474500 (EXP-138 split at Fairmount; walls do not fix a split, so it likely stays out).
+8. **Prediction (written first).** Pennypack and Sicklerville areas grow 20-80 % in cells and stay under 20 M; their gauge
+   reads move under 0.10 m (their earlier runs were clean, gaugeShare ~1). Red Clay's area takes the White Clay / Christina
+   lowland: 10-18 M cells, the fill stops at the pad on the south and west (padLimitedM > 0, so walls stand on tidal low
+   ground there), ringLow near the gauge = 0. The Red Clay outlet section then carries 95-105 % of both inflows. 30 % that
+   Red Clay is over 20 M cells at a 3 km pad, which would need RT_AREA_PAD 2,000 (a second try, said here, nothing else).
+
+## Result (append only)

@@ -895,6 +895,14 @@ Catonsville and Elkridge gauges).
   second cut on the app grid) and can hold the outlet side at a fixed level (`RT_OUTLET_LEVEL`, the existing *fixed level at
   the edge* input); `RT_OUTLET_CUT=1` cuts the box at the main stem's downstream end too, on the side the river runs toward
   there (EXP-2026-143), so the held outlet is a side of its own. `npm run test:rating` checks the parse.
+- **Walls outside the polygon** (opt-in, input `polyEdge`: *Outside the polygon* → *Walls*; FloodSim/EXP-2026-144). By
+  default the cells of the grid outside a drawn polygon are sinks: water that reaches them leaves the model. With *Walls*
+  they join the wall mask (as buildings) instead, nothing is a sink, and `summary.json` carries `solver.polyEdge` and
+  `solver.polyWallCells`. Water that reaches the edge of the area then piles against it rather than vanishing, which a check
+  can see. The rating builder's `RT_AREA=fill` makes such an area: the ground the river reaches at the flood level (its reach
+  fill over the 3 m lidar, out to `RT_AREA_PAD` m, default 3000) joined with the corridor, grown 30 m, the box cut at the
+  inflow(s) and the outlet, walls outside and every box side closed but the outlet (`corridorRing(..., { fill, grow })` in
+  `benchmarks/rating/rt2/corridor.mjs`). `npm run test:rating` checks the ring.
 - **Steady-test gauge cells** (`steadyGaugeCells`, `src/waterlevels.js`). A steady-flow test reads its gauge from the
   named river's mapped cells within 60 m. Where that mapped line passes farther than 60 m from the gauge, it reads the
   200 lowest model cells within 50 m instead, nearest first, keeping those over 10 cm deep as before. Before 4 Dec 2026 such a
