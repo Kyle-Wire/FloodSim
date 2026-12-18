@@ -91,3 +91,12 @@ fresh code, as EXP-120 (Pennypack) and EXP-136 (Sicklerville), against item 6(b)
   readable, inside band80, below band50; the same code reproduces EXP-136's +0.167 m. Step levels equal EXP-136's to 1 mm.
   **Item 6(b) Sicklerville: PASS** (|Δ| 0.0002 m <= 0.15). Prediction ("moves under 0.10 m") right. The walls do no harm here;
   this gauge cannot show they help, since EXP-136's box was already clean.
+
+### 18 Dec 2026 ~20:45Z, Pennypack stall: diagnostic D2 (CPU only, before any more GPU; no level read)
+Pennypack "RT-3 01467048 A area" sat 15-25 min after Run with the page's main thread busy on one core and the GPU idle (runs
+-0015, -0017); the GPU profile (-0018) could not stop because the thread never answered in 120 s. D2 runs the same page headless
+on SwiftShader's CPU WebGPU (no GPU, so outside the GPU cap), samples 60 s after Run, and waits up to 45 min for the profiler
+to stop, so the profile covers the whole stalled job (c8/exp144/profile144cpu.sh through launch.sh; outputs diag-profile-cpu/).
+Prediction: one app function holds > 80 % of the samples, set up once per run from the floodplain area's 8,169 buildings,
+1,178 roads or the wall mask (Sicklerville, 101 buildings, passed Run in ~1 min). If no stall appears on SwiftShader, the job
+needs the real GPU device and D2 says so. CPU < 1 h, DEV, diagnostic only (rule 9 standing approval).
