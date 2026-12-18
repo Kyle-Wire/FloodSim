@@ -1,0 +1,227 @@
+{
+ "experiment": "FloodSim/EXP-2026-140 stage 1 (EXP-2026-119 route)",
+ "made": "2026-12-18T04:40:24.853Z",
+ "rtPeakref": "benchmarks/cycles/c8/exp139/peaks-139.json",
+ "corridorCap": 3000,
+ "backwaterDs": 5,
+ "note": "scatter rule not applied to peaks (their flows come from the rating)",
+ "sites": [
+  {
+   "id": "01480015",
+   "name": "Red Clay Creek at Stanton",
+   "region": "vd-river-ne",
+   "stage": "d",
+   "reached": "c",
+   "reason": "over 20 M cells",
+   "structures": {
+    "comid": 4651930,
+    "lineKm": [
+     -3.8,
+     1.46
+    ],
+    "found": [
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "river",
+      "s": -3357
+     },
+     {
+      "kind": "bridge",
+      "name": "Wilmington and Western Railroad",
+      "what": "rail",
+      "s": -3299
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -3252
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -3230
+     },
+     {
+      "kind": "bridge",
+      "name": "Greenbank Road",
+      "what": "tertiary",
+      "s": -3224
+     },
+     {
+      "kind": "bridge",
+      "name": "Newport Gap Pike",
+      "what": "primary",
+      "s": -3033
+     },
+     {
+      "kind": "bridge",
+      "name": "Newport Gap Pike",
+      "what": "primary",
+      "s": -3024
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -3019
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -2612
+     },
+     {
+      "kind": "weir",
+      "name": "",
+      "what": "",
+      "s": -2567
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -2567
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "abandoned",
+      "s": -2557
+     },
+     {
+      "kind": "bridge",
+      "name": "Newport Road",
+      "what": "tertiary",
+      "s": -1937
+     },
+     {
+      "kind": "bridge",
+      "name": "Old Capitol Trail",
+      "what": "tertiary",
+      "s": -1789
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -1784
+     },
+     {
+      "kind": "weir",
+      "name": "",
+      "what": "",
+      "s": -1383
+     },
+     {
+      "kind": "bridge",
+      "name": "Philadelphia Subdivision",
+      "what": "rail",
+      "s": -1372
+     },
+     {
+      "kind": "bridge",
+      "name": "Kiamensi Road",
+      "what": "tertiary",
+      "s": -1265
+     },
+     {
+      "kind": "bridge",
+      "name": "West Newport Pike",
+      "what": "primary",
+      "s": 61
+     },
+     {
+      "kind": "bridge",
+      "name": "Mitch Road",
+      "what": "primary",
+      "s": 127
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 132
+     },
+     {
+      "kind": "joins",
+      "name": "Calf Run",
+      "what": "stream",
+      "s": 481
+     },
+     {
+      "kind": "joins",
+      "name": "Back Channel",
+      "what": "stream",
+      "s": 1154
+     }
+    ],
+    "error": null,
+    "ok": true,
+    "why": null,
+    "up": 1000,
+    "joinM": null
+   },
+   "p1": {
+    "pass": false,
+    "why": "over 20 M cells",
+    "boxCells": 30212248,
+    "maxHalfWidthM": 3034,
+    "edgeLow": 6302,
+    "widened": 3497,
+    "corridorM2": 21778449,
+    "upM": 1000,
+    "downM": 4272,
+    "entrySide": "north",
+    "crossBack": 0,
+    "ringCross": 0,
+    "sectionCheck": {
+     "gauge": [
+      -5
+     ],
+     "outlet": [
+      3
+     ]
+    },
+    "edge": {
+     "side": "north",
+     "inflowInFromSideM": 0,
+     "crossing": {
+      "offFromInflowM": 0,
+      "chainageM": -957
+     },
+     "inflowInRing": true,
+     "ok": true
+    },
+    "holdMin": 530,
+    "totalH": 44.17,
+    "steps": 3,
+    "stepFlowsM3s": [
+     170.184,
+     88.084,
+     45.59
+    ],
+    "nMeasurements": 160,
+    "peakref": {
+     "file": "C:\\Users\\kylew\\FloodSim-c7\\benchmarks\\cycles\\c8\\exp139\\peaks-139.json",
+     "nPeaks": 25,
+     "directHigh": 2
+    },
+    "hTop": 5.739,
+    "ghRange": [
+     1.9385280000000003,
+     5.739
+    ],
+    "gpuH": {
+     "est": 4.93,
+     "lo": 3.58,
+     "hi": 7.95
+    }
+   },
+   "deferred": false
+  }
+ ]
+}
