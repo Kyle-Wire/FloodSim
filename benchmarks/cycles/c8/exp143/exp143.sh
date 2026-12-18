@@ -37,7 +37,9 @@ say "EXP-2026-143 scored start: $(basename $FS) $(git rev-parse --short HEAD) on
 say "queue: CHI wait_for_gpu.sh gpu_queue only"
 [ -z "$RESUME" ] && [ -f $D/p3-tools.json ] && { say "[1/1] already filed"; say "ALL_DONE"; exit 0; }
 # Queue (coordinator 08:15Z): no queue-ahead logic of our own; CHI wait_for_gpu.sh's one gpu_queue (c8bfff4+) decides the order.
-if [ $(( $(used) + need )) -gt $CAP ]; then say "[1/1] STOP before $id: GPU time used $(used) s + estimate $need s would pass the cap $CAP s"; say "rc=7"; exit 7; fi
+# EXP-143 A1: ALLOW_PARTIAL=1 starts even when the estimate passes the cap; the run then stops at the cap as a paused partial with its
+# checkpoint kept (resumed only on Kyle's typed raise).
+if [ -z "$ALLOW_PARTIAL" ] && [ $(( $(used) + need )) -gt $CAP ]; then say "[1/1] STOP before $id: GPU time used $(used) s + estimate $need s would pass the cap $CAP s"; say "rc=7"; exit 7; fi
 run1() { local log=$L/$id.p3.log t0 base pid r mt="" since m age g1 g2 g3
   if [ -n "$RESUME" ]; then proj="RT-3 $id A join tide"; [ -d "$P/$proj/runs/_checkpoint" ] || { say "[1/1] no checkpoint in $proj"; return 1; }; say "[1/1] resume $proj from runs/_checkpoint (not rebuilt)"
   else node $X/build143.mjs --up 1500 --ds 3 > $L/build.log 2>&1 || { say "[1/1] build failed: $(tail -1 $L/build.log)"; return 1; }; cat $L/build.log >> $SPARC_LIVE_LOG
