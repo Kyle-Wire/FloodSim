@@ -1,0 +1,15 @@
+PASS  P1 faults clear
+PASS  step flows equal the filed EXP-141 plan
+PASS  cells 7.33 M (<= 20 M)
+PASS  White Clay's cut on the side it runs from (west; by direction true), square to it: 0.853 (>= 0.7)
+PASS  outlet cut on the south side, square to the river 0.964 (>= 0.7), nothing beyond it 0
+PASS  edgeLow on the ring boundary inside the box 326 (<= 1000; all section sides 5152)
+PASS  joining cut on the app grid: White Clay crosses its west side 1 m from the planned cut (<= 50 m), 1 crossing(s)
+PASS  nothing crosses back over either cut (crossBack 0, cut by main 0)
+PASS  three sides of their own: Red Clay north, White Clay west, outlet south
+PASS  25 of 25 peak dates have daily means at both gauges (>= 15)
+PASS  area transfer: 233.5 km² at the joining cut / 230.8 km² at 01479000 = 1.012 (0.5-1.5), k_area 1.009
+White Clay share: median daily ratio 1.502 (range 0.604-2.655) x 1.009 = 1.516; steps 258.0/133.5/69.1 m3/s, fill 258.0 m3/s
+PASS  project carries inflow2 and the fixed outlet level
+wrote "RT-3 01480015 A join tide" (7.33 M cells, 29.6 h, White Clay x 1.516, outlet south held at 0.97 m)
+PROJECT RT-3 01480015 A join tide
