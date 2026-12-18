@@ -1,0 +1,33 @@
+{
+ "made": "2026-12-18T13:25:53.263Z",
+ "experiment": "FloodSim/EXP-2026-142 stage 2",
+ "boxCells": 9123731,
+ "totalH": 30,
+ "holdMin": 360,
+ "steps": [
+  170.184,
+  88.084,
+  45.59
+ ],
+ "entrySide": "north",
+ "join": {
+  "id": "01479000",
+  "name": "WHITE CLAY CREEK NEAR NEWARK, DE",
+  "entrySide": "west",
+  "inflowAt": [
+   -75.655391,
+   39.70454
+  ],
+  "crossFromCutM": null,
+  "edgeLowRing": 725,
+  "edgeLowAll": 4994,
+  "outletSide": "west",
+  "outletLidar": 0.12047621607780457
+ },
+ "scale": 1.516,
+ "outletLevel": 0.97,
+ "fails": [
+  "joining cut on the app grid: White Clay crosses its west side null m from the planned cut (<= 50 m), 0 crossing(s)",
+  "outlet side west is neither inflow side (north, west)"
+ ]
+}

@@ -1,0 +1,13 @@
+[4/4] build142.mjs
+PASS  P1 faults clear
+PASS  step flows equal the filed EXP-141 plan
+PASS  cells within 2 % of the filed plan (9.12 M vs 9.12 M)
+PASS  edgeLow on the ring boundary inside the box 725 (<= 1000; all section sides 4994)
+FAIL  joining cut on the app grid: White Clay crosses its west side null m from the planned cut (<= 50 m), 0 crossing(s)
+PASS  nothing crosses back over either cut (crossBack 0, cut by main 0)
+FAIL  outlet side west is neither inflow side (north, west)
+PASS  25 of 25 peak dates have daily means at both gauges (>= 15)
+PASS  area transfer: 233.5 km² at the joining cut / 230.8 km² at 01479000 = 1.012 (0.5-1.5), k_area 1.009
+White Clay share: median daily ratio 1.502 (range 0.604-2.655) x 1.009 = 1.516; steps 258.0/133.5/69.1 m3/s, fill 258.0 m3/s
+NOT BUILT: 2 check(s) failed
+build142 rc=3
