@@ -1,0 +1,5 @@
+12:39:23 PM    Fill: 1 of 2 h at 3.511 m³/s (12,633 m³ in)
+12:39:23 PM    Fill trace: hour 1: wall 230.9 s, windows 1800, submits 1800, steps 19507, K asked 115200, mean dt 0.185 s, advance 201.3 s, exchange 29.5 s
+12:40:23 PM    Fill: 2 of 2 h at 3.511 m³/s (25,272 m³ in)
+12:40:23 PM    Fill trace: hour 2: wall 91.4 s, windows 1800, submits 1800, steps 21600, K asked 115200, mean dt 0.167 s, advance 85.9 s, exchange 5.5 s
+12:40:23 PM    Fill: 2 h at 3.511 m³/s before the steps (25,272 m³ in, 322.5 s)

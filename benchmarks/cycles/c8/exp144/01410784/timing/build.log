@@ -1,0 +1,9 @@
+PASS  P1 faults clear
+PASS  cells 10.62 M (<= 20 M; filed corridor build 6.92 M)
+PASS  ring self-crossings 0 (0)
+PASS  inflow(s) and outlet each on a side of their own: north / south; nothing beyond the outlet cut 0
+PASS  ring boundary on ground below its level within 1000 m of the gauge, cut off by the pad (A1): 0 points (0); behind higher ground (reported): 4
+  reported: pad-limited ring 0 m at pad 3000 m; reach 7.07 km²; area 4.50 km²; outlet dot 0.939
+PASS  project: walls outside the polygon, edges closedOut, outlet south
+wrote "RT-3 01410784 A peaks rising area" (10.62 M cells, 30.0 h)
+PROJECT RT-3 01410784 A peaks rising area

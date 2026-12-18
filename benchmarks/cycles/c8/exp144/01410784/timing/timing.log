@@ -1,0 +1,19 @@
+12:29:47 PM  RT-3 01410784 A peaks rising area: opening
+12:29:47 PM  RT-3 01410784 A peaks rising area: fillK 64 (default)
+12:34:42 PM    layer: DEM 3,912 × 2,736 at 1 mnative # m lidar · DE_DelawareValley_HD_2015
+12:34:42 PM    layer: 101 buildings, 165 road segmentsOpenStreetMap contributors, ODbL
+12:34:42 PM    layer: NLCD 2021 land cover → Manning’s n, impervious %
+12:34:42 PM    layer: 78 soil map units → infiltrationA/D, B, A, C, B/D, urban/none, C/D
+12:34:42 PM    layer: Terrain conditioned6.01 ha buildings as walls · 23.20 ha streets (lidar curbs kept as surveyed) · 0 mapped culverts linked · 1 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments, 1 f
+12:34:42 PM  RT-3 01410784 A peaks rising area: fill set in the page to 2 h at 3.511 m3/s, no settle (project file unchanged)
+12:34:42 PM  RT-3 01410784 A peaks rising area: checkpoint every 30 min
+12:34:42 PM  RT-3 01410784 A peaks rising area: Run clicked
+12:39:23 PM    No NOAA Atlas 14 estimates here: design storms come from the site recordAtlas 14 request failed (502)
+12:39:23 PM    Opened project RT-3 01410784 A peaks rising areasaved 
+12:39:23 PM    River inflow: steady-flow test at the river entry: 3.51 m³/s for 300 min, 14.61 m³/s for 900 minbenchmarks/rating
+12:39:23 PM    Fill: 1 of 2 h at 3.511 m³/s (12,633 m³ in)
+12:39:23 PM    Fill trace: hour 1: wall 230.9 s, windows 1800, submits 1800, steps 19507, K asked 115200, mean dt 0.185 s, advance 201.3 s, exchange 29.5 s
+12:40:23 PM    Fill: 2 of 2 h at 3.511 m³/s (25,272 m³ in)
+12:40:23 PM    Fill trace: hour 2: wall 91.4 s, windows 1800, submits 1800, steps 21600, K asked 115200, mean dt 0.167 s, advance 85.9 s, exchange 5.5 s
+12:40:23 PM    Fill: 2 h at 3.511 m³/s before the steps (25,272 m³ in, 322.5 s)
+12:40:23 PM    steady-flow test at the river entry: 3.51 m³/s for 300 min, 14.61 m³/s for 900 min: enters across the model edge over # m of channel; the edge is closed across it and the flow goes in just inside

@@ -1,0 +1,1 @@
+{"rule": "EXP-2026-144 item 5", "inflowLines": 1, "wallLines": 0, "edgesClosedLines": 0, "pass": true, "note": "wall and edge lines may be filtered by the batch runner; the run's summary.json solver.polyEdge/sides is the check at scoring (check144.mjs)"}

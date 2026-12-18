@@ -1,0 +1,1 @@
+12:39:23 PM    River inflow: steady-flow test at the river entry: 3.51 m³/s for 300 min, 14.61 m³/s for 900 minbenchmarks/rating
