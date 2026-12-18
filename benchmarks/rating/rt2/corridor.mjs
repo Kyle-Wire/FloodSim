@@ -13,8 +13,9 @@
 //   selfCrossings(ring) → number of proper crossings between non-adjacent edges
 
 /** sections: [{ c: {x, y}, L: [x, y] (left side), R: [x, y] (right side) }] in order along the river. */
-export function corridorRing(sections, { cell = 6, simplify = 3 } = {}) {
-  const pts = sections.flatMap(s => [[s.c.x, s.c.y], s.L, s.R]);
+export function corridorRing(sections, { cell = 6, simplify = 3, more = [] } = {}) {
+  // FloodSim/EXP-2026-141: `more` = further section lists (a joining river) filled into the same union; [] leaves this unchanged
+  const pts = [sections, ...more].flat().flatMap(s => [[s.c.x, s.c.y], s.L, s.R]);
   const x0 = Math.min(...pts.map(p => p[0])) - 3 * cell, y0 = Math.min(...pts.map(p => p[1])) - 3 * cell;
   const nx = Math.ceil((Math.max(...pts.map(p => p[0])) - x0) / cell) + 4, ny = Math.ceil((Math.max(...pts.map(p => p[1])) - y0) / cell) + 4;
   const m = new Uint8Array(nx * ny);
@@ -28,8 +29,8 @@ export function corridorRing(sections, { cell = 6, simplify = 3 } = {}) {
       if ((d1 >= 0 && d2 >= 0 && d3 >= 0) || (d1 <= 0 && d2 <= 0 && d3 <= 0)) m[j * nx + i] = 1;
     }
   };
-  for (let k = 1; k < sections.length; k++) {
-    const p = sections[k - 1], q = sections[k], pc = [p.c.x, p.c.y], qc = [q.c.x, q.c.y];
+  for (const list of [sections, ...more]) for (let k = 1; k < list.length; k++) {
+    const p = list[k - 1], q = list[k], pc = [p.c.x, p.c.y], qc = [q.c.x, q.c.y];
     tri(pc, qc, q.L); tri(pc, q.L, p.L); tri(pc, qc, q.R); tri(pc, q.R, p.R);
     // each section's own cross line, so a strip never leaves a gap along a section
     tri(pc, p.L, p.R); tri(qc, q.L, q.R);

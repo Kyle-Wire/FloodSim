@@ -63,6 +63,16 @@ if (!(BW_DS > 0)) throw new Error('RT_BACKWATER_DS takes a positive number of D/
 const CAP = process.env.RT_CORRIDOR_CAP ? Number(process.env.RT_CORRIDOR_CAP) : 1500;
 if (!(CAP >= 1500)) throw new Error('RT_CORRIDOR_CAP takes metres, at least 1500');
 const PAD = CAP + 100;
+// EXP-2026-141, opt-in (unset: the build is unchanged): RT_JOIN="<USGS id>:<up m>" adds a second river that joins the main stem
+// below the gauge (a two-inflow box; Red Clay 01480015 with White Clay Creek, EXP-2026-140's lowland). The joining river's own
+// NLDI stem is followed down from its gauge to the junction (the first point it shares with the main stem below the gauge), and
+// its reach from <up m> above the junction to the junction gets a corridor by the same rules: each 50 m, sides out to the cap
+// against the level at the junction (the main stem's level there) carried up the joining reach at its own lidar slope (the 2 km
+// above the junction), the same smoothing, the same reach fill (seeded from both channels) and the same low-side widening; its
+// low points count in edgeLow. The ring is the union of both corridors; the box takes both, and is cut a second time at the
+// joining reach's inflow section, on a side of its own. Plan only: that second cut is not snapped to the app grid (Revision 1),
+// and the second inflow has no flows yet (plan.join).
+const JOIN = process.env.RT_JOIN ? (/^(\d{8,15}):(\d+)$/.exec(process.env.RT_JOIN) ?? (() => { throw new Error('RT_JOIN takes <USGS id>:<up m>'); })()) : null;
 const PEAKREF = process.env.RT_PEAKREF ? JSON.parse(fs.readFileSync(process.env.RT_PEAKREF, 'utf8')) : null;
 export function peakSet(id) {
   const e = PEAKREF?.sites?.find(x => x.id === id); if (!e?.peaks?.rows) return null;
@@ -160,6 +170,18 @@ export async function planSite(site) {
   const extend = Number(opt('extend', 0)), shift = Number(opt('shift', 0));
   const line = await mainStem(gauge, zone, 4, 30);
   const sMin = line.pts[0].s, sMax = line.pts.at(-1).s;
+  // EXP-2026-141 (RT_JOIN): the joining river's stem, and where it meets the main stem below the gauge
+  let J = null;
+  if (JOIN) {
+    const loc2 = await usgs(`${API}/monitoring-locations/items/USGS-${JOIN[1]}?f=json`), g2 = loc2.geometry.coordinates;
+    const line2 = await mainStem(g2, zone, 1, 30);
+    let sJ1 = null, sJ2 = null;
+    for (const q of line2.pts) { if (q.s <= 0) continue; const m = line.pts.filter(r => r.s > 0).find(r => Math.hypot(r.x - q.x, r.y - q.y) < 5); if (m) { sJ1 = m.s; sJ2 = q.s; break; } }
+    if (sJ1 == null) throw new Error(`RT_JOIN: the stem of ${JOIN[1]} does not meet the main stem below the gauge within 30 km`);
+    const up2 = Number(JOIN[2]), sUp2 = sJ2 - up2;
+    if (sUp2 < line2.pts[0].s + 50) throw new Error(`RT_JOIN: the joining stem reaches only ${Math.round(sJ2 - line2.pts[0].s)} m above the junction (${up2} m asked)`);
+    J = { id: JOIN[1], name: loc2.properties.monitoring_location_name, gauge: g2, line: line2, sJ1, sJ2, up2, sUp2, areaKm2: loc2.properties.drainage_area * 2.58999 };
+  }
   // lidar at 3 m over the line's box, padded for the floodplain
   const pad = PAD, xs = line.pts.map(q => q.x), ys = line.pts.map(q => q.y), dx = 3;
   // Revision 6: where the NLDI stem stops short of the planned inflow cut, the cut moves to 50 m below the stem's upper
@@ -169,6 +191,7 @@ export async function planSite(site) {
   const sUp = -upUsed, demBox = { x0: Math.min(...xs) - pad, y0: Math.min(...ys) - pad, x1: Math.max(...xs) + pad, y1: Math.max(...ys) + pad };
   // only the part of the line that can be in the domain (to 16 km down)
   const keep = line.pts.filter(q => q.s >= sUp - 200 && q.s <= 16000);
+  if (J) keep.push(...J.line.pts.filter(q => q.s >= J.sUp2 - 200 && q.s <= J.sJ2));   // EXP-2026-141
   Object.assign(demBox, { x0: Math.min(...keep.map(q => q.x)) - pad, y0: Math.min(...keep.map(q => q.y)) - pad, x1: Math.max(...keep.map(q => q.x)) + pad, y1: Math.max(...keep.map(q => q.y)) + pad });
   const grid = { ...demBox, dx, epsg, nx: Math.ceil((demBox.x1 - demBox.x0) / dx), ny: Math.ceil((demBox.y1 - demBox.y0) / dx) };
   const demKey = cacheFile(`dem ${site.id} ${grid.x0.toFixed(0)},${grid.y0.toFixed(0)},${grid.nx},${grid.ny},${dx}`).replace(/\.json$/, '.f32');
@@ -207,6 +230,27 @@ export async function planSite(site) {
     half.forEach((h, i) => { h.c = { ...h.c, x: med(X, i), y: med(Y, i) }; }); }
   // smooth the widths (a running max over 150 m), so a gully does not pinch the corridor
   const sm = half.map((h, i) => ({ ...h, l: Math.max(...half.slice(Math.max(0, i - 3), i + 4).map(q => q.l)), r: Math.max(...half.slice(Math.max(0, i - 3), i + 4).map(q => q.r)) }));
+  // EXP-2026-141 (RT_JOIN): the joining reach's sections, by the same rules; each carries its own levels (lv: the level its
+  // sides must hold, as hTop + 0.5 - S s on the main stem; H: the scan level, as hTop + 1.5 - S s)
+  let sm2 = [];
+  if (J) {
+    const L2 = J.line, prof2 = [];
+    for (let s2 = Math.max(L2.pts[0].s, J.sJ2 - 2000); s2 <= J.sJ2; s2 += 25) { const c = at(L2, s2); let lo = Infinity; for (let o = -80; o <= 80; o += 3) { const v = zAt(c.x - c.uy * o, c.y + c.ux * o); if (v < lo) lo = v; } if (Number.isFinite(lo)) prof2.push([s2, lo]); }
+    { const n = prof2.length, mx = prof2.reduce((a, b) => a + b[0], 0) / n, my = prof2.reduce((a, b) => a + b[1], 0) / n;
+      J.slope = Math.max(1e-4, -prof2.reduce((a, b) => a + (b[0] - mx) * (b[1] - my), 0) / prof2.reduce((a, b) => a + (b[0] - mx) ** 2, 0)); }
+    const lvJ = hTop + 0.5 - S * J.sJ1, half2 = [];
+    for (let s2 = J.sUp2; s2 <= J.sJ2; s2 += 50) {
+      const c0 = at(L2, s2); let oc = 0, lo = Infinity;
+      for (let o = -100; o <= 100; o += 2) { const v = zAt(c0.x - c0.uy * o, c0.y + c0.ux * o); if (v < lo) { lo = v; oc = o; } }
+      const c = { ...c0, x: c0.x - c0.uy * oc, y: c0.y + c0.ux * oc }, lv = lvJ + J.slope * (J.sJ2 - s2), H = lv + 1.0, w = [];
+      for (const side of [1, -1]) { let o = 10; for (; o < CAP; o += 6) { const v = zAt(c.x - side * c.uy * o, c.y + side * c.ux * o); if (!(v < H)) break; } w.push(Math.max(60, o + 30)); }
+      half2.push({ s: s2, c, l: w[0], r: w[1], lv, stem: 2 });
+    }
+    const X = half2.map(h => h.c.x), Y = half2.map(h => h.c.y), med = (a, i) => [...a.slice(Math.max(0, i - 2), i + 3)].sort((p, q) => p - q)[Math.min(2, Math.floor((a.slice(Math.max(0, i - 2), i + 3).length) / 2))];
+    half2.forEach((h, i) => { h.c = { ...h.c, x: med(X, i), y: med(Y, i) }; });
+    sm2 = half2.map((h, i) => ({ ...h, l: Math.max(...half2.slice(Math.max(0, i - 3), i + 4).map(q => q.l)), r: Math.max(...half2.slice(Math.max(0, i - 3), i + 4).map(q => q.r)) }));
+  }
+  const allSm = J ? [...sm, ...sm2] : sm, lvOf = (h) => (h.stem === 2 ? h.lv : hTop + 0.5 - S * h.s);
   // the corridor's sides checked every 3 m against the level they must hold: side cells outside the polygon are
   // sinks, so a side on ground below the river drains it (the Cibolo setup check, 14 Nov 2026: the right side at
   // 0.85–0.9 km stood on ground 1.5 m below the highest measured level; the widths are scanned from the channel point
@@ -217,12 +261,12 @@ export async function planSite(site) {
   // the level of their nearest section, within 1600 m of the channel. Low ground the fill does not reach (another
   // valley over a ridge) does not count against a side.
   const reach = new Uint8Array(grid.nx * grid.ny), cellXY = (k) => [grid.x0 + (k % grid.nx + 0.5) * dx, grid.y1 - (Math.floor(k / grid.nx) + 0.5) * dx];
-  const near = (x, y) => { let b = sm[0], d = Infinity; for (const h of sm) { const e = (h.c.x - x) ** 2 + (h.c.y - y) ** 2; if (e < d) { d = e; b = h; } } return [b, Math.sqrt(d)]; };
-  { const q = []; for (const h of sm) { const i = Math.floor((h.c.x - grid.x0) / dx), j = Math.floor((grid.y1 - h.c.y) / dx); if (i >= 0 && j >= 0 && i < grid.nx && j < grid.ny) { reach[j * grid.nx + i] = 1; q.push(j * grid.nx + i); } }
+  const near = (x, y) => { let b = sm[0], d = Infinity; for (const h of allSm) { const e = (h.c.x - x) ** 2 + (h.c.y - y) ** 2; if (e < d) { d = e; b = h; } } return [b, Math.sqrt(d)]; };
+  { const q = []; for (const h of allSm) { const i = Math.floor((h.c.x - grid.x0) / dx), j = Math.floor((grid.y1 - h.c.y) / dx); if (i >= 0 && j >= 0 && i < grid.nx && j < grid.ny) { reach[j * grid.nx + i] = 1; q.push(j * grid.nx + i); } }
     while (q.length) { const k = q.pop(), i = k % grid.nx;
       for (const n of [i > 0 ? k - 1 : -1, i < grid.nx - 1 ? k + 1 : -1, k - grid.nx, k + grid.nx]) {
         if (n < 0 || n >= reach.length || reach[n]) continue; const v = z[n]; if (!(v > -1000)) continue;
-        const [x, y] = cellXY(n), [h, dist] = near(x, y); if (dist > PAD || v >= hTop + 0.5 - S * h.s) continue;
+        const [x, y] = cellXY(n), [h, dist] = near(x, y); if (dist > PAD || v >= lvOf(h)) continue;
         reach[n] = 1; q.push(n); } } }
   const reached = (x, y) => { const i = Math.floor((x - grid.x0) / dx), j = Math.floor((grid.y1 - y) / dx); return i >= 0 && j >= 0 && i < grid.nx && j < grid.ny && reach[j * grid.nx + i] === 1; };
   const sideAt = (h, side) => (side === 'left' ? [h.c.x - h.c.uy * h.l, h.c.y + h.c.ux * h.l] : [h.c.x + h.c.uy * h.r, h.c.y - h.c.ux * h.r]);
@@ -232,11 +276,17 @@ export async function planSite(site) {
     for (const side of ['left', 'right']) for (let i = 1; i < sm.length; i++) {
       const [ax, ay] = sideAt(sm[i - 1], side), [bx2, by2] = sideAt(sm[i], side), L = Math.hypot(bx2 - ax, by2 - ay);
       for (let d = 0; d < L; d += 3) { const t = d / L, x = ax + t * (bx2 - ax), y = ay + t * (by2 - ay), s = sm[i - 1].s + t * (sm[i].s - sm[i - 1].s), v = zAt(x, y), lv = hTop + 0.5 - S * s;
-        if (v < lv && reached(x, y)) { edgeLow.push({ side, s: Math.round(s), ground: +v.toFixed(2), level: +lv.toFixed(2) }); bump.add(side + ' ' + (i - 1)).add(side + ' ' + i); } }
+        if (v < lv && reached(x, y)) { edgeLow.push({ side, s: Math.round(s), ground: +v.toFixed(2), level: +lv.toFixed(2), ...(J ? { x: Math.round(x), y: Math.round(y) } : {}) }); bump.add(side + ' ' + (i - 1)).add(side + ' ' + i); } }
+    }
+    // EXP-2026-141 (RT_JOIN): the joining reach's sides, against its own levels (s on its own stem; stem 2)
+    if (J) for (const side of ['left', 'right']) for (let i = 1; i < sm2.length; i++) {
+      const [ax, ay] = sideAt(sm2[i - 1], side), [bx2, by2] = sideAt(sm2[i], side), L = Math.hypot(bx2 - ax, by2 - ay);
+      for (let d = 0; d < L; d += 3) { const t = d / L, x = ax + t * (bx2 - ax), y = ay + t * (by2 - ay), s = sm2[i - 1].s + t * (sm2[i].s - sm2[i - 1].s), v = zAt(x, y), lv = sm2[i - 1].lv + t * (sm2[i].lv - sm2[i - 1].lv);
+        if (v < lv && reached(x, y)) { edgeLow.push({ stem: 2, side, s: Math.round(s), ground: +v.toFixed(2), level: +lv.toFixed(2), x: Math.round(x), y: Math.round(y) }); bump.add('2 ' + side + ' ' + (i - 1)).add('2 ' + side + ' ' + i); } }
     }
     if (!bump.size) break;
     let grew = false;
-    for (const k of bump) { const [side, i] = k.split(' '), h = sm[+i], key = side === 'left' ? 'l' : 'r'; if (h[key] < CAP) { h[key] += 24; grew = true; widened++; } }
+    for (const k of bump) { const two = k.startsWith('2 '), [side, i] = (two ? k.slice(2) : k).split(' '), h = (two ? sm2 : sm)[+i], key = side === 'left' ? 'l' : 'r'; if (h[key] < CAP) { h[key] += 24; grew = true; widened++; } }
     if (!grew) break;
   }
   const left = sm.map(h => sideAt(h, 'left')), right = sm.map(h => sideAt(h, 'right'));
@@ -247,7 +297,10 @@ export async function planSite(site) {
   // Revision 4: the ring is the traced outline of the union of the strips between sections (corridor.mjs), not the
   // left sides joined to the right sides reversed, which crossed itself on winding reaches (37 of 38 projects)
   const c0b = back([sm[0].c.x, sm[0].c.y]);
-  const ringXY = corridorRing([{ c: { x: c0b[0], y: c0b[1] }, L: back(left[0]), R: back(right[0]) }, ...sm.map((h, i) => ({ c: h.c, L: left[i], R: right[i] }))]);
+  // EXP-2026-141 (RT_JOIN): the joining reach's strips join the union, run 150 m on past its own inflow section as the main one
+  const more = J ? (() => { const u0 = sm2[0].c, b2 = ([x, y]) => [x - u0.ux * 150, y - u0.uy * 150], l2 = sm2.map(h => sideAt(h, 'left')), r2 = sm2.map(h => sideAt(h, 'right')), cb = b2([u0.x, u0.y]);
+    return [[{ c: { x: cb[0], y: cb[1] }, L: b2(l2[0]), R: b2(r2[0]) }, ...sm2.map((h, i) => ({ c: h.c, L: l2[i], R: r2[i] }))]]; })() : undefined;
+  const ringXY = corridorRing([{ c: { x: c0b[0], y: c0b[1] }, L: back(left[0]), R: back(right[0]) }, ...sm.map((h, i) => ({ c: h.c, L: left[i], R: right[i] }))], more ? { more } : undefined);
   const ringCross = selfCrossings(ringXY);
   const stem0 = (a, b) => { const o = []; for (let s1 = a - 200; s1 <= b + 200; s1 += 10) { const [x, y] = pos(line, s1); o.push({ x, y, s: s1 }); } return o; };
   // the box: the ring's bounds, cut at the inflow section on the side the river enters from, so the river enters
@@ -260,6 +313,18 @@ export async function planSite(site) {
   const crossOf = (side) => line.pts.filter(q => q.s > sUp + 100 && q.s < Ldn && beyond(side, q));
   const entrySide = sides.find(sd => !crossOf(sd).length) ?? sides[0];
   if (entrySide === 'west') bx.x0 = u.x; if (entrySide === 'east') bx.x1 = u.x; if (entrySide === 'south') bx.y0 = u.y; if (entrySide === 'north') bx.y1 = u.y;
+  // EXP-2026-141 (RT_JOIN): the joining reach's cut, on a side of its own (its direction first, then the other way), the first
+  // that neither river crosses beyond; plan only (not snapped to the app grid)
+  if (J) {
+    const u2 = { ...at(J.line, J.sUp2), x: sm2[0].c.x, y: sm2[0].c.y };
+    const s2s = [Math.abs(u2.ux) > Math.abs(u2.uy) ? (u2.ux > 0 ? 'west' : 'east') : (u2.uy > 0 ? 'south' : 'north'), Math.abs(u2.ux) > Math.abs(u2.uy) ? (u2.uy > 0 ? 'south' : 'north') : (u2.ux > 0 ? 'west' : 'east')].filter(sd => sd !== entrySide);
+    const beyond2 = (side, q) => (side === 'west' ? q.x < u2.x : side === 'east' ? q.x > u2.x : side === 'south' ? q.y < u2.y : q.y > u2.y);
+    const cross2 = (side) => [...J.line.pts.filter(q => q.s > J.sUp2 + 100 && q.s <= J.sJ2), ...line.pts.filter(q => q.s > sUp + 100 && q.s < Ldn)].filter(q => beyond2(side, q)).length;
+    const side2 = s2s.find(sd => !cross2(sd)) ?? s2s[0] ?? null;
+    if (side2 === 'west') bx.x0 = Math.max(bx.x0, u2.x); if (side2 === 'east') bx.x1 = Math.min(bx.x1, u2.x); if (side2 === 'south') bx.y0 = Math.max(bx.y0, u2.y); if (side2 === 'north') bx.y1 = Math.min(bx.y1, u2.y);
+    const cutByMain = J.line.pts.filter(q => q.s > J.sUp2 + 100 && q.s <= J.sJ2 && beyond(entrySide, q)).length;
+    Object.assign(J, { side: side2, crossBack: side2 ? cross2(side2) : null, cutByMain, inflowAt: fromUTM(u2.x, u2.y, zone).map(v => +v.toFixed(6)) });
+  }
   const clip = ([x, y]) => [Math.max(bx.x0, Math.min(bx.x1, x)), Math.max(bx.y0, Math.min(bx.y1, y))];
   const crossPts = crossOf(entrySide);
   const crossBack = crossPts.length;
@@ -331,6 +396,7 @@ export async function planSite(site) {
     site, name: p.monitoring_location_name, gauge, zone, datum, datumAcyM: (p.altitude_accuracy ?? 0) * FT, areaKm2, bankfull: bf, slope: S, backwaterM: Lbw,
     upM: upUsed, upPlannedM: site.up + shift, stemAboveGaugeM: Math.round(avail), downM: Ldn, entrySide, crossBack: Math.max(crossBack, rev1.backAfter ?? 0), crossBackPlannedCut: crossBack, rev1, noEntry: !entryCross, ringCross, ringCorners: ringXY.length, box: [w, s0, e, n], ring, boxCells: cells, corridorM2: ringArea, maxHalfWidthM: Math.max(...sm.map(h => Math.max(h.l, h.r))),
     measurements: ms, ...(pk ? { peakref: { file: process.env.RT_PEAKREF, peaks: pk, directHigh: qHigh.length - pk.length } } : {}), q2Cfs: cand.q2, qMean, qMeanDays: days, hTop, lidarAtGauge: zg, gaugeOffLineM: line.gaugeOffM, steps: levels.map(q => [+q.toFixed(3), hold]).reverse(), fill: { q: +qHi.toFixed(3), hours: +(2 * hold / 60).toFixed(2) }, holdMin: hold, totalH: hold * nLv / 60 + 2 * hold / 60,
+    ...(J ? { join: { id: J.id, name: J.name, gauge: J.gauge, areaKm2: J.areaKm2, junctionS: Math.round(J.sJ1), junctionS2: Math.round(J.sJ2), upM: J.up2, slope: J.slope, entrySide: J.side, crossBack: J.crossBack, cutByMain: J.cutByMain, inflowAt: J.inflowAt, edgeLow: edgeLow.filter(q => q.stem === 2).length, maxHalfWidthM: Math.max(...sm2.map(h => Math.max(h.l, h.r))), widths: sm2.map(h => [h.s, h.l, h.r]), outletLidar: prof.reduce((a, b) => (Math.abs(b[0] - (Ldn - 200)) < Math.abs(a[0] - (Ldn - 200)) ? b : a))[1], ringXY, boxXY: bx, stemXY: line.pts.filter(q => q.s >= sUp && q.s <= Ldn).map(q => [Math.round(q.x), Math.round(q.y)]), stem2XY: J.line.pts.filter(q => q.s >= J.sUp2 && q.s <= J.sJ2).map(q => [Math.round(q.x), Math.round(q.y)]), snapped: false } } : {}),
     sections: { gauge: section(0), outlet: section(Ldn - 200) }, sectionCheck: { gauge: crossings(section(0), 0), outlet: crossings(section(Ldn - 200), Ldn - 200) }, edgeLow, widened, lidarNearGauge: (() => { let lo = Infinity; for (let a = -60; a <= 60; a += 3) for (let b = -60; b <= 60; b += 3) if (a * a + b * b <= 3600) { const v = zAt(gaugeXY[0] + a, gaugeXY[1] + b); if (v < lo) lo = v; } return lo; })(), ghRange: [Math.min(...ms.map(m => m.gh)) + datum, hTop], comid: line.comid, probe: (() => { const c = at(line, 0); return { c, H: hTop + 1.5, vals: [0, 30, 60, 120, 240, 480, 960].map(o => [o, zAt(c.x - c.uy * o, c.y + c.ux * o), zAt(c.x + c.uy * o, c.y - c.ux * o)]) }; })(), grid: { x0: grid.x0, y1: grid.y1, nx: grid.nx, ny: grid.ny }, widths: sm.map(h => [h.s, h.l, h.r]), crossAt: crossPts.map(q => Math.round(q.s)), inflowAt: inflowLL ?? ll([u.x, u.y]), plannedCutAt: ll([u.x, u.y]), gaugeXY,
   };
 }
