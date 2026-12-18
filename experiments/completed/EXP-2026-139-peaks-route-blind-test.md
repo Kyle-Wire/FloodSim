@@ -1,7 +1,7 @@
 # EXP-2026-139: Flood-peaks blind test on the 5 nearby held-out gauges (T1 screen + T3 timing + T4 scored runs; TEST; Kyle)
 
 Model / component: river level range   Owner: pin C thread ("Blind-test Philadelphia river flooding")   Date: 17 Dec 2026
-Status: Proposed. This rule is pushed before any gauge is screened, built or run. Kyle asked for it at 20:39Z ("yeah get started on step 1").
+Status: Done (18 Dec 2026): NO CLEAN TEST EXISTS (1 of 2 scored); Manasquan INSIDE band80 (+0.202 m); Red Clay not scored, kept unspent (Kyle card 04:30Z). This rule was pushed before any gauge was screened, built or run. Kyle asked for it at 20:39Z ("yeah get started on step 1").
 Champion commit: FloodSim branch claude/project-thread-mls5pz (app as EXP-136/138). Flood type: river. Bucket: TEST (unspent).
 Region: validation domain vd-river-ne (the nearby gauges Kyle chose at EXP-137 A2). The in-region gauges were all used up by
 EXP-137 and EXP-138 with no clean test.
@@ -111,3 +111,7 @@ Stage 4 results (17-18 Dec):
   gauge unspent.**
 - **Exam outcome under item 4: NO CLEAN TEST EXISTS** (1 site scored, 2 needed). The one held-out result is Manasquan inside
   band80. GPU: 0.84 timing + 1.09 + 3.43 = 5.36 GPU h of 9.0.
+
+Close (Kyle card 04:30Z "Keep it unspent for a rerun"): Red Clay 01480015 stays TEST-unspent for a rerun once the side spill at
+high flow is fixed (a wider box at the top step; new work, after the 15 Jan review, CHI CHANGE-REQUESTS). The ~10 min page block
+at the start of each run is also noted there.
