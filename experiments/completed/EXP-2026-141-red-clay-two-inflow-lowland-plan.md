@@ -38,3 +38,28 @@
    qualifies, it is cap 2000 ds 3 at 17-20 M cells. The outlet lidar is under 1.5 m.
 
 ## Result (append only)
+
+### 18 Dec 2026, stage 1 (run FLOOD-PHL-20261218-0003, commit 2091eee, outputs 75720b8, ~75 s CPU, 0 GPU h)
+- Switch-off (2a) PASS: Red Clay at cap 1500, RT_JOIN unset = plan140-cap1500 (15,801,731 cells, edgeLow 5148); Pennypack =
+  filed plan (2,377,364 cells, edgeLow 0). (2b) passed in the cloud before the run.
+- Joining river found: WHITE CLAY CREEK NEAR NEWARK, DE (01479000); junction 1,461 m below the gauge; its cut on the west side,
+  crossBack 0, cut by main 0.
+
+  | cap / ds | P1 | cells | edgeLow | main left | main right | joining | outlet lidar (m NAVD88) |
+  |---|---|---|---|---|---|---|---|
+  | 1500 / 3 | pass | 9.1 M | 4994 | 4254 | 343 | 397 | 0.12 |
+  | 1500 / 5 | pass | 11.5 M | 5545 | 3487 | 1687 | 371 | -0.31 |
+  | 2000 / 3 | pass | 12.0 M | 5821 | 5100 | 210 | 511 | 0.11 |
+  | 2000 / 5 | pass | 15.1 M | 6811 | 4646 | 1662 | 503 | -0.32 |
+  | 3000 / 3 | pass | 19.9 M | 8613 | 7546 | 117 | 950 | 0.12 |
+  | 3000 / 5 | fail (over 20 M) | 23.2 M | 7257 | 5018 | 1335 | 904 | -0.31 |
+
+- **Outcome under item 3: none qualifies (edgeLow 4,994 to 8,613 vs 1,000). Red Clay = "no clean test exists" with this design.
+  No GPU, no level read; the gauge stays unspent.** The outlet sits at about sea level in every plan (tidal water).
+- Prediction scored: junction within 2.5 km right (1,461 m); "no plan qualifies" right; outlet under 1.5 m right. The fail is
+  edgeLow on the main reach's left (east) bank, not cells.
+- Post hoc, information only (does not change the outcome): edgeLow counts every section side, and in a joined corridor many
+  section sides lie inside the union ring (picture: project files flood-river/exp141-red-clay-two-river-plan.png). Counting only
+  low points within 15 m of the ring boundary gives 743 / 765 / 1108 / 746 / 1149 / 608 for the six plans. So the counter
+  over-states leaks for a joined corridor; whether the boundary count is the right measure would be a new rule, written before
+  any build, together with a tide boundary at the outlet and a second steady inflow in the app (stage 2, Kyle's call).
