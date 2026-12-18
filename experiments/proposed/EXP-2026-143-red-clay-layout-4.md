@@ -32,3 +32,17 @@
    with White Clay at 2,000-3,000 m, 12-18 M cells, outlet on the east side; 40 % that none qualifies.
 
 ## Result (append only)
+
+### 18 Dec 2026, CPU stage (run FLOOD-PHL-20261218-0005, commit a63331d, outputs 2b6803a, ~90 s CPU, 0 GPU h)
+- Item 2 switch-off PASS: EXP-142 dry build lines identical; Red Clay and Pennypack equal their filed plans; rating tests pass.
+- Item 3, ten tries: only up 1500 / ds 3 and up 2000 / ds 3 pass every check; **the first, up 1500 m / ds 3, is the plan**:
+  7.33 M cells, 29.6 h simulated, hold 355 min, edgeLowRing 326, Red Clay north / White Clay west / outlet south, cutDot 0.853,
+  outletDot 0.964, White Clay crosses its snapped west side 1 m from the planned cut. Fails elsewhere: up 1000 and 2500 cut not
+  by direction; ds 5 and up 2500-3000 at ds 3 have stem points beyond the outlet cut (4-12).
+- Item 4: White Clay scale 1.516 (median daily ratio 1.502, n 25, range 0.604-2.655; area 233.5 / 230.8 km², k 1.009); White
+  Clay steps 258.0 / 133.5 / 69.1 m3/s (fill 258.0). Outlet held at 0.97 m on the south side.
+- Project "RT-3 01480015 A join tide" built (inflow2 x 1.516, outStage 0.97, outSide south).
+- Item 5 not run: the app needs a WebGPU device before Run, and the inflows and outlet are set up only after Run. The setup
+  check moves into the start of the timing run (GPU), which needs Kyle's typed approval.
+- Prediction scored: "ds 3 fails on the outlet" WRONG (ds 3 passed, outlet south); "first qualifier ds 5 at 2,000-3,000 m" WRONG;
+  cells 12-18 M WRONG (7.3 M). The 40 % "none" branch did not happen.
