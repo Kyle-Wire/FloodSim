@@ -1,0 +1,370 @@
+{
+ "experiment": "FloodSim/EXP-2026-141 stage 1 (EXP-2026-119 route, RT_JOIN 01479000:1000)",
+ "made": "2026-12-18T13:05:32.715Z",
+ "rtPeakref": "benchmarks/cycles/c8/exp139/peaks-139.json",
+ "corridorCap": 3000,
+ "backwaterDs": 3,
+ "note": "scatter rule not applied to peaks (their flows come from the rating)",
+ "sites": [
+  {
+   "id": "01480015",
+   "name": "Red Clay Creek at Stanton",
+   "region": "vd-river-ne",
+   "stage": "passed",
+   "reached": "d",
+   "reason": null,
+   "structures": {
+    "comid": 4651930,
+    "lineKm": [
+     -3.8,
+     1.46
+    ],
+    "found": [
+     {
+      "kind": "joins",
+      "name": "",
+      "what": "river",
+      "s": -3357
+     },
+     {
+      "kind": "bridge",
+      "name": "Wilmington and Western Railroad",
+      "what": "rail",
+      "s": -3299
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -3252
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -3230
+     },
+     {
+      "kind": "bridge",
+      "name": "Greenbank Road",
+      "what": "tertiary",
+      "s": -3224
+     },
+     {
+      "kind": "bridge",
+      "name": "Newport Gap Pike",
+      "what": "primary",
+      "s": -3033
+     },
+     {
+      "kind": "bridge",
+      "name": "Newport Gap Pike",
+      "what": "primary",
+      "s": -3024
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -3019
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -2612
+     },
+     {
+      "kind": "weir",
+      "name": "",
+      "what": "",
+      "s": -2567
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -2567
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "abandoned",
+      "s": -2557
+     },
+     {
+      "kind": "bridge",
+      "name": "Newport Road",
+      "what": "tertiary",
+      "s": -1937
+     },
+     {
+      "kind": "bridge",
+      "name": "Old Capitol Trail",
+      "what": "tertiary",
+      "s": -1789
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": -1784
+     },
+     {
+      "kind": "weir",
+      "name": "",
+      "what": "",
+      "s": -1383
+     },
+     {
+      "kind": "bridge",
+      "name": "Philadelphia Subdivision",
+      "what": "rail",
+      "s": -1372
+     },
+     {
+      "kind": "bridge",
+      "name": "Kiamensi Road",
+      "what": "tertiary",
+      "s": -1265
+     },
+     {
+      "kind": "bridge",
+      "name": "West Newport Pike",
+      "what": "primary",
+      "s": 61
+     },
+     {
+      "kind": "bridge",
+      "name": "Mitch Road",
+      "what": "primary",
+      "s": 127
+     },
+     {
+      "kind": "bridge",
+      "name": "",
+      "what": "footway",
+      "s": 132
+     },
+     {
+      "kind": "joins",
+      "name": "Calf Run",
+      "what": "stream",
+      "s": 481
+     },
+     {
+      "kind": "joins",
+      "name": "Back Channel",
+      "what": "stream",
+      "s": 1154
+     }
+    ],
+    "error": null,
+    "ok": true,
+    "why": null,
+    "up": 1000,
+    "joinM": null
+   },
+   "p1": {
+    "pass": true,
+    "why": null,
+    "boxCells": 19902970,
+    "maxHalfWidthM": 3034,
+    "edgeLow": 8613,
+    "widened": 2761,
+    "corridorM2": 15649815,
+    "upM": 1000,
+    "downM": 2550,
+    "entrySide": "north",
+    "crossBack": 0,
+    "ringCross": 0,
+    "sectionCheck": {
+     "gauge": [
+      -5
+     ],
+     "outlet": [
+      5
+     ]
+    },
+    "edge": {
+     "side": "north",
+     "inflowInFromSideM": 0,
+     "crossing": {
+      "offFromInflowM": 0,
+      "chainageM": -957
+     },
+     "inflowInRing": true,
+     "ok": true
+    },
+    "holdMin": 360,
+    "totalH": 30,
+    "steps": 3,
+    "stepFlowsM3s": [
+     170.184,
+     88.084,
+     45.59
+    ],
+    "nMeasurements": 160,
+    "peakref": {
+     "file": "C:\\Users\\kylew\\FloodSim-c7\\benchmarks\\cycles\\c8\\exp139\\peaks-139.json",
+     "nPeaks": 25,
+     "directHigh": 2
+    },
+    "hTop": 5.739,
+    "ghRange": [
+     1.9385280000000003,
+     5.739
+    ],
+    "gpuH": {
+     "est": 2.21,
+     "lo": 1.6,
+     "hi": 3.56
+    }
+   },
+   "join": {
+    "id": "01479000",
+    "name": "WHITE CLAY CREEK NEAR NEWARK, DE",
+    "gauge": [
+     -75.6750277777778,
+     39.6992222222222
+    ],
+    "areaKm2": 230.76810899999995,
+    "junctionS": 1461,
+    "junctionS2": 3395,
+    "upM": 1000,
+    "slope": 0.0007950469454129536,
+    "entrySide": "west",
+    "crossBack": 0,
+    "cutByMain": 0,
+    "inflowAt": [
+     -75.655391,
+     39.70454
+    ],
+    "edgeLow": 950,
+    "maxHalfWidthM": 3022,
+    "widths": [
+     [
+      2395.235565621159,
+      334,
+      2068
+     ],
+     [
+      2445.235565621159,
+      334,
+      2068
+     ],
+     [
+      2495.235565621159,
+      334,
+      2020
+     ],
+     [
+      2545.235565621159,
+      436,
+      2068
+     ],
+     [
+      2595.235565621159,
+      700,
+      3004
+     ],
+     [
+      2645.235565621159,
+      820,
+      3022
+     ],
+     [
+      2695.235565621159,
+      820,
+      3022
+     ],
+     [
+      2745.235565621159,
+      748,
+      1366
+     ],
+     [
+      2795.235565621159,
+      700,
+      1366
+     ],
+     [
+      2845.235565621159,
+      700,
+      1366
+     ],
+     [
+      2895.235565621159,
+      700,
+      1366
+     ],
+     [
+      2945.235565621159,
+      658,
+      1366
+     ],
+     [
+      2995.235565621159,
+      400,
+      1354
+     ],
+     [
+      3045.235565621159,
+      436,
+      1354
+     ],
+     [
+      3095.235565621159,
+      436,
+      1354
+     ],
+     [
+      3145.235565621159,
+      436,
+      1216
+     ],
+     [
+      3195.235565621159,
+      436,
+      1324
+     ],
+     [
+      3245.235565621159,
+      436,
+      1324
+     ],
+     [
+      3295.235565621159,
+      436,
+      1444
+     ],
+     [
+      3345.235565621159,
+      436,
+      1444
+     ],
+     [
+      3395.235565621159,
+      436,
+      1324
+     ]
+    ],
+    "outletLidar": 0.12047621607780457,
+    "snapped": false
+   },
+   "joinCells": 19902970,
+   "edgeLowSides": {
+    "main left": 7546,
+    "main right": 117,
+    "joining right": 950
+   },
+   "exp141": {
+    "p1": true,
+    "edgeLowOk": false,
+    "side2": "west",
+    "side2Ok": true,
+    "pass": false
+   }
+  }
+ ]
+}
