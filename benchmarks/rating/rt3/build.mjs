@@ -78,6 +78,11 @@ const PAD = CAP + 100;
 // not an edge); join.outletSide is the box side nearest the main stem's downstream end. projectFor then adds, when set,
 // steadyTest.inflow2 { at, scale: RT_JOIN_SCALE } and a fixed outlet level RT_OUTLET_LEVEL (m NAVD88) on that side.
 const JOIN_SNAP = process.env.RT_JOIN_SNAP === '1';
+// EXP-2026-143, opt-in on top of RT_JOIN (unset: as EXP-2026-142): RT_OUTLET_CUT=1 cuts the box a third time, at the main stem's
+// downstream end (100 m above downM, so the ring runs on past the cut), on the side the river runs toward there, so the outlet leaves across a side of its own;
+// join.outletSide is then that side (else the nearest side, as EXP-142). join.cutDot / join.outletDot: how square each cut
+// meets its river (the larger of |ux|, |uy| of the river's direction there; 1 = straight across).
+const OUTLET_CUT = process.env.RT_OUTLET_CUT === '1';
 const JOIN = process.env.RT_JOIN ? (/^(\d{8,15}):(\d+)$/.exec(process.env.RT_JOIN) ?? (() => { throw new Error('RT_JOIN takes <USGS id>:<up m>'); })()) : null;
 const PEAKREF = process.env.RT_PEAKREF ? JSON.parse(fs.readFileSync(process.env.RT_PEAKREF, 'utf8')) : null;
 export function peakSet(id) {
@@ -329,7 +334,16 @@ export async function planSite(site) {
     const side2 = s2s.find(sd => !cross2(sd)) ?? s2s[0] ?? null;
     if (side2 === 'west') bx.x0 = Math.max(bx.x0, u2.x); if (side2 === 'east') bx.x1 = Math.min(bx.x1, u2.x); if (side2 === 'south') bx.y0 = Math.max(bx.y0, u2.y); if (side2 === 'north') bx.y1 = Math.min(bx.y1, u2.y);
     const cutByMain = J.line.pts.filter(q => q.s > J.sUp2 + 100 && q.s <= J.sJ2 && beyond(entrySide, q)).length;
-    Object.assign(J, { side: side2, crossBack: side2 ? cross2(side2) : null, cutByMain, inflowAt: fromUTM(u2.x, u2.y, zone).map(v => +v.toFixed(6)) });
+    Object.assign(J, { side: side2, crossBack: side2 ? cross2(side2) : null, cutByMain, inflowAt: fromUTM(u2.x, u2.y, zone).map(v => +v.toFixed(6)),
+      cutDot: +Math.max(Math.abs(u2.ux), Math.abs(u2.uy)).toFixed(3), cutByDirection: side2 === [Math.abs(u2.ux) > Math.abs(u2.uy) ? (u2.ux > 0 ? 'west' : 'east') : (u2.uy > 0 ? 'south' : 'north')][0] });
+    // EXP-2026-143 (RT_OUTLET_CUT=1): the outlet cut, at the main stem's end, on the side it runs toward
+    if (OUTLET_CUT) {
+      const uo = at(line, Ldn - 100), so = Math.abs(uo.ux) > Math.abs(uo.uy) ? (uo.ux > 0 ? 'east' : 'west') : (uo.uy > 0 ? 'north' : 'south');
+      const beyondO = (q) => (so === 'east' ? q.x > uo.x : so === 'west' ? q.x < uo.x : so === 'north' ? q.y > uo.y : q.y < uo.y);
+      if (so === 'west') bx.x0 = Math.max(bx.x0, uo.x); if (so === 'east') bx.x1 = Math.min(bx.x1, uo.x); if (so === 'south') bx.y0 = Math.max(bx.y0, uo.y); if (so === 'north') bx.y1 = Math.min(bx.y1, uo.y);
+      Object.assign(J, { outletCut: true, outletSide: so, outletDot: +Math.max(Math.abs(uo.ux), Math.abs(uo.uy)).toFixed(3),
+        outletCrossBack: [...line.pts.filter(q => q.s > sUp && q.s < Ldn - 200), ...J.line.pts.filter(q => q.s > J.sUp2 && q.s <= J.sJ2)].filter(beyondO).length });
+    }
   }
   const clip = ([x, y]) => [Math.max(bx.x0, Math.min(bx.x1, x)), Math.max(bx.y0, Math.min(bx.y1, y))];
   const crossPts = crossOf(entrySide);
@@ -392,7 +406,7 @@ export async function planSite(site) {
     const segs = ringXY.map((p, i) => [p, ringXY[(i + 1) % ringXY.length]]), dSeg = (x, y) => Math.min(...segs.map(([a, b]) => { const ux = b[0] - a[0], uy = b[1] - a[1], L2 = ux * ux + uy * uy || 1e-9, t = Math.max(0, Math.min(1, ((x - a[0]) * ux + (y - a[1]) * uy) / L2)); return Math.hypot(x - a[0] - t * ux, y - a[1] - t * uy); }));
     J.edgeLowRing = edgeLow.filter(q => q.x >= bx.x0 && q.x <= bx.x1 && q.y >= bx.y0 && q.y <= bx.y1 && dSeg(q.x, q.y) <= 15).length;
     const [ox, oy] = pos(line, Ldn), dSide = { west: ox - bx.x0, east: bx.x1 - ox, south: oy - bx.y0, north: bx.y1 - oy };
-    J.outletSide = Object.entries(dSide).sort((a, b) => a[1] - b[1])[0][0];
+    if (!J.outletCut) J.outletSide = Object.entries(dSide).sort((a, b) => a[1] - b[1])[0][0];
   }
   const cells = (bx.x1 - bx.x0) * (bx.y1 - bx.y0), ringArea = Math.abs(ringXY.map(clip).reduce((a, p, i, A) => { const q = A[(i + 1) % A.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
   // stepped inflow: 7 levels log-spaced over the measured range; each held for 3 travel times at 1 m/s, at least 60 min
@@ -431,7 +445,7 @@ export async function planSite(site) {
     site, name: p.monitoring_location_name, gauge, zone, datum, datumAcyM: (p.altitude_accuracy ?? 0) * FT, areaKm2, bankfull: bf, slope: S, backwaterM: Lbw,
     upM: upUsed, upPlannedM: site.up + shift, stemAboveGaugeM: Math.round(avail), downM: Ldn, entrySide, crossBack: Math.max(crossBack, rev1.backAfter ?? 0), crossBackPlannedCut: crossBack, rev1, noEntry: !entryCross, ringCross, ringCorners: ringXY.length, box: [w, s0, e, n], ring, boxCells: cells, corridorM2: ringArea, maxHalfWidthM: Math.max(...sm.map(h => Math.max(h.l, h.r))),
     measurements: ms, ...(pk ? { peakref: { file: process.env.RT_PEAKREF, peaks: pk, directHigh: qHigh.length - pk.length } } : {}), q2Cfs: cand.q2, qMean, qMeanDays: days, hTop, lidarAtGauge: zg, gaugeOffLineM: line.gaugeOffM, steps: levels.map(q => [+q.toFixed(3), hold]).reverse(), fill: { q: +qHi.toFixed(3), hours: +(2 * hold / 60).toFixed(2) }, holdMin: hold, totalH: hold * nLv / 60 + 2 * hold / 60,
-    ...(J ? { join: { id: J.id, name: J.name, gauge: J.gauge, areaKm2: J.areaKm2, junctionS: Math.round(J.sJ1), junctionS2: Math.round(J.sJ2), upM: J.up2, slope: J.slope, entrySide: J.side, crossBack: J.crossBack, cutByMain: J.cutByMain, inflowAt: J.inflowAt, edgeLow: edgeLow.filter(q => q.stem === 2).length, ...(JOIN_SNAP ? { snapped: J.snapped, appSide: J.appSide, crossFromCutM: J.crossFromCutM, sideCrossings: J.sideCrossings } : {}), edgeLowRing: J.edgeLowRing, outletSide: J.outletSide, maxHalfWidthM: Math.max(...sm2.map(h => Math.max(h.l, h.r))), widths: sm2.map(h => [h.s, h.l, h.r]), outletLidar: prof.reduce((a, b) => (Math.abs(b[0] - (Ldn - 200)) < Math.abs(a[0] - (Ldn - 200)) ? b : a))[1], ringXY, boxXY: bx, stemXY: line.pts.filter(q => q.s >= sUp && q.s <= Ldn).map(q => [Math.round(q.x), Math.round(q.y)]), stem2XY: J.line.pts.filter(q => q.s >= J.sUp2 && q.s <= J.sJ2).map(q => [Math.round(q.x), Math.round(q.y)]), ...(JOIN_SNAP ? {} : { snapped: false }) } } : {}),
+    ...(J ? { join: { id: J.id, name: J.name, gauge: J.gauge, areaKm2: J.areaKm2, junctionS: Math.round(J.sJ1), junctionS2: Math.round(J.sJ2), upM: J.up2, slope: J.slope, entrySide: J.side, crossBack: J.crossBack, cutByMain: J.cutByMain, inflowAt: J.inflowAt, edgeLow: edgeLow.filter(q => q.stem === 2).length, ...(JOIN_SNAP ? { snapped: J.snapped, appSide: J.appSide, crossFromCutM: J.crossFromCutM, sideCrossings: J.sideCrossings } : {}), edgeLowRing: J.edgeLowRing, outletSide: J.outletSide, cutDot: J.cutDot, cutByDirection: J.cutByDirection, ...(J.outletCut ? { outletCut: true, outletDot: J.outletDot, outletCrossBack: J.outletCrossBack } : {}), maxHalfWidthM: Math.max(...sm2.map(h => Math.max(h.l, h.r))), widths: sm2.map(h => [h.s, h.l, h.r]), outletLidar: prof.reduce((a, b) => (Math.abs(b[0] - (Ldn - 200)) < Math.abs(a[0] - (Ldn - 200)) ? b : a))[1], ringXY, boxXY: bx, stemXY: line.pts.filter(q => q.s >= sUp && q.s <= Ldn).map(q => [Math.round(q.x), Math.round(q.y)]), stem2XY: J.line.pts.filter(q => q.s >= J.sUp2 && q.s <= J.sJ2).map(q => [Math.round(q.x), Math.round(q.y)]), ...(JOIN_SNAP ? {} : { snapped: false }) } } : {}),
     sections: { gauge: section(0), outlet: section(Ldn - 200) }, sectionCheck: { gauge: crossings(section(0), 0), outlet: crossings(section(Ldn - 200), Ldn - 200) }, edgeLow, widened, lidarNearGauge: (() => { let lo = Infinity; for (let a = -60; a <= 60; a += 3) for (let b = -60; b <= 60; b += 3) if (a * a + b * b <= 3600) { const v = zAt(gaugeXY[0] + a, gaugeXY[1] + b); if (v < lo) lo = v; } return lo; })(), ghRange: [Math.min(...ms.map(m => m.gh)) + datum, hTop], comid: line.comid, probe: (() => { const c = at(line, 0); return { c, H: hTop + 1.5, vals: [0, 30, 60, 120, 240, 480, 960].map(o => [o, zAt(c.x - c.uy * o, c.y + c.ux * o), zAt(c.x + c.uy * o, c.y - c.ux * o)]) }; })(), grid: { x0: grid.x0, y1: grid.y1, nx: grid.nx, ny: grid.ny }, widths: sm.map(h => [h.s, h.l, h.r]), crossAt: crossPts.map(q => Math.round(q.s)), inflowAt: inflowLL ?? ll([u.x, u.y]), plannedCutAt: ll([u.x, u.y]), gaugeXY,
   };
 }

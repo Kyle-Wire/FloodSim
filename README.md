@@ -893,7 +893,8 @@ Catonsville and Elkridge gauges).
   test's stepped flow, fill included, beside the main inflow. Absent or malformed, the test has one inflow, as before.
   The rating builder makes such a plan with `RT_JOIN=<USGS id>:<up m>` (two corridors in one ring, `RT_JOIN_SNAP=1` puts the
   second cut on the app grid) and can hold the outlet side at a fixed level (`RT_OUTLET_LEVEL`, the existing *fixed level at
-  the edge* input). `npm run test:rating` checks the parse.
+  the edge* input); `RT_OUTLET_CUT=1` cuts the box at the main stem's downstream end too, on the side the river runs toward
+  there (EXP-2026-143), so the held outlet is a side of its own. `npm run test:rating` checks the parse.
 - **Steady-test gauge cells** (`steadyGaugeCells`, `src/waterlevels.js`). A steady-flow test reads its gauge from the
   named river's mapped cells within 60 m. Where that mapped line passes farther than 60 m from the gauge, it reads the
   200 lowest model cells within 50 m instead, nearest first, keeping those over 10 cm deep as before. Before 4 Dec 2026 such a
