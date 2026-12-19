@@ -37,3 +37,21 @@ terrain, not our lidar, so they show shape, not levels to compare):
 Effect on the test (no rule change): the question stays "does the model's 2 m ground keep a deck or fill that the real arch
 does not have". Added reading only: the model ground step across the Red Clay 3 weir line (does the model have a drop
 there, and how big), and the opening width of Sicklerville's crossing in the model vs ~13 m. Pass line unchanged.
+
+### A1 (19 Dec 2026, before the scripted run; written after an unscripted preview, so NOT blind)
+What was seen: a read of the four runs' saved ground and top-step water grids against Kyle's photos (no new run, nothing
+committed). Pennypack: model creek open under Rhawn St, the trail bridge (~22 m wide vs ~20 m measured) and Welsh Rd; water
+drops only a few cm through each; Rhawn St deck-line ground only 0.1-0.2 m above the channel either side (prediction 2 already
+looks wrong for Pennypack). Red Clay: at the second road bridge (Mitch Rd, ~75 m below the gauge) the model channel pinches
+~20 m -> ~10 m and the water steps down ~0.4 m. Sicklerville: model ground ~0.5 m high under Williamstown Rd, ~0.6 m backwater
+upstream, but the gauge cell is on the downstream side.
+Changes (because the preview spent the blind prediction, not because of a wanted answer):
+- Prediction 2 is withdrawn; the scripted run is a measurement, recorded as post hoc for Pennypack/Sicklerville/Manasquan.
+- Add a width reading: model wet top width at the top step through each bridge vs 30-60 m either side, and the head step
+  across the bridge (upstream minus downstream wse, 30 m out). Mitch Rd (Red Clay) is added as a named crossing.
+- Add the 1D estimate of how much of Red Clay's 0.4 m step a real ~20 m opening would give (energy/Yarnell, stated), so the
+  false part of the step is a number.
+- Pass line unchanged in form, now on hump OR width pinch: a lead needs a false head step >= 0.3 m at the gauge's own control
+  at >= 2 sites, or >= 50 % of e at one site with a rerun plan that leaves the others unchanged. One-site lead = DEV GPU card
+  for that site only (Red Clay), never a pass of the exam. Bed-depth hint from Google's profiles is not used (closed data);
+  any bed check goes through USGS field measurements (open).
