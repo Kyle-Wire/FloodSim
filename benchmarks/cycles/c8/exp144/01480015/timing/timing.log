@@ -1,0 +1,11 @@
+9:13:27 PM  RT-3 01480015 A join tide area held: opening
+9:13:28 PM  RT-3 01480015 A join tide area held: fillK 64 (default)
+9:17:46 PM    layer: DEM 4,232 × 2,464 at 1 mnative # m lidar · DE_Snds_2013
+9:17:46 PM    layer: 275 buildings, 951 road segmentsOpenStreetMap contributors, ODbL
+9:17:46 PM    layer: Land cover unavailable, using urban defaultsNLCD request failed (500)
+9:17:46 PM    layer: 46 soil map units → infiltrationurban/none, C, A, B, D, C/D, B/D
+9:17:46 PM    layer: Terrain conditioned19.22 ha buildings as walls · 80.08 ha streets (lidar curbs kept as surveyed) · 5 mapped culverts linked · 27 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments, 2
+9:17:46 PM    layer: 1 stream crossing closed by the terrain: water must pond up to # m to pass (Calf Run) · 5 culverts through a fill with no mapped size (# m assumed under # m of fill, Calf Run)The model will pond water behind these 
+9:17:46 PM  RT-3 01480015 A join tide area held: fill set in the page to 2 h at 170.184 m3/s, no settle (project file unchanged)
+9:17:46 PM  RT-3 01480015 A join tide area held: checkpoint every 30 min
+9:17:46 PM  RT-3 01480015 A join tide area held: Run clicked
