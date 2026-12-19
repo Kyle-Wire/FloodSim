@@ -21,3 +21,13 @@ mean velocity, gauge height, date.
    ratio ranks with e (Spearman >= 0.8). A lead then goes through residuals.gate and a forecast of the level change before
    any build or GPU card. No lead = the bias is not at the gauge section; next look is the reach below.
 5. **Cost.** CPU < 1 h, one small public download per gauge. Measurement levels are DEV for these gauges (no TEST look).
+
+### Result (19 Dec 2026, run FLOOD-PHL-20261219-0041, 2bfb375e, benchmarks/cycles/c8/exp150/): NO LEAD as written
+Median model/USGS ratios (area at the same water level; velocity at the same flow): Pennypack 0.94 / 0.26, Red Clay 0.84 /
+0.80 (0.803), Manasquan 1.07 / 0.68 (USGS often measured at a bridge 300-370 m below: not a fair match), Sicklerville 0.44 /
+0.95 (USGS channel 5-10 m wide; model a wide shallow dip). Area <= 0.7 at 1/4 (rho +0.4); velocity <= 0.8 at 2/4 (rho -0.8).
+Coordinator ruling: the pass line is read as one ratio meeting both parts, so no lead. Mixing area and velocity per gauge
+would be a choice made after seeing the result, and the same-flow velocity ratio mostly restates the level error (not
+independent), so it is not used. Prediction wrong for Pennypack area (6 % small; 24 % small over sections within 150 m).
+Pennypack's model water is 1.2-1.6 m deeper and ~0.4 m/s vs USGS 1.5-1.7 m/s, with a too-flat water surface near the gauge:
+points to a control downstream (only 3 measurements in the modelled range: a clue, not proof). Next: EXP-2026-151.
