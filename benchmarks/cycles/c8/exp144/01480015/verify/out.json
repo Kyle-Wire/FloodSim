@@ -1,0 +1,444 @@
+{
+ "steps": [
+  {
+   "step": 1,
+   "qIn": 170.184,
+   "t1": 21600.0,
+   "qGauge": 170.24125718824797,
+   "qOutlet": 286.11132565749654,
+   "qWhiteClay": 257.9989,
+   "gaugeShare": 1.0003364428397967,
+   "outletShareBoth": 0.6681988600140186,
+   "z": 6.258,
+   "zEndT": 21552.0,
+   "nCells": 45,
+   "readings": 8,
+   "driftMm": 0.0,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "flowRatio5min": 0.999999970630085,
+   "rising": true,
+   "steady": true,
+   "gaugeOk": true,
+   "scored": true
+  },
+  {
+   "step": 2,
+   "qIn": 88.084,
+   "t1": 43200.0,
+   "qGauge": 88.17470303417339,
+   "qOutlet": 157.01808196012553,
+   "qWhiteClay": 133.5353,
+   "gaugeShare": 1.001029733370117,
+   "outletShareBoth": 0.7085036454863161,
+   "z": 5.345,
+   "zEndT": 43149.03515625,
+   "nCells": 45,
+   "readings": 8,
+   "driftMm": 0.0,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "flowRatio5min": 0.9999897054389717,
+   "rising": true,
+   "steady": true,
+   "gaugeOk": true,
+   "scored": true
+  },
+  {
+   "step": 3,
+   "qIn": 45.59,
+   "t1": 64800.0,
+   "qGauge": 45.593265545444254,
+   "qOutlet": 88.83699757032717,
+   "qWhiteClay": 69.1144,
+   "gaugeShare": 1.0000716285467044,
+   "outletShareBoth": 0.7744863978219421,
+   "z": 4.699,
+   "zEndT": 64800.0,
+   "nCells": 45,
+   "readings": 9,
+   "driftMm": 1.000000000000334,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "flowRatio5min": 0.9999833629484634,
+   "rising": true,
+   "steady": true,
+   "gaugeOk": true,
+   "scored": true
+  }
+ ],
+ "refs": [
+  {
+   "kind": "direct",
+   "time": "2019-06-20T12:32:20+00:00",
+   "q": 52.386166195200005,
+   "gh": 4.352544,
+   "obs": 4.002024,
+   "rated": "Fair",
+   "model": 4.8350272059138995,
+   "why": "ln q between 45.593 and 88.175",
+   "e": 0.8330032059138999
+  },
+  {
+   "kind": "direct",
+   "time": "2024-03-23T20:19:07+00:00",
+   "q": 64.56241022976,
+   "gh": 4.721352,
+   "obs": 4.370832,
+   "rated": "Fair",
+   "model": 5.039720327528158,
+   "why": "ln q between 45.593 and 88.175",
+   "e": 0.6688883275281583
+  },
+  {
+   "kind": "peak",
+   "time": "2008-02-13",
+   "q": 45.59012301312,
+   "gh": 4.10252,
+   "obs": 3.752,
+   "rated": "rating-based",
+   "model": null,
+   "why": "q 45.590 below lowest scored step gauge flow [45.593, 170.241] (no extrapolation)",
+   "e": null
+  },
+  {
+   "kind": "peak",
+   "time": "1995-03-08",
+   "q": 52.386166195200005,
+   "gh": 4.6355200000000005,
+   "obs": 4.285,
+   "rated": "rating-based",
+   "model": 4.8350272059138995,
+   "why": "ln q between 45.593 and 88.175",
+   "e": 0.5500272059138993
+  },
+  {
+   "kind": "peak",
+   "time": "2015-06-28",
+   "q": 52.386166195200005,
+   "gh": 4.25452,
+   "obs": 3.904,
+   "rated": "rating-based",
+   "model": 4.8350272059138995,
+   "why": "ln q between 45.593 and 88.175",
+   "e": 0.9310272059138995
+  },
+  {
+   "kind": "peak",
+   "time": "2022-04-19",
+   "q": 52.386166195200005,
+   "gh": 4.43452,
+   "obs": 4.084,
+   "rated": "rating-based",
+   "model": 4.8350272059138995,
+   "why": "ln q between 45.593 and 88.175",
+   "e": 0.7510272059138998
+  },
+  {
+   "kind": "peak",
+   "time": "2016-02-25",
+   "q": 56.633693184,
+   "gh": 4.45052,
+   "obs": 4.1,
+   "rated": "rating-based",
+   "model": 4.911385913340384,
+   "why": "ln q between 45.593 and 88.175",
+   "e": 0.8113859133403842
+  },
+  {
+   "kind": "peak",
+   "time": "1990-05-29",
+   "q": 57.76636704768,
+   "gh": 4.53552,
+   "obs": 4.185,
+   "rated": "rating-based",
+   "model": 4.93078141265298,
+   "why": "ln q between 45.593 and 88.175",
+   "e": 0.7457814126529803
+  },
+  {
+   "kind": "peak",
+   "time": "2008-12-12",
+   "q": 61.447557104640005,
+   "gh": 4.48352,
+   "obs": 4.133,
+   "rated": "rating-based",
+   "model": 4.991288673613935,
+   "why": "ln q between 45.593 and 88.175",
+   "e": 0.8582886736139352
+  },
+  {
+   "kind": "peak",
+   "time": "2011-12-08",
+   "q": 64.27924176384,
+   "gh": 4.550520000000001,
+   "obs": 4.2,
+   "rated": "rating-based",
+   "model": 5.0354150867119465,
+   "why": "ln q between 45.593 and 88.175",
+   "e": 0.8354150867119463
+  },
+  {
+   "kind": "peak",
+   "time": "1993-03-04",
+   "q": 64.56241022976,
+   "gh": 4.66652,
+   "obs": 4.316,
+   "rated": "rating-based",
+   "model": 5.039720327528158,
+   "why": "ln q between 45.593 and 88.175",
+   "e": 0.7237203275281585
+  },
+  {
+   "kind": "peak",
+   "time": "2009-12-09",
+   "q": 73.90696960512,
+   "gh": 4.7765200000000005,
+   "obs": 4.426,
+   "rated": "rating-based",
+   "model": 5.172116008248137,
+   "why": "ln q between 45.593 and 88.175",
+   "e": 0.7461160082481371
+  },
+  {
+   "kind": "peak",
+   "time": "2023-06-27",
+   "q": 79.85350738944,
+   "gh": 4.989520000000001,
+   "obs": 4.639,
+   "rated": "rating-based",
+   "model": 5.247911656901614,
+   "why": "ln q between 45.593 and 88.175",
+   "e": 0.608911656901614
+  },
+  {
+   "kind": "peak",
+   "time": "1996-10-19",
+   "q": 84.38420284416,
+   "gh": 5.114520000000001,
+   "obs": 4.764,
+   "rated": "rating-based",
+   "model": 5.301963478874071,
+   "why": "ln q between 45.593 and 88.175",
+   "e": 0.5379634788740706
+  },
+  {
+   "kind": "peak",
+   "time": "2007-03-02",
+   "q": 86.3663821056,
+   "gh": 4.8375200000000005,
+   "obs": 4.487,
+   "rated": "rating-based",
+   "model": 5.324704417385801,
+   "why": "ln q between 45.593 and 88.175",
+   "e": 0.837704417385801
+  },
+  {
+   "kind": "peak",
+   "time": "2000-12-17",
+   "q": 88.91489829888,
+   "gh": 5.2125200000000005,
+   "obs": 4.862,
+   "rated": "rating-based",
+   "model": 5.3566010949136205,
+   "why": "ln q between 88.175 and 170.241",
+   "e": 0.49460109491362036
+  },
+  {
+   "kind": "peak",
+   "time": "2018-08-13",
+   "q": 90.04757216256,
+   "gh": 5.1515200000000005,
+   "obs": 4.801,
+   "rated": "rating-based",
+   "model": 5.374167865138976,
+   "why": "ln q between 88.175 and 170.241",
+   "e": 0.5731678651389762
+  },
+  {
+   "kind": "peak",
+   "time": "2012-10-29",
+   "q": 96.56044687872,
+   "gh": 5.18752,
+   "obs": 4.837,
+   "rated": "rating-based",
+   "model": 5.471076407676947,
+   "why": "ln q between 88.175 and 170.241",
+   "e": 0.6340764076769476
+  },
+  {
+   "kind": "peak",
+   "time": "2021-09-02",
+   "q": 106.47134318592,
+   "gh": 5.37952,
+   "obs": 5.029,
+   "rated": "rating-based",
+   "model": 5.606669450804179,
+   "why": "ln q between 88.175 and 170.241",
+   "e": 0.5776694508041791
+  },
+  {
+   "kind": "peak",
+   "time": "2005-03-29",
+   "q": 107.03768011776,
+   "gh": 5.324520000000001,
+   "obs": 4.974,
+   "rated": "rating-based",
+   "model": 5.614031570549313,
+   "why": "ln q between 88.175 and 170.241",
+   "e": 0.6400315705493131
+  },
+  {
+   "kind": "peak",
+   "time": "2025-07-10",
+   "q": 107.6040170496,
+   "gh": 5.39452,
+   "obs": 5.044,
+   "rated": "rating-based",
+   "model": 5.621354839877534,
+   "why": "ln q between 88.175 and 170.241",
+   "e": 0.5773548398775343
+  },
+  {
+   "kind": "peak",
+   "time": "2024-08-09",
+   "q": 108.45352244736,
+   "gh": 5.407520000000001,
+   "obs": 5.057,
+   "rated": "rating-based",
+   "model": 5.63226778982744,
+   "why": "ln q between 88.175 and 170.241",
+   "e": 0.5752677898274392
+  },
+  {
+   "kind": "peak",
+   "time": "2017-07-24",
+   "q": 134.78818977792,
+   "gh": 5.71152,
+   "obs": 5.361,
+   "rated": "rating-based",
+   "model": 5.933942234065046,
+   "why": "ln q between 88.175 and 170.241",
+   "e": 0.5729422340650459
+  },
+  {
+   "kind": "peak",
+   "time": "2006-06-28",
+   "q": 141.58423296,
+   "gh": 5.72452,
+   "obs": 5.374,
+   "rated": "rating-based",
+   "model": 6.002206306188197,
+   "why": "ln q between 88.175 and 170.241",
+   "e": 0.6282063061881971
+  },
+  {
+   "kind": "peak",
+   "time": "1994-01-28",
+   "q": 144.69908608512,
+   "gh": 5.824520000000001,
+   "obs": 5.474,
+   "rated": "rating-based",
+   "model": 6.032405953880924,
+   "why": "ln q between 88.175 and 170.241",
+   "e": 0.5584059538809241
+  },
+  {
+   "kind": "peak",
+   "time": "1996-01-19",
+   "q": 150.92879233536001,
+   "gh": 5.907520000000001,
+   "obs": 5.557,
+   "rated": "rating-based",
+   "model": 6.090902427745847,
+   "why": "ln q between 88.175 and 170.241",
+   "e": 0.5339024277458462
+  },
+  {
+   "kind": "peak",
+   "time": "2014-05-01",
+   "q": 170.18424801792,
+   "gh": 6.08952,
+   "obs": 5.739,
+   "rated": "rating-based",
+   "model": 6.257535200296136,
+   "why": "ln q between 88.175 and 170.241",
+   "e": 0.5185352002961361
+  }
+ ],
+ "res": {
+  "n_peaks": 25,
+  "n_readable_peaks": 24,
+  "n_direct": 2,
+  "n_readable_direct": 2,
+  "median_e_peaks": 0.6185589815449055,
+  "median_e_all": 0.6311413569325723,
+  "min_e": 0.49460109491362036,
+  "max_e": 0.9310272059138995,
+  "median_e_direct": 0.7509457667210291,
+  "in_band80": true,
+  "in_band50": true,
+  "verdict": "INSIDE band80",
+  "all_in_band80": true,
+  "all_in_band50": true,
+  "sens_qIn_n": 24,
+  "sens_qIn_median": 0.6321561425359987
+ },
+ "app_levels": [
+  {
+   "q": 170.24125718824797,
+   "qIn": 170.184,
+   "z": 6.258,
+   "steady": true
+  },
+  {
+   "q": 88.17470303417339,
+   "qIn": 88.084,
+   "z": 5.345,
+   "steady": true
+  },
+  {
+   "q": 45.593265545444254,
+   "qIn": 45.59,
+   "z": 4.699,
+   "steady": true
+  }
+ ],
+ "books_gap_m3": -711.0741859823465,
+ "books_gap_share": -4.2814652138346525e-05,
+ "near_cells": 45,
+ "windows": [
+  {
+   "q": 170.184,
+   "t0": 0.0,
+   "t1": 21600.0
+  },
+  {
+   "q": 88.084,
+   "t0": 22200.0,
+   "t1": 43200.0
+  },
+  {
+   "q": 45.59,
+   "t0": 43800.0,
+   "t1": 64800.0
+  }
+ ],
+ "solver": {
+  "thinFilm": false,
+  "implicitFriction": false,
+  "stepFlux": false,
+  "lts": false,
+  "sides": "closed",
+  "polyEdge": "wall",
+  "polyWallCells": 727974,
+  "heldSide": "east",
+  "heldSideCells": 720
+ },
+ "boundary": {
+  "kind": "fixed",
+  "level": 0.97,
+  "side": "south",
+  "cells": 310
+ }
+}

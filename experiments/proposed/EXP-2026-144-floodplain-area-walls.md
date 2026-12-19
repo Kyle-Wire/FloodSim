@@ -220,3 +220,13 @@ named after seeing a result; that is why it is Kyle's call and gets an independe
 - **Kyle card 16:23:20Z: "Score it once now".** A4 (d) is recorded as a wording error (the outlet is the 310 low south stage
   cells; the other south-edge cells are closed walls under sides "closed"). With (i) confirmed and (b), (c) passing, the A3
   run is SCORED on this item. Next: the independent verifier once, EXP-124 band80; Red Clay's gauge is spent by that read.
+
+### 19 Dec 2026, Red Clay 01480015 blind score (TEST, read once; independent verifier, fresh Python, c8/exp144/01480015/verify/)
+- Steps 170.184 / 88.084 / 45.59 m3/s: gauge flow 170.241 / 88.175 / 45.593 (gaugeShare 1.0003 / 1.0010 / 1.0001), all steady,
+  all scored (outlet item per A4). Levels 6.258 / 5.345 / 4.699 m NAVD88.
+- **Median e = +0.619 m on 24 of 25 clean annual peaks** (all high, +0.495 to +0.931; one peak 0.007 % below step 3, not
+  extrapolated); 2 direct points +0.833 / +0.669; all 26 = +0.631. **Inside band80 [-0.359, +2.134] and inside band50
+  [+0.24, +1.22].** Item 6(c) blind run: IN BAND80. Red Clay's gauge is spent.
+- Prediction (if scored, inside band80, 70 %) right. Caveats: reference noisy (3 peaks share one rated flow, stages 0.38 m
+  apart); model high everywhere, as at Pennypack (+1.43) and Manasquan (+0.20); outlet held at tide 2.6 km below the gauge, its
+  effect on the gauge not tested. Chart verify/exp144-red-clay-blind-result.png.
