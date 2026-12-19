@@ -25,3 +25,17 @@ Proposed 19 Dec 2026 from EXP-2026-147's two post hoc finds. Standing approval a
   The route cut straight across a flooded bend, over the water-works land, so the 2 m "strip" is the bank between two parts of
   the creek. OSM has no bridge, dam or weir there, and the build's crossing list doesn't flag it. Find (2) is withdrawn and (B)
   closes with no lead. Only find (1), channel n from land cover, remains.
+
+## Result (19 Dec 2026, CPU, runs -0028..-0033, 749c9c4 + 8648364; DEV only)
+- (A) The gauge-section channel cells already carry low n: 0.040-0.05 at Pennypack, Red Clay and Sicklerville (NLCD
+  developed classes, likely the road bridge at each gauge), and 0.10 at Manasquan (woody wetland). Setting them to 0.035 removes
+  8-16 % of e at the first three. At Manasquan, 0.045 covers e. The pass line needed >= 2 of Pennypack/Red Clay/Manasquan:
+  **(A) FAILS as written.**
+- (B) Withdrawn (path artifact). The flat reach 0.5-1 km below the Red Clay gauge is real (bed drop 0.69 m over ~20 m), and
+  OSM maps a weir about 2 km down.
+- **New lead (post hoc, from the map layers):** the reach below each gauge mostly carries forest or wetland n (0.07-0.12).
+  The share is 76 % of the mapped stretches at Pennypack, 61 % at Red Clay, 90 % at Manasquan and 100 % at Sicklerville. A
+  gauge level depends on the friction of the whole reach below it, so a one-section T1 can't test this; it needs the 2D model.
+  The existing switch steadyTest.channelN 'bankfull' (n 0.035 on the BED-3 bankfull footprint) is the test, with no new code.
+- Cross-check map for Kyle (aerial USGS USGSImageryOnly, public domain): artifact "River gauge cross-check map", files in
+  project files flood-river/crosscheck-map/.
