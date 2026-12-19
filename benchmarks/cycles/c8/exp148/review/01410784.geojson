@@ -1,0 +1,25 @@
+{
+ "type": "FeatureCollection",
+ "name": "01410784 review spots",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -74.951111,
+     39.733611
+    ]
+   },
+   "properties": {
+    "layer": "review",
+    "number": 1,
+    "title": "At the gauge",
+    "question": "The model reads high here. In the photo: does a bridge cross the creek at the gauge? About how wide is the creek bank to bank, here and just downstream? A creek this size is usually about 9 m wide.",
+    "from": "gauge",
+    "kind": "model",
+    "source": "EXP-147 / EXP-148, model ground and OSM"
+   }
+  }
+ ]
+}
