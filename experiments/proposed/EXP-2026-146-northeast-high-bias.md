@@ -36,3 +36,8 @@ All four are high. The leading cause from cycles 2-3 (EXP-101/102/104) is the be
 - GPU proposal (to Kyle on a card): one rule for both DEV sites; pass = Pennypack moves down from +1.43 m by >= 0.5 m AND
   Sicklerville stays >= -0.3 m (no over-dig, EXP-104's failure). Fresh blind gauges: re-screen the in-region gauges that failed
   EXP-116-119/139 stage 1 only for leaks, on the EXP-144 walled-area layout (CPU).
+
+**Bucket change 19 Dec 16:39Z (coordinator, after Kyle asked "why can't we try running it again on the used gauges?").** Red
+Clay and Manasquan move from spent TEST to DEV: the carve rule is fit and checked on all four sites (Pennypack, Sicklerville,
+Red Clay, Manasquan), with leave-one-site-out reported. The pass line in the addition above applies to all four: Pennypack moves
+down >= 0.5 m, and no site ends below -0.3 m. Any score on these four is DEV. The final grade needs fresh in-region gauges.
