@@ -45,3 +45,17 @@ Caveats: the ground is the app's solver bed rebuilt by opening each project at F
 scored run (runs save no ground), so code changes to the grid since the scored run would show here; Red Clay's comes from the
 19 Dec A4 export of its held layout. A "bank" is simply the highest 2 m cell inside the window, which may be a levee, road or
 valley wall rather than a bankfull bank (Manasquan's left side reaches 12.3 m within 35 m of the low).
+
+**DEM mean depth (A1 second correction, 408058b; run FLOOD-PHL-20261219-0021).** Mean of (lower bank − ground) over the
+gauge-section faces within W_bf/2 of the channel low, in `dem_mean_depth_m` (W_bf 30 m) and `dem_mean_depth_m_by_Wbf`:
+
+| Gauge | W_bf 20 m | 30 m | 50 m | cells at 30 m |
+|---|---|---|---|---|
+| 01467048 Pennypack | 2.313 | 2.222 | 1.412 | 21 |
+| 01480015 Red Clay | 3.413 | 2.766 | 1.597 | 18 |
+| 01408029 Manasquan | 1.330 | 1.109 | 0.356 | 21 |
+| 01410784 Sicklerville | 0.558 | 0.583 | 0.394 | 19 |
+
+Unlike the low-to-bank depth, this mean depends on W_bf: at 50 m the window takes in floodplain above the lower bank (negative
+terms; `dem_mean_depth_clip0_m_by_Wbf` floors them at 0). So the width curve matters for the carve, and W_bf = 30 m is a
+placeholder until one is read. Carve stays empty here.

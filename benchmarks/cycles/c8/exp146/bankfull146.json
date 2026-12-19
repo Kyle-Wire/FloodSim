@@ -2,7 +2,8 @@
  "experiment": "FloodSim/EXP-2026-146 A1 (c)",
  "runs": [
   "FLOOD-PHL-20261219-0018 (gauge-section ground)",
-  "FLOOD-PHL-20261219-0020 (bank rule; -0019 wrote all widths to one file)"
+  "FLOOD-PHL-20261219-0020 (bank rule; -0019 wrote all widths to one file)",
+  "FLOOD-PHL-20261219-0021 (DEM mean depth)"
  ],
  "bank_rule": "proposal c3ea695: on the gauge-section faces of the run, on its 2 m ground: low = min; each bank = max within W_bf/2 + 20 m of the low on that side; bank = lower; depth = bank - low. W_bf = 30 m (no curve width read), 20 and 50 m shown",
  "ground": "the app's own 2 m solver bed (m NAVD88) of each project, read from its first solver on a Run under SwiftShader (FloodSim at dd9f74d; Red Clay from the 19 Dec A4 export, run -0014); face ground = lower of the two cells beside the face, masked cells left out; chainage = face centres on their own principal axis",
@@ -46,7 +47,19 @@
     "30": 2.345,
     "50": 2.345
    },
-   "carve_m": null
+   "carve_m": null,
+   "dem_mean_depth_m": 2.222,
+   "dem_mean_depth_cells": 21,
+   "dem_mean_depth_m_by_Wbf": {
+    "20": 2.313,
+    "30": 2.222,
+    "50": 1.412
+   },
+   "dem_mean_depth_clip0_m_by_Wbf": {
+    "20": 2.313,
+    "30": 2.222,
+    "50": 1.491
+   }
   },
   {
    "site": "01480015",
@@ -81,7 +94,19 @@
     "30": 3.949,
     "50": 3.949
    },
-   "carve_m": null
+   "carve_m": null,
+   "dem_mean_depth_m": 2.766,
+   "dem_mean_depth_cells": 18,
+   "dem_mean_depth_m_by_Wbf": {
+    "20": 3.413,
+    "30": 2.766,
+    "50": 1.597
+   },
+   "dem_mean_depth_clip0_m_by_Wbf": {
+    "20": 3.413,
+    "30": 2.766,
+    "50": 1.734
+   }
   },
   {
    "site": "01408029",
@@ -116,7 +141,19 @@
     "30": 1.962,
     "50": 1.962
    },
-   "carve_m": null
+   "carve_m": null,
+   "dem_mean_depth_m": 1.109,
+   "dem_mean_depth_cells": 21,
+   "dem_mean_depth_m_by_Wbf": {
+    "20": 1.33,
+    "30": 1.109,
+    "50": 0.356
+   },
+   "dem_mean_depth_clip0_m_by_Wbf": {
+    "20": 1.33,
+    "30": 1.109,
+    "50": 0.683
+   }
   },
   {
    "site": "01410784",
@@ -151,7 +188,20 @@
     "30": 0.893,
     "50": 0.893
    },
-   "carve_m": null
+   "carve_m": null,
+   "dem_mean_depth_m": 0.583,
+   "dem_mean_depth_cells": 19,
+   "dem_mean_depth_m_by_Wbf": {
+    "20": 0.558,
+    "30": 0.583,
+    "50": 0.394
+   },
+   "dem_mean_depth_clip0_m_by_Wbf": {
+    "20": 0.558,
+    "30": 0.61,
+    "50": 0.475
+   }
   }
- ]
+ ],
+ "dem_mean_depth_rule": "408058b: mean of (lower bank - ground) over the gauge-section faces within W_bf/2 of the channel low (bank as in bank_rule, same W_bf); clip0 = the same with each term floored at 0. Carve = max(0, D_bf - DEM mean depth), left empty here (no D_bf read on THE-COW)"
 }

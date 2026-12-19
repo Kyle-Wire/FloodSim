@@ -36,10 +36,11 @@ for r in recs:
     s = np.array([p[0] for p in pts]); g = np.array([p[1] for p in pts]); k = int(np.argmin(g)); lo = float(g[k]); R = WBF / 2 + 20
     left = g[(s < s[k]) & (s >= s[k] - R)]; right = g[(s > s[k]) & (s <= s[k] + R)]
     bl = float(left.max()) if len(left) else None; br = float(right.max()) if len(right) else None; bank = min(b for b in (bl, br) if b is not None) if (bl is not None or br is not None) else None
+    w2 = np.abs(s - s[k]) <= WBF / 2; md = float(np.mean(bank - g[w2])) if bank is not None else None; mdc = float(np.mean(np.maximum(0, bank - g[w2]))) if bank is not None else None  # 408058b: mean depth over the cells within W_bf/2 of the low
     out.append({'project': r['project'], 'from': r.get('from', 'ground146.mjs'), 'section': r['line']['name'], 'section_len_m': round(Ln, 1), 'low_at_utm': [round(pts[k][2], 1), round(pts[k][3], 1)], 'faces_used': len(pts),
                 'channel_low_m': round(lo, 3), 'low_at_chainage_m': round(float(s[k]), 1), 'W_bf_m': WBF, 'search_m': R,
                 'bank_left_m': None if bl is None else round(bl, 3), 'bank_right_m': None if br is None else round(br, 3), 'bank_m': None if bank is None else round(bank, 3),
-                'dem_depth_below_bank_m': None if bank is None else round(bank - lo, 3), 'both_banks_inside_window': bool(len(left) > 0 and len(right) > 0 and abs(s[k] - s[0]) >= R and abs(s[-1] - s[k]) >= R)})
+                'dem_depth_below_bank_m': None if bank is None else round(bank - lo, 3), 'dem_mean_depth_m': None if md is None else round(md, 3), 'dem_mean_depth_clip0_m': None if mdc is None else round(mdc, 3), 'mean_cells': int(w2.sum()), 'both_banks_inside_window': bool(len(left) > 0 and len(right) > 0 and abs(s[k] - s[0]) >= R and abs(s[-1] - s[k]) >= R)})
 json.dump({'rule': 'c3ea695: low = min ground on the gauge-section faces; bank each side = max ground within W_bf/2 + 20 m of the low; bank = lower; depth = bank - low',
            'face_ground': 'lower of the two solver cells beside each face, masked cells left out (m NAVD88, the app\'s own 2 m bed)', 'sites': out}, open(OUT, 'w', encoding='utf-8'), indent=1)
 for o in out: print(o['project'], '| low', o['channel_low_m'], 'bank', o['bank_m'], '(L', o['bank_left_m'], 'R', o['bank_right_m'], ') depth', o['dem_depth_below_bank_m'], '| faces', o['faces_used'], '| window inside section', o['both_banks_inside_window'])
