@@ -217,3 +217,6 @@ named after seeing a result; that is why it is Kyle's call and gets an independe
 - Follow-up on the 383 mask-0 cells (CPU, same raw data): all are on the west (White Clay) and north (Red Clay) entry edges,
   speed 0, and t_wet is blank for every one (the run never recorded them as wet). So they are masked entry-side closure
   cells carrying a stored depth that the solver never moves; not a flow path. Cause in the app not traced.
+- **Kyle card 16:23:20Z: "Score it once now".** A4 (d) is recorded as a wording error (the outlet is the 310 low south stage
+  cells; the other south-edge cells are closed walls under sides "closed"). With (i) confirmed and (b), (c) passing, the A3
+  run is SCORED on this item. Next: the independent verifier once, EXP-124 band80; Red Clay's gauge is spent by that read.
