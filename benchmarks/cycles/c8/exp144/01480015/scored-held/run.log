@@ -1,0 +1,99 @@
+10:02:58 PM  RT-3 01480015 A join tide area held: opening
+10:02:59 PM  RT-3 01480015 A join tide area held: fillK 64 (default)
+10:03:28 PM    layer: DEM 4,232 × 2,464 at 1 mnative # m lidar · DE_Snds_2013
+10:03:28 PM    layer: 275 buildings, 951 road segmentsOpenStreetMap contributors, ODbL
+10:03:28 PM    layer: NLCD 2021 land cover → Manning’s n, impervious %
+10:03:28 PM    layer: 46 soil map units → infiltrationurban/none, C, A, B, D, C/D, B/D
+10:03:28 PM    layer: Terrain conditioned19.22 ha buildings as walls · 80.08 ha streets (lidar curbs kept as surveyed) · 5 mapped culverts linked · 27 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments, 2
+10:03:28 PM    layer: 1 stream crossing closed by the terrain: water must pond up to # m to pass (Calf Run) · 5 culverts through a fill with no mapped size (# m assumed under # m of fill, Calf Run)The model will pond water behind these 
+10:03:28 PM  RT-3 01480015 A join tide area held: checkpoint every 3 min
+10:03:28 PM  RT-3 01480015 A join tide area held: Run clicked
+10:10:28 PM    No NOAA Atlas 14 estimates here: design storms come from the site recordAtlas 14 request failed (502)
+10:10:28 PM    1 stream crossing closed by the terrain: water must pond up to # m to pass (Calf Run) · 5 culverts through a fill with no mapped size (# m assumed under # m of fill, Calf Run)The model will pond water behind these 
+10:10:28 PM    Opened project RT-3 01480015 A join tide area heldsaved 
+10:10:28 PM    River inflow: steady-flow test at Red Clay Creek: 170.18 m³/s for 360 min, 88.08 m³/s for 360 min, 45.59 m³/s for 360 minbenchmarks/rating
+10:10:28 PM    River inflow: steady-flow test, second inflow at White Clay Creek: 1.516 × the stepsbenchmarks/rating
+10:10:28 PM    Fill: 1 of 12 h at 170.184 m³/s (1,540,599 m³ in)
+10:16:58 PM    Fill: 2 of 12 h at 170.184 m³/s (3,082,037 m³ in)
+10:24:28 PM    Fill: 3 of 12 h at 170.184 m³/s (4,623,249 m³ in)
+10:31:58 PM    Fill: 4 of 12 h at 170.184 m³/s (6,164,418 m³ in)
+10:39:28 PM    Fill: 5 of 12 h at 170.184 m³/s (7,705,961 m³ in)
+10:46:28 PM    Fill: 6 of 12 h at 170.184 m³/s (9,247,932 m³ in)
+10:53:59 PM    Fill: 7 of 12 h at 170.184 m³/s (10,789,908 m³ in)
+11:01:29 PM    Fill: 8 of 12 h at 170.184 m³/s (12,331,886 m³ in)
+11:08:59 PM    Fill: 9 of 12 h at 170.184 m³/s (13,873,864 m³ in)
+11:16:29 PM    Fill: 10 of 12 h at 170.184 m³/s (15,415,842 m³ in)
+11:23:59 PM    Fill: 11 of 12 h at 170.184 m³/s (16,957,821 m³ in)
+11:29:59 PM    Fill: 12 of 12 h at 170.184 m³/s (18,499,799 m³ in)
+11:29:59 PM    Settled after 12 h of fill
+11:29:59 PM    Fill: 12 h at 170.184 m³/s before the steps, the river outlet held at # m on 1030 edge cells (18,499,799 m³ in, 5185.6 s)
+11:29:59 PM    model time 0.0 h
+11:30:29 PM    model time 0.1 h
+11:30:59 PM    model time 0.3 h
+11:33:32 PM    Checkpoint at 0:43 of the run: 198 MB in 7.5 s
+11:34:32 PM    model time 1.1 h
+11:35:02 PM    model time 1.2 h
+11:35:32 PM    model time 1.3 h
+11:36:32 PM    Checkpoint at 1:27 of the run: 200 MB in 7.7 s
+11:38:32 PM    model time 2.0 h
+11:39:02 PM    model time 2.1 h
+11:39:32 PM    Checkpoint at 2:10 of the run: 200 MB in 7.5 s
+11:39:32 PM    model time 2.2 h
+11:42:33 PM    Checkpoint at 2:53 of the run: 200 MB in 7.8 s
+11:43:03 PM    model time 3.0 h
+11:43:33 PM    model time 3.2 h
+11:44:03 PM    model time 3.3 h
+11:46:04 PM    Checkpoint at 3:36 of the run: 201 MB in 7.5 s
+11:47:34 PM    model time 4.1 h
+11:48:04 PM    model time 4.2 h
+11:48:34 PM    model time 4.3 h
+11:49:04 PM    Checkpoint at 4:19 of the run: 201 MB in 7.3 s
+11:51:35 PM    model time 5.0 h
+11:52:05 PM    Checkpoint at 5:02 of the run: 201 MB in 7.3 s
+11:52:05 PM    model time 5.1 h
+11:52:35 PM    model time 5.2 h
+11:55:05 PM    Checkpoint at 5:45 of the run: 201 MB in 7.3 s
+11:56:05 PM    model time 6.0 h
+11:56:35 PM    model time 6.2 h
+11:57:05 PM    model time 6.3 h
+11:58:35 PM    Checkpoint at 6:30 of the run: 201 MB in 7.1 s
+12:00:06 AM    model time 7.1 h
+12:00:36 AM    model time 7.2 h
+12:01:36 AM    Checkpoint at 7:22 of the run: 200 MB in 7.2 s
+12:03:36 AM    model time 8.0 h
+12:04:06 AM    model time 8.2 h
+12:04:36 AM    Checkpoint at 8:13 of the run: 200 MB in 7.2 s
+12:04:36 AM    model time 8.3 h
+12:07:06 AM    model time 9.0 h
+12:07:36 AM    Checkpoint at 9:05 of the run: 200 MB in 7.3 s
+12:07:36 AM    model time 9.1 h
+12:08:06 AM    model time 9.3 h
+12:11:06 AM    Checkpoint at 9:57 of the run: 200 MB in 7.2 s
+12:11:06 AM    model time 10.1 h
+12:11:36 AM    model time 10.2 h
+12:14:07 AM    Checkpoint at 10:49 of the run: 200 MB in 7.2 s
+12:14:37 AM    model time 11.1 h
+12:15:07 AM    model time 11.2 h
+12:17:07 AM    Checkpoint at 11:40 of the run: 200 MB in 7.5 s
+12:18:07 AM    model time 12.0 h
+12:18:37 AM    model time 12.2 h
+12:20:07 AM    Checkpoint at 12:34 of the run: 200 MB in 7.1 s
+12:21:37 AM    model time 13.1 h
+12:22:07 AM    model time 13.2 h
+12:23:37 AM    Checkpoint at 13:29 of the run: 200 MB in 7.4 s
+12:25:07 AM    model time 14.1 h
+12:25:38 AM    model time 14.3 h
+12:26:38 AM    Checkpoint at 14:26 of the run: 199 MB in 7.1 s
+12:28:08 AM    model time 15.0 h
+12:28:38 AM    model time 15.2 h
+12:29:38 AM    Checkpoint at 15:22 of the run: 199 MB in 7.1 s
+12:31:39 AM    model time 16.1 h
+12:32:09 AM    model time 16.3 h
+12:32:39 AM    Checkpoint at 16:19 of the run: 199 MB in 6.8 s
+12:34:39 AM    model time 17.0 h
+12:35:09 AM    model time 17.2 h
+12:35:39 AM    Checkpoint at 17:17 of the run: 199 MB in 6.7 s
+12:35:39 AM    model time 17.3 h
+12:38:09 AM    model time 18.0 h
+12:38:09 AM  RT-3 01480015 A join tide area held: filed 2026-12-19_003752
+12:38:09 AM  queue done

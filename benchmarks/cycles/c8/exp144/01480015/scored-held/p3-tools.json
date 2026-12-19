@@ -1,0 +1,149 @@
+{
+ "experiment": "FloodSim/EXP-2026-124",
+ "stage": "p3",
+ "run": "2026-12-19_003752",
+ "project": "RT-3 01480015 A join tide area held",
+ "site": "01480015",
+ "commit": "2db3b20ec2ec",
+ "gaugeCellsFile": true,
+ "gaugeCellsWithin50m": 45,
+ "usedGaugeCellsWithin50m": 45,
+ "steady": "all steps steady",
+ "setup": "ok",
+ "entry": [
+  "Red Clay Creek"
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "qIn": 170.184,
+   "qGauge": 170.241,
+   "qOutlet": 286.111,
+   "outletShareOfInflow": 1.6812,
+   "gaugeShare": 1.0003,
+   "wetCells": 45,
+   "deepCells": 45,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 8,
+   "qInBoth": 428.183,
+   "outletShareOfBoth": 0.6682
+  },
+  {
+   "step": 2,
+   "qIn": 88.084,
+   "qGauge": 88.175,
+   "qOutlet": 157.018,
+   "outletShareOfInflow": 1.7826,
+   "gaugeShare": 1.001,
+   "wetCells": 45,
+   "deepCells": 45,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 8,
+   "qInBoth": 221.619,
+   "outletShareOfBoth": 0.7085
+  },
+  {
+   "step": 3,
+   "qIn": 45.59,
+   "qGauge": 45.593,
+   "qOutlet": 88.837,
+   "outletShareOfInflow": 1.9486,
+   "gaugeShare": 1.0001,
+   "wetCells": 45,
+   "deepCells": 45,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 1,
+   "samples": 9,
+   "qInBoth": 114.704,
+   "outletShareOfBoth": 0.7745
+  }
+ ],
+ "frames": {
+  "rule": "EXP-2026-123",
+  "readings": 907,
+  "firstIntervalS": 75.82211303710938,
+  "medianSpacingS": 72,
+  "maxGapS": 88,
+  "ok": true,
+  "gapsOver3x": 0,
+  "gapsInReadWindows": 0
+ },
+ "books": {
+  "rain": 0,
+  "inflow": 16608197.205121744,
+  "infil": 0,
+  "outflow": 18593500.165871587,
+  "outfalls": null,
+  "stored": 2057616.23016344,
+  "underdrain": 0,
+  "outletsOffsite": 0,
+  "roofs": 0,
+  "sanitary": 0,
+  "initial": 4042208.116727299,
+  "pipesStart": 0,
+  "pipesEnd": 0,
+  "gapM3": -711.0741859823465,
+  "gapShareOfInflow": -0.000034433909402736926,
+  "surfaceRel": 0.00003533576910004904,
+  "within03pct": true,
+  "outflowShareOfWaterIn": 0.9003939572168513
+ },
+ "edge": {
+  "rimCells": 7842,
+  "wetOver": 0.05,
+  "inflow": 0,
+  "outlet": 295,
+  "side": 1099,
+  "sideMaxDepthM": 2.274,
+  "sideNearestGaugeM": 1764,
+  "sideDeepest": [
+   444823,
+   4394641
+  ]
+ },
+ "planEdgeLowCount": 6322,
+ "p2RuleOnThisRun": {
+  "pass": true,
+  "why": null
+ },
+ "notScored": [
+  "step 1 (170.184 + 257.999 m3/s): outlet section passes 66.8 % of both inflows (5 % allowed)",
+  "step 2 (88.084 + 133.535 m3/s): outlet section passes 70.9 % of both inflows (5 % allowed)",
+  "step 3 (45.59 + 69.114 m3/s): outlet section passes 77.5 % of both inflows (5 % allowed)"
+ ],
+ "wallClockS": 4074.6250999999643,
+ "simulatedS": 64800,
+ "exp143": {
+  "rule": "EXP-2026-143 item 6",
+  "scale": 1.516,
+  "secondInflow": [
+   "White Clay Creek"
+  ],
+  "secondPlaced": true,
+  "checkMjsNotScored": [
+   "step 1 (170.184 m3/s): outlet section passes 168.1 % of the inflow (5 % allowed)",
+   "step 2 (88.084 m3/s): outlet section passes 178.3 % of the inflow (5 % allowed)",
+   "step 3 (45.59 m3/s): outlet section passes 194.9 % of the inflow (5 % allowed)"
+  ],
+  "replacedOutletTriggers": 3
+ },
+ "exp144": {
+  "rule": "EXP-2026-144 item 6(b)",
+  "polyEdge": "wall",
+  "polyWallCells": 727974,
+  "sides": "closed",
+  "wallContactNearGauge": 0,
+  "wallContactAt": []
+ }
+}
