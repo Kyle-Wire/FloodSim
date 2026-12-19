@@ -23,6 +23,8 @@ const st = JSON.parse(project.inputs.steadyTest), zone = (summary.grid?.epsg ?? 
 const added = [];
 if (project.inputs.polyEdge !== 'wall') added.push('the project does not have polyEdge "wall"');
 if (summary.solver?.polyEdge !== 'wall') added.push('summary.json does not record solver.polyEdge "wall" (the walls were not applied)');
+// EXP-2026-144 A3: a held side must have been applied (summary solver.heldSide, with cells)
+if (project.inputs.heldSide && !(summary.solver?.heldSide === project.inputs.heldSide && summary.solver?.heldSideCells > 0)) added.push(`heldSide ${project.inputs.heldSide} not applied (summary.json solver.heldSide ${summary.solver?.heldSide ?? 'none'}, cells ${summary.solver?.heldSideCells ?? 0})`);
 // the max depth grid (ESRI ASCII, row 0 north)
 const asc = fs.readFileSync(path.join(rd, 'max_depth.asc'), 'utf8').split(/\s+/), h = {}; let p = 0;
 while (/^[a-z]/i.test(asc[p])) { h[asc[p].toLowerCase()] = +asc[p + 1]; p += 2; }

@@ -1553,6 +1553,19 @@ function outletFor(r, c, F, mask) {
   return { cells, series, L, side, g: o.g, how: o.how, entered: Number($('outLen').value) > 0, reach: o.reach ? { sections: o.reach.sections.length, depth: o.reach.depth } : null };
 }
 /** The downstream gauge's recorded level and discharge over the storm (a historic storm only). → { g, level: [[t, m]], flow: [[t, m³/s]], how } | null */
+/** FloodSim/EXP-2026-144 A3, hidden input heldSide (north|south|east|west): that box side's open edge cells (inside the area,
+ *  not walls) join the stage cells, so they are held at the outlet's own fixed level too (a tidal lowland the area meets
+ *  there; a free outfall where the ground is above it). Needs a fixed outlet level (outStage); unset = as before. */
+function withHeldSide(stageCells, c, mask, outlet, quiet = false) {
+  const side = $('heldSide')?.value || ''; if (!side) return stageCells;
+  if (outlet?.fixed == null) { if (!quiet) log('Held side: needs a fixed downstream level (outStage); not used', 'warn'); return stageCells; }
+  const have = new Set(stageCells ?? []), add = [], { nx, ny } = c;
+  const n = side === 'east' || side === 'west' ? ny : nx, at = (p) => (side === 'west' ? p * nx : side === 'east' ? p * nx + nx - 1 : side === 'north' ? p : (ny - 1) * nx + p);
+  for (let p = 0; p < n; p++) { const k = at(p); if (mask[k] && !have.has(k)) add.push(k); }
+  if (!quiet) log(`Held side: the ${side} edge's ${add.length.toLocaleString()} open cells are held at ${outlet.fixed.toFixed(2)} m NAVD88 too (input heldSide)`, 'ok');
+  c.heldSideCells = add.length;
+  const out = [...(stageCells ?? []), ...add]; if (stageCells?.gaps) out.gaps = stageCells.gaps; return out;
+}
 async function prepareOutlet() {
   const site = $('outGauge').value.trim(), st = currentStorm(), fixed = $('outStage').value.trim() === '' ? NaN : Number($('outStage').value);
   // a level held at the edge all storm (a boundary test, or a pond or lake the stream runs into): no gauge needed
@@ -2046,6 +2059,7 @@ function ensureSolver() {
     else log(`River outlet: the ${o.side} edge (${o.cells.length} cells) holds ${o.g.name}'s level carried ${(o.L / 1000).toFixed(2)} km up the river${o.reach ? ` through ${o.reach.sections} lidar cross-sections` : o.entered ? '' : ' (straight-line distance; enter the river length if it bends)'}: ` +
       `${o.series.v[0].toFixed(2)} m NAVD88 at the start, ${o.series.v[pk].toFixed(2)} m at its crest (gauge ${o.series.down[pk].toFixed(2)} m + ${(o.series.v[pk] - o.series.down[pk]).toFixed(2)} m at ${Math.round(o.series.q[pk]).toLocaleString()} m³/s)`, 'ok', 'USGS NWIS');
   } else if (stageCells && run.outletReady) log('River outlet: not used with a tide on the edges (the solver holds one external level)', 'warn');
+  stageCells = withHeldSide(stageCells, c, mask, run.outlet);
   run.stageCells = stageCells?.length ?? 0;
   run.stageGaps = stageCells?.gaps ?? null;
   if (stageCells?.length && $('stageHead')?.checked) log('Water level on the edge: inflow drops by its velocity head (test input stageHead)', 'ok');
@@ -2340,6 +2354,7 @@ async function warmUp(r) {
   if (!entries.length) return;
   const storm = currentStorm(); let stageCells = stageEdgeCells(c, F, mask, storm); // the tide (or a river outlet) held at its level at the storm's start
   if (!stageCells) { r.outlet = outletFor(r, c, F, mask); stageCells = r.outlet?.cells; }
+  stageCells = withHeldSide(stageCells, c, mask, r.outlet, true);
   const s = new GPUSolver(device, { nx: c.nx, ny: c.ny, dx: F, z: c.z, mask, manning: c.manning, inlets: entries.flatMap(e => e.cells), sink: c.inside?.map(v => 1 - v), stageCells, stageHead: $('stageHead')?.checked || undefined, stageEdge: $('stageEdge')?.checked || undefined,
     bc: sideBC(stageCells?.length), hdry: 1e-5, hfront: 1e-3, dtDry: 2 });
   if (stageCells?.length) s.setStage(stageAt(storm, 0));
@@ -4789,7 +4804,7 @@ async function runFiles() {
     resume: { at: run.resumedAt ?? null },
     // the solver options and the steady-flow fill as run (plan A15 settle history, hour by hour), kept here and not only
     // in the forcing fingerprint, which summary.json stores as hashes
-    solver: { thinFilm: !!run.thinFilm, implicitFriction: !!run.thinFilm, stepFlux: !!run.thinFilm && !run.solver?.lts, lts: !!run.solver?.lts, sides: run.sides ?? 'free', ...(run.outfall ? { outfall: run.outfall } : {}), ...(run.c?.polyWall != null ? { polyEdge: 'wall', polyWallCells: run.c.polyWall, ...(run.c.polySinks != null ? { polySinkCells: run.c.polySinks } : {}) } : {}), ...(run.bridgeLoss ? { bridgeLoss: { K: run.bridgeLoss.K, bridges: run.bridgeLoss.bridges, cells: run.bridgeLoss.cells } } : {}) },
+    solver: { thinFilm: !!run.thinFilm, implicitFriction: !!run.thinFilm, stepFlux: !!run.thinFilm && !run.solver?.lts, lts: !!run.solver?.lts, sides: run.sides ?? 'free', ...(run.outfall ? { outfall: run.outfall } : {}), ...(run.c?.polyWall != null ? { polyEdge: 'wall', polyWallCells: run.c.polyWall, ...(run.c.polySinks != null ? { polySinkCells: run.c.polySinks } : {}), ...(run.c.heldSideCells != null ? { heldSide: $('heldSide')?.value, heldSideCells: run.c.heldSideCells } : {}) } : {}), ...(run.bridgeLoss ? { bridgeLoss: { K: run.bridgeLoss.K, bridges: run.bridgeLoss.bridges, cells: run.bridgeLoss.cells } } : {}) },
     steadyFill: run.warm ? { hours: run.warm.hours, volumeInM3: Math.round(run.warm.volumeIn), ...(run.warm.settle ? { settle: run.warm.settle } : {}) } : null,
     forcing: run.record?.forcing ?? CMP.fingerprint(forcingRecord(run)), utilityData: utilityData(), drainSettings: run.record ? run.record.drainSettings : drainSettings(), commit: run.record?.commit ?? appCommit, ...(run.record ? (run.record.codeChanged ? { codeChanged: run.record.codeChanged } : {}) : appChanged.length ? { codeChanged: appChanged } : {}), grids: run.record ? Object.fromEntries(Object.entries(CMP.GRIDS).map(([k, v]) => [`grids/${k}.f32`, v])) : null,
     books: run.record?.books ?? null, validation: run.record?.validation ?? null, inflow: run.record?.inflow ?? null, ponds: run.record?.ponds ?? null, cso: run.record?.cso ?? null, controlLines: run.record?.lines.map(l => ({ id: l.id, name: l.name, volumeM3: l.volume, plusM3: l.plus, minusM3: l.minus, faces: l.faces, ...(l.endDepth ? { endDepthM: l.endDepth } : {}), ...CMP.lineStats(l) })) ?? null,

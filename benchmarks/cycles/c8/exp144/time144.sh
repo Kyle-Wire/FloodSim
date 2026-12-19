@@ -7,7 +7,7 @@
 # outlet side; written to <timing>/setup.json. No level read.
 #   SPARC_RUN_ID=<runs.py new ...> [TCAP=<s>, default 900; Kyle raised the timing cap 18:23Z] bash benchmarks/cycles/c8/exp144/time144.sh <site>
 [ -n "$SPARC_RUN_ID" ] || { echo "SPARC_RUN_ID missing"; exit 2; }
-SITE=$1; case "$SITE" in 01467048|01410784) ;; *) echo "site 01467048 or 01410784"; exit 2;; esac
+SITE=$1; case "$SITE" in 01467048|01410784) ;; 01480015) [ -n "$HELD" ] || { echo "01480015 needs HELD=1 (A3)"; exit 2; };; *) echo "site 01467048, 01410784 or 01480015 with HELD=1"; exit 2;; esac
 export SPARC_EXP=${SPARC_EXP:-FloodSim/EXP-2026-144} SPARC_LIVE_LOG=/c/Users/kylew/sparc-live/logs/Flood--$SPARC_RUN_ID.log
 export SPARC_PYTHON=/c/Python314/python.exe FLOODSIM_PYTHON=C:/Python314/python.exe FLOODSIM_OSM_DIR=C:/Users/kylew/sparc-data/osm
 [ -n "$USGS_API_KEY" ] || . /c/Users/kylew/rt2-runner/key.sh
@@ -23,7 +23,7 @@ commit() { local wt=$L/wt; git fetch -q origin $BR; rm -rf $wt; git worktree add
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && for i in 1 2 3 4; do git push -q origin HEAD:refs/heads/$BR && exit 0
     git fetch -q origin $BR && git rebase -q FETCH_HEAD; sleep $((i*15)); done; exit 1 ) || say "PUSH FAILED"; git worktree remove --force $wt; }
 say "EXP-2026-144 timing $SITE start: $(git rev-parse --short HEAD); [1/3] build"
-RUN_TAG=time node $X/build144.mjs --site $SITE > $L/build.log 2>&1; r=$?; cat $L/build.log >> $SPARC_LIVE_LOG
+RUN_TAG=time node $X/build144.mjs --site $SITE ${HELD:+--held} ${GROW:+--grow $GROW} > $L/build.log 2>&1; r=$?; cat $L/build.log >> $SPARC_LIVE_LOG
 proj=$(grep -a '^PROJECT ' $L/build.log | sed 's/^PROJECT //'); [ $r -eq 0 ] && [ -n "$proj" ] || { say "build failed (rc $r)"; say "rc=4"; exit 4; }
 cp $L/build.log $D/build.log
 say "[2/3] idle-host check"; idle=0; w=0

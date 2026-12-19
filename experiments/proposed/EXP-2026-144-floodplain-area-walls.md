@@ -143,3 +143,24 @@ grow unset = the A1 plan). GPU after that only on Kyle's typed raise: one scored
 - Prediction (A2: 70 % within 0.15 m; cells 8.3-9.0 M) right. Walls + a wider area also closed EXP-120's step-1 side loss.
 - Item 6(c), the Red Clay blind run: Red Clay has no qualifying area plan (EXP-144 item 4 ringLow 746; EXP-2026-145 outfall
   below the tide), so it does not run. Next design: hold the tidal edge at tide level (stage cells on the polygon edge).
+
+### A3 (19 Dec 2026 ~02:00Z, before any Red Clay GPU; no level read): Red Clay with its tidal edge held at the tide
+Kyle typed 01:44:37Z "go for it. double your budget" (answering the plan to hold Red Clay's tidal edge at tide level) and
+01:45:14Z "raise EXP-2026-144 total cap to 15 GPU h" (recorded on THE-COW). This is item 6(c), the Red Clay blind run, now that
+6(b) passed. EXP-2026-145 showed a free outfall is wrong there (pad-cut ground down to -0.12 m, below the 0.97 m MHHW tide).
+1. **App (opt-in; unset = as now).** Hidden input `heldSide` (north|south|east|west): that box side's open edge cells (inside
+   the area; walls stay walls) join the stage cells and are held at the outlet's own fixed level (outStage). No numerics
+   change: the solvers' existing stage-edge boundary, in both solvers, used on one more side. Logged; summary.json records
+   solver.heldSide and heldSideCells. Needs a fixed outlet level, else ignored with a warning.
+2. **Builder (opt-in).** `RT_AREA_HELD=pad`: the box side nearest the pad-cut low ring points (A1 (a): ground below the
+   level, fill stopped at the pad) is cut at the first of them, so all of them sit on or beyond that side, and the project
+   gets heldSide = that side. Reported: side, points, ground range, metres cut, distance from the gauge to the cut.
+3. **Switch-off.** RT_AREA_HELD unset: Red Clay and Sicklerville equal their A1 plans, Pennypack g100 its A2 plan; npm test.
+4. **Plan qualifies** on item 4's checks (ringLow 0 after the cut, ring 0 self-crossings, <= 20 M cells) plus: the held side
+   is a side of its own (not Red Clay's north inflow, White Clay's west inflow or the south outlet); the cut >= 1,500 m from
+   the gauge. One plan, nothing else tried; if it fails, Red Clay stays "no clean test exists" with these designs.
+5. **GPU** (under the 15 h cap): one timing run, then one scored blind run with item 6's triggers unchanged (outlet section
+   < 90 % of both inflows = NOT SCORED: water leaving by the held side bypasses the outlet section) plus check144's new check
+   that heldSide was applied; then the independent verifier once, EXP-124 band80. Red Clay's gauge is spent then.
+6. **Prediction.** Held side east, ground at the cut ~-0.1 to 6.6 m, cut ~2-3 km from the gauge; plan 9-12 M cells. On the
+   GPU the held side takes < 10 % of the inflow at every step (60 %), so the run scores; if scored, inside band80 (75 %).

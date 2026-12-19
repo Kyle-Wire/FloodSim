@@ -907,6 +907,10 @@ Catonsville and Elkridge gauges).
   of each point open as sinks, a free outfall where the area meets low ground the water could go on to; `summary.json` then
   also carries `solver.polySinkCells`. The builder's `RT_AREA_OUTFALL=pad` lists the ring points where the fill stopped at
   its pad on ground below the flood level.
+  A hidden input `heldSide` (north, south, east or west; EXP-2026-144 A3) holds that box side's open edge cells at the
+  outlet's own fixed level (`outStage`) too, with the solvers' existing stage boundary: a tidal lowland the area meets on a
+  second side. `summary.json` records `solver.heldSide` and `heldSideCells`. The builder's `RT_AREA_HELD=pad` cuts the box
+  side nearest the pad-cut low ground there and sets it.
 - **Steady-test gauge cells** (`steadyGaugeCells`, `src/waterlevels.js`). A steady-flow test reads its gauge from the
   named river's mapped cells within 60 m. Where that mapped line passes farther than 60 m from the gauge, it reads the
   200 lowest model cells within 50 m instead, nearest first, keeping those over 10 cm deep as before. Before 4 Dec 2026 such a
