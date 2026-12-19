@@ -1,0 +1,5 @@
+{"exp":"FloodSim/EXP-2026-146 A1 (c), Piedmont fallback curve, cloud, 19 Dec 2026; no gauge level, no comparison with e",
+ "curve":{"source":"Clune, J.W., Chaplin, J.J., White, K.E., 2018 (ver. 1.1 2020), Comparison of regression relations of bankfull discharge and channel geometry for the glaciated and nonglaciated settings of Pennsylvania and southern New York, USGS SIR 2018-5066, fig. 6D noncarbonate","url":"https://pubs.usgs.gov/sir/2018/5066/sir20185066.pdf","meanDepthFt":"0.91*DAmi2^0.321","R2":0.73,"note":"bankfull MEAN depth; no SE given in the report"},
+ "sites":[{"id":"01467048","areaKm2":129.0,"DAmi2":49.8,"DbfMeanM":0.97,"demChannelDepthBankMinusLowM":2.35},
+          {"id":"01480015","areaKm2":135.7,"DAmi2":52.4,"DbfMeanM":0.99,"demChannelDepthBankMinusLowM":3.95}],
+ "caution":"D_bf is a mean depth; the DEM figure is bank minus channel low (a maximum). They are not comparable as written: see A1 second correction."}

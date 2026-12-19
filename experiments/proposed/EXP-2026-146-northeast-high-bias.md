@@ -64,3 +64,11 @@ Manasquan NJ_NE6County_B23 have no published point clouds, so no day). Candidate
   The curves are Cinotto 2003 (Piedmont) and Krstolic & Chaplin 2007 (Coastal Plain). If a report can't be opened, use
   Clune, Chaplin & White 2018 (USGS SIR 2018-5066, noncarbonate setting incl. Cinotto's Piedmont data):
   D = 0.91·DA^0.321 ft (DA mi², R² 0.73). It is opened and cited, and serves the Piedmont pair only.
+- **A1 second correction, 19 Dec ~17:20Z, before any comparison with e.** Inputs seen so far: the DEM depth (1f5ae48) and the
+  Piedmont fallback D_bf of about 1 m (bankfull146-piedmont-fallback.json). The regional curve gives bankfull MEAN depth, while
+  bank minus low is a MAXIMUM depth, so (c) as written would compare a mean with a maximum. Fixed rule:
+  - DEM mean depth = the mean of (bank − ground) over the gauge-section cells within W_bf/2 of the channel low;
+  - carve = max(0, D_bf − DEM mean depth).
+  A carve of 0 at a site means the lidar channel is already as deep as the regional curve says. The pass line is unchanged.
+  The RC's "bank" (highest cell within 35 m) can pick a valley wall: at Manasquan the left side is 12.3 m vs 3.66 m. The
+  lower bank is used, as the rule already says.
