@@ -13,7 +13,11 @@ import { toUTM } from '../../../../src/geo.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2), opt = (k) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : null; };
 const proj = argv[0], run = opt('run'), out = opt('out');
-const r = spawnSync(process.execPath, [path.resolve(here, '..', '..', 'c6', 'exp124', 'check.mjs'), proj, '--run', run, '--out', out, '--stage', 'p3'], { encoding: 'utf8' });
+// EXP-2026-144 A3: a two-inflow project (Red Clay, steadyTest.inflow2) runs c8/exp143/check143.mjs (check.mjs unchanged, then its
+// outlet share judged against both inflows), as EXP-2026-143 did; one inflow runs check.mjs as before
+const twoIn = (() => { try { return !!JSON.parse(JSON.parse(fs.readFileSync(path.join(process.env.FLOODSIM_PROJECTS || path.join(homedir(), 'Documents', 'FloodSim Projects'), proj, 'project.json'), 'utf8')).inputs.steadyTest).inflow2; } catch { return false; } })();
+const r = twoIn ? spawnSync(process.execPath, [path.resolve(here, '..', 'exp143', 'check143.mjs'), proj, '--run', run, '--out', out], { encoding: 'utf8' })
+  : spawnSync(process.execPath, [path.resolve(here, '..', '..', 'c6', 'exp124', 'check.mjs'), proj, '--run', run, '--out', out, '--stage', 'p3'], { encoding: 'utf8' });
 process.stdout.write(r.stdout ?? ''); process.stderr.write(r.stderr ?? '');
 const f = path.join(out, 'p3-tools.json'); if (!fs.existsSync(f)) { console.log('check144: check.mjs wrote no p3-tools.json'); process.exit(r.status || 1); }
 const t = JSON.parse(fs.readFileSync(f, 'utf8'));

@@ -9,8 +9,9 @@
 # per site; no level read here (the independent verifier scores).
 #   SPARC_RUN_ID=<runs.py new ... --exp FloodSim/EXP-2026-144> NEED=<s> CAP=<s> LEFT=<s> bash benchmarks/cycles/c8/exp144/exp144.sh <site>
 #   EXP-2026-144 A2: GROW=<m> rebuilds with --grow <m> (the "area g<m>" project).
+#   EXP-2026-144 A3: HELD=1 with site 01480015 (Red Clay, TEST): --held build, check144 runs check143 (both inflows).
 [ -n "$SPARC_RUN_ID" ] || { echo "SPARC_RUN_ID missing"; exit 2; }
-id=$1; case "$id" in 01467048|01410784) ;; *) echo "site 01467048 or 01410784"; exit 2;; esac
+id=$1; case "$id" in 01467048|01410784) ;; 01480015) [ -n "$HELD" ] || { echo "01480015 needs HELD=1 (A3)"; exit 2; };; *) echo "site 01467048, 01410784 or 01480015 with HELD=1"; exit 2;; esac
 need=${NEED:-}; [ -n "$need" ] && [ -n "$CAP" ] && [ -n "$LEFT" ] || { echo "NEED=<s>, CAP=<s> and LEFT=<s> (from the EXP-144 timing) are required"; exit 2; }
 [ "$CAP" -le "$LEFT" ] || { echo "CAP $CAP s is over the $LEFT s left of Kyle's 3.0 GPU h"; exit 2; }
 [ -n "$RESUME" ] || [ "$CAP" -le $(( need * 3 / 2 )) ] || { echo "CAP $CAP s is over 1.5 x NEED ($need s)"; exit 2; }
@@ -20,7 +21,7 @@ export SPARC_PYTHON=/c/Python314/python.exe FLOODSIM_PYTHON=C:/Python314/python.
 [ -n "$USGS_API_KEY" ] || . /c/Users/kylew/rt2-runner/key.sh
 FS=${FS:-/c/Users/kylew/FloodSim-c7}; cd $FS || exit 9
 CHI=${CHI:-/c/Users/kylew/Desktop/CHI-runner}; BR=${BR:-claude/project-thread-mls5pz}
-X=benchmarks/cycles/c8/exp144; G=${GROW:+-g$GROW}; D=$X/$id/scored$G; L=/c/Users/kylew/sparc-live/logs/exp144/$id-scored$G${RESUME:+-resume}; P="$HOME/Documents/FloodSim Projects"; mkdir -p $L/tmp $D
+X=benchmarks/cycles/c8/exp144; G=${GROW:+-g$GROW}${HELD:+-held}; D=$X/$id/scored$G; L=/c/Users/kylew/sparc-live/logs/exp144/$id-scored$G${RESUME:+-resume}; P="$HOME/Documents/FloodSim Projects"; mkdir -p $L/tmp $D
 export TEMP="$(cygpath -w $L/tmp)" TMP="$(cygpath -w $L/tmp)"
 say() { echo "$(date -u +%FT%TZ)  $*" >> $SPARC_LIVE_LOG; }
 used() { cat $L/used.s 2>/dev/null || echo 0; }
@@ -39,7 +40,7 @@ say "queue: CHI wait_for_gpu.sh gpu_queue only"
 # No pre-start guard (EXP-144): the run starts and, at its cap, is filed as a paused partial with its checkpoint kept.
 run1() { local log=$L/$id.p3.log t0 base pid r mt="" since m age g1 g2 g3
   if [ -n "$RESUME" ]; then proj=$(cat $L/project 2>/dev/null); [ -d "$P/$proj/runs/_checkpoint" ] || { say "[1/1] no checkpoint in $proj"; return 1; }; say "[1/1] resume $proj from runs/_checkpoint (not rebuilt)"
-  else RUN_TAG=scored node $X/build144.mjs --site $id ${GROW:+--grow $GROW} > $L/build.log 2>&1 || { say "[1/1] build failed: $(tail -1 $L/build.log)"; return 1; }; cat $L/build.log >> $SPARC_LIVE_LOG
+  else RUN_TAG=scored node $X/build144.mjs --site $id ${HELD:+--held} ${GROW:+--grow $GROW} > $L/build.log 2>&1 || { say "[1/1] build failed: $(tail -1 $L/build.log)"; return 1; }; cat $L/build.log >> $SPARC_LIVE_LOG
   proj=$(grep -a '^PROJECT ' $L/build.log | sed 's/^PROJECT //'); echo "$proj" > $L/project; [ -d "$P/$proj" ] || { say "[1/1] project $proj not found"; return 1; }; fi
   local idle=0 w=0 cpu; while [ $w -lt 1800 ]; do cpu=$(powershell.exe -NoProfile -Command "[math]::Round(((Get-Counter '\\Processor(_Total)\\% Processor Time' -SampleInterval 5 -MaxSamples 12).CounterSamples.CookedValue | Measure-Object -Average).Average)" | tr -dc '0-9')
     say "[1/1] idle-host check: CPU ${cpu:-?} % over 60 s"; if [ -n "$cpu" ] && [ "$cpu" -lt 25 ]; then idle=1; break; fi; sleep 120; w=$((w+180)); done
