@@ -53,3 +53,14 @@ Manasquan NJ_NE6County_B23 have no published point clouds, so no day). Candidate
 - **Pass line, replacing item 4's first clause:** Spearman of e vs (b) or (c) >= 0.8 over the 4 DEV sites, AND the T1 Manning
   forecast within ±40 % of e at Pennypack and Red Clay. The rest is unchanged: gate, compressor term, DEV-only GPU proposal,
   Pennypack down >= 0.5 m, no site below -0.3 m.
+- **A1 correction, 19 Dec ~17:05Z, before any computation.** There is no "EXP-102 bank pick": EXP-102 used regional widths,
+  not a bank read off the DEM. That was my wording error. The bank rule is fixed here. Along the run's own gauge-section line
+  (the "gauge section" faces in the run's control lines), on that run's 2 m solver ground:
+  - channel low = the minimum ground;
+  - each bank = the maximum ground within W_bf/2 + 20 m of the low on that side, where W_bf comes from the same report's
+    bankfull width curve;
+  - bank = the lower of the two banks;
+  - DEM channel depth = bank − channel low.
+  The curves are Cinotto 2003 (Piedmont) and Krstolic & Chaplin 2007 (Coastal Plain). If a report can't be opened, use
+  Clune, Chaplin & White 2018 (USGS SIR 2018-5066, noncarbonate setting incl. Cinotto's Piedmont data):
+  D = 0.91·DA^0.321 ft (DA mi², R² 0.73). It is opened and cited, and serves the Piedmont pair only.
