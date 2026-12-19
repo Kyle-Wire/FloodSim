@@ -5,7 +5,7 @@
 cd "$(dirname "$0")"
 exec > >(tee "run144-log-a3.txt") 2>&1
 rc_all=0
-cmp() { node -e 'const fs=require("fs"),[a,b]=process.argv.slice(1).map(f=>JSON.parse(fs.readFileSync(f,"utf8")));const ok=a.boxCells===b.boxCells&&a.totalH===b.totalH&&a.area?.ringLow===b.area?.ringLow&&a.area?.reachCells===b.area?.reachCells&&!b.area?.held;console.log(`${ok?"PASS":"FAIL"}  switch-off ${process.argv[3]}: ${b.boxCells} = ${a.boxCells} cells, ringLow ${b.area?.ringLow} = ${a.area?.ringLow}, no held block`);process.exit(ok?0:4)' "$1" "$2" "$3"; }
+cmp() { node -e 'const fs=require("fs"),[a,b]=process.argv.slice(1,3).map(f=>JSON.parse(fs.readFileSync(f,"utf8")));const ok=a.boxCells===b.boxCells&&a.totalH===b.totalH&&a.area?.ringLow===b.area?.ringLow&&a.area?.reachCells===b.area?.reachCells&&!b.area?.held;console.log(`${ok?"PASS":"FAIL"}  switch-off ${process.argv[3]}: ${b.boxCells} = ${a.boxCells} cells, ringLow ${b.area?.ringLow} = ${a.area?.ringLow}, no held block`);process.exit(ok?0:4)' "$1" "$2" "$3"; }
 RUN_TAG=s147 node build144.mjs --site 01480015 --dry > /dev/null 2>&1; cmp build144-01480015-a1.json build144-01480015-s147.json "Red Clay" || rc_all=4
 RUN_TAG=s147 node build144.mjs --site 01410784 --dry > /dev/null 2>&1; cmp build144-01410784-a1.json build144-01410784-s147.json "Sicklerville" || rc_all=4
 RUN_TAG=s147 node build144.mjs --site 01467048 --grow 100 --dry > /dev/null 2>&1; cmp build144-01467048-g100-a2.json build144-01467048-g100-s147.json "Pennypack g100" || rc_all=4
