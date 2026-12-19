@@ -1,1 +1,122 @@
-{"site":"01467048","stage":"p3","run":null,"failure":2,"notScored":["tool failure 2"]}
+{
+ "experiment": "FloodSim/EXP-2026-124",
+ "stage": "p3",
+ "run": "2026-12-18_201504",
+ "project": "RT-3 01467048 A area g100",
+ "site": "01467048",
+ "commit": "25b97a7c148a",
+ "gaugeCellsFile": true,
+ "gaugeCellsWithin50m": 45,
+ "usedGaugeCellsWithin50m": 45,
+ "steady": "all steps steady",
+ "setup": "ok",
+ "entry": [
+  "Pennypack Creek"
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "qIn": 227.384,
+   "qGauge": 227.417,
+   "qOutlet": 227.418,
+   "outletShareOfInflow": 1.0001,
+   "gaugeShare": 1.0001,
+   "wetCells": 45,
+   "deepCells": 45,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 8
+  },
+  {
+   "step": 2,
+   "qIn": 120.095,
+   "qGauge": 120.168,
+   "qOutlet": 120.168,
+   "outletShareOfInflow": 1.0006,
+   "gaugeShare": 1.0006,
+   "wetCells": 45,
+   "deepCells": 45,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 8
+  },
+  {
+   "step": 3,
+   "qIn": 63.43,
+   "qGauge": 63.55,
+   "qOutlet": 63.582,
+   "outletShareOfInflow": 1.0024,
+   "gaugeShare": 1.0019,
+   "wetCells": 45,
+   "deepCells": 45,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true,
+   "driftMm": 0,
+   "samples": 8
+  }
+ ],
+ "frames": {
+  "rule": "EXP-2026-123",
+  "readings": 790,
+  "firstIntervalS": 100,
+  "medianSpacingS": 80,
+  "maxGapS": 106,
+  "ok": true,
+  "gapsOver3x": 0,
+  "gapsInReadWindows": 0
+ },
+ "books": {
+  "rain": 0,
+  "inflow": 8679203.665651113,
+  "infil": 0,
+  "outflow": 9297346.74437656,
+  "outfalls": null,
+  "stored": 310002.10637340724,
+  "underdrain": 0,
+  "outletsOffsite": 0,
+  "roofs": 0,
+  "sanitary": 0,
+  "initial": 928156.9013514722,
+  "pipesStart": 0,
+  "pipesEnd": 0,
+  "gapM3": 11.716252617246937,
+  "gapShareOfInflow": 0.0000012195079528385296,
+  "surfaceRel": -0.0000012195079528385296,
+  "within03pct": true,
+  "outflowShareOfWaterIn": 0.9677316344625602
+ },
+ "edge": {
+  "rimCells": 8124,
+  "wetOver": 0.05,
+  "inflow": 0,
+  "outlet": 49,
+  "side": 0,
+  "sideMaxDepthM": 0,
+  "sideNearestGaugeM": null,
+  "sideDeepest": null
+ },
+ "planEdgeLowCount": 14,
+ "p2RuleOnThisRun": {
+  "pass": true,
+  "why": null
+ },
+ "notScored": [],
+ "wallClockS": 1307.6101000000237,
+ "simulatedS": 63000,
+ "exp144": {
+  "rule": "EXP-2026-144 item 6(b)",
+  "polyEdge": "wall",
+  "polyWallCells": 1195458,
+  "sides": "closedOut",
+  "wallContactNearGauge": 0,
+  "wallContactAt": []
+ }
+}

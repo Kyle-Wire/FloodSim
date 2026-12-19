@@ -1,0 +1,51 @@
+7:28:06 PM  RT-3 01467048 A area g100: opening
+7:28:06 PM  RT-3 01467048 A area g100: fillK 64 (default)
+7:28:22 PM    layer: DEM 4,920 × 1,760 at 1 mnative # m lidar · DE_DelawareValley_HD_2015, PA_17County_D24
+7:28:22 PM    layer: 8,589 buildings, 1,213 road segmentsOpenStreetMap contributors, ODbL
+7:28:22 PM    layer: NLCD 2021 land cover → Manning’s n, impervious %
+7:28:22 PM    layer: 62 soil map units → infiltrationB/D, B, urban/none, C
+7:28:22 PM    layer: Terrain conditioned103.84 ha buildings as walls · 103.12 ha streets (lidar curbs kept as surveyed) · 3 mapped culverts linked · 10 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments,
+7:28:22 PM  RT-3 01467048 A area g100: checkpoint every 3 min
+7:28:22 PM  RT-3 01467048 A area g100: Run clicked
+7:32:07 PM    No NOAA Atlas 14 estimates here: design storms come from the site recordAtlas 14 request failed (502)
+7:32:07 PM    4 culverts through a fill with no mapped size (# m assumed under # m of fill, Wooden Bridge Run)The model will pond water behind these until it spills. Give the crossing its culvert or bridge opening (Infrastructure 
+7:32:07 PM    Opened project RT-3 01467048 A area g100saved 
+7:32:07 PM    River inflow: steady-flow test at Pennypack Creek: 227.38 m³/s for 350 min, 120.09 m³/s for 350 min, 63.43 m³/s for 350 minbenchmarks/rating
+7:32:07 PM    Fill: 1 of 11.67 h at 227.384 m³/s (818,128 m³ in)
+7:33:37 PM    Fill: 2 of 11.67 h at 227.384 m³/s (1,636,712 m³ in)
+7:35:07 PM    Fill: 3 of 11.67 h at 227.384 m³/s (2,455,301 m³ in)
+7:36:37 PM    Fill: 4 of 11.67 h at 227.384 m³/s (3,273,905 m³ in)
+7:38:37 PM    Fill: 5 of 11.67 h at 227.384 m³/s (4,092,614 m³ in)
+7:40:07 PM    Fill: 6 of 11.67 h at 227.384 m³/s (4,911,316 m³ in)
+7:41:37 PM    Fill: 7 of 11.67 h at 227.384 m³/s (5,730,018 m³ in)
+7:43:37 PM    Fill: 8 of 11.67 h at 227.384 m³/s (6,548,719 m³ in)
+7:45:07 PM    Fill: 9 of 11.67 h at 227.384 m³/s (7,367,420 m³ in)
+7:46:37 PM    Fill: 10 of 11.67 h at 227.384 m³/s (8,185,404 m³ in)
+7:50:07 PM    Fill: 11 of 11.67 h at 227.384 m³/s (9,003,306 m³ in)
+7:53:37 PM    Settled after 11.67 h of fill
+7:53:37 PM    Fill: 11.67 h at 227.384 m³/s before the steps (9,551,300 m³ in, 1437.9 s)
+7:53:37 PM    model time 0.3 h
+7:54:37 PM    model time 1.1 h
+7:56:07 PM    model time 2.2 h
+7:56:37 PM    Checkpoint at 2:15 of the run: 61 MB in 3.6 s
+7:57:37 PM    model time 3.3 h
+7:58:37 PM    model time 4.0 h
+7:59:37 PM    Checkpoint at 4:30 of the run: 61 MB in 3.6 s
+8:00:07 PM    model time 5.1 h
+8:01:38 PM    model time 6.2 h
+8:02:38 PM    Checkpoint at 6:47 of the run: 61 MB in 3.6 s
+8:04:08 PM    model time 8.2 h
+8:05:08 PM    model time 9.0 h
+8:05:38 PM    Checkpoint at 9:16 of the run: 61 MB in 3.5 s
+8:06:38 PM    model time 10.3 h
+8:07:38 PM    model time 11.1 h
+8:08:38 PM    Checkpoint at 11:47 of the run: 61 MB in 3.5 s
+8:09:08 PM    model time 12.3 h
+8:10:08 PM    model time 13.2 h
+8:11:08 PM    model time 14.1 h
+8:11:38 PM    Checkpoint at 14:26 of the run: 60 MB in 3.4 s
+8:13:38 PM    model time 16.3 h
+8:14:38 PM    model time 17.2 h
+8:15:08 PM    Checkpoint at 17:10 of the run: 60 MB in 3.5 s
+8:15:38 PM  RT-3 01467048 A area g100: filed 2026-12-18_201504
+8:15:38 PM  queue done

@@ -1,0 +1,69 @@
+{
+ "experiment": "FloodSim/EXP-2026-124",
+ "run": "2026-12-18_201504",
+ "note": "rt2/score.mjs levels per step, measurements left out; model levels for the independent verifier (not compared here)",
+ "steady": "all steps steady",
+ "setup": "ok",
+ "levels": [
+  {
+   "q": 227.41705700325315,
+   "qIn": 227.384,
+   "gaugeShare": 1.0001,
+   "z": 11.633,
+   "spread": [
+    11.621,
+    11.642
+   ],
+   "wetCells": 45,
+   "samples": 8,
+   "driftMm": 0,
+   "qGauge": 227.417,
+   "qOutlet": 227.418,
+   "outletShare": 1.0001,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true
+  },
+  {
+   "q": 120.16758268259156,
+   "qIn": 120.095,
+   "gaugeShare": 1.0006,
+   "z": 10.646,
+   "spread": [
+    10.629,
+    10.655
+   ],
+   "wetCells": 45,
+   "samples": 8,
+   "driftMm": 0,
+   "qGauge": 120.168,
+   "qOutlet": 120.168,
+   "outletShare": 1.0006,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true
+  },
+  {
+   "q": 63.55042663875036,
+   "qIn": 63.43,
+   "gaugeShare": 1.0019,
+   "z": 9.921,
+   "spread": [
+    9.892,
+    9.933
+   ],
+   "wetCells": 45,
+   "samples": 8,
+   "driftMm": 0,
+   "qGauge": 63.55,
+   "qOutlet": 63.582,
+   "outletShare": 1.0024,
+   "steady": true,
+   "steadyLevel": true,
+   "steadyFlow": true,
+   "rising": true
+  }
+ ]
+}
