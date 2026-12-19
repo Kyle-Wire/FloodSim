@@ -32,7 +32,7 @@ crossing.
 
 ### A1 (19 Dec 2026, before the scripted run; written after an unscripted preview, so NOT blind)
 What was seen: a read of the four runs' saved ground and top-step water grids against Kyle's photos (no new run, nothing
-committed). Pennypack: model creek open under Rhawn St, the trail bridge (~22 m wide vs ~20 m measured) and Welsh Rd; water
+committed). Pennypack: model creek open under Rhawn St, the trail bridge and Welsh Rd; water
 drops only a few cm through each; Rhawn St deck-line ground only 0.1-0.2 m above the channel either side (prediction 2 already
 looks wrong for Pennypack). Red Clay: at the second road bridge (Mitch Rd, ~75 m below the gauge) the model channel pinches
 ~20 m -> ~10 m and the water steps down ~0.4 m. Sicklerville: model ground ~0.5 m high under Williamstown Rd, ~0.6 m backwater
