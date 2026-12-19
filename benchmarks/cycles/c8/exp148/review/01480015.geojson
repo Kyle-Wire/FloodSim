@@ -1,0 +1,101 @@
+{
+ "type": "FeatureCollection",
+ "name": "01480015 review spots",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -75.639944,
+     39.71575
+    ]
+   },
+   "properties": {
+    "layer": "review",
+    "number": 1,
+    "title": "At the gauge",
+    "question": "The model reads high here. In the photo: does a bridge cross the creek at the gauge? About how wide is the creek bank to bank, here and just downstream? A creek this size is usually about 27 m wide.",
+    "from": "gauge",
+    "kind": "model",
+    "source": "EXP-147 / EXP-148, model ground and OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -75.643641,
+     39.710722
+    ]
+   },
+   "properties": {
+    "layer": "review",
+    "number": 2,
+    "title": "Flat water 500-1000 m below the gauge",
+    "question": "The model's water goes flat for 500 m here, as if something holds it back. In the photo, is there a dam, weir, bridge, rapids or a narrowing across the creek? If so, what?",
+    "from": "flat water surface 500-1000 m below the gauge (bed drop 0.69 m over ~20 m (weir/riffle/step))",
+    "kind": "model",
+    "source": "EXP-147 / EXP-148, model ground and OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -75.649874,
+     39.701799
+    ]
+   },
+   "properties": {
+    "layer": "review",
+    "number": 3,
+    "title": "Weir (from OpenStreetMap)",
+    "question": "OpenStreetMap shows a weir here, but the model has no weir. Can you see it in the photo (a line of white water or a low wall across the creek)?",
+    "from": "OSM dam/weir: weir",
+    "kind": "model",
+    "source": "EXP-147 / EXP-148, model ground and OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -75.645531,
+     39.721798
+    ]
+   },
+   "properties": {
+    "layer": "review",
+    "number": 4,
+    "title": "Blocked stream: Calf Run (side stream, lower priority)",
+    "question": "The model's ground blocks this stream here, so water ponds 9.4 m deep behind it. In the photo, is there a pipe, culvert or bridge that lets the stream through (a road or path crossing the stream)?",
+    "from": "ponding 9.4 m behind a rise on Calf Run (build list)",
+    "kind": "model",
+    "source": "EXP-147 / EXP-148, model ground and OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -75.643187,
+     39.708089
+    ]
+   },
+   "properties": {
+    "layer": "review",
+    "number": 5,
+    "title": "Blocked stream: Back Channel (side stream, lower priority)",
+    "question": "The model's ground blocks this stream here, so water ponds 1.0 m deep behind it. In the photo, is there a pipe, culvert or bridge that lets the stream through (a road or path crossing the stream)?",
+    "from": "ponding 1.0 m behind a rise on Back Channel (build list)",
+    "kind": "model",
+    "source": "EXP-147 / EXP-148, model ground and OSM"
+   }
+  }
+ ]
+}

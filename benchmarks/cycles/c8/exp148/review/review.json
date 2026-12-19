@@ -1,0 +1,65 @@
+{
+ "01467048": [
+  {
+   "number": 1,
+   "title": "At the gauge",
+   "question": "The model reads high here. In the photo: does a bridge cross the creek at the gauge? About how wide is the creek bank to bank, here and just downstream? A creek this size is usually about 26 m wide."
+  }
+ ],
+ "01480015": [
+  {
+   "number": 1,
+   "title": "At the gauge",
+   "question": "The model reads high here. In the photo: does a bridge cross the creek at the gauge? About how wide is the creek bank to bank, here and just downstream? A creek this size is usually about 27 m wide."
+  },
+  {
+   "number": 2,
+   "title": "Flat water 500-1000 m below the gauge",
+   "question": "The model's water goes flat for 500 m here, as if something holds it back. In the photo, is there a dam, weir, bridge, rapids or a narrowing across the creek? If so, what?"
+  },
+  {
+   "number": 3,
+   "title": "Weir (from OpenStreetMap)",
+   "question": "OpenStreetMap shows a weir here, but the model has no weir. Can you see it in the photo (a line of white water or a low wall across the creek)?"
+  },
+  {
+   "number": 4,
+   "title": "Blocked stream: Calf Run (side stream, lower priority)",
+   "question": "The model's ground blocks this stream here, so water ponds 9.4 m deep behind it. In the photo, is there a pipe, culvert or bridge that lets the stream through (a road or path crossing the stream)?"
+  },
+  {
+   "number": 5,
+   "title": "Blocked stream: Back Channel (side stream, lower priority)",
+   "question": "The model's ground blocks this stream here, so water ponds 1.0 m deep behind it. In the photo, is there a pipe, culvert or bridge that lets the stream through (a road or path crossing the stream)?"
+  }
+ ],
+ "01408029": [
+  {
+   "number": 1,
+   "title": "At the gauge",
+   "question": "The model reads high here. In the photo: does a bridge cross the creek at the gauge? About how wide is the creek bank to bank, here and just downstream? A creek this size is usually about 15 m wide."
+  },
+  {
+   "number": 2,
+   "title": "Flat water 500-800 m below the gauge",
+   "question": "The model's water goes flat for 300 m here, as if something holds it back. A bridge is listed here. In the photo, does the creek get narrower at the bridge, or is there a weir or rapids?"
+  },
+  {
+   "number": 3,
+   "title": "Flat water 1100-1400 m below the gauge",
+   "question": "The model's water goes flat for 300 m here, as if something holds it back. In the photo, is there a dam, weir, bridge, rapids or a narrowing across the creek? If so, what?"
+  },
+  {
+   "number": 4,
+   "title": "Blocked stream: Manasquan River",
+   "question": "The model's ground blocks this stream here, so water ponds 0.7 m deep behind it. In the photo, is there a pipe, culvert or bridge that lets the stream through (a road or path crossing the stream)?"
+  }
+ ],
+ "01410784": [
+  {
+   "number": 1,
+   "title": "At the gauge",
+   "question": "The model reads high here. In the photo: does a bridge cross the creek at the gauge? About how wide is the creek bank to bank, here and just downstream? A creek this size is usually about 9 m wide."
+  }
+ ]
+}

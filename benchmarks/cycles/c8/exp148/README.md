@@ -87,3 +87,10 @@ Caveats:
 - Every profile is the highest step only (max_wse).
 - The held edge is derived from the mask.
 - OSM data (c) OpenStreetMap contributors, ODbL.
+
+## Review sheet for Kyle (`review/`, run FLOOD-PHL-20261219-0034, `review148.py`)
+
+`review/review-<site>.png` is one page per site. It shows only the spots that need a human look at the aerial photo, each with
+one plain question: at the gauge (a bridge? how wide is the creek?), the flat-water reaches, the OSM weir, and the blocked
+streams. Spots are ordered by priority. `review/<site>.geojson` holds the same spots, and `review/review.json` holds the
+questions. Where the creek runs under tree canopy in the leaf-on photo, "can't tell" is a fine answer.
