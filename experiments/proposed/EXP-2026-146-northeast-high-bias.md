@@ -72,3 +72,16 @@ Manasquan NJ_NE6County_B23 have no published point clouds, so no day). Candidate
   A carve of 0 at a site means the lidar channel is already as deep as the regional curve says. The pass line is unchanged.
   The RC's "bank" (highest cell within 35 m) can pick a valley wall: at Manasquan the left side is 12.3 m vs 3.66 m. The
   lower bank is used, as the rule already says.
+
+## Result (19 Dec 2026, CPU; inputs 514a2eb, 1f5ae48, ce398b6, e33304d; Kyle typed OK for the PDFs and stage pull)
+- (a) flight-day water depth (2 sites): Red Clay 0.21 m, Sicklerville 0.16 m above the lidar channel low. The lidar hid ~0.2 m.
+- (c) regional bankfull mean depth: Cinotto 2003 Piedmont 0.912·A^0.339 ft (R² 0.72); Krstolic & Chaplin 2007 Coastal Plain
+  1.145·A^0.273 ft (R² 0.87). D_bf vs DEM mean depth gives carves of Pennypack 0, Red Clay 0, Manasquan 0 (<= 0.11 in band) and
+  Sicklerville 0.33 m (0.10-0.68).
+- Pass line: Spearman of e (+1.43 / +0.62 / +0.20 / +0.17) vs carve (c) = -0.77, and vs (b) = n/a (flight-day flow at only 2
+  sites). T1 forecast: a zero carve at Pennypack and Red Clay gives 0 m against e 1.43 / 0.62. **FAIL.**
+- Per item 4, **the high bias is not mainly missing bed depth**: the lidar channel is already deeper than the regional bankfull
+  depth at 3 of 4 gauges. No carve GPU proposal, and no compressor carve term. Prediction (rank match, >= 50 % at the high sites)
+  WRONG.
+- Post hoc only (not a lead; n 4, no gate): e ranks with the model's own DEM channel mean depth (Spearman 0.80).
+- Next: roughness and floodplain n (EXP-147 proposal), CPU first: a level-vs-n sensitivity on each DEV site's own section.
