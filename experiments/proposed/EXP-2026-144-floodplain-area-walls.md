@@ -199,3 +199,18 @@ named after seeing a result; that is why it is Kyle's call and gets an independe
    (NOT SCORED) and Red Clay stays "no clean test exists" with these designs.
 3. **Then** the independent verifier once, EXP-124 band80, as for Pennypack/Sicklerville. Red Clay's gauge is spent then.
 4. **Prediction.** Review confirms (i) and (a)-(d) (85 %); if scored, inside band80 (70 %).
+
+### 19 Dec 2026, A4 independent review (fresh Python, raw data f1379677, files scored-held/review-a4/; no level read)
+- (i) CONFIRMED: the outlet line (faces i 6-1844, 78-144 m north of the south edge) leaves a 10 m gap at its west end (i 1-5)
+  beside White Clay's inflow cells (i 1-2, j 1156-1169); a flood fill with the line as barrier reaches the outlet cells from all
+  28 White Clay cells. East-end gap 494 m, dry.
+- (a) not judged (taken as check.mjs reported). (b) PASS: -711 m3 = -0.0043 % of inflow. (c) PASS: held-edge leak bound
+  0.013-0.063 m3/s (limit 5.74); max held-edge speed 0.00046 m/s.
+- (d) FAIL AS WRITTEN: only 310 of the south edge's 2,088 open cells are outlet stage cells (the cells at or below 0.97 m);
+  889 other south-edge cells are wet (to 2.1 m/s). My A4 wording assumed the whole south edge was the outlet. Code: with
+  sides closed (summary solver.sides "closed", map.js ~2099) every non-stage edge face is a wall, so those cells are not an exit;
+  the saved files cannot show the faces shut. Correction to the A3 note: the 1,099 wet "side" cells are 204 held + 889
+  non-outlet south cells, not the held edge alone.
+- Also seen: 383 mask-0 cells near the two inflow entries with run-max depth to 5.5 m and zero speed (unexplained; export mask
+  vs run mask, or masked cells holding water).
+- Per A4 item 2 the A3 verdict (NOT SCORED) stands unless Kyle decides otherwise; card to Kyle. Gauge still unread.
