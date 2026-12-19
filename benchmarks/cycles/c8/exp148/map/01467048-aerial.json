@@ -1,0 +1,32 @@
+{
+ "site": "01467048",
+ "project": "RT-3 01467048 A area g100",
+ "bounds": {
+  "south": 40.0425731,
+  "west": -75.0411259,
+  "north": 40.0619664,
+  "east": -74.9788929
+ },
+ "bounds_note": "image is in Web Mercator (EPSG:3857); these lon/lat are its exact corners, so place it as a Mercator image overlay",
+ "bbox_3857": [
+  -8353539.9273418775,
+  4872130.821828557,
+  -8346612.17427145,
+  4874951.15783413
+ ],
+ "margin_m": 200,
+ "size_px": [
+  2400,
+  977
+ ],
+ "service": "USGSImageryOnly (USGS The National Map)",
+ "source_url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-8353539.9273418775%2C4872130.821828557%2C-8346612.17427145%2C4874951.15783413&bboxSR=3857&imageSR=3857&size=2400%2C977&format=jpg&f=image",
+ "licence": "public domain (USGS / USDA)",
+ "image_date": "not reported per pixel by the service",
+ "service_copyright": "USDA, USGS The National Map: Orthoimagery. Data refreshed June, 2024.v1.2",
+ "service_description": "USGS Imagery Only is a tile cache base map service of orthoimagery in The National Map visible to the 1:9,028 zoom scale. Orthoimagery data are typically high resolution aerial images that combine the visual attributes of an aerial photograph with the spatial accuracy and reliability of a planimetric map. USGS digital orthoimage resolution may vary from 6 inches to 1 meter. In the former resolutio",
+ "downloaded_utc": "2026-12-19T17:37:36+00:00",
+ "bytes": 1026717,
+ "recompressed_quality": null,
+ "fallback_errors": []
+}

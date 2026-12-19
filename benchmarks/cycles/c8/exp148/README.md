@@ -80,7 +80,7 @@ Layers:
 | 01408029.geojson | 69 kB |
 | 01410784.geojson | 60 kB |
 
-**Aerial photos: not downloaded.** They wait on Kyle's own OK.
+**Aerial photos** (Kyle OK 19 Dec 17:34Z; run FLOOD-PHL-20261219-0033, `aerial148.py`): `map/<site>-aerial.jpg` (USGS The National Map USGSImageryOnly, public domain; 2400 px long side, Web Mercator, model box + 200 m) with `<site>-aerial.json` (lon/lat bounds S W N E, source URL, service). The service reports no per-image date.
 
 Caveats:
 - The channel cells are found by snapping to the lowest cell near the OSM line.
