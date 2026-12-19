@@ -1,7 +1,7 @@
 // FloodSim map app: draw an area → fetch open data → build a 1 m model → run the GPU solver → live 2D depth on a
 // satellite basemap → export a 3D package. Expects the global `maplibregl` and the dev server's /api/fetch proxy.
 import { GPUSolver } from '../src/solver-gpu.js';
-import { gridFromLonLatBox, fromUTM, polygonCells, insideRing } from '../src/geo.js';
+import { gridFromLonLatBox, fromUTM, polygonCells, insideRing, geometryCells } from '../src/geo.js';
 import { fetchDEM, fetchOSM, fetchNLCD, fetchSoils, NLCD_COLORS, NLCD_NAMES, toCells } from '../src/ingest.js';
 import { buildFine, coarsen, coarseIds, hillshade, roofConnections, roofRouting, MANNING_ROAD } from '../src/terrain.js';
 import { applyDesign, floodedBuildings, resolvedValues, hashFine, withValues, designVariables } from '../src/design.js';
@@ -4104,6 +4104,15 @@ function carveBathymetry(m, mode, sv) {
   // cycle 1 F2 (steadyTest.channelN 'jarrett'): channel n rising with the river's own water-surface slope (src/roughness.js),
   // R = the carved channel's mean depth; the land-cover table's n is kept to restore when the switch is off
   if (m.f.manning0) m.f.manning.set(m.f.manning0);
+  // FloodSim/EXP-2026-152 (steadyTest.channelN 'mask' + channelMask, a lon/lat (Multi)Polygon): a measured channel
+  // footprint (lidar water + bank toe) replaces the BED-3 one; same roughness rule as G3, openDecks above does not see it
+  const maskN = sd?.channelN === 'mask' && sd?.channelMask ? geometryCells(fine, sd.channelMask) : null;
+  if (maskN) {
+    m.f.manning0 ??= Float64Array.from(m.f.manning);
+    const nCh = +(sd.channelNValue ?? 0.035); let cells = 0, was = 0, inside = 0;
+    for (let k = 0; k < maskN.length; k++) if (maskN[k]) { inside++; if (m.f.manning[k] > nCh) { was += m.f.manning[k]; m.f.manning[k] = nCh; cells++; } }
+    log(`Channel roughness (EXP-2026-152 measured mask): ${inside.toLocaleString()} mask cells, ${cells.toLocaleString()} set to n ${nCh} (land cover gave them a mean n ${cells ? (was / cells).toFixed(3) : '—'})`, 'ok', 'USGS 3DEP lidar channel mask; NLCD open-water n');
+  }
   if (chanN && bfMask) {
     m.f.manning0 ??= Float64Array.from(m.f.manning);
     const nCh = +(sd.channelNValue ?? 0.035); let cells = 0, was = 0;

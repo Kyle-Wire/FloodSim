@@ -2,7 +2,7 @@
 //   node tests/run-phase1-tests.mjs          (add --live to also hit the real 3DEP / OSM / SSURGO services)
 import proj4 from 'proj4';
 import { inflateSync } from 'node:zlib';
-import { toUTM, fromUTM, GridRef, gridFromLonLatBox, insideRing, polygonCells } from '../src/geo.js';
+import { toUTM, fromUTM, GridRef, gridFromLonLatBox, insideRing, polygonCells, geometryCells } from '../src/geo.js';
 import { fillRings, strokeLine, coarsen, roofRouting, buildFine } from '../src/terrain.js';
 import { downscaleDepth } from '../src/downscale.js';
 import { zip, crc32, png16, exr, buildingsGLB } from '../src/export.js';
@@ -445,6 +445,13 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
     for (let k = 0; k < got.length; k++) { const i = k % gx, j = (k / gx) | 0; cnt++; if (got[k] !== (insideRing(g.x0 + (i + 0.5) * F, g.y1 - (j + 0.5) * F, pts) ? 1 : 0)) bad++; }
   }
   check('polygonCells = insideRing cell for cell (scanline)', bad === 0, `${bad} of ${cnt.toLocaleString()} cells differ`);
+  // geometryCells (EXP-2026-152): a MultiPolygon with a hole = outer minus hole, OR'd with a second polygon; empty -> zeros
+  { const sq = (a, b, c, d) => [[a, b], [c, b], [c, d], [a, d], [a, b]], mx = (w + e) / 2, my = (s + n) / 2;
+    const outer = sq(w, s, mx, n), hole = sq(w + (mx - w) / 4, s + (n - s) / 4, mx - (mx - w) / 4, n - (n - s) / 4), right = sq(mx, s, e, my);
+    const got = geometryCells(g, { type: 'MultiPolygon', coordinates: [[outer, hole], [right]] }, 2);
+    const want = polygonCells(g, outer, 2).map((v, k) => (v ^ polygonCells(g, hole, 2)[k]) | polygonCells(g, right, 2)[k]);
+    const same = got.every((v, k) => v === want[k]), holeIn = polygonCells(g, hole, 2).some((v, k) => v && got[k]);
+    const none = geometryCells(g, null, 2); check('geometryCells: holes cut, polygons OR\'d, none = zeros', same && !holeIn && none.length === got.length && !none.some(v => v), `${got.reduce((a, b) => a + b, 0)} cells`); }
 }
 
 if (process.argv.includes('--live')) {

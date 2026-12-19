@@ -118,3 +118,18 @@ export function polygonCells(grid, ring, F = grid.dx) {
   }
   return m;
 }
+
+/**
+ * Cells of `grid` inside a GeoJSON Polygon or MultiPolygon (lon/lat): 1 inside, 0 outside. Each polygon is the even-odd
+ * XOR of its rings (holes cut out), polygons are OR'd. FloodSim/EXP-2026-152: a measured channel mask as a footprint.
+ */
+export function geometryCells(grid, geom, F = grid.dx) {
+  const polys = geom?.type === 'Polygon' ? [geom.coordinates] : geom?.type === 'MultiPolygon' ? geom.coordinates : [];
+  let out = null;
+  for (const rings of polys) {
+    let p = null;
+    for (const ring of rings) { if (!(ring?.length > 2)) continue; const m = polygonCells(grid, ring, F); if (!p) p = m; else for (let k = 0; k < p.length; k++) p[k] ^= m[k]; }
+    if (!p) continue; if (!out) out = p; else for (let k = 0; k < out.length; k++) out[k] |= p[k];
+  }
+  return out ?? new Uint8Array(Math.round(grid.nx * grid.dx / F) * Math.round(grid.ny * grid.dx / F));
+}

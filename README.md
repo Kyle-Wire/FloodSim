@@ -481,6 +481,12 @@ rivers at the flight-day water surface; the channel below is missing. The estima
   With `steadyTest.bedStem` set to the NHD main stem as `[[lon, lat], …]` (A6c), the stem is the main channel's
   line. It is never sized below the largest nearby inflow entry. OSM points within 40 m of it are dropped, so an OSM
   line drawn off the channel is not carved. Sandbox S1d is `s1d.mjs`.
+- **Measured channel roughness (FloodSim/EXP-2026-152, experimental, `steadyTest.channelN: "mask"` with
+  `steadyTest.channelMask` = a GeoJSON Polygon or MultiPolygon in lon/lat; unset = unchanged).** A 30 m land-cover pixel
+  over a wooded creek gives the channel forest or wetland n (0.10-0.12). With the switch, the cells inside a measured
+  channel outline (for example lidar water plus bank toe, benchmarks/review/channel-masks) get `min(n,
+  steadyTest.channelNValue ?? 0.035)`. Nothing is carved and nothing else changes. `geometryCells` in `src/geo.js` cuts
+  holes even-odd and joins polygons (tests/run-phase1-tests.mjs).
 - **Surveyed bed where it exists** (`src/topobathy.js`, `src/tiff.js`). NOAA's National Bathymetric Source publishes
   BlueTopo: gridded hydrographic surveys of navigable water, such as harbours, estuaries and tidal rivers. It comes in
   2–16 m tiles, on NAVD88 in the lower 48.
