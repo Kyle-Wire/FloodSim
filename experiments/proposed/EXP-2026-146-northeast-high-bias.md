@@ -41,3 +41,15 @@ All four are high. The leading cause from cycles 2-3 (EXP-101/102/104) is the be
 Clay and Manasquan move from spent TEST to DEV: the carve rule is fit and checked on all four sites (Pennypack, Sicklerville,
 Red Clay, Manasquan), with leave-one-site-out reported. The pass line in the addition above applies to all four: Pennypack moves
 down >= 0.5 m, and no site ends below -0.3 m. Any score on these four is DEV. The final grade needs fresh in-region gauges.
+
+### A1 (19 Dec 2026 ~17:00Z, before any depth or e comparison; inputs only seen: flight dates, c8/exp146 514a2eb)
+T0 found a flight day at only 2 of 4 gauges (Red Clay 6 Apr 2014, Sicklerville 22 Apr 2015; Pennypack PA_17County_D24 and
+Manasquan NJ_NE6County_B23 have no published point clouds, so no day). Candidate (a) can't rank 4 sites. Change:
+- **(a)** stays, but only as a 2-site check (Red Clay, Sicklerville), reported, not part of the pass line.
+- **New (c), gauge-free for all 4:** bankfull depth from a published regional curve, D_bf = a·A^b (A = drainage area from rt1
+  areaKm2). Use the Piedmont curve for Pennypack and Red Clay, and the Coastal Plain curve for Manasquan and Sicklerville. Use
+  the USGS/state reports, opened and cited in T0 with their ± band. Carve depth = D_bf minus the DEM's channel depth below bank
+  at the gauge cell (from the run's own grid; bank = the EXP-102 bank pick).
+- **Pass line, replacing item 4's first clause:** Spearman of e vs (b) or (c) >= 0.8 over the 4 DEV sites, AND the T1 Manning
+  forecast within ±40 % of e at Pennypack and Red Clay. The rest is unchanged: gate, compressor term, DEV-only GPU proposal,
+  Pennypack down >= 0.5 m, no site below -0.3 m.
