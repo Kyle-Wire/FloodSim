@@ -1,0 +1,38 @@
+{
+ "site": "01480015",
+ "method": "lidar water at flight + bank toe (<= flight level + 0.75 m), gaps filled, clipped to 17.8 m from the line",
+ "stations": 247,
+ "median_channel_width_m": 17.0,
+ "p10_p90_channel_width_m": [
+  10.0,
+  24.0
+ ],
+ "share_gap_filled": 0.25,
+ "mask_area_m2": 41384,
+ "gauge_station": {
+  "s_m": 1155.0,
+  "lon": -75.640285,
+  "lat": 39.715672,
+  "ws_flight_m": 2.26,
+  "water_width_m": 0,
+  "bank_h_m": 3.5,
+  "bankfull_width_m": 18,
+  "bankfull_depth_m": 3.46,
+  "bank_level_m": 5.76,
+  "edge_hit": false,
+  "model_n_on_line": 0.05,
+  "bridge": true,
+  "bank_h_smooth_m": 3.85,
+  "bank_level_smooth_m": 6.06,
+  "gap_filled": true,
+  "mask_width_m": 13
+ },
+ "grid": {
+  "crs": "EPSG:32618",
+  "x0": 444491.0,
+  "y0": 4395399.0,
+  "nx": 1399,
+  "ny": 1880,
+  "res_m": 1
+ }
+}
