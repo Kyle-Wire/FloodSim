@@ -25,3 +25,14 @@ All four are high. The leading cause from cycles 2-3 (EXP-101/102/104) is the be
 5. **Cost.** CPU only, under 1 h, DEV only plus spent rows labelled spent. No gauge is read for scoring.
 
 **Manasquan rescore question (for the coordinator / Kyle).** Manasquan's TEST look was spent by the EXP-139 verifier (18 Dec). Rescoring it on the EXP-144 walled-area layout would be a second look at data already seen. Under the test ledger that is spent data and not a blind test: it could show the layout reproduces +0.20 m (like the Pennypack/Sicklerville item 6(b) DEV checks), but it can't count as a fresh exam. Red Clay is spent in the same way now.
+
+**Added 19 Dec 16:40Z, before any result (Kyle asked for recommendations; coordinator notes).**
+- Prior forecast to score against: the compressor record's G36 bed-survey probe forecast (gridzip-lab physics/sweep38/
+  calibration.py): a full carve (K = 1) gains 0.08 m; a partial carve (K ~ 0.4) gains 0.52 m (0.14-1.06). The G1 full carve failed
+  before, and G3 roughness partly stands in for the missing bed, so any carve rule is set jointly with channel n, not alone.
+- After T0-T1: write the carve depth as a gridzip-lab compressor domain term (flight-day depth and a regional bankfull
+  hydraulic-geometry depth from drainage area, with a ± range), fit on DEV only (Pennypack, Sicklerville). Run the lead through
+  physlib.residuals.gate (group = site) before any GPU proposal. A compression gain is a screen, never proof.
+- GPU proposal (to Kyle on a card): one rule for both DEV sites; pass = Pennypack moves down from +1.43 m by >= 0.5 m AND
+  Sicklerville stays >= -0.3 m (no over-dig, EXP-104's failure). Fresh blind gauges: re-screen the in-region gauges that failed
+  EXP-116-119/139 stage 1 only for leaks, on the EXP-144 walled-area layout (CPU).
