@@ -1,0 +1,20 @@
+{
+ "epsg": 32618,
+ "solverGrid": {
+  "nx": 2116,
+  "ny": 1232,
+  "cellM": 2,
+  "x0_west_m": 443608,
+  "y1_north_m": 4397104,
+  "cellCentre": "x = x0 + (i + 0.5) * cellM, y = y1 - (j + 0.5) * cellM",
+  "rowCol": "j = 0 is the north row, i = 0 is the west column; cell index k = j * nx + i"
+ },
+ "runGrids1m": {
+  "nx": 4232,
+  "ny": 2464,
+  "xll_m": 443608.0,
+  "yll_m": 4394640.0,
+  "cellM": 1.0,
+  "sampledAt": "each 2 m solver cell centre"
+ }
+}
