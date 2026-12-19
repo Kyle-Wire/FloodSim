@@ -164,3 +164,17 @@ Kyle typed 01:44:37Z "go for it. double your budget" (answering the plan to hold
    that heldSide was applied; then the independent verifier once, EXP-124 band80. Red Clay's gauge is spent then.
 6. **Prediction.** Held side east, ground at the cut ~-0.1 to 6.6 m, cut ~2-3 km from the gauge; plan 9-12 M cells. On the
    GPU the held side takes < 10 % of the inflow at every step (60 %), so the run scores; if scored, inside band80 (75 %).
+
+### 19 Dec 2026, Red Clay A3 blind run (run FLOOD-PHL-20261219-0007, 2db3b20 = app code of a5bfcfb, project "RT-3 01480015 A join tide area held", run 2026-12-19_003752, outputs 4caff15): NOT SCORED, gauge not read
+- rc=0, ALL_DONE 05:38:21Z; GPU 9,314 s (cap 20,000). EXP-144 total ~28,000 s = ~7.8 of 15 GPU h (Kyle typed 01:45:14Z).
+- check.mjs: steps steady, setup ok, books -0.00344 %, frames ok (907 readings), land cover ok. Edge wet cells: inflow 0,
+  outlet 295, side 1,099 (the held east edge). Its outlet triggers count Red Clay's inflow only (168-195 %), so check143 rules.
+- check144: polyEdge wall 727,974 cells, sides closed, 0 wet cells against the wall within 1,000 m of the gauge; heldSide east,
+  720 cells (applied).
+- **check143: outlet section passes 66.8 / 70.9 / 77.5 % of both inflows** (steps 1-3; scale 1.516) = NOT SCORED on all three
+  (item 6 trigger, unchanged: < 90 % of both inflows; EXP-124's 5 % rule). With the books closed, the 22-33 % missing leaves
+  through the held east edge: the creeks spill into the below-tide lowland and out the held side, not past the gauge.
+- Prediction (held side < 10 % of the inflow, 60 %) WRONG. Plan prediction (east, 9-12 M cells) right.
+- Per A3 item 4/5: Red Clay stays **"no clean test exists"** with these designs. Its gauge is NOT spent (levels.json filed,
+  unopened). Next idea (not yet a rule): find where on the east edge the water leaves (CPU, no level read), then hold only the
+  stretch the tide really enters by and wall the rest.
