@@ -1,0 +1,17 @@
+# FloodSim/EXP-2026-148: where the model's channel n comes from, and what the Red Clay strip is (T0-T1, CPU, DEV)
+
+Proposed 19 Dec 2026 from EXP-2026-147's two post hoc finds. Standing approval applies (CPU, < 1 h, DEV only).
+1. **Question.** (A) In each of the four DEV runs, which n do the channel cells at the gauge section get, and from which
+   input: NLCD class → table (src/terrain.js) or a channel rule? (B) What is Red Clay's raised strip about 1.2 km below the gauge:
+   an OSM bridge or road, lidar bridge-deck points, or fill? Does FloodSim's stream-crossing/culvert handling see it?
+2. **Prediction.** (A) Channel cells take the forest or woody-wetland table n, because the channel is under canopy in NLCD.
+   That gives 0.06-0.10, about 2x a natural channel. (B) It is a road bridge whose deck stayed in the DEM; OSM has the road
+   but it is not tagged bridge=yes or the crossing finder missed it.
+3. **Test.** (A) Read the n grid and NLCD class at the gauge-section cells, and trace the code path. Then a T1 Manning
+   recompute with channel cells (inside W_bf from EXP-146) set to 0.035 and 0.045 (WSP 2339 gravel/cobble), floodplain
+   unchanged. (B) OSM ways crossing the strip (Geofabrik DE/PA extract on THE-COW), the lidar point classes if the tiles are
+   cached, the build log's crossing list, and an aerial/terrain picture of the spot.
+4. **Pass line.** (A) Lead if channel cells' n comes from land cover AND the T1 recompute with 0.035-0.045 lowers the level at
+   the gauge by >= 50 % of e at >= 2 of Pennypack/Red Clay/Manasquan without going below -0.3 m. (B) Lead if the strip is an
+   identified crossing with an opening the model lacks. Leads go through residuals.gate and then to a GPU card (DEV, Kyle).
+5. **Cost.** CPU, < 1 h. No fresh gauge is read.
