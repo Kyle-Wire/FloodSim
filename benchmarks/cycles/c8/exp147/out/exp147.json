@@ -1,0 +1,574 @@
+{
+ "experiment": "FloodSim/EXP-2026-147",
+ "items": "3(i)-(iii)",
+ "commit": "fa6535b",
+ "run_id": null,
+ "bucket": "DEV (all four, coordinator 2b0c632)",
+ "uncertainty": {
+  "n": "x(1 +- 0.2) (assumed: the proposal states no n uncertainty)",
+  "ground": "+- 0.15 m (lidar)",
+  "flow": "+- 5 %"
+ },
+ "observed_from": "verifier residual tables already committed (no new USGS read)",
+ "sites": [
+  {
+   "site": "01467048",
+   "name": "Pennypack Creek",
+   "project": "RT-3 01467048 A area g100",
+   "run": "2026-12-18_201504",
+   "run_id": "FLOOD-PHL-20261218-0027",
+   "e_median_m": 1.43,
+   "section": {
+    "faces": 501,
+    "low_m": 7.235,
+    "n_at_low": 0.045,
+    "n_median_within_15m_of_low": 0.045,
+    "n_share_of_wet_width_by_value_at_top_step": {
+     "0.016": 0.032,
+     "0.0245": 0.013,
+     "0.0415": 0.012,
+     "0.0425": 0.013,
+     "0.045": 0.208,
+     "0.0475": 0.007,
+     "0.05": 0.105,
+     "0.0625": 0.007,
+     "0.08": 0.012,
+     "0.1": 0.442,
+     "0.11": 0.007,
+     "0.12": 0.142
+    },
+    "n_values_on_section": [
+     0.016,
+     0.0233,
+     0.0245,
+     0.0318,
+     0.033,
+     0.0378,
+     0.0402,
+     0.0415,
+     0.0425,
+     0.045,
+     0.0475,
+     0.05
+    ],
+    "width_m": 797.2
+   },
+   "steps": [
+    {
+     "q_m3s": 227.417,
+     "model_level_m": 11.633,
+     "observed_level_m": 10.109,
+     "observed_fit_rows": 9,
+     "observed_fit_rse_m": 0.009,
+     "e_step_m": 1.524,
+     "observed_extrapolated": false,
+     "observed_depth_over_section_low_m": 2.874,
+     "k_on_n": 0.342,
+     "n_conveyance_weighted": 0.0768,
+     "n_needed": 0.0263,
+     "wet_width_m": 226.5,
+     "slope_for_model_level": 0.0002878,
+     "budget_dh_m": {
+      "n_plus20": 0.308,
+      "n_minus20": -0.371,
+      "flow_plus5": 0.082,
+      "flow_minus5": -0.086,
+      "ground": 0.15
+     },
+     "budget_var_share": {
+      "n": 0.82,
+      "ground": 0.13,
+      "flow": 0.04
+     },
+     "n_minus20_over_e": 0.24
+    },
+    {
+     "q_m3s": 120.168,
+     "model_level_m": 10.646,
+     "observed_level_m": 9.204,
+     "observed_fit_rows": 23,
+     "observed_fit_rse_m": 0.086,
+     "e_step_m": 1.442,
+     "observed_extrapolated": false,
+     "observed_depth_over_section_low_m": 1.969,
+     "k_on_n": 0.278,
+     "n_conveyance_weighted": 0.0698,
+     "n_needed": 0.0194,
+     "wet_width_m": 169.2,
+     "slope_for_model_level": 0.0002892,
+     "budget_dh_m": {
+      "n_plus20": 0.256,
+      "n_minus20": -0.288,
+      "flow_plus5": 0.066,
+      "flow_minus5": -0.068,
+      "ground": 0.15
+     },
+     "budget_var_share": {
+      "n": 0.75,
+      "ground": 0.2,
+      "flow": 0.04
+     },
+     "n_minus20_over_e": 0.2
+    },
+    {
+     "q_m3s": 63.55,
+     "model_level_m": 9.921,
+     "observed_level_m": 8.57,
+     "observed_fit_rows": 9,
+     "observed_fit_rse_m": 0.126,
+     "e_step_m": 1.351,
+     "observed_extrapolated": false,
+     "observed_depth_over_section_low_m": 1.335,
+     "k_on_n": 0.25,
+     "n_conveyance_weighted": 0.0585,
+     "n_needed": 0.0146,
+     "wet_width_m": 151.3,
+     "slope_for_model_level": 0.0002687,
+     "budget_dh_m": {
+      "n_plus20": 0.205,
+      "n_minus20": -0.239,
+      "flow_plus5": 0.054,
+      "flow_minus5": -0.056,
+      "ground": 0.15
+     },
+     "budget_var_share": {
+      "n": 0.69,
+      "ground": 0.27,
+      "flow": 0.04
+     },
+     "n_minus20_over_e": 0.18
+    }
+   ],
+   "k_median": 0.278,
+   "profile": {
+    "path_len_m": 2292.1,
+    "ws_slope_overall": 0.00199,
+    "bed_slope_overall": 0.00182,
+    "wse_source": "max_wse: the run envelope (its highest step)",
+    "flat_reaches": [],
+    "flat_within_2km_rough_backwater_m": [],
+    "nbi_error": null,
+    "n_bridges_in_box": 2,
+    "flat_rule": "200 m window with water-surface slope < max(1e-4, 0.3 x the overall water-surface slope); rough backwater = (overall slope - reach slope) x reach length, for reaches starting within 2 km"
+   }
+  },
+  {
+   "site": "01480015",
+   "name": "Red Clay Creek",
+   "project": "RT-3 01480015 A join tide area held",
+   "run": "2026-12-19_003752",
+   "run_id": "FLOOD-PHL-20261219-0007",
+   "e_median_m": 0.62,
+   "section": {
+    "faces": 1094,
+    "low_m": 1.966,
+    "n_at_low": 0.045,
+    "n_median_within_15m_of_low": 0.045,
+    "n_share_of_wet_width_by_value_at_top_step": {
+     "0.016": 0.157,
+     "0.0245": 0.01,
+     "0.0305": 0.002,
+     "0.033": 0.056,
+     "0.04": 0.097,
+     "0.0415": 0.012,
+     "0.0425": 0.003,
+     "0.045": 0.134,
+     "0.0475": 0.016,
+     "0.0488": 0.002,
+     "0.05": 0.429,
+     "0.07": 0.003,
+     "0.08": 0.004,
+     "0.1": 0.061,
+     "0.12": 0.013
+    },
+    "n_values_on_section": [
+     0.016,
+     0.0233,
+     0.0245,
+     0.0305,
+     0.0318,
+     0.033,
+     0.0378,
+     0.04,
+     0.0415,
+     0.0425,
+     0.045,
+     0.0475
+    ],
+    "width_m": 2025.2
+   },
+   "steps": [
+    {
+     "q_m3s": 45.593,
+     "model_level_m": 4.699,
+     "observed_level_m": 3.844,
+     "observed_fit_rows": 11,
+     "observed_fit_rse_m": 0.116,
+     "e_step_m": 0.855,
+     "observed_extrapolated": false,
+     "observed_depth_over_section_low_m": 1.879,
+     "k_on_n": 0.406,
+     "n_conveyance_weighted": 0.0663,
+     "n_needed": 0.0269,
+     "wet_width_m": 182.8,
+     "slope_for_model_level": 5.014e-05,
+     "budget_dh_m": {
+      "n_plus20": 0.189,
+      "n_minus20": -0.233,
+      "flow_plus5": 0.051,
+      "flow_minus5": -0.054,
+      "ground": 0.15
+     },
+     "budget_var_share": {
+      "n": 0.68,
+      "ground": 0.28,
+      "flow": 0.04
+     },
+     "n_minus20_over_e": 0.27
+    },
+    {
+     "q_m3s": 88.175,
+     "model_level_m": 5.345,
+     "observed_level_m": 4.738,
+     "observed_fit_rows": 18,
+     "observed_fit_rse_m": 0.081,
+     "e_step_m": 0.607,
+     "observed_extrapolated": false,
+     "observed_depth_over_section_low_m": 2.773,
+     "k_on_n": 0.535,
+     "n_conveyance_weighted": 0.0635,
+     "n_needed": 0.034,
+     "wet_width_m": 403.3,
+     "slope_for_model_level": 4.974e-05,
+     "budget_dh_m": {
+      "n_plus20": 0.162,
+      "n_minus20": -0.205,
+      "flow_plus5": 0.044,
+      "flow_minus5": -0.046,
+      "ground": 0.15
+     },
+     "budget_var_share": {
+      "n": 0.63,
+      "ground": 0.34,
+      "flow": 0.03
+     },
+     "n_minus20_over_e": 0.34
+    },
+    {
+     "q_m3s": 170.241,
+     "model_level_m": 6.258,
+     "observed_level_m": 5.717,
+     "observed_fit_rows": 9,
+     "observed_fit_rse_m": 0.034,
+     "e_step_m": 0.541,
+     "observed_extrapolated": false,
+     "observed_depth_over_section_low_m": 3.752,
+     "k_on_n": 0.555,
+     "n_conveyance_weighted": 0.0572,
+     "n_needed": 0.0317,
+     "wet_width_m": 730.1,
+     "slope_for_model_level": 2.473e-05,
+     "budget_dh_m": {
+      "n_plus20": 0.183,
+      "n_minus20": -0.21,
+      "flow_plus5": 0.048,
+      "flow_minus5": -0.05,
+      "ground": 0.15
+     },
+     "budget_var_share": {
+      "n": 0.64,
+      "ground": 0.32,
+      "flow": 0.04
+     },
+     "n_minus20_over_e": 0.39
+    }
+   ],
+   "k_median": 0.535,
+   "profile": {
+    "path_len_m": 2285.4,
+    "ws_slope_overall": 0.00139,
+    "bed_slope_overall": 0.000974,
+    "wse_source": "max_wse: the run envelope (its highest step)",
+    "flat_reaches": [
+     {
+      "from_m": 500,
+      "to_m": 1000,
+      "ws_slope": 0.000148,
+      "bed_slope": 0.00142,
+      "what": [
+       "bed drop 0.69 m over ~20 m (weir/riffle/step)",
+       "raised bed +2.0 m at 1215 m (crossing/embankment in the ground?)"
+      ],
+      "bed_hump_below": {
+       "at_m": 1215,
+       "rise_m": 1.95,
+       "top_m": 3.2,
+       "utm": [
+        444729.0,
+        4395523.0
+       ],
+       "wse_there_m": 4.75,
+       "near": [
+        "no NBI bridge within 100 m"
+       ]
+      }
+     }
+    ],
+    "flat_within_2km_rough_backwater_m": [
+     0.637
+    ],
+    "nbi_error": null,
+    "n_bridges_in_box": 4,
+    "flat_rule": "200 m window with water-surface slope < max(1e-4, 0.3 x the overall water-surface slope); rough backwater = (overall slope - reach slope) x reach length, for reaches starting within 2 km"
+   }
+  },
+  {
+   "site": "01408029",
+   "name": "Manasquan River",
+   "project": "RT-3 01408029 A",
+   "run": "2026-12-17_192805",
+   "run_id": "EXP-139 scored run",
+   "e_median_m": 0.2,
+   "section": {
+    "faces": 322,
+    "low_m": 1.696,
+    "n_at_low": 0.1,
+    "n_median_within_15m_of_low": 0.1,
+    "n_share_of_wet_width_by_value_at_top_step": {
+     "0.05": 0.246,
+     "0.1": 0.754
+    },
+    "n_values_on_section": [
+     0.016,
+     0.0305,
+     0.0378,
+     0.045,
+     0.05,
+     0.1,
+     0.12
+    ],
+    "width_m": 457.8
+   },
+   "steps": [
+    {
+     "q_m3s": 33.657,
+     "model_level_m": 4.16,
+     "observed_level_m": 3.885,
+     "observed_fit_rows": 7,
+     "observed_fit_rse_m": 0.105,
+     "e_step_m": 0.275,
+     "observed_extrapolated": false,
+     "observed_depth_over_section_low_m": 2.189,
+     "k_on_n": 0.666,
+     "n_conveyance_weighted": 0.0955,
+     "n_needed": 0.0636,
+     "wet_width_m": 82.8,
+     "slope_for_model_level": 0.000899,
+     "budget_dh_m": {
+      "n_plus20": 0.136,
+      "n_minus20": -0.155,
+      "flow_plus5": 0.035,
+      "flow_minus5": -0.037,
+      "ground": 0.15
+     },
+     "budget_var_share": {
+      "n": 0.5,
+      "ground": 0.47,
+      "flow": 0.03
+     },
+     "n_minus20_over_e": 0.56
+    },
+    {
+     "q_m3s": 60.892,
+     "model_level_m": 4.539,
+     "observed_level_m": 4.337,
+     "observed_fit_rows": 20,
+     "observed_fit_rse_m": 0.067,
+     "e_step_m": 0.202,
+     "observed_extrapolated": false,
+     "observed_depth_over_section_low_m": 2.641,
+     "k_on_n": 0.784,
+     "n_conveyance_weighted": 0.0935,
+     "n_needed": 0.0733,
+     "wet_width_m": 87.0,
+     "slope_for_model_level": 0.001131,
+     "budget_dh_m": {
+      "n_plus20": 0.168,
+      "n_minus20": -0.186,
+      "flow_plus5": 0.043,
+      "flow_minus5": -0.045,
+      "ground": 0.15
+     },
+     "budget_var_share": {
+      "n": 0.59,
+      "ground": 0.38,
+      "flow": 0.03
+     },
+     "n_minus20_over_e": 0.92
+    },
+    {
+     "q_m3s": 109.908,
+     "model_level_m": 5.019,
+     "observed_level_m": 4.82,
+     "observed_fit_rows": 10,
+     "observed_fit_rse_m": 0.032,
+     "e_step_m": 0.2,
+     "observed_extrapolated": false,
+     "observed_depth_over_section_low_m": 3.124,
+     "k_on_n": 0.83,
+     "n_conveyance_weighted": 0.0919,
+     "n_needed": 0.0763,
+     "wet_width_m": 92.6,
+     "slope_for_model_level": 0.001402,
+     "budget_dh_m": {
+      "n_plus20": 0.214,
+      "n_minus20": -0.236,
+      "flow_plus5": 0.055,
+      "flow_minus5": -0.057,
+      "ground": 0.15
+     },
+     "budget_var_share": {
+      "n": 0.68,
+      "ground": 0.28,
+      "flow": 0.04
+     },
+     "n_minus20_over_e": 1.18
+    }
+   ],
+   "k_median": 0.784,
+   "profile": {
+    "path_len_m": 2558.3,
+    "ws_slope_overall": 0.00118,
+    "bed_slope_overall": 0.000926,
+    "wse_source": "max_wse: the run envelope (its highest step)",
+    "flat_reaches": [
+     {
+      "from_m": 500,
+      "to_m": 800,
+      "ws_slope": 0.000333,
+      "bed_slope": -0.0033,
+      "what": [
+       "NBI bridge 121 m (MANASQUAN RIVER)",
+       "bed drop 1.46 m over ~20 m (weir/riffle/step)"
+      ]
+     },
+     {
+      "from_m": 1100,
+      "to_m": 1400,
+      "ws_slope": 0.000212,
+      "bed_slope": 0.000374,
+      "what": [
+       "bed drop 1.41 m over ~20 m (weir/riffle/step)"
+      ]
+     }
+    ],
+    "flat_within_2km_rough_backwater_m": [
+     0.255,
+     0.303
+    ],
+    "nbi_error": null,
+    "n_bridges_in_box": 4,
+    "flat_rule": "200 m window with water-surface slope < max(1e-4, 0.3 x the overall water-surface slope); rough backwater = (overall slope - reach slope) x reach length, for reaches starting within 2 km"
+   }
+  },
+  {
+   "site": "01410784",
+   "name": "Great Egg Harbor R. (Sicklerville)",
+   "project": "RT-3 01410784 A peaks rising area",
+   "run": "2026-12-18_144048",
+   "run_id": "EXP-144 scored run",
+   "e_median_m": 0.17,
+   "section": {
+    "faces": 1173,
+    "low_m": 35.674,
+    "n_at_low": 0.04,
+    "n_median_within_15m_of_low": 0.04,
+    "n_share_of_wet_width_by_value_at_top_step": {
+     "0.04": 0.066,
+     "0.045": 0.011,
+     "0.1": 0.923
+    },
+    "n_values_on_section": [
+     0.016,
+     0.034,
+     0.04,
+     0.045,
+     0.079,
+     0.1,
+     0.12
+    ],
+    "width_m": 1860.7
+   },
+   "steps": [
+    {
+     "q_m3s": 3.507,
+     "model_level_m": 36.024,
+     "observed_level_m": 35.773,
+     "observed_fit_rows": 6,
+     "observed_fit_rse_m": 0.045,
+     "e_step_m": 0.251,
+     "observed_extrapolated": false,
+     "observed_depth_over_section_low_m": 0.099,
+     "k_on_n": 0.022,
+     "n_conveyance_weighted": 0.0864,
+     "n_needed": 0.0019,
+     "wet_width_m": 282.1,
+     "slope_for_model_level": 0.0004871,
+     "budget_dh_m": {
+      "n_plus20": 0.021,
+      "n_minus20": -0.024,
+      "flow_plus5": 0.006,
+      "flow_minus5": -0.006,
+      "ground": 0.15
+     },
+     "budget_var_share": {
+      "n": 0.03,
+      "ground": 0.97,
+      "flow": 0.0
+     },
+     "n_minus20_over_e": 0.1
+    },
+    {
+     "q_m3s": 14.591,
+     "model_level_m": 36.279,
+     "observed_level_m": 36.371,
+     "observed_fit_rows": 6,
+     "observed_fit_rse_m": 0.068,
+     "e_step_m": -0.092,
+     "observed_extrapolated": false,
+     "observed_depth_over_section_low_m": 0.696,
+     "k_on_n": 1.513,
+     "n_conveyance_weighted": 0.0916,
+     "n_needed": 0.1386,
+     "wet_width_m": 576.2,
+     "slope_for_model_level": 0.0002733,
+     "budget_dh_m": {
+      "n_plus20": 0.038,
+      "n_minus20": -0.043,
+      "flow_plus5": 0.01,
+      "flow_minus5": -0.01,
+      "ground": 0.15
+     },
+     "budget_var_share": {
+      "n": 0.08,
+      "ground": 0.92,
+      "flow": 0.0
+     },
+     "n_minus20_over_e": -0.47
+    }
+   ],
+   "k_median": 0.767,
+   "profile": {
+    "path_len_m": 1897.4,
+    "ws_slope_overall": 0.00114,
+    "bed_slope_overall": 0.00106,
+    "wse_source": "max_wse: the run envelope (its highest step)",
+    "flat_reaches": [],
+    "flat_within_2km_rough_backwater_m": [],
+    "nbi_error": null,
+    "n_bridges_in_box": 0,
+    "flat_rule": "200 m window with water-surface slope < max(1e-4, 0.3 x the overall water-surface slope); rough backwater = (overall slope - reach slope) x reach length, for reaches starting within 2 km"
+   }
+  }
+ ]
+}
