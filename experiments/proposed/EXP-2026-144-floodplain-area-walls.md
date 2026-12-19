@@ -214,3 +214,6 @@ named after seeing a result; that is why it is Kyle's call and gets an independe
 - Also seen: 383 mask-0 cells near the two inflow entries with run-max depth to 5.5 m and zero speed (unexplained; export mask
   vs run mask, or masked cells holding water).
 - Per A4 item 2 the A3 verdict (NOT SCORED) stands unless Kyle decides otherwise; card to Kyle. Gauge still unread.
+- Follow-up on the 383 mask-0 cells (CPU, same raw data): all are on the west (White Clay) and north (Red Clay) entry edges,
+  speed 0, and t_wet is blank for every one (the run never recorded them as wet). So they are masked entry-side closure
+  cells carrying a stored depth that the solver never moves; not a flow path. Cause in the app not traced.
