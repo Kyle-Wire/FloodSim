@@ -15,3 +15,9 @@ Proposed 19 Dec 2026 from EXP-2026-147's two post hoc finds. Standing approval a
    the gauge by >= 50 % of e at >= 2 of Pennypack/Red Clay/Manasquan without going below -0.3 m. (B) Lead if the strip is an
    identified crossing with an opening the model lacks. Leads go through residuals.gate and then to a GPU card (DEV, Kyle).
 5. **Cost.** CPU, < 1 h. No fresh gauge is read.
+- **Code read, 19 Dec ~18:00Z (before the T1 recompute):** src/terrain.js MANNING gives NLCD 41/42/43 forest 0.120, 90 woody
+  wetland 0.100 and 95 0.070, with no channel rule. A channel n exists only through steadyTest.channelN ('bankfull' = cycle 2 G3,
+  n 0.035 or channelNValue on the BED-3 bankfull footprint; 'jarrett'), app/map.js ~4017-4113. None of the four scored
+  summaries sets channelN, so these runs' channel cells carry the land-cover n. (A)'s first clause is met by code. The T1
+  recompute is still owed. Any GPU test would use the existing channelN 'bankfull' switch (no new code), with the cycle 2 caveat
+  that G3 n partly stood in for the missing bed.
