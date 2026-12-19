@@ -1,0 +1,473 @@
+{
+ "experiment": "FloodSim/EXP-2026-151",
+ "commit": "d07c8c81",
+ "run_id": "FLOOD-PHL-20261219-0043",
+ "bucket": "DEV",
+ "site": "01467048",
+ "run": "2026-12-18_201504",
+ "q": {
+  "top": 227.384,
+  "low": 63.43
+ },
+ "creek_m_below_gauge_modelled": 2408,
+ "openDecks": null,
+ "outlet_setup": {
+  "fill": {
+   "q": 227.384,
+   "hours": 11.67
+  },
+  "settle": {
+   "startLevel": false,
+   "change": 0.01,
+   "capHours": 41.17
+  },
+  "ramp": 10,
+  "inflow": [
+   -75.038828,
+   40.048336
+  ],
+  "gauge": {
+   "site": "01467048",
+   "name": "Pennypack Cr at Lower Rhawn St Bdg, Phila., PA",
+   "lon": -75.03266187380927,
+   "lat": 40.05001153037398
+  }
+ },
+ "build_log": [
+  "Terrain conditioned103.84 ha buildings as walls \u00b7 103.12 ha streets (lidar curbs kept as surveyed) \u00b7 3 mapped culverts linked \u00b7 10 mapped streams moved onto the 1 m thalweg (mean 2.7 m off the line) \u00b7 0 road embankments, 1 fills under mapped bridges and 3 channel humps breached",
+  "4 culverts through a fill with no mapped size (1.2 m assumed under 8.7 m of fill, Wooden Bridge Run)The model will pond water behind these until it spills. Give the crossing its culvert or bridge opening (Infrastructure layer), or read results upstream of it with that in mind. node tools/crossings.mjs lists them."
+ ],
+ "osm_on_creek": [
+  [
+   -2170,
+   "bridge footway",
+   712666097
+  ],
+  [
+   -2163,
+   "bridge Holme Avenue",
+   49824470
+  ],
+  [
+   -2153,
+   "bridge Holme Avenue",
+   49824474
+  ],
+  [
+   -2147,
+   "bridge footway",
+   837700354
+  ],
+  [
+   -1515,
+   "bridge footway",
+   837696598
+  ],
+  [
+   -1507,
+   "bridge Rhawn Street",
+   49824471
+  ],
+  [
+   -1500,
+   "bridge footway",
+   673010172
+  ],
+  [
+   -106,
+   "bridge footway",
+   673010170
+  ],
+  [
+   -99,
+   "bridge Rhawn Street",
+   49826072
+  ],
+  [
+   -91,
+   "bridge footway",
+   837696600
+  ],
+  [
+   34,
+   "bridge Pennypack Trail",
+   408075970
+  ],
+  [
+   577,
+   "bridge footway",
+   838290885
+  ],
+  [
+   587,
+   "bridge Welsh Road",
+   49824475
+  ],
+  [
+   595,
+   "bridge footway",
+   673249858
+  ],
+  [
+   1794,
+   "bridge Pennypack Trail",
+   408075979
+  ],
+  [
+   2184,
+   "bridge Bustleton Industrial Track",
+   120596671
+  ]
+ ],
+ "flags": [
+  {
+   "kind": "drop",
+   "step": "top",
+   "x0": 504.0,
+   "x1": 556.0,
+   "steepest_50m_at": 506.0,
+   "drop_50m": 0.21,
+   "drop_whole": 0.21
+  },
+  {
+   "kind": "drop",
+   "step": "top",
+   "x0": 510.0,
+   "x1": 572.0,
+   "steepest_50m_at": 516.0,
+   "drop_50m": 0.22,
+   "drop_whole": 0.26
+  },
+  {
+   "kind": "drop",
+   "step": "top",
+   "x0": 1880.0,
+   "x1": 1958.0,
+   "steepest_50m_at": 1906.0,
+   "drop_50m": 0.25,
+   "drop_whole": 0.26
+  },
+  {
+   "kind": "drop",
+   "step": "top",
+   "x0": 2078.0,
+   "x1": 2362.0,
+   "steepest_50m_at": 2264.0,
+   "drop_50m": 1.0,
+   "drop_whole": 2.89
+  },
+  {
+   "kind": "flat",
+   "step": "low",
+   "x0": 490.0,
+   "x1": 730.0,
+   "water_slope": 0.00125,
+   "bed_slope": 0.00429
+  },
+  {
+   "kind": "drop",
+   "step": "low",
+   "x0": 1870.0,
+   "x1": 1966.0,
+   "steepest_50m_at": 1908.0,
+   "drop_50m": 0.28,
+   "drop_whole": 0.38
+  },
+  {
+   "kind": "drop",
+   "step": "low",
+   "x0": 2086.0,
+   "x1": 2138.0,
+   "steepest_50m_at": 2088.0,
+   "drop_50m": 0.2,
+   "drop_whole": 0.21
+  },
+  {
+   "kind": "drop",
+   "step": "low",
+   "x0": 2092.0,
+   "x1": 2380.0,
+   "steepest_50m_at": 2278.0,
+   "drop_50m": 0.68,
+   "drop_whole": 2.34
+  },
+  {
+   "kind": "drop",
+   "step": "low",
+   "x0": 2336.0,
+   "x1": 2408.0,
+   "steepest_50m_at": 2358.0,
+   "drop_50m": 0.68,
+   "drop_whole": 0.75
+  }
+ ],
+ "spots": [
+  {
+   "m_below_gauge": [
+    504,
+    572
+   ],
+   "top": {
+    "level_above": 11.09,
+    "level_below": 10.81,
+    "head": 0.27,
+    "width_min": 52.0,
+    "width_neighbours": 116.0,
+    "area_min": 126.0,
+    "area_neighbours": 268.0,
+    "speed_max": 1.81,
+    "froude_max": 0.38,
+    "gauge_lower_if_like_neighbours": 0.08,
+    "gauge_lower_if_all_head_gone": 0.13
+   },
+   "low": {
+    "level_above": 9.27,
+    "level_below": 9.16,
+    "head": 0.11,
+    "width_min": 28.0,
+    "width_neighbours": 80.0,
+    "area_min": 64.0,
+    "area_neighbours": 108.0,
+    "speed_max": 0.98,
+    "froude_max": 0.21,
+    "gauge_lower_if_like_neighbours": 0.01,
+    "gauge_lower_if_all_head_gone": 0.03
+   },
+   "bed_rise_above_trend_max": 0.48,
+   "bed_step_down": 0.15,
+   "n_channel": 0.05,
+   "n_floodplain": 0.1,
+   "osm_within_30m": [
+    [
+     577,
+     "bridge footway",
+     838290885
+    ],
+    [
+     587,
+     "bridge Welsh Road",
+     49824475
+    ],
+    [
+     595,
+     "bridge footway",
+     673249858
+    ]
+   ],
+   "sections_with_water_against_model_edge_or_wall": "0/35"
+  },
+  {
+   "m_below_gauge": [
+    1870,
+    1966
+   ],
+   "top": {
+    "level_above": 8.65,
+    "level_below": 8.35,
+    "head": 0.3,
+    "width_min": 96.0,
+    "width_neighbours": 118.0,
+    "area_min": 203.0,
+    "area_neighbours": 300.0,
+    "speed_max": 1.12,
+    "froude_max": 0.25,
+    "gauge_lower_if_like_neighbours": 0.0,
+    "gauge_lower_if_all_head_gone": 0.01
+   },
+   "low": {
+    "level_above": 6.71,
+    "level_below": 6.32,
+    "head": 0.38,
+    "width_min": 34.0,
+    "width_neighbours": 34.0,
+    "area_min": 54.0,
+    "area_neighbours": 71.0,
+    "speed_max": 1.17,
+    "froude_max": 0.38,
+    "gauge_lower_if_like_neighbours": 0.0,
+    "gauge_lower_if_all_head_gone": 0.0
+   },
+   "bed_rise_above_trend_max": 0.38,
+   "bed_step_down": 0.76,
+   "n_channel": 0.1,
+   "n_floodplain": 0.11,
+   "osm_within_30m": [],
+   "sections_with_water_against_model_edge_or_wall": "0/49"
+  },
+  {
+   "m_below_gauge": [
+    2078,
+    2408
+   ],
+   "top": {
+    "level_above": 8.02,
+    "level_below": 5.92,
+    "head": 2.1,
+    "width_min": 36.0,
+    "width_neighbours": 95.0,
+    "area_min": 87.0,
+    "area_neighbours": 209.0,
+    "speed_max": 2.6,
+    "froude_max": 0.56,
+    "gauge_lower_if_like_neighbours": 0.01,
+    "gauge_lower_if_all_head_gone": 0.01
+   },
+   "low": {
+    "level_above": 6.02,
+    "level_below": 3.07,
+    "head": 2.95,
+    "width_min": 12.0,
+    "width_neighbours": 34.0,
+    "area_min": 15.0,
+    "area_neighbours": 68.0,
+    "speed_max": 4.33,
+    "froude_max": 1.25,
+    "gauge_lower_if_like_neighbours": 0.0,
+    "gauge_lower_if_all_head_gone": 0.0
+   },
+   "bed_rise_above_trend_max": 0.0,
+   "bed_step_down": 1.5,
+   "n_channel": 0.1,
+   "n_floodplain": 0.1,
+   "osm_within_30m": [
+    [
+     2184,
+     "bridge Bustleton Industrial Track",
+     120596671
+    ]
+   ],
+   "sections_with_water_against_model_edge_or_wall": "5/166"
+  }
+ ],
+ "check": {
+  "top": {
+   "gauge_2d": 11.638,
+   "gauge_1d": 11.64,
+   "slope_2km_2d": 0.00221,
+   "slope_from_run_n_median": 0.00158,
+   "froude_gauge": 0.1
+  },
+  "low": {
+   "gauge_2d": 9.918,
+   "gauge_1d": 9.919,
+   "slope_2km_2d": 0.00222,
+   "slope_from_run_n_median": 0.00175,
+   "froude_gauge": 0.14
+  }
+ },
+ "all_spots_removed_like_neighbours": {
+  "top": 0.09,
+  "low": 0.01
+ },
+ "context_not_registered": {
+  "whole creek, n x 0.8 (EXP-150 implied n 0.036 / 0.045), gauge lower by": {
+   "top": 0.37,
+   "low": 0.2
+  },
+  "n x 0.5": {
+   "top": 1.03,
+   "low": 0.63
+  },
+  "creek cells capped at n 0.045": {
+   "top": 0.6,
+   "low": 0.55
+  }
+ },
+ "by_250m": [
+  {
+   "m": 0,
+   "creek_n_median": 0.1,
+   "creek_cells_n_over_0p07_pct": 88.0,
+   "water_slope_top": 0.000928,
+   "water_slope_low": 0.00135,
+   "bed_slope": 0.00313,
+   "water_against_edge_or_wall_pct": 0.0
+  },
+  {
+   "m": 250,
+   "creek_n_median": 0.1,
+   "creek_cells_n_over_0p07_pct": 63.0,
+   "water_slope_top": 0.000996,
+   "water_slope_low": 0.00106,
+   "bed_slope": 0.000781,
+   "water_against_edge_or_wall_pct": 26.0
+  },
+  {
+   "m": 500,
+   "creek_n_median": 0.1,
+   "creek_cells_n_over_0p07_pct": 68.0,
+   "water_slope_top": 0.00175,
+   "water_slope_low": 0.00126,
+   "bed_slope": 0.00426,
+   "water_against_edge_or_wall_pct": 0.0
+  },
+  {
+   "m": 750,
+   "creek_n_median": 0.1,
+   "creek_cells_n_over_0p07_pct": 100.0,
+   "water_slope_top": 0.00239,
+   "water_slope_low": 0.00209,
+   "bed_slope": 4.33e-05,
+   "water_against_edge_or_wall_pct": 0.0
+  },
+  {
+   "m": 1000,
+   "creek_n_median": 0.1,
+   "creek_cells_n_over_0p07_pct": 100.0,
+   "water_slope_top": 0.0018,
+   "water_slope_low": 0.00197,
+   "bed_slope": 0.00386,
+   "water_against_edge_or_wall_pct": 0.0
+  },
+  {
+   "m": 1250,
+   "creek_n_median": 0.1,
+   "creek_cells_n_over_0p07_pct": 77.0,
+   "water_slope_top": 0.00121,
+   "water_slope_low": 0.00191,
+   "bed_slope": 0.0012,
+   "water_against_edge_or_wall_pct": 0.0
+  },
+  {
+   "m": 1500,
+   "creek_n_median": 0.1,
+   "creek_cells_n_over_0p07_pct": 80.0,
+   "water_slope_top": 0.00135,
+   "water_slope_low": 0.00168,
+   "bed_slope": 0.00067,
+   "water_against_edge_or_wall_pct": 0.0
+  },
+  {
+   "m": 1750,
+   "creek_n_median": 0.1,
+   "creek_cells_n_over_0p07_pct": 100.0,
+   "water_slope_top": 0.00246,
+   "water_slope_low": 0.00338,
+   "bed_slope": 0.00317,
+   "water_against_edge_or_wall_pct": 0.0
+  },
+  {
+   "m": 2000,
+   "creek_n_median": 0.1,
+   "creek_cells_n_over_0p07_pct": 100.0,
+   "water_slope_top": 0.00796,
+   "water_slope_low": 0.006,
+   "bed_slope": 0.00236,
+   "water_against_edge_or_wall_pct": 0.0
+  },
+  {
+   "m": 2250,
+   "creek_n_median": 0.1,
+   "creek_cells_n_over_0p07_pct": 100.0,
+   "water_slope_top": 0.00691,
+   "water_slope_low": 0.00937,
+   "bed_slope": 0.00629,
+   "water_against_edge_or_wall_pct": 6.0
+  }
+ ],
+ "pass_line": {
+  "need": "one spot: >= 0.7 m top AND >= 0.5 m low",
+  "spots_passing": [],
+  "spots_passing_if_all_head_gone": []
+ }
+}
