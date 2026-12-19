@@ -21,22 +21,14 @@ DEV only (Pennypack 01467048, Red Clay 01480015, Manasquan 01408029, Sicklervill
    Kyle (deck-removal switch on, no new code if it covers it). No lead = park; the stated range stays.
 5. **Cost.** CPU < 1 h; no gauge read.
 
-### Kyle's site look (19 Dec 2026 19:10Z, Google Earth, recorded before any EXP-149 number is computed)
-Observed by Kyle (14 screenshots, Google Earth imagery and its elevation profiles; those profiles come from Google's own
-terrain, not our lidar, so they show shape, not levels to compare):
-- Pennypack 1, Rhawn St (gauge bridge): one open concrete arch, ~38 m measured across; creek fully open under it; banks ~8-8.7 m,
-  channel ~7.2-7.4 m on Google's profile. Real deck does not squeeze the channel.
-- Pennypack 2, trail footbridge beside the gauge: open creek ~29 m across, no obstruction.
-- Pennypack 3, creek toward Welsh Rd: a road crossing (box/culvert look) near 40.0494 N 75.0267 W; deep channel on the profile.
-- Red Clay 1, West Newport Pike: two road bridges side by side, ~21 m across.
-- Red Clay 2, flat reach: wide marsh/meadow bend.
-- Red Clay 3, ~1.8 km below: a visible low weir/riffle line across the creek by the Hale Byrnes House (39.7019 N 75.6500 W),
-  creek ~40-60 m wide, concrete structure on the bank.
-- Manasquan: bendy natural channel; a small bridge near spot 1.
-- Sicklerville 1, Williamstown Rd: short span or culvert, ~13 m across.
-Effect on the test (no rule change): the question stays "does the model's 2 m ground keep a deck or fill that the real arch
-does not have". Added reading only: the model ground step across the Red Clay 3 weir line (does the model have a drop
-there, and how big), and the opening width of Sicklerville's crossing in the model vs ~13 m. Pass line unchanged.
+### Kyle's site look (19 Dec 2026 19:10Z, recorded before any EXP-149 number is computed)
+Kyle checked each map spot in Google Earth. Google's imagery and terrain are closed data, so no measurement from them is kept
+here or used. What he saw, in words: Pennypack's gauge bridge is one open arch with the creek open beneath it; the trail
+footbridge beside it is unobstructed; a road crossing lies toward Welsh Rd. Red Clay has two road bridges at the gauge, a
+marsh/meadow bend at the flat reach, and a visible low weir by the Hale Byrnes House. Manasquan is a bendy natural channel
+with a small bridge near spot 1. Sicklerville crosses Williamstown Rd on a short span or culvert.
+Added readings (no rule change): the model ground step across the Red Clay weir line, and the model opening at Sicklerville's
+crossing.
 
 ### A1 (19 Dec 2026, before the scripted run; written after an unscripted preview, so NOT blind)
 What was seen: a read of the four runs' saved ground and top-step water grids against Kyle's photos (no new run, nothing
@@ -55,3 +47,14 @@ Changes (because the preview spent the blind prediction, not because of a wanted
   at >= 2 sites, or >= 50 % of e at one site with a rerun plan that leaves the others unchanged. One-site lead = DEV GPU card
   for that site only (Red Clay), never a pass of the exam. Bed-depth hint from Google's profiles is not used (closed data);
   any bed check goes through USGS field measurements (open).
+
+### Result (19 Dec 2026, run FLOOD-PHL-20261219-0038, outputs benchmarks/cycles/c8/exp149/, 664234c): FAIL, no lead
+- Red Clay Mitch Rd: model pinch ~16 -> 10 m, head step 0.37 m at the top step; false part 0.07-0.24 m (three estimates; loss
+  coefficients and 10 % pier blockage assumed, deck heights unknown) vs e 0.54 m there; at the lowest step the bridge adds
+  ~0 while e is largest (0.86 m). Best 44 % of e at the top step, 39 % of median e.
+- Sicklerville Williamstown Rd: model dams the creek, false step 0.52-0.61 m, but upstream of the gauge: product issue for
+  upstream flood depth, not the gauge error.
+- Pennypack, Manasquan: no bridge near the gauge holds water up by more than ~0.05 m. Red Clay weir absent in the model
+  (adding it raises water). Deck removal off in all four runs; the crossing list holds none of these bridges.
+- Pass line not met (no site >= 0.3 m false step at its own control). No GPU card. Pennypack's +1.43 m is spread along the
+  2 km below the gauge. Runs -0035/-0036 failed on script errors, -0037 superseded.
