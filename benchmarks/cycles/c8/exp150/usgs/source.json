@@ -1,0 +1,118 @@
+[
+ {
+  "site": "01467048",
+  "file": "01467048.json",
+  "collection": "channel-measurements",
+  "query": {
+   "monitoring_location_id": "USGS-01467048",
+   "f": "json",
+   "limit": 10000
+  },
+  "rows": 509,
+  "sha256": "1905134cce561af21cf11b7fdeef41a0c06bbe4ada711314d7af6518c94b9544",
+  "file_time_utc": "2026-12-19T19:25:40+00:00",
+  "licence": "USGS, public domain"
+ },
+ {
+  "site": "01467048",
+  "file": "01467048-gh.json",
+  "collection": "field-measurements",
+  "query": {
+   "monitoring_location_id": "USGS-01467048",
+   "f": "json",
+   "limit": 10000,
+   "parameter_code": "00065"
+  },
+  "rows": 668,
+  "sha256": "0145d0715c5122f93a5b3e9f675e949efd708ee87d47d689405e463b6a3b410e",
+  "file_time_utc": "2026-12-19T19:26:55+00:00",
+  "licence": "USGS, public domain"
+ },
+ {
+  "site": "01480015",
+  "file": "01480015.json",
+  "collection": "channel-measurements",
+  "query": {
+   "monitoring_location_id": "USGS-01480015",
+   "f": "json",
+   "limit": 10000
+  },
+  "rows": 405,
+  "sha256": "87571e4ce639788449229164cb6558e421f1f833160cfd0ca2283384c14ed283",
+  "file_time_utc": "2026-12-19T19:25:41+00:00",
+  "licence": "USGS, public domain"
+ },
+ {
+  "site": "01480015",
+  "file": "01480015-gh.json",
+  "collection": "field-measurements",
+  "query": {
+   "monitoring_location_id": "USGS-01480015",
+   "f": "json",
+   "limit": 10000,
+   "parameter_code": "00065"
+  },
+  "rows": 497,
+  "sha256": "935b25bcb767c69435097faa06603db47e9e3604210bb7dc9428b1f8847f31e2",
+  "file_time_utc": "2026-12-19T19:26:56+00:00",
+  "licence": "USGS, public domain"
+ },
+ {
+  "site": "01408029",
+  "file": "01408029.json",
+  "collection": "channel-measurements",
+  "query": {
+   "monitoring_location_id": "USGS-01408029",
+   "f": "json",
+   "limit": 10000
+  },
+  "rows": 289,
+  "sha256": "95a47fb0564aef85ef72161e05ec081411645dc86d948d24f06978023721b2c4",
+  "file_time_utc": "2026-12-19T19:25:42+00:00",
+  "licence": "USGS, public domain"
+ },
+ {
+  "site": "01408029",
+  "file": "01408029-gh.json",
+  "collection": "field-measurements",
+  "query": {
+   "monitoring_location_id": "USGS-01408029",
+   "f": "json",
+   "limit": 10000,
+   "parameter_code": "00065"
+  },
+  "rows": 320,
+  "sha256": "7edad0d6c3b73d5773cd6a810320542c9c361446c15c054ca381f51f6c907d3f",
+  "file_time_utc": "2026-12-19T19:26:57+00:00",
+  "licence": "USGS, public domain"
+ },
+ {
+  "site": "01410784",
+  "file": "01410784.json",
+  "collection": "channel-measurements",
+  "query": {
+   "monitoring_location_id": "USGS-01410784",
+   "f": "json",
+   "limit": 10000
+  },
+  "rows": 226,
+  "sha256": "da74495a4ffb1ab18cb5bbad98347b6248f6c51ba89dbf4155a33ba510bc4bf0",
+  "file_time_utc": "2026-12-19T19:25:43+00:00",
+  "licence": "USGS, public domain"
+ },
+ {
+  "site": "01410784",
+  "file": "01410784-gh.json",
+  "collection": "field-measurements",
+  "query": {
+   "monitoring_location_id": "USGS-01410784",
+   "f": "json",
+   "limit": 10000,
+   "parameter_code": "00065"
+  },
+  "rows": 230,
+  "sha256": "c572d449cbb3e12fa0ff3a7961d77e1d97d89c492030cda7a6b974b4f36bd611",
+  "file_time_utc": "2026-12-19T19:26:58+00:00",
+  "licence": "USGS, public domain"
+ }
+]

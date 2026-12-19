@@ -1,0 +1,1493 @@
+{
+ "experiment": "FloodSim/EXP-2026-150",
+ "commit": "4a7f416",
+ "run_id": null,
+ "bucket": "DEV",
+ "sites": [
+  {
+   "site": "01467048",
+   "run": "2026-12-18_201504",
+   "e_median_verified_m": 1.43,
+   "datum_m": 6.46176,
+   "step_range_m3s": [
+    63.55042663875036,
+    227.41705700325315
+   ],
+   "n_used": 3,
+   "skipped": {},
+   "model_water_slope_2km": 0.00176,
+   "model_water_slope_150m": {
+    "top_step": 0.000471,
+    "last_step": 0.000884
+   },
+   "median_unrounded": {
+    "width_ratio": 1.2626,
+    "area_ratio": 0.9395,
+    "speed_ratio": 0.2633
+   },
+   "median": {
+    "e_m": 1.28,
+    "width_ratio": 1.26,
+    "area_ratio": 0.94,
+    "speed_ratio": 0.26,
+    "missing_bed_m": 0.1
+   },
+   "area_ratio_150m_median": 0.76,
+   "speed_ratio_150m_median": 0.35,
+   "implied_n_median": 0.036,
+   "measurements": [
+    {
+     "time": "2018-12-21T15:12",
+     "q_m3s": 63.43,
+     "type": "BridgeDownstreamSide",
+     "place": "20.00 ft Downstream",
+     "gh_minutes_apart": 0,
+     "gh_readings": 5,
+     "observed": {
+      "level_m": 8.641,
+      "width_m": 25.7,
+      "area_m2": 43.1,
+      "speed_ms": 1.47,
+      "q_over_area": 1.47
+     },
+     "model_same_level": {
+      "width_m": 32.4,
+      "area_m2": 40.5
+     },
+     "model_same_flow": {
+      "level_m": 9.921,
+      "width_m": 151.3,
+      "area_m2": 146.1,
+      "speed_ms": 0.43
+     },
+     "e_m": 1.28,
+     "width_ratio": 1.26,
+     "area_ratio": 0.94,
+     "speed_ratio": 0.3,
+     "missing_bed_m": 0.1,
+     "area_ratio_150m": [
+      0.57,
+      0.76,
+      0.92
+     ],
+     "speed_ratio_150m": [
+      0.31,
+      0.38,
+      0.53
+     ],
+     "run_n_at_section": 0.045,
+     "slope_model_section_needs": 0.0037,
+     "implied_n_at_model_slope": 0.04
+    },
+    {
+     "time": "1969-07-28T04:00",
+     "q_m3s": 64.85,
+     "type": "BridgeCrane",
+     "place": "Unspecified",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 8.714,
+      "width_m": 24.7,
+      "area_m2": 41.2,
+      "speed_ms": 1.65,
+      "q_over_area": 1.57
+     },
+     "model_same_level": {
+      "width_m": 32.4,
+      "area_m2": 42.9
+     },
+     "model_same_flow": {
+      "level_m": 9.944,
+      "width_m": 151.3,
+      "area_m2": 149.5,
+      "speed_ms": 0.43
+     },
+     "e_m": 1.23,
+     "width_ratio": 1.31,
+     "area_ratio": 1.04,
+     "speed_ratio": 0.26,
+     "missing_bed_m": -0.07,
+     "area_ratio_150m": [
+      0.65,
+      0.85,
+      1.02
+     ],
+     "speed_ratio_150m": [
+      0.28,
+      0.34,
+      0.47
+     ],
+     "run_n_at_section": 0.045,
+     "slope_model_section_needs": 0.00319,
+     "implied_n_at_model_slope": 0.036
+    },
+    {
+     "time": "1975-07-14T04:00",
+     "q_m3s": 110.44,
+     "type": "BridgeCrane",
+     "place": "Unspecified",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 8.949,
+      "width_m": 74.7,
+      "area_m2": 64.7,
+      "speed_ms": 1.71,
+      "q_over_area": 1.71
+     },
+     "model_same_level": {
+      "width_m": 32.4,
+      "area_m2": 50.5
+     },
+     "model_same_flow": {
+      "level_m": 10.55,
+      "width_m": 167.6,
+      "area_m2": 245.8,
+      "speed_ms": 0.45
+     },
+     "e_m": 1.6,
+     "width_ratio": 0.43,
+     "area_ratio": 0.78,
+     "speed_ratio": 0.26,
+     "missing_bed_m": 0.19,
+     "area_ratio_150m": [
+      0.53,
+      0.66,
+      0.78
+     ],
+     "speed_ratio_150m": [
+      0.3,
+      0.35,
+      0.49
+     ],
+     "run_n_at_section": 0.045,
+     "slope_model_section_needs": 0.00537,
+     "implied_n_at_model_slope": 0.022
+    }
+   ]
+  },
+  {
+   "site": "01480015",
+   "run": "2026-12-19_003752",
+   "e_median_verified_m": 0.62,
+   "datum_m": -0.35052,
+   "step_range_m3s": [
+    45.593265545444254,
+    170.24125718824797
+   ],
+   "n_used": 10,
+   "skipped": {},
+   "model_water_slope_2km": 0.00102,
+   "model_water_slope_150m": {
+    "top_step": 0.00309,
+    "last_step": 0.00148
+   },
+   "median_unrounded": {
+    "width_ratio": 0.9485,
+    "area_ratio": 0.8443,
+    "speed_ratio": 0.8032
+   },
+   "median": {
+    "e_m": 0.71,
+    "width_ratio": 0.95,
+    "area_ratio": 0.84,
+    "speed_ratio": 0.8,
+    "missing_bed_m": 0.35
+   },
+   "area_ratio_150m_median": 0.82,
+   "speed_ratio_150m_median": 0.87,
+   "implied_n_median": 0.041,
+   "measurements": [
+    {
+     "time": "2009-09-11T17:59",
+     "q_m3s": 46.44,
+     "type": "BridgeDownstreamSide",
+     "place": "ft AtTheGage",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 3.877,
+      "width_m": 21.7,
+      "area_m2": 38.7,
+      "speed_ms": 1.19,
+      "q_over_area": 1.2
+     },
+     "model_same_level": {
+      "width_m": 20.4,
+      "area_m2": 32.3
+     },
+     "model_same_flow": {
+      "level_m": 4.717,
+      "width_m": 26.3,
+      "area_m2": 50.9,
+      "speed_ms": 0.91
+     },
+     "e_m": 0.84,
+     "width_ratio": 0.94,
+     "area_ratio": 0.83,
+     "speed_ratio": 0.77,
+     "missing_bed_m": 0.3,
+     "area_ratio_150m": [
+      0.39,
+      0.79,
+      0.92
+     ],
+     "speed_ratio_150m": [
+      0.67,
+      0.79,
+      1.24
+     ],
+     "run_n_at_section": 0.045,
+     "slope_model_section_needs": 0.00227,
+     "implied_n_at_model_slope": 0.04
+    },
+    {
+     "time": "2010-01-25T19:37",
+     "q_m3s": 51.82,
+     "type": "BridgeDownstreamSide",
+     "place": "ft AtTheGage",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 4.066,
+      "width_m": 27.5,
+      "area_m2": 48.9,
+      "speed_ms": 1.12,
+      "q_over_area": 1.06
+     },
+     "model_same_level": {
+      "width_m": 20.4,
+      "area_m2": 36.1
+     },
+     "model_same_flow": {
+      "level_m": 4.824,
+      "width_m": 26.3,
+      "area_m2": 53.7,
+      "speed_ms": 0.97
+     },
+     "e_m": 0.76,
+     "width_ratio": 0.74,
+     "area_ratio": 0.74,
+     "speed_ratio": 0.86,
+     "missing_bed_m": 0.46,
+     "area_ratio_150m": [
+      0.37,
+      0.71,
+      0.81
+     ],
+     "speed_ratio_150m": [
+      0.75,
+      0.88,
+      1.36
+     ],
+     "run_n_at_section": 0.045,
+     "slope_model_section_needs": 0.00194,
+     "implied_n_at_model_slope": 0.042
+    },
+    {
+     "time": "2019-06-20T12:32",
+     "q_m3s": 52.39,
+     "type": "BridgeUpstreamSide",
+     "place": "0.00 ft AtTheGage",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 4.002,
+      "width_m": 21.3,
+      "area_m2": 40.4,
+      "speed_ms": 1.29,
+      "q_over_area": 1.3
+     },
+     "model_same_level": {
+      "width_m": 20.4,
+      "area_m2": 34.8
+     },
+     "model_same_flow": {
+      "level_m": 4.835,
+      "width_m": 26.3,
+      "area_m2": 54.0,
+      "speed_ms": 0.97
+     },
+     "e_m": 0.83,
+     "width_ratio": 0.96,
+     "area_ratio": 0.86,
+     "speed_ratio": 0.75,
+     "missing_bed_m": 0.26,
+     "area_ratio_150m": [
+      0.42,
+      0.83,
+      0.95
+     ],
+     "speed_ratio_150m": [
+      0.66,
+      0.77,
+      1.19
+     ],
+     "run_n_at_section": 0.045,
+     "slope_model_section_needs": 0.00224,
+     "implied_n_at_model_slope": 0.038
+    },
+    {
+     "time": "2003-09-23T16:45",
+     "q_m3s": 56.07,
+     "type": "BridgeCrane",
+     "place": "Unspecified",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 4.014,
+      "width_m": 23.2,
+      "area_m2": 41.3,
+      "speed_ms": 1.36,
+      "q_over_area": 1.36
+     },
+     "model_same_level": {
+      "width_m": 20.4,
+      "area_m2": 35.1
+     },
+     "model_same_flow": {
+      "level_m": 4.902,
+      "width_m": 26.3,
+      "area_m2": 55.7,
+      "speed_ms": 1.01
+     },
+     "e_m": 0.89,
+     "width_ratio": 0.88,
+     "area_ratio": 0.85,
+     "speed_ratio": 0.74,
+     "missing_bed_m": 0.27,
+     "area_ratio_150m": [
+      0.42,
+      0.81,
+      0.93
+     ],
+     "speed_ratio_150m": [
+      0.65,
+      0.76,
+      1.16
+     ],
+     "run_n_at_section": 0.045,
+     "slope_model_section_needs": 0.00251,
+     "implied_n_at_model_slope": 0.035
+    },
+    {
+     "time": "2024-03-23T20:19",
+     "q_m3s": 63.43,
+     "type": "BridgeDownstreamSide",
+     "place": "300.00 ft Downstream",
+     "gh_minutes_apart": 0,
+     "gh_readings": 3,
+     "observed": {
+      "level_m": 4.371,
+      "width_m": 27.5,
+      "area_m2": 61.1,
+      "speed_ms": 1.04,
+      "q_over_area": 1.04
+     },
+     "model_same_level": {
+      "width_m": 22.4,
+      "area_m2": 42.7
+     },
+     "model_same_flow": {
+      "level_m": 5.022,
+      "width_m": 26.3,
+      "area_m2": 58.9,
+      "speed_ms": 1.08
+     },
+     "e_m": 0.65,
+     "width_ratio": 0.81,
+     "area_ratio": 0.7,
+     "speed_ratio": 1.04,
+     "missing_bed_m": 0.67,
+     "area_ratio_150m": [
+      0.39,
+      0.67,
+      0.76
+     ],
+     "speed_ratio_150m": [
+      0.91,
+      1.06,
+      1.59
+     ],
+     "run_n_at_section": 0.045,
+     "slope_model_section_needs": 0.00188,
+     "implied_n_at_model_slope": 0.052
+    },
+    {
+     "time": "1994-03-10T18:20",
+     "q_m3s": 77.02,
+     "type": "BridgeCrane",
+     "place": "Unspecified",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 4.73,
+      "width_m": 23.2,
+      "area_m2": 56.8,
+      "speed_ms": 1.36,
+      "q_over_area": 1.36
+     },
+     "model_same_level": {
+      "width_m": 26.3,
+      "area_m2": 51.2
+     },
+     "model_same_flow": {
+      "level_m": 5.213,
+      "width_m": 27.9,
+      "area_m2": 64.0,
+      "speed_ms": 1.2
+     },
+     "e_m": 0.48,
+     "width_ratio": 1.13,
+     "area_ratio": 0.9,
+     "speed_ratio": 0.89,
+     "missing_bed_m": 0.24,
+     "area_ratio_150m": [
+      0.56,
+      0.88,
+      1.03
+     ],
+     "speed_ratio_150m": [
+      0.76,
+      0.9,
+      1.32
+     ],
+     "run_n_at_section": 0.045,
+     "slope_model_section_needs": 0.00188,
+     "implied_n_at_model_slope": 0.043
+    },
+    {
+     "time": "2007-03-02T15:27",
+     "q_m3s": 85.8,
+     "type": "Unspecified",
+     "place": "ft Unspecified",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 4.484,
+      "width_m": 24.6,
+      "area_m2": 56.0,
+      "speed_ms": 1.53,
+      "q_over_area": 1.53
+     },
+     "model_same_level": {
+      "width_m": 22.4,
+      "area_m2": 45.3
+     },
+     "model_same_flow": {
+      "level_m": 5.318,
+      "width_m": 29.0,
+      "area_m2": 67.0,
+      "speed_ms": 1.28
+     },
+     "e_m": 0.83,
+     "width_ratio": 0.91,
+     "area_ratio": 0.81,
+     "speed_ratio": 0.84,
+     "missing_bed_m": 0.44,
+     "area_ratio_150m": [
+      0.46,
+      0.78,
+      0.89
+     ],
+     "speed_ratio_150m": [
+      0.7,
+      0.86,
+      1.22
+     ],
+     "run_n_at_section": 0.045,
+     "slope_model_section_needs": 0.00284,
+     "implied_n_at_model_slope": 0.036
+    },
+    {
+     "time": "1989-07-06T00:40",
+     "q_m3s": 94.3,
+     "type": "BridgeCrane",
+     "place": "Unspecified",
+     "gh_minutes_apart": 0,
+     "gh_readings": 3,
+     "observed": {
+      "level_m": 5.118,
+      "width_m": 23.2,
+      "area_m2": 73.1,
+      "speed_ms": 1.29,
+      "q_over_area": 1.29
+     },
+     "model_same_level": {
+      "width_m": 26.3,
+      "area_m2": 61.4
+     },
+     "model_same_flow": {
+      "level_m": 5.438,
+      "width_m": 29.0,
+      "area_m2": 70.5,
+      "speed_ms": 1.34
+     },
+     "e_m": 0.32,
+     "width_ratio": 1.13,
+     "area_ratio": 0.84,
+     "speed_ratio": 1.04,
+     "missing_bed_m": 0.51,
+     "area_ratio_150m": [
+      0.56,
+      0.83,
+      0.97
+     ],
+     "speed_ratio_150m": [
+      0.85,
+      1.06,
+      1.48
+     ],
+     "run_n_at_section": 0.045,
+     "slope_model_section_needs": 0.00154,
+     "implied_n_at_model_slope": 0.053
+    },
+    {
+     "time": "1989-07-05T22:45",
+     "q_m3s": 137.9,
+     "type": "BridgeCrane",
+     "place": "Unspecified",
+     "gh_minutes_apart": 0,
+     "gh_readings": 3,
+     "observed": {
+      "level_m": 5.41,
+      "width_m": 23.2,
+      "area_m2": 79.0,
+      "speed_ms": 1.75,
+      "q_over_area": 1.75
+     },
+     "model_same_level": {
+      "width_m": 29.0,
+      "area_m2": 69.7
+     },
+     "model_same_flow": {
+      "level_m": 5.966,
+      "width_m": 150.6,
+      "area_m2": 107.6,
+      "speed_ms": 1.28
+     },
+     "e_m": 0.56,
+     "width_ratio": 1.25,
+     "area_ratio": 0.88,
+     "speed_ratio": 0.73,
+     "missing_bed_m": 0.4,
+     "area_ratio_150m": [
+      0.62,
+      0.86,
+      1.07
+     ],
+     "speed_ratio_150m": [
+      0.64,
+      0.88,
+      1.13
+     ],
+     "run_n_at_section": 0.045,
+     "slope_model_section_needs": 0.00247,
+     "implied_n_at_model_slope": 0.041
+    },
+    {
+     "time": "1989-07-05T19:30",
+     "q_m3s": 143.28,
+     "type": "BridgeCrane",
+     "place": "Unspecified",
+     "gh_minutes_apart": 0,
+     "gh_readings": 3,
+     "observed": {
+      "level_m": 5.535,
+      "width_m": 23.2,
+      "area_m2": 79.7,
+      "speed_ms": 1.8,
+      "q_over_area": 1.8
+     },
+     "model_same_level": {
+      "width_m": 36.5,
+      "area_m2": 73.6
+     },
+     "model_same_flow": {
+      "level_m": 6.019,
+      "width_m": 152.6,
+      "area_m2": 115.7,
+      "speed_ms": 1.24
+     },
+     "e_m": 0.48,
+     "width_ratio": 1.58,
+     "area_ratio": 0.92,
+     "speed_ratio": 0.69,
+     "missing_bed_m": 0.26,
+     "area_ratio_150m": [
+      0.66,
+      0.9,
+      1.14
+     ],
+     "speed_ratio_150m": [
+      0.62,
+      0.81,
+      1.11
+     ],
+     "run_n_at_section": 0.045,
+     "slope_model_section_needs": 0.00302,
+     "implied_n_at_model_slope": 0.041
+    }
+   ]
+  },
+  {
+   "site": "01408029",
+   "run": "2026-12-17_192805",
+   "e_median_verified_m": 0.2,
+   "datum_m": -0.32308800000000004,
+   "step_range_m3s": [
+    33.65667707493218,
+    109.90768369986287
+   ],
+   "n_used": 9,
+   "skipped": {},
+   "model_water_slope_2km": 0.00081,
+   "model_water_slope_150m": {
+    "top_step": 0.00128,
+    "last_step": 0.0011
+   },
+   "median_unrounded": {
+    "width_ratio": 3.0347,
+    "area_ratio": 1.066,
+    "speed_ratio": 0.68
+   },
+   "median": {
+    "e_m": 0.22,
+    "width_ratio": 3.03,
+    "area_ratio": 1.07,
+    "speed_ratio": 0.68,
+    "missing_bed_m": -0.15
+   },
+   "area_ratio_150m_median": 1.27,
+   "speed_ratio_150m_median": 0.54,
+   "implied_n_median": 0.075,
+   "measurements": [
+    {
+     "time": "2023-12-11T18:36",
+     "q_m3s": 35.11,
+     "type": "BridgeDownstreamSide",
+     "place": "1200.00 ft Downstream",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 3.962,
+      "width_m": 29.2,
+      "area_m2": 79.2,
+      "speed_ms": 0.45,
+      "q_over_area": 0.44
+     },
+     "model_same_level": {
+      "width_m": 81.4,
+      "area_m2": 66.5
+     },
+     "model_same_flow": {
+      "level_m": 4.187,
+      "width_m": 82.8,
+      "area_m2": 84.9,
+      "speed_ms": 0.41
+     },
+     "e_m": 0.22,
+     "width_ratio": 2.79,
+     "area_ratio": 0.84,
+     "speed_ratio": 0.93,
+     "missing_bed_m": 0.43,
+     "area_ratio_150m": [
+      0.66,
+      1.0,
+      1.59
+     ],
+     "speed_ratio_150m": [
+      0.49,
+      0.76,
+      1.1
+     ],
+     "run_n_at_section": 0.1,
+     "slope_model_section_needs": 0.00365,
+     "implied_n_at_model_slope": 0.124
+    },
+    {
+     "time": "2026-09-28T15:51",
+     "q_m3s": 40.78,
+     "type": "BridgeDownstreamSide",
+     "place": "1000.00 ft Downstream",
+     "gh_minutes_apart": 0,
+     "gh_readings": 2,
+     "observed": {
+      "level_m": 4.072,
+      "width_m": 27.6,
+      "area_m2": 73.9,
+      "speed_ms": 0.55,
+      "q_over_area": 0.55
+     },
+     "model_same_level": {
+      "width_m": 81.4,
+      "area_m2": 75.4
+     },
+     "model_same_flow": {
+      "level_m": 4.283,
+      "width_m": 87.0,
+      "area_m2": 93.1,
+      "speed_ms": 0.44
+     },
+     "e_m": 0.21,
+     "width_ratio": 2.95,
+     "area_ratio": 1.02,
+     "speed_ratio": 0.79,
+     "missing_bed_m": -0.06,
+     "area_ratio_150m": [
+      0.83,
+      1.22,
+      1.88
+     ],
+     "speed_ratio_150m": [
+      0.42,
+      0.64,
+      0.88
+     ],
+     "run_n_at_section": 0.1,
+     "slope_model_section_needs": 0.00323,
+     "implied_n_at_model_slope": 0.099
+    },
+    {
+     "time": "2004-02-07T15:07",
+     "q_m3s": 43.04,
+     "type": "BridgeCrane",
+     "place": "Unspecified",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 3.959,
+      "width_m": 26.8,
+      "area_m2": 62.2,
+      "speed_ms": 0.7,
+      "q_over_area": 0.69
+     },
+     "model_same_level": {
+      "width_m": 81.4,
+      "area_m2": 66.3
+     },
+     "model_same_flow": {
+      "level_m": 4.317,
+      "width_m": 87.0,
+      "area_m2": 96.1,
+      "speed_ms": 0.45
+     },
+     "e_m": 0.36,
+     "width_ratio": 3.03,
+     "area_ratio": 1.07,
+     "speed_ratio": 0.64,
+     "missing_bed_m": -0.15,
+     "area_ratio_150m": [
+      0.84,
+      1.27,
+      2.02
+     ],
+     "speed_ratio_150m": [
+      0.34,
+      0.52,
+      0.71
+     ],
+     "run_n_at_section": 0.1,
+     "slope_model_section_needs": 0.00555,
+     "implied_n_at_model_slope": 0.071
+    },
+    {
+     "time": "1991-03-04T19:20",
+     "q_m3s": 45.59,
+     "type": "BridgeCrane",
+     "place": "Unspecified",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 3.996,
+      "width_m": 28.0,
+      "area_m2": 69.1,
+      "speed_ms": 0.66,
+      "q_over_area": 0.66
+     },
+     "model_same_level": {
+      "width_m": 81.4,
+      "area_m2": 69.2
+     },
+     "model_same_flow": {
+      "level_m": 4.354,
+      "width_m": 87.0,
+      "area_m2": 99.3,
+      "speed_ms": 0.46
+     },
+     "e_m": 0.36,
+     "width_ratio": 2.9,
+     "area_ratio": 1.0,
+     "speed_ratio": 0.7,
+     "missing_bed_m": -0.0,
+     "area_ratio_150m": [
+      0.79,
+      1.19,
+      1.87
+     ],
+     "speed_ratio_150m": [
+      0.37,
+      0.56,
+      0.77
+     ],
+     "run_n_at_section": 0.1,
+     "slope_model_section_needs": 0.00538,
+     "implied_n_at_model_slope": 0.079
+    },
+    {
+     "time": "1992-08-18T16:10",
+     "q_m3s": 46.16,
+     "type": "BridgeCrane",
+     "place": "Unspecified",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 4.039,
+      "width_m": 26.2,
+      "area_m2": 65.1,
+      "speed_ms": 0.69,
+      "q_over_area": 0.71
+     },
+     "model_same_level": {
+      "width_m": 81.4,
+      "area_m2": 72.7
+     },
+     "model_same_flow": {
+      "level_m": 4.362,
+      "width_m": 87.0,
+      "area_m2": 100.0,
+      "speed_ms": 0.46
+     },
+     "e_m": 0.32,
+     "width_ratio": 3.11,
+     "area_ratio": 1.12,
+     "speed_ratio": 0.66,
+     "missing_bed_m": -0.29,
+     "area_ratio_150m": [
+      0.9,
+      1.32,
+      2.06
+     ],
+     "speed_ratio_150m": [
+      0.35,
+      0.53,
+      0.73
+     ],
+     "run_n_at_section": 0.1,
+     "slope_model_section_needs": 0.00469,
+     "implied_n_at_model_slope": 0.075
+    },
+    {
+     "time": "2023-05-01T17:00",
+     "q_m3s": 56.07,
+     "type": "BridgeDownstreamSide",
+     "place": "1200.00 ft Downstream",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 4.185,
+      "width_m": 28.3,
+      "area_m2": 83.7,
+      "speed_ms": 0.67,
+      "q_over_area": 0.67
+     },
+     "model_same_level": {
+      "width_m": 82.8,
+      "area_m2": 84.7
+     },
+     "model_same_flow": {
+      "level_m": 4.486,
+      "width_m": 87.0,
+      "area_m2": 110.8,
+      "speed_ms": 0.51
+     },
+     "e_m": 0.3,
+     "width_ratio": 2.93,
+     "area_ratio": 1.01,
+     "speed_ratio": 0.75,
+     "missing_bed_m": -0.04,
+     "area_ratio_150m": [
+      0.86,
+      1.24,
+      1.91
+     ],
+     "speed_ratio_150m": [
+      0.4,
+      0.6,
+      0.82
+     ],
+     "run_n_at_section": 0.1,
+     "slope_model_section_needs": 0.00425,
+     "implied_n_at_model_slope": 0.087
+    },
+    {
+     "time": "2011-08-22T15:36",
+     "q_m3s": 102.51,
+     "type": "BridgeDownstreamSide",
+     "place": "1000.00 ft Downstream",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 4.743,
+      "width_m": 27.5,
+      "area_m2": 104.1,
+      "speed_ms": 0.98,
+      "q_over_area": 0.99
+     },
+     "model_same_level": {
+      "width_m": 89.8,
+      "area_m2": 133.3
+     },
+     "model_same_flow": {
+      "level_m": 4.963,
+      "width_m": 91.2,
+      "area_m2": 153.1,
+      "speed_ms": 0.67
+     },
+     "e_m": 0.22,
+     "width_ratio": 3.27,
+     "area_ratio": 1.28,
+     "speed_ratio": 0.68,
+     "missing_bed_m": -1.06,
+     "area_ratio_150m": [
+      1.21,
+      1.61,
+      2.4
+     ],
+     "speed_ratio_150m": [
+      0.36,
+      0.54,
+      0.71
+     ],
+     "run_n_at_section": 0.1,
+     "slope_model_section_needs": 0.00349,
+     "implied_n_at_model_slope": 0.07
+    },
+    {
+     "time": "2005-10-14T14:09",
+     "q_m3s": 108.45,
+     "type": "BridgeCrane",
+     "place": "Unspecified",
+     "gh_minutes_apart": 0,
+     "gh_readings": 2,
+     "observed": {
+      "level_m": 4.846,
+      "width_m": 25.9,
+      "area_m2": 88.3,
+      "speed_ms": 1.12,
+      "q_over_area": 1.23
+     },
+     "model_same_level": {
+      "width_m": 89.8,
+      "area_m2": 142.6
+     },
+     "model_same_flow": {
+      "level_m": 5.009,
+      "width_m": 92.6,
+      "area_m2": 157.3,
+      "speed_ms": 0.69
+     },
+     "e_m": 0.16,
+     "width_ratio": 3.47,
+     "area_ratio": 1.62,
+     "speed_ratio": 0.62,
+     "missing_bed_m": -2.1,
+     "area_ratio_150m": [
+      1.53,
+      2.03,
+      3.02
+     ],
+     "speed_ratio_150m": [
+      0.33,
+      0.48,
+      0.65
+     ],
+     "run_n_at_section": 0.1,
+     "slope_model_section_needs": 0.00312,
+     "implied_n_at_model_slope": 0.058
+    },
+    {
+     "time": "2005-10-14T15:37",
+     "q_m3s": 109.59,
+     "type": "BridgeCrane",
+     "place": "Unspecified",
+     "gh_minutes_apart": 0,
+     "gh_readings": 2,
+     "observed": {
+      "level_m": 4.831,
+      "width_m": 25.9,
+      "area_m2": 88.5,
+      "speed_ms": 1.14,
+      "q_over_area": 1.24
+     },
+     "model_same_level": {
+      "width_m": 89.8,
+      "area_m2": 141.2
+     },
+     "model_same_flow": {
+      "level_m": 5.017,
+      "width_m": 92.6,
+      "area_m2": 158.1,
+      "speed_ms": 0.69
+     },
+     "e_m": 0.19,
+     "width_ratio": 3.47,
+     "area_ratio": 1.6,
+     "speed_ratio": 0.61,
+     "missing_bed_m": -2.03,
+     "area_ratio_150m": [
+      1.51,
+      2.0,
+      2.99
+     ],
+     "speed_ratio_150m": [
+      0.33,
+      0.48,
+      0.64
+     ],
+     "run_n_at_section": 0.1,
+     "slope_model_section_needs": 0.00329,
+     "implied_n_at_model_slope": 0.057
+    }
+   ]
+  },
+  {
+   "site": "01410784",
+   "run": "2026-12-18_144048",
+   "e_median_verified_m": 0.17,
+   "datum_m": 34.174176,
+   "step_range_m3s": [
+    3.5074580183056727,
+    14.59087817268679
+   ],
+   "n_used": 9,
+   "skipped": {},
+   "model_water_slope_2km": 0.0012,
+   "model_water_slope_150m": {
+    "top_step": 0.00303,
+    "last_step": 0.00304
+   },
+   "median_unrounded": {
+    "width_ratio": 3.8049,
+    "area_ratio": 0.436,
+    "speed_ratio": 0.9487
+   },
+   "median": {
+    "e_m": 0.15,
+    "width_ratio": 3.8,
+    "area_ratio": 0.44,
+    "speed_ratio": 0.95,
+    "missing_bed_m": 0.63
+   },
+   "area_ratio_150m_median": 6.13,
+   "speed_ratio_150m_median": 0.09,
+   "implied_n_median": 0.053,
+   "measurements": [
+    {
+     "time": "2015-06-29T14:04",
+     "q_m3s": 3.51,
+     "type": "BridgeDownstreamSide",
+     "place": "50.00 ft Downstream",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 35.811,
+      "width_m": 4.8,
+      "area_m2": 5.2,
+      "speed_ms": 0.68,
+      "q_over_area": 0.68
+     },
+     "model_same_level": {
+      "width_m": 9.2,
+      "area_m2": 0.8
+     },
+     "model_same_flow": {
+      "level_m": 36.024,
+      "width_m": 22.5,
+      "area_m2": 5.4,
+      "speed_ms": 0.65
+     },
+     "e_m": 0.21,
+     "width_ratio": 1.92,
+     "area_ratio": 0.15,
+     "speed_ratio": 0.95,
+     "missing_bed_m": 0.92,
+     "area_ratio_150m": [
+      0.07,
+      3.29,
+      13.77
+     ],
+     "speed_ratio_150m": [
+      0.05,
+      0.08,
+      0.22
+     ],
+     "run_n_at_section": 0.04,
+     "slope_model_section_needs": 0.973,
+     "implied_n_at_model_slope": 0.053
+    },
+    {
+     "time": "1979-01-22T05:00",
+     "q_m3s": 3.79,
+     "type": "BridgeUpstreamSide",
+     "place": "Unspecified",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 35.89,
+      "width_m": 5.5,
+      "area_m2": 6.4,
+      "speed_ms": 0.63,
+      "q_over_area": 0.59
+     },
+     "model_same_level": {
+      "width_m": 20.9,
+      "area_m2": 2.5
+     },
+     "model_same_flow": {
+      "level_m": 36.038,
+      "width_m": 23.7,
+      "area_m2": 5.7,
+      "speed_ms": 0.66
+     },
+     "e_m": 0.15,
+     "width_ratio": 3.8,
+     "area_ratio": 0.39,
+     "speed_ratio": 1.04,
+     "missing_bed_m": 0.71,
+     "area_ratio_150m": [
+      0.23,
+      6.13,
+      13.08
+     ],
+     "speed_ratio_150m": [
+      0.06,
+      0.09,
+      0.21
+     ],
+     "run_n_at_section": 0.04,
+     "slope_model_section_needs": 0.0625,
+     "implied_n_at_model_slope": 0.061
+    },
+    {
+     "time": "2018-11-26T17:42",
+     "q_m3s": 4.08,
+     "type": "Cableway",
+     "place": "100.00 ft Downstream",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 35.893,
+      "width_m": 8.7,
+      "area_m2": 5.6,
+      "speed_ms": 0.73,
+      "q_over_area": 0.73
+     },
+     "model_same_level": {
+      "width_m": 20.9,
+      "area_m2": 2.6
+     },
+     "model_same_flow": {
+      "level_m": 36.051,
+      "width_m": 25.3,
+      "area_m2": 6.1,
+      "speed_ms": 0.67
+     },
+     "e_m": 0.16,
+     "width_ratio": 2.41,
+     "area_ratio": 0.46,
+     "speed_ratio": 0.92,
+     "missing_bed_m": 0.35,
+     "area_ratio_150m": [
+      0.27,
+      7.16,
+      15.17
+     ],
+     "speed_ratio_150m": [
+      0.05,
+      0.09,
+      0.19
+     ],
+     "run_n_at_section": 0.04,
+     "slope_model_section_needs": 0.0664,
+     "implied_n_at_model_slope": 0.035
+    },
+    {
+     "time": "2011-04-18T14:46",
+     "q_m3s": 4.28,
+     "type": "BridgeDownstreamSide",
+     "place": "30.00 ft Downstream",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 35.793,
+      "width_m": 8.8,
+      "area_m2": 8.0,
+      "speed_ms": 0.53,
+      "q_over_area": 0.53
+     },
+     "model_same_level": {
+      "width_m": 9.2,
+      "area_m2": 0.6
+     },
+     "model_same_flow": {
+      "level_m": 36.059,
+      "width_m": 27.2,
+      "area_m2": 6.3,
+      "speed_ms": 0.68
+     },
+     "e_m": 0.27,
+     "width_ratio": 1.04,
+     "area_ratio": 0.07,
+     "speed_ratio": 1.29,
+     "missing_bed_m": 0.85,
+     "area_ratio_150m": [
+      0.03,
+      1.74,
+      8.47
+     ],
+     "speed_ratio_150m": [
+      0.07,
+      0.12,
+      0.27
+     ],
+     "run_n_at_section": 0.04,
+     "slope_model_section_needs": 3.34,
+     "implied_n_at_model_slope": 0.062
+    },
+    {
+     "time": "2011-08-16T13:57",
+     "q_m3s": 5.27,
+     "type": "BridgeDownstreamSide",
+     "place": "35.00 ft Downstream",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 35.872,
+      "width_m": 5.4,
+      "area_m2": 5.8,
+      "speed_ms": 0.91,
+      "q_over_area": 0.9
+     },
+     "model_same_level": {
+      "width_m": 20.9,
+      "area_m2": 2.1
+     },
+     "model_same_flow": {
+      "level_m": 36.097,
+      "width_m": 30.7,
+      "area_m2": 7.4,
+      "speed_ms": 0.71
+     },
+     "e_m": 0.22,
+     "width_ratio": 3.87,
+     "area_ratio": 0.36,
+     "speed_ratio": 0.78,
+     "missing_bed_m": 0.69,
+     "area_ratio_150m": [
+      0.18,
+      4.95,
+      13.9
+     ],
+     "speed_ratio_150m": [
+      0.05,
+      0.08,
+      0.17
+     ],
+     "run_n_at_section": 0.04,
+     "slope_model_section_needs": 0.209,
+     "implied_n_at_model_slope": 0.04
+    },
+    {
+     "time": "2017-07-25T17:50",
+     "q_m3s": 5.83,
+     "type": "BridgeDownstreamSide",
+     "place": "55.00 ft Downstream",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 35.994,
+      "width_m": 9.8,
+      "area_m2": 10.9,
+      "speed_ms": 0.54,
+      "q_over_area": 0.54
+     },
+     "model_same_level": {
+      "width_m": 22.5,
+      "area_m2": 4.7
+     },
+     "model_same_flow": {
+      "level_m": 36.115,
+      "width_m": 30.7,
+      "area_m2": 8.0,
+      "speed_ms": 0.73
+     },
+     "e_m": 0.12,
+     "width_ratio": 2.3,
+     "area_ratio": 0.44,
+     "speed_ratio": 1.37,
+     "missing_bed_m": 0.63,
+     "area_ratio_150m": [
+      0.71,
+      5.15,
+      9.27
+     ],
+     "speed_ratio_150m": [
+      0.09,
+      0.14,
+      0.3
+     ],
+     "run_n_at_section": 0.04,
+     "slope_model_section_needs": 0.0193,
+     "implied_n_at_model_slope": 0.069
+    },
+    {
+     "time": "2011-08-15T17:04",
+     "q_m3s": 9.97,
+     "type": "BridgeDownstreamSide",
+     "place": "40.00 ft Downstream",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 36.11,
+      "width_m": 4.9,
+      "area_m2": 7.5,
+      "speed_ms": 1.33,
+      "q_over_area": 1.33
+     },
+     "model_same_level": {
+      "width_m": 30.7,
+      "area_m2": 7.8
+     },
+     "model_same_flow": {
+      "level_m": 36.211,
+      "width_m": 35.4,
+      "area_m2": 11.1,
+      "speed_ms": 0.9
+     },
+     "e_m": 0.1,
+     "width_ratio": 6.21,
+     "area_ratio": 1.04,
+     "speed_ratio": 0.68,
+     "missing_bed_m": -0.06,
+     "area_ratio_150m": [
+      4.36,
+      9.83,
+      15.98
+     ],
+     "speed_ratio_150m": [
+      0.05,
+      0.08,
+      0.15
+     ],
+     "run_n_at_section": 0.04,
+     "slope_model_section_needs": 0.0163,
+     "implied_n_at_model_slope": 0.034
+    },
+    {
+     "time": "2011-08-15T14:11",
+     "q_m3s": 10.22,
+     "type": "BridgeDownstreamSide",
+     "place": "40.00 ft Downstream",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 36.152,
+      "width_m": 4.8,
+      "area_m2": 7.0,
+      "speed_ms": 1.46,
+      "q_over_area": 1.46
+     },
+     "model_same_level": {
+      "width_m": 31.9,
+      "area_m2": 9.1
+     },
+     "model_same_flow": {
+      "level_m": 36.215,
+      "width_m": 35.4,
+      "area_m2": 11.2,
+      "speed_ms": 0.91
+     },
+     "e_m": 0.06,
+     "width_ratio": 6.59,
+     "area_ratio": 1.3,
+     "speed_ratio": 0.62,
+     "missing_bed_m": -0.44,
+     "area_ratio_150m": [
+      5.36,
+      11.39,
+      18.0
+     ],
+     "speed_ratio_150m": [
+      0.05,
+      0.08,
+      0.14
+     ],
+     "run_n_at_section": 0.04,
+     "slope_model_section_needs": 0.0106,
+     "implied_n_at_model_slope": 0.03
+    },
+    {
+     "time": "2011-08-28T21:21",
+     "q_m3s": 14.61,
+     "type": "BridgeUpstreamSide",
+     "place": "ft AtTheGage",
+     "gh_minutes_apart": 0,
+     "gh_readings": 1,
+     "observed": {
+      "level_m": 36.448,
+      "width_m": 6.1,
+      "area_m2": 15.8,
+      "speed_ms": 0.92,
+      "q_over_area": 0.93
+     },
+     "model_same_level": {
+      "width_m": 42.7,
+      "area_m2": 20.0
+     },
+     "model_same_flow": {
+      "level_m": 36.279,
+      "width_m": 35.4,
+      "area_m2": 13.5,
+      "speed_ms": 1.08
+     },
+     "e_m": -0.17,
+     "width_ratio": 7.04,
+     "area_ratio": 1.27,
+     "speed_ratio": 1.17,
+     "missing_bed_m": -0.7,
+     "area_ratio_150m": [
+      5.02,
+      8.27,
+      11.04
+     ],
+     "speed_ratio_150m": [
+      0.11,
+      0.16,
+      0.27
+     ],
+     "run_n_at_section": 0.04,
+     "slope_model_section_needs": 0.00234,
+     "implied_n_at_model_slope": 0.071
+    }
+   ]
+  }
+ ],
+ "pass_line": {
+  "sites_meeting_a_ratio": [
+   "01467048",
+   "01408029",
+   "01410784"
+  ],
+  "area_le_0p7": [
+   "01410784"
+  ],
+  "speed_le_0p8": [
+   "01467048",
+   "01408029"
+  ],
+  "spearman_area_vs_e": 0.4,
+  "spearman_speed_vs_e": -0.8
+ }
+}
