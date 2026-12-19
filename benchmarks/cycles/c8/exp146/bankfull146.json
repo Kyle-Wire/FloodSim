@@ -3,15 +3,12 @@
  "runs": [
   "FLOOD-PHL-20261219-0018 (gauge-section ground)",
   "FLOOD-PHL-20261219-0020 (bank rule; -0019 wrote all widths to one file)",
-  "FLOOD-PHL-20261219-0021 (DEM mean depth)"
+  "FLOOD-PHL-20261219-0021 (DEM mean depth)",
+  " (curves, carve)"
  ],
  "bank_rule": "proposal c3ea695: on the gauge-section faces of the run, on its 2 m ground: low = min; each bank = max within W_bf/2 + 20 m of the low on that side; bank = lower; depth = bank - low. W_bf = 30 m (no curve width read), 20 and 50 m shown",
  "ground": "the app's own 2 m solver bed (m NAVD88) of each project, read from its first solver on a Run under SwiftShader (FloodSim at dd9f74d; Red Clay from the 19 Dec A4 export, run -0014); face ground = lower of the two cells beside the face, masked cells left out; chainage = face centres on their own principal axis",
- "curves_wanted": {
-  "Piedmont": "Cinotto 2003, USGS WRIR 03-4014, doi 10.3133/wri034014 (not opened)",
-  "Coastal Plain": "Krstolic & Chaplin 2007, USGS SIR 2007-5162, doi 10.3133/sir20075162 (not opened)",
-  "fallback_named_by_coordinator": "Clune, Chaplin & White 2018, USGS SIR 2018-5066 (not opened here, so not used)"
- },
+ "curves_wanted": "read 19 Dec on THE-COW after Kyle's OK to download the two PDFs (see curves)",
  "no_level_read": "no gauge level, no water surface, no comparison with e",
  "sites": [
   {
@@ -21,11 +18,14 @@
    "province": "Piedmont",
    "drainage_area_km2": 128.98150199999998,
    "drainage_area_mi2": 49.8,
-   "curve": null,
-   "D_bf_m": null,
-   "D_bf_band_m": null,
-   "W_bf_m": null,
-   "why_no_curve": "regional curve report not opened (pubs.usgs.gov refused the automated reader; no PDF downloaded)",
+   "curve": "Cinotto, P.J., 2003, Development of regional curves of bankfull-channel geometry and discharge for streams in the non-urban, Piedmont Physiographic Province, Pennsylvania and Maryland: USGS Water-Resources Investigations Report 03-4014.",
+   "D_bf_m": 1.046,
+   "D_bf_band_m": [
+    0.732,
+    1.359
+   ],
+   "W_bf_m": 25.92,
+   "why_no_curve": null,
    "dem": {
     "channel_low_m": 7.235,
     "low_at_utm": [
@@ -47,7 +47,7 @@
     "30": 2.345,
     "50": 2.345
    },
-   "carve_m": null,
+   "carve_m": 0.0,
    "dem_mean_depth_m": 2.222,
    "dem_mean_depth_cells": 21,
    "dem_mean_depth_m_by_Wbf": {
@@ -59,7 +59,25 @@
     "20": 2.313,
     "30": 2.222,
     "50": 1.491
-   }
+   },
+   "curve_doi": "https://doi.org/10.3133/wri034014",
+   "curve_pdf": "https://pubs.usgs.gov/wri/2003/4014/wri20034014.pdf",
+   "curve_where": "figures 18 (width) and 19 (mean depth), report pp. 23-24 (PDF pages 29-30); equations printed on the figures as y = a x^b, y in ft, x = drainage area in mi2",
+   "D_bf_band_how": "about +-30 percent, read by eye from the site scatter in figure 19 (the printed band is a +-10 percent confidence interval of the mean)",
+   "R2_D": 0.72,
+   "curve_n": 14,
+   "curve_DA_range_mi2": [
+    2.6,
+    102
+   ],
+   "DA_inside_curve_range": true,
+   "dem_mean_depth_at_curve_Wbf_m": 2.296,
+   "dem_mean_depth_cells_at_curve_Wbf": 17,
+   "dem_depth_below_bank_at_curve_Wbf_m": 2.345,
+   "carve_band_m": [
+    0.0,
+    0.0
+   ]
   },
   {
    "site": "01480015",
@@ -68,11 +86,14 @@
    "province": "Piedmont",
    "drainage_area_km2": 135.715476,
    "drainage_area_mi2": 52.4,
-   "curve": null,
-   "D_bf_m": null,
-   "D_bf_band_m": null,
-   "W_bf_m": null,
-   "why_no_curve": "regional curve report not opened (pubs.usgs.gov refused the automated reader; no PDF downloaded)",
+   "curve": "Cinotto, P.J., 2003, Development of regional curves of bankfull-channel geometry and discharge for streams in the non-urban, Piedmont Physiographic Province, Pennsylvania and Maryland: USGS Water-Resources Investigations Report 03-4014.",
+   "D_bf_m": 1.064,
+   "D_bf_band_m": [
+    0.745,
+    1.383
+   ],
+   "W_bf_m": 26.54,
+   "why_no_curve": null,
    "dem": {
     "channel_low_m": 1.966,
     "low_at_utm": [
@@ -94,7 +115,7 @@
     "30": 3.949,
     "50": 3.949
    },
-   "carve_m": null,
+   "carve_m": 0.0,
    "dem_mean_depth_m": 2.766,
    "dem_mean_depth_cells": 18,
    "dem_mean_depth_m_by_Wbf": {
@@ -106,7 +127,25 @@
     "20": 3.413,
     "30": 2.766,
     "50": 1.734
-   }
+   },
+   "curve_doi": "https://doi.org/10.3133/wri034014",
+   "curve_pdf": "https://pubs.usgs.gov/wri/2003/4014/wri20034014.pdf",
+   "curve_where": "figures 18 (width) and 19 (mean depth), report pp. 23-24 (PDF pages 29-30); equations printed on the figures as y = a x^b, y in ft, x = drainage area in mi2",
+   "D_bf_band_how": "about +-30 percent, read by eye from the site scatter in figure 19 (the printed band is a +-10 percent confidence interval of the mean)",
+   "R2_D": 0.72,
+   "curve_n": 14,
+   "curve_DA_range_mi2": [
+    2.6,
+    102
+   ],
+   "DA_inside_curve_range": true,
+   "dem_mean_depth_at_curve_Wbf_m": 3.127,
+   "dem_mean_depth_cells_at_curve_Wbf": 15,
+   "dem_depth_below_bank_at_curve_Wbf_m": 3.912,
+   "carve_band_m": [
+    0.0,
+    0.0
+   ]
   },
   {
    "site": "01408029",
@@ -115,11 +154,14 @@
    "province": "Coastal Plain",
    "drainage_area_km2": 163.94636699999998,
    "drainage_area_mi2": 63.3,
-   "curve": null,
-   "D_bf_m": null,
-   "D_bf_band_m": null,
-   "W_bf_m": null,
-   "why_no_curve": "regional curve report not opened (pubs.usgs.gov refused the automated reader; no PDF downloaded)",
+   "curve": "Krstolic, J.L., and Chaplin, J.J., 2007, Bankfull regional curves for streams in the non-urban, non-tidal Coastal Plain Physiographic Province, Virginia and Maryland: USGS Scientific Investigations Report 2007-5162.",
+   "D_bf_m": 1.085,
+   "D_bf_band_m": [
+    0.741,
+    1.589
+   ],
+   "W_bf_m": 14.5,
+   "why_no_curve": null,
    "dem": {
     "channel_low_m": 1.696,
     "low_at_utm": [
@@ -141,7 +183,7 @@
     "30": 1.962,
     "50": 1.962
    },
-   "carve_m": null,
+   "carve_m": 0.0,
    "dem_mean_depth_m": 1.109,
    "dem_mean_depth_cells": 21,
    "dem_mean_depth_m_by_Wbf": {
@@ -153,7 +195,25 @@
     "20": 1.33,
     "30": 1.109,
     "50": 0.683
-   }
+   },
+   "curve_doi": "https://doi.org/10.3133/sir20075162",
+   "curve_pdf": "https://pubs.usgs.gov/sir/2007/5162/pdf/SIR2007-5162.pdf",
+   "curve_where": "Table 6 (report p. 15): D = 1.145*(DA)^0.27345, W = 10.4459*(DA)^0.36543, ft and mi2; residual standard error (natural log) 0.190 for D (18.1 percent), 0.232 for W (23.1 percent)",
+   "D_bf_band_how": "approx. 95-percent prediction interval (Table 6 residual SE)",
+   "R2_D": 0.871,
+   "curve_n": 20,
+   "curve_DA_range_mi2": [
+    0.28,
+    113
+   ],
+   "DA_inside_curve_range": true,
+   "dem_mean_depth_at_curve_Wbf_m": 1.476,
+   "dem_mean_depth_cells_at_curve_Wbf": 11,
+   "dem_depth_below_bank_at_curve_Wbf_m": 1.962,
+   "carve_band_m": [
+    0.0,
+    0.113
+   ]
   },
   {
    "site": "01410784",
@@ -162,11 +222,14 @@
    "province": "Coastal Plain",
    "drainage_area_km2": 39.108849,
    "drainage_area_mi2": 15.1,
-   "curve": null,
-   "D_bf_m": null,
-   "D_bf_band_m": null,
-   "W_bf_m": null,
-   "why_no_curve": "regional curve report not opened (pubs.usgs.gov refused the automated reader; no PDF downloaded)",
+   "curve": "Krstolic, J.L., and Chaplin, J.J., 2007, Bankfull regional curves for streams in the non-urban, non-tidal Coastal Plain Physiographic Province, Virginia and Maryland: USGS Scientific Investigations Report 2007-5162.",
+   "D_bf_m": 0.733,
+   "D_bf_band_m": [
+    0.501,
+    1.074
+   ],
+   "W_bf_m": 8.59,
+   "why_no_curve": null,
    "dem": {
     "channel_low_m": 35.674,
     "low_at_utm": [
@@ -188,7 +251,7 @@
     "30": 0.893,
     "50": 0.893
    },
-   "carve_m": null,
+   "carve_m": 0.334,
    "dem_mean_depth_m": 0.583,
    "dem_mean_depth_cells": 19,
    "dem_mean_depth_m_by_Wbf": {
@@ -200,8 +263,81 @@
     "20": 0.558,
     "30": 0.61,
     "50": 0.475
-   }
+   },
+   "curve_doi": "https://doi.org/10.3133/sir20075162",
+   "curve_pdf": "https://pubs.usgs.gov/sir/2007/5162/pdf/SIR2007-5162.pdf",
+   "curve_where": "Table 6 (report p. 15): D = 1.145*(DA)^0.27345, W = 10.4459*(DA)^0.36543, ft and mi2; residual standard error (natural log) 0.190 for D (18.1 percent), 0.232 for W (23.1 percent)",
+   "D_bf_band_how": "approx. 95-percent prediction interval (Table 6 residual SE)",
+   "R2_D": 0.871,
+   "curve_n": 20,
+   "curve_DA_range_mi2": [
+    0.28,
+    113
+   ],
+   "DA_inside_curve_range": true,
+   "dem_mean_depth_at_curve_Wbf_m": 0.399,
+   "dem_mean_depth_cells_at_curve_Wbf": 5,
+   "dem_depth_below_bank_at_curve_Wbf_m": 0.447,
+   "carve_band_m": [
+    0.102,
+    0.675
+   ]
   }
  ],
- "dem_mean_depth_rule": "408058b: mean of (lower bank - ground) over the gauge-section faces within W_bf/2 of the channel low (bank as in bank_rule, same W_bf); clip0 = the same with each term floored at 0. Carve = max(0, D_bf - DEM mean depth), left empty here (no D_bf read on THE-COW)"
+ "dem_mean_depth_rule": "408058b: mean of (lower bank - ground) over the gauge-section faces within W_bf/2 of the channel low (bank as in bank_rule, same W_bf); clip0 = the same with each term floored at 0. Carve = max(0, D_bf - DEM mean depth), left empty here (no D_bf read on THE-COW)",
+ "curves": {
+  "Piedmont": {
+   "cite": "Cinotto, P.J., 2003, Development of regional curves of bankfull-channel geometry and discharge for streams in the non-urban, Piedmont Physiographic Province, Pennsylvania and Maryland: USGS Water-Resources Investigations Report 03-4014.",
+   "doi": "https://doi.org/10.3133/wri034014",
+   "pdf": "https://pubs.usgs.gov/wri/2003/4014/wri20034014.pdf",
+   "D": [
+    0.912,
+    0.339
+   ],
+   "W": [
+    13.6,
+    0.469
+   ],
+   "R2_D": 0.72,
+   "R2_W": 0.8,
+   "n": 14,
+   "DA_range_mi2": [
+    2.6,
+    102
+   ],
+   "where": "figures 18 (width) and 19 (mean depth), report pp. 23-24 (PDF pages 29-30); equations printed on the figures as y = a x^b, y in ft, x = drainage area in mi2",
+   "band": "no standard error is printed. Figure 19 shows a 95-percent CONFIDENCE interval (of the mean curve, not of an individual site); read by eye at about 50 mi2 it is about +-10 percent. The 14 site points at 38-62 mi2 scatter from about 2.3 to 4.4 ft (read from the figure), so an individual-site band is much wider, roughly +-30 percent.",
+   "band_frac_mean": 0.1,
+   "band_frac_site_eye": 0.3,
+   "DA_range_how": "from figures 17-19 (Table 1 text partly unreadable in the PDF): smallest point about 2.6 mi2, largest about 102 mi2 (Big Pipe Creek at Bruceville)"
+  },
+  "Coastal Plain": {
+   "cite": "Krstolic, J.L., and Chaplin, J.J., 2007, Bankfull regional curves for streams in the non-urban, non-tidal Coastal Plain Physiographic Province, Virginia and Maryland: USGS Scientific Investigations Report 2007-5162.",
+   "doi": "https://doi.org/10.3133/sir20075162",
+   "pdf": "https://pubs.usgs.gov/sir/2007/5162/pdf/SIR2007-5162.pdf",
+   "D": [
+    1.145,
+    0.27345
+   ],
+   "W": [
+    10.4459,
+    0.36543
+   ],
+   "R2_D": 0.871,
+   "R2_W": 0.89,
+   "n": 20,
+   "DA_range_mi2": [
+    0.28,
+    113
+   ],
+   "where": "Table 6 (report p. 15): D = 1.145*(DA)^0.27345, W = 10.4459*(DA)^0.36543, ft and mi2; residual standard error (natural log) 0.190 for D (18.1 percent), 0.232 for W (23.1 percent)",
+   "se_ln_D": 0.19,
+   "se_ln_W": 0.232,
+   "band": "95-percent prediction interval for an individual site, approximated as exp(+-1.96 x 0.190 x sqrt(1 + 1/20)) (leverage of the site drainage area ignored)",
+   "DA_range_how": "opening text of the report: drainage areas ranging from 0.28 to 113 square miles",
+   "other_curves_in_report": "Maryland D = 1.008 (DA)^0.317, Virginia D = 1.184 (DA)^0.227 (figure in the report, earlier studies); the combined Table 6 curve is used"
+  }
+ },
+ "nj_coastal_plain_curve": "no New Jersey Coastal Plain bankfull curve from USGS or NJ opened (not searched beyond these two reports)",
+ "carve_rule": "408058b: carve = max(0, D_bf - DEM mean depth), DEM mean depth taken at the site's own curve W_bf"
 }

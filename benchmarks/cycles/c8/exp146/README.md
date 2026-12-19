@@ -17,9 +17,12 @@ WESM work-unit match, the EPT lidar points' GPS times at the gauge, and the NLDI
   given: it is a year or more wide and does not stand for a flight day.
 - DEM channel low: minimum of the 1 m DEM on the snapped stream line, +-30 m along it from its point nearest the gauge (gauge
   offsets from the line: 15.7, 27.5, 36.4, 34.3 m). The 3x3 value takes each point's 3 x 3 neighbourhood minimum.
-- **Not in this file: USGS IV stage and flow on the flight days, and the channel survey.** They are left empty for all four
-  (`held` in each row). Pulling them waits on Kyle's own OK on this machine. HYDRoSWOT bulk rows are not on THE-COW
-  (`hydroswot_bulk` in `sources`); the script reads the USGS channel-measurements API instead when levels are released.
+- **Flight-day stage and flow (run FLOOD-PHL-20261219-0022, after Kyle's OK on 19 Dec)**, for the two gauges with a flight day,
+  USGS IV within the flight span at the gauge +- 1 h, approved data (qualifier A), datum from the site service (NAVD88):
+  Red Clay (spent TEST, diagnostic only) 2014-04-06: stage 2.131 m NAVD88, flow 2.92 m3/s, flight-day depth over the DEM
+  channel low 0.21 m. Sicklerville (DEV) 2015-04-22: stage 35.680 m, flow 3.40 m3/s, flight-day depth 0.16 m. Pennypack and
+  Manasquan: no flight day, so not pulled. The USGS channel measurements (405 at Red Clay, 226 at Sicklerville; width, area,
+  velocity, feet units as published) are in `channel_survey`; HYDRoSWOT bulk rows are not on THE-COW.
 - Only two gauges have a flight day (Red Clay, Sicklerville), so a flight-day depth can be had at two of the four at most.
 
 ## A1 (c): regional bankfull depth and the DEM's channel depth below bank (`bankfull146.json`)
@@ -59,3 +62,27 @@ gauge-section faces within W_bf/2 of the channel low, in `dem_mean_depth_m` (W_b
 Unlike the low-to-bank depth, this mean depends on W_bf: at 50 m the window takes in floodplain above the lower bank (negative
 terms; `dem_mean_depth_clip0_m_by_Wbf` floors them at 0). So the width curve matters for the carve, and W_bf = 30 m is a
 placeholder until one is read. Carve stays empty here.
+
+## A1 (c): the regional curves (run FLOOD-PHL-20261219-0023, `curves146.py`)
+
+Both reports downloaded on THE-COW after Kyle's OK (19 Dec) and read; the PDFs are not committed (links in `bankfull146.json`).
+
+- **Piedmont** (Pennypack, Red Clay): Cinotto 2003, USGS WRIR 03-4014, figure 19: mean depth D = 0.912 DA^0.339 (ft, mi2),
+  R2 0.72, 14 sites, about 2.6-102 mi2; figure 18: width W = 13.6 DA^0.469, R2 0.80. No standard error is printed; the
+  figure's band is a 95-percent confidence interval of the mean (about +-10 percent at 50 mi2, read by eye), so the band used
+  here is +-30 percent, read by eye from the site scatter. The coordinator's fallback (Clune et al. 2018, 0.97 / 0.99 m) is
+  within 8 percent of these.
+- **Coastal Plain** (Manasquan, Sicklerville): Krstolic & Chaplin 2007, USGS SIR 2007-5162, Table 6: D = 1.145 DA^0.27345,
+  R2 0.871, residual SE 0.190 (ln), 20 sites, 0.28-113 mi2; W = 10.4459 DA^0.36543. Band: approximate 95-percent
+  prediction interval. No New Jersey Coastal Plain curve was opened.
+
+| Gauge | DA (mi2) | D_bf (m) [band] | W_bf (m) | DEM mean depth at W_bf (m) | Carve = max(0, D_bf - DEM) (m) [band] |
+|---|---|---|---|---|---|
+| 01467048 Pennypack | 49.8 | 1.046 [0.73-1.36] | 25.9 | 2.296 | 0 [0-0] |
+| 01480015 Red Clay | 52.4 | 1.064 [0.75-1.38] | 26.5 | 3.127 | 0 [0-0] |
+| 01408029 Manasquan | 63.3 | 1.085 [0.74-1.59] | 14.5 | 1.476 | 0 [0-0.11] |
+| 01410784 Sicklerville | 15.1 | 0.733 [0.50-1.07] | 8.6 | 0.399 | 0.334 [0.10-0.68] |
+
+All four drainage areas are inside their curve's range. On this measure the model's channel is already deeper than the
+regional bankfull mean depth at three of the four gauges, so the curve route calls for no carve there. Sicklerville's DEM mean
+depth rests on few cells (W_bf/2 = 4.3 m). Nothing here is compared with e.
