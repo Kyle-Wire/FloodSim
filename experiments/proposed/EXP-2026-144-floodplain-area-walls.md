@@ -178,3 +178,24 @@ Kyle typed 01:44:37Z "go for it. double your budget" (answering the plan to hold
 - Per A3 item 4/5: Red Clay stays **"no clean test exists"** with these designs. Its gauge is NOT spent (levels.json filed,
   unopened). Next idea (not yet a rule): find where on the east edge the water leaves (CPU, no level read), then hold only the
   stretch the tide really enters by and wall the rest.
+
+### A4 (19 Dec 2026 ~12:45Z; written AFTER the A3 result, before any re-check; no level read): fix the two-inflow outlet measure
+Kyle chose on a card 12:39:59Z: "Fix the check, re-check this run". Why: the edge look (fb7d2ca, CPU, saved grids) showed the
+held east edge carries ~0 (run-max speed 0.0005 m/s, depth x speed ~0 on every 100 m stretch) and the books close (-0.00344 %),
+while the app's "outlet section" control line runs 80-140 m north of the south outlet edge and White Clay's inflow point sits
+~60 m south of its west end, so part of White Clay reaches the outlet without crossing it. check143 (EXP-143 item 6) judged
+that line against both inflows; for this box the line cannot see all of White Clay. This is a measurement fault in the check,
+named after seeing a result; that is why it is Kyle's call and gets an independent review before it is applied.
+1. **New measure (two-inflow boxes with sides closed + walls; replaces check143's outlet-section share for A3 only).** In a
+   closed, walled box the only exits are the outlet cells and the heldSide cells. Per step: (a) steady (check.mjs's existing
+   steady tests pass); (b) run books close within 0.1 %; (c) heldSide leak bound L = sum over held-edge stretches of the
+   run-maximum depth x speed, read 6 m inside the edge (an upper bound over the whole run), must be <= 5 % of the smallest
+   step's both-inflow total (step 3, 114.7 m3/s -> 5.7 m3/s); (d) no wet cell (> 5 cm) on any edge other than inflow, outlet and
+   held cells. If (a)-(d) pass, outlet share of both inflows >= 95 % at every step, and the run is SCORED on this item.
+   All other check.mjs/check144 triggers unchanged (gauge section share, walls, frames, books, setup).
+2. **Independent review first** (fresh code, different author): confirm from the run's files that (i) the outlet line misses
+   White Clay's south-entering flow (geometry), (ii) (a)-(d) from the saved grids/books, without opening levels.json,
+   gauge_cells.json or any gauge level. If the review does not confirm (i) or any of (a)-(d) fails, the A3 verdict stands
+   (NOT SCORED) and Red Clay stays "no clean test exists" with these designs.
+3. **Then** the independent verifier once, EXP-124 band80, as for Pennypack/Sicklerville. Red Clay's gauge is spent then.
+4. **Prediction.** Review confirms (i) and (a)-(d) (85 %); if scored, inside band80 (70 %).
