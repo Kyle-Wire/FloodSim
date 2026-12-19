@@ -1,0 +1,231 @@
+{
+ "experiment": "FloodSim/EXP-2026-146",
+ "tier": "T0",
+ "made": "2026-12-19T16:50:10+00:00",
+ "run_id": null,
+ "levels_released_for": [],
+ "sources": {
+  "dem": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage (3DEP 1 m bare earth, bilinear, the request src/ingest.js makes)",
+  "dem_source_at_gauge": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/query + identify with lock-raster per 1 m catalog item (geo.py workunit())",
+  "wesm": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/metadata/WESM.csv",
+  "ept": "https://raw.githubusercontent.com/hobuinc/usgs-lidar/master/boundaries/resources.geojson -> each cloud's ept.json / ept-hierarchy / ept-data (usgs-lidar-public)",
+  "stream_line": "https://api.water.usgs.gov/nldi/linked-data/comid/<comid>/navigation/UM|DM/flowlines (2 km), snapped to the lidar channel (geo.py snap())",
+  "iv": "https://waterservices.usgs.gov/nwis/iv/ (00065 gage height ft, 00060 discharge ft3/s)",
+  "dv": "https://waterservices.usgs.gov/nwis/dv/ (daily means, used where no IV)",
+  "site": "https://waterservices.usgs.gov/nwis/site/ (datum)",
+  "channel_survey": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/channel-measurements/items (USGS channel measurements: width, area, velocity; the field-measurement series HYDRoSWOT was compiled from)",
+  "hydroswot_bulk": "HYDRoSWOT bulk file (SWOT_ADCP_Dataset.txt) is not on THE-COW (the c2 cache path is empty); not downloaded here"
+ },
+ "sites": [
+  {
+   "site": "01467048",
+   "name": "Pennypack Creek at Rhawn St, Philadelphia PA",
+   "bucket": "DEV",
+   "project": "RT-3 01467048 A area g100",
+   "gauge_lonlat": [
+    -75.03266187380927,
+    40.05001153037398
+   ],
+   "gauge_utm": [
+    497214.0,
+    4433308.5
+   ],
+   "epsg": 32618,
+   "comid": 4489178,
+   "dem_sources_1m": [
+    "DE_DelawareValley_HD_2015",
+    "PA_17County_D24"
+   ],
+   "dem_served": "PA_17County_D24 at 1.00 m (served values match at 5 of 5 points); 7 work units, none placed: project window",
+   "lidar_project": "PA_17County_D24",
+   "lidar_workunit": null,
+   "wesm_collection": "2024-04-14..2025-04-02",
+   "lidar_ql": "QL 1",
+   "workunits_in_project": 7,
+   "ept": null,
+   "flight_date": null,
+   "flight_date_how": "no published EPT cloud of this project at the gauge: only the WESM collection window",
+   "ept_clouds_at_gauge": [
+    "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017"
+   ],
+   "dem_channel_low_m": 7.161,
+   "dem_channel_low_3x3_m": 7.161,
+   "dem_channel_low_at_utm": [
+    497237.4,
+    4433314.1
+   ],
+   "dem_channel_low_how": "min of the 1 m DEM on the snapped stream line, +-30 m along it from its point nearest the gauge (3x3: min over each point's 3 x 3 cells)",
+   "stream_points_30m": 61,
+   "gauge_off_stream_m": 15.7,
+   "project_lidarAtGauge_m": 7.242,
+   "project_lidarNearGauge_m": 7.164,
+   "vertical": "m NAVD88",
+   "stage_flow": null,
+   "channel_survey": null,
+   "held": "stage, flow and survey not read: TEST gauge (spent), waiting on Kyle's own word",
+   "secs": 1
+  },
+  {
+   "site": "01480015",
+   "name": "Red Clay Creek near Stanton DE",
+   "bucket": "TEST (spent 19 Dec), diagnostic only",
+   "project": "RT-3 01480015 A join tide area held",
+   "gauge_lonlat": [
+    -75.63994444444445,
+    39.71575
+   ],
+   "gauge_utm": [
+    445148.5,
+    4396404.8
+   ],
+   "epsg": 32618,
+   "comid": 4651930,
+   "dem_sources_1m": [
+    "DE_Snds_2013"
+   ],
+   "dem_served": "DE_Snds_2013 at 1.00 m (served values match at 5 of 5 points); single work unit in the project",
+   "lidar_project": "Sandy_Supplemental_DE_and_MD_QL2_LiDAR",
+   "lidar_workunit": "DE_Snds_2013",
+   "wesm_collection": "2013-12-17..2014-04-06",
+   "lidar_ql": "QL 2",
+   "workunits_in_project": 1,
+   "ept": "USGS_LPC_DE_Snds_2013_LAS_2015 (name differs; dates inside the work-unit window)",
+   "ept_points_25m": 10391,
+   "lidar_pts_per_m2": 5.3,
+   "gps_time": "0",
+   "flight_days_points": {
+    "2014-04-06": 10391
+   },
+   "flight_utc_span_25m": {
+    "2014-04-06": [
+     "2014-04-06 14:46:56Z",
+     "2014-04-06 15:08:19Z"
+    ]
+   },
+   "flight_date": "2014-04-06",
+   "flight_date_how": "GPS times of the EPT lidar points within 25 m of the gauge",
+   "dem_channel_low_m": 1.922,
+   "dem_channel_low_3x3_m": 1.922,
+   "dem_channel_low_at_utm": [
+    445122.1,
+    4396383.2
+   ],
+   "dem_channel_low_how": "min of the 1 m DEM on the snapped stream line, +-30 m along it from its point nearest the gauge (3x3: min over each point's 3 x 3 cells)",
+   "stream_points_30m": 61,
+   "gauge_off_stream_m": 27.5,
+   "project_lidarAtGauge_m": 2.019,
+   "project_lidarNearGauge_m": 1.908,
+   "vertical": "m NAVD88",
+   "stage_flow": null,
+   "channel_survey": null,
+   "held": "stage, flow and survey not read: TEST gauge (spent), waiting on Kyle's own word",
+   "secs": 1
+  },
+  {
+   "site": "01408029",
+   "name": "Manasquan River near Allenwood NJ",
+   "bucket": "TEST (spent 18 Dec), diagnostic only",
+   "project": "RT-3 01408029 A",
+   "gauge_lonlat": [
+    -74.1222222222222,
+    40.1466666666667
+   ],
+   "gauge_utm": [
+    574766.8,
+    4444405.3
+   ],
+   "epsg": 32618,
+   "comid": 9441199,
+   "dem_sources_1m": [
+    "NJ_SdL5_2014",
+    "NJ_South_Jersey_Lidar_2018_B18_FEMA",
+    "NJ_NE6County_B23"
+   ],
+   "dem_served": "NJ_NE6County_B23 at 1.00 m (served values match at 5 of 5 points); 3 work units, none placed: project window",
+   "lidar_project": "NJ_NE6County_B23",
+   "lidar_workunit": null,
+   "wesm_collection": "2023-04-13..2025-04-09",
+   "lidar_ql": "QL 1",
+   "workunits_in_project": 3,
+   "ept": null,
+   "flight_date": null,
+   "flight_date_how": "no published EPT cloud of this project at the gauge: only the WESM collection window",
+   "ept_clouds_at_gauge": [
+    "ARRA-NJ_3Counties_2010",
+    "USGS_Lidar_Point_Cloud_NJ_SdL5_2014_LAS_2015"
+   ],
+   "dem_channel_low_m": 1.651,
+   "dem_channel_low_3x3_m": 1.635,
+   "dem_channel_low_at_utm": [
+    574732.1,
+    4444419.5
+   ],
+   "dem_channel_low_how": "min of the 1 m DEM on the snapped stream line, +-30 m along it from its point nearest the gauge (3x3: min over each point's 3 x 3 cells)",
+   "stream_points_30m": 61,
+   "gauge_off_stream_m": 36.4,
+   "project_lidarAtGauge_m": 1.744,
+   "project_lidarNearGauge_m": 1.605,
+   "vertical": "m NAVD88",
+   "stage_flow": null,
+   "channel_survey": null,
+   "held": "stage, flow and survey not read: TEST gauge (spent), waiting on Kyle's own word",
+   "secs": 1
+  },
+  {
+   "site": "01410784",
+   "name": "Great Egg Harbor River near Sicklerville NJ",
+   "bucket": "DEV",
+   "project": "RT-3 01410784 A peaks rising area",
+   "gauge_lonlat": [
+    -74.9511111111111,
+    39.7336111111111
+   ],
+   "gauge_utm": [
+    504189.3,
+    4398192.5
+   ],
+   "epsg": 32618,
+   "comid": 9433571,
+   "dem_sources_1m": [
+    "DE_DelawareValley_HD_2015"
+   ],
+   "dem_served": "DE_DelawareValley_HD_2015 at 1.00 m (served values match at 5 of 5 points); single work unit in the project",
+   "lidar_project": "Delaware_Valley_High_Density_QL2_LiDAR_BAA",
+   "lidar_workunit": "DE_DelawareValley_HD_2015",
+   "wesm_collection": "2015-04-12..2015-05-23",
+   "lidar_ql": "QL 2",
+   "workunits_in_project": 1,
+   "ept": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017 (name differs; dates inside the work-unit window)",
+   "ept_points_25m": 10601,
+   "lidar_pts_per_m2": 5.4,
+   "gps_time": "0",
+   "flight_days_points": {
+    "2015-04-22": 10601
+   },
+   "flight_utc_span_25m": {
+    "2015-04-22": [
+     "2015-04-22 02:00:44Z",
+     "2015-04-22 02:17:56Z"
+    ]
+   },
+   "flight_date": "2015-04-22",
+   "flight_date_how": "GPS times of the EPT lidar points within 25 m of the gauge",
+   "dem_channel_low_m": 35.52,
+   "dem_channel_low_3x3_m": 35.487,
+   "dem_channel_low_at_utm": [
+    504223.7,
+    4398200.7
+   ],
+   "dem_channel_low_how": "min of the 1 m DEM on the snapped stream line, +-30 m along it from its point nearest the gauge (3x3: min over each point's 3 x 3 cells)",
+   "stream_points_30m": 61,
+   "gauge_off_stream_m": 34.3,
+   "project_lidarAtGauge_m": 35.612,
+   "project_lidarNearGauge_m": 35.35,
+   "vertical": "m NAVD88",
+   "stage_flow": null,
+   "channel_survey": null,
+   "held": "stage, flow and survey not read: TEST gauge (spent), waiting on Kyle's own word",
+   "secs": 0
+  }
+ ]
+}
