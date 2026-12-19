@@ -20,3 +20,20 @@ DEV only (Pennypack 01467048, Red Clay 01480015, Manasquan 01408029, Sicklervill
    0.8 over 4) AND the afflux forecast is >= 50 % of e at Pennypack. A lead goes through residuals.gate, then a DEV GPU card to
    Kyle (deck-removal switch on, no new code if it covers it). No lead = park; the stated range stays.
 5. **Cost.** CPU < 1 h; no gauge read.
+
+### Kyle's site look (19 Dec 2026 19:10Z, Google Earth, recorded before any EXP-149 number is computed)
+Observed by Kyle (14 screenshots, Google Earth imagery and its elevation profiles; those profiles come from Google's own
+terrain, not our lidar, so they show shape, not levels to compare):
+- Pennypack 1, Rhawn St (gauge bridge): one open concrete arch, ~38 m measured across; creek fully open under it; banks ~8-8.7 m,
+  channel ~7.2-7.4 m on Google's profile. Real deck does not squeeze the channel.
+- Pennypack 2, trail footbridge beside the gauge: open creek ~29 m across, no obstruction.
+- Pennypack 3, creek toward Welsh Rd: a road crossing (box/culvert look) near 40.0494 N 75.0267 W; deep channel on the profile.
+- Red Clay 1, West Newport Pike: two road bridges side by side, ~21 m across.
+- Red Clay 2, flat reach: wide marsh/meadow bend.
+- Red Clay 3, ~1.8 km below: a visible low weir/riffle line across the creek by the Hale Byrnes House (39.7019 N 75.6500 W),
+  creek ~40-60 m wide, concrete structure on the bank.
+- Manasquan: bendy natural channel; a small bridge near spot 1.
+- Sicklerville 1, Williamstown Rd: short span or culvert, ~13 m across.
+Effect on the test (no rule change): the question stays "does the model's 2 m ground keep a deck or fill that the real arch
+does not have". Added reading only: the model ground step across the Red Clay 3 weir line (does the model have a drop
+there, and how big), and the opening width of Sicklerville's crossing in the model vs ~13 m. Pass line unchanged.
