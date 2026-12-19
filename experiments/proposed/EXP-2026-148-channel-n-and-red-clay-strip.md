@@ -39,3 +39,16 @@ Proposed 19 Dec 2026 from EXP-2026-147's two post hoc finds. Standing approval a
   The existing switch steadyTest.channelN 'bankfull' (n 0.035 on the BED-3 bankfull footprint) is the test, with no new code.
 - Cross-check map for Kyle (aerial USGS USGSImageryOnly, public domain): artifact "River gauge cross-check map", files in
   project files flood-river/crosscheck-map/.
+- **Gate on the reach-n lead (19 Dec ~18:00Z, before any GPU; exp148/gate/gate148.py, gate148.json).** Residual table: 84
+  readable points, 4 DEV sites as groups. Inputs (site level): forest_frac (share of mapped stretches with n >= 0.07) and
+  reach_n_median. physlib.residuals.gate results:
+  - forest_frac: rho -0.56, NEGATIVE ("real but small"; gain -0.47 m). Sites with more forest-n stretches read LESS high:
+    Sicklerville 100 % (+0.17), Manasquan 90 % (+0.20), Pennypack 76 % (+1.48), Red Clay 61 % (+0.63).
+  - reach_n_median: not found (p 0.61).
+  **No lead.** Reach-wide forest n would lower levels at every site, but it does not explain why Pennypack is high and
+  Sicklerville is not; a uniform n change would push the two low sites below their observed levels. With 4 groups the gate
+  is weak, so this is a "no" with low power. No GPU proposal from this line.
+- Untested idea, not yet a rule: the gauge-section cells at Pennypack, Red Clay and Sicklerville sit in NLCD developed
+  classes because each gauge is at a road bridge (Pennypack "at Lower Rhawn St Bdg"). If the lidar ground keeps a bridge deck
+  or approach fill at the gauge section, the section is too small there and the model reads high at the gauge itself. Cycle 2
+  dropped open-deck fixes (G34) on other gauges; this would be a site-by-site CPU check of the ground at the gauge bridges.
