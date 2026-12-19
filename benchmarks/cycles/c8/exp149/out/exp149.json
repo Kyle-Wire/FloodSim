@@ -1,0 +1,659 @@
+{
+ "experiment": "FloodSim/EXP-2026-149",
+ "amendment": "A1",
+ "commit": "9975211",
+ "run_id": null,
+ "blind": false,
+ "bucket": "DEV",
+ "assumed": {
+  "contraction": 0.3,
+  "expansion": 0.5,
+  "pier_blockage": 0.1,
+  "yarnell_K": 1.05,
+  "deck_half_width_m": {
+   "road/rail": 6,
+   "path": 2.5
+  }
+ },
+ "sites": [
+  {
+   "site": "01467048",
+   "project": "RT-3 01467048 A area g100",
+   "run": "2026-12-18_201504",
+   "top_q_m3s": 227.384,
+   "last_q_m3s": 63.43,
+   "e_by_step": [
+    [
+     227.417,
+     1.524
+    ],
+    [
+     120.168,
+     1.442
+    ],
+    [
+     63.55,
+     1.351
+    ]
+   ],
+   "openDecks": null,
+   "channelN": null,
+   "build_channel_edits": {
+    "breaches": 0,
+    "bridges": 1,
+    "fills": 3
+   },
+   "crossings": [
+    {
+     "crossing": "footway / Rhawn Street",
+     "osm_ways": [
+      673010170,
+      49826072,
+      837696600
+     ],
+     "m_below_gauge": -98,
+     "deck_m": [
+      -108,
+      -90
+     ],
+     "hump_m": 0.22,
+     "hump_max_m": 0.26,
+     "channel_width_low_plus_1m": {
+      "under_min": 28.0,
+      "neighbours": 26.0
+     },
+     "wet_top_width_top_step_m": {
+      "under_min": 100.0,
+      "neighbours": 138.0,
+      "cap": 160
+     },
+     "wet_area_m2": {
+      "under_min": 239.0,
+      "neighbours": 313.0,
+      "loss_pct": 24.0
+     },
+     "section_flow_from_grid_m3s": 232.0,
+     "head_step_top_m": 0.04,
+     "friction_part_m": 0.09,
+     "excess_step_top_m": -0.05,
+     "head_step_last_step_m": 0.06,
+     "excess_step_last_m": -0.05,
+     "est_1d_model_pinch_m": 0.02,
+     "est_1d_real_opening_m": 0.01,
+     "false_step_top_m": -0.05,
+     "crossing_list_within_30m": [],
+     "false_step_3_ways_m": {
+      "local_slope": -0.05,
+      "reach_slope": -0.1,
+      "energy_1d": 0.01
+     }
+    },
+    {
+     "crossing": "Pennypack Trail",
+     "osm_ways": [
+      408075970
+     ],
+     "m_below_gauge": 34,
+     "deck_m": [
+      32,
+      36
+     ],
+     "hump_m": 0.04,
+     "hump_max_m": 0.04,
+     "channel_width_low_plus_1m": {
+      "under_min": 22.0,
+      "neighbours": 28.0
+     },
+     "wet_top_width_top_step_m": {
+      "under_min": 144.0,
+      "neighbours": 133.0,
+      "cap": 160
+     },
+     "wet_area_m2": {
+      "under_min": 325.0,
+      "neighbours": 306.0,
+      "loss_pct": -6.0
+     },
+     "section_flow_from_grid_m3s": 194.0,
+     "head_step_top_m": 0.03,
+     "friction_part_m": 0.04,
+     "excess_step_top_m": -0.01,
+     "head_step_last_step_m": 0.08,
+     "excess_step_last_m": 0.0,
+     "est_1d_model_pinch_m": 0.0,
+     "est_1d_real_opening_m": 0.0,
+     "false_step_top_m": -0.02,
+     "crossing_list_within_30m": [],
+     "false_step_3_ways_m": {
+      "local_slope": -0.02,
+      "reach_slope": -0.08,
+      "energy_1d": -0.0
+     }
+    },
+    {
+     "crossing": "footway / Welsh Road",
+     "osm_ways": [
+      838290885,
+      49824475,
+      673249858
+     ],
+     "m_below_gauge": 586,
+     "deck_m": [
+      576,
+      596
+     ],
+     "hump_m": 0.23,
+     "hump_max_m": 0.24,
+     "channel_width_low_plus_1m": {
+      "under_min": 26.0,
+      "neighbours": 24.0
+     },
+     "wet_top_width_top_step_m": {
+      "under_min": 58.0,
+      "neighbours": 102.0,
+      "cap": 160
+     },
+     "wet_area_m2": {
+      "under_min": 148.0,
+      "neighbours": 232.0,
+      "loss_pct": 36.0
+     },
+     "section_flow_from_grid_m3s": 233.0,
+     "head_step_top_m": 0.15,
+     "friction_part_m": 0.18,
+     "excess_step_top_m": -0.03,
+     "head_step_last_step_m": 0.06,
+     "excess_step_last_m": -0.08,
+     "est_1d_model_pinch_m": 0.06,
+     "est_1d_real_opening_m": 0.01,
+     "false_step_top_m": -0.05,
+     "crossing_list_within_30m": [],
+     "false_step_3_ways_m": {
+      "local_slope": -0.05,
+      "reach_slope": -0.0,
+      "energy_1d": 0.05
+     }
+    },
+    {
+     "crossing": "Pennypack Trail",
+     "osm_ways": [
+      408075979
+     ],
+     "m_below_gauge": 1794,
+     "deck_m": [
+      1792,
+      1796
+     ],
+     "hump_m": 0.17,
+     "hump_max_m": 0.23,
+     "channel_width_low_plus_1m": {
+      "under_min": 20.0,
+      "neighbours": 26.0
+     },
+     "wet_top_width_top_step_m": {
+      "under_min": 110.0,
+      "neighbours": 111.0,
+      "cap": 160
+     },
+     "wet_area_m2": {
+      "under_min": 291.0,
+      "neighbours": 296.0,
+      "loss_pct": 2.0
+     },
+     "section_flow_from_grid_m3s": 243.0,
+     "head_step_top_m": 0.11,
+     "friction_part_m": 0.14,
+     "excess_step_top_m": -0.02,
+     "head_step_last_step_m": 0.21,
+     "excess_step_last_m": 0.01,
+     "est_1d_model_pinch_m": 0.0,
+     "est_1d_real_opening_m": 0.01,
+     "false_step_top_m": -0.03,
+     "crossing_list_within_30m": [],
+     "false_step_3_ways_m": {
+      "local_slope": -0.03,
+      "reach_slope": -0.01,
+      "energy_1d": -0.01
+     }
+    }
+   ]
+  },
+  {
+   "site": "01480015",
+   "project": "RT-3 01480015 A join tide area held",
+   "run": "2026-12-19_003752",
+   "top_q_m3s": 170.184,
+   "last_q_m3s": 45.59,
+   "e_by_step": [
+    [
+     45.593,
+     0.855
+    ],
+    [
+     88.175,
+     0.607
+    ],
+    [
+     170.241,
+     0.541
+    ]
+   ],
+   "openDecks": null,
+   "channelN": null,
+   "build_channel_edits": {
+    "breaches": 0,
+    "bridges": 2,
+    "fills": 5
+   },
+   "crossings": [
+    {
+     "crossing": "West Newport Pike",
+     "osm_ways": [
+      95609646
+     ],
+     "m_below_gauge": -5,
+     "deck_m": [
+      -10,
+      0
+     ],
+     "hump_m": 0.54,
+     "hump_max_m": 0.63,
+     "channel_width_low_plus_1m": {
+      "under_min": 12.0,
+      "neighbours": 18.0
+     },
+     "wet_top_width_top_step_m": {
+      "under_min": 126.0,
+      "neighbours": 102.0,
+      "cap": 160
+     },
+     "wet_area_m2": {
+      "under_min": 110.0,
+      "neighbours": 136.0,
+      "loss_pct": 19.0
+     },
+     "section_flow_from_grid_m3s": 181.0,
+     "head_step_top_m": 0.18,
+     "friction_part_m": 0.17,
+     "excess_step_top_m": 0.01,
+     "head_step_last_step_m": 0.14,
+     "excess_step_last_m": 0.08,
+     "est_1d_model_pinch_m": 0.04,
+     "est_1d_real_opening_m": 0.04,
+     "false_step_top_m": -0.03,
+     "crossing_list_within_30m": [],
+     "false_step_3_ways_m": {
+      "local_slope": -0.03,
+      "reach_slope": 0.06,
+      "energy_1d": -0.01
+     }
+    },
+    {
+     "crossing": "Mitch Road / footway",
+     "osm_ways": [
+      95609610,
+      1478761991
+     ],
+     "m_below_gauge": 68,
+     "deck_m": [
+      60,
+      74
+     ],
+     "hump_m": 0.14,
+     "hump_max_m": 0.28,
+     "channel_width_low_plus_1m": {
+      "under_min": 10.0,
+      "neighbours": 16.0
+     },
+     "wet_top_width_top_step_m": {
+      "under_min": 24.0,
+      "neighbours": 44.0,
+      "cap": 160
+     },
+     "wet_area_m2": {
+      "under_min": 55.0,
+      "neighbours": 104.0,
+      "loss_pct": 47.0
+     },
+     "section_flow_from_grid_m3s": 178.0,
+     "head_step_top_m": 0.37,
+     "friction_part_m": 0.24,
+     "excess_step_top_m": 0.14,
+     "head_step_last_step_m": 0.11,
+     "excess_step_last_m": -0.03,
+     "est_1d_model_pinch_m": 0.31,
+     "est_1d_real_opening_m": 0.07,
+     "false_step_top_m": 0.07,
+     "crossing_list_within_30m": [],
+     "false_step_3_ways_m": {
+      "local_slope": 0.07,
+      "reach_slope": 0.23,
+      "energy_1d": 0.24
+     }
+    },
+    {
+     "crossing": "path",
+     "osm_ways": [
+      136694754
+     ],
+     "m_below_gauge": 1563,
+     "deck_m": [
+      1560,
+      1564
+     ],
+     "hump_m": 0.0,
+     "hump_max_m": 0.0,
+     "channel_width_low_plus_1m": {
+      "under_min": 24.0,
+      "neighbours": 28.0
+     },
+     "wet_top_width_top_step_m": {
+      "under_min": 106.0,
+      "neighbours": 113.0,
+      "cap": 160
+     },
+     "wet_area_m2": {
+      "under_min": 199.0,
+      "neighbours": 241.0,
+      "loss_pct": 18.0
+     },
+     "section_flow_from_grid_m3s": 222.0,
+     "head_step_top_m": 0.09,
+     "friction_part_m": 0.15,
+     "excess_step_top_m": -0.06,
+     "head_step_last_step_m": 0.06,
+     "excess_step_last_m": -0.02,
+     "est_1d_model_pinch_m": 0.02,
+     "est_1d_real_opening_m": 0.01,
+     "false_step_top_m": -0.07,
+     "crossing_list_within_30m": [],
+     "false_step_3_ways_m": {
+      "local_slope": -0.07,
+      "reach_slope": 0.01,
+      "energy_1d": 0.0
+     }
+    },
+    {
+     "crossing": "Northeast Corridor",
+     "osm_ways": [
+      71493747,
+      71493748,
+      135955029
+     ],
+     "m_below_gauge": 1677,
+     "deck_m": [
+      1666,
+      1688
+     ],
+     "hump_m": -0.01,
+     "hump_max_m": -0.0,
+     "channel_width_low_plus_1m": {
+      "under_min": 58.0,
+      "neighbours": 37.0
+     },
+     "wet_top_width_top_step_m": {
+      "under_min": 118.0,
+      "neighbours": 126.0,
+      "cap": 160
+     },
+     "wet_area_m2": {
+      "under_min": 328.0,
+      "neighbours": 275.0,
+      "loss_pct": -19.0
+     },
+     "section_flow_from_grid_m3s": 540.0,
+     "head_step_top_m": 0.2,
+     "friction_part_m": 0.16,
+     "excess_step_top_m": 0.04,
+     "head_step_last_step_m": 0.04,
+     "excess_step_last_m": 0.0,
+     "est_1d_model_pinch_m": 0.0,
+     "est_1d_real_opening_m": 0.11,
+     "false_step_top_m": -0.08,
+     "crossing_list_within_30m": [],
+     "false_step_3_ways_m": {
+      "local_slope": -0.08,
+      "reach_slope": 0.0,
+      "energy_1d": -0.11
+     }
+    }
+   ],
+   "weir": [
+    {
+     "osm_way": 330564121,
+     "m_below_gauge": 2167,
+     "ground_30_to_10m_above": 0.166,
+     "ground_at_line_max": 0.156,
+     "ground_10_to_30m_below": 0.145,
+     "wse_30m_above": 3.402,
+     "wse_30m_below": 3.335
+    }
+   ]
+  },
+  {
+   "site": "01408029",
+   "project": "RT-3 01408029 A",
+   "run": "2026-12-17_192805",
+   "top_q_m3s": 109.869,
+   "last_q_m3s": 33.697,
+   "e_by_step": [
+    [
+     33.657,
+     0.275
+    ],
+    [
+     60.892,
+     0.202
+    ],
+    [
+     109.908,
+     0.2
+    ]
+   ],
+   "openDecks": null,
+   "channelN": null,
+   "build_channel_edits": {
+    "breaches": 0,
+    "bridges": 0,
+    "fills": 4
+   },
+   "crossings": [
+    {
+     "crossing": "footway / Hospital Road",
+     "osm_ways": [
+      1343222648,
+      1185441037
+     ],
+     "m_below_gauge": 911,
+     "deck_m": [
+      906,
+      918
+     ],
+     "hump_m": -0.01,
+     "hump_max_m": 0.01,
+     "channel_width_low_plus_1m": {
+      "under_min": 26.0,
+      "neighbours": 26.0
+     },
+     "wet_top_width_top_step_m": {
+      "under_min": 58.0,
+      "neighbours": 161.0,
+      "cap": 160
+     },
+     "wet_area_m2": {
+      "under_min": 100.0,
+      "neighbours": 276.0,
+      "loss_pct": 64.0
+     },
+     "section_flow_from_grid_m3s": 124.0,
+     "head_step_top_m": 0.08,
+     "friction_part_m": 0.04,
+     "excess_step_top_m": 0.04,
+     "head_step_last_step_m": 0.1,
+     "excess_step_last_m": 0.07,
+     "est_1d_model_pinch_m": 0.05,
+     "est_1d_real_opening_m": 0.0,
+     "false_step_top_m": 0.04,
+     "crossing_list_within_30m": [],
+     "false_step_3_ways_m": {
+      "local_slope": 0.04,
+      "reach_slope": 0.02,
+      "energy_1d": 0.05
+     }
+    },
+    {
+     "crossing": "Garden State Parkway",
+     "osm_ways": [
+      838836952
+     ],
+     "m_below_gauge": 1787,
+     "deck_m": [
+      1782,
+      1792
+     ],
+     "hump_m": -0.22,
+     "hump_max_m": -0.21,
+     "channel_width_low_plus_1m": {
+      "under_min": 20.0,
+      "neighbours": 24.0
+     },
+     "wet_top_width_top_step_m": {
+      "under_min": 38.0,
+      "neighbours": 109.0,
+      "cap": 160
+     },
+     "wet_area_m2": {
+      "under_min": 88.0,
+      "neighbours": 167.0,
+      "loss_pct": 47.0
+     },
+     "section_flow_from_grid_m3s": 109.0,
+     "head_step_top_m": 0.12,
+     "friction_part_m": 0.43,
+     "excess_step_top_m": -0.31,
+     "head_step_last_step_m": 0.1,
+     "excess_step_last_m": -0.11,
+     "est_1d_model_pinch_m": 0.05,
+     "est_1d_real_opening_m": 0.01,
+     "false_step_top_m": -0.32,
+     "crossing_list_within_30m": [],
+     "false_step_3_ways_m": {
+      "local_slope": -0.32,
+      "reach_slope": 0.05,
+      "energy_1d": 0.04
+     }
+    },
+    {
+     "crossing": "Garden State Parkway",
+     "osm_ways": [
+      838836950
+     ],
+     "m_below_gauge": 1896,
+     "deck_m": [
+      1892,
+      1902
+     ],
+     "hump_m": 0.0,
+     "hump_max_m": 0.05,
+     "channel_width_low_plus_1m": {
+      "under_min": 18.0,
+      "neighbours": 24.0
+     },
+     "wet_top_width_top_step_m": {
+      "under_min": 38.0,
+      "neighbours": 136.0,
+      "cap": 160
+     },
+     "wet_area_m2": {
+      "under_min": 80.0,
+      "neighbours": 191.0,
+      "loss_pct": 58.0
+     },
+     "section_flow_from_grid_m3s": 109.0,
+     "head_step_top_m": 0.16,
+     "friction_part_m": 0.28,
+     "excess_step_top_m": -0.12,
+     "head_step_last_step_m": 0.08,
+     "excess_step_last_m": -0.01,
+     "est_1d_model_pinch_m": 0.06,
+     "est_1d_real_opening_m": 0.0,
+     "false_step_top_m": -0.13,
+     "crossing_list_within_30m": [],
+     "false_step_3_ways_m": {
+      "local_slope": -0.13,
+      "reach_slope": 0.1,
+      "energy_1d": 0.06
+     }
+    }
+   ]
+  },
+  {
+   "site": "01410784",
+   "project": "RT-3 01410784 A peaks rising area",
+   "run": "2026-12-18_144048",
+   "top_q_m3s": 14.611,
+   "last_q_m3s": 14.611,
+   "e_by_step": [
+    [
+     3.507,
+     0.251
+    ],
+    [
+     14.591,
+     -0.092
+    ]
+   ],
+   "openDecks": null,
+   "channelN": null,
+   "build_channel_edits": {
+    "breaches": 0,
+    "bridges": 1,
+    "fills": 0
+   },
+   "crossings": [
+    {
+     "crossing": "Williamstown Road",
+     "osm_ways": [
+      818180585
+     ],
+     "m_below_gauge": -35,
+     "deck_m": [
+      -40,
+      -30
+     ],
+     "hump_m": 0.52,
+     "hump_max_m": 0.53,
+     "channel_width_low_plus_1m": {
+      "under_min": 162.0,
+      "neighbours": 156.0
+     },
+     "wet_top_width_top_step_m": {
+      "under_min": 2.0,
+      "neighbours": 156.0,
+      "cap": 160
+     },
+     "wet_area_m2": {
+      "under_min": 1.0,
+      "neighbours": 103.0,
+      "loss_pct": 99.0
+     },
+     "section_flow_from_grid_m3s": 3.0,
+     "head_step_top_m": 0.61,
+     "friction_part_m": 0.01,
+     "excess_step_top_m": 0.6,
+     "head_step_last_step_m": 0.58,
+     "excess_step_last_m": 0.58,
+     "est_1d_model_pinch_m": 0.61,
+     "est_1d_real_opening_m": 0.0,
+     "false_step_top_m": 0.6,
+     "crossing_list_within_30m": [],
+     "false_step_3_ways_m": {
+      "local_slope": 0.6,
+      "reach_slope": 0.52,
+      "energy_1d": 0.61
+     }
+    }
+   ]
+  }
+ ]
+}
