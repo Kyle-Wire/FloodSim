@@ -14,3 +14,11 @@ Standing approval: CPU, < 1 h, DEV only, saved run grids only (no new data, no G
    the lowest step, with a physical cause named in the model input. Then residuals.gate is not needed for a single-site
    input fault, but a written fix + forecast, then a DEV GPU card to Kyle. Otherwise no lead.
 5. **Cost.** CPU < 1 h.
+
+### Result (19 Dec 2026, run FLOOD-PHL-20261219-0043, 4c6ef4fa, benchmarks/cycles/c8/exp151/): FAIL, no lead
+Removal estimates at the gauge (top / lowest step): narrow stretch above Welsh Rd 0.08 / 0.01 m (all head removed 0.13 /
+0.03), bed step ~1.9 km 0.00 / 0.00, steep last stretch 0.01 / 0.00; all three 0.09 / 0.01 m vs 0.7 / 0.5 needed. The
+single-control prediction was wrong. Post hoc (1D scaled to the 2D profile, not a lead): ~80 % of the creek cells below the
+gauge carry forest/woody-wetland n ~0.10 vs 0.045 at the gauge; capping channel cells at 0.045 forecasts -0.60 / -0.55 m vs
+e 1.52 / 1.35 (about 40 %). EXP-148's gate ruling on reach n stands (wrong sign across sites; Manasquan has the same n and
+reads +0.20, so the same change could push it below -0.3 m).
