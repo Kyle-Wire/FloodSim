@@ -21,3 +21,7 @@ Proposed 19 Dec 2026 from EXP-2026-147's two post hoc finds. Standing approval a
   summaries sets channelN, so these runs' channel cells carry the land-cover n. (A)'s first clause is met by code. The T1
   recompute is still owed. Any GPU test would use the existing channelN 'bankfull' switch (no new code), with the cycle 2 caveat
   that G3 n partly stood in for the missing bed.
+- **Correction, 19 Dec ~17:40Z:** the Red Clay "raised strip" (EXP-147 post hoc find 2) was an artifact of the profile path.
+  The route cut straight across a flooded bend, over the water-works land, so the 2 m "strip" is the bank between two parts of
+  the creek. OSM has no bridge, dam or weir there, and the build's crossing list doesn't flag it. Find (2) is withdrawn and (B)
+  closes with no lead. Only find (1), channel n from land cover, remains.
