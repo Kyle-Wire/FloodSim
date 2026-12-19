@@ -1,0 +1,5 @@
+9:49:42 PM    Fill: 1 of 2 h at 170.184 m³/s (1,540,599 m³ in)
+9:49:42 PM    Fill trace: hour 1: wall 369.6 s, windows 1800, submits 1800, steps 64750, K asked 115200, mean dt 0.056 s, advance 253.5 s, exchange 116.1 s
+9:56:12 PM    Fill: 2 of 2 h at 170.184 m³/s (3,082,037 m³ in)
+9:56:12 PM    Fill trace: hour 2: wall 428.9 s, windows 1800, submits 1800, steps 64800, K asked 115200, mean dt 0.056 s, advance 313.0 s, exchange 116.0 s
+9:56:12 PM    Fill: 2 h at 170.184 m³/s before the steps, the river outlet held at # m on 1030 edge cells (3,082,037 m³ in, 798.9 s)

@@ -1,0 +1,2 @@
+9:49:42 PM    River inflow: steady-flow test at Red Clay Creek: 170.18 m³/s for 360 min, 88.08 m³/s for 360 min, 45.59 m³/s for 360 minbenchmarks/rating
+9:49:42 PM    River inflow: steady-flow test, second inflow at White Clay Creek: 1.516 × the stepsbenchmarks/rating

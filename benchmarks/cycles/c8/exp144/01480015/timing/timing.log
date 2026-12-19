@@ -1,11 +1,22 @@
-9:13:27 PM  RT-3 01480015 A join tide area held: opening
-9:13:28 PM  RT-3 01480015 A join tide area held: fillK 64 (default)
-9:17:46 PM    layer: DEM 4,232 × 2,464 at 1 mnative # m lidar · DE_Snds_2013
-9:17:46 PM    layer: 275 buildings, 951 road segmentsOpenStreetMap contributors, ODbL
-9:17:46 PM    layer: Land cover unavailable, using urban defaultsNLCD request failed (500)
-9:17:46 PM    layer: 46 soil map units → infiltrationurban/none, C, A, B, D, C/D, B/D
-9:17:46 PM    layer: Terrain conditioned19.22 ha buildings as walls · 80.08 ha streets (lidar curbs kept as surveyed) · 5 mapped culverts linked · 27 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments, 2
-9:17:46 PM    layer: 1 stream crossing closed by the terrain: water must pond up to # m to pass (Calf Run) · 5 culverts through a fill with no mapped size (# m assumed under # m of fill, Calf Run)The model will pond water behind these 
-9:17:46 PM  RT-3 01480015 A join tide area held: fill set in the page to 2 h at 170.184 m3/s, no settle (project file unchanged)
-9:17:46 PM  RT-3 01480015 A join tide area held: checkpoint every 30 min
-9:17:46 PM  RT-3 01480015 A join tide area held: Run clicked
+9:42:13 PM  RT-3 01480015 A join tide area held: opening
+9:42:13 PM  RT-3 01480015 A join tide area held: fillK 64 (default)
+9:42:42 PM    layer: DEM 4,232 × 2,464 at 1 mnative # m lidar · DE_Snds_2013
+9:42:42 PM    layer: 275 buildings, 951 road segmentsOpenStreetMap contributors, ODbL
+9:42:42 PM    layer: NLCD 2021 land cover → Manning’s n, impervious %
+9:42:42 PM    layer: 46 soil map units → infiltrationurban/none, C, A, B, D, C/D, B/D
+9:42:42 PM    layer: Terrain conditioned19.22 ha buildings as walls · 80.08 ha streets (lidar curbs kept as surveyed) · 5 mapped culverts linked · 27 mapped streams moved onto the # m thalweg (mean # m off the line) · 0 road embankments, 2
+9:42:42 PM    layer: 1 stream crossing closed by the terrain: water must pond up to # m to pass (Calf Run) · 5 culverts through a fill with no mapped size (# m assumed under # m of fill, Calf Run)The model will pond water behind these 
+9:42:42 PM  RT-3 01480015 A join tide area held: fill set in the page to 2 h at 170.184 m3/s, no settle (project file unchanged)
+9:42:42 PM  RT-3 01480015 A join tide area held: checkpoint every 30 min
+9:42:42 PM  RT-3 01480015 A join tide area held: Run clicked
+9:49:42 PM    No NOAA Atlas 14 estimates here: design storms come from the site recordAtlas 14 request failed (502)
+9:49:42 PM    1 stream crossing closed by the terrain: water must pond up to # m to pass (Calf Run) · 5 culverts through a fill with no mapped size (# m assumed under # m of fill, Calf Run)The model will pond water behind these 
+9:49:42 PM    Opened project RT-3 01480015 A join tide area heldsaved 
+9:49:42 PM    River inflow: steady-flow test at Red Clay Creek: 170.18 m³/s for 360 min, 88.08 m³/s for 360 min, 45.59 m³/s for 360 minbenchmarks/rating
+9:49:42 PM    River inflow: steady-flow test, second inflow at White Clay Creek: 1.516 × the stepsbenchmarks/rating
+9:49:42 PM    Fill: 1 of 2 h at 170.184 m³/s (1,540,599 m³ in)
+9:49:42 PM    Fill trace: hour 1: wall 369.6 s, windows 1800, submits 1800, steps 64750, K asked 115200, mean dt 0.056 s, advance 253.5 s, exchange 116.1 s
+9:56:12 PM    Fill: 2 of 2 h at 170.184 m³/s (3,082,037 m³ in)
+9:56:12 PM    Fill trace: hour 2: wall 428.9 s, windows 1800, submits 1800, steps 64800, K asked 115200, mean dt 0.056 s, advance 313.0 s, exchange 116.0 s
+9:56:12 PM    Fill: 2 h at 170.184 m³/s before the steps, the river outlet held at # m on 1030 edge cells (3,082,037 m³ in, 798.9 s)
+9:56:12 PM    model time 0.0 h
