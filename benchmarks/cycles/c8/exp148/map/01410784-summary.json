@@ -1,0 +1,47 @@
+{
+ "site": "01410784",
+ "name": "Great Egg Harbor R. (Sicklerville)",
+ "project": "RT-3 01410784 A peaks rising area",
+ "run": "2026-12-18_144048",
+ "run_id": "EXP-144 scored run",
+ "commit": "f366fe5",
+ "e_median_m": 0.17,
+ "e_source": "verifier residuals (exp144 / exp139)",
+ "gauge_section_channel": {
+  "W_bf_m": 8.59,
+  "n_median": 0.04,
+  "class_n": {
+   "21 developed, open space": [
+    0.04
+   ]
+  }
+ },
+ "steps": [
+  {
+   "q_m3s": 3.507,
+   "model_level_m": 36.024,
+   "observed_level_m": 35.773,
+   "e_step_m": 0.251,
+   "drop_at_n0.035_m": 0.003,
+   "drop_at_n0.045_m": -0.002
+  },
+  {
+   "q_m3s": 14.591,
+   "model_level_m": 36.279,
+   "observed_level_m": 36.371,
+   "e_step_m": -0.092,
+   "drop_at_n0.035_m": 0.002,
+   "drop_at_n0.045_m": -0.002
+  }
+ ],
+ "layers": {
+  "gauge": 1,
+  "area": 2,
+  "outlet": 1,
+  "inflow": 1,
+  "channel_n": 58,
+  "structures": 1,
+  "concerns": 0,
+  "wse_profile": 19
+ }
+}

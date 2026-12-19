@@ -1,0 +1,59 @@
+{
+ "site": "01480015",
+ "name": "Red Clay Creek",
+ "project": "RT-3 01480015 A join tide area held",
+ "run": "2026-12-19_003752",
+ "run_id": "FLOOD-PHL-20261219-0007",
+ "commit": "f366fe5",
+ "e_median_m": 0.62,
+ "e_source": "verifier residuals (exp144 / exp139)",
+ "gauge_section_channel": {
+  "W_bf_m": 26.54,
+  "n_median": 0.045,
+  "class_n": {
+   "22 developed, low": [
+    0.045
+   ],
+   "23 developed, medium": [
+    0.0475,
+    0.05
+   ]
+  }
+ },
+ "steps": [
+  {
+   "q_m3s": 45.593,
+   "model_level_m": 4.699,
+   "observed_level_m": 3.844,
+   "e_step_m": 0.855,
+   "drop_at_n0.035_m": 0.101,
+   "drop_at_n0.045_m": 0.01
+  },
+  {
+   "q_m3s": 88.175,
+   "model_level_m": 5.345,
+   "observed_level_m": 4.738,
+   "e_step_m": 0.607,
+   "drop_at_n0.035_m": 0.069,
+   "drop_at_n0.045_m": 0.007
+  },
+  {
+   "q_m3s": 170.241,
+   "model_level_m": 6.258,
+   "observed_level_m": 5.717,
+   "e_step_m": 0.541,
+   "drop_at_n0.035_m": 0.043,
+   "drop_at_n0.045_m": 0.004
+  }
+ ],
+ "layers": {
+  "gauge": 1,
+  "area": 2,
+  "outlet": 8,
+  "inflow": 2,
+  "channel_n": 380,
+  "structures": 32,
+  "concerns": 4,
+  "wse_profile": 23
+ }
+}

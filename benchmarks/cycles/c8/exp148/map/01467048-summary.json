@@ -1,0 +1,55 @@
+{
+ "site": "01467048",
+ "name": "Pennypack Creek",
+ "project": "RT-3 01467048 A area g100",
+ "run": "2026-12-18_201504",
+ "run_id": "FLOOD-PHL-20261218-0027",
+ "commit": "f366fe5",
+ "e_median_m": 1.43,
+ "e_source": "verifier residuals (exp144 / exp139)",
+ "gauge_section_channel": {
+  "W_bf_m": 25.92,
+  "n_median": 0.045,
+  "class_n": {
+   "22 developed, low": [
+    0.045
+   ]
+  }
+ },
+ "steps": [
+  {
+   "q_m3s": 227.417,
+   "model_level_m": 11.633,
+   "observed_level_m": 10.109,
+   "e_step_m": 1.524,
+   "drop_at_n0.035_m": 0.225,
+   "drop_at_n0.045_m": 0.0
+  },
+  {
+   "q_m3s": 120.168,
+   "model_level_m": 10.646,
+   "observed_level_m": 9.204,
+   "e_step_m": 1.442,
+   "drop_at_n0.035_m": 0.215,
+   "drop_at_n0.045_m": 0.0
+  },
+  {
+   "q_m3s": 63.55,
+   "model_level_m": 9.921,
+   "observed_level_m": 8.57,
+   "e_step_m": 1.351,
+   "drop_at_n0.035_m": 0.212,
+   "drop_at_n0.045_m": 0.0
+  }
+ ],
+ "layers": {
+  "gauge": 1,
+  "area": 2,
+  "outlet": 1,
+  "inflow": 1,
+  "channel_n": 122,
+  "structures": 33,
+  "concerns": 0,
+  "wse_profile": 23
+ }
+}

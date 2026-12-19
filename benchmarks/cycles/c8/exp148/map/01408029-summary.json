@@ -1,0 +1,55 @@
+{
+ "site": "01408029",
+ "name": "Manasquan River",
+ "project": "RT-3 01408029 A",
+ "run": "2026-12-17_192805",
+ "run_id": "EXP-139 scored run",
+ "commit": "f366fe5",
+ "e_median_m": 0.2,
+ "e_source": "verifier residuals (exp144 / exp139)",
+ "gauge_section_channel": {
+  "W_bf_m": 14.5,
+  "n_median": 0.1,
+  "class_n": {
+   "90 woody wetlands": [
+    0.1
+   ]
+  }
+ },
+ "steps": [
+  {
+   "q_m3s": 33.657,
+   "model_level_m": 4.16,
+   "observed_level_m": 3.885,
+   "e_step_m": 0.275,
+   "drop_at_n0.035_m": 0.514,
+   "drop_at_n0.045_m": 0.357
+  },
+  {
+   "q_m3s": 60.892,
+   "model_level_m": 4.539,
+   "observed_level_m": 4.337,
+   "e_step_m": 0.202,
+   "drop_at_n0.035_m": 0.5,
+   "drop_at_n0.045_m": 0.351
+  },
+  {
+   "q_m3s": 109.908,
+   "model_level_m": 5.019,
+   "observed_level_m": 4.82,
+   "e_step_m": 0.2,
+   "drop_at_n0.035_m": 0.528,
+   "drop_at_n0.045_m": 0.371
+  }
+ ],
+ "layers": {
+  "gauge": 1,
+  "area": 2,
+  "outlet": 1,
+  "inflow": 1,
+  "channel_n": 93,
+  "structures": 7,
+  "concerns": 3,
+  "wse_profile": 26
+ }
+}
