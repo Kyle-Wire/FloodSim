@@ -21,3 +21,27 @@ WESM work-unit match, the EPT lidar points' GPS times at the gauge, and the NLDI
   (`held` in each row). Pulling them waits on Kyle's own OK on this machine. HYDRoSWOT bulk rows are not on THE-COW
   (`hydroswot_bulk` in `sources`); the script reads the USGS channel-measurements API instead when levels are released.
 - Only two gauges have a flight day (Red Clay, Sicklerville), so a flight-day depth can be had at two of the four at most.
+
+## A1 (c): regional bankfull depth and the DEM's channel depth below bank (`bankfull146.json`)
+
+Runs FLOOD-PHL-20261219-0018 (gauge-section ground, `ground146.mjs`, CPU SwiftShader) and -0020 (bank rule, `bank146.py`).
+No gauge level, no water surface, no comparison with e.
+
+**Regional curves: not done.** pubs.usgs.gov refused the automated reader (403) for Cinotto 2003 (WRIR 03-4014) and
+Krstolic & Chaplin 2007 (SIR 2007-5162), and no PDF was downloaded, so D_bf, its band, W_bf and the carve are empty. The
+coordinator's fallback (Clune, Chaplin & White 2018, SIR 2018-5066) was not opened here either, so it is not used.
+
+**DEM part, done at all four**, with the rule fixed in c3ea695 on each project's own 2 m solver bed along its gauge section
+(W_bf = 30 m since no curve width was read; 20 and 50 m change little):
+
+| Gauge | Drainage area (km²) | Channel low (m) | Left / right bank (m) | Depth below bank (m), W_bf 20 / 30 / 50 |
+|---|---|---|---|---|
+| 01467048 Pennypack (g100) | 129.0 | 7.235 | 9.580 / 11.344 | 2.345 / 2.345 / 2.345 |
+| 01480015 Red Clay (held) | 135.7 | 1.966 | 5.914 / 7.268 | 3.861 / 3.949 / 3.949 |
+| 01408029 Manasquan | 163.9 | 1.696 | 12.299 / 3.658 | 1.962 / 1.962 / 1.962 |
+| 01410784 Sicklerville | 39.1 | 35.674 | 36.567 / 36.921 | 0.753 / 0.893 / 0.893 |
+
+Caveats: the ground is the app's solver bed rebuilt by opening each project at FloodSim dd9f74d, not a grid saved with the
+scored run (runs save no ground), so code changes to the grid since the scored run would show here; Red Clay's comes from the
+19 Dec A4 export of its held layout. A "bank" is simply the highest 2 m cell inside the window, which may be a levee, road or
+valley wall rather than a bankfull bank (Manasquan's left side reaches 12.3 m within 35 m of the low).

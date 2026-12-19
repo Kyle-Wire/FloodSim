@@ -1,0 +1,157 @@
+{
+ "experiment": "FloodSim/EXP-2026-146 A1 (c)",
+ "runs": [
+  "FLOOD-PHL-20261219-0018 (gauge-section ground)",
+  "FLOOD-PHL-20261219-0020 (bank rule; -0019 wrote all widths to one file)"
+ ],
+ "bank_rule": "proposal c3ea695: on the gauge-section faces of the run, on its 2 m ground: low = min; each bank = max within W_bf/2 + 20 m of the low on that side; bank = lower; depth = bank - low. W_bf = 30 m (no curve width read), 20 and 50 m shown",
+ "ground": "the app's own 2 m solver bed (m NAVD88) of each project, read from its first solver on a Run under SwiftShader (FloodSim at dd9f74d; Red Clay from the 19 Dec A4 export, run -0014); face ground = lower of the two cells beside the face, masked cells left out; chainage = face centres on their own principal axis",
+ "curves_wanted": {
+  "Piedmont": "Cinotto 2003, USGS WRIR 03-4014, doi 10.3133/wri034014 (not opened)",
+  "Coastal Plain": "Krstolic & Chaplin 2007, USGS SIR 2007-5162, doi 10.3133/sir20075162 (not opened)",
+  "fallback_named_by_coordinator": "Clune, Chaplin & White 2018, USGS SIR 2018-5066 (not opened here, so not used)"
+ },
+ "no_level_read": "no gauge level, no water surface, no comparison with e",
+ "sites": [
+  {
+   "site": "01467048",
+   "project": "RT-3 01467048 A area g100",
+   "scored_run": "2026-12-18_201504",
+   "province": "Piedmont",
+   "drainage_area_km2": 128.98150199999998,
+   "drainage_area_mi2": 49.8,
+   "curve": null,
+   "D_bf_m": null,
+   "D_bf_band_m": null,
+   "W_bf_m": null,
+   "why_no_curve": "regional curve report not opened (pubs.usgs.gov refused the automated reader; no PDF downloaded)",
+   "dem": {
+    "channel_low_m": 7.235,
+    "low_at_utm": [
+     497229.0,
+     4433284
+    ],
+    "bank_left_m": 9.58,
+    "bank_right_m": 11.344,
+    "bank_m": 9.58,
+    "dem_depth_below_bank_m": 2.345,
+    "faces_used": 501,
+    "section_len_m": 797.2,
+    "search_m": 35.0,
+    "both_banks_inside_window": true,
+    "from": "ground146.mjs"
+   },
+   "dem_depth_below_bank_m_by_Wbf": {
+    "20": 2.345,
+    "30": 2.345,
+    "50": 2.345
+   },
+   "carve_m": null
+  },
+  {
+   "site": "01480015",
+   "project": "RT-3 01480015 A join tide area held",
+   "scored_run": "2026-12-19_003752",
+   "province": "Piedmont",
+   "drainage_area_km2": 135.715476,
+   "drainage_area_mi2": 52.4,
+   "curve": null,
+   "D_bf_m": null,
+   "D_bf_band_m": null,
+   "W_bf_m": null,
+   "why_no_curve": "regional curve report not opened (pubs.usgs.gov refused the automated reader; no PDF downloaded)",
+   "dem": {
+    "channel_low_m": 1.966,
+    "low_at_utm": [
+     445117.0,
+     4396476
+    ],
+    "bank_left_m": 5.914,
+    "bank_right_m": 7.268,
+    "bank_m": 5.914,
+    "dem_depth_below_bank_m": 3.949,
+    "faces_used": 1094,
+    "section_len_m": 2025.2,
+    "search_m": 35.0,
+    "both_banks_inside_window": true,
+    "from": "A4 export (run -0014)"
+   },
+   "dem_depth_below_bank_m_by_Wbf": {
+    "20": 3.861,
+    "30": 3.949,
+    "50": 3.949
+   },
+   "carve_m": null
+  },
+  {
+   "site": "01408029",
+   "project": "RT-3 01408029 A",
+   "scored_run": "2026-12-17_192805",
+   "province": "Coastal Plain",
+   "drainage_area_km2": 163.94636699999998,
+   "drainage_area_mi2": 63.3,
+   "curve": null,
+   "D_bf_m": null,
+   "D_bf_band_m": null,
+   "W_bf_m": null,
+   "why_no_curve": "regional curve report not opened (pubs.usgs.gov refused the automated reader; no PDF downloaded)",
+   "dem": {
+    "channel_low_m": 1.696,
+    "low_at_utm": [
+     574733.0,
+     4444362
+    ],
+    "bank_left_m": 12.299,
+    "bank_right_m": 3.658,
+    "bank_m": 3.658,
+    "dem_depth_below_bank_m": 1.962,
+    "faces_used": 322,
+    "section_len_m": 457.8,
+    "search_m": 35.0,
+    "both_banks_inside_window": true,
+    "from": "ground146.mjs"
+   },
+   "dem_depth_below_bank_m_by_Wbf": {
+    "20": 1.962,
+    "30": 1.962,
+    "50": 1.962
+   },
+   "carve_m": null
+  },
+  {
+   "site": "01410784",
+   "project": "RT-3 01410784 A peaks rising area",
+   "scored_run": "2026-12-18_144048",
+   "province": "Coastal Plain",
+   "drainage_area_km2": 39.108849,
+   "drainage_area_mi2": 15.1,
+   "curve": null,
+   "D_bf_m": null,
+   "D_bf_band_m": null,
+   "W_bf_m": null,
+   "why_no_curve": "regional curve report not opened (pubs.usgs.gov refused the automated reader; no PDF downloaded)",
+   "dem": {
+    "channel_low_m": 35.674,
+    "low_at_utm": [
+     504205.0,
+     4398246
+    ],
+    "bank_left_m": 36.567,
+    "bank_right_m": 36.921,
+    "bank_m": 36.567,
+    "dem_depth_below_bank_m": 0.893,
+    "faces_used": 1173,
+    "section_len_m": 1860.7,
+    "search_m": 35.0,
+    "both_banks_inside_window": true,
+    "from": "ground146.mjs"
+   },
+   "dem_depth_below_bank_m_by_Wbf": {
+    "20": 0.753,
+    "30": 0.893,
+    "50": 0.893
+   },
+   "carve_m": null
+  }
+ ]
+}
