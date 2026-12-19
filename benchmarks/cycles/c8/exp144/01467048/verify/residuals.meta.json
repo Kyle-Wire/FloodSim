@@ -1,0 +1,116 @@
+{
+ "schema": "physlib-residual-table/1",
+ "engine": "FloodSim",
+ "commit": "25b97a7c148a",
+ "run": "2026-12-18_201504",
+ "run_id": "FLOOD-PHL-20261218-0027",
+ "project": "RT-3 01467048 A area g100",
+ "experiment": "FloodSim/EXP-2026-144",
+ "item": "6(b) DEV reproduction",
+ "bucket": "DEV",
+ "y": "e_m",
+ "y_def": "model minus observed water level; positive = model high",
+ "unit": "m",
+ "vertical_datum": "NAVD88 (model wse per gauge_cells.json; observed = rt1 datum 6.46176 m + gh)",
+ "obs": "observed_m",
+ "pred": "model_m",
+ "groups": "site",
+ "order": "time",
+ "inputs": {
+  "q": {
+   "unit": "m3/s",
+   "meaning": "flow of the point: direct = USGS field measurement (q >= Q2/2); peak = USGS annual peak flow, rating-based (from the stage via the USGS rating)",
+   "uses_obs": true,
+   "cap": null
+  },
+  "kind": {
+   "unit": "",
+   "meaning": "direct or peak (the 27 clean annual peaks in rt1 peakref, the set EXP-2026-120 scored)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "gh_m": {
+   "unit": "m",
+   "meaning": "gage height at the point (peaks: stage - datum)",
+   "uses_obs": true,
+   "cap": null
+  },
+  "observed_m": {
+   "unit": "m",
+   "meaning": "gh + site datum 6.46176 m (USGS altitude 21.2 ft); same datum for both kinds",
+   "uses_obs": true,
+   "cap": null
+  },
+  "readable": {
+   "unit": "",
+   "meaning": "q inside the scored steps' gauge-flow range [63.550, 227.417] m3/s (all three steps steady, outlet within 5 % of inflow)",
+   "uses_obs": true,
+   "cap": null
+  },
+  "e_steps23_m": {
+   "unit": "m",
+   "meaning": "sensitivity: e with steps 3 and 2 only (EXP-120's readable window), not the verdict column",
+   "uses_obs": true,
+   "cap": null
+  },
+  "model_exp120_m": {
+   "unit": "m",
+   "meaning": "EXP-2026-120 run 2026-12-16_004508 model level at the same q, recomputed by this code (steps 3-2 only; its step 1 not scored)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "e_exp120_m": {
+   "unit": "m",
+   "meaning": "EXP-2026-120 e recomputed by this code (reproduces the filed csv within 0.0005 m)",
+   "uses_obs": true,
+   "cap": null
+  },
+  "delta_144_minus_120_m": {
+   "unit": "m",
+   "meaning": "model level change, this run minus EXP-120, where both read",
+   "uses_obs": false,
+   "cap": null
+  }
+ },
+ "q2_m3s": 121.0545191808,
+ "model_steps_gauge_flow_level": [
+  [
+   227.41705700325315,
+   11.633
+  ],
+  [
+   120.16758268259156,
+   10.646
+  ],
+  [
+   63.55042663875036,
+   9.921
+  ]
+ ],
+ "n_points": 28,
+ "n_peaks": 27,
+ "n_readable_peaks": 26,
+ "n_direct_ge_half_q2": 1,
+ "n_direct_readable": 0,
+ "median_e_m": 1.4827341326938708,
+ "median_e_steps23_m": 1.428081669510675,
+ "n_readable_steps23": 14,
+ "band80": [
+  -0.359,
+  2.134
+ ],
+ "band50": [
+  0.24,
+  1.22
+ ],
+ "median_in_band80": true,
+ "median_in_band50": false,
+ "filed_median_e_m_exp120": 1.43,
+ "reproduced_median_e_m_exp120": 1.4326327359923283,
+ "item6b_line_m": 0.15,
+ "abs_diff_from_filed_m": 0.05273413269387084,
+ "abs_diff_from_filed_steps23_m": 0.001918330489324882,
+ "verdict_item6b": "PASS",
+ "scorer": "/tmp/verify144p/verify144p.py (fresh code, independent of repo scorers)",
+ "notes": "Model level: median of wet gauge cells within 50 m (45 cells) at the last reading of each step's hold, linear in ln q between scored steps placed at their gauge-section flows; no extrapolation. Not readable rows have empty model_m/e_m. One group only (site 01467048): no between-unit test possible from this table. Written by the independent verifier, 19 Dec 2026."
+}

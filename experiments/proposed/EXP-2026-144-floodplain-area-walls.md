@@ -130,3 +130,16 @@ level + 0.5 m (plan.area.ringFreeboard = 0). Item 4's other checks unchanged. Ru
 grow unset = the A1 plan). GPU after that only on Kyle's typed raise: one scored rerun, same triggers, same verifier and
 0.15 m line. Prediction: grow 100 passes with 8.3-9.0 M cells; the rerun has 0 wall contacts near the gauge and scores within
 0.15 m of +1.43 m (70 %).
+
+### 19 Dec 2026, Pennypack A2 scored rerun (run FLOOD-PHL-20261218-0027, 25b97a7, project "RT-3 01467048 A area g100", run 2026-12-18_201504, outputs 0e54523)
+- A2 plan (run -0024, 7233aec): grow 100 m qualifies, 8.60 M cells, ringFreeboard 0; switch-off PASS. GPU 2,876 s (cap 6,500;
+  ~21 s lost to an MRLC NLCD 500 before the retry loaded NLCD 2021). EXP-144 total ~17,591 s = 4.89 of 7.5 GPU h (Kyle typed 22:54:36Z).
+- check.mjs + check144: no not-scored trigger; 0 wet cells against the wall within 1,000 m of the gauge (was 19); outlet
+  100.0 / 100.1 / 100.2 %; books 0.00012 %; steps steady.
+- Independent verifier (fresh Python, /tmp/verify144p, c8/exp144/01467048/verify/VERIFY.md): median e **+1.483 m** (26 of 27
+  readable; step 1 now passes EXP-120's 5 % outlet rule, so the 12 high peaks are read too); like for like with EXP-120's
+  steps 3-2 only: +1.428 m (14 readable). Same code on EXP-120's files gives +1.4326 m (reproduces). Inside band80, above band50.
+  **Item 6(b) Pennypack: PASS** (|Δ| 0.053 m; 0.002 m like for like). With Sicklerville: **item 6(b) PASS**.
+- Prediction (A2: 70 % within 0.15 m; cells 8.3-9.0 M) right. Walls + a wider area also closed EXP-120's step-1 side loss.
+- Item 6(c), the Red Clay blind run: Red Clay has no qualifying area plan (EXP-144 item 4 ringLow 746; EXP-2026-145 outfall
+  below the tide), so it does not run. Next design: hold the tidal edge at tide level (stage cells on the polygon edge).
