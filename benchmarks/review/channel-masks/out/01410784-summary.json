@@ -1,0 +1,38 @@
+{
+ "site": "01410784",
+ "method": "fallback strip 7.0 m (USGS measured width) on the OSM line",
+ "stations": 289,
+ "median_channel_width_m": 7.0,
+ "p10_p90_channel_width_m": [
+  7.0,
+  8.0
+ ],
+ "share_gap_filled": 0.0,
+ "mask_area_m2": 18199,
+ "gauge_station": {
+  "s_m": 1035.0,
+  "lon": -74.951163,
+  "lat": 39.73363,
+  "ws_flight_m": 36.02,
+  "water_width_m": 0,
+  "bank_h_m": 4.0,
+  "bankfull_width_m": 240,
+  "bankfull_depth_m": 4.01,
+  "bank_level_m": 40.02,
+  "edge_hit": true,
+  "model_n_on_line": 0.1,
+  "bridge": false,
+  "bank_h_smooth_m": 0.2,
+  "bank_level_smooth_m": 36.0,
+  "gap_filled": false,
+  "mask_width_m": 36
+ },
+ "grid": {
+  "crs": "EPSG:32618",
+  "x0": 503871.0,
+  "y0": 4396284.0,
+  "nx": 663,
+  "ny": 3020,
+  "res_m": 1
+ }
+}

@@ -1,0 +1,95 @@
+[
+ {
+  "site": "01467048",
+  "title": "Pennypack Creek, Philadelphia PA",
+  "share": {
+   "21": 0.054,
+   "22": 0.054,
+   "23": 0.012,
+   "41": 0.088,
+   "90": 0.792
+  },
+  "forest_wet": 0.88,
+  "median_n": 0.1,
+  "mean_n": 0.095,
+  "lidar_w": 25.0,
+  "p1090": [
+   20.0,
+   30.0
+  ],
+  "usgs_w": 25.2,
+  "model_w": 151,
+  "method": "lidar water at flight + bank toe (<= flight level + 0.75 m), gaps filled, clipped to 23.8 m from the line"
+ },
+ {
+  "site": "01480015",
+  "title": "Red Clay Creek near Stanton DE",
+  "share": {
+   "21": 0.165,
+   "22": 0.143,
+   "23": 0.063,
+   "24": 0.0,
+   "41": 0.007,
+   "42": 0.001,
+   "90": 0.599,
+   "95": 0.022
+  },
+  "forest_wet": 0.606,
+  "median_n": 0.1,
+  "mean_n": 0.079,
+  "lidar_w": 17.0,
+  "p1090": [
+   10.0,
+   24.0
+  ],
+  "usgs_w": 23.2,
+  "model_w": 29,
+  "method": "lidar water at flight + bank toe (<= flight level + 0.75 m), gaps filled, clipped to 17.8 m from the line"
+ },
+ {
+  "site": "01408029",
+  "title": "Manasquan River near Allenwood NJ",
+  "share": {
+   "11": 0.017,
+   "21": 0.03,
+   "22": 0.021,
+   "23": 0.013,
+   "24": 0.008,
+   "41": 0.028,
+   "43": 0.0,
+   "71": 0.006,
+   "90": 0.774,
+   "95": 0.103
+  },
+  "forest_wet": 0.802,
+  "median_n": 0.1,
+  "mean_n": 0.092,
+  "lidar_w": 25.0,
+  "p1090": [
+   15.0,
+   39.0
+  ],
+  "usgs_w": 27.5,
+  "model_w": 87,
+  "method": "lidar water at flight + bank toe (<= flight level + 0.75 m), gaps filled, clipped to 23.8 m from the line"
+ },
+ {
+  "site": "01410784",
+  "title": "Great Egg Harbor R. near Sicklerville NJ",
+  "share": {
+   "21": 0.016,
+   "90": 0.984
+  },
+  "forest_wet": 0.984,
+  "median_n": 0.1,
+  "mean_n": 0.099,
+  "lidar_w": 7.0,
+  "p1090": [
+   7.0,
+   8.0
+  ],
+  "usgs_w": 5.5,
+  "model_w": 31,
+  "method": "fallback strip 7.0 m (USGS measured width) on the OSM line"
+ }
+]
